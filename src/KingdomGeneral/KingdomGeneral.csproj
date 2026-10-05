@@ -25,6 +25,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Localization\zhs\characters.json" />
     <EmbeddedResource Include="Localization\zhs\cards.json" />
+    <EmbeddedResource Include="Localization\zhs\powers.json" />
     <None Update="KingdomGeneral.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">

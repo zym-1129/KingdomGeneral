@@ -6,4 +6,10 @@
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="sts2" HintPath="D:\steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\sts2.dll" Private="false" />
+    <Reference Include="GodotSharp" HintPath="D:\steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\GodotSharp.dll" Private="false" />
+    <Reference Include="BaseLib" HintPath="D:\steam\steamapps\workshop\content\2868840\3737335127\BaseLib\BaseLib.dll" Private="false" />
+    <Reference Include="KingdomGeneral" HintPath="..\..\artifacts\KingdomGeneral\KingdomGeneral.dll" Private="false" />
+  </ItemGroup>
 </Project>

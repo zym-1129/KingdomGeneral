@@ -74,10 +74,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:11|8}点伤害，施加{IfUpgraded:show:4|3}层[gold]流血[/gold]。",
-    "baseText": "造成8点伤害，施加3层[gold]流血[/gold]。",
-    "upgradedText": "造成11点伤害，施加4层[gold]流血[/gold]。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害，施加{Bleed:diff()}层[gold]流血[/gold]。",
+    "baseText": "造成{Damage:diff()}点伤害，施加{Bleed:diff()}层[gold]流血[/gold]。",
+    "upgradedText": "造成{Damage:diff()}点伤害，施加{Bleed:diff()}层[gold]流血[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ARROW_VOLLEY",

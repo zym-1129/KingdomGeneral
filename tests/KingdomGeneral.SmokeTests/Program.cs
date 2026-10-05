@@ -25,6 +25,7 @@ AssemblyLoadContext.Default.Resolving += (_, name) =>
 var mod = AssemblyLoadContext.Default.LoadFromAssemblyPath(directories[0]);
 var game = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(directories[1], "sts2.dll"));
 var baseLib = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(directories[2], "BaseLib.dll"));
+game.GetType("MegaCrit.Sts2.Core.TestSupport.TestMode", true)!.GetProperty("IsOn")!.SetValue(null, true);
 var character = mod.GetType("KingdomGeneral.Characters.General", throwOnError: true)!;
 var placeholder = baseLib.GetType("BaseLib.Abstracts.PlaceholderCharacterModel", throwOnError: true)!;
 Require(!character.IsAbstract && placeholder.IsAssignableFrom(character), "The character must be discoverable as a concrete BaseLib model.");
@@ -38,7 +39,8 @@ var names = new[]
 {
     "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Powers.FastenPower",
-    "CardPools.IroncladCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool"
+    "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Monsters.TwigSlimeS"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
@@ -63,7 +65,7 @@ Require(cards.Length == 91 && cards.Select(card => Read(card, "DesignId")).Disti
 Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
 Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
 Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
-Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 2, "Only Strike and Defend implement designed effects.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 3, "Strike, Defend and Arterial Strike implement designed effects.");
 
 using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
 using var catalogDocument = JsonDocument.Parse(catalogStream);
@@ -110,7 +112,11 @@ foreach (var card in cards)
 }
 CheckUpgradeHighlight();
 CheckVanillaTagBonuses();
-Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, pools = 3, nativeRenderingTested = false }));
+var bleedCombatCases = await BleedCombatChecks.Run();
+Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
+    testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_SWORD_THRUST"), "Id"), "Entry"),
+    bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
+        .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
 
 void CheckVanillaTagBonuses()
 {
@@ -168,12 +174,14 @@ void CheckUpgradeHighlight()
         var expected = before.Zip(after).Where(pair => pair.First != pair.Second).Select(pair => pair.Second).ToArray();
         if (id == "GENERAL_STRIKE") expected = new[] { "9" };
         if (id == "GENERAL_DEFEND") expected = new[] { "8" };
+        if (id == "GENERAL_SWORD_THRUST") expected = new[] { "11", "4" };
         if (id == "GENERAL_REINFORCEMENTS") expected = new[] { "步" };
         Require(greenParts.SequenceEqual(expected),
             "Only changed effect fields may be green: " + id + " => " + rendered);
         var expectedText = definition.GetProperty("upgradedText").GetString()!;
         if (id == "GENERAL_STRIKE") expectedText = "造成9点伤害。";
         if (id == "GENERAL_DEFEND") expectedText = "获得8点格挡。";
+        if (id == "GENERAL_SWORD_THRUST") expectedText = "造成11点伤害，施加4层流血。";
         Require(StripTags(rendered).Contains(StripTags(expectedText)), "Preview keeps full upgraded effect: " + id);
         cardModel.GetMethod("FinalizeUpgradeInternal")!.Invoke(preview, null);
         var normal = (string)descriptionMethod.Invoke(preview, new[] { noPile, null })!;
@@ -188,6 +196,7 @@ void CheckDescription(object card, JsonElement definition, bool upgraded)
     var expected = definition.GetProperty(upgraded ? "upgradedText" : "baseText").GetString()!;
     if (definition.GetProperty("id").GetString() == "GENERAL_STRIKE") expected = "造成" + (upgraded ? "9" : "6") + "点伤害。";
     if (definition.GetProperty("id").GetString() == "GENERAL_DEFEND") expected = "获得" + (upgraded ? "8" : "5") + "点[gold]格挡[/gold]。";
+    if (definition.GetProperty("id").GetString() == "GENERAL_SWORD_THRUST") expected = "造成" + (upgraded ? "11" : "8") + "点伤害，施加" + (upgraded ? "4" : "3") + "层流血。";
     Require(StripTags(rendered).Contains(StripTags(expected)), "Displayed current effect: " + Read(card, "DesignId"));
     foreach (var keyword in definition.GetProperty("standardKeywords").EnumerateArray())
     {
@@ -209,6 +218,17 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     tables.Add("cards", Activator.CreateInstance(locTable, new object?[] { "cards", cardTranslations, null })!);
     var keywords = ReadPckTranslations("localization/zhs/card_keywords.json");
     tables.Add("card_keywords", Activator.CreateInstance(locTable, new object?[] { "card_keywords", keywords, null })!);
+    var powers = ReadPckTranslations("localization/zhs/powers.json");
+    var bleedType = mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!;
+    var bleed = database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!.MakeGenericMethod(bleedType).Invoke(null, null)!;
+    var bleedId = (string)Read(Read(bleed, "Id"), "Entry");
+    foreach (var entry in ((IEnumerable)Read(bleed, "Localization")).Cast<object>())
+    {
+        var tuple = (ITuple)entry;
+        powers[bleedId + "." + tuple[0]] = (string)tuple[1]!;
+    }
+    tables.Add("powers", Activator.CreateInstance(locTable, new object?[] { "powers", powers, null })!);
+    tables.Add("monsters", Activator.CreateInstance(locTable, new object?[] { "monsters", ReadPckTranslations("localization/zhs/monsters.json"), null })!);
     locManager.GetField("_tables", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, tables);
     locManager.GetMethod("LoadLocFormatters", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null);
 }
