@@ -1,5 +1,15 @@
 {
-  "title": "流血",
-  "description": "回合结束时，失去{Amount}点生命，忽略[gold]格挡[/gold]。流血层数不衰减。若结算时至少有10层流血且仍存活，施加1层[gold]易伤[/gold]。",
-  "smartDescription": "在持有者所属方回合结束时，失去等同于流血层数的生命，忽略[gold]格挡[/gold]。流血层数不衰减。每次结算时至少有10层流血且仍存活，施加1层[gold]易伤[/gold]。"
+  "Bleed": {
+    "title": "流血",
+    "description": "回合结束时，失去{Amount}点生命，忽略[gold]格挡[/gold]。流血层数不衰减。若结算时至少有10层流血且仍存活，施加1层[gold]易伤[/gold]。",
+    "smartDescription": "在持有者所属方回合结束时，失去等同于流血层数的生命，忽略[gold]格挡[/gold]。流血层数不衰减。每次结算时至少有10层流血且仍存活，施加1层[gold]易伤[/gold]。"
+  },
+  "Burn": {
+    "title": "灼伤",
+    "description": "敌方回合结束时，失去{Amount}点生命，忽略[gold]格挡[/gold]。剩余{Duration}个敌方回合，层数不衰减。再次施加时叠加层数，并刷新为2回合。"
+  },
+  "Cooldown": {
+    "title": "法术冷却",
+    "description": "每个本人回合开始、抽牌前，冷却减少1。归零的牌随机插回抽牌堆。\n{Cards}"
+  }
 }

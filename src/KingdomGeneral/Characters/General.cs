@@ -22,7 +22,7 @@ public sealed class General : PlaceholderCharacterModel
     public override int StartingHp => 75;
     public override int StartingGold => 99;
 
-    // Only Strike and Defend execute designed effects; the remaining cards are catalog scaffolds.
+    // The starting construction/hero cards still have presentation-only effects.
     public override CardPoolModel CardPool => ModelDb.CardPool<GeneralCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.Character<Ironclad>().RelicPool;
     public override PotionPoolModel PotionPool => ModelDb.Character<Ironclad>().PotionPool;

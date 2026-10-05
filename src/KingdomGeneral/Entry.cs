@@ -1,4 +1,5 @@
 using Godot;
+using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Modding;
 
 namespace KingdomGeneral;
@@ -8,7 +9,8 @@ public static class Entry
 {
     public static void Initialize()
     {
-        // BaseLib discovers the character model through the loaded assembly.
-        GD.Print("[KingdomGeneral] 0.1.0 loaded: character-selection prototype; BaseLib required.");
+        GeneralCooldownPile.Register();
+        GeneralSpellKeywords.Register();
+        GD.Print("[KingdomGeneral] 0.4.0 loaded: Rain of Fire, cooldown and burn; BaseLib required.");
     }
 }

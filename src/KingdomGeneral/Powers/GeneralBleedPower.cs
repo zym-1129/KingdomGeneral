@@ -18,7 +18,7 @@ public sealed class GeneralBleedPower : CustomPowerModel
 
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override List<(string, string)> Localization => GeneralLocalization.Load("powers");
+    public override List<(string, string)> Localization => GeneralLocalization.Load("powers", "Bleed");
     public override string CustomPackedIconPath => "res://images/atlases/power_atlas.sprites/rupture_power.tres";
     public override string CustomBigIconPath => "res://images/powers/rupture_power.png";
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];

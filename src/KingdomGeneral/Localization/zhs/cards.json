@@ -234,10 +234,10 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "[gold]法术[/gold]。冷却2。\n对所有敌人造成{IfUpgraded:show:18|14}点伤害，施加{IfUpgraded:show:6|4}层[gold]灼伤[/gold]。",
-    "baseText": "[gold]法术[/gold]。冷却2。\n对所有敌人造成14点伤害，施加4层[gold]灼伤[/gold]。",
-    "upgradedText": "[gold]法术[/gold]。冷却2。\n对所有敌人造成18点伤害，施加6层[gold]灼伤[/gold]。",
-    "implemented": false
+    "description": "对所有敌人造成{Damage:diff()}点伤害，施加{Burn:diff()}层[gold]灼伤[/gold]。",
+    "baseText": "对所有敌人造成{Damage:diff()}点伤害，施加{Burn:diff()}层[gold]灼伤[/gold]。",
+    "upgradedText": "对所有敌人造成{Damage:diff()}点伤害，施加{Burn:diff()}层[gold]灼伤[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_LIGHTNING_BOLT",

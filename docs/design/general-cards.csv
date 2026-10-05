@@ -13,7 +13,7 @@ GENERAL_FOREST_AMBUSH,偷袭,Solo,Common,Attack,1,1,一个敌人,,,造成7伤害
 GENERAL_CLEAR_STRAGGLERS,霰弹射击,Solo,Common,Attack,1,1,所有敌人,,,对所有敌人造成6伤害。,对所有敌人造成9伤害。,霰弹清场,王国保卫战1：霰弹射击；原作要点：火枪手的爆炸霰弹造成范围伤害。本地名称键：TOWER_MUSKETEERS_SHRAPNEL_NAME；尖塔效果为回合制改编。,原作技能对应改编草案；费用与数值未平衡验证,CompileDriver
 GENERAL_ALLERIA,艾莉瑞雅,Solo,Common,Attack,1,1,一个敌人,英雄,,造成8伤害。切换为英雄：艾莉瑞雅；驻场时，每回合首次打出攻击牌后，对该牌目标额外造成3伤害。,即时伤害增加至11；英雄效果不变。,集火英雄,KR1：Alleria Swiftwind；中文工作译名,初版设计建议；未平衡验证,Barrage
 GENERAL_ALRIC,阿尔里奇,Solo,Common,Attack,1,1,一个敌人,英雄/召集,,造成9伤害。切换为英雄：阿尔里奇；驻场时，每回合首次打出非塔技能牌后，召集1名沙漠勇士。,即时伤害增加至12；英雄效果不变。,召集沙漠勇士的英雄,王国保卫战2：阿尔里奇的沙漠勇士；本地键HERO_ALRIC_SANDWARRIORS_DESCRIPTION_1确认召唤阻截/攻击单位。兵种数值与沙躯特性为Mod改编。,召集独立血条/3名混编/单名承伤溢出将军/满员选退场替换由用户确认；兵种、数值及攻击退场边界为待审阅草案,BeamCell
-GENERAL_RAIN_OF_FIRE,天降火雨,Solo,Common,Attack,2,2,所有敌人,法术/冷却2,2,对所有敌人造成14伤害，施加4灼伤。,对所有敌人造成18伤害，施加6灼伤；费用和冷却不变。,火雨爆发与持续两回合的灼伤,王国保卫战1：天降火雨与焦土大地；陨石轰炸后点燃地面持续灼烧。本地名称/说明键：POWER_FIREBALL_NAME、UPGRADE_RAINUPSCORCHEDEARTH_DESCRIPTION；两回合灼伤为尖塔改编。,灼伤按层数失血、持续2个敌方回合不衰减、叠层并整体刷新时间由用户确认；两牌新数值和补充结算边界为待审阅草案,MomentumStrike
+GENERAL_RAIN_OF_FIRE,天降火雨,Solo,Common,Attack,2,2,所有敌人,法术/冷却2,2,对所有敌人造成14伤害，施加4灼伤。,对所有敌人造成18伤害，施加6灼伤；费用和冷却不变。,火雨爆发与持续两回合的灼伤,王国保卫战1：天降火雨与焦土大地；陨石轰炸后点燃地面持续灼烧。本地名称/说明键：POWER_FIREBALL_NAME、UPGRADE_RAINUPSCORCHEDEARTH_DESCRIPTION；两回合灼伤为尖塔改编。,用户要求以天降火雨实现冷却/灼伤；沿用2费14/18伤害、4/6灼伤、冷却2原型数值，未完成平衡；0.4.0已通过本地和用户测试，临时部署已清理,MomentumStrike
 GENERAL_LIGHTNING_BOLT,闪电,Solo,Common,Attack,1,1,一个敌人,法术/冷却1,1,造成11伤害。,造成15伤害；冷却不变。,单体闪电法术,王国保卫战1：闪电；原作要点：闪电打击单个敌人。本地名称键：POWER_LIGHTNING_NAME；尖塔效果为回合制改编。,原作技能对应改编草案；费用与数值未平衡验证,GunkUp
 GENERAL_BUILD_ARCHERS,修筑箭塔,Solo,Common,Skill,1,1,自己,防御塔,,建造或升级箭塔，获得3格挡。,即时格挡增加至6。,箭塔建设与重复打出收益,四类基础塔之一,初版设计建议；未平衡验证,BoostAway
 GENERAL_BUILD_BARRACKS,征召步兵,Solo,Common,Skill,1,1,自己,防御塔,,建造或升级兵营，获得4格挡。,即时格挡增加至7。,兵营建设,四类基础塔之一,初版设计建议；未平衡验证,Coolheaded

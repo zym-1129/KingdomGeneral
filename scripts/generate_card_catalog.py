@@ -8,7 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "src/KingdomGeneral/Cards/Models"
 OUTPUT = ROOT / "src/KingdomGeneral/Localization/zhs/cards.json"
-IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST"}
+IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST", "GENERAL_RAIN_OF_FIRE"}
 
 
 def class_name(card_id):
@@ -100,6 +100,8 @@ def export_card(card):
         base = upgraded = "获得{Block:diff()}点[gold]格挡[/gold]。"
     elif card["id"] == "GENERAL_SWORD_THRUST":
         base = upgraded = "造成{Damage:diff()}点伤害，施加{Bleed:diff()}层[gold]流血[/gold]。"
+    elif card["id"] == "GENERAL_RAIN_OF_FIRE":
+        base = upgraded = "对所有敌人造成{Damage:diff()}点伤害，施加{Burn:diff()}层[gold]灼伤[/gold]。"
     description = upgrade_description(base, upgraded)
     targets = {"自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}
     # A soldier command still requires choosing the enemy that will receive its attack.
