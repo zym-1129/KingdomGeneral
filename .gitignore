@@ -1,0 +1,9 @@
+.work/
+**/bin/
+**/obj/
+artifacts/
+__pycache__/
+*.py[cod]
+.vs/
+*.user
+*.suo

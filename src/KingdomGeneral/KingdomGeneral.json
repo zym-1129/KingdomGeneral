@@ -1,0 +1,14 @@
+{
+  "id": "KingdomGeneral",
+  "name": "王国保卫战：将军（卡池原型）",
+  "author": "KingdomGeneral Mod Project",
+  "description": "新增可选角色将军及91种图鉴卡牌。打击和防御已有基础与升级效果，其余卡牌仅展示设计描述；美术和初始遗物暂用原版内容。",
+  "version": "0.2.1",
+  "min_game_version": "0.111.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true,
+  "dependencies": [
+    { "id": "BaseLib", "min_version": "3.4.7" }
+  ]
+}

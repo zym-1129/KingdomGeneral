@@ -1,0 +1,254 @@
+using System.Collections;
+using System.Reflection;
+using System.Runtime.Loader;
+using System.Runtime.CompilerServices;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using System.Text.Json;
+
+try
+{
+if (args.Length != 3)
+    throw new ArgumentException("Arguments: prototype DLL, game's assembly directory, BaseLib directory.");
+
+var directories = args.Select(Path.GetFullPath).ToArray();
+AssemblyLoadContext.Default.Resolving += (_, name) =>
+{
+    foreach (var directory in directories.Skip(1))
+    {
+        var path = Path.Combine(directory, name.Name + ".dll");
+        if (File.Exists(path)) return AssemblyLoadContext.Default.LoadFromAssemblyPath(path);
+    }
+    return null;
+};
+
+var mod = AssemblyLoadContext.Default.LoadFromAssemblyPath(directories[0]);
+var game = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(directories[1], "sts2.dll"));
+var baseLib = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(directories[2], "BaseLib.dll"));
+var character = mod.GetType("KingdomGeneral.Characters.General", throwOnError: true)!;
+var placeholder = baseLib.GetType("BaseLib.Abstracts.PlaceholderCharacterModel", throwOnError: true)!;
+Require(!character.IsAbstract && placeholder.IsAssignableFrom(character), "The character must be discoverable as a concrete BaseLib model.");
+var entry = mod.GetType("KingdomGeneral.Entry", throwOnError: true)!;
+Require(entry.CustomAttributes.Any(attribute => attribute.AttributeType.FullName == "MegaCrit.Sts2.Core.Modding.ModInitializerAttribute"), "The mod must expose a game initializer.");
+
+// Exercise actual game constructors and lookup methods in a separate process.
+// No native rendering, game launch, save files, or user settings are involved.
+var database = game.GetType("MegaCrit.Sts2.Core.Models.ModelDb", throwOnError: true)!;
+var names = new[]
+{
+    "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash",
+    "Relics.BurningBlood", "Relics.StrikeDummy", "Powers.FastenPower",
+    "CardPools.IroncladCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool"
+};
+var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
+var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
+var models = names.Select(name => game.GetType("MegaCrit.Sts2.Core.Models." + name, throwOnError: true)!).Concat(customModels).ToArray();
+database.GetMethod("Init", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, new object[] { models });
+var characterGetter = database.GetMethod("Character", BindingFlags.Public | BindingFlags.Static)!;
+var model = characterGetter.MakeGenericMethod(character).Invoke(null, null)!;
+Require((bool)Get("IsPlayable"), "The prototype is playable.");
+Require((int)Get("StartingHp") == 75 && (int)Get("StartingGold") == 99, "Prototype starting values.");
+var deck = ((IEnumerable)Get("StartingDeck")).Cast<object>().ToArray();
+Require(deck.Length == 10, "A complete temporary starting deck is available.");
+Require(deck.Count(card => card.GetType().Name == "GeneralStrike") == 4 && deck.Count(card => card.GetType().Name == "GeneralDefend") == 4 && deck.Count(card => card.GetType().Name == "GeneralEstablishLine") == 1 && deck.Count(card => card.GetType().Name == "GeneralGerald") == 1, "General starting deck contents.");
+Require(((IEnumerable)Get("StartingRelics")).Cast<object>().Single().GetType().Name == "BurningBlood", "Starting relic lookup works.");
+foreach (var property in new[] { "CardPool", "RelicPool", "PotionPool" }) Require(Get(property) is not null, "Pool lookup: " + property);
+var loc = ((IEnumerable)Get("Localization")).Cast<object>().ToArray();
+Require(loc.Length == 14, "Embedded localization loads from the actual assembly.");
+var customCharacters = (IEnumerable)baseLib.GetType("BaseLib.Patches.Content.CustomContentDictionary", throwOnError: true)!.GetField("CustomCharacters")!.GetValue(null)!;
+Require(customCharacters.Cast<object>().Contains(model), "The actual BaseLib constructor registers the character.");
+var pool = Get("CardPool");
+var cards = ((IEnumerable)Read(pool, "AllCards")).Cast<object>().ToArray();
+Require(cards.Length == 91 && cards.Select(card => Read(card, "DesignId")).Distinct().Count() == 91, "91 unique cards in the actual pool.");
+Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
+Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
+Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 2, "Only Strike and Defend implement designed effects.");
+
+using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
+using var catalogDocument = JsonDocument.Parse(catalogStream);
+var catalog = catalogDocument.RootElement.EnumerateArray().ToDictionary(item => item.GetProperty("id").GetString()!, item => item.Clone());
+Require(cards.Count(card => Read(card, "Rarity").ToString() == "Basic") == 4 && cards.Count(card => Read(card, "Rarity").ToString() == "Ancient") == 2, "Basic and Ancient rarity counts.");
+var solo = cards.Where(card => catalog[(string)Read(card, "DesignId")].GetProperty("pool").GetString() == "Solo").ToArray();
+Require(solo.Length == 80, "80 solo reward designs.");
+foreach (var expected in new[] { ("Common", "Attack", 12), ("Common", "Skill", 8), ("Uncommon", "Attack", 8), ("Uncommon", "Skill", 17), ("Uncommon", "Power", 10), ("Rare", "Attack", 8), ("Rare", "Skill", 8), ("Rare", "Power", 9) })
+    Require(solo.Count(card => Read(card, "Rarity").ToString() == expected.Item1 && Read(card, "Type").ToString() == expected.Item2) == expected.Item3, "Rarity/type cross count: " + expected);
+
+// Test-only localization fixture: populate memory without initializing Godot or reading/writing saves.
+// Exercise the real game formatters and card description method, including automatic keyword text.
+var translations = new Dictionary<string, string>();
+foreach (var card in cards)
+{
+    var id = (string)Read(Read(card, "Id"), "Entry");
+    foreach (var value in ((IEnumerable)Read(card, "Localization")).Cast<object>())
+    {
+        var tuple = (ITuple)value;
+        translations.Add(id + "." + tuple[0], (string)tuple[1]!);
+    }
+}
+InitializeTestLocalization(translations);
+var pileType = game.GetType("MegaCrit.Sts2.Core.Entities.Cards.PileType", throwOnError: true)!;
+var noPile = Enum.Parse(pileType, "None");
+var cardModel = game.GetType("MegaCrit.Sts2.Core.Models.CardModel", throwOnError: true)!;
+var descriptionMethod = cardModel.GetMethod("GetDescriptionForPile", new[] { pileType, game.GetType("MegaCrit.Sts2.Core.Entities.Creatures.Creature", true)! })!;
+var costModifiers = game.GetType("MegaCrit.Sts2.Core.Entities.Cards.CostModifiers", true)!;
+int renderedDescriptions = 0;
+foreach (var card in cards)
+{
+    var definition = catalog[(string)Read(card, "DesignId")];
+    Require((string)Read(card, "Title") == definition.GetProperty("name").GetString(), "Localized title: " + Read(card, "DesignId"));
+    var mutable = cardModel.GetMethod("ToMutable")!.Invoke(card, null)!;
+    CheckDescription(mutable, definition, false);
+    cardModel.GetMethod("UpgradeInternal")!.Invoke(mutable, null);
+    cardModel.GetMethod("FinalizeUpgradeInternal")!.Invoke(mutable, null);
+    CheckDescription(mutable, definition, true);
+    // Cloning/upgrading must not mutate canonical prototypes or sibling card copies.
+    Require(!(bool)Read(card, "IsUpgraded"), "Canonical model remains unupgraded.");
+    var cost = Read(mutable, "EnergyCost");
+    var amount = (int)cost.GetType().GetMethod("GetWithModifiers")!.Invoke(cost, new[] { Enum.Parse(costModifiers, "None") })!;
+    Require(amount == definition.GetProperty("upgradedCost").GetInt32(), "Upgraded cost: " + Read(card, "DesignId"));
+}
+CheckUpgradeHighlight();
+CheckVanillaTagBonuses();
+Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, pools = 3, nativeRenderingTested = false }));
+
+void CheckVanillaTagBonuses()
+{
+    // Minimal identity fixtures for the real vanilla modifier methods; no combat, saves or native UI.
+    var playerType = game.GetType("MegaCrit.Sts2.Core.Entities.Players.Player", true)!;
+    var creatureType = game.GetType("MegaCrit.Sts2.Core.Entities.Creatures.Creature", true)!;
+    var player = RuntimeHelpers.GetUninitializedObject(playerType);
+    var creature = RuntimeHelpers.GetUninitializedObject(creatureType);
+    playerType.GetField("<Creature>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(player, creature);
+    var dummyType = game.GetType("MegaCrit.Sts2.Core.Models.Relics.StrikeDummy", true)!;
+    var canonicalDummy = database.GetMethod("Relic", BindingFlags.Public | BindingFlags.Static)!.MakeGenericMethod(dummyType).Invoke(null, null)!;
+    var dummy = dummyType.GetMethod("ToMutable")!.Invoke(canonicalDummy, null)!;
+    dummyType.GetProperty("Owner")!.SetValue(dummy, player);
+    var powerType = game.GetType("MegaCrit.Sts2.Core.Models.Powers.FastenPower", true)!;
+    var canonicalPower = database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!.MakeGenericMethod(powerType).Invoke(null, null)!;
+    var power = powerType.GetMethod("ToMutable")!.Invoke(canonicalPower, new object[] { 0 })!;
+    game.GetType("MegaCrit.Sts2.Core.Models.PowerModel", true)!.GetField("_owner", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(power, creature);
+    // Populate the fixture counter directly; SetAmount(2) requires a running combat lifecycle.
+    game.GetType("MegaCrit.Sts2.Core.Models.PowerModel", true)!.GetField("_amount", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(power, 2);
+    var move = Enum.Parse(game.GetType("MegaCrit.Sts2.Core.ValueProps.ValueProp", true)!, "Move");
+    foreach (var upgraded in new[] { false, true })
+    {
+        foreach (var cardName in new[] { "GeneralStrike", "GeneralDefend" })
+        {
+            var canonical = cards.Single(card => card.GetType().Name == cardName);
+            var card = cardModel.GetMethod("ToMutable")!.Invoke(canonical, null)!;
+            if (upgraded) cardModel.GetMethod("UpgradeInternal")!.Invoke(card, null);
+            cardModel.GetProperty("Owner")!.SetValue(card, player);
+            var damageBonus = (decimal)dummyType.GetMethod("ModifyDamageAdditive")!.Invoke(dummy, new[] { null, (object)6m, move, creature, card, null })!;
+            var blockBonus = (decimal)powerType.GetMethod("ModifyBlockAdditive")!.Invoke(power, new[] { creature, (object)5m, move, card, null })!;
+            Require(damageBonus == (cardName == "GeneralStrike" ? 3m : 0m), "Strike Dummy recognizes only Strike, including upgrades.");
+            Require(blockBonus == (cardName == "GeneralDefend" ? 2m : 0m), "Fasten recognizes only Defend, including upgrades.");
+        }
+    }
+}
+
+void CheckUpgradeHighlight()
+{
+    foreach (var canonical in cards)
+    {
+        var id = (string)Read(canonical, "DesignId");
+        var definition = catalog[id];
+        var preview = cardModel.GetMethod("ToMutable")!.Invoke(canonical, null)!;
+        cardModel.GetMethod("UpgradeInternal")!.Invoke(preview, null);
+        var rendered = (string)cardModel.GetMethod("GetDescriptionForUpgradePreview")!.Invoke(preview, null)!;
+        var greenParts = Regex.Matches(rendered, @"\[green\](.*?)\[/green\]", RegexOptions.Singleline)
+            .Cast<Match>().Select(match => StripTags(match.Groups[1].Value)).ToArray();
+        // Independent oracle for the current catalog: all effect upgrades change
+        // only numeric fields, except Reinforcements replacing militia with infantry.
+        var before = Regex.Matches(StripTags(definition.GetProperty("baseText").GetString()!), @"\d+")
+            .Cast<Match>().Select(match => match.Value).ToArray();
+        var after = Regex.Matches(StripTags(definition.GetProperty("upgradedText").GetString()!), @"\d+")
+            .Cast<Match>().Select(match => match.Value).ToArray();
+        Require(before.Length == after.Length, "Numeric upgrade fixture shape: " + id);
+        var expected = before.Zip(after).Where(pair => pair.First != pair.Second).Select(pair => pair.Second).ToArray();
+        if (id == "GENERAL_STRIKE") expected = new[] { "9" };
+        if (id == "GENERAL_DEFEND") expected = new[] { "8" };
+        if (id == "GENERAL_REINFORCEMENTS") expected = new[] { "步" };
+        Require(greenParts.SequenceEqual(expected),
+            "Only changed effect fields may be green: " + id + " => " + rendered);
+        var expectedText = definition.GetProperty("upgradedText").GetString()!;
+        if (id == "GENERAL_STRIKE") expectedText = "造成9点伤害。";
+        if (id == "GENERAL_DEFEND") expectedText = "获得8点格挡。";
+        Require(StripTags(rendered).Contains(StripTags(expectedText)), "Preview keeps full upgraded effect: " + id);
+        cardModel.GetMethod("FinalizeUpgradeInternal")!.Invoke(preview, null);
+        var normal = (string)descriptionMethod.Invoke(preview, new[] { noPile, null })!;
+        Require(!normal.Contains("[green]"), "Normal upgraded description restores normal colors: " + id);
+    }
+}
+
+void CheckDescription(object card, JsonElement definition, bool upgraded)
+{
+    var rendered = (string)descriptionMethod.Invoke(card, new[] { noPile, null })!;
+    Require(!rendered.Contains('{') && !rendered.Contains("费用降至") && !rendered.Contains("效果不变"), "No unformatted placeholders or upgrade notes.");
+    var expected = definition.GetProperty(upgraded ? "upgradedText" : "baseText").GetString()!;
+    if (definition.GetProperty("id").GetString() == "GENERAL_STRIKE") expected = "造成" + (upgraded ? "9" : "6") + "点伤害。";
+    if (definition.GetProperty("id").GetString() == "GENERAL_DEFEND") expected = "获得" + (upgraded ? "8" : "5") + "点[gold]格挡[/gold]。";
+    Require(StripTags(rendered).Contains(StripTags(expected)), "Displayed current effect: " + Read(card, "DesignId"));
+    foreach (var keyword in definition.GetProperty("standardKeywords").EnumerateArray())
+    {
+        var word = keyword.GetString() == "Exhaust" ? "消耗" : "保留";
+        Require(Regex.Matches(StripTags(rendered), word).Count == 1, "One automatic keyword: " + Read(card, "DesignId"));
+    }
+    renderedDescriptions++;
+}
+
+void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
+{
+    var locManager = game.GetType("MegaCrit.Sts2.Core.Localization.LocManager", true)!;
+    var instance = RuntimeHelpers.GetUninitializedObject(locManager);
+    locManager.GetProperty("Instance")!.SetValue(null, instance);
+    locManager.GetProperty("CultureInfo")!.SetValue(instance, CultureInfo.GetCultureInfo("zh-Hans"));
+    locManager.GetProperty("Language")!.SetValue(instance, "zhs");
+    var locTable = game.GetType("MegaCrit.Sts2.Core.Localization.LocTable", true)!;
+    var tables = (IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(typeof(string), locTable))!;
+    tables.Add("cards", Activator.CreateInstance(locTable, new object?[] { "cards", cardTranslations, null })!);
+    var keywords = ReadPckTranslations("localization/zhs/card_keywords.json");
+    tables.Add("card_keywords", Activator.CreateInstance(locTable, new object?[] { "card_keywords", keywords, null })!);
+    locManager.GetField("_tables", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, tables);
+    locManager.GetMethod("LoadLocFormatters", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null);
+}
+
+Dictionary<string, string> ReadPckTranslations(string path)
+{
+    using var stream = File.OpenRead(Path.Combine(Path.GetDirectoryName(directories[1])!, "SlayTheSpire2.pck"));
+    using var reader = new BinaryReader(stream);
+    Require(reader.ReadUInt32() == 0x43504447 && reader.ReadUInt32() == 3, "Installed PCK v3 fixture.");
+    stream.Position = 24;
+    var fileBase = reader.ReadUInt64();
+    var directory = reader.ReadUInt64();
+    stream.Position = checked((long)directory);
+    var count = reader.ReadUInt32();
+    for (var index = 0; index < count; index++)
+    {
+        var name = System.Text.Encoding.UTF8.GetString(reader.ReadBytes(checked((int)reader.ReadUInt32()))).TrimEnd('\0');
+        var offset = reader.ReadUInt64();
+        var size = reader.ReadUInt64();
+        reader.ReadBytes(16);
+        var flags = reader.ReadUInt32();
+        if (name != path) continue;
+        Require(flags == 0, "Unencrypted localization fixture.");
+        stream.Position = checked((long)(fileBase + offset));
+        return JsonSerializer.Deserialize<Dictionary<string, string>>(reader.ReadBytes(checked((int)size)))!;
+    }
+    throw new InvalidOperationException("Missing PCK localization fixture: " + path);
+}
+
+static string StripTags(string text) => Regex.Replace(text, "\\[.*?\\]", "");
+static object Read(object instance, string name) => instance.GetType().GetProperty(name)!.GetValue(instance)!;
+
+object Get(string name) => character.GetProperty(name)!.GetValue(model)!;
+static void Require(bool condition, string reason)
+{
+    if (!condition) throw new InvalidOperationException(reason);
+}
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error);
+    Environment.Exit(1);
+}

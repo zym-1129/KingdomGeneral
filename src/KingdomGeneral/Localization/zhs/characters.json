@@ -1,0 +1,16 @@
+{
+  "title": "将军",
+  "titleObject": "将军",
+  "description": "游戏王国保卫战的玩家，利尼维亚守护者，安布拉的封印者，维兹南最信任的将军。\n召集英雄与士兵，筑起防线，以号令守护王国，征战高塔。",
+  "pronounObject": "他",
+  "pronounSubject": "他",
+  "pronounPossessive": "他的",
+  "possessiveAdjective": "他的",
+  "aromaPrinciple": "纪律",
+  "banter.alive.endTurnPing": "全军，准备！",
+  "banter.dead.endTurnPing": "……",
+  "eventDeathPrevention": "将军仍然站在阵线上。",
+  "goldMonologue": "下一条防线需要军费。",
+  "cardsModifierTitle": "将军牌组",
+  "cardsModifierDescription": "使用将军的牌组。"
+}

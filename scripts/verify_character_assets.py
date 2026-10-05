@@ -1,0 +1,66 @@
+"""Read-only verification of the prototype package against the installed Godot PCK."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+
+
+def verify(pck: Path, project_root: Path) -> dict:
+    source = "\n".join(path.read_text(encoding="utf-8") for folder in ("Characters", "Cards")
+                       for path in (project_root / "src/KingdomGeneral" / folder).rglob("*.cs"))
+    paths = re.findall(r'"res://([^"\n]+)"', source)
+    paths.append("images/atlases/card_atlas.sprites/beta.tres")  # Actual CardModel.MissingPortraitPath.
+    with pck.open("rb") as handle:
+        magic, version = struct.unpack("<II", handle.read(8))
+        if magic != 0x43504447 or version != 3:
+            raise ValueError("This check expects the installed game's Godot PCK v3.")
+        handle.seek(24)
+        file_base, directory = struct.unpack("<QQ", handle.read(16))
+        handle.seek(directory)
+        count = struct.unpack("<I", handle.read(4))[0]
+        entries = {}
+        for _ in range(count):
+            length = struct.unpack("<I", handle.read(4))[0]
+            path = handle.read(length).rstrip(b"\0").decode("utf-8")
+            offset, size = struct.unpack("<QQ", handle.read(16))
+            digest = handle.read(16)
+            flags = struct.unpack("<I", handle.read(4))[0]
+            entries[path] = (file_base + offset, size, digest, flags)
+        for path in paths:
+            if path in entries:
+                continue
+            metadata = next((path + suffix for suffix in (".import", ".remap") if path + suffix in entries), None)
+            if metadata is None:
+                raise ValueError(f"Missing resource: {path}")
+            offset, size, digest, flags = entries[metadata]
+            if flags & 1:
+                raise ValueError(f"Encrypted metadata unsupported: {metadata}")
+            handle.seek(offset)
+            content = handle.read(size)
+            if hashlib.md5(content).digest() != digest:
+                raise ValueError(f"PCK metadata checksum mismatch: {metadata}")
+            targets = re.findall(r'path(?:\.[\w]+)?="res://([^"]+)"', content.decode("utf-8"))
+            if not targets or any(target not in entries for target in targets):
+                raise ValueError(f"Missing imported target: {metadata}")
+
+    package = project_root / "artifacts/KingdomGeneral"
+    if sorted(file.name for file in package.iterdir()) != ["KingdomGeneral.dll", "KingdomGeneral.json"]:
+        raise ValueError("The prototype package must contain only its DLL and manifest.")
+    manifest = json.loads((package / "KingdomGeneral.json").read_text(encoding="utf-8"))
+    if not manifest["has_dll"] or manifest["has_pck"] or manifest["dependencies"][0]["id"] != "BaseLib":
+        raise ValueError("Invalid prototype manifest.")
+    loc = json.loads((project_root / "src/KingdomGeneral/Localization/zhs/characters.json").read_text(encoding="utf-8"))
+    design = (project_root / "docs/将军角色设计总览.md").read_text(encoding="utf-8")
+    section = design[design.index("### 选择角色时的介绍"):design.index("**文案状态**")]
+    if loc["description"] != "\n".join(re.findall(r"^> (.*)$", section, re.M)):
+        raise ValueError("The localization source differs from the current introduction in the design overview.")
+    return {"pck_entries": count, "verified_resource_paths": len(paths), "intro_exact": True, "package_files": 2}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pck", type=Path, default=Path(r"D:\steam\steamapps\common\Slay the Spire 2\SlayTheSpire2.pck"))
+    arguments = parser.parse_args()
+    print(json.dumps(verify(arguments.pck, Path(__file__).resolve().parent.parent), ensure_ascii=False))

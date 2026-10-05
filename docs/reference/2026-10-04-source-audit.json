@@ -1,0 +1,145 @@
+{
+  "inspected_on": "2026-10-04",
+  "supplied_source_root": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta",
+  "supplied_version": "未确定，目录名beta不是版本证据",
+  "installed_release_info": {
+    "commit": "41cef1ea",
+    "version": "v0.111.0",
+    "date": "2026-08-13T17:39:18-07:00",
+    "branch": "v0.111.0",
+    "main_assembly_hash": 222455745
+  },
+  "installed_assembly_sha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9",
+  "comparison_note": "文本匹配用于确认局部一致性；差异可能来自反编译器、手工修复或游戏版本，不能把所有差异归因于版本。CombatManager/CardModel/CardCmd有实际控制流程差异。",
+  "types": [
+    {
+      "type": "MegaCrit.Sts2.Core.Combat.CombatManager",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Combat\\CombatManager.cs",
+      "supplied_sha256": "65033625e84e2294247d04010764c587d5ffb230c0200f076ef7214387e62de0",
+      "installed_dump_file": ".work\\source-readiness\\Combat.CombatManager.cs",
+      "installed_dump_sha256": "e6b545503326d707a3e90e898a59d1a7542a1ec6d830dd72be2702ba9a7c9c0c",
+      "same_text_ignoring_whitespace": false
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Commands.CardCmd",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Commands\\CardCmd.cs",
+      "supplied_sha256": "966998e8aff502070426620019d70a54b91783372c3b29adc60fac6bb66e7f59",
+      "installed_dump_file": ".work\\source-readiness\\Commands.CardCmd.cs",
+      "installed_dump_sha256": "3093407ccdfd02edd798f4938eb333716b7ed74590911ee7e83fb88ccd8f6626",
+      "same_text_ignoring_whitespace": false
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Commands.CardPileCmd",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Commands\\CardPileCmd.cs",
+      "supplied_sha256": "e51e310894ed8589f5726002f2d8ddbb0c79c152f7b2e1d0fc9baf10365e9140",
+      "installed_dump_file": ".work\\source-readiness\\Commands.CardPileCmd.cs",
+      "installed_dump_sha256": "8815a36edd406d9584223da239c8dddd268ef7b63a9ab4e07904e1c01a6042c2",
+      "same_text_ignoring_whitespace": false
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Commands.CreatureCmd",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Commands\\CreatureCmd.cs",
+      "supplied_sha256": "775a9b2e22df4ac0df059aa14d9b0de834515e1b1a1b245b6f52d0697d270230",
+      "installed_dump_file": ".work\\source-readiness\\Commands.CreatureCmd.cs",
+      "installed_dump_sha256": "0c0c13433393f583f8730d4d0bdc82c1296b5bf5dafc5f4b2661196eb1550eac",
+      "same_text_ignoring_whitespace": false
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Commands.PowerCmd",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Commands\\PowerCmd.cs",
+      "supplied_sha256": "9ee742b19c0e000b5016d7638ddb27ad155598be8edd9101d54606d4b8a62680",
+      "installed_dump_file": ".work\\source-readiness\\Commands.PowerCmd.cs",
+      "installed_dump_sha256": "9ee742b19c0e000b5016d7638ddb27ad155598be8edd9101d54606d4b8a62680",
+      "same_text_ignoring_whitespace": true
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Entities.Cards.CardPile",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Entities\\Cards\\CardPile.cs",
+      "supplied_sha256": "40835dabcaa46d00d7c4bcc2f366ba2ec5950d586488ff1bc2088a553838dbb0",
+      "installed_dump_file": ".work\\source-readiness\\Entities.Cards.CardPile.cs",
+      "installed_dump_sha256": "2ee1f0b48418b12dd4f1daa92a202e3847eeddb6c7435587525cbfd48401b79f",
+      "same_text_ignoring_whitespace": false
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Entities.Players.PlayerCombatState",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Entities\\Players\\PlayerCombatState.cs",
+      "supplied_sha256": "e7aa6f8a9561806f6b963a62fd33105f90278f77be8efb269f94647483aa3fa3",
+      "installed_dump_file": ".work\\source-readiness\\Entities.Players.PlayerCombatState.cs",
+      "installed_dump_sha256": "e7aa6f8a9561806f6b963a62fd33105f90278f77be8efb269f94647483aa3fa3",
+      "same_text_ignoring_whitespace": true
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Entities.Powers.PowerInstanceType",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Entities\\Powers\\PowerInstanceType.cs",
+      "supplied_sha256": "f3a3ad0eff122d43a6af0696960d0bebc6e99d1133fe55cd7694c703e68bac07",
+      "installed_dump_file": ".work\\source-readiness\\Entities.Powers.PowerInstanceType.cs",
+      "installed_dump_sha256": "f3a3ad0eff122d43a6af0696960d0bebc6e99d1133fe55cd7694c703e68bac07",
+      "same_text_ignoring_whitespace": true
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Entities.Powers.PowerStackType",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Entities\\Powers\\PowerStackType.cs",
+      "supplied_sha256": "989795c6b3c1cf63de371d329a919421d810fea328e6f006ea184a07146c903d",
+      "installed_dump_file": ".work\\source-readiness\\Entities.Powers.PowerStackType.cs",
+      "installed_dump_sha256": "989795c6b3c1cf63de371d329a919421d810fea328e6f006ea184a07146c903d",
+      "same_text_ignoring_whitespace": true
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.AbstractModel",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Models\\AbstractModel.cs",
+      "supplied_sha256": "f6fe333223caea17999cf331fdcfbe1ed4d11f5e37f92593e5eb27e15949ec47",
+      "installed_dump_file": ".work\\source-readiness\\Models.AbstractModel.cs",
+      "installed_dump_sha256": "f6fe333223caea17999cf331fdcfbe1ed4d11f5e37f92593e5eb27e15949ec47",
+      "same_text_ignoring_whitespace": true
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.CardModel",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Models\\CardModel.cs",
+      "supplied_sha256": "402a404a7e5fb97f461ddff192abe411d2c9f424eb6612a6d06ee3ea1e202a2e",
+      "installed_dump_file": ".work\\source-readiness\\Models.CardModel.cs",
+      "installed_dump_sha256": "b110f6e2b5a4894aa4d32636ce5a23b87115c88d2d22110b656a061f4a04f640",
+      "same_text_ignoring_whitespace": false
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.PowerModel",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Models\\PowerModel.cs",
+      "supplied_sha256": "f6d98de1fda7dfa975ecda15cd462389dffc4b8763f2922c11c694936c157b50",
+      "installed_dump_file": ".work\\source-readiness\\Models.PowerModel.cs",
+      "installed_dump_sha256": "a6d38627280c99b84ef23c7e139062d482fe6e4cb25f931d1681643feac243ac",
+      "same_text_ignoring_whitespace": false
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.Powers.AfterimagePower",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\Models\\Powers\\AfterimagePower.cs",
+      "supplied_sha256": "3be9b90bcf030f9c09c89f6ae4a32db52e3d89479ca5f3d300cc0deadd0b1f1a",
+      "installed_dump_file": ".work\\source-readiness\\Models.Powers.AfterimagePower.cs",
+      "installed_dump_sha256": "a0561ee49d3935ee1215c38a1b7f90a9362f2eb087428282faf76dd546715874",
+      "same_text_ignoring_whitespace": false
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.ValueProps.ValueProp",
+      "supplied_file": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\sts2.beta\\src\\Core\\ValueProps\\ValueProp.cs",
+      "supplied_sha256": "f018a0f4e6add737ab7a6670f1ade8e443e52d05aab8e8d90dda804242167fc5",
+      "installed_dump_file": ".work\\source-readiness\\ValueProps.ValueProp.cs",
+      "installed_dump_sha256": "f018a0f4e6add737ab7a6670f1ade8e443e52d05aab8e8d90dda804242167fc5",
+      "same_text_ignoring_whitespace": true
+    }
+  ],
+  "selected_method_checks": [
+    {
+      "type": "MegaCrit.Sts2.Core.Combat.CombatManager",
+      "method": "private async Task SetupPlayerTurn(",
+      "same_body_ignoring_whitespace": true
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.CardModel",
+      "method": "protected virtual CardLocation GetResultLocationForCardPlay(",
+      "same_body_ignoring_whitespace": true
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.PowerModel",
+      "method": "public void SetAmount(",
+      "same_body_ignoring_whitespace": true
+    }
+  ]
+}

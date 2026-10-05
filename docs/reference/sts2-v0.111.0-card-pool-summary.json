@@ -1,0 +1,737 @@
+{
+  "source": {
+    "game_directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2",
+    "release_info": {
+      "commit": "41cef1ea",
+      "version": "v0.111.0",
+      "date": "2026-08-13T17:39:18-07:00",
+      "branch": "v0.111.0",
+      "main_assembly_hash": 222455745
+    },
+    "steam_build_id": "24724944",
+    "steam_branch": "public-beta",
+    "assembly_sha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9",
+    "method": "ILSpy 9.0.0.7889; GenerateAllCards + card constructors + MultiplayerConstraint; no mods loaded"
+  },
+  "characters": {
+    "Ironclad": {
+      "all_character_pool": {
+        "total": 90,
+        "rarity": {
+          "Rare": 27,
+          "Common": 20,
+          "Uncommon": 38,
+          "Basic": 3,
+          "Ancient": 2
+        },
+        "type": {
+          "Power": 20,
+          "Attack": 39,
+          "Skill": 31
+        },
+        "rarity_by_type": {
+          "Ancient": {
+            "Attack": 1,
+            "Power": 1
+          },
+          "Basic": {
+            "Attack": 2,
+            "Skill": 1
+          },
+          "Common": {
+            "Attack": 13,
+            "Skill": 7
+          },
+          "Rare": {
+            "Power": 10,
+            "Skill": 9,
+            "Attack": 8
+          },
+          "Uncommon": {
+            "Attack": 15,
+            "Skill": 14,
+            "Power": 9
+          }
+        }
+      },
+      "reward_all_modes": {
+        "total": 85,
+        "rarity": {
+          "Rare": 27,
+          "Common": 20,
+          "Uncommon": 38
+        },
+        "type": {
+          "Power": 19,
+          "Attack": 36,
+          "Skill": 30
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 13,
+            "Skill": 7
+          },
+          "Rare": {
+            "Power": 10,
+            "Skill": 9,
+            "Attack": 8
+          },
+          "Uncommon": {
+            "Attack": 15,
+            "Skill": 14,
+            "Power": 9
+          }
+        }
+      },
+      "solo_reward": {
+        "total": 80,
+        "rarity": {
+          "Rare": 25,
+          "Common": 20,
+          "Uncommon": 35
+        },
+        "type": {
+          "Power": 18,
+          "Attack": 34,
+          "Skill": 28
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 13,
+            "Skill": 7
+          },
+          "Rare": {
+            "Power": 9,
+            "Skill": 9,
+            "Attack": 7
+          },
+          "Uncommon": {
+            "Attack": 14,
+            "Skill": 12,
+            "Power": 9
+          }
+        }
+      },
+      "multiplayer_reward": {
+        "total": 85,
+        "rarity": {
+          "Rare": 27,
+          "Common": 20,
+          "Uncommon": 38
+        },
+        "type": {
+          "Power": 19,
+          "Attack": 36,
+          "Skill": 30
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 13,
+            "Skill": 7
+          },
+          "Rare": {
+            "Power": 10,
+            "Skill": 9,
+            "Attack": 8
+          },
+          "Uncommon": {
+            "Attack": 15,
+            "Skill": 14,
+            "Power": 9
+          }
+        }
+      },
+      "multiplayer_only_cards": [
+        "Blaze",
+        "DemonicShield",
+        "Midnight",
+        "Outrage",
+        "Tank"
+      ],
+      "starting_deck": {
+        "copies": 10,
+        "cards": {
+          "StrikeIronclad": 5,
+          "DefendIronclad": 4,
+          "Bash": 1
+        }
+      }
+    },
+    "Silent": {
+      "all_character_pool": {
+        "total": 91,
+        "rarity": {
+          "Rare": 27,
+          "Uncommon": 38,
+          "Common": 20,
+          "Basic": 4,
+          "Ancient": 2
+        },
+        "type": {
+          "Power": 18,
+          "Skill": 46,
+          "Attack": 27
+        },
+        "rarity_by_type": {
+          "Ancient": {
+            "Attack": 1,
+            "Power": 1
+          },
+          "Basic": {
+            "Skill": 2,
+            "Attack": 2
+          },
+          "Common": {
+            "Skill": 11,
+            "Attack": 9
+          },
+          "Rare": {
+            "Power": 10,
+            "Skill": 13,
+            "Attack": 4
+          },
+          "Uncommon": {
+            "Power": 7,
+            "Skill": 20,
+            "Attack": 11
+          }
+        }
+      },
+      "reward_all_modes": {
+        "total": 85,
+        "rarity": {
+          "Rare": 27,
+          "Uncommon": 38,
+          "Common": 20
+        },
+        "type": {
+          "Power": 17,
+          "Skill": 44,
+          "Attack": 24
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Skill": 11,
+            "Attack": 9
+          },
+          "Rare": {
+            "Power": 10,
+            "Skill": 13,
+            "Attack": 4
+          },
+          "Uncommon": {
+            "Power": 7,
+            "Skill": 20,
+            "Attack": 11
+          }
+        }
+      },
+      "solo_reward": {
+        "total": 80,
+        "rarity": {
+          "Rare": 25,
+          "Uncommon": 35,
+          "Common": 20
+        },
+        "type": {
+          "Power": 16,
+          "Skill": 40,
+          "Attack": 24
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Skill": 11,
+            "Attack": 9
+          },
+          "Rare": {
+            "Power": 9,
+            "Skill": 12,
+            "Attack": 4
+          },
+          "Uncommon": {
+            "Power": 7,
+            "Skill": 17,
+            "Attack": 11
+          }
+        }
+      },
+      "multiplayer_reward": {
+        "total": 85,
+        "rarity": {
+          "Rare": 27,
+          "Uncommon": 38,
+          "Common": 20
+        },
+        "type": {
+          "Power": 17,
+          "Skill": 44,
+          "Attack": 24
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Skill": 11,
+            "Attack": 9
+          },
+          "Rare": {
+            "Power": 10,
+            "Skill": 13,
+            "Attack": 4
+          },
+          "Uncommon": {
+            "Power": 7,
+            "Skill": 20,
+            "Attack": 11
+          }
+        }
+      },
+      "multiplayer_only_cards": [
+        "BladeSymphony",
+        "Concoct",
+        "Fade",
+        "Flanking",
+        "Sneaky"
+      ],
+      "starting_deck": {
+        "copies": 12,
+        "cards": {
+          "StrikeSilent": 5,
+          "DefendSilent": 5,
+          "Neutralize": 1,
+          "Survivor": 1
+        }
+      }
+    },
+    "Defect": {
+      "all_character_pool": {
+        "total": 91,
+        "rarity": {
+          "Rare": 27,
+          "Common": 20,
+          "Ancient": 2,
+          "Uncommon": 38,
+          "Basic": 4
+        },
+        "type": {
+          "Attack": 29,
+          "Power": 21,
+          "Skill": 41
+        },
+        "rarity_by_type": {
+          "Ancient": {
+            "Power": 1,
+            "Skill": 1
+          },
+          "Basic": {
+            "Skill": 3,
+            "Attack": 1
+          },
+          "Common": {
+            "Attack": 12,
+            "Skill": 8
+          },
+          "Rare": {
+            "Attack": 8,
+            "Power": 10,
+            "Skill": 9
+          },
+          "Uncommon": {
+            "Skill": 20,
+            "Power": 10,
+            "Attack": 8
+          }
+        }
+      },
+      "reward_all_modes": {
+        "total": 85,
+        "rarity": {
+          "Rare": 27,
+          "Common": 20,
+          "Uncommon": 38
+        },
+        "type": {
+          "Attack": 28,
+          "Skill": 37,
+          "Power": 20
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 12,
+            "Skill": 8
+          },
+          "Rare": {
+            "Attack": 8,
+            "Power": 10,
+            "Skill": 9
+          },
+          "Uncommon": {
+            "Skill": 20,
+            "Power": 10,
+            "Attack": 8
+          }
+        }
+      },
+      "solo_reward": {
+        "total": 80,
+        "rarity": {
+          "Rare": 25,
+          "Common": 20,
+          "Uncommon": 35
+        },
+        "type": {
+          "Attack": 28,
+          "Skill": 33,
+          "Power": 19
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 12,
+            "Skill": 8
+          },
+          "Rare": {
+            "Attack": 8,
+            "Power": 9,
+            "Skill": 8
+          },
+          "Uncommon": {
+            "Skill": 17,
+            "Power": 10,
+            "Attack": 8
+          }
+        }
+      },
+      "multiplayer_reward": {
+        "total": 85,
+        "rarity": {
+          "Rare": 27,
+          "Common": 20,
+          "Uncommon": 38
+        },
+        "type": {
+          "Attack": 28,
+          "Skill": 37,
+          "Power": 20
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 12,
+            "Skill": 8
+          },
+          "Rare": {
+            "Attack": 8,
+            "Power": 10,
+            "Skill": 9
+          },
+          "Uncommon": {
+            "Skill": 20,
+            "Power": 10,
+            "Attack": 8
+          }
+        }
+      },
+      "multiplayer_only_cards": [
+        "EnergySurge",
+        "Hibernate",
+        "Ignition",
+        "ImitationLearning",
+        "OneForAll"
+      ],
+      "starting_deck": {
+        "copies": 10,
+        "cards": {
+          "StrikeDefect": 4,
+          "DefendDefect": 4,
+          "Zap": 1,
+          "Dualcast": 1
+        }
+      }
+    },
+    "Necrobinder": {
+      "all_character_pool": {
+        "total": 91,
+        "rarity": {
+          "Common": 20,
+          "Rare": 27,
+          "Basic": 4,
+          "Uncommon": 38,
+          "Ancient": 2
+        },
+        "type": {
+          "Skill": 36,
+          "Attack": 35,
+          "Power": 20
+        },
+        "rarity_by_type": {
+          "Ancient": {
+            "Power": 1,
+            "Attack": 1
+          },
+          "Basic": {
+            "Skill": 2,
+            "Attack": 2
+          },
+          "Common": {
+            "Skill": 8,
+            "Attack": 12
+          },
+          "Rare": {
+            "Attack": 8,
+            "Power": 9,
+            "Skill": 10
+          },
+          "Uncommon": {
+            "Attack": 12,
+            "Skill": 16,
+            "Power": 10
+          }
+        }
+      },
+      "reward_all_modes": {
+        "total": 85,
+        "rarity": {
+          "Common": 20,
+          "Rare": 27,
+          "Uncommon": 38
+        },
+        "type": {
+          "Skill": 34,
+          "Attack": 32,
+          "Power": 19
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Skill": 8,
+            "Attack": 12
+          },
+          "Rare": {
+            "Attack": 8,
+            "Power": 9,
+            "Skill": 10
+          },
+          "Uncommon": {
+            "Attack": 12,
+            "Skill": 16,
+            "Power": 10
+          }
+        }
+      },
+      "solo_reward": {
+        "total": 80,
+        "rarity": {
+          "Common": 20,
+          "Rare": 25,
+          "Uncommon": 35
+        },
+        "type": {
+          "Skill": 31,
+          "Attack": 32,
+          "Power": 17
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Skill": 8,
+            "Attack": 12
+          },
+          "Rare": {
+            "Attack": 8,
+            "Power": 8,
+            "Skill": 9
+          },
+          "Uncommon": {
+            "Attack": 12,
+            "Skill": 14,
+            "Power": 9
+          }
+        }
+      },
+      "multiplayer_reward": {
+        "total": 85,
+        "rarity": {
+          "Common": 20,
+          "Rare": 27,
+          "Uncommon": 38
+        },
+        "type": {
+          "Skill": 34,
+          "Attack": 32,
+          "Power": 19
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Skill": 8,
+            "Attack": 12
+          },
+          "Rare": {
+            "Attack": 8,
+            "Power": 9,
+            "Skill": 10
+          },
+          "Uncommon": {
+            "Attack": 12,
+            "Skill": 16,
+            "Power": 10
+          }
+        }
+      },
+      "multiplayer_only_cards": [
+        "Cacophony",
+        "GlimpseBeyond",
+        "LegionOfBone",
+        "Soulbound",
+        "Underworld"
+      ],
+      "starting_deck": {
+        "copies": 10,
+        "cards": {
+          "StrikeNecrobinder": 4,
+          "DefendNecrobinder": 4,
+          "Bodyguard": 1,
+          "Unleash": 1
+        }
+      }
+    },
+    "Regent": {
+      "all_character_pool": {
+        "total": 91,
+        "rarity": {
+          "Uncommon": 38,
+          "Rare": 27,
+          "Common": 20,
+          "Basic": 4,
+          "Ancient": 2
+        },
+        "type": {
+          "Skill": 40,
+          "Power": 19,
+          "Attack": 32
+        },
+        "rarity_by_type": {
+          "Ancient": {
+            "Attack": 1,
+            "Power": 1
+          },
+          "Basic": {
+            "Skill": 2,
+            "Attack": 2
+          },
+          "Common": {
+            "Attack": 9,
+            "Skill": 11
+          },
+          "Rare": {
+            "Power": 10,
+            "Attack": 9,
+            "Skill": 8
+          },
+          "Uncommon": {
+            "Skill": 19,
+            "Power": 8,
+            "Attack": 11
+          }
+        }
+      },
+      "reward_all_modes": {
+        "total": 85,
+        "rarity": {
+          "Uncommon": 38,
+          "Rare": 27,
+          "Common": 20
+        },
+        "type": {
+          "Skill": 38,
+          "Power": 18,
+          "Attack": 29
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 9,
+            "Skill": 11
+          },
+          "Rare": {
+            "Power": 10,
+            "Attack": 9,
+            "Skill": 8
+          },
+          "Uncommon": {
+            "Skill": 19,
+            "Power": 8,
+            "Attack": 11
+          }
+        }
+      },
+      "solo_reward": {
+        "total": 80,
+        "rarity": {
+          "Uncommon": 35,
+          "Rare": 25,
+          "Common": 20
+        },
+        "type": {
+          "Skill": 34,
+          "Power": 17,
+          "Attack": 29
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 9,
+            "Skill": 11
+          },
+          "Rare": {
+            "Power": 9,
+            "Attack": 9,
+            "Skill": 7
+          },
+          "Uncommon": {
+            "Skill": 16,
+            "Power": 8,
+            "Attack": 11
+          }
+        }
+      },
+      "multiplayer_reward": {
+        "total": 85,
+        "rarity": {
+          "Uncommon": 38,
+          "Rare": 27,
+          "Common": 20
+        },
+        "type": {
+          "Skill": 38,
+          "Power": 18,
+          "Attack": 29
+        },
+        "rarity_by_type": {
+          "Common": {
+            "Attack": 9,
+            "Skill": 11
+          },
+          "Rare": {
+            "Power": 10,
+            "Attack": 9,
+            "Skill": 8
+          },
+          "Uncommon": {
+            "Skill": 19,
+            "Power": 8,
+            "Attack": 11
+          }
+        }
+      },
+      "multiplayer_only_cards": [
+        "Constellation",
+        "HammerTime",
+        "Largesse",
+        "Plot",
+        "Tutor"
+      ],
+      "starting_deck": {
+        "copies": 10,
+        "cards": {
+          "StrikeRegent": 4,
+          "DefendRegent": 4,
+          "FallingStar": 1,
+          "Venerate": 1
+        }
+      }
+    }
+  }
+}

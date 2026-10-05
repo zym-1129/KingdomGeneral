@@ -1,0 +1,92 @@
+﻿id,name,pool,rarity,type,cost,upgraded_cost,target,keywords,cooldown,base_effect,upgraded_effect,design_role,origin,status,reference_slot
+GENERAL_STRIKE,打击,Basic,Basic,Attack,1,1,一个敌人,,,造成6伤害。,造成9伤害。,基础攻击,尖塔通用基础牌,初版设计建议；未平衡验证,StrikeDefect
+GENERAL_DEFEND,防御,Basic,Basic,Skill,1,1,自己,,,获得5格挡。,获得8格挡。,基础防守,尖塔通用基础牌,初版设计建议；未平衡验证,DefendDefect
+GENERAL_ESTABLISH_LINE,建设阵地,Basic,Basic,Skill,1,1,自己,防御塔,,选择一个塔系，建造或升级其基础塔。,同样建设，并获得4格挡。,四个塔系的起始建设入口,王国保卫战通用建设主题,初版设计建议；未平衡验证,Dualcast
+GENERAL_GERALD,杰拉尔德爵士,Basic,Basic,Skill,1,1,自己,英雄,,获得6格挡。切换为英雄：杰拉尔德爵士；驻场时，每回合首次打出防御塔牌，获得2格挡。,即时格挡增加至9；英雄效果不变。,起始英雄与守备建设,KR1：Gerald Lightseeker；沿用用户称呼,初版设计建议；未平衡验证,Zap
+GENERAL_SWORD_THRUST,军刀突击,Solo,Common,Attack,1,1,一个敌人,,,造成9伤害。,造成12伤害。,早期可靠输出,原创军令,初版设计建议；未平衡验证,Uproar
+GENERAL_ARROW_VOLLEY,箭矢齐射,Solo,Common,Attack,1,1,一个敌人,,,造成7伤害。若已有箭塔，抽1张牌。,伤害增加至10。,箭塔与轮转,箭塔主题改编,初版设计建议；未平衡验证,ColdSnap
+GENERAL_SHIELD_BASH,盾击,Solo,Common,Attack,1,1,一个敌人,,,造成6伤害，获得4格挡。,造成9伤害，获得6格挡。,攻防兼顾,军队主题改编,初版设计建议；未平衡验证,SweepingBeam
+GENERAL_FOCUS_FIRE,集火号令,Solo,Common,Attack,1,1,一个敌人,,,造成8伤害，施加1易伤。,伤害增加至11。,集中处理目标,玩家集火战术,初版设计建议；未平衡验证,FocusedStrike
+GENERAL_ANTI_CAVALRY,反骑兵阵,Solo,Common,Attack,1,1,一个敌人,,,造成11伤害。若该敌人计划攻击，额外造成3伤害。,基础伤害增加至15，额外伤害仍为3。,读取意图的输出,原创军令,初版设计建议；未平衡验证,Claw
+GENERAL_AIR_FIRST,先打飞的！,Solo,Common,Attack,0,0,一个敌人,,,造成4伤害。若该敌人计划攻击，施加1虚弱。,伤害增加至6。,零费控制与战术梗,系列对空优先的玩家战术；不新增飞行属性,初版设计建议；未平衡验证,BallLightning
+GENERAL_FOREST_AMBUSH,森林伏击,Solo,Common,Attack,1,1,一个敌人,,,造成7伤害，每个已建塔位额外造成2伤害。,基础伤害增加至10。,宽阵地收益,森林战场主题,初版设计建议；未平衡验证,GoForTheEyes
+GENERAL_CLEAR_STRAGGLERS,清理杂兵,Solo,Common,Attack,1,1,所有敌人,,,对所有敌人造成6伤害。,伤害增加至9。,早期群体输出,原创军令,初版设计建议；未平衡验证,CompileDriver
+GENERAL_ALLERIA,艾莉瑞雅,Solo,Common,Attack,1,1,一个敌人,英雄,,造成8伤害。切换为英雄：艾莉瑞雅；驻场时，每回合首次打出攻击牌后，对该牌目标额外造成3伤害。,即时伤害增加至11；英雄效果不变。,集火英雄,KR1：Alleria Swiftwind；中文工作译名,初版设计建议；未平衡验证,Barrage
+GENERAL_ALRIC,阿尔里奇,Solo,Common,Attack,1,1,一个敌人,英雄,,造成9伤害。切换为英雄：阿尔里奇；驻场时，每回合首次打出技能牌后，获得3格挡。,即时伤害增加至12；英雄效果不变。,前线守备英雄,KR2：Alric；中文工作译名,初版设计建议；未平衡验证,BeamCell
+GENERAL_RAIN_OF_FIRE,火雨,Solo,Common,Attack,2,2,所有敌人,法术/冷却2,2,对所有敌人造成18伤害。,伤害增加至24；冷却不变。,群体爆发法术,KR1—2：Rain of Fire 主题；保留前轮测试数值,初版设计建议；未平衡验证,MomentumStrike
+GENERAL_LIGHTNING_BOLT,闪电术,Solo,Common,Attack,1,1,一个敌人,法术/冷却1,1,造成11伤害。,伤害增加至15；冷却不变。,短冷却单体法术,雷电主题原创改编,初版设计建议；未平衡验证,GunkUp
+GENERAL_BUILD_ARCHERS,修筑箭塔,Solo,Common,Skill,1,1,自己,防御塔,,建造或升级箭塔，获得3格挡。,即时格挡增加至6。,箭塔建设与重复打出收益,四类基础塔之一,初版设计建议；未平衡验证,BoostAway
+GENERAL_BUILD_BARRACKS,征召步兵,Solo,Common,Skill,1,1,自己,防御塔,,建造或升级兵营，获得4格挡。,即时格挡增加至7。,兵营建设,四类基础塔之一,初版设计建议；未平衡验证,Coolheaded
+GENERAL_BUILD_MAGES,设立法师塔,Solo,Common,Skill,1,1,自己,防御塔,,建造或升级法师塔，抽1张牌。,抽牌增加至2。,法师塔建设与轮转,四类基础塔之一,初版设计建议；未平衡验证,Hologram
+GENERAL_BUILD_ARTILLERY,架设炮塔,Solo,Common,Skill,1,1,自己,防御塔,,建造或升级炮塔，获得3格挡。,即时格挡增加至6。,炮塔建设,四类基础塔之一,初版设计建议；未平衡验证,ChargeBattery
+GENERAL_FIELD_SUPPLIES,战地补给,Solo,Common,Skill,1,1,自己,,,抽2张牌。,抽3张牌。,基本轮转,原创军令,初版设计建议；未平衡验证,Hotfix
+GENERAL_HOLD_THE_LINE,守住防线,Solo,Common,Skill,1,1,自己,,,获得8格挡。若已有兵营，额外获得3格挡。,基础格挡增加至11。,稳定防守,守线主题,初版设计建议；未平衡验证,Leap
+GENERAL_REINFORCEMENTS,呼叫援军,Solo,Common,Skill,1,1,自己,法术/冷却1,1,获得12格挡。,获得16格挡；冷却不变。,短冷却救场,KR1—5 援军主题；保留前轮基础数值,初版设计建议；未平衡验证,Turbo
+GENERAL_RALLY,整队,Solo,Common,Skill,1,1,自己,,,获得5格挡。若有当前英雄，抽1张牌。,基础格挡增加至8。,英雄与轮转,原创军令,初版设计建议；未平衡验证,LightningRod
+GENERAL_ERIDAN,艾瑞丹,Solo,Uncommon,Attack,1,1,一个敌人,英雄,,造成6伤害两次。切换为英雄：艾瑞丹；驻场时，箭塔行动伤害增加3。,即时伤害变为8两次；英雄效果不变。,箭塔英雄,KR3：Eridan；中文工作译名,初版设计建议；未平衡验证,RocketPunch
+GENERAL_ASRA,阿斯拉,Solo,Uncommon,Attack,1,1,一个敌人,英雄,,造成10伤害，施加3中毒。切换为英雄：阿斯拉；驻场时，每回合首次打出攻击牌后，对该牌目标施加2中毒。,即时伤害增加至14，即时中毒增加至4；英雄效果不变。,持续伤害英雄,KR4：Asra；中文工作译名与代次需本地再核对,初版设计建议；未平衡验证,Null
+GENERAL_MIRAGE,幻影,Solo,Uncommon,Attack,1,1,一个敌人,英雄,,造成13伤害。切换为英雄：幻影；驻场时，每回合首次攻击有易伤的敌人后，抽1张牌。,即时伤害增加至17；英雄效果不变。,弱点利用与轮转,KR2：Mirage,初版设计建议；未平衡验证,Sunder
+GENERAL_REPEATING_CROSSBOW,连弩射击,Solo,Uncommon,Attack,1,1,一个敌人,,,造成3伤害四次。本回合箭塔行动伤害增加2。,每次伤害增加至4。,多段输出与箭塔,箭塔技能主题改编,初版设计建议；未平衡验证,Synthesis
+GENERAL_ARTILLERY_COVER,炮火覆盖,Solo,Uncommon,Attack,2,2,所有敌人,,,对所有敌人造成12伤害。若已有炮塔，额外造成4伤害。,基础伤害增加至16。,炮塔与群体处理,炮兵主题,初版设计建议；未平衡验证,Ftl
+GENERAL_BRAVE_CHARGE,英勇冲锋,Solo,Uncommon,Attack,1,1,一个敌人,,,造成14伤害。自己获得1易伤。,伤害增加至18。,有风险的高效输出,原创军令,初版设计建议；未平衡验证,Refract
+GENERAL_ICE_LANCE,冰枪术,Solo,Uncommon,Attack,1,1,一个敌人,法术/冷却2,2,造成14伤害，施加1虚弱。,伤害增加至18；冷却不变。,单体控制法术,冰霜主题原创改编,初版设计建议；未平衡验证,Scrape
+GENERAL_SOUL_IMPACT,灵魂冲击,Solo,Uncommon,Attack,2,2,所有敌人,法术/冷却2,2,对所有敌人造成10伤害并施加3中毒。,伤害增加至14，中毒增加至5；冷却不变。,群体持续伤害法术,KR4 灵魂法术主题；效果为原创改编,初版设计建议；未平衡验证,TeslaCoil
+GENERAL_ELORA,伊罗拉,Solo,Uncommon,Skill,1,1,自己,英雄,,获得8格挡。切换为英雄：伊罗拉；驻场时，每回合首次施放法术后，对所有敌人施加1虚弱。,即时格挡增加至11；英雄效果不变。,控制型法术英雄,KR1：Elora Wintersong；中文工作译名,初版设计建议；未平衡验证,Chill
+GENERAL_MAGNUS,马格努斯,Solo,Uncommon,Skill,1,1,自己,英雄,,抽2张牌。切换为英雄：马格努斯；驻场时，每回合首次施放法术后，对随机敌人造成5伤害。,即时抽牌增加至3；英雄效果不变。,法术输出英雄,KR1：Magnus Spellbane；中文工作译名与代次需本地再核对,初版设计建议；未平衡验证,Glasswork
+GENERAL_BRUXA,布鲁莎,Solo,Uncommon,Skill,1,1,所有敌人,英雄,,对所有敌人施加1虚弱。切换为英雄：布鲁莎；驻场时，每回合首次击败敌人，获得1能量。,即时虚弱增加至2；英雄效果不变。,击杀接续英雄,KR2：Bruxa；中文工作译名与代次需本地再核对,初版设计建议；未平衡验证,Chaos
+GENERAL_EMERGENCY_BUILD,紧急施工,Solo,Uncommon,Skill,1,1,自己,防御塔,,选择一座已有I或II级基础塔，升一级。获得8格挡。,即时格挡增加至12。,定向升级与救场,建设主题,初版设计建议；未平衡验证,Compact
+GENERAL_ROTATE_GUARDS,轮换岗哨,Solo,Uncommon,Skill,0,0,自己,消耗,,从弃牌堆选择最多2张牌，按指定顺序放到抽牌堆顶。,可选择最多3张。,规划抽牌,兵营调遣主题,初版设计建议；未平衡验证,Scavenge
+GENERAL_SCOUT_REPORT,侦察报告,Solo,Uncommon,Skill,1,1,自己,,,抽3张牌。,抽4张牌。,高效轮转,侦察主题,初版设计建议；未平衡验证,Skim
+GENERAL_SUPPLY_LINE,补给线,Solo,Uncommon,Skill,1,1,自己,,,获得6格挡。下一个自己回合开始获得2能量。,下回合能量增加至3。,为建设与爆发准备能量,原创军令,初版设计建议；未平衡验证,Tempest
+GENERAL_TACTICAL_RETREAT,战术撤退,Solo,Uncommon,Skill,1,1,自己,,,获得10格挡，抽1张牌，再弃1张牌。,格挡增加至14。,防守与手牌整理,部队撤退主题,初版设计建议；未平衡验证,WhiteNoise
+GENERAL_FOCUSED_MEDITATION,集中冥想,Solo,Uncommon,Skill,1,1,自己,,,选择一张正在冷却的法术，剩余冷却减少1，最低为1。抽1张牌。,冷却减少量增加至2。,定向冷却支援,法师主题原创辅助,初版设计建议；未平衡验证,Darkness
+GENERAL_QUICK_CAST,快速施法,Solo,Uncommon,Skill,0,0,自己,消耗,,本回合下一张法术的能量费用减少1，最低为0。,费用减少量增加至2。,法术爆发准备,原创辅助,初版设计建议；未平衡验证,Overclock
+GENERAL_RUNE_SHIELD,符文护盾,Solo,Uncommon,Skill,1,1,自己,法术/冷却2,2,获得9格挡，抽1张牌。,格挡增加至12；冷却不变。,法术防守与轮转,原创法术,初版设计建议；未平衡验证,ShadowShield
+GENERAL_FROZEN_FRONT,冰封战线,Solo,Uncommon,Skill,1,1,所有敌人,法术/冷却2,2,对所有敌人施加1虚弱，获得4格挡。,虚弱增加至2，格挡增加至6；冷却不变。,群体控制法术,冰霜主题原创改编,初版设计建议；未平衡验证,DoubleEnergy
+GENERAL_HOLY_AEGIS,圣光庇护,Solo,Uncommon,Skill,2,2,自己,法术/冷却2,2,获得18格挡。,获得24格挡；冷却不变。,大额防守法术,圣光主题原创改编,初版设计建议；未平衡验证,Glacier
+GENERAL_STOP_CLICKING_SHEEP,别再点羊了,Solo,Uncommon,Skill,0,0,自己,消耗,,失去2生命，抽3张牌。,抽4张牌。,有代价的轮转与彩蛋梗,KR1 点羊彩蛋；出处需在原作成就中核对,初版设计建议；未平衡验证,Synchronize
+GENERAL_ANOTHER_WAVE,再来一波！,Solo,Uncommon,Skill,1,0,所有敌人,消耗,,获得2能量，抽2张牌。所有敌人获得1力量。,费用降至0；敌人力量代价保留。,冒险推进与波次梗,提前迎战的玩家战术主题,初版设计建议；未平衡验证,BootSequence
+GENERAL_GARRISON,留守阵地,Solo,Uncommon,Skill,1,1,自己,保留,,获得9格挡。,获得12格挡。,可留到关键回合的防守,驻防主题,初版设计建议；未平衡验证,FightThrough
+GENERAL_HERO_ROTATION,英雄轮换,Solo,Uncommon,Skill,0,0,自己,消耗,,将弃牌堆一张英雄牌放入手牌，抽1张牌。,抽牌增加至2。,切换英雄的手牌准备,原创军令,初版设计建议；未平衡验证,Fusion
+GENERAL_RANGERS_HIDEOUT,游侠藏身处,Solo,Uncommon,Power,2,1,自己,防御塔/IV级箭塔,,升级你的箭塔1级。将箭塔等级上限提高到IV（以不可叠加Power实现）。选择游侠藏身处分支；当箭塔达到IV时，Buff变为：每回合首次打出非塔攻击牌后，对其目标造成9伤害并施加1虚弱。,费用降至1；上限解锁、一级升级与IV效果不变。,箭塔上限解锁与控制专精,KR1：Rangers Hideout；中文工作译名,初版设计建议；未平衡验证,Loop
+GENERAL_HOLY_ORDER,神圣骑士团,Solo,Uncommon,Power,2,1,自己,防御塔/IV级兵营,,升级你的兵营1级。将兵营等级上限提高到IV（以不可叠加Power实现）。选择神圣骑士团分支；当兵营达到IV时，Buff变为：每回合首次打出非塔技能牌后，获得10格挡。,费用降至1；上限解锁、一级升级与IV效果不变。,兵营上限解锁与守备专精,KR1：Holy Order / Paladins；中文工作译名,初版设计建议；未平衡验证,Feral
+GENERAL_SORCERER_MAGE,巫术法师,Solo,Uncommon,Power,2,1,自己,防御塔/IV级法师塔,,升级你的法师塔1级。将法师塔等级上限提高到IV（以不可叠加Power实现）。选择巫术法师分支；当法师塔达到IV时，Buff变为：每回合首次施放非塔法术后，对随机敌人造成9伤害并施加1虚弱。,费用降至1；上限解锁、一级升级与IV效果不变。,法师塔上限解锁与控制专精,KR1：Sorcerer Mage；中文工作译名,初版设计建议；未平衡验证,Subroutine
+GENERAL_TESLA_X104,特斯拉X104,Solo,Uncommon,Power,3,2,自己,防御塔/IV级炮塔,,升级你的炮塔1级。将炮塔等级上限提高到IV（以不可叠加Power实现）。选择特斯拉X104分支；当炮塔达到IV时，Buff变为：每回合第3张非塔牌打出后，对所有敌人造成8伤害并获得5格挡。,费用降至2；上限解锁、一级升级与IV效果不变。,炮塔上限解锁与攻防专精,KR1：Tesla x104,初版设计建议；未平衡验证,Thunder
+GENERAL_ENGINEER_DRILLS,工兵训练,Solo,Uncommon,Power,2,1,自己,,,每个自己回合首次打出防御塔牌后，获得5格挡。,费用降至1。,建设守备能力,原创能力,初版设计建议；未平衡验证,Capacitor
+GENERAL_QUIVER_SUPPLIES,箭袋补给,Solo,Uncommon,Power,1,0,自己,,,箭塔行动伤害增加2。,费用降至0。,箭塔强化能力,原创能力,初版设计建议；未平衡验证,Iteration
+GENERAL_SHIELDWALL_DRILLS,盾墙纪律,Solo,Uncommon,Power,1,0,自己,,,兵营行动提供的格挡增加3。,费用降至0。,兵营强化能力,原创能力,初版设计建议；未平衡验证,Storm
+GENERAL_RUNE_RESONANCE,符文共鸣,Solo,Uncommon,Power,1,0,自己,,,每个自己回合首次施放法术后，抽1张牌。,费用降至0。,法术轮转能力,原创能力,初版设计建议；未平衡验证,Smokestack
+GENERAL_ARTILLERY_SPOTTER,炮兵观察员,Solo,Uncommon,Power,1,0,自己,,,每个自己回合炮塔首次行动后，对所有敌人施加1虚弱。,费用降至0。,炮塔控制能力,原创能力,初版设计建议；未平衡验证,BulkUp
+GENERAL_LEGION_DISCIPLINE,军团纪律,Solo,Uncommon,Power,1,0,自己,,,自己回合结束时，若本回合打出过攻击牌和技能牌，获得5格挡。,费用降至0。,混合出牌的守备能力,原创能力,初版设计建议；未平衡验证,Hailstorm
+GENERAL_THUNDER_STRIKE,雷霆打击,Solo,Rare,Attack,2,2,一个敌人,法术/冷却2,2,造成24伤害，施加1虚弱。,伤害增加至32；冷却不变。,单体爆发与控制,雷电主题原创改编；保留前轮基础数值,初版设计建议；未平衡验证,Shatter
+GENERAL_EISKALT,艾斯库特,Solo,Rare,Attack,3,3,所有敌人,英雄,,对所有敌人造成16伤害。切换为英雄：艾斯库特；驻场时，每回合首次施放法术后，获得8格挡。,即时群体伤害增加至22；英雄效果不变。,防守型法术英雄,KR4：Eiskalt；中文工作译名与代次需本地再核对,初版设计建议；未平衡验证,FlakCannon
+GENERAL_BONEHART,骨龙,Solo,Rare,Attack,3,3,所有敌人,英雄,,对所有敌人造成20伤害。切换为英雄：骨龙；驻场时，每回合首次击败敌人，抽1张牌。,即时群体伤害增加至28；英雄效果不变。,群体击杀接续英雄,KR2：Bonehart,初版设计建议；未平衡验证,AdaptiveStrike
+GENERAL_HELLFIRE_PILLAR,地狱火柱,Solo,Rare,Attack,3,3,所有敌人,法术/冷却3,3,对所有敌人造成32伤害。,伤害增加至42；冷却不变。,高费长冷却群体法术,原创法术,初版设计建议；未平衡验证,IceLance
+GENERAL_DRAGON_BREATH,龙炎吐息,Solo,Rare,Attack,2,2,一个敌人,法术/冷却2,2,造成15伤害两次。,每次伤害增加至20；冷却不变。,多段爆发法术,龙族主题原创改编,初版设计建议；未平衡验证,AllForOne
+GENERAL_FINISHING_FIRE,终结火力,Solo,Rare,Attack,2,2,一个敌人,,,造成10伤害，每个已建塔位额外造成5伤害。,基础伤害增加至14。,宽阵地的单体收束,原创军令,初版设计建议；未平衡验证,HelixDrill
+GENERAL_RAIN_OF_ARROWS,万箭穿心,Solo,Rare,Attack,2,2,一个敌人,,,造成8伤害三次。若箭塔为IV级，改为四次。,每次伤害增加至11。,箭塔专精的收束,射手技能主题改编,初版设计建议；未平衡验证,MeteorStrike
+GENERAL_FOUR_FRONT_ASSAULT,四线合围,Solo,Rare,Attack,3,3,所有敌人,,,对所有敌人造成8伤害，重复次数等于已建塔位数量，至少一次。,每次伤害增加至11。,四塔阵地的群体收束,原创军令,初版设计建议；未平衡验证,Hyperbeam
+GENERAL_RAELYN,雷琳,Solo,Rare,Skill,2,2,自己,英雄,,获得18格挡。切换为英雄：雷琳；驻场时，每回合首次失去生命后，对随机敌人造成8伤害。,即时格挡增加至24；英雄效果不变。,承压反击英雄,KR5：Raelyn；中文工作译名,初版设计建议；未平衡验证,Rainbow
+GENERAL_NYRU,尼鲁,Solo,Rare,Skill,2,2,自己,英雄,,获得12格挡，抽1张牌。切换为英雄：尼鲁；驻场时，每回合首次施放法术后，选择一张冷却中的法术，剩余冷却减少1，最低为1。,即时抽牌增加至2；英雄效果不变。,冷却支援英雄,KR5：Nyru；中文工作译名,初版设计建议；未平衡验证,MultiCast
+GENERAL_FOR_THE_KINGDOM,为了王国！,Solo,Rare,Skill,2,2,自己,消耗,,抽2张牌。本回合塔行动造成的伤害及提供的格挡增加6。,塔行动加成增加至9。,三核混合构筑的爆发军令,号召主题原创梗卡；非官方台词引用,初版设计建议；未平衡验证,Modded
+GENERAL_WE_CAN_HOLD,这次一定能守住！,Solo,Rare,Skill,2,2,自己,消耗,,获得18格挡。若当前生命不高于最大生命的一半，格挡翻倍。,基础格挡增加至24。,濒危守备与玩家梗,原创梗卡,初版设计建议；未平衡验证,Voltaic
+GENERAL_EMERGENCY_MOBILIZATION,紧急总动员,Solo,Rare,Skill,1,0,自己,消耗,,从抽牌堆选择至多一张英雄、一张防御塔、一张法术牌放入手牌；所选牌互不重复。,费用降至0。,寻找缺失组件,原创军令,初版设计建议；未平衡验证,GeneticAlgorithm
+GENERAL_TIME_DISPATCH,时空调度,Solo,Rare,Skill,1,1,自己,消耗,,选择最多两张正在冷却的法术，剩余冷却各减少2，最低为1。抽2张牌。,抽牌增加至3。,安排下一轮法术,原创辅助,初版设计建议；未平衡验证,Supercritical
+GENERAL_REBUILD_LINE,阵地重整,Solo,Rare,Skill,2,2,自己,防御塔,,选择最多两座已有I或II级基础塔，各升一级。获得12格挡。,即时格挡增加至16。,集中建设与大额守备,原创军令,初版设计建议；未平衡验证,Reboot
+GENERAL_ROYAL_RESERVES,王国秘库,Solo,Rare,Skill,0,0,自己,消耗,,抽2张牌。本回合每张法术首次施放的能量费用减少1，最低为0。,抽牌增加至3。,法术爆发回合的准备,原创辅助；不改变冷却与金币,初版设计建议；未平衡验证,SignalBoost
+GENERAL_MUSKETEER_GARRISON,火枪手要塞,Solo,Rare,Power,2,1,自己,防御塔/IV级箭塔,,升级你的箭塔1级。将箭塔等级上限提高到IV（以不可叠加Power实现）。选择火枪手要塞分支；当箭塔达到IV时，Buff变为：每回合首次打出非塔攻击牌后，对其目标造成12伤害；若这一追加伤害击败目标，抽1张牌。,费用降至1；上限解锁、一级升级与IV效果不变。,箭塔上限解锁与单体收束专精,KR1：Musketeer Garrison；中文工作译名,初版设计建议；未平衡验证,EchoForm
+GENERAL_BARBARIAN_HALL,野蛮人大厅,Solo,Rare,Power,2,1,自己,防御塔/IV级兵营,,升级你的兵营1级。将兵营等级上限提高到IV（以不可叠加Power实现）。选择野蛮人大厅分支；当兵营达到IV时，Buff变为：每回合首次打出非塔技能牌后，获得8格挡，并对随机敌人造成6伤害。,费用降至1；上限解锁、一级升级与IV效果不变。,兵营上限解锁与反击专精,KR1：Barbarian Hall；中文工作译名,初版设计建议；未平衡验证,ConsumingShadow
+GENERAL_ARCANE_WIZARD,奥术法师,Solo,Rare,Power,2,1,自己,防御塔/IV级法师塔,,升级你的法师塔1级。将法师塔等级上限提高到IV（以不可叠加Power实现）。选择奥术法师分支；当法师塔达到IV时，Buff变为：每回合首次施放非塔法术后，对随机敌人造成12伤害，并对该目标施加1易伤。,费用降至1；上限解锁、一级升级与IV效果不变。,法师塔上限解锁与爆发专精,KR1：Arcane Wizard；中文工作译名,初版设计建议；未平衡验证,Buffer
+GENERAL_BIG_BERTHA,大贝莎,Solo,Rare,Power,3,2,自己,防御塔/IV级炮塔,,升级你的炮塔1级。将炮塔等级上限提高到IV（以不可叠加Power实现）。选择大贝莎分支；当炮塔达到IV时，Buff变为：每回合第3张非塔牌打出后，对所有敌人造成12伤害。,费用降至2；上限解锁、一级升级与IV效果不变。,炮塔上限解锁与群体输出专精,KR1：Big Bertha；中文工作译名,初版设计建议；未平衡验证,CreativeAi
+GENERAL_BATTLEFIELD_ACADEMY,战场学院,Solo,Rare,Power,2,1,自己,,,每个自己回合首次打出英雄牌后，抽2张牌。,费用降至1。,英雄切换的轮转能力,原创能力,初版设计建议；未平衡验证,Coolant
+GENERAL_KINGDOM_BANNER,王国战旗,Solo,Rare,Power,2,1,自己,,,每个自己回合开始，每个已建塔位提供2格挡；若有当前英雄，再获得2格挡。,费用降至1。,阵地与英雄的持续守备,原创能力,初版设计建议；未平衡验证,Defragment
+GENERAL_SPELL_COORDINATION,法术统筹,Solo,Rare,Power,2,1,自己,,,每个自己回合首次施放法术后，选择一张冷却中的法术，剩余冷却减少1，最低为1；抽1张牌。,费用降至1。,法术轮转与冷却能力,原创能力,初版设计建议；未平衡验证,Spinner
+GENERAL_UNITED_FRONT,联合阵线,Solo,Rare,Power,2,1,自己,,,每个自己回合，四个塔系均行动过后，获得1能量并抽2张牌；每回合最多一次。,费用降至1。,四塔混合构筑的收益,原创能力,初版设计建议；未平衡验证,TrashToTreasure
+GENERAL_ROYAL_ARSENAL,皇家军火库,Solo,Rare,Power,3,2,自己,,,所有塔行动造成的伤害和提供的格挡增加3。,费用降至2。,阵地成长的强化能力,原创能力,初版设计建议；未平衡验证,MachineLearning
+GENERAL_JOINT_CONSTRUCTION,联合施工,MultiplayerOnly,Uncommon,Skill,1,1,自己及一名队友,防御塔,,建造或升级自己的一个基础塔系；自己与一名队友各获得6格挡。,双方格挡各增加至9。,多人建设支援,原创多人专属,初版设计建议；未平衡验证,Hibernate
+GENERAL_SHARED_SUPPLIES,共享补给,MultiplayerOnly,Uncommon,Skill,0,0,自己及一名队友,,,自己与一名队友各抽1张牌。,双方各抽2张牌。,多人轮转支援,原创多人专属,初版设计建议；未平衡验证,Ignition
+GENERAL_COVER_ROTATION,掩护换防,MultiplayerOnly,Uncommon,Skill,1,1,自己及一名队友,,,自己与一名队友各获得8格挡；若自己有当前英雄，双方各再获得2格挡。,基础格挡各增加至12。,多人守备支援,原创多人专属,初版设计建议；未平衡验证,EnergySurge
+GENERAL_BATTLEFIELD_COOPERATION,战场协同,MultiplayerOnly,Rare,Skill,2,1,所有存活玩家,消耗,,所有存活玩家各抽1张牌并获得1能量。,费用降至1。,多人爆发准备,原创多人专属,初版设计建议；未平衡验证,ImitationLearning
+GENERAL_ALLIANCE_OATH,同盟誓约,MultiplayerOnly,Rare,Power,2,1,自己,,,每个自己回合首次打出英雄牌后，所有存活玩家各获得5格挡。,费用降至1。,多人英雄守备能力,原创多人专属,初版设计建议；未平衡验证,OneForAll
+GENERAL_KINGDOM_ATLAS,王国图鉴,Ancient,Ancient,Skill,0,0,自己,防御塔/消耗,,选择一个塔系，将其空位或I—II级基础塔建设为III级。若该塔已为III或IV，不改变它。抽1张牌。,抽牌增加至2。,远古奖励的建设捷径,原创远古专属；获得入口尚未设计,初版设计建议；未平衡验证,Quadcast
+GENERAL_GENERAL_EPIC,将军的史诗,Ancient,Ancient,Power,2,1,自己,,,每个自己回合开始，随机一座已有I或II级基础塔升一级；每回合首次打出英雄牌后，选择一张冷却中的法术，剩余冷却减少1，最低为1。,费用降至1。,远古奖励的持续指挥能力,原创远古专属；获得入口尚未设计,初版设计建议；未平衡验证,BiasedCognition

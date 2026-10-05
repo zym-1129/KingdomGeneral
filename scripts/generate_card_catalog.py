@@ -1,0 +1,146 @@
+"""Export presentation metadata and create missing card files; never replace card logic."""
+import argparse
+from difflib import SequenceMatcher
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+MODELS = ROOT / "src/KingdomGeneral/Cards/Models"
+OUTPUT = ROOT / "src/KingdomGeneral/Localization/zhs/cards.json"
+IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND"}
+
+
+def class_name(card_id):
+    return "".join(part.title() for part in card_id.split("_"))
+
+
+def upgrade_effect(card):
+    base, upgraded = card["base_effect"], card["upgraded_effect"]
+    if upgraded.startswith("费用降至"):
+        return base
+    replacements = [
+        (r"(?:即时群体|即时|基础)?伤害(?:增加至|变为)(\d+)", r"\d+(?=伤害)"),
+        (r"(?:即时|基础)?格挡(?:各)?增加至(\d+)", r"\d+(?=格挡)"),
+        (r"双方格挡各增加至(\d+)", r"\d+(?=格挡)"),
+        (r"即时中毒增加至(\d+)", r"\d+(?=中毒)"),
+        (r"即时虚弱增加至(\d+)", r"\d+(?=虚弱)"),
+        (r"(?:即时)?抽牌增加至(\d+)", r"(?<=抽)\d+(?=张牌)"),
+        (r"可选择最多(\d+)张", r"(?<=最多)\d+(?=张牌)"),
+        (r"塔行动加成增加至(\d+)", r"(?<=增加)\d+"),
+        (r"双方各抽(\d+)张牌", r"(?<=抽)\d+(?=张牌)"),
+    ]
+    applied = False
+    for instruction, target in replacements:
+        match = re.search(instruction, upgraded)
+        if match:
+            base, count = re.subn(target, match[1], base, count=1)
+            if count != 1:
+                raise ValueError(f"Cannot resolve upgrade: {card['id']}")
+            applied = True
+    if applied:
+        return base
+    # Short upgrade notes describe a changed draw count, not the removal of other effects.
+    match = re.fullmatch(r"抽(\d+)张牌。", upgraded)
+    if match:
+        return re.sub(r"(?<=抽)\d+(?=张牌)", match[1], base, count=1)
+    upgraded = re.sub(r"[；，](?:费用和冷却|费用|冷却)不变", "", upgraded)
+    if "英雄切换和驻场效果不变" in upgraded:
+        upgraded = upgraded.split("；")[0] + "。" + base[base.index("切换为英雄："):]
+    if re.search(r"增加至|效果不变|费用降至", upgraded):
+        raise ValueError(f"Unresolved design note: {card['id']}: {upgraded}")
+    return upgraded
+
+
+def clean_effect(text, card):
+    text = re.sub(r"（以不可叠加Power实现）", "", text)
+    text = text.replace("Buff变为：", "效果变为：")
+    text = text.replace("（本人回合开始计时，不需要打出技能牌）", "")
+    text = text.replace("每1个本人回合", "每个回合").replace("自己回合", "你的回合").replace("本人回合", "你的回合")
+    text = text.replace("每个你的回合", "每回合").replace("下个你的回合", "你的下个回合")
+    text = text.replace("每2个你的回合自动", "每2个回合开始时，").replace("每个回合自动", "每回合开始时，")
+    text = re.sub(r"选择(.+?)分支；当(.+?)达到IV时，效果变为：", r"达到IV级时，切换为\1：\n", text)
+    text = re.sub(r"(\d+)伤害", r"\1点伤害", text)
+    text = re.sub(r"(\d+)格挡", r"\1点格挡", text)
+    text = re.sub(r"(\d+)(流血|灼伤|中毒|易伤|虚弱|力量)", r"\1层\2", text)
+    # Standard card keywords are rendered by CardModel.GetDescriptionForPile.
+    text = re.sub(r"(?:获得|添加)?(?:消耗|保留|固有|虚无)[。；]?", "", text)
+    if "防御塔" in card["keywords"]:
+        text = "防御塔。\n" + text
+    if card["cooldown"] is not None:
+        text = f"法术。冷却{card['cooldown']}。\n" + text
+    words = ["格挡", "虚弱", "易伤", "中毒", "流血", "灼伤", "抽牌堆", "弃牌堆", "手牌", "法术", "英雄", "防御塔", "召集"]
+    text = re.sub("|".join(sorted(words, key=len, reverse=True)), lambda m: f"[gold]{m[0]}[/gold]", text)
+    return text
+
+
+def upgrade_description(base, upgraded):
+    # show colors its entire upgraded branch in an upgrade preview. Keep shared
+    # text outside it. Treat whole numbers and gold spans as indivisible tokens
+    # so e.g. 10 -> 12 highlights 12, and color tags never cross a branch boundary.
+    tokens = r"\[gold\].*?\[/gold\]|\d+|."
+    before = re.findall(tokens, base, flags=re.DOTALL)
+    after = re.findall(tokens, upgraded, flags=re.DOTALL)
+    parts = []
+    for operation, start, end, new_start, new_end in SequenceMatcher(
+        None, before, after, autojunk=False
+    ).get_opcodes():
+        old = "".join(before[start:end])
+        new = "".join(after[new_start:new_end])
+        parts.append(old if operation == "equal" else "{IfUpgraded:show:" + new + "|" + old + "}")
+    return "".join(parts)
+
+
+def export_card(card):
+    base = clean_effect(card["base_effect"], card)
+    upgraded = clean_effect(upgrade_effect(card), card)
+    if card["id"] == "GENERAL_STRIKE":
+        base = upgraded = "造成{Damage:diff()}点伤害。"
+    elif card["id"] == "GENERAL_DEFEND":
+        base = upgraded = "获得{Block:diff()}点[gold]格挡[/gold]。"
+    description = upgrade_description(base, upgraded)
+    targets = {"自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}
+    # A soldier command still requires choosing the enemy that will receive its attack.
+    target = "AnyEnemy" if card["id"] == "GENERAL_RALLY" else targets[card["target"]]
+    standard = {"消耗": "Exhaust", "保留": "Retain", "固有": "Innate", "虚无": "Ethereal"}
+    return {
+        "id": card["id"], "className": class_name(card["id"]), "name": card["name"],
+        "pool": card["pool"], "type": card["type"], "rarity": card["rarity"], "target": target,
+        "cost": card["cost"], "upgradedCost": card["upgraded_cost"],
+        "standardKeywords": [standard[k] for k in card["keywords"] if k in standard],
+        "description": description, "baseText": base, "upgradedText": upgraded,
+        "implemented": card["id"] in IMPLEMENTED,
+    }
+
+
+def main(check):
+    data = json.loads((ROOT / "docs/design/general-cards.json").read_text(encoding="utf-8"))
+    catalog = [export_card(card) for card in data["cards"]]
+    assert len(catalog) == len({c["id"] for c in catalog}) == len({c["className"] for c in catalog}) == 91
+    encoded = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
+    if check:
+        assert OUTPUT.read_text(encoding="utf-8") == encoded, "Run generate_card_catalog.py to synchronize the card catalog."
+    else:
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT.write_text(encoded, encoding="utf-8")
+        MODELS.mkdir(parents=True, exist_ok=True)
+    created = 0
+    for card in catalog:
+        file = MODELS / (card["className"] + ".cs")
+        if not file.exists():
+            if check or card["implemented"]:
+                raise ValueError(f"Missing card source: {file}")
+            file.write_text(
+                "// Catalog scaffold. Implement this card here when its mechanics are ready.\n"
+                "namespace KingdomGeneral.Cards.Models;\n\n"
+                f"public sealed class {card['className']} : GeneralCard\n{{\n"
+                f"    public {card['className']}() : base(\"{card['id']}\") {{ }}\n}}\n", encoding="utf-8")
+            created += 1
+    assert len(list(MODELS.glob("*.cs"))) == 91, "Unexpected source count in Cards/Models."
+    print(json.dumps({"cards": len(catalog), "implemented": 2, "created_files": created, "check": check}))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    main(parser.parse_args().check)
