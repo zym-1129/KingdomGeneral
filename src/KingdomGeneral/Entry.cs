@@ -11,6 +11,6 @@ public static class Entry
     {
         GeneralCooldownPile.Register();
         GeneralSpellKeywords.Register();
-        GD.Print("[KingdomGeneral] 0.4.0 loaded: Rain of Fire, cooldown and burn; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.4.1 loaded: Rain of Fire, cooldown and burn; BaseLib required.");
     }
 }

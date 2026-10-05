@@ -74,15 +74,27 @@ internal static class SpellCombatChecks
         enemy.GainBlockInternal(50);
         await PowerCmd.Apply<VulnerablePower>(context, enemy, 3, null, null);
         await PowerCmd.Apply<WeakPower>(context, enemy, 3, null, null);
-        await burn.BeforeSideTurnEnd(context, CombatSide.Player, new[] { enemy });
-        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Burn ignores player-side end");
-        await burn.BeforeSideTurnEnd(context, CombatSide.Enemy, Array.Empty<Creature>());
+        await burn.BeforeSideTurnStart(context, CombatSide.Player, new[] { enemy }, state);
+        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Burn ignores player-side start");
+        await burn.BeforeSideTurnStart(context, CombatSide.Enemy, Array.Empty<Creature>(), state);
         Check(enemy.CurrentHp == 68, "Burn ignores nonparticipants");
-        await Tick(enemy);
+        await burn.BeforeSideTurnStart(context, CombatSide.Enemy, new[] { enemy }, new CombatState());
+        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Burn ignores another combat's turn start");
+        await burn.BeforeSideTurnEnd(context, CombatSide.Enemy, new[] { enemy });
+        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Old enemy turn-end hook no longer ticks Burn");
+        var previousNetId = MegaCrit.Sts2.Core.Context.LocalContext.NetId;
+        try
+        {
+            MegaCrit.Sts2.Core.Context.LocalContext.NetId = player.NetId;
+            await Hook.BeforeSideTurnStart(state, CombatSide.Enemy, new[] { enemy });
+        }
+        finally { MegaCrit.Sts2.Core.Context.LocalContext.NetId = previousNetId; }
         Check(enemy.CurrentHp == 58 && enemy.Block == 50 && burn.Amount == 10 && burn.RemainingTurns == 1, "First tick bypasses block/multipliers without stack decay");
+        await burn.BeforeSideTurnEnd(context, CombatSide.Enemy, new[] { enemy });
+        Check(enemy.CurrentHp == 58 && burn.RemainingTurns == 1, "Enemy turn end after start does not double-tick");
         var burnText = burn.Description;
         burnText.Add("Amount", burn.Amount);
-        Check(burnText.GetFormattedText().Contains("剩余1个敌方回合"), "Burn hover source shows actual remaining duration");
+        Check(burnText.GetFormattedText().Contains("敌方回合开始时") && burnText.GetFormattedText().Contains("剩余1个敌方回合"), "Burn hover source shows actual remaining duration");
         await PowerCmd.Apply<GeneralBurnPower>(context, enemy, 3, null, null);
         Check(burn.Amount == 13 && burn.RemainingTurns == 2, "Stacking refreshes whole duration to two");
         await Tick(enemy);
@@ -99,7 +111,7 @@ internal static class SpellCombatChecks
         var dying = AddEnemy(state, 3);
         await PowerCmd.Apply<GeneralBurnPower>(context, dying, 4, null, null);
         await Tick(dying);
-        Check(dying.IsDead && dying.GetPower<GeneralBurnPower>() is null, "Lethal Burn stops and removes its power");
+        Check(dying.IsDead && !state.ContainsCreature(dying) && dying.GetPower<GeneralBurnPower>() is null, "Lethal Burn stops and removes its power");
 
         // The result pile is chosen by the actual virtual method; the real final
         // replay hook starts cooldown only once, before the engine moves the card.
@@ -151,7 +163,7 @@ internal static class SpellCombatChecks
         async Task Tick(Creature target)
         {
             if (target.GetPower<GeneralBurnPower>() is { } power)
-                await power.BeforeSideTurnEnd(context, CombatSide.Enemy, new[] { target });
+                await power.BeforeSideTurnStart(context, CombatSide.Enemy, new[] { target }, state);
         }
         async Task Cast(GeneralRainOfFire rain, CardPlay action)
         {
@@ -203,4 +215,3 @@ internal static class SpellCombatChecks
     private static void SetTurnState(object? value) => typeof(CombatManager)
         .GetField("_turnState", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(CombatManager.Instance, value);
 }
-

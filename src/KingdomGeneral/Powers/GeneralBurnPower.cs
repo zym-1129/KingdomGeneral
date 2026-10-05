@@ -38,11 +38,11 @@ public sealed class GeneralBurnPower : CustomPowerModel
         return Task.CompletedTask;
     }
 
-    public override async Task BeforeSideTurnEnd(PlayerChoiceContext context,
-        CombatSide side, IEnumerable<Creature> participants)
+    public override async Task BeforeSideTurnStart(PlayerChoiceContext context,
+        CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if (side != CombatSide.Enemy || Owner.Side != side || !participants.Contains(Owner)
-            || !Owner.IsAlive || Owner.CombatState is null || Amount <= 0 || RemainingTurns <= 0) return;
+            || !Owner.IsAlive || Owner.CombatState != combatState || Amount <= 0 || RemainingTurns <= 0) return;
         await CreatureCmd.Damage(context, Owner, Amount,
             ValueProp.Unblockable | ValueProp.Unpowered, null, null);
         if (!Owner.IsAlive || Owner.GetPower<GeneralBurnPower>() != this) return;

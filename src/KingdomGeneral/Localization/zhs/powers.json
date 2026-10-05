@@ -6,7 +6,7 @@
   },
   "Burn": {
     "title": "灼伤",
-    "description": "敌方回合结束时，失去{Amount}点生命，忽略[gold]格挡[/gold]。剩余{Duration}个敌方回合，层数不衰减。再次施加时叠加层数，并刷新为2回合。"
+    "description": "敌方回合开始时，失去{Amount}点生命，忽略[gold]格挡[/gold]。剩余{Duration}个敌方回合，层数不衰减。再次施加时叠加层数，并刷新为2回合。"
   },
   "Cooldown": {
     "title": "法术冷却",
