@@ -14,16 +14,16 @@
     "GENERAL_GERALD": 1
   },
   "solo_summary": {
-    "total": 84,
+    "total": 88,
     "rarity": {
       "Common": 20,
-      "Uncommon": 38,
-      "Rare": 26
+      "Uncommon": 40,
+      "Rare": 28
     },
     "type": {
       "Attack": 31,
       "Skill": 34,
-      "Power": 19
+      "Power": 23
     },
     "rarity_by_type": {
       "Common": {
@@ -33,28 +33,28 @@
       "Rare": {
         "Attack": 9,
         "Skill": 8,
-        "Power": 9
+        "Power": 11
       },
       "Uncommon": {
         "Attack": 10,
         "Skill": 18,
-        "Power": 10
+        "Power": 12
       }
     }
   },
   "complete_summary": {
-    "total": 95,
+    "total": 99,
     "rarity": {
       "Basic": 4,
       "Common": 20,
-      "Uncommon": 41,
-      "Rare": 28,
+      "Uncommon": 43,
+      "Rare": 30,
       "Ancient": 2
     },
     "type": {
       "Attack": 32,
       "Skill": 42,
-      "Power": 21
+      "Power": 25
     },
     "rarity_by_type": {
       "Ancient": {
@@ -72,12 +72,12 @@
       "Rare": {
         "Attack": 9,
         "Skill": 9,
-        "Power": 10
+        "Power": 12
       },
       "Uncommon": {
         "Attack": 10,
         "Skill": 21,
-        "Power": 10
+        "Power": 12
       }
     }
   },
@@ -998,19 +998,19 @@
       "pool": "Solo",
       "rarity": "Uncommon",
       "type": "Power",
-      "cost": 2,
-      "upgraded_cost": 1,
+      "cost": 1,
+      "upgraded_cost": 0,
       "target": "自己",
       "keywords": [
         "防御塔",
         "IV级箭塔"
       ],
       "cooldown": null,
-      "base_effect": "升级你的箭塔1级。将箭塔等级上限提高到IV（以不可叠加Power实现）。选择游侠匿所分支；当箭塔达到IV时，Buff变为：每回合首次打出非塔攻击牌后，对其目标造成7伤害并施加3中毒。",
-      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
+      "base_effect": "升级你的箭塔1级。将箭塔等级上限提高到IV（以不可叠加Power实现）。选择游侠匿所分支；当箭塔达到IV时，Buff变为：每打出一张单体攻击牌后，对随机存活可命中敌人造成4伤害，并对同一存活目标施加1中毒；每2个本人回合，对所有敌人施加-2力量。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "箭塔上限解锁与控制专精",
-      "origin": "王国保卫战1：游侠匿所；原作要点：游侠的剧毒箭矢造成持续毒伤；本轮用中毒替换原来的虚弱。本地名称键：TOWER_RANGERS_NAME；尖塔效果为回合制改编。",
-      "status": "IV上限解锁与一级升级规则由用户确认；具名塔触发与数值为原作对应草案",
+      "origin": "王国保卫战1：TOWER_RANGERS_NAME游侠匿所、TOWER_RANGERS_POISON_DESCRIPTION_1剧毒箭矢（3秒15毒伤）、TOWER_RANGERS_THORNS_DESCRIPTION_1森林之怒困敌并造成持续伤害；本轮4伤害/1中毒与每2回合全体-2力量为用户指定Mod规则，不把减力量声称为原作效果。",
+      "status": "用户指定费用、IV上限解锁/升一级及本轮分支核心效果；额外计时/倍率/切换边界仍为建议，尚未编写IV代码",
       "reference_slot": "Loop"
     },
     {
@@ -1019,8 +1019,8 @@
       "pool": "Solo",
       "rarity": "Uncommon",
       "type": "Power",
-      "cost": 2,
-      "upgraded_cost": 1,
+      "cost": 1,
+      "upgraded_cost": 0,
       "target": "自己",
       "keywords": [
         "防御塔",
@@ -1028,11 +1028,11 @@
         "召集"
       ],
       "cooldown": null,
-      "base_effect": "升级你的兵营1级。将兵营等级上限提高到IV（以不可叠加Power实现）。选择神圣秩序分支；当兵营达到IV时，Buff变为：每2个本人回合自动召集1名圣骑士（本人回合开始计时，不需要打出技能牌）。",
-      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
+      "base_effect": "升级你的兵营1级。将兵营等级上限提高到IV（以不可叠加Power实现）。选择神圣秩序分支；当兵营达到IV时，Buff变为：每2个本人回合自动召集1名圣骑士。圣骑士每个本人回合开始恢复自身4生命；每2个本人回合额外释放一次神圣打击，对所有敌人造成6伤害。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "兵营IV上限解锁与圣骑士召集",
-      "origin": "王国保卫战1：神圣秩序；原作要点：勇气之盾强化防御，神圣打击造成范围伤害。本地名称键：TOWER_PALADINS_NAME；尖塔效果为回合制改编。",
-      "status": "IV上限/一级升级、兵营自动补兵及I—III间隔2回合由用户确认；此IV分支具体间隔、兵种数值与补充计时边界为草案",
+      "origin": "王国保卫战1：TOWER_PALADINS_NAME神圣秩序、TOWER_PALADINS_HEALING_NAME治疗之光、TOWER_PALADINS_HOLY_STRIKE_DESCRIPTION_1（攻击概率触发25—45神圣范围伤害）；固定每2回合6伤害是用户指定Mod改编。",
+      "status": "用户确认费用1→0、圣骑士自疗4与每2回合神圣打击全体6；补兵2回合、圣骑士12生命/3攻击及独立技能计时为保留草案；IV尚未实现",
       "reference_slot": "Feral"
     },
     {
@@ -1041,19 +1041,19 @@
       "pool": "Solo",
       "rarity": "Uncommon",
       "type": "Power",
-      "cost": 2,
-      "upgraded_cost": 1,
+      "cost": 1,
+      "upgraded_cost": 0,
       "target": "自己",
       "keywords": [
         "防御塔",
         "IV级法师塔"
       ],
       "cooldown": null,
-      "base_effect": "升级你的法师塔1级。将法师塔等级上限提高到IV（以不可叠加Power实现）。选择魔法师分支；当法师塔达到IV时，Buff变为：每回合第2张非塔牌打出后，对随机敌人造成9伤害（忽略其格挡）并施加1易伤。",
-      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
+      "base_effect": "升级你的法师塔1级。将法师塔等级上限提高到IV（以不可叠加Power实现）。选择魔法师分支；当法师塔达到IV时，Buff变为：每个本人回合打出第2张技能牌后，对随机存活可命中敌人造成8伤害，忽略格挡；对同一存活目标施加-1敏捷和1回合诅咒。诅咒：受到的伤害增加25%，每回合受到4点伤害；叠加只增加持续回合数。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "法师塔上限解锁与控制专精",
-      "origin": "王国保卫战1：魔法师；原作要点：魔法师暂时降低敌人护甲；本轮用易伤替换虚弱。本地名称键：TOWER_SORCERER_NAME；尖塔效果为回合制改编。基础法师的穿甲主题取自一代TOWER_MAGES_DESCRIPTION，穿透格挡为Mod改编。",
-      "status": "IV上限/一级升级与所有塔不绑定法术由用户确认；第2张非塔牌触发、穿透和数值为待审阅草案",
+      "origin": "王国保卫战1：TOWER_SORCERER_NAME魔法师，TOWER_SORCERER_DESCRIPTION为伤害并暂时降低护甲。8穿透伤害/-1敏捷及诅咒25%/4点/持续回合数为用户Mod改编，诅咒是敌方Debuff而非诅咒卡牌。",
+      "status": "用户指定费用、IV上限解锁/升一级及本轮分支核心效果；额外计时/倍率/切换边界仍为建议，尚未编写IV代码",
       "reference_slot": "Subroutine"
     },
     {
@@ -1062,19 +1062,19 @@
       "pool": "Solo",
       "rarity": "Uncommon",
       "type": "Power",
-      "cost": 3,
-      "upgraded_cost": 2,
+      "cost": 2,
+      "upgraded_cost": 1,
       "target": "自己",
       "keywords": [
         "防御塔",
         "IV级炮塔"
       ],
       "cooldown": null,
-      "base_effect": "升级你的炮塔1级。将炮塔等级上限提高到IV（以不可叠加Power实现）。选择特斯拉X104分支；当炮塔达到IV时，Buff变为：每回合第3张非塔牌打出后，对随机敌人造成8伤害，再对其他所有敌人各造成5伤害。",
-      "upgraded_effect": "费用降至2；上限解锁、一级升级与IV效果不变。",
+      "base_effect": "升级你的炮塔1级。将炮塔等级上限提高到IV（以不可叠加Power实现）。选择特斯拉X104分支；当炮塔达到IV时，Buff变为：你的群体攻击牌忽略敌人格挡，每段伤害增加9。你的单体攻击牌额外攻击其他所有存活可命中敌人1次，溅射伤害参考万向斩计算。每打出一张攻击牌后，对所有敌人造成6伤害。",
+      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
       "design_role": "炮塔上限解锁与攻防专精",
-      "origin": "王国保卫战1：特拉斯x104；原作要点：连锁闪电弧射额外目标，过载产生范围电伤；本轮移除格挡。本地名称键：TOWER_TESLA_NAME；尖塔效果为回合制改编。牌名保留常用写法特斯拉X104，本机中文名称为特拉斯x104。",
-      "status": "IV上限解锁与一级升级规则由用户确认；具名塔触发与数值为原作对应草案",
+      "origin": "王国保卫战1：TOWER_TESLA_CHARGED_BOLT_DESCRIPTION_1连锁闪电弧射4目标；TOWER_TESLA_OVERCHARGE_DESCRIPTION_1过载对周围全体造成10—20伤害。群体+9/穿透、单体溅射与每张攻击后全体6为用户Mod规则；现装STS2 Omnislice按主目标DamageResult.TotalDamage+OverkillDamage溅射其他目标，并不重新打牌。",
+      "status": "用户指定费用、IV上限解锁/升一级及本轮分支核心效果；额外计时/倍率/切换边界仍为建议，尚未编写IV代码",
       "reference_slot": "Thunder"
     },
     {
@@ -1488,19 +1488,19 @@
       "pool": "Solo",
       "rarity": "Rare",
       "type": "Power",
-      "cost": 2,
-      "upgraded_cost": 1,
+      "cost": 1,
+      "upgraded_cost": 0,
       "target": "自己",
       "keywords": [
         "防御塔",
         "IV级箭塔"
       ],
       "cooldown": null,
-      "base_effect": "升级你的箭塔1级。将箭塔等级上限提高到IV（以不可叠加Power实现）。选择火枪手要塞分支；当箭塔达到IV时，Buff变为：每回合首次打出非塔攻击牌后，对其目标造成12伤害；若目标结算前生命不高于最大生命的25%，该次追加伤害改为20。",
-      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
+      "base_effect": "升级你的箭塔1级。将箭塔等级上限提高到IV（以不可叠加Power实现）。选择火枪手要塞分支；当箭塔达到IV时，Buff变为：每打出一张单体攻击牌后，对随机存活可命中敌人造成4伤害；每触发3次此效果，对所有敌人造成24伤害。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "箭塔上限解锁与单体收束专精",
-      "origin": "王国保卫战1：火枪手要塞；原作要点：狙击造成巨大伤害或击杀；本轮用低生命目标强化替代概率秒杀。本地名称键：TOWER_MUSKETEERS_NAME；尖塔效果为回合制改编。",
-      "status": "IV上限解锁与一级升级规则由用户确认；具名塔触发与数值为原作对应草案",
+      "origin": "王国保卫战1：TOWER_MUSKETEERS_NAME火枪手要塞、TOWER_MUSKETEERS_SHRAPNEL_DESCRIPTION_1霰弹射击范围50—200伤害。原来的低血量狙击秒杀改编撤下，改为用户指定4伤害与3次后全体24。",
+      "status": "用户指定费用、IV上限解锁/升一级及本轮分支核心效果；额外计时/倍率/切换边界仍为建议，尚未编写IV代码",
       "reference_slot": "EchoForm"
     },
     {
@@ -1509,8 +1509,8 @@
       "pool": "Solo",
       "rarity": "Rare",
       "type": "Power",
-      "cost": 2,
-      "upgraded_cost": 1,
+      "cost": 1,
+      "upgraded_cost": 0,
       "target": "自己",
       "keywords": [
         "防御塔",
@@ -1519,53 +1519,11 @@
       ],
       "cooldown": null,
       "base_effect": "升级你的兵营1级。将兵营等级上限提高到IV（以不可叠加Power实现）。选择蛮族大殿分支；当兵营达到IV时，Buff变为：每1个本人回合自动召集1名蛮族（本人回合开始计时，不需要打出技能牌）。",
-      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "兵营IV上限解锁与蛮族召集",
       "origin": "王国保卫战1：蛮族大殿；原作要点：蛮族承担拦截，旋风斩攻击周围敌人。本地名称键：TOWER_BARBARIANS_NAME；尖塔效果为回合制改编。",
-      "status": "IV上限/一级升级、兵营自动补兵及I—III间隔2回合由用户确认；此IV分支具体间隔、兵种数值与补充计时边界为草案",
+      "status": "用户确认费用1→0与IV解锁/升级模板；保留每回合补1蛮族的草案，兵种8/5与旋风斩特性待审阅；本轮不实现",
       "reference_slot": "ConsumingShadow"
-    },
-    {
-      "id": "GENERAL_ARCANE_WIZARD",
-      "name": "奥术防御塔",
-      "pool": "Solo",
-      "rarity": "Rare",
-      "type": "Power",
-      "cost": 2,
-      "upgraded_cost": 1,
-      "target": "自己",
-      "keywords": [
-        "防御塔",
-        "IV级法师塔"
-      ],
-      "cooldown": null,
-      "base_effect": "升级你的法师塔1级。将法师塔等级上限提高到IV（以不可叠加Power实现）。选择奥术防御塔分支；当法师塔达到IV时，Buff变为：每回合第2张非塔牌打出后，对生命最低的敌人造成16伤害，忽略其格挡；生命相同则随机选择。",
-      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
-      "design_role": "法师塔上限解锁与爆发专精",
-      "origin": "王国保卫战1：奥术防御塔；原作要点：死亡射线消灭目标；本轮用穿透格挡的大额伤害替代必定秒杀。本地名称键：TOWER_ARCANE_NAME；尖塔效果为回合制改编。",
-      "status": "IV上限/一级升级与所有塔不绑定法术由用户确认；第2张非塔牌触发、穿透和数值为待审阅草案",
-      "reference_slot": "Buffer"
-    },
-    {
-      "id": "GENERAL_BIG_BERTHA",
-      "name": "500mm大贝莎",
-      "pool": "Solo",
-      "rarity": "Rare",
-      "type": "Power",
-      "cost": 3,
-      "upgraded_cost": 2,
-      "target": "自己",
-      "keywords": [
-        "防御塔",
-        "IV级炮塔"
-      ],
-      "cooldown": null,
-      "base_effect": "升级你的炮塔1级。将炮塔等级上限提高到IV（以不可叠加Power实现）。选择500mm大贝莎分支；当炮塔达到IV时，Buff变为：每回合第3张非塔牌打出后，对所有敌人造成6伤害，重复两次。",
-      "upgraded_effect": "费用降至2；上限解锁、一级升级与IV效果不变。",
-      "design_role": "炮塔上限解锁与群体输出专精",
-      "origin": "王国保卫战1：500mm大贝莎；原作要点：群簇极限轰炸把炮弹分成多个小炸弹，造成多次范围伤害。本地名称键：TOWER_BFG_NAME；尖塔效果为回合制改编。",
-      "status": "IV上限解锁与一级升级规则由用户确认；具名塔触发与数值为原作对应草案",
-      "reference_slot": "CreativeAi"
     },
     {
       "id": "GENERAL_BATTLEFIELD_ACADEMY",
@@ -1930,6 +1888,134 @@
       "origin": "王国保卫战1：HERO_DENAS_SPECIAL的皇家号令；王国保卫战3：HERO_ELVES_DENAS_DEFENDER_DESCRIPTION_1召唤骑士护卫。跨国王/王子形象合成同一英雄牌，复用既有骑士；入场强化持续到该士兵退场/死亡为草稿。",
       "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
       "reference_slot": "Rainbow"
+    },
+    {
+      "id": "GENERAL_BLADE_SINGERS_HALL",
+      "name": "咏剑士殿堂",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": 1,
+      "upgraded_cost": 0,
+      "target": "自己",
+      "keywords": [
+        "防御塔",
+        "IV级兵营",
+        "召集"
+      ],
+      "cooldown": null,
+      "base_effect": "升级你的兵营1级。将兵营等级上限提高到IV（以不可叠加Power实现）。选择咏剑士殿堂分支；当兵营达到IV时，Buff变为：每2个本人回合自动召集1名咏剑士。咏剑士10生命、3攻击；剑刃乱舞：每次自然攻击对同一目标造成3伤害2次。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
+      "design_role": "双段攻击精锐，生命与基础骑士同档",
+      "origin": "王国保卫战3：TOWER_BARRACKS_BLADE_NAME咏剑士殿堂；TOWER_BLADE_BLADE_DANCE_DESCRIPTION_1剑刃乱舞最多斩击2次、25—35伤害。Mod10生命/3×2自然攻击为下调草稿；完美闪避/利刃大师仅保留为原作参考，本稿不额外叠加减伤或攻速。",
+      "status": "用户反馈新增塔整体过于慷慨；本稿下调数值、限制额外行动频率并减少叠加特性。费用/IV模板已确认，新效果、兵种和稀有度仍为助手草稿，待审阅，未实现",
+      "reference_slot": "TowerExpansion:BladeSingers"
+    },
+    {
+      "id": "GENERAL_BATTLE_MECHA_T200",
+      "name": "T200型战斗机甲",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": 2,
+      "upgraded_cost": 1,
+      "target": "自己",
+      "keywords": [
+        "防御塔",
+        "IV级炮塔"
+      ],
+      "cooldown": null,
+      "base_effect": "升级你的炮塔1级。将炮塔等级上限提高到IV（以不可叠加Power实现）。选择T200型战斗机甲分支；当炮塔达到IV时，Buff变为：你的群体攻击牌忽略敌人格挡，每段伤害增加9。每个本人回合首次打出群体攻击牌后，发射2枚大黄蜂导弹，各对随机存活可命中敌人造成4伤害。",
+      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
+      "design_role": "每回合一次双导弹支援",
+      "origin": "王国保卫战2：TOWER_MECH_NAME；TOWER_MECH_MISSILE_DESCRIPTION_1齐发2枚必中的大黄蜂导弹、各20—80伤害。Mod每本人回合首次群体牌触发2枚4伤害导弹为下调草稿；撤下此前废油全体虚弱叠加提案。",
+      "status": "用户反馈新增塔整体过于慷慨；本稿下调数值、限制额外行动频率并减少叠加特性。费用/IV模板已确认，新效果、兵种和稀有度仍为助手草稿，待审阅，未实现",
+      "reference_slot": "TowerExpansion:MechaT200"
+    },
+    {
+      "id": "GENERAL_DWAARP",
+      "name": "自动钻地武器平台",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": 2,
+      "upgraded_cost": 1,
+      "target": "自己",
+      "keywords": [
+        "防御塔",
+        "IV级炮塔"
+      ],
+      "cooldown": null,
+      "base_effect": "升级你的炮塔1级。将炮塔等级上限提高到IV（以不可叠加Power实现）。选择自动钻地武器平台分支；当炮塔达到IV时，Buff变为：你的群体攻击牌忽略敌人格挡，每段伤害增加9。每个本人回合首次打出群体攻击牌后，触发熔炉爆裂：对所有敌人造成4伤害，并对所有存活敌人施加2灼伤。",
+      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
+      "design_role": "以每回合一次熔炉爆裂提供群体灼伤",
+      "origin": "王国保卫战2：TOWER_DWAARP_NAME自动钻地武器平台；TOWER_DWAARP_BLAST_NAME熔炉爆裂、BLAST_DESCRIPTION_1灼烧近距离敌人、5秒100伤害。Mod即时4伤害、2灼伤、每本人回合首次群体牌触发为下调草稿；重点采用熔炉爆裂，不加入岩芯钻。",
+      "status": "用户反馈新增塔整体过于慷慨；本稿下调数值、限制额外行动频率并减少叠加特性。费用/IV模板已确认，新效果、兵种和稀有度仍为助手草稿，待审阅，未实现",
+      "reference_slot": "CreativeAi"
+    },
+    {
+      "id": "GENERAL_BLAZING_GEM",
+      "name": "炙热宝石",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": 1,
+      "upgraded_cost": 0,
+      "target": "自己",
+      "keywords": [
+        "防御塔",
+        "IV级法师塔"
+      ],
+      "cooldown": null,
+      "base_effect": "升级你的法师塔1级。将法师塔等级上限提高到IV（以不可叠加Power实现）。选择炙热宝石分支；当法师塔达到IV时，Buff变为：每个本人回合打出第2张技能牌后，对随机存活可命中敌人造成8伤害，忽略格挡，并使同一存活目标失去1敏捷。连续命中同一目标时，每次射线伤害额外增加2，最高14；更换目标后恢复为8。被本塔射线击杀的敌人自爆，对其他所有敌人造成6伤害。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
+      "design_role": "有限充能射线与小额击杀收益",
+      "origin": "王国保卫战4：TOWER_DARK_ARMY_BLAZING_WATCHER_MENU_TITLE炙热宝石；MENU_DESCRIPTION为持续锁定提高射线威力，LIMIT_REMOVAL_DESCRIPTION_1扩增宝石增加充能，INNER_VOLATILITY_DESCRIPTION_1射线击杀自爆32—38伤害。Mod8/10/12/14与击杀自爆6为下调草稿，不照搬原作伤害。",
+      "status": "用户反馈新增塔整体过于慷慨；本稿下调数值、限制额外行动频率并减少叠加特性。费用/IV模板已确认，新效果、兵种和稀有度仍为助手草稿，待审阅，未实现",
+      "reference_slot": "Buffer"
+    },
+    {
+      "id": "GENERAL_SPECTERS_MAUSOLEUM",
+      "name": "死灵墓",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Power",
+      "cost": 1,
+      "upgraded_cost": 0,
+      "target": "自己",
+      "keywords": [
+        "防御塔",
+        "IV级法师塔",
+        "召集"
+      ],
+      "cooldown": null,
+      "base_effect": "升级你的法师塔1级。将法师塔等级上限提高到IV（以不可叠加Power实现）。选择死灵墓分支；当法师塔达到IV时，Buff变为：每个本人回合打出第2张技能牌后，对随机存活可命中敌人造成8伤害，忽略格挡，并使同一存活目标失去1敏捷；每触发3次此效果，召集1名守墓石像鬼（10生命、2攻击）。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
+      "design_role": "保留单次射击，以低频守墓士兵补充防线",
+      "origin": "王国保卫战4：TOWER_FALLEN_ONES_SPIRITS_MENU_TITLE死灵墓；GARGOYLES_DESCRIPTION_1召唤守墓石像鬼协同作战。Mod单次8穿透、每3次行动召集10生命/2攻击实体为下调草稿；撤下双段8伤害与通灵储存扩展，不增加附体效果。",
+      "status": "用户反馈新增塔整体过于慷慨；本稿下调数值、限制额外行动频率并减少叠加特性。费用/IV模板已确认，新效果、兵种和稀有度仍为助手草稿，待审阅，未实现",
+      "reference_slot": "TowerExpansion:Mausoleum"
+    },
+    {
+      "id": "GENERAL_ARCANE_ARCHERS",
+      "name": "奥术弓手塔",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": 1,
+      "upgraded_cost": 0,
+      "target": "自己",
+      "keywords": [
+        "防御塔",
+        "IV级箭塔"
+      ],
+      "cooldown": null,
+      "base_effect": "升级你的箭塔1级。将箭塔等级上限提高到IV（以不可叠加Power实现）。选择奥术弓手塔分支；当箭塔达到IV时，Buff变为：每打出一张单体攻击牌后，对随机存活可命中敌人造成4伤害，忽略格挡；每触发3次此效果，对所有敌人造成8伤害，忽略格挡。",
+      "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
+      "design_role": "穿透魔法箭与低额爆裂箭矢",
+      "origin": "王国保卫战3：TOWER_ARCANE_NAME奥术弓手塔、TOWER_ARCANE_BURST_DESCRIPTION_1爆裂箭矢造成80魔法范围伤害。Mod4穿透箭矢/每3次全体8穿透为下调草稿；睡眠箭矢和削弱魔法抗性只保留为原作参考，本稿不同时叠加击晕及减敏捷。",
+      "status": "用户反馈新增塔整体过于慷慨；本稿下调数值、限制额外行动频率并减少叠加特性。费用/IV模板已确认，新效果、兵种和稀有度仍为助手草稿，待审阅，未实现",
+      "reference_slot": "TowerExpansion:ArcaneArchers"
     }
   ],
   "design_document": "../将军角色设计总览.md",
@@ -1972,11 +2058,11 @@
       "name": "圣骑士",
       "max_hp": 12,
       "attack": 3,
-      "trait_name": "治疗之光",
-      "trait_effect": "每个本人回合开始恢复自身4生命，不超过最大生命，不复活已死亡单位。",
+      "trait_name": "治疗之光／神圣打击",
+      "trait_effect": "每个本人回合开始恢复自身4生命，不超过最大生命；每2个本人回合额外对所有敌人造成6伤害。已召集实体独立计时、自然攻击照常，不复活已死亡单位。",
       "design_role": "长线守备与自疗",
       "origin": "一代TOWER_PALADINS_HEALING_NAME对应治疗技能；数值为Mod改编。",
-      "status": "本人回合开始自疗4由用户确认；生命/攻击及其他结算边界仍为草案"
+      "status": "用户确认自疗4及每2回合全体6神圣打击；12生命/3攻击、独立计时和施放时点为建议，IV尚未实现"
     },
     {
       "id": "GENERAL_SOLDIER_BARBARIAN",
@@ -2010,6 +2096,28 @@
       "design_role": "精英单体输出与穿透",
       "origin": "五代HERO_RAELYN_COMMAND_ORDERS_DESCRIPTION_1描述真实伤害；忽略格挡为Mod改编。",
       "status": "蕾琳/雷琳英雄牌已从当前设计移除；黑暗骑士保留为未启用兵种候选，无当前已定召集来源，不实现、不计卡池"
+    },
+    {
+      "id": "GENERAL_SOLDIER_BLADE_SINGER",
+      "name": "咏剑士",
+      "max_hp": 10,
+      "attack": 3,
+      "trait_name": "剑刃乱舞",
+      "trait_effect": "每次本人回合结束自然攻击对同一敌人造成3伤害2次；第二段前目标已死则停止，不重选。命令攻击是否沿用两段留待对应卡牌设计确认。",
+      "design_role": "与骑士同档生命、以双段攻击表现精锐",
+      "origin": "三代咏剑士剑刃乱舞；10生命/3攻击双段为下调草稿，完美闪避不在本稿叠加。",
+      "status": "用户指出整体过强后下调的兵种草稿，待用户审阅，未实现、不计卡牌数量"
+    },
+    {
+      "id": "GENERAL_SOLDIER_GARGOYLE",
+      "name": "守墓石像鬼",
+      "max_hp": 10,
+      "attack": 2,
+      "trait_name": "守墓",
+      "trait_effect": "沿用士兵独立血条、最早召集者承伤和本人回合结束自然攻击；不额外带自疗或闪避。",
+      "design_role": "法师塔低频召集的守墓护卫",
+      "origin": "四代死灵墓GARGOYLES_DESCRIPTION_1守墓石像鬼；10生命/2攻击为下调草稿。",
+      "status": "用户指出整体过强后下调的兵种草稿，待用户审阅，未实现、不计卡牌数量"
     }
   ],
   "barracks_replenishment": {
@@ -2042,6 +2150,12 @@
         "soldier_id": "GENERAL_SOLDIER_BARBARIAN",
         "interval_turns": 1,
         "status": "IV速度建议，尚未确认"
+      },
+      {
+        "card_id": "GENERAL_BLADE_SINGERS_HALL",
+        "soldier_id": "GENERAL_SOLDIER_BLADE_SINGER",
+        "interval_turns": 2,
+        "status": "本轮补兵间隔和兵种为草稿，尚未确认"
       }
     ],
     "suggested_initial_delay_turns": 2,
@@ -2050,7 +2164,10 @@
       "具体IV间隔",
       "IV换分支计时交互",
       "原生显示/继续存档",
-      "多人容量与同步"
+      "多人容量与同步",
+      "圣骑士神圣打击施放时点与独立计时",
+      "守墓石像鬼仍共用3名名额",
+      "咏剑士命令攻击是否沿用自然攻击双段"
     ]
   },
   "basic_tower_rules": {
@@ -2137,24 +2254,70 @@
       "status": "召集独立血条/3名混编/单名承伤溢出将军/满员选退场替换由用户确认；兵种、数值及攻击退场边界为待审阅草案",
       "reference_slot": "Rainbow",
       "retirement_reason": "用户在英雄设计修订中指定删除；运行时代码待数值确认后再同步"
+    },
+    {
+      "id": "GENERAL_ARCANE_WIZARD",
+      "name": "奥术防御塔",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": 2,
+      "upgraded_cost": 1,
+      "target": "自己",
+      "keywords": [
+        "防御塔",
+        "IV级法师塔"
+      ],
+      "cooldown": null,
+      "base_effect": "升级你的法师塔1级。将法师塔等级上限提高到IV（以不可叠加Power实现）。选择奥术防御塔分支；当法师塔达到IV时，Buff变为：每回合第2张非塔牌打出后，对生命最低的敌人造成16伤害，忽略其格挡；生命相同则随机选择。",
+      "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
+      "design_role": "法师塔上限解锁与爆发专精",
+      "origin": "王国保卫战1：奥术防御塔；原作要点：死亡射线消灭目标；本轮用穿透格挡的大额伤害替代必定秒杀。本地名称键：TOWER_ARCANE_NAME；尖塔效果为回合制改编。",
+      "status": "IV上限/一级升级与所有塔不绑定法术由用户确认；第2张非塔牌触发、穿透和数值为待审阅草案",
+      "reference_slot": "Buffer",
+      "retirement_reason": "用户在四级塔设计修订中指定删除；仅移出设计卡池，运行时v0.6.1文件保留至设计确认后的编码阶段"
+    },
+    {
+      "id": "GENERAL_BIG_BERTHA",
+      "name": "500mm大贝莎",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Power",
+      "cost": 3,
+      "upgraded_cost": 2,
+      "target": "自己",
+      "keywords": [
+        "防御塔",
+        "IV级炮塔"
+      ],
+      "cooldown": null,
+      "base_effect": "升级你的炮塔1级。将炮塔等级上限提高到IV（以不可叠加Power实现）。选择500mm大贝莎分支；当炮塔达到IV时，Buff变为：每回合第3张非塔牌打出后，对所有敌人造成6伤害，重复两次。",
+      "upgraded_effect": "费用降至2；上限解锁、一级升级与IV效果不变。",
+      "design_role": "炮塔上限解锁与群体输出专精",
+      "origin": "王国保卫战1：500mm大贝莎；原作要点：群簇极限轰炸把炮弹分成多个小炸弹，造成多次范围伤害。本地名称键：TOWER_BFG_NAME；尖塔效果为回合制改编。",
+      "status": "IV上限解锁与一级升级规则由用户确认；具名塔触发与数值为原作对应草案",
+      "reference_slot": "CreativeAi",
+      "retirement_reason": "用户在四级塔设计修订中指定删除；仅移出设计卡池，运行时v0.6.1文件保留至设计确认后的编码阶段"
     }
   ],
   "card_pool_adjustment": {
-    "source": "用户明确允许常规卡池增加至84张；新英雄数值及新增牌型/稀有度分配待审阅",
-    "confirmed_total": 84,
+    "source": "用户在英雄设计阶段允许84张，本轮明确允许删2增6四级塔后扩至88张常规设计；新增六塔效果/稀有度仍为草稿",
+    "confirmed_total": 88,
     "cell_delta": {
       "Solo": {
         "Uncommon": {
           "Attack": 2,
-          "Skill": 1
+          "Skill": 1,
+          "Power": 2
         },
         "Rare": {
-          "Attack": 1
+          "Attack": 1,
+          "Power": 2
         }
       }
     },
-    "distribution_status": "草稿，已不再精确对齐Defect；保留原版统计作为参照",
-    "runtime_status": "0.6.1为本地Git已保存验收版本：95卡牌/17英雄，英雄头像及原生血条Buff图标通过用户复测并清理；完整机制/多人未验收"
+    "distribution_status": "88张总数已确认；20普通/40罕见/28稀有及新增牌分配为当前草稿，不再逐格匹配Defect原版",
+    "runtime_status": "设计99张、运行时v0.6.1仍95张/22实装；本轮只改设计，不创建模型/改描述/构建/部署或Mod版本标签"
   },
   "hero_design_rules": {
     "alric": "用户确认每回合一次，技能和攻击顺序不限",
@@ -2165,5 +2328,47 @@
     "ten_shi": "用户确认每回合第二张攻击牌后获得1力量，每回合仅一次；第4/6张不重复触发",
     "dianyun": "用户确认仅将军直接攻击伤害触发每回合一次2金币；塔/士兵/英雄被动/流血/灼伤/中毒不触发，实际正攻击伤害建议作为成功伤害口径",
     "self_damage_exclusion": "用户明确：灼伤、腐朽等状态/诅咒导致将军自身受伤，不触发英雄伤害收益或盾反；伤害收益须将军攻击牌实际伤及敌人"
+  },
+  "iv_tower_design_rules": {
+    "scope": "仅设计修订；v0.6.1运行时95张/22实装保持，不生成/修改C#、本地化或构建部署",
+    "costs": {
+      "archers": [
+        1,
+        0
+      ],
+      "barracks": [
+        1,
+        0
+      ],
+      "mages": [
+        1,
+        0
+      ],
+      "artillery": [
+        2,
+        1
+      ],
+      "status": "用户明确确认全部四级塔统一费用，升级只降费、不增强分支被动"
+    },
+    "unlock": "用户确认同系IV牌先保存分支/解锁IV上限、再升一级；真正到IV才激活；同系互换、异系共存，I—III基础数值不改，IV包含基础行为但不额外叠一份III",
+    "rangers_strength": "用户确认每2个本人回合使所有敌人失去2力量；首次从进入IV后的第二个本人回合开始为建议，负力量不自动恢复",
+    "curse": {
+      "name": "诅咒",
+      "kind": "敌方Debuff，区别于诅咒牌型",
+      "damage_multiplier": 1.25,
+      "hp_loss_per_turn": 4,
+      "stack_mode": "只叠持续回合数，25%与4不增",
+      "confirmed": "用户指定25%/4/叠持续回合数，并选择敌方回合开始失血的推荐方案",
+      "suggested_timing": "用户已选择敌方回合开始直接失血4，忽略格挡；敌方回合结束扣除1持续回合采用本轮推荐方案。成功重复施加只增加持续回合，25%与4不叠加。",
+      "suggested_damage_scope": "普通伤害结算增加25%，流血/灼伤/中毒/诅咒自身的直接失血不放大；固定箭塔保留不受倍率的既有例外，与易伤乘算为建议",
+      "timing_status": "敌方回合开始失血已确认；回合末扣持续回合为本轮推荐方案，完整交互尚未实现"
+    },
+    "counters": "建议火枪手、奥术弓手、死灵墓的3次行动跨本人回合累计；每次合格出牌至多记一次。激活时从0开始；同名重打和切走再切回保留进度；未驻场不计。法师第2技能沿用实际本回合计数，升级/换塔不刷新本回合已用次数。T200与钻地平台各每本人回合一次，同名重打或切回不刷新名额。",
+    "paladin_timer": "建议神圣打击按每名实体从召集起独立计时；经过2个本人回合开始，下一次本人回合结束额外打6全体再归零，平时3攻击和自疗4保持；替换/死亡者不行动。切换兵营不撤回已召集士兵及其技能。",
+    "tesla_splash": "参考实际v0.111.0 Omnislice；建议对本牌主目标各段DamageResult.TotalDamage+OverkillDamage求和，每个其他敌人只承受1段溅射。主目标力量/虚弱/易伤不二次计算，仍受其他目标格挡；不复制抽牌/中毒/流血等非伤害效果，不重复打牌或递归溅射，牌仍按单体分类、不额外吃群体+9/穿透。溅射为塔附伤，不触发只认将军直接攻击的英雄收益。多段求和与边界仍待用户确认。",
+    "soldier_capacity": "新咏剑士/守墓石像鬼也共用3名名额，满员自动退场最早存活者，退场不算死亡；最早存活者先承伤，溢出不接力。",
+    "new_branch_status": "用户认为六塔初稿整体过于慷慨，当前降低数值与触发频率、减少额外特性；六张新增牌、两兵种及稀有度分配均仍为待审阅草稿；用户亲自指定的五塔数值不擅改，非炮费用与IV模板已确认",
+    "dwaarp_revision": "用户先要求重点表现熔炉爆裂，再指出其他新增塔也过于慷慨；当前草稿每本人回合首次群体牌后全体4伤害+2灼伤，群体穿透每段+9保留。无岩芯钻；同名重打或切回不刷新，新数值待确认",
+    "moderation": "咏剑士10生命/3×2、无减伤；T200首次群体牌2×4导弹、无虚弱；钻地平台首次群体牌全体4+2灼伤；炙热宝石8/10/12/14与击杀6；死灵墓单次8、每3次召集10/2；奥术弓手4穿透、每3次全体8穿透、无减敏捷/击晕。均为助手修订建议，非用户确认。"
   }
 }
