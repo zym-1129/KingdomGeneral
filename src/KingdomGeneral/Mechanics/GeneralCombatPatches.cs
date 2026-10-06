@@ -23,6 +23,8 @@ public static class GeneralCombatPatches
         harmony.CreateClassProcessor(typeof(ArtilleryPenetration)).Patch();
         harmony.CreateClassProcessor(typeof(SoldierIgnoresWeak)).Patch();
         harmony.CreateClassProcessor(typeof(ConstructionChoiceText)).Patch();
+        harmony.CreateClassProcessor(typeof(HeroPassiveStrength)).Patch();
+        GeneralHeroPortraits.Register(harmony);
         GeneralSoldierPresentation.Register(harmony);
     }
 
@@ -46,7 +48,8 @@ public static class GeneralCombatPatches
                 typeof(Creature), typeof(CardModel), typeof(CardPlay)]);
         private static void Prefix(ref ValueProp props, Creature? dealer, CardModel? cardSource)
         {
-            if (dealer?.GetPower<GeneralArtilleryTowerPower>()?.Affects(dealer, cardSource, props) == true)
+            if (dealer?.GetPower<GeneralArtilleryTowerPower>()?.Affects(dealer, cardSource, props) == true
+                || cardSource is GeneralHeroCard { Hero: GeneralHero.Veznan } && props.IsPoweredAttack())
                 props |= ValueProp.Unblockable;
         }
     }
@@ -54,10 +57,21 @@ public static class GeneralCombatPatches
     [HarmonyPatch(typeof(WeakPower), nameof(WeakPower.ModifyDamageMultiplicative))]
     private static class SoldierIgnoresWeak
     {
-        private static bool Prefix(Creature? dealer, ref decimal __result)
+        private static bool Prefix(Creature? dealer, ValueProp props, ref decimal __result)
         {
-            if (dealer?.Monster is not GeneralSoldier) return true;
+            if (dealer?.Monster is not GeneralSoldier && (props & (ValueProp)(1 << 20)) == 0) return true;
             __result = 1m;
+            return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(StrengthPower), nameof(StrengthPower.ModifyDamageAdditive))]
+    private static class HeroPassiveStrength
+    {
+        private static bool Prefix(ValueProp props, ref decimal __result)
+        {
+            if ((props & (ValueProp)(1 << 20)) == 0) return true;
+            __result = 0m;
             return false;
         }
     }

@@ -41,6 +41,7 @@ internal static class SpellCombatChecks
             .Invoke(null, new object[] { new Dictionary<ModelId, AbstractModel> { [keywordModel.Id] = keywordModel,
                 [ModelDb.Monster<KingdomGeneral.Soldiers.GeneralMilitia>().Id] = ModelDb.Monster<KingdomGeneral.Soldiers.GeneralMilitia>(),
                 [ModelDb.Monster<KingdomGeneral.Soldiers.GeneralFootman>().Id] = ModelDb.Monster<KingdomGeneral.Soldiers.GeneralFootman>(),
+                [ModelDb.Monster<KingdomGeneral.Soldiers.GeneralDesertWarrior>().Id] = ModelDb.Monster<KingdomGeneral.Soldiers.GeneralDesertWarrior>(),
                 [ModelDb.Monster<KingdomGeneral.Soldiers.GeneralKnight>().Id] = ModelDb.Monster<KingdomGeneral.Soldiers.GeneralKnight>() } });
         // Apply actual BaseLib integration for pile lookup, membership and keyword
         // formatting; no native UI patches or game installation writes.

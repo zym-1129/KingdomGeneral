@@ -9,7 +9,8 @@ namespace KingdomGeneral.Powers;
 public sealed class GeneralArcherTowerPower : GeneralTowerPower
 {
     protected override string LocalizationSection => "ArcherTower";
-    protected override int EffectAmount => new[] { 1, 2, 4 }[Level - 1];
+    protected override int EffectAmount => new[] { 1, 2, 4 }[Level - 1]
+        + (IsMutable && Owner.Player is { } player && GeneralHeroCmd.Active(player)?.Hero == GeneralHero.Eridan ? 3 : 0);
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay play)
     {
         if (play.Card.Owner.Creature != Owner || !Owner.IsAlive

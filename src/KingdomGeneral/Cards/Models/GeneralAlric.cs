@@ -1,7 +1,8 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+using KingdomGeneral.Mechanics;
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralAlric : GeneralCard
+public sealed class GeneralAlric : GeneralHeroCard
 {
     public GeneralAlric() : base("GENERAL_ALRIC") { }
+    public override GeneralHero Hero => GeneralHero.Alric;
 }

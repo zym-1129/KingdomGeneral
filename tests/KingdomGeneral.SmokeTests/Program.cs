@@ -37,10 +37,10 @@ Require(entry.CustomAttributes.Any(attribute => attribute.AttributeType.FullName
 var database = game.GetType("MegaCrit.Sts2.Core.Models.ModelDb", throwOnError: true)!;
 var names = new[]
 {
-    "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash",
+    "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Powers.FastenPower",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Monsters.TwigSlimeS"
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Monsters.TwigSlimeS"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
@@ -72,19 +72,19 @@ var customCharacters = (IEnumerable)baseLib.GetType("BaseLib.Patches.Content.Cus
 Require(customCharacters.Cast<object>().Contains(model), "The actual BaseLib constructor registers the character.");
 var pool = Get("CardPool");
 var cards = ((IEnumerable)Read(pool, "AllCards")).Cast<object>().ToArray();
-Require(cards.Length == 91 && cards.Select(card => Read(card, "DesignId")).Distinct().Count() == 91, "91 unique cards in the actual pool.");
+Require(cards.Length == 95 && cards.Select(card => Read(card, "DesignId")).Distinct().Count() == 95, "95 unique cards in the actual pool.");
 Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
 Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
 Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
-Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 5, "Strike, Defend, Arterial Strike, Rain of Fire and construction implement designed effects.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 22, "All 17 heroes, Strike, Defend, Arterial Strike, Rain of Fire and construction implement designed effects.");
 
 using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
 using var catalogDocument = JsonDocument.Parse(catalogStream);
 var catalog = catalogDocument.RootElement.EnumerateArray().ToDictionary(item => item.GetProperty("id").GetString()!, item => item.Clone());
 Require(cards.Count(card => Read(card, "Rarity").ToString() == "Basic") == 4 && cards.Count(card => Read(card, "Rarity").ToString() == "Ancient") == 2, "Basic and Ancient rarity counts.");
 var solo = cards.Where(card => catalog[(string)Read(card, "DesignId")].GetProperty("pool").GetString() == "Solo").ToArray();
-Require(solo.Length == 80, "80 solo reward designs.");
-foreach (var expected in new[] { ("Common", "Attack", 12), ("Common", "Skill", 8), ("Uncommon", "Attack", 8), ("Uncommon", "Skill", 17), ("Uncommon", "Power", 10), ("Rare", "Attack", 8), ("Rare", "Skill", 8), ("Rare", "Power", 9) })
+Require(solo.Length == 84, "84 solo reward designs.");
+foreach (var expected in new[] { ("Common", "Attack", 12), ("Common", "Skill", 8), ("Uncommon", "Attack", 10), ("Uncommon", "Skill", 18), ("Uncommon", "Power", 10), ("Rare", "Attack", 9), ("Rare", "Skill", 8), ("Rare", "Power", 9) })
     Require(solo.Count(card => Read(card, "Rarity").ToString() == expected.Item1 && Read(card, "Type").ToString() == expected.Item2) == expected.Item3, "Rarity/type cross count: " + expected);
 
 // Test-only localization fixture: populate memory without initializing Godot or reading/writing saves.
@@ -128,8 +128,10 @@ var bleedCombatCases = await BleedCombatChecks.Run();
 var spellCombatCases = await SpellCombatChecks.Run();
 var towerPresentationCases = await TowerPresentationChecks.Run();
 var towerCombatCases = await TowerCombatChecks.Run();
+var heroCombatCases = await HeroCombatChecks.Run();
+var heroPortraitCases = HeroPortraitChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    spellCombatCases, towerCombatCases, towerPresentationCases,
+    spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -245,9 +247,8 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     var keywords = ReadPckTranslations("localization/zhs/card_keywords.json");
     tables.Add("card_keywords", Activator.CreateInstance(locTable, new object?[] { "card_keywords", keywords, null })!);
     var powers = ReadPckTranslations("localization/zhs/powers.json");
-    foreach (var type in new[] { "GeneralBleedPower", "GeneralBurnPower", "GeneralCooldownPower", "GeneralArcherTowerPower", "GeneralMageTowerPower", "GeneralBarracksTowerPower", "GeneralArtilleryTowerPower" })
+    foreach (var powerType in customModels.Where(type => typeof(MegaCrit.Sts2.Core.Models.PowerModel).IsAssignableFrom(type)))
     {
-        var powerType = mod.GetType("KingdomGeneral.Powers." + type, true)!;
         var power = database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!.MakeGenericMethod(powerType).Invoke(null, null)!;
         var powerId = (string)Read(Read(power, "Id"), "Entry");
         foreach (var entry in ((IEnumerable)Read(power, "Localization")).Cast<object>())

@@ -1,0 +1,359 @@
+[
+  {
+    "hero": "Gerald",
+    "game": 1,
+    "frame": "heroPortrait_portraits_0002",
+    "metadata": "_assets/kr1-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      75,
+      62,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      63
+    ],
+    "metadataSha256": "bdefb83669408531d1663cc2080d6add424857b5aa67500b303aa814a7d9f06e",
+    "atlasSha256": "cc858f58e62fbc0a58f3f037e4e29c6de5a8efb5961dc547cea9520a2db33160",
+    "sha256": "154457103c743368d6ec8004bcb037a1891a4f171c15ddbcef63d0595a07cb74"
+  },
+  {
+    "hero": "Alleria",
+    "game": 1,
+    "frame": "heroPortrait_portraits_0004",
+    "metadata": "_assets/kr1-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      213,
+      62,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      63
+    ],
+    "metadataSha256": "bdefb83669408531d1663cc2080d6add424857b5aa67500b303aa814a7d9f06e",
+    "atlasSha256": "cc858f58e62fbc0a58f3f037e4e29c6de5a8efb5961dc547cea9520a2db33160",
+    "sha256": "1742d1170a56852150406c35b4ee3871f49e4a6d2e3331c8f3bf03cd49a198b7"
+  },
+  {
+    "hero": "Elora",
+    "game": 1,
+    "frame": "heroPortrait_portraits_0008",
+    "metadata": "_assets/kr1-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      489,
+      62,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      63
+    ],
+    "metadataSha256": "bdefb83669408531d1663cc2080d6add424857b5aa67500b303aa814a7d9f06e",
+    "atlasSha256": "cc858f58e62fbc0a58f3f037e4e29c6de5a8efb5961dc547cea9520a2db33160",
+    "sha256": "cd22196fc4e9564f8f65e1d43406d078a6c4f65717ad7e87c12ce6be87c9dcc6"
+  },
+  {
+    "hero": "Magnus",
+    "game": 1,
+    "frame": "heroPortrait_portraits_0005",
+    "metadata": "_assets/kr1-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      282,
+      62,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      63
+    ],
+    "metadataSha256": "bdefb83669408531d1663cc2080d6add424857b5aa67500b303aa814a7d9f06e",
+    "atlasSha256": "cc858f58e62fbc0a58f3f037e4e29c6de5a8efb5961dc547cea9520a2db33160",
+    "sha256": "db21819ec1cfc82170075ee7f86f113e1dd8535961bb2a03bca3896f57025298"
+  },
+  {
+    "hero": "TenShi",
+    "game": 1,
+    "frame": "heroPortrait_portraits_0013",
+    "metadata": "_assets/kr1-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      834,
+      62,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      63
+    ],
+    "metadataSha256": "bdefb83669408531d1663cc2080d6add424857b5aa67500b303aa814a7d9f06e",
+    "atlasSha256": "cc858f58e62fbc0a58f3f037e4e29c6de5a8efb5961dc547cea9520a2db33160",
+    "sha256": "49bb1ee1b3555ff657fd8b03806ba9c829fcb0492d7b29d139da8901d837af19"
+  },
+  {
+    "hero": "Alric",
+    "game": 2,
+    "frame": "hero_portraits_0001",
+    "metadata": "_assets/kr2-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      6,
+      62,
+      64
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      64
+    ],
+    "metadataSha256": "b6c16a27ec5e0f2c428aedf0580559b7a00cbeb1063da042afb76c9f46194c51",
+    "atlasSha256": "d9297a2f0ba6ddcf4d46be28c4a19ab22f2488c5031b092f65a7dbe275df4d02",
+    "sha256": "340a39f3e0264dd852a22512215c6583f252c760208489ad64204dbb913a0e5a"
+  },
+  {
+    "hero": "Bonehart",
+    "game": 2,
+    "frame": "hero_portraits_0016",
+    "metadata": "_assets/kr2-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      142,
+      6,
+      62,
+      64
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      64
+    ],
+    "metadataSha256": "b6c16a27ec5e0f2c428aedf0580559b7a00cbeb1063da042afb76c9f46194c51",
+    "atlasSha256": "d9297a2f0ba6ddcf4d46be28c4a19ab22f2488c5031b092f65a7dbe275df4d02",
+    "sha256": "cd345bfbd9feea7a2450c00da4b835e4bdd7274e7a6276fda8a2b66d5b6bcc3f"
+  },
+  {
+    "hero": "Ashbite",
+    "game": 2,
+    "frame": "hero_portraits_0009",
+    "metadata": "_assets/kr2-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      566,
+      62,
+      64
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      64
+    ],
+    "metadataSha256": "b6c16a27ec5e0f2c428aedf0580559b7a00cbeb1063da042afb76c9f46194c51",
+    "atlasSha256": "d9297a2f0ba6ddcf4d46be28c4a19ab22f2488c5031b092f65a7dbe275df4d02",
+    "sha256": "0fe97269002f43ca864bdc6547f82cde247ac279291967e8d6e12d72610dab22"
+  },
+  {
+    "hero": "Nivus",
+    "game": 2,
+    "frame": "hero_portraits_0006",
+    "metadata": "_assets/kr2-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      356,
+      62,
+      64
+    ],
+    "rotated": false,
+    "size": [
+      62,
+      64
+    ],
+    "metadataSha256": "b6c16a27ec5e0f2c428aedf0580559b7a00cbeb1063da042afb76c9f46194c51",
+    "atlasSha256": "d9297a2f0ba6ddcf4d46be28c4a19ab22f2488c5031b092f65a7dbe275df4d02",
+    "sha256": "c9bb725e4dc56621756e1731044821a530065024bdc30ed87e1b8a469ca60343"
+  },
+  {
+    "hero": "Eridan",
+    "game": 3,
+    "frame": "hero_portraits_0001",
+    "metadata": "_assets/kr3-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr3-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      6,
+      63,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      63,
+      63
+    ],
+    "metadataSha256": "bbfb481e53f23511a5b080cb51375c801f98766682c166293f9afe9ffaf77a43",
+    "atlasSha256": "8540a4ed7c8a6091180063db51d28d4ea6a2c99ace1c0c6fde52fce4413afa34",
+    "sha256": "cc5b00eef2427bfa7dbaf30f260fd465bc5e8cdb1f333ea40d4fbf9fc97a8f10"
+  },
+  {
+    "hero": "Veznan",
+    "game": 3,
+    "frame": "hero_portraits_0006",
+    "metadata": "_assets/kr3-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr3-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      351,
+      6,
+      63,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      63,
+      63
+    ],
+    "metadataSha256": "bbfb481e53f23511a5b080cb51375c801f98766682c166293f9afe9ffaf77a43",
+    "atlasSha256": "8540a4ed7c8a6091180063db51d28d4ea6a2c99ace1c0c6fde52fce4413afa34",
+    "sha256": "55e720ab8f8ebaeeea4bf8c2c875dd5a8743677da88c5560620df836f26b1929"
+  },
+  {
+    "hero": "Denas",
+    "game": 3,
+    "frame": "hero_portraits_0005",
+    "metadata": "_assets/kr3-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr3-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      282,
+      6,
+      63,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      63,
+      63
+    ],
+    "metadataSha256": "bbfb481e53f23511a5b080cb51375c801f98766682c166293f9afe9ffaf77a43",
+    "atlasSha256": "8540a4ed7c8a6091180063db51d28d4ea6a2c99ace1c0c6fde52fce4413afa34",
+    "sha256": "8b434e5fc96267b0a43e58881da0a0530da425dacb30ec456dcea7cd4740cc45"
+  },
+  {
+    "hero": "Wilbur",
+    "game": 3,
+    "frame": "hero_portraits_0017",
+    "metadata": "_assets/kr3-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr3-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      6,
+      213,
+      63,
+      63
+    ],
+    "rotated": false,
+    "size": [
+      63,
+      63
+    ],
+    "metadataSha256": "bbfb481e53f23511a5b080cb51375c801f98766682c166293f9afe9ffaf77a43",
+    "atlasSha256": "8540a4ed7c8a6091180063db51d28d4ea6a2c99ace1c0c6fde52fce4413afa34",
+    "sha256": "a85d72accc91786ef498f33a9185b818c2bb409c6bdbfac26cd274c71407f718"
+  },
+  {
+    "hero": "Asra",
+    "game": 4,
+    "frame": "hero_portrait_0003",
+    "metadata": "KR4/Sprites/SD/Gameplay/Gui/kr4_gui.plist",
+    "atlas": "KR4/Sprites/SD/Gameplay/Gui/kr4_gui.png",
+    "region": [
+      1344,
+      480,
+      74,
+      68
+    ],
+    "rotated": true,
+    "size": [
+      74,
+      68
+    ],
+    "metadataSha256": "eda732b2bcef1427e52233494d9fd6190d02cbcc1d557a8d2afc3ad70e6243c1",
+    "atlasSha256": "7d1f9729eaf127ec46ee1993c877d6cb0e9b4d4467d6ad1ff3f770957122f34c",
+    "sha256": "c25eefcaabafc85b6c6a8dd1b4b6529c072e91a6d500b23b255a11787928fe60"
+  },
+  {
+    "hero": "Eiskalt",
+    "game": 4,
+    "frame": "hero_portrait_0013",
+    "metadata": "KR4/Sprites/SD/Gameplay/Gui/kr4_gui.plist",
+    "atlas": "KR4/Sprites/SD/Gameplay/Gui/kr4_gui.png",
+    "region": [
+      1416,
+      547,
+      74,
+      68
+    ],
+    "rotated": true,
+    "size": [
+      74,
+      68
+    ],
+    "metadataSha256": "eda732b2bcef1427e52233494d9fd6190d02cbcc1d557a8d2afc3ad70e6243c1",
+    "atlasSha256": "7d1f9729eaf127ec46ee1993c877d6cb0e9b4d4467d6ad1ff3f770957122f34c",
+    "sha256": "d8aac86ec3e7caa9d06dd142997d483b7912cbbcb6d5d6baa5304a8401602352"
+  },
+  {
+    "hero": "Dianyun",
+    "game": 4,
+    "frame": "hero_portrait_0014",
+    "metadata": "KR4/Sprites/SD/Gameplay/Gui/kr4_gui.plist",
+    "atlas": "KR4/Sprites/SD/Gameplay/Gui/kr4_gui.png",
+    "region": [
+      1488,
+      534,
+      74,
+      68
+    ],
+    "rotated": false,
+    "size": [
+      74,
+      68
+    ],
+    "metadataSha256": "eda732b2bcef1427e52233494d9fd6190d02cbcc1d557a8d2afc3ad70e6243c1",
+    "atlasSha256": "7d1f9729eaf127ec46ee1993c877d6cb0e9b4d4467d6ad1ff3f770957122f34c",
+    "sha256": "b142ffe512e7146eb2dc3a415fde49db84a6a867604bb2d05932a338e21dcfee"
+  },
+  {
+    "hero": "Nyru",
+    "game": 5,
+    "frame": "hero_portraits_0003",
+    "metadata": "_assets/kr5-desktop/images/ipad/gui_portraits.lua",
+    "atlas": "_assets/kr5-desktop/images/ipad/gui_portraits-1.png",
+    "region": [
+      142,
+      749,
+      106,
+      118
+    ],
+    "rotated": false,
+    "size": [
+      106,
+      118
+    ],
+    "metadataSha256": "91c1dab7ef312acf301bcd1e07d2bf309282bad2560f885f3ccae2106a989a53",
+    "atlasSha256": "ac2619710a265fc303f8c40575bc67a4a17331efc02c549bcdd2148e9b1194e5",
+    "sha256": "fb11f5229fd30cbd40fec9afd9f29ee4e1c73886751dc1620eaf15abda0e5392"
+  }
+]

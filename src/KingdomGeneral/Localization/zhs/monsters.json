@@ -10,5 +10,9 @@
   "Knight": {
     "name": "骑士",
     "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
+  },
+  "DesertWarrior": {
+    "name": "沙漠勇士",
+    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
   }
 }

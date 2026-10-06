@@ -8,7 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "src/KingdomGeneral/Cards/Models"
 OUTPUT = ROOT / "src/KingdomGeneral/Localization/zhs/cards.json"
-IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST", "GENERAL_RAIN_OF_FIRE", "GENERAL_ESTABLISH_LINE"}
+IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST", "GENERAL_RAIN_OF_FIRE", "GENERAL_ESTABLISH_LINE", 'GENERAL_GERALD', 'GENERAL_ALLERIA', 'GENERAL_ALRIC', 'GENERAL_ERIDAN', 'GENERAL_ASRA', 'GENERAL_ELORA', 'GENERAL_MAGNUS', 'GENERAL_EISKALT', 'GENERAL_BONEHART', 'GENERAL_NYRU', 'GENERAL_VEZNAN', 'GENERAL_DIANYUN', 'GENERAL_TEN_SHI', 'GENERAL_WILBUR', 'GENERAL_ASHBITE', 'GENERAL_NIVUS', 'GENERAL_DENAS'}
 
 
 def class_name(card_id):
@@ -105,6 +105,14 @@ def export_card(card):
     elif card["id"] == "GENERAL_RAIN_OF_FIRE":
         base = upgraded = "对所有敌人造成{Damage:diff()}点伤害，施加{Burn:diff()}层[gold]灼伤[/gold]。"
     description = upgrade_description(base, upgraded)
+    if "英雄" in card["keywords"]:
+        immediate, passive = base.split("切换为", 1)
+        for name, pattern in [("Damage", r"\d+(?=点伤害)"), ("Block", r"\d+(?=点\[gold\]格挡)"),
+                              ("Draw", r"(?<=抽)\d+(?=张牌)"), ("Poison", r"\d+(?=层\[gold\]中毒)"),
+                              ("Weak", r"\d+(?=层\[gold\]虚弱)"), ("Burn", r"\d+(?=层\[gold\]灼伤)"),
+                              ("Heal", r"(?<=恢复)\d+(?=生命)")]:
+            immediate = re.sub(pattern, "{" + name + ":diff()}", immediate)
+        description = immediate + "切换为" + passive
     targets = {"自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}
     # A soldier command still requires choosing the enemy that will receive its attack.
     target = "AnyEnemy" if card["id"] == "GENERAL_RALLY" else targets[card["target"]]
@@ -122,7 +130,7 @@ def export_card(card):
 def main(check):
     data = json.loads((ROOT / "docs/design/general-cards.json").read_text(encoding="utf-8"))
     catalog = [export_card(card) for card in data["cards"]]
-    assert len(catalog) == len({c["id"] for c in catalog}) == len({c["className"] for c in catalog}) == 91
+    assert len(catalog) == len({c["id"] for c in catalog}) == len({c["className"] for c in catalog}) == 95
     encoded = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
     if check:
         assert OUTPUT.read_text(encoding="utf-8") == encoded, "Run generate_card_catalog.py to synchronize the card catalog."
@@ -142,7 +150,7 @@ def main(check):
                 f"public sealed class {card['className']} : GeneralCard\n{{\n"
                 f"    public {card['className']}() : base(\"{card['id']}\") {{ }}\n}}\n", encoding="utf-8")
             created += 1
-    assert len(list(MODELS.glob("*.cs"))) == 91, "Unexpected source count in Cards/Models."
+    assert len(list(MODELS.glob("*.cs"))) == 95, "Unexpected source count in Cards/Models."
     print(json.dumps({"cards": len(catalog), "implemented": len(IMPLEMENTED), "created_files": created, "check": check}))
 
 

@@ -13,6 +13,7 @@ public sealed class GeneralSpellKeywords : AbstractModel, ILocalizationProvider
     public static readonly CardKeyword Spell = CustomEnums.GenerateKey<CardKeyword>("KingdomGeneral", "Spell");
     public static readonly CardKeyword Cooldown2 = CustomEnums.GenerateKey<CardKeyword>("KingdomGeneral", "Cooldown2");
     public static readonly CardKeyword Tower = CustomEnums.GenerateKey<CardKeyword>("KingdomGeneral", "Tower");
+    public static readonly CardKeyword Hero = CustomEnums.GenerateKey<CardKeyword>("KingdomGeneral", "Hero");
     public override bool ShouldReceiveCombatHooks => false;
     public string LocTable => "card_keywords";
     public List<(string, string)> Localization => GeneralLocalization.Load("keywords");
@@ -22,6 +23,7 @@ public sealed class GeneralSpellKeywords : AbstractModel, ILocalizationProvider
         RegisterKeyword(Spell, "GENERAL_SPELL_KEYWORDS.spell");
         RegisterKeyword(Cooldown2, "GENERAL_SPELL_KEYWORDS.cooldown2");
         RegisterKeyword(Tower, "GENERAL_SPELL_KEYWORDS.tower");
+        RegisterKeyword(Hero, "GENERAL_SPELL_KEYWORDS.hero");
     }
 
     private static void RegisterKeyword(CardKeyword keyword, string key)

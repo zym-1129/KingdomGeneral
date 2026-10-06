@@ -4,5 +4,7 @@
   "cooldown2.title": "冷却2",
   "cooldown2.description": "施放后冷却2个本人回合。每个本人回合开始、抽牌前减少1，归零时随机插回抽牌堆。冷却期间不参与抽牌或洗牌。",
   "tower.title": "防御塔",
-  "tower.description": "建设防御塔。空塔位建为I级，已有基础塔提升1级，当前最高III级。"
+  "tower.description": "建设防御塔。空塔位建为I级，已有基础塔提升1级，当前最高III级。",
+  "hero.title": "英雄",
+  "hero.description": "结算即时效果后切换驻场英雄。同时只能有一名英雄，同名重打不刷新驻场。"
 }

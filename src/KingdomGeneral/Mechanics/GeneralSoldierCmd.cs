@@ -32,12 +32,27 @@ public static class GeneralSoldierCmd
             DetachPet.Invoke(player.PlayerCombatState, [oldest]);
             await CreatureCmd.Escape(oldest);
         }
-        return level switch
+        var soldier = level switch
         {
             1 => await PlayerCmd.AddPet<GeneralMilitia>(player),
             2 => await PlayerCmd.AddPet<GeneralFootman>(player),
             _ => await PlayerCmd.AddPet<GeneralKnight>(player)
         };
+        if (GeneralHeroCmd.Active(player) is { } hero) await hero.AfterSoldierSummoned(soldier);
+        return soldier;
+    }
+
+    public static async Task<Creature?> SummonDesertWarrior(PlayerChoiceContext context, Player player)
+    {
+        if (!player.Creature.IsAlive || player.Creature.CombatState is null) return null;
+        if (Active(player) is { Count: >= 3 } active)
+        {
+            DetachPet.Invoke(player.PlayerCombatState, [active[0]]);
+            await CreatureCmd.Escape(active[0]);
+        }
+        var soldier = await PlayerCmd.AddPet<GeneralDesertWarrior>(player);
+        if (GeneralHeroCmd.Active(player) is { } hero) await hero.AfterSoldierSummoned(soldier);
+        return soldier;
     }
 
     public static async Task Attack(PlayerChoiceContext context, Creature soldier, Creature? target = null)

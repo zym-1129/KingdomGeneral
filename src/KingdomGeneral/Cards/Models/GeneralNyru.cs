@@ -1,7 +1,8 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+using KingdomGeneral.Mechanics;
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralNyru : GeneralCard
+public sealed class GeneralNyru : GeneralHeroCard
 {
     public GeneralNyru() : base("GENERAL_NYRU") { }
+    public override GeneralHero Hero => GeneralHero.Nyru;
 }

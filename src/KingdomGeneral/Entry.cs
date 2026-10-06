@@ -12,6 +12,6 @@ public static class Entry
         GeneralCooldownPile.Register();
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();
-        GD.Print("[KingdomGeneral] 0.5.2 loaded: native soldier attack intent icons; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.6.1 loaded: corrected hero portraits and combat buff icons; BaseLib required.");
     }
 }

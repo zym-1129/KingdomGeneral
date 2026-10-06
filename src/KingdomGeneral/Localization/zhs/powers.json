@@ -27,5 +27,74 @@
   "BarracksTower": {
     "title": "兵营",
     "description": "当前{Amount}级。每次升级立即召集{Soldier}；每2个本人回合开始补充1名。补兵进度{Progress}/2。满员替换最早召集者。"
+  },
+  "Gerald": {
+    "title": "英雄：杰拉尔德爵士",
+    "description": "每当你受到敌人的攻击，对攻击者造成等同于本次被格挡抵消的伤害。"
+  },
+  "Alleria": {
+    "title": "英雄：艾瑞莉雅",
+    "description": "每回合首次打出攻击牌后，对所有敌人造成6伤害。"
+  },
+  "Alric": {
+    "title": "英雄：阿尔里奇",
+    "description": "每回合打出至少一张技能牌和一张攻击牌后，召集1名沙漠勇士。每回合仅1次，顺序不限。"
+  },
+  "Eridan": {
+    "title": "英雄：艾瑞丹",
+    "description": "箭塔行动伤害增加3。"
+  },
+  "Asra": {
+    "title": "英雄：阿斯拉",
+    "description": "每回合首次打出攻击牌后，对该牌目标施加2中毒。"
+  },
+  "Elora": {
+    "title": "英雄：伊罗拉",
+    "description": "每回合首次施放法术后，对所有敌人施加2虚弱。"
+  },
+  "Magnus": {
+    "title": "英雄：马格纳斯",
+    "description": "每回合首次施放法术后，对所有敌人造成12伤害。"
+  },
+  "Eiskalt": {
+    "title": "英雄：艾斯酷特",
+    "description": "当你累计花费4点能量后，击晕所有敌人1回合。每次驻场仅1次。\n累计支付：{Energy}/4；本次驻场：{StunState}。"
+  },
+  "Bonehart": {
+    "title": "英雄：波恩哈特",
+    "description": "每当你对敌人造成直接攻击伤害，向该敌人施加2中毒。每当一个敌人死亡，对所有存活敌人造成20伤害。"
+  },
+  "Nyru": {
+    "title": "英雄：尼鲁",
+    "description": "每回合首次施放法术后，选择一张冷却中的法术，剩余冷却减少1，最低为1。",
+    "selectionScreenPrompt": "选择一张冷却中的法术，将其剩余冷却减少1。"
+  },
+  "Veznan": {
+    "title": "英雄：维兹南",
+    "description": "每回合首次施放法术后，使当前生命最低的敌人失去15生命；若该效果击败敌人，获得1能量。"
+  },
+  "Dianyun": {
+    "title": "英雄：电云",
+    "description": "每回合首次对敌人造成直接攻击伤害，获得2金币。"
+  },
+  "TenShi": {
+    "title": "英雄：天十",
+    "description": "每回合打出第二张攻击牌后，获得1力量。"
+  },
+  "Wilbur": {
+    "title": "英雄：威尔伯",
+    "description": "在你的回合结束时，对随机敌人造成3伤害四次。"
+  },
+  "Ashbite": {
+    "title": "英雄：阿什比特",
+    "description": "每回合首次打出攻击牌后，对所有敌人施加2灼伤。"
+  },
+  "Nivus": {
+    "title": "英雄：纽维斯",
+    "description": "你的法术牌每段伤害增加4点。"
+  },
+  "Denas": {
+    "title": "英雄：迪纳斯",
+    "description": "每回合首次召集士兵时，使该士兵最大生命与当前生命增加4，攻击增加2。"
   }
 }

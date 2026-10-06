@@ -17,7 +17,10 @@ namespace KingdomGeneral.Soldiers;
 
 public abstract class GeneralSoldier : CustomMonsterModel, ILocalizationProvider
 {
-    public abstract int AttackDamage { get; }
+    public abstract int BaseAttackDamage { get; }
+    public int AttackBonus { get; private set; }
+    public int AttackDamage => BaseAttackDamage + AttackBonus;
+    public void AddAttackBonus(int amount) { AssertMutable(); AttackBonus += amount; }
     protected abstract string LocalizationSection { get; }
     public string LocTable => "monsters";
     public List<(string, string)> Localization => GeneralLocalization.Load("monsters", LocalizationSection);
