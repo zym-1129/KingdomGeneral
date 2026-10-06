@@ -14,15 +14,15 @@
     "GENERAL_GERALD": 1
   },
   "solo_summary": {
-    "total": 80,
+    "total": 84,
     "rarity": {
       "Common": 20,
-      "Uncommon": 35,
-      "Rare": 25
+      "Uncommon": 38,
+      "Rare": 26
     },
     "type": {
-      "Attack": 28,
-      "Skill": 33,
+      "Attack": 31,
+      "Skill": 34,
       "Power": 19
     },
     "rarity_by_type": {
@@ -31,29 +31,29 @@
         "Skill": 8
       },
       "Rare": {
-        "Attack": 8,
+        "Attack": 9,
         "Skill": 8,
         "Power": 9
       },
       "Uncommon": {
-        "Attack": 8,
-        "Skill": 17,
+        "Attack": 10,
+        "Skill": 18,
         "Power": 10
       }
     }
   },
   "complete_summary": {
-    "total": 91,
+    "total": 95,
     "rarity": {
       "Basic": 4,
       "Common": 20,
-      "Uncommon": 38,
-      "Rare": 27,
+      "Uncommon": 41,
+      "Rare": 28,
       "Ancient": 2
     },
     "type": {
-      "Attack": 29,
-      "Skill": 41,
+      "Attack": 32,
+      "Skill": 42,
       "Power": 21
     },
     "rarity_by_type": {
@@ -70,13 +70,13 @@
         "Skill": 8
       },
       "Rare": {
-        "Attack": 8,
+        "Attack": 9,
         "Skill": 9,
         "Power": 10
       },
       "Uncommon": {
-        "Attack": 8,
-        "Skill": 20,
+        "Attack": 10,
+        "Skill": 21,
         "Power": 10
       }
     }
@@ -304,7 +304,7 @@
     },
     {
       "id": "GENERAL_ALLERIA",
-      "name": "艾莉瑞雅",
+      "name": "艾瑞莉雅",
       "pool": "Solo",
       "rarity": "Common",
       "type": "Attack",
@@ -315,11 +315,11 @@
         "英雄"
       ],
       "cooldown": null,
-      "base_effect": "造成8伤害。切换为英雄：艾莉瑞雅；驻场时，每回合首次打出攻击牌后，对该牌目标额外造成3伤害。",
-      "upgraded_effect": "即时伤害增加至11；英雄效果不变。",
-      "design_role": "集火英雄",
-      "origin": "KR1：Alleria Swiftwind；中文工作译名",
-      "status": "初版设计建议；未平衡验证",
+      "base_effect": "造成10伤害。切换为英雄：艾瑞莉雅；驻场时，每回合首次打出攻击牌后，对所有敌人造成6伤害。",
+      "upgraded_effect": "造成13伤害。切换为英雄：艾瑞莉雅；驻场时，每回合首次打出攻击牌后，对所有敌人造成6伤害。",
+      "design_role": "攻击触发的范围支援",
+      "origin": "王国保卫战1：Alleria Swiftwind；本机HERO_ARCHER_NAME为艾莉瑞雅·迅风，本轮采用用户称呼艾瑞莉雅，稳定ID不变；范围支援为Mod改编。",
+      "status": "用户指定即时效果与被动；未实装、未平衡验证；补充结算边界见总览",
       "reference_slot": "Barrage"
     },
     {
@@ -336,11 +336,11 @@
         "召集"
       ],
       "cooldown": null,
-      "base_effect": "造成9伤害。切换为英雄：阿尔里奇；驻场时，每回合首次打出非塔技能牌后，召集1名沙漠勇士。",
-      "upgraded_effect": "即时伤害增加至12；英雄效果不变。",
-      "design_role": "召集沙漠勇士的英雄",
+      "base_effect": "造成5伤害，获得5格挡。切换为英雄：阿尔里奇；驻场时，每回合打出至少一张技能牌和一张攻击牌后，召集1名沙漠勇士。每回合仅1次，顺序不限。",
+      "upgraded_effect": "造成7伤害，获得7格挡。切换为英雄：阿尔里奇；驻场时，每回合打出至少一张技能牌和一张攻击牌后，召集1名沙漠勇士。每回合仅1次，顺序不限。",
+      "design_role": "攻守结合、每回合召集沙漠勇士",
       "origin": "王国保卫战2：阿尔里奇的沙漠勇士；本地键HERO_ALRIC_SANDWARRIORS_DESCRIPTION_1确认召唤阻截/攻击单位。兵种数值与沙躯特性为Mod改编。",
-      "status": "召集独立血条/3名混编/单名承伤溢出将军/满员选退场替换由用户确认；兵种、数值及攻击退场边界为待审阅草案",
+      "status": "用户指定即时效果与被动；未实装、未平衡验证；补充结算边界见总览",
       "reference_slot": "BeamCell"
     },
     {
@@ -582,26 +582,6 @@
       "reference_slot": "Null"
     },
     {
-      "id": "GENERAL_MIRAGE",
-      "name": "幻影",
-      "pool": "Solo",
-      "rarity": "Uncommon",
-      "type": "Attack",
-      "cost": 1,
-      "upgraded_cost": 1,
-      "target": "一个敌人",
-      "keywords": [
-        "英雄"
-      ],
-      "cooldown": null,
-      "base_effect": "造成13伤害。切换为英雄：幻影；驻场时，每回合首次攻击有易伤的敌人后，抽1张牌。",
-      "upgraded_effect": "即时伤害增加至17；英雄效果不变。",
-      "design_role": "弱点利用与轮转",
-      "origin": "KR2：Mirage",
-      "status": "初版设计建议；未平衡验证",
-      "reference_slot": "Sunder"
-    },
-    {
       "id": "GENERAL_REPEATING_CROSSBOW",
       "name": "弹幕",
       "pool": "Solo",
@@ -710,16 +690,16 @@
         "英雄"
       ],
       "cooldown": null,
-      "base_effect": "获得8格挡。切换为英雄：伊罗拉；驻场时，每回合首次施放法术后，对所有敌人施加1虚弱。",
-      "upgraded_effect": "即时格挡增加至11；英雄效果不变。",
+      "base_effect": "获得7格挡，对所有敌人施加1虚弱。切换为英雄：伊罗拉；驻场时，每回合首次施放法术后，对所有敌人施加2虚弱。",
+      "upgraded_effect": "获得10格挡，对所有敌人施加2虚弱。切换为英雄：伊罗拉；驻场时，每回合首次施放法术后，对所有敌人施加2虚弱。",
       "design_role": "控制型法术英雄",
       "origin": "KR1：Elora Wintersong；中文工作译名",
-      "status": "初版设计建议；未平衡验证",
+      "status": "用户指定即时效果与被动；未实装、未平衡验证；补充结算边界见总览",
       "reference_slot": "Chill"
     },
     {
       "id": "GENERAL_MAGNUS",
-      "name": "马格努斯",
+      "name": "马格纳斯",
       "pool": "Solo",
       "rarity": "Uncommon",
       "type": "Skill",
@@ -730,32 +710,12 @@
         "英雄"
       ],
       "cooldown": null,
-      "base_effect": "抽2张牌。切换为英雄：马格努斯；驻场时，每回合首次施放法术后，对随机敌人造成5伤害。",
-      "upgraded_effect": "即时抽牌增加至3；英雄效果不变。",
+      "base_effect": "抽2张牌。切换为英雄：马格纳斯；驻场时，每回合首次施放法术后，对所有敌人造成12伤害。",
+      "upgraded_effect": "抽3张牌。切换为英雄：马格纳斯；驻场时，每回合首次施放法术后，对所有敌人造成12伤害。",
       "design_role": "法术输出英雄",
-      "origin": "KR1：Magnus Spellbane；中文工作译名与代次需本地再核对",
-      "status": "初版设计建议；未平衡验证",
+      "origin": "王国保卫战1：Magnus Spellbane，本机HERO_MAGE_NAME为马格纳斯·灾祸魔导；奥术范围输出改编。",
+      "status": "用户指定即时效果与被动；未实装、未平衡验证；补充结算边界见总览",
       "reference_slot": "Glasswork"
-    },
-    {
-      "id": "GENERAL_BRUXA",
-      "name": "布鲁莎",
-      "pool": "Solo",
-      "rarity": "Uncommon",
-      "type": "Skill",
-      "cost": 1,
-      "upgraded_cost": 1,
-      "target": "所有敌人",
-      "keywords": [
-        "英雄"
-      ],
-      "cooldown": null,
-      "base_effect": "对所有敌人施加1虚弱。切换为英雄：布鲁莎；驻场时，每回合首次击败敌人，获得1能量。",
-      "upgraded_effect": "即时虚弱增加至2；英雄效果不变。",
-      "design_role": "击杀接续英雄",
-      "origin": "KR2：Bruxa；中文工作译名与代次需本地再核对",
-      "status": "初版设计建议；未平衡验证",
-      "reference_slot": "Chaos"
     },
     {
       "id": "GENERAL_EMERGENCY_BUILD",
@@ -1248,42 +1208,42 @@
     },
     {
       "id": "GENERAL_EISKALT",
-      "name": "艾斯库特",
+      "name": "艾斯酷特",
       "pool": "Solo",
       "rarity": "Rare",
       "type": "Attack",
-      "cost": 3,
-      "upgraded_cost": 3,
+      "cost": 2,
+      "upgraded_cost": 1,
       "target": "所有敌人",
       "keywords": [
         "英雄"
       ],
       "cooldown": null,
-      "base_effect": "对所有敌人造成16伤害。切换为英雄：艾斯库特；驻场时，每回合首次施放法术后，获得8格挡。",
-      "upgraded_effect": "即时群体伤害增加至22；英雄效果不变。",
-      "design_role": "防守型法术英雄",
-      "origin": "KR4：Eiskalt；中文工作译名与代次需本地再核对",
-      "status": "初版设计建议；未平衡验证",
+      "base_effect": "对所有敌人造成16伤害。切换为英雄：艾斯酷特；驻场时，当你累计花费4点能量后，击晕所有敌人1回合。每次驻场仅1次。",
+      "upgraded_effect": "对所有敌人造成16伤害。切换为英雄：艾斯酷特；驻场时，当你累计花费4点能量后，击晕所有敌人1回合。每次驻场仅1次。",
+      "design_role": "能量累计触发的全场冰冻控制",
+      "origin": "王国保卫战4：本机HERO_EISKALT_NAME为艾斯酷特；HERO_EISKALT_SKILL_ULTIMATE_1_DESCRIPTION的全场冰冻/眩晕。击晕结算参考塔二吹哨，具体原生API实现前核对。",
+      "status": "用户指定即时效果与被动；未实装、未平衡验证；补充结算边界见总览",
       "reference_slot": "FlakCannon"
     },
     {
       "id": "GENERAL_BONEHART",
-      "name": "骨龙",
+      "name": "波恩哈特",
       "pool": "Solo",
       "rarity": "Rare",
       "type": "Attack",
-      "cost": 3,
-      "upgraded_cost": 3,
+      "cost": 2,
+      "upgraded_cost": 2,
       "target": "所有敌人",
       "keywords": [
         "英雄"
       ],
       "cooldown": null,
-      "base_effect": "对所有敌人造成20伤害。切换为英雄：骨龙；驻场时，每回合首次击败敌人，抽1张牌。",
-      "upgraded_effect": "即时群体伤害增加至28；英雄效果不变。",
-      "design_role": "群体击杀接续英雄",
-      "origin": "KR2：Bonehart",
-      "status": "初版设计建议；未平衡验证",
+      "base_effect": "对所有敌人造成20伤害。切换为英雄：波恩哈特；驻场时，每当你对敌人造成直接攻击伤害，向该敌人施加2中毒。每当一个敌人死亡，对所有存活敌人造成20伤害。",
+      "upgraded_effect": "对所有敌人造成28伤害。切换为英雄：波恩哈特；驻场时，每当你对敌人造成直接攻击伤害，向该敌人施加2中毒。每当一个敌人死亡，对所有存活敌人造成20伤害。",
+      "design_role": "直接攻击感染与敌人死亡爆炸",
+      "origin": "王国保卫战2：HERO_DRACOLICH_NAME为波恩哈特；瘟疫载体/疾病新星与HERO_DRACOLICH_UNSTABLEDISEASE_DESCRIPTION_1的感染死亡爆炸改编。加毒只计将军直接攻击伤害为用户明确回复。",
+      "status": "用户指定即时效果与被动；未实装、未平衡验证；补充结算边界见总览",
       "reference_slot": "AdaptiveStrike"
     },
     {
@@ -1383,34 +1343,13 @@
       "reference_slot": "Hyperbeam"
     },
     {
-      "id": "GENERAL_RAELYN",
-      "name": "雷琳",
-      "pool": "Solo",
-      "rarity": "Rare",
-      "type": "Skill",
-      "cost": 2,
-      "upgraded_cost": 2,
-      "target": "自己",
-      "keywords": [
-        "英雄",
-        "召集"
-      ],
-      "cooldown": null,
-      "base_effect": "获得8格挡，召集1名黑暗骑士。切换为英雄：雷琳；驻场时，每个本人回合首次有士兵攻击后，获得3格挡。",
-      "upgraded_effect": "获得12格挡，召集1名黑暗骑士；英雄切换和驻场效果不变。",
-      "design_role": "召集黑暗骑士并提供士兵攻击后的防守",
-      "origin": "王国保卫战5：雷琳的指挥号令召唤黑暗骑士；本地键HERO_RAELYN_COMMAND_ORDERS_DESCRIPTION_1。士兵数值、穿透格挡和驻场收益为Mod改编。",
-      "status": "召集独立血条/3名混编/单名承伤溢出将军/满员选退场替换由用户确认；兵种、数值及攻击退场边界为待审阅草案",
-      "reference_slot": "Rainbow"
-    },
-    {
       "id": "GENERAL_NYRU",
       "name": "尼鲁",
       "pool": "Solo",
       "rarity": "Rare",
       "type": "Skill",
-      "cost": 2,
-      "upgraded_cost": 2,
+      "cost": 1,
+      "upgraded_cost": 1,
       "target": "自己",
       "keywords": [
         "英雄"
@@ -1420,7 +1359,7 @@
       "upgraded_effect": "即时抽牌增加至2；英雄效果不变。",
       "design_role": "冷却支援英雄",
       "origin": "KR5：Nyru；中文工作译名",
-      "status": "初版设计建议；未平衡验证",
+      "status": "用户指定费用1→1，其他牌效及升级抽牌沿用现稿；未实装、未平衡验证",
       "reference_slot": "MultiCast"
     },
     {
@@ -1850,6 +1789,147 @@
       "origin": "原创远古专属；获得入口尚未设计",
       "status": "初版设计建议；未平衡验证",
       "reference_slot": "BiasedCognition"
+    },
+    {
+      "id": "GENERAL_VEZNAN",
+      "name": "维兹南",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Attack",
+      "cost": 2,
+      "upgraded_cost": 2,
+      "target": "一个敌人",
+      "keywords": [
+        "英雄"
+      ],
+      "cooldown": null,
+      "base_effect": "造成16伤害，无视格挡。切换为英雄：维兹南；驻场时，每回合首次施放法术后，使当前生命最低的敌人失去12生命；若该效果击败敌人，获得1能量。",
+      "upgraded_effect": "造成22伤害，无视格挡。切换为英雄：维兹南；驻场时，每回合首次施放法术后，使当前生命最低的敌人失去12生命；若该效果击败敌人，获得1能量。",
+      "design_role": "灵魂燃烧式穿透斩杀与法术续航",
+      "origin": "王国保卫战3：HERO_ELVES_VEZNAN_SOULBURN_DESCRIPTION_1的生命阈值解体、ARCANENOVA范围魔法；本稿取灵魂燃烧为主，12失血及返能为Mod草稿，不召唤恶魔。",
+      "status": "用户指定新增英雄；费用、牌型、即时效果及被动为待审阅草稿；维兹南/迪纳斯稀有由用户指定",
+      "reference_slot": "ExtraHero_Veznan"
+    },
+    {
+      "id": "GENERAL_DIANYUN",
+      "name": "电云",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": 1,
+      "upgraded_cost": 1,
+      "target": "自己",
+      "keywords": [
+        "英雄"
+      ],
+      "cooldown": null,
+      "base_effect": "获得6格挡，为所有士兵恢复4生命。切换为英雄：电云；驻场时，每回合首次有敌人死亡，获得5金币。",
+      "upgraded_effect": "获得9格挡，为所有士兵恢复6生命。切换为英雄：电云；驻场时，每回合首次有敌人死亡，获得5金币。",
+      "design_role": "神圣雨露支援与孔明灯收益",
+      "origin": "王国保卫战4：HERO_DIANYUN_SKILL_DIVINE_RAIN_1_DESCRIPTION为友军治疗；HERO_DIANYUN_SKILL_PASSIVE_1_DESCRIPTION为死亡产生黄金的孔明灯。士兵治疗/每回合5金币为Mod草稿。",
+      "status": "用户指定新增英雄；稀有度、牌型、费用、即时效果及被动为待审阅草稿",
+      "reference_slot": "Chaos"
+    },
+    {
+      "id": "GENERAL_TEN_SHI",
+      "name": "天十",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": 1,
+      "upgraded_cost": 1,
+      "target": "一个敌人",
+      "keywords": [
+        "英雄"
+      ],
+      "cooldown": null,
+      "base_effect": "造成6伤害两次。切换为英雄：天十；驻场时，每回合打出第三张攻击牌后，获得8格挡。",
+      "upgraded_effect": "造成8伤害两次。切换为英雄：天十；驻场时，每回合打出第三张攻击牌后，获得8格挡。",
+      "design_role": "连续进攻与钢铁时间防守",
+      "origin": "王国保卫战1：HERO_10YR_NAME确认天十；HERO_10YR_SPECIAL列钢铁时间与火焰冲刺。即时双击/三张攻击转格挡为回合制草稿，不冒称原作数值或无敌已实装。",
+      "status": "用户指定新增英雄；稀有度、牌型、费用、即时效果及被动为待审阅草稿",
+      "reference_slot": "ExtraHero_TenShi"
+    },
+    {
+      "id": "GENERAL_WILBUR",
+      "name": "威尔伯",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": 1,
+      "upgraded_cost": 1,
+      "target": "一个敌人",
+      "keywords": [
+        "英雄"
+      ],
+      "cooldown": null,
+      "base_effect": "造成5伤害两次。切换为英雄：威尔伯；驻场时，在你的回合结束时，对随机敌人造成2伤害四次。",
+      "upgraded_effect": "造成7伤害两次。切换为英雄：威尔伯；驻场时，在你的回合结束时，对随机敌人造成2伤害四次。",
+      "design_role": "双导弹与无人机持续扫射",
+      "origin": "王国保卫战3：HERO_ELVES_GYRO_MISSILE_DESCRIPTION_1的两枚M.A.D.导弹；HERO_ELVES_GYRO_DRONES_DESCRIPTION_1的四架PewPew无人机。被动每次分别随机选敌，不创建承伤实体、不占士兵名额。",
+      "status": "用户指定新增英雄；稀有度、牌型、费用、即时效果及被动为待审阅草稿",
+      "reference_slot": "Sunder"
+    },
+    {
+      "id": "GENERAL_ASHBITE",
+      "name": "阿什比特",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": 2,
+      "upgraded_cost": 2,
+      "target": "所有敌人",
+      "keywords": [
+        "英雄"
+      ],
+      "cooldown": null,
+      "base_effect": "对所有敌人造成12伤害，施加3灼伤。切换为英雄：阿什比特；驻场时，每回合首次打出攻击牌后，对所有敌人施加2灼伤。",
+      "upgraded_effect": "对所有敌人造成16伤害，施加4灼伤。切换为英雄：阿什比特；驻场时，每回合首次打出攻击牌后，对所有敌人施加2灼伤。",
+      "design_role": "火焰吐息、灼伤叠层与刷新",
+      "origin": "王国保卫战2：HERO_DRAGON_BLAZINGBREATH_DESCRIPTION_1、REIGNOFFIRE_DESCRIPTION_1为范围火焰与点燃；王国保卫战6：HERO_ASHBITE_SKILL_A_1_DESCRIPTION及TALENT_1_DESCRIPTION为火焰吐息和普攻燃烧。沿用Mod两次敌方回合开始灼伤，不照搬原作持续秒数。",
+      "status": "用户指定新增英雄；稀有度、牌型、费用、即时效果及被动为待审阅草稿",
+      "reference_slot": "ExtraHero_Ashbite"
+    },
+    {
+      "id": "GENERAL_NIVUS",
+      "name": "纽维斯",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": 1,
+      "upgraded_cost": 1,
+      "target": "自己",
+      "keywords": [
+        "英雄"
+      ],
+      "cooldown": null,
+      "base_effect": "抽2张牌。切换为英雄：纽维斯；驻场时，你的法术牌每段伤害增加3点。",
+      "upgraded_effect": "抽3张牌。切换为英雄：纽维斯；驻场时，你的法术牌每段伤害增加3点。",
+      "design_role": "奥术集中强化法术、多段法术收益",
+      "origin": "王国保卫战2：HERO_WIZARD_ARCANEFOCUS_DESCRIPTION_1的基础攻击强化，MAGICMISSILE_DESCRIPTION_1的多枚魔法飞弹。强化所有法术牌伤害是Mod改编，不增加灼伤/流血/中毒失血。",
+      "status": "用户指定新增英雄；稀有度、牌型、费用、即时效果及被动为待审阅草稿",
+      "reference_slot": "ExtraHero_Nivus"
+    },
+    {
+      "id": "GENERAL_DENAS",
+      "name": "迪纳斯",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Skill",
+      "cost": 2,
+      "upgraded_cost": 2,
+      "target": "自己",
+      "keywords": [
+        "英雄",
+        "召集"
+      ],
+      "cooldown": null,
+      "base_effect": "获得12格挡，召集1名骑士。切换为英雄：迪纳斯；驻场时，每回合首次召集士兵时，使该士兵最大生命与当前生命增加4，攻击增加2。",
+      "upgraded_effect": "获得16格挡，召集1名骑士。切换为英雄：迪纳斯；驻场时，每回合首次召集士兵时，使该士兵最大生命与当前生命增加4，攻击增加2。",
+      "design_role": "皇家号令与精锐护卫",
+      "origin": "王国保卫战1：HERO_DENAS_SPECIAL的皇家号令；王国保卫战3：HERO_ELVES_DENAS_DEFENDER_DESCRIPTION_1召唤骑士护卫。跨国王/王子形象合成同一英雄牌，复用既有骑士；入场强化持续到该士兵退场/死亡为草稿。",
+      "status": "用户指定新增英雄；费用、牌型、即时效果及被动为待审阅草稿；维兹南/迪纳斯稀有由用户指定",
+      "reference_slot": "Rainbow"
     }
   ],
   "design_document": "../将军角色设计总览.md",
@@ -1929,7 +2009,7 @@
       "trait_effect": "攻击忽略目标格挡，不消耗其格挡。",
       "design_role": "精英单体输出与穿透",
       "origin": "五代HERO_RAELYN_COMMAND_ORDERS_DESCRIPTION_1描述真实伤害；忽略格挡为Mod改编。",
-      "status": "生命/攻击/额外特性均为待审阅草案"
+      "status": "蕾琳/雷琳英雄牌已从当前设计移除；黑暗骑士保留为未启用兵种候选，无当前已定召集来源，不实现、不计卡池"
     }
   ],
   "barracks_replenishment": {
@@ -1992,5 +2072,95 @@
     "mage_trigger": "每本人回合第2张技能牌",
     "mage_dexterity": -1,
     "status": "用户指定规则；0.5.1本地验证及用户复测通过，临时部署已清理"
+  },
+  "retired_cards": [
+    {
+      "id": "GENERAL_MIRAGE",
+      "name": "幻影",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Attack",
+      "cost": 1,
+      "upgraded_cost": 1,
+      "target": "一个敌人",
+      "keywords": [
+        "英雄"
+      ],
+      "cooldown": null,
+      "base_effect": "造成13伤害。切换为英雄：幻影；驻场时，每回合首次攻击有易伤的敌人后，抽1张牌。",
+      "upgraded_effect": "即时伤害增加至17；英雄效果不变。",
+      "design_role": "弱点利用与轮转",
+      "origin": "KR2：Mirage",
+      "status": "初版设计建议；未平衡验证",
+      "reference_slot": "Sunder",
+      "retirement_reason": "用户在英雄设计修订中指定删除；运行时代码待数值确认后再同步"
+    },
+    {
+      "id": "GENERAL_BRUXA",
+      "name": "布鲁莎",
+      "pool": "Solo",
+      "rarity": "Uncommon",
+      "type": "Skill",
+      "cost": 1,
+      "upgraded_cost": 1,
+      "target": "所有敌人",
+      "keywords": [
+        "英雄"
+      ],
+      "cooldown": null,
+      "base_effect": "对所有敌人施加1虚弱。切换为英雄：布鲁莎；驻场时，每回合首次击败敌人，获得1能量。",
+      "upgraded_effect": "即时虚弱增加至2；英雄效果不变。",
+      "design_role": "击杀接续英雄",
+      "origin": "KR2：Bruxa；中文工作译名与代次需本地再核对",
+      "status": "初版设计建议；未平衡验证",
+      "reference_slot": "Chaos",
+      "retirement_reason": "用户在英雄设计修订中指定删除；运行时代码待数值确认后再同步"
+    },
+    {
+      "id": "GENERAL_RAELYN",
+      "name": "雷琳",
+      "pool": "Solo",
+      "rarity": "Rare",
+      "type": "Skill",
+      "cost": 2,
+      "upgraded_cost": 2,
+      "target": "自己",
+      "keywords": [
+        "英雄",
+        "召集"
+      ],
+      "cooldown": null,
+      "base_effect": "获得8格挡，召集1名黑暗骑士。切换为英雄：雷琳；驻场时，每个本人回合首次有士兵攻击后，获得3格挡。",
+      "upgraded_effect": "获得12格挡，召集1名黑暗骑士；英雄切换和驻场效果不变。",
+      "design_role": "召集黑暗骑士并提供士兵攻击后的防守",
+      "origin": "王国保卫战5：雷琳的指挥号令召唤黑暗骑士；本地键HERO_RAELYN_COMMAND_ORDERS_DESCRIPTION_1。士兵数值、穿透格挡和驻场收益为Mod改编。",
+      "status": "召集独立血条/3名混编/单名承伤溢出将军/满员选退场替换由用户确认；兵种、数值及攻击退场边界为待审阅草案",
+      "reference_slot": "Rainbow",
+      "retirement_reason": "用户在英雄设计修订中指定删除；运行时代码待数值确认后再同步"
+    }
+  ],
+  "card_pool_adjustment": {
+    "source": "用户明确允许常规卡池增加至84张；新英雄数值及新增牌型/稀有度分配待审阅",
+    "confirmed_total": 84,
+    "cell_delta": {
+      "Solo": {
+        "Uncommon": {
+          "Attack": 2,
+          "Skill": 1
+        },
+        "Rare": {
+          "Attack": 1
+        }
+      }
+    },
+    "distribution_status": "草稿，已不再精确对齐Defect；保留原版统计作为参照",
+    "runtime_status": "0.5.2仍91张，未同步本轮设计到C#或运行时本地化"
+  },
+  "hero_design_rules": {
+    "alric": "用户确认每回合一次，技能和攻击顺序不限",
+    "bonehart_poison": "用户确认仅将军直接攻击伤害触发2中毒；每段/每敌人实际受伤的计法建议待审阅",
+    "bonehart_explosion": "用户指定任何敌人死亡后20范围伤害；死亡爆炸可连锁、每死亡实体只处理一次为待审阅边界",
+    "eiskalt": "用户指定每次驻场仅一次，花费4能量后全体击晕1回合；累计跨回合、仅计驻场后的实际出牌支付、同名重打不重置为待审阅建议",
+    "runtime_implementation": "用户要求先完成数值设计，不编写英雄代码；0.5.2实现不变"
   }
 }

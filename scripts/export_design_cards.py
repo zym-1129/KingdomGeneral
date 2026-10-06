@@ -1,6 +1,7 @@
 """Export card and soldier design data; CSV contains cards only, no Mod logic."""
 
 import csv
+from copy import deepcopy
 import json
 from collections import Counter
 from pathlib import Path
@@ -36,16 +37,36 @@ def main():
     reference_rows = list(csv.DictReader(
         (ROOT / "docs/reference/sts2-v0.111.0-card-pools.csv").open(encoding="utf-8-sig")
     ))
-    assert len(cards) == 91
-    assert len({c["id"] for c in cards}) == len({c["name"] for c in cards}) == 91
-    assert count([c for c in cards if c["pool"] == "Solo"]) == reference["solo_reward"]
-    assert count(cards) == reference["all_character_pool"]
+    adjustment = payload.get("card_pool_adjustment", {})
+    delta = adjustment.get("cell_delta", {})
+    # Keep the original audited baseline intact; only apply explicitly recorded
+    # design changes. This exporter does not create or modify runtime cards.
+    expected_solo = deepcopy(reference["solo_reward"])
+    expected_all = deepcopy(reference["all_character_pool"])
+    for pool, rarities in delta.items():
+        assert pool == "Solo", "Extra pools require a separate design decision."
+        for rarity, types in rarities.items():
+            for card_type, amount in types.items():
+                assert isinstance(amount, int)
+                for expected in (expected_solo, expected_all):
+                    expected["total"] += amount
+                    expected["rarity"][rarity] = expected["rarity"].get(rarity, 0) + amount
+                    expected["type"][card_type] = expected["type"].get(card_type, 0) + amount
+                    row = expected["rarity_by_type"].setdefault(rarity, {})
+                    row[card_type] = row.get(card_type, 0) + amount
+    if adjustment:
+        assert expected_solo["total"] == adjustment["confirmed_total"]
+    assert len(cards) == expected_all["total"]
+    assert len({c["id"] for c in cards}) == len({c["name"] for c in cards}) == len(cards)
+    assert count([c for c in cards if c["pool"] == "Solo"]) == expected_solo
+    assert count(cards) == expected_all
     for cell in {(c["pool"], c["rarity"], c["type"]) for c in cards}:
         pool, rarity, card_type = cell
         originals = [r for r in reference_rows if r["character"] == "Defect"
                      and r["rarity"] == rarity and r["type"] == card_type
                      and ((pool == "MultiplayerOnly") == (r["multiplayer_constraint"] == "MultiplayerOnly"))]
-        assert sum((c["pool"], c["rarity"], c["type"]) == cell for c in cards) == len(originals)
+        extra = delta.get(pool, {}).get(rarity, {}).get(card_type, 0)
+        assert sum((c["pool"], c["rarity"], c["type"]) == cell for c in cards) == len(originals) + extra
     assert sum(payload["starting_deck"].values()) == 10
     assert all(c["cost"] >= 0 and c["upgraded_cost"] >= 0 for c in cards)
     assert all(c["cooldown"] and c["cooldown"] > 0 and "消耗" not in c["keywords"]
@@ -56,8 +77,8 @@ def main():
     sections = [
         ("Basic", "Basic", "基础牌：4种，起始牌组10张"),
         ("Solo", "Common", "普通牌：20种"),
-        ("Solo", "Uncommon", "罕见牌：35种"),
-        ("Solo", "Rare", "稀有牌：25种"),
+        ("Solo", "Uncommon", f"罕见牌：{expected_solo['rarity']['Uncommon']}种"),
+        ("Solo", "Rare", f"稀有牌：{expected_solo['rarity']['Rare']}种"),
         ("MultiplayerOnly", "Uncommon", "多人专属罕见牌：3种"),
         ("MultiplayerOnly", "Rare", "多人专属稀有牌：2种"),
         ("Ancient", "Ancient", "远古专属牌：2种"),
@@ -76,6 +97,7 @@ def main():
                 f"- **基础效果**：{c['base_effect']}",
                 f"- **升级效果**：{c['upgraded_effect']}",
                 f"- **设计用途**：{c['design_role']}。", "",
+                f"- **确认状态**：{c['status']}", "",
                 f"- **原作对应**：{c['origin']}", "",
             ]
     document = DOCUMENT.read_text(encoding="utf-8")
@@ -106,7 +128,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(cards[0]))
         writer.writeheader()
         writer.writerows({**c, "keywords": "/".join(c["keywords"])} for c in cards)
-    print("PASS: exported 91 cards to the fixed design document and CSV; every pool/rarity/type cell matches Defect.")
+    print(f"PASS: exported {len(cards)} cards; audited Defect baseline plus documented design adjustments match every cell.")
     if soldiers:
         print(f"PASS: exported {len(soldiers)} soldier designs separately from the card pool.")
 
