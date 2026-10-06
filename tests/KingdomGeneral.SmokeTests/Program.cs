@@ -258,6 +258,7 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     }
     tables.Add("powers", Activator.CreateInstance(locTable, new object?[] { "powers", powers, null })!);
     tables.Add("monsters", Activator.CreateInstance(locTable, new object?[] { "monsters", ReadPckTranslations("localization/zhs/monsters.json"), null })!);
+    tables.Add("intents", Activator.CreateInstance(locTable, new object?[] { "intents", ReadPckTranslations("localization/zhs/intents.json"), null })!);
     locManager.GetField("_tables", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, tables);
     locManager.GetMethod("LoadLocFormatters", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null);
 }

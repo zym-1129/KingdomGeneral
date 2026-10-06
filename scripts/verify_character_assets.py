@@ -12,6 +12,10 @@ def verify(pck: Path, project_root: Path) -> dict:
                        for path in (project_root / "src/KingdomGeneral" / folder).rglob("*.cs"))
     paths = re.findall(r'"res://([^"\n]+)"', source)
     paths.append("images/atlases/card_atlas.sprites/beta.tres")  # Actual CardModel.MissingPortraitPath.
+    # Native NIntent.Create and AttackIntent.AssetPaths in installed v0.111.0.
+    paths.append("scenes/combat/intent.tscn")
+    paths.extend(f"images/atlases/intent_atlas.sprites/attack/intent_attack_{tier}.tres"
+                 for tier in range(1, 6))
     with pck.open("rb") as handle:
         magic, version = struct.unpack("<II", handle.read(8))
         if magic != 0x43504447 or version != 3:
@@ -31,6 +35,28 @@ def verify(pck: Path, project_root: Path) -> dict:
         for path in paths:
             if path in entries:
                 continue
+            # TexturePacker sprites are virtual resources registered from the
+            # atlas sheet at startup, rather than individual PCK .tres files.
+            if ".sprites/" in path:
+                atlas, sprite = path.split(".sprites/", 1)
+                sheet = atlas + ".tpsheet"
+                if sheet in entries:
+                    offset, size, digest, flags = entries[sheet]
+                    handle.seek(offset)
+                    content = handle.read(size)
+                    if flags & 1 or hashlib.md5(content).digest() != digest:
+                        raise ValueError(f"Invalid atlas metadata: {sheet}")
+                    textures = json.loads(content)["textures"]
+                    filename = str(Path(sprite).with_suffix(".png")).replace("\\", "/")
+                    matches = [texture for texture in textures
+                               if any(item["filename"] == filename for item in texture["sprites"])]
+                    if not matches:
+                        raise ValueError(f"Missing atlas sprite: {path}")
+                    for texture in matches:
+                        image = str(Path(sheet).parent / texture["image"]).replace("\\", "/")
+                        if image not in paths:
+                            paths.append(image)
+                    continue
             metadata = next((path + suffix for suffix in (".import", ".remap") if path + suffix in entries), None)
             if metadata is None:
                 raise ValueError(f"Missing resource: {path}")

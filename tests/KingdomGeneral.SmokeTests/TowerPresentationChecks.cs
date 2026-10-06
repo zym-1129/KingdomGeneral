@@ -29,7 +29,7 @@ internal static class TowerPresentationChecks
         {
             node.ToggleIsInteractable(false);
             Check(_lastInteractable, "Native pet setup must keep soldier HP and damage VFX enabled");
-            Check(((GeneralSoldier)soldier!.Monster!).AttackText == "攻击 2", "Militia attack label resolves namespaced localization");
+            Check(new GeneralSoldierAttackIntent((GeneralSoldier)soldier!.Monster!).GetIntentLabel(Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), soldier).GetFormattedText() == "2", "Native single attack format shows militia damage");
             soldier.LoseHpInternal(100, ValueProp.Unpowered);
             node.ToggleIsInteractable(false);
             Check(!_lastInteractable, "Dead soldiers retain native hiding behavior");
@@ -73,7 +73,15 @@ internal static class TowerPresentationChecks
                     $"Namespaced {choice.Kind} {level} selection has resolved Chinese description");
             }
             var entity = await GeneralSoldierCmd.Summon(context, player, level);
-            Check(((GeneralSoldier)entity!.Monster!).AttackText == $"攻击 {level + 1}", "Each species displays its own base attack");
+            var intent = new GeneralSoldierAttackIntent((GeneralSoldier)entity!.Monster!);
+            Check(intent.GetIntentLabel(new[] { player.Creature }, entity).GetFormattedText() == $"{level + 1}", "Each species uses native numeric intent format");
+            Check(intent.GetAnimation(Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), entity) == "attack_1", "Native low-damage attack icon animation reused");
+            var tip = (MegaCrit.Sts2.Core.Localization.LocString)typeof(GeneralSoldierAttackIntent)
+                .GetMethod("GetIntentDescription", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .Invoke(intent, new object[] { Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), entity })!;
+            Check(tip.GetFormattedText().Contains($"造成{level + 1}点基础伤害")
+                && tip.GetFormattedText().Contains("你的回合结束"), "Namespaced intent hover describes allied end-turn attack");
+            Check(entity.Monster!.NextMove.Intents.Count == 0, "Icon does not add an executable enemy-turn move");
         }
         return cases;
 

@@ -7,7 +7,6 @@ using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -19,15 +18,6 @@ namespace KingdomGeneral.Soldiers;
 public abstract class GeneralSoldier : CustomMonsterModel, ILocalizationProvider
 {
     public abstract int AttackDamage { get; }
-    public string AttackText
-    {
-        get
-        {
-            var text = new LocString("monsters", Id.Entry + ".attackLabel");
-            text.Add("Damage", AttackDamage);
-            return text.GetFormattedText();
-        }
-    }
     protected abstract string LocalizationSection { get; }
     public string LocTable => "monsters";
     public List<(string, string)> Localization => GeneralLocalization.Load("monsters", LocalizationSection);

@@ -1,14 +1,14 @@
 {
   "Militia": {
     "name": "民兵",
-    "attackLabel": "攻击 {Damage}"
+    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
   },
   "Footman": {
     "name": "步兵",
-    "attackLabel": "攻击 {Damage}"
+    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
   },
   "Knight": {
     "name": "骑士",
-    "attackLabel": "攻击 {Damage}"
+    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
   }
 }

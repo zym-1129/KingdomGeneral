@@ -2,6 +2,7 @@ using Godot;
 using HarmonyLib;
 using KingdomGeneral.Soldiers;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 
@@ -12,7 +13,7 @@ namespace KingdomGeneral.Mechanics;
 // Override those presentation decisions only for living General soldiers.
 public static class GeneralSoldierPresentation
 {
-    private const string AttackLabelName = "GeneralSoldierAttack";
+    private const string AttackIntentName = "GeneralSoldierAttackIntent";
 
     public static void Register(Harmony harmony)
     {
@@ -20,6 +21,7 @@ public static class GeneralSoldierPresentation
         harmony.CreateClassProcessor(typeof(SpawnLayout)).Patch();
         harmony.CreateClassProcessor(typeof(InitialLayout)).Patch();
         harmony.CreateClassProcessor(typeof(RemovalLayout)).Patch();
+        harmony.CreateClassProcessor(typeof(SoldierIntent)).Patch();
     }
 
     // Reserve at least the width of a readable native HP bar. Slot positions
@@ -54,7 +56,7 @@ public static class GeneralSoldierPresentation
                 var node = soldiers[i];
                 node.Position = ownerNode.Position + offsets[i];
                 node.ToggleIsInteractable(true);
-                UpdateAttackLabel(node);
+                TaskHelper.RunSafely(node.UpdateIntent(Array.Empty<Creature>()));
                 // The original hover area assumes a full-sized creature.
                 var hpHover = node.GetNode<NCreatureStateDisplay>("%HealthBar").GetNode<Control>("%HpBarHitbox");
                 hpHover.Position = new Vector2(node.Hitbox.Position.X - 12f, -6f);
@@ -63,25 +65,36 @@ public static class GeneralSoldierPresentation
         }
     }
 
-    private static void UpdateAttackLabel(NCreature node)
+    private static void UpdateAttackIntent(NCreature node)
     {
-        var label = node.GetNodeOrNull<Label>(AttackLabelName);
-        if (label is null)
+        var intent = node.IntentContainer.GetNodeOrNull<NIntent>(AttackIntentName);
+        if (intent is null)
         {
-            label = new Label
-            {
-                Name = AttackLabelName, MouseFilter = Control.MouseFilterEnum.Ignore,
-                HorizontalAlignment = HorizontalAlignment.Center, ZIndex = 2
-            };
-            label.AddThemeFontSizeOverride("font_size", 20);
-            label.AddThemeConstantOverride("outline_size", 4);
-            label.AddThemeColorOverride("font_color", new Color(1f, 0.87f, 0.55f));
-            label.AddThemeColorOverride("font_outline_color", Colors.Black);
-            node.AddChild(label);
+            intent = NIntent.Create(0f);
+            intent.Name = AttackIntentName;
+            node.IntentContainer.AddChild(intent);
         }
-        label.Text = ((GeneralSoldier)node.Entity.Monster!).AttackText;
-        label.Size = new Vector2(128f, 28f);
-        label.Position = new Vector2(-64f, node.Hitbox.Position.Y - 30f);
+        intent.SetFrozen(false);
+        intent.UpdateIntent(new GeneralSoldierAttackIntent((GeneralSoldier)node.Entity.Monster!),
+            Array.Empty<Creature>(), node.Entity);
+        node.IntentContainer.Size = new Vector2(128f, 64f);
+        node.IntentContainer.Position = new Vector2(-64f, node.Hitbox.Position.Y - 76f);
+        node.IntentContainer.Modulate = Colors.White;
+    }
+
+    // Vanilla UpdateIntent reads the monster's enemy-turn move. These pets
+    // attack in the owner's end-turn hook, so keep their idle move unchanged
+    // and supply a presentation-only intent to the native widget instead.
+    [HarmonyPatch(typeof(NCreature), nameof(NCreature.UpdateIntent))]
+    private static class SoldierIntent
+    {
+        private static bool Prefix(NCreature __instance, ref Task __result)
+        {
+            if (__instance.Entity.Monster is not GeneralSoldier) return true;
+            if (__instance.Entity.IsAlive) UpdateAttackIntent(__instance);
+            __result = Task.CompletedTask;
+            return false;
+        }
     }
 
     [HarmonyPatch(typeof(NCreature), nameof(NCreature.ToggleIsInteractable))]
