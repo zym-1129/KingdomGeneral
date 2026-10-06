@@ -8,7 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "src/KingdomGeneral/Cards/Models"
 OUTPUT = ROOT / "src/KingdomGeneral/Localization/zhs/cards.json"
-IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST", "GENERAL_RAIN_OF_FIRE"}
+IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST", "GENERAL_RAIN_OF_FIRE", "GENERAL_ESTABLISH_LINE"}
 
 
 def class_name(card_id):
@@ -98,6 +98,8 @@ def export_card(card):
         base = upgraded = "造成{Damage:diff()}点伤害。"
     elif card["id"] == "GENERAL_DEFEND":
         base = upgraded = "获得{Block:diff()}点[gold]格挡[/gold]。"
+    elif card["id"] == "GENERAL_ESTABLISH_LINE":
+        base = upgraded = "获得{Block:diff()}点[gold]格挡[/gold]。选择一个塔系，建造或升级其防御塔。"
     elif card["id"] == "GENERAL_SWORD_THRUST":
         base = upgraded = "造成{Damage:diff()}点伤害，施加{Bleed:diff()}层[gold]流血[/gold]。"
     elif card["id"] == "GENERAL_RAIN_OF_FIRE":

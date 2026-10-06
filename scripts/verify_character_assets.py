@@ -8,7 +8,7 @@ import struct
 
 
 def verify(pck: Path, project_root: Path) -> dict:
-    source = "\n".join(path.read_text(encoding="utf-8") for folder in ("Characters", "Cards", "Powers")
+    source = "\n".join(path.read_text(encoding="utf-8") for folder in ("Characters", "Cards", "Powers", "Soldiers")
                        for path in (project_root / "src/KingdomGeneral" / folder).rglob("*.cs"))
     paths = re.findall(r'"res://([^"\n]+)"', source)
     paths.append("images/atlases/card_atlas.sprites/beta.tres")  # Actual CardModel.MissingPortraitPath.

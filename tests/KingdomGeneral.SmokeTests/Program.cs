@@ -40,11 +40,22 @@ var names = new[]
     "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Powers.FastenPower",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Monsters.TwigSlimeS"
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Monsters.TwigSlimeS"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
 var models = names.Select(name => game.GetType("MegaCrit.Sts2.Core.Models." + name, throwOnError: true)!).Concat(customModels).ToArray();
+// Match BaseLib's runtime namespace. The old fixture skipped this patch and
+// therefore could not detect hardcoded, unprefixed localization keys.
+var prefixPatch = baseLib.GetType("BaseLib.Patches.Content.PrefixIdPatch", true)!;
+var prefixCache = prefixPatch.GetField("IdCache", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+var customInterface = baseLib.GetType("BaseLib.Abstracts.ICustomModel", true)!;
+foreach (var type in customModels.Where(customInterface.IsAssignableFrom))
+{
+    var slug = (string)database.GetMethod("GetEntry", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, new object[] { type })!;
+    prefixCache.GetType().GetProperty("Item")!.SetValue(prefixCache, "KINGDOMGENERAL-" + slug, new object[] { type });
+}
+typeof(SpellCombatChecks).GetMethod(nameof(SpellCombatChecks.EnableRuntimeIds))!.Invoke(null, new object[] { prefixPatch });
 database.GetMethod("Init", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, new object[] { models });
 var characterGetter = database.GetMethod("Character", BindingFlags.Public | BindingFlags.Static)!;
 var model = characterGetter.MakeGenericMethod(character).Invoke(null, null)!;
@@ -65,7 +76,7 @@ Require(cards.Length == 91 && cards.Select(card => Read(card, "DesignId")).Disti
 Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
 Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
 Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
-Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 4, "Strike, Defend, Arterial Strike and Rain of Fire implement designed effects.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 5, "Strike, Defend, Arterial Strike, Rain of Fire and construction implement designed effects.");
 
 using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
 using var catalogDocument = JsonDocument.Parse(catalogStream);
@@ -115,8 +126,10 @@ CheckUpgradeHighlight();
 CheckVanillaTagBonuses();
 var bleedCombatCases = await BleedCombatChecks.Run();
 var spellCombatCases = await SpellCombatChecks.Run();
+var towerPresentationCases = await TowerPresentationChecks.Run();
+var towerCombatCases = await TowerCombatChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    spellCombatCases,
+    spellCombatCases, towerCombatCases, towerPresentationCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -186,6 +199,7 @@ void CheckUpgradeHighlight()
         if (id == "GENERAL_STRIKE") expectedText = "造成9点伤害。";
         if (id == "GENERAL_DEFEND") expectedText = "获得8点格挡。";
         if (id == "GENERAL_SWORD_THRUST") expectedText = "造成11点伤害，施加4层流血。";
+        if (id == "GENERAL_ESTABLISH_LINE") expectedText = "获得4点格挡。选择一个塔系，建造或升级其防御塔。";
         if (id == "GENERAL_RAIN_OF_FIRE") expectedText = "对所有敌人造成18点伤害，施加6层灼伤。";
         Require(StripTags(rendered).Contains(StripTags(expectedText)), "Preview keeps full upgraded effect: " + id);
         cardModel.GetMethod("FinalizeUpgradeInternal")!.Invoke(preview, null);
@@ -201,6 +215,7 @@ void CheckDescription(object card, JsonElement definition, bool upgraded)
     var expected = definition.GetProperty(upgraded ? "upgradedText" : "baseText").GetString()!;
     if (definition.GetProperty("id").GetString() == "GENERAL_STRIKE") expected = "造成" + (upgraded ? "9" : "6") + "点伤害。";
     if (definition.GetProperty("id").GetString() == "GENERAL_DEFEND") expected = "获得" + (upgraded ? "8" : "5") + "点[gold]格挡[/gold]。";
+    if (definition.GetProperty("id").GetString() == "GENERAL_ESTABLISH_LINE") expected = "获得4点格挡。选择一个塔系，建造或升级其防御塔。";
     if (definition.GetProperty("id").GetString() == "GENERAL_SWORD_THRUST") expected = "造成" + (upgraded ? "11" : "8") + "点伤害，施加" + (upgraded ? "4" : "3") + "层流血。";
     if (definition.GetProperty("id").GetString() == "GENERAL_RAIN_OF_FIRE")
     {
@@ -230,7 +245,7 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     var keywords = ReadPckTranslations("localization/zhs/card_keywords.json");
     tables.Add("card_keywords", Activator.CreateInstance(locTable, new object?[] { "card_keywords", keywords, null })!);
     var powers = ReadPckTranslations("localization/zhs/powers.json");
-    foreach (var type in new[] { "GeneralBleedPower", "GeneralBurnPower", "GeneralCooldownPower" })
+    foreach (var type in new[] { "GeneralBleedPower", "GeneralBurnPower", "GeneralCooldownPower", "GeneralArcherTowerPower", "GeneralMageTowerPower", "GeneralBarracksTowerPower", "GeneralArtilleryTowerPower" })
     {
         var powerType = mod.GetType("KingdomGeneral.Powers." + type, true)!;
         var power = database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!.MakeGenericMethod(powerType).Invoke(null, null)!;

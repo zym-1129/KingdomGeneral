@@ -22,6 +22,15 @@ public abstract class GeneralCard : CustomCardModel
     }
 
     public string DesignId => _definition.Id;
+    public string? ConstructionChoiceTitle { get; private set; }
+    public string? ConstructionChoiceDescription { get; private set; }
+    public override string Title => ConstructionChoiceTitle ?? base.Title;
+    internal void SetConstructionChoice(string title, string description)
+    {
+        AssertMutable();
+        ConstructionChoiceTitle = title;
+        ConstructionChoiceDescription = description;
+    }
     public bool IsEffectImplemented => _definition.Implemented;
     public override CardPoolModel Pool => ModelDb.CardPool<GeneralCardPool>();
     public override CardMultiplayerConstraint MultiplayerConstraint => _definition.Pool == "MultiplayerOnly"

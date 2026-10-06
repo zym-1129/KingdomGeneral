@@ -1,7 +1,7 @@
 ﻿id,name,pool,rarity,type,cost,upgraded_cost,target,keywords,cooldown,base_effect,upgraded_effect,design_role,origin,status,reference_slot
 GENERAL_STRIKE,打击,Basic,Basic,Attack,1,1,一个敌人,,,造成6伤害。,造成9伤害。,基础攻击,尖塔通用基础牌,初版设计建议；未平衡验证,StrikeDefect
 GENERAL_DEFEND,防御,Basic,Basic,Skill,1,1,自己,,,获得5格挡。,获得8格挡。,基础防守,尖塔通用基础牌,初版设计建议；未平衡验证,DefendDefect
-GENERAL_ESTABLISH_LINE,建设阵地,Basic,Basic,Skill,1,0,自己,防御塔,,获得4格挡。选择一个塔系，建造或升级其防御塔（受对应塔系等级上限限制）。,费用降至0；获得4格挡，并选择一个塔系，完成同样的建造或升级。,四个塔系的起始建设入口,王国保卫战通用建设主题,用户已确认本次修改；未实现及平衡验证,Dualcast
+GENERAL_ESTABLISH_LINE,建设阵地,Basic,Basic,Skill,1,0,自己,防御塔,,获得4格挡。选择一个塔系，建造或升级其防御塔（受对应塔系等级上限限制）。,费用降至0；获得4格挡，并选择一个塔系，完成同样的建造或升级。,四个塔系的起始建设入口,王国保卫战通用建设主题,用户确认牌效；0.5.1修复选塔描述并通过用户复测，已清理,Dualcast
 GENERAL_GERALD,杰拉尔德爵士,Basic,Basic,Skill,1,1,自己,英雄,,获得8格挡。切换为英雄：杰拉尔德爵士；驻场时，每当你受到敌人的攻击，对攻击者造成等同于本次被格挡抵消的伤害。,获得10格挡。切换为英雄：杰拉尔德爵士；驻场时，每当你受到敌人的攻击，对攻击者造成等同于本次被格挡抵消的伤害。,起始守备英雄；以格挡抵消量反射敌方攻击,KR1：Gerald Lightseeker；沿用用户称呼,用户已确认本次修改及按格挡抵消量反射；未实现及平衡验证,Zap
 GENERAL_SWORD_THRUST,动脉打击,Solo,Common,Attack,1,1,一个敌人,,,造成8伤害，施加3流血。,造成11伤害，施加4流血。,直接攻击与流血积累,王国保卫战2：动脉打击；原作要点：圣殿骑士切断动脉，造成伤害并附加流血。本地名称键：TOWER_TEMPLAR_ARTERIAL_NAME；尖塔效果为回合制改编。,名称、1费、8/11伤害、3/4流血及失血忽略格挡已确认；持有者所属方回合结束结算、不衰减、每次结算≥10层且存活施加1易伤已确认；0.3.0实装完成并通过用户测试，临时部署已清理,Uproar
 GENERAL_ARROW_VOLLEY,双箭齐发,Solo,Common,Attack,1,1,一个敌人,,,造成4伤害两次。,造成6伤害两次。,双段射击,王国保卫战2：双箭齐发；原作要点：弓箭手有机会同时射出两支箭。本地名称键：UPGRADE_ARCHER_SV_TWIN_SHOT_NAME；尖塔效果为回合制改编。,原作技能对应改编草案；费用与数值未平衡验证,ColdSnap

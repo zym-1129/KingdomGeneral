@@ -1,0 +1,14 @@
+{
+  "Militia": {
+    "name": "民兵",
+    "attackLabel": "攻击 {Damage}"
+  },
+  "Footman": {
+    "name": "步兵",
+    "attackLabel": "攻击 {Damage}"
+  },
+  "Knight": {
+    "name": "骑士",
+    "attackLabel": "攻击 {Damage}"
+  }
+}

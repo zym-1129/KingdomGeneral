@@ -42,10 +42,10 @@
     "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "[gold]防御塔[/gold]。\n获得4点[gold]格挡[/gold]。选择一个塔系，建造或升级其[gold]防御塔[/gold]（受对应塔系等级上限限制）。",
-    "baseText": "[gold]防御塔[/gold]。\n获得4点[gold]格挡[/gold]。选择一个塔系，建造或升级其[gold]防御塔[/gold]（受对应塔系等级上限限制）。",
-    "upgradedText": "[gold]防御塔[/gold]。\n获得4点[gold]格挡[/gold]。选择一个塔系，建造或升级其[gold]防御塔[/gold]（受对应塔系等级上限限制）。",
-    "implemented": false
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。选择一个塔系，建造或升级其防御塔。",
+    "baseText": "获得{Block:diff()}点[gold]格挡[/gold]。选择一个塔系，建造或升级其防御塔。",
+    "upgradedText": "获得{Block:diff()}点[gold]格挡[/gold]。选择一个塔系，建造或升级其防御塔。",
+    "implemented": true
   },
   {
     "id": "GENERAL_GERALD",

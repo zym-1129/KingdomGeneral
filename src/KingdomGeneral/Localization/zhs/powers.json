@@ -11,5 +11,21 @@
   "Cooldown": {
     "title": "法术冷却",
     "description": "每个本人回合开始、抽牌前，冷却减少1。归零的牌随机插回抽牌堆。\n{Cards}"
+  },
+  "ArcherTower": {
+    "title": "箭塔",
+    "description": "当前{Amount}级。每打出一张单体攻击牌后，对随机敌人造成{Damage}点伤害。不受力量、易伤或虚弱影响。"
+  },
+  "ArtilleryTower": {
+    "title": "炮塔",
+    "description": "当前{Amount}级。你的群体攻击牌忽略敌人格挡，每段伤害增加{Damage}。"
+  },
+  "MageTower": {
+    "title": "法师塔",
+    "description": "当前{Amount}级。每回合打出第2张技能牌后，对随机敌人造成{Damage}点伤害，忽略格挡，并减少其1点敏捷。"
+  },
+  "BarracksTower": {
+    "title": "兵营",
+    "description": "当前{Amount}级。每次升级立即召集{Soldier}；每2个本人回合开始补充1名。补兵进度{Progress}/2。满员替换最早召集者。"
   }
 }

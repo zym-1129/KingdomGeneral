@@ -2,5 +2,7 @@
   "spell.title": "法术",
   "spell.description": "施放后进入冷却区；冷却结束后随机插回抽牌堆。",
   "cooldown2.title": "冷却2",
-  "cooldown2.description": "施放后冷却2个本人回合。每个本人回合开始、抽牌前减少1，归零时随机插回抽牌堆。冷却期间不参与抽牌或洗牌。"
+  "cooldown2.description": "施放后冷却2个本人回合。每个本人回合开始、抽牌前减少1，归零时随机插回抽牌堆。冷却期间不参与抽牌或洗牌。",
+  "tower.title": "防御塔",
+  "tower.description": "建设防御塔。空塔位建为I级，已有基础塔提升1级，当前最高III级。"
 }

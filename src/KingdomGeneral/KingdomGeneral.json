@@ -2,13 +2,16 @@
   "id": "KingdomGeneral",
   "name": "王国保卫战：将军（卡池原型）",
   "author": "KingdomGeneral Mod Project",
-  "description": "新增可选角色将军及91种图鉴卡牌。打击、防御、动脉打击、天降火雨，以及流血、灼伤、法术冷却已实装；其余卡牌展示设计描述，美术和初始遗物暂用原版内容。",
-  "version": "0.4.1",
+  "description": "新增可选将军和91种图鉴卡牌。打击、防御、动脉打击、天降火雨、建设阵地及四系基础塔、民兵/步兵/骑士已实装；其余占位，士兵美术暂用铁甲战士。",
+  "version": "0.5.1",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,
   "affects_gameplay": true,
   "dependencies": [
-    { "id": "BaseLib", "min_version": "3.4.7" }
+    {
+      "id": "BaseLib",
+      "min_version": "3.4.7"
+    }
   ]
 }

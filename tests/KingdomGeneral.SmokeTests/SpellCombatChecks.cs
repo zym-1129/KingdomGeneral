@@ -18,6 +18,9 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 internal static class SpellCombatChecks
 {
+    public static void EnableRuntimeIds(Type prefixPatch) =>
+        new Harmony("KingdomGeneral.HeadlessNamespacedIds").CreateClassProcessor(prefixPatch).Patch();
+
     public static void Setup()
     {
         var harmony = new Harmony("KingdomGeneral.HeadlessSpellChecks");
@@ -31,10 +34,14 @@ internal static class SpellCombatChecks
             prefix: new HarmonyMethod(typeof(SpellCombatChecks), nameof(NoTestSaveManager)));
         GeneralCooldownPile.Register();
         GeneralSpellKeywords.Register();
+        GeneralCombatPatches.Register();
         var keywordModel = ModelDb.GetById<GeneralSpellKeywords>(ModelDb.GetId<GeneralSpellKeywords>());
         typeof(CustomPiles).Assembly.GetType("BaseLib.Patches.Localization.ModelLocPatch", true)!
             .GetMethod("AddModelLoc", BindingFlags.NonPublic | BindingFlags.Static)!
-            .Invoke(null, new object[] { new Dictionary<ModelId, AbstractModel> { [keywordModel.Id] = keywordModel } });
+            .Invoke(null, new object[] { new Dictionary<ModelId, AbstractModel> { [keywordModel.Id] = keywordModel,
+                [ModelDb.Monster<KingdomGeneral.Soldiers.GeneralMilitia>().Id] = ModelDb.Monster<KingdomGeneral.Soldiers.GeneralMilitia>(),
+                [ModelDb.Monster<KingdomGeneral.Soldiers.GeneralFootman>().Id] = ModelDb.Monster<KingdomGeneral.Soldiers.GeneralFootman>(),
+                [ModelDb.Monster<KingdomGeneral.Soldiers.GeneralKnight>().Id] = ModelDb.Monster<KingdomGeneral.Soldiers.GeneralKnight>() } });
         // Apply actual BaseLib integration for pile lookup, membership and keyword
         // formatting; no native UI patches or game installation writes.
         foreach (var name in new[] { "Content.GetCombatPile", "Content.IsCombatPile", "Content.SpecialPileInCombat",
@@ -122,6 +129,8 @@ internal static class SpellCombatChecks
         await card.AfterCardPlayed(context, Play(card, 1, 2));
         await card.AfterCardPlayed(context, Play(card, 1, 2));
         Check(card.RemainingCooldown == 2 && player.Creature.GetPowerAmount<GeneralCooldownPower>() == 1, "Final replay starts one cooldown entry");
+        card.SetToFreeThisCombat();
+        Check(card.EnergyCost.GetWithModifiers(CostModifiers.All) == 0, "Native TouchOfInsanity combat discount sets zero");
         var pile = GeneralCooldownPile.For(player)!;
         await CardPileCmd.Add(card, GeneralCooldownPile.Cooldown, skipVisuals: true);
         Check(card.Pile == pile && pile.IsCombatPile && player.Piles.Contains(pile), "Actual BaseLib custom pile lookup/membership works");
@@ -144,6 +153,7 @@ internal static class SpellCombatChecks
         await Hook.BeforeHandDraw(state, player, context);
         Check(card.RemainingCooldown == 0 && card.Pile == player.PlayerCombatState!.DrawPile && second.RemainingCooldown == 1 && second.Pile == pile, "Due copy returns to draw pile before draw; later copy remains cooling");
         Check(player.PlayerCombatState!.DrawPile.Cards.Where(c => c != card).SequenceEqual(new[] { firstFiller, secondFiller }), "Random insertion preserves other card order");
+        Check(card.EnergyCost.GetWithModifiers(CostModifiers.All) == 0, "Same actual spell keeps combat-long discount after cooldown return");
         Check(card.IsUpgraded && clock.Amount == 1, "Returned actual copy retains upgrade and count updates");
         await Hook.BeforeHandDraw(state, player, context);
         Check(second.Pile == player.PlayerCombatState!.DrawPile && pile.Cards.Count == 0
@@ -177,7 +187,7 @@ internal static class SpellCombatChecks
         Resources = default, IsAutoPlay = false, PlayIndex = index, PlayCount = count
     };
 
-    private static (CombatState, Player, Creature) MakeCombat()
+    internal static (CombatState, Player, Creature) MakeCombat()
     {
         var state = new CombatState();
         var turnType = typeof(CombatManager).Assembly.GetType("MegaCrit.Sts2.Core.Combat.CombatTurnState", true)!;
@@ -191,7 +201,7 @@ internal static class SpellCombatChecks
         return (state, player, AddEnemy(state));
     }
 
-    private static Creature AddEnemy(CombatState state, int hp = 100)
+    internal static Creature AddEnemy(CombatState state, int hp = 100)
     {
         var enemy = state.CreateCreature(ModelDb.Monster<TwigSlimeS>().ToMutable(), CombatSide.Enemy, null);
         enemy.SetMaxHpInternal(hp);
@@ -200,7 +210,7 @@ internal static class SpellCombatChecks
         return enemy;
     }
 
-    private static Player MakePlayer(ulong id)
+    internal static Player MakePlayer(ulong id)
     {
         // No inventory/unlock initialization: UnlockState's eager "all" field
         // requires every vanilla encounter. Use the actual player constructor
@@ -212,6 +222,6 @@ internal static class SpellCombatChecks
             null, null, null, null, null });
     }
 
-    private static void SetTurnState(object? value) => typeof(CombatManager)
+    internal static void SetTurnState(object? value) => typeof(CombatManager)
         .GetField("_turnState", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(CombatManager.Instance, value);
 }

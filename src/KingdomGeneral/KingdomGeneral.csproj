@@ -9,6 +9,10 @@
     <BaseLibDirectory Condition="'$(BaseLibDirectory)' == ''">D:\steam\steamapps\workshop\content\2868840\3737335127\BaseLib</BaseLibDirectory>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDirectory)\data_sts2_windows_x86_64\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="sts2">
       <HintPath>$(GameDirectory)\data_sts2_windows_x86_64\sts2.dll</HintPath>
       <Private>false</Private>
@@ -27,6 +31,8 @@
     <EmbeddedResource Include="Localization\zhs\cards.json" />
     <EmbeddedResource Include="Localization\zhs\powers.json" />
     <EmbeddedResource Include="Localization\zhs\keywords.json" />
+    <EmbeddedResource Include="Localization\zhs\monsters.json" />
+    <EmbeddedResource Include="Localization\zhs\tower_choices.json" />
     <None Update="KingdomGeneral.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
