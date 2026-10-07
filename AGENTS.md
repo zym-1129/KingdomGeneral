@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-本轮状态：0.7.2修复圣骑士回合末单体3/全体6轮替（神圣打击由本人发动并替代普通攻击），精简12张IV牌/Buff描述，补齐四种基础塔与全部IV分支的独立机制悬停及圣骑士3/6意图。Release零警告零错误，121项反馈专项、158项IV及既有回归通过。0.7.1用户反馈未通过；最近验收仍v0.6.1，0.7.2待游戏复测。
+本轮状态：0.7.2圣骑士轮替、塔悬停功能通过用户复测，已退出并清理临时部署，6本体/8其他Mod文件哈希及完整集合一致。本轮继续制作0.7.3塔文本修订：标题删去“机制”，效果直接描述，不引用熔炉爆裂等技能名；只改展示措辞，待复测。
 
 本文件适用于整个项目。开始工作时先阅读[开发与工作文档](docs/DEVELOPMENT.md)与[将军角色设计总览](docs/将军角色设计总览.md)，并按当前任务阅读相关源码。
 
@@ -320,3 +320,7 @@ Build-General.ps1与SmokeTests Release均零警告零错误；99模型、198描�
 已确认游戏退出，按receipt清理未通过用户反馈的0.7.1临时DLL/清单与空目录；game-arcane-cleanup.json核对6本体/8其他Mod文件SHA-256及完整集合一致。独立game-tower-feedback-before.json随后建立本轮基线，0.7.2仅临时安装到mods/KingdomGeneral的DLL和清单，game-tower-feedback-after.json复核6本体/8其他Mod文件与集合一致；receipt=installed-awaiting-user-test。最近验收仍v0.6.1，不创建v0.7.2验收标签。
 
 等待用户复测圣骑士召集当回合起3→全体6→3轮替、神圣打击攻击动画/头顶意图、自疗4，以及四系I—III/IV的简洁Buff正文与专门机制悬停。测试结束退出游戏后必须执行Deploy-General.ps1 -Mode Remove，并用python .work/tower-feedback-baseline.py cleanup复核本轮基线，更新三个入口后再保存验收Git版本。当前源码与设计保存为待游戏复测的本地Git提交。
+
+### 0.7.2用户复测与清理
+
+用户反馈“没有问题”，圣骑士3/6轮替与塔悬停功能通过本轮复测；同时要求继续修订塔展示文本，标题删除“机制”，自动钻地武器平台直接说明效果，全部塔措辞对照原版Power/卡牌。本次验收限于反馈覆盖功能，不扩大为完整玩法/多人/平衡验收。已确认无SlayTheSpire2进程，按receipt执行Remove删除本轮DLL、清单及空目录；python .work/tower-feedback-baseline.py cleanup复核6本体/8其他Mod SHA-256与完整集合一致，receipt=removed。源码构建包保留，保存本地Git v0.7.2；下一文本修订独立为0.7.3。
