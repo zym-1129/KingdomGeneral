@@ -61,13 +61,13 @@ internal static class TowerFeedbackChecks
             {
                 (state,player,enemy)=SpellCombatChecks.MakeCombat();
                 var choice=GeneralTowerCmd.Choices(player).Single(option=>option.Kind==kind).Card;
-                Check(choice.HoverTips.OfType<HoverTip>().Any(t=>t.Title?.EndsWith("机制")==true),"Base construction choice has mechanism hover "+kind);
+                Check(choice.HoverTips.OfType<HoverTip>().Any(t=>t.Title==choice.Title.Split(' ')[0]),"Base construction choice has mechanism hover "+kind);
                 for(var level=1;level<=3;level++)
                 {
                     await GeneralTowerCmd.Build(context,player,kind,null);
                     var power=GeneralTowerCmd.Get(player,kind)!;
                     var tips=power.HoverTips.OfType<HoverTip>().ToArray();
-                    Check(tips.Any(t=>t.Title?.EndsWith("机制")==true),"Live base tower mechanic hover "+kind+level);
+                    Check(tips.Any(t=>t.Title==power.Title.GetFormattedText()),"Live base tower mechanic hover "+kind+level);
                     Check(tips.All(t=>!t.Description.Contains('{')),"Base power hover formats every dynamic field "+kind+level);
                 }
             }
@@ -76,7 +76,7 @@ internal static class TowerFeedbackChecks
                 (state,player,enemy)=SpellCombatChecks.MakeCombat();
                 var card=(GeneralTowerCard)state.CreateCard(prototype,player);
                 var tips=card.HoverTips.OfType<HoverTip>().ToArray();
-                Check(tips.Any(t=>t.Title==card.Title+"机制"),"Compendium IV card has named branch mechanism hover "+card.Title);
+                Check(tips.Any(t=>t.Title==card.Title),"Compendium IV card has named branch mechanism hover "+card.Title);
                 var text=card.GetDescriptionForPile(PileType.None);
                 Check(!text.Contains("Power") && !text.Contains("计算") && !text.Contains("存活可命中") && text.Length<230,"IV card body contains concise effects, no implementation examples "+card.Title);
                 var baseText=text;card.UpgradeInternal();card.FinalizeUpgradeInternal();
@@ -84,13 +84,13 @@ internal static class TowerFeedbackChecks
                 await GeneralTowerCmd.SelectBranch(context,player,card.Branch,card);
                 while(GeneralTowerCmd.Get(player,card.Branch.Kind())!.Level<3)await GeneralTowerCmd.Build(context,player,card.Branch.Kind(),card);
                 var ivChoice=GeneralTowerCmd.Choices(player).Single(option=>option.Kind==card.Branch.Kind()).Card;
-                Check(ivChoice.HoverTips.OfType<HoverTip>().Any(t=>t.Title==prototype.Title+"机制"),"IV construction choice preserves branch mechanism hover "+prototype.Title);
+                Check(ivChoice.HoverTips.OfType<HoverTip>().Any(t=>t.Title==prototype.Title),"IV construction choice preserves branch mechanism hover "+prototype.Title);
                 await GeneralTowerCmd.Build(context,player,card.Branch.Kind(),card);
                 var power=GeneralTowerCmd.Get(player,card.Branch.Kind())!;
                 var powerTips=power.HoverTips.OfType<HoverTip>().ToArray();
-                Check(powerTips.Any(t=>t.Title==prototype.Title+"机制"),"IV buff exposes named mechanism hover "+prototype.Title);
+                Check(powerTips.Any(t=>t.Title==prototype.Title),"IV buff exposes named mechanism hover "+prototype.Title);
                 Check(powerTips.All(t=>!t.Description.Contains('{')),"IV buff hover formats every field "+prototype.Title);
-                Check(GeneralTowerCmd.Unlock(player,card.Branch.Kind())!.HoverTips.OfType<HoverTip>().Any(t=>t.Title==prototype.Title+"机制"),"Unlock marker exposes selected branch mechanism "+prototype.Title);
+                Check(GeneralTowerCmd.Unlock(player,card.Branch.Kind())!.HoverTips.OfType<HoverTip>().Any(t=>t.Title==prototype.Title),"Unlock marker exposes selected branch mechanism "+prototype.Title);
             }
             return count;
         }

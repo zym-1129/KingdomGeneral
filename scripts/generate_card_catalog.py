@@ -71,6 +71,8 @@ def clean_effect(text, card):
     if card["cooldown"] is not None:
         text = f"法术。冷却{card['cooldown']}。\n" + text
     words = ["格挡", "虚弱", "易伤", "中毒", "流血", "灼伤", "抽牌堆", "弃牌堆", "手牌", "法术", "英雄", "防御塔", "召集"]
+    if "card_text" in card:
+        words.extend(["力量", "敏捷", "诅咒"])
     text = re.sub("|".join(sorted(words, key=len, reverse=True)), lambda m: f"[gold]{m[0]}[/gold]", text)
     return text
 
