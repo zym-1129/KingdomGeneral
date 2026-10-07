@@ -21,14 +21,14 @@
       "Rare": 28
     },
     "type": {
-      "Attack": 31,
-      "Skill": 34,
+      "Attack": 30,
+      "Skill": 35,
       "Power": 23
     },
     "rarity_by_type": {
       "Common": {
-        "Attack": 12,
-        "Skill": 8
+        "Attack": 11,
+        "Skill": 9
       },
       "Rare": {
         "Attack": 9,
@@ -52,8 +52,8 @@
       "Ancient": 2
     },
     "type": {
-      "Attack": 32,
-      "Skill": 42,
+      "Attack": 31,
+      "Skill": 43,
       "Power": 25
     },
     "rarity_by_type": {
@@ -66,8 +66,8 @@
         "Skill": 3
       },
       "Common": {
-        "Attack": 12,
-        "Skill": 8
+        "Attack": 11,
+        "Skill": 9
       },
       "Rare": {
         "Attack": 9,
@@ -197,34 +197,36 @@
       "target": "一个敌人",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "造成4伤害两次。",
-      "upgraded_effect": "造成6伤害两次。",
-      "design_role": "双段射击",
+      "base_effect": "造成1点伤害两次。额外触发1次箭塔效果。",
+      "upgraded_effect": "造成1点伤害两次。额外触发2次箭塔效果。",
+      "design_role": "低直接伤害、额外发动箭塔行动",
       "origin": "王国保卫战2：双箭齐发；原作要点：弓箭手有机会同时射出两支箭。本地名称键：UPGRADE_ARCHER_SV_TWIN_SHOT_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
       "reference_slot": "ColdSnap",
-      "card_text": "造成4点伤害两次。",
-      "upgraded_card_text": "造成6点伤害两次。"
+      "card_text": "造成1点伤害两次。\n额外触发1次箭塔效果。",
+      "upgraded_card_text": "造成1点伤害两次。\n额外触发2次箭塔效果。",
+      "design_rules": "此单体攻击牌正常触发箭塔1次，牌内额外触发基础1/升级2次，合计2/3次；两段直接攻击不各自追加正常触发。需有已建箭塔，按当前等级/分支执行，未建时不建设或临时生成塔。"
     },
     {
       "id": "GENERAL_SHIELD_BASH",
       "name": "多重战斧",
       "pool": "Solo",
       "rarity": "Common",
-      "type": "Attack",
+      "type": "Skill",
       "cost": 1,
       "upgraded_cost": 1,
-      "target": "一个敌人",
+      "target": "自己",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "造成5伤害两次。",
-      "upgraded_effect": "造成7伤害两次。",
-      "design_role": "双斧连续攻击",
+      "base_effect": "你的所有士兵获得3点力量。",
+      "upgraded_effect": "你的所有士兵获得4点力量。",
+      "design_role": "强化全体存活士兵的力量",
       "origin": "王国保卫战1：多重战斧；原作要点：蛮族增加战斧，提升攻击伤害。本地名称键：TOWER_BARBARIANS_DOUBLE_AXE_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
       "reference_slot": "SweepingBeam",
-      "card_text": "造成5点伤害两次。",
-      "upgraded_card_text": "造成7点伤害两次。"
+      "card_text": "你的所有士兵获得3点力量。",
+      "upgraded_card_text": "你的所有士兵获得4点力量。",
+      "design_rules": "只给予本人存活士兵实体力量，不给予将军或英雄Power；移除旧的两次直接攻击。按纯强化效果整理为技能牌，费用不变。"
     },
     {
       "id": "GENERAL_FOCUS_FIRE",
@@ -237,14 +239,14 @@
       "target": "一个敌人",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "造成8伤害，施加1易伤。",
-      "upgraded_effect": "造成11伤害，施加2易伤。",
+      "base_effect": "造成8点伤害。给予2层易伤。",
+      "upgraded_effect": "造成11点伤害。给予3层易伤。",
       "design_role": "弱点标记与后续集火",
       "origin": "王国保卫战6：揭示弱点；原作要点：标记目标，提高其受到的各来源伤害。本地名称键：TOWER_ARCHERS_4_SKILL_A_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
       "reference_slot": "FocusedStrike",
-      "card_text": "造成8点伤害。\n给予1层易伤。",
-      "upgraded_card_text": "造成11点伤害。\n给予2层易伤。"
+      "card_text": "造成8点伤害。\n给予2层易伤。",
+      "upgraded_card_text": "造成11点伤害。\n给予3层易伤。"
     },
     {
       "id": "GENERAL_ANTI_CAVALRY",
@@ -252,23 +254,24 @@
       "pool": "Solo",
       "rarity": "Common",
       "type": "Attack",
-      "cost": 1,
-      "upgraded_cost": 1,
+      "cost": 2,
+      "upgraded_cost": 2,
       "target": "一个敌人",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "造成11伤害，忽略目标格挡。",
-      "upgraded_effect": "造成15伤害，忽略目标格挡。",
-      "design_role": "投矛穿透格挡",
+      "base_effect": "造成10点伤害两次。你的所有士兵立即攻击一次。",
+      "upgraded_effect": "造成12点伤害两次。你的所有士兵立即攻击一次。",
+      "design_role": "两次长矛攻击并命令全体士兵攻击",
       "origin": "王国保卫战3：远古橡木矛；原作要点：森林守护者投掷造成真实伤害的长矛。本地名称键：TOWER_FOREST_KEEPERS_OAK_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
       "reference_slot": "Claw",
-      "card_text": "造成11点伤害，无视格挡。",
-      "upgraded_card_text": "造成15点伤害，无视格挡。"
+      "card_text": "造成10点伤害两次。\n你的所有士兵立即攻击一次。",
+      "upgraded_card_text": "造成12点伤害两次。\n你的所有士兵立即攻击一次。",
+      "design_rules": "本轮按完整新效果替换旧效果，不保留旧忽略格挡；所有本人存活士兵各立即发动一次其攻击，不消耗或重置自然回合末行动。"
     },
     {
       "id": "GENERAL_AIR_FIRST",
-      "name": "先打飞的！",
+      "name": "王国防空战",
       "pool": "Solo",
       "rarity": "Common",
       "type": "Attack",
@@ -277,14 +280,15 @@
       "target": "一个敌人",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "造成4伤害。若该敌人计划攻击，施加1虚弱。",
-      "upgraded_effect": "伤害增加至6。",
-      "design_role": "零费控制与战术梗",
-      "origin": "系列对空优先的玩家战术；不新增飞行属性",
-      "status": "初版设计建议；未平衡验证",
+      "base_effect": "造成4点伤害。触发1次法师塔效果。",
+      "upgraded_effect": "造成6点伤害。触发1次法师塔效果。",
+      "design_role": "免费攻击并额外发动法师塔行动",
+      "origin": "系列对空优先的王国防空战梗；本轮名称与效果按用户指定改编。",
+      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
       "reference_slot": "BallLightning",
-      "card_text": "造成4点伤害。\n如果敌人意图攻击，给予1层虚弱。",
-      "upgraded_card_text": "造成6点伤害。\n如果敌人意图攻击，给予1层虚弱。"
+      "card_text": "造成4点伤害。\n触发1次法师塔效果。",
+      "upgraded_card_text": "造成6点伤害。\n触发1次法师塔效果。",
+      "design_rules": "旧攻击意图条件和虚弱移除；法师塔须已建造，按当前等级/分支额外行动一次。正常第二张技能计数不因这张攻击牌增加或重置。"
     },
     {
       "id": "GENERAL_FOREST_AMBUSH",
@@ -297,14 +301,15 @@
       "target": "一个敌人",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "造成7伤害。若该敌人未计划攻击，额外造成6伤害。",
-      "upgraded_effect": "造成10伤害。若该敌人未计划攻击，额外造成6伤害。",
+      "base_effect": "造成9点伤害。如果敌人的意图不是攻击，额外造成6点伤害。",
+      "upgraded_effect": "造成12点伤害。如果敌人的意图不是攻击，额外造成6点伤害。",
       "design_role": "以敌人非攻击意图替代概率偷袭",
       "origin": "王国保卫战2：偷袭；原作要点：刺客有机会发动额外伤害的偷袭。本地名称键：TOWER_ASSASSIN_SNEAK_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
       "reference_slot": "GoForTheEyes",
-      "card_text": "造成7点伤害。\n如果敌人意图不是攻击，额外造成6点伤害。",
-      "upgraded_card_text": "造成10点伤害。\n如果敌人意图不是攻击，额外造成6点伤害。"
+      "card_text": "造成9点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
+      "upgraded_card_text": "造成12点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
+      "design_rules": "仅将基础伤害7/10改为9/12；保留敌人非攻击意图时额外6点伤害。"
     },
     {
       "id": "GENERAL_CLEAR_STRAGGLERS",
@@ -312,19 +317,19 @@
       "pool": "Solo",
       "rarity": "Common",
       "type": "Attack",
-      "cost": 1,
-      "upgraded_cost": 1,
+      "cost": 3,
+      "upgraded_cost": 3,
       "target": "所有敌人",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "对所有敌人造成6伤害。",
-      "upgraded_effect": "对所有敌人造成9伤害。",
+      "base_effect": "对所有敌人造成24点伤害。",
+      "upgraded_effect": "对所有敌人造成32点伤害。",
       "design_role": "霰弹清场",
       "origin": "王国保卫战1：霰弹射击；原作要点：火枪手的爆炸霰弹造成范围伤害。本地名称键：TOWER_MUSKETEERS_SHRAPNEL_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
       "reference_slot": "CompileDriver",
-      "card_text": "对所有敌人造成6点伤害。",
-      "upgraded_card_text": "对所有敌人造成9点伤害。"
+      "card_text": "对所有敌人造成24点伤害。",
+      "upgraded_card_text": "对所有敌人造成32点伤害。"
     },
     {
       "id": "GENERAL_ALLERIA",
@@ -430,14 +435,15 @@
         "防御塔"
       ],
       "cooldown": null,
-      "base_effect": "建造或升级箭塔，获得3格挡。",
-      "upgraded_effect": "即时格挡增加至6。",
-      "design_role": "箭塔建设与重复打出收益",
+      "base_effect": "对随机敌人造成3点伤害两次。建造或升级箭塔。",
+      "upgraded_effect": "对随机敌人造成5点伤害两次。建造或升级箭塔。",
+      "design_role": "随机两次输出与箭塔建设",
       "origin": "四类基础塔之一",
-      "status": "初版设计建议；未平衡验证",
+      "status": "用户已确认当前设计；尚未同步运行时效果。",
       "reference_slot": "BoostAway",
-      "card_text": "建造或升级箭塔。\n获得3点格挡。",
-      "upgraded_card_text": "建造或升级箭塔。\n获得6点格挡。"
+      "card_text": "对随机敌人造成3点伤害两次。\n建造或升级箭塔。",
+      "upgraded_card_text": "对随机敌人造成5点伤害两次。\n建造或升级箭塔。",
+      "design_rules": "独立箭塔伤害，沿用箭塔不受力量/虚弱/易伤影响的口径，受格挡；技能牌不会触发单体攻击牌监听或直接攻击伤害收益。每段结算前从当前可命中敌人中随机选目标，无目标则结束。"
     },
     {
       "id": "GENERAL_BUILD_BARRACKS",
@@ -516,14 +522,15 @@
       "target": "自己",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "获得6格挡，抽1张牌。",
-      "upgraded_effect": "获得6格挡，抽2张牌。",
-      "design_role": "以格挡表达士兵生存力，保留补给抽牌",
+      "base_effect": "获得6点格挡。每有一名士兵，获得1点能量。",
+      "upgraded_effect": "获得9点格挡。每有一名士兵，获得1点能量。",
+      "design_role": "以存活士兵人数回复当回合能量",
       "origin": "王国保卫战4：军粮；原作要点：战术科技提高军营单位生命值。本地名称键：KR4_UPGRADE_TACTICIAN_WAR_RATIONS_TITLE；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户已确认当前设计；尚未同步运行时效果。",
       "reference_slot": "Hotfix",
-      "card_text": "获得6点格挡。\n抽1张牌。",
-      "upgraded_card_text": "获得6点格挡。\n抽2张牌。"
+      "card_text": "获得6点格挡。\n每有一名士兵，获得1点能量。",
+      "upgraded_card_text": "获得9点格挡。\n每有一名士兵，获得1点能量。",
+      "design_rules": "仅统计所属玩家在能量效果结算时存活的GeneralSoldier实体，最多3名；不计英雄Power、其他玩家或敌方单位。无士兵获得0能量，格挡照常；不牺牲或治疗士兵。正常支付1费后，0/1/2/3名士兵的净能量变化为-1/0/+1/+2；升级只增加格挡。"
     },
     {
       "id": "GENERAL_HOLD_THE_LINE",
@@ -916,18 +923,17 @@
       "cost": 0,
       "upgraded_cost": 0,
       "target": "自己",
-      "keywords": [
-        "消耗"
-      ],
+      "keywords": [],
       "cooldown": null,
-      "base_effect": "本回合下一张具名IV防御塔能力牌的能量费用减少1，最低为0。",
-      "upgraded_effect": "本回合下一张具名IV防御塔能力牌的能量费用减少2，最低为0。",
-      "design_role": "把塔专精金币优惠改为IV牌能量优惠",
+      "base_effect": "选择手牌中最多1张防御塔牌，使其本回合费用减少1，最低为0。",
+      "upgraded_effect": "选择手牌中最多2张防御塔牌，使其本回合费用减少1，最低为0。",
+      "design_role": "选定手牌中的防御塔牌本回合降费",
       "origin": "王国保卫战4：商人行会；原作要点：降低防御塔特殊技能的金币价格。本地名称键：KR4_UPGRADE_TACTICIAN_MERCHANT_TITLE；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户已确认当前设计；尚未同步运行时效果。",
       "reference_slot": "Overclock",
-      "card_text": "本回合下一张IV级防御塔牌的费用减少1，最低为0。",
-      "upgraded_card_text": "本回合下一张IV级防御塔牌的费用减少2，最低为0。"
+      "card_text": "选择手牌中最多1张防御塔牌，使其本回合费用减少1，最低为0。",
+      "upgraded_card_text": "选择手牌中最多2张防御塔牌，使其本回合费用减少1，最低为0。",
+      "design_rules": "选择不同真实手牌副本；只能当前手牌，回合结束还原。可选择基本/基础/IV塔牌，降费不建设塔、不解锁上限，不为后续抽到的牌预存优惠。"
     },
     {
       "id": "GENERAL_RUNE_SHIELD",
@@ -1610,21 +1616,22 @@
       "pool": "Solo",
       "rarity": "Rare",
       "type": "Skill",
-      "cost": 0,
+      "cost": 1,
       "upgraded_cost": 0,
       "target": "自己",
       "keywords": [
         "消耗"
       ],
       "cooldown": null,
-      "base_effect": "抽2张牌。本回合下一张法师塔系的防御塔牌能量费用减少1，最低为0。",
-      "upgraded_effect": "抽3张牌。本回合下一张法师塔系的防御塔牌能量费用减少1，最低为0。",
-      "design_role": "以法师塔牌能量优惠对应法师建造折扣",
+      "base_effect": "选择一张手牌中的法术牌，使其在本场战斗的费用减少1，最低为0。",
+      "upgraded_effect": "选择一张手牌中的法术牌，使其在本场战斗的费用减少1，最低为0。",
+      "design_role": "选定法术副本本场战斗持续降费",
       "origin": "王国保卫战1：玄奥研究；原作要点：降低法师塔建造成本。本地名称键：UPGRADE_MAGESUPHERMETICSTUDY_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "用户已确认当前设计；尚未同步运行时效果。",
       "reference_slot": "SignalBoost",
-      "card_text": "抽2张牌。\n本回合下一张法师塔牌的费用减少1，最低为0。",
-      "upgraded_card_text": "抽3张牌。\n本回合下一张法师塔牌的费用减少1，最低为0。"
+      "card_text": "选择一张手牌中的法术牌，使其在本场战斗的费用减少1，最低为0。",
+      "upgraded_card_text": "选择一张手牌中的法术牌，使其在本场战斗的费用减少1，最低为0。",
+      "design_rules": "同一真实法术副本进入冷却、再回抽牌堆仍保留本场战斗减费；不修改永久牌组，不缩短冷却或复制牌。与其他减费按原版修饰器组合，最低0。"
     },
     {
       "id": "GENERAL_MUSKETEER_GARRISON",
@@ -2495,7 +2502,7 @@
     }
   ],
   "card_pool_adjustment": {
-    "source": "用户在英雄设计阶段允许84张，本轮明确允许删2增6四级塔后扩至88张常规设计；新增六塔效果/稀有度仍为草稿",
+    "source": "用户在英雄设计阶段允许84张，本轮明确允许删2增6四级塔后扩至88张常规设计；新增六塔效果/稀有度仍为草稿；本轮用户改多重战斧为纯士兵强化，设计按技能整理：普通攻击-1/技能+1，无新增或退役ID。",
     "confirmed_total": 88,
     "cell_delta": {
       "Solo": {
@@ -2507,11 +2514,15 @@
         "Rare": {
           "Attack": 1,
           "Power": 2
+        },
+        "Common": {
+          "Attack": -1,
+          "Skill": 1
         }
       }
     },
-    "distribution_status": "88张总数已确认；20普通/40罕见/28稀有及新增牌分配为当前草稿，不再逐格匹配Defect原版",
-    "runtime_status": "0.7.5仅电云每回合金币2→7已编码、本地验证通过；99牌/34实装/65占位与全部其他机制保持。2种可复用能量、2种指定降费和4普通建造特色是待审阅草稿，不计入运行时改动。0.7.4临时部署已清理且基线一致，未获得显式验收，最近标签v0.7.3。"
+    "distribution_status": "88常规/99完整数量与稀有度保持；多重战斧改为纯士兵力量技能，常规30攻击/35技能/23能力，不声称逐格等于Defect。运行时牌型仍旧值，后续实现时同步。",
+    "runtime_status": "0.7.5运行时99牌/34实装/65占位仍保持；本轮仅设计同步，未构建或部署，最近验收v0.7.3。"
   },
   "hero_design_rules": {
     "alric": "用户确认每回合一次，技能和攻击顺序不限",
@@ -2607,7 +2618,7 @@
     "presentation": "0.7.4：全部99牌使用card_text与upgraded_card_text记录实际牌面；基础/升级独立但共享不变文本，原版动态数值与局部升级着色；编写规范见总览及开发文档。"
   },
   "card_revision_proposals": {
-    "stage": "降费组合、箭塔3/5伤害两次及军粮人数供能（1费6/9格挡、每名存活士兵1能量、最多3、无消耗）已确认；其余未明确数字仍为建议。除了电云7外未改运行时。",
+    "stage": "此前已确认军粮、修筑箭塔、商人行会、玄奥研究已合并正式设计cards；其余未确认提案保持独立。新七张修改已同步正式设计。运行时尚未同步本轮设计。",
     "card_count": "改造既有牌，无新增/退役ID，88常规/99完整数量与稀有度/牌型分布均保持",
     "energy_definition": "用户确认可复用能量回复牌指不带消耗、能反复抽取打出的能量牌",
     "approaches": [
@@ -2660,7 +2671,8 @@
             "tradeoff": "奖励高生命兵种与维护士兵健康；同样人数受伤后能量收益可能降低。仅用当前生命，不使用最大生命。"
           },
           "examples": "3名满血民兵总生命18：人数方案3能量，总生命方案1；3名满血骑士总生命30：两方案均3。只作设计比较，不写进牌面。"
-        }
+        },
+        "integration_status": "已合并正式cards、CSV和总览卡牌条目；运行时尚未同步。"
       }
     ],
     "targeted_cost_cards": [
@@ -2676,7 +2688,8 @@
         "base_text": "选择手牌中最多1张防御塔牌，使其本回合费用减少1，最低为0。",
         "upgraded_text": "选择手牌中最多2张防御塔牌，使其本回合费用减少1，最低为0。",
         "changes": "取消消耗；从下一张IV牌优惠改为显式选中手牌塔牌，升级增加选择数；不是每张再减2。",
-        "rules": "选择不同真实手牌副本；只能当前手牌，回合结束还原。可选择基本/基础/IV塔牌，降费不建设塔、不解锁上限，不为后续抽到的牌预存优惠。"
+        "rules": "选择不同真实手牌副本；只能当前手牌，回合结束还原。可选择基本/基础/IV塔牌，降费不建设塔、不解锁上限，不为后续抽到的牌预存优惠。",
+        "integration_status": "已合并正式cards、CSV和总览卡牌条目；运行时尚未同步。"
       },
       {
         "id": "GENERAL_ROYAL_RESERVES",
@@ -2693,7 +2706,8 @@
         "upgraded_text": "选择一张手牌中的法术牌，使其在本场战斗的费用减少1，最低为0。",
         "changes": "去掉抽2/3张与下一张法师塔优惠；本次选择法术本场战斗减1，升级只降本牌费用。",
         "rules": "同一真实法术副本进入冷却、再回抽牌堆仍保留本场战斗减费；不修改永久牌组，不缩短冷却或复制牌。与其他减费按原版修饰器组合，最低0。",
-        "reference": "参考Madness式战斗持续费用修饰与法术冷却真实副本保留；只选法术，不随机选任意牌。"
+        "reference": "参考Madness式战斗持续费用修饰与法术冷却真实副本保留；只选法术，不随机选任意牌。",
+        "integration_status": "已合并正式cards、CSV和总览卡牌条目；运行时尚未同步。"
       }
     ],
     "alternative_cost_mode": {
@@ -2714,7 +2728,8 @@
         "upgraded_text": "对随机敌人造成5点伤害两次。\n建造或升级箭塔。",
         "changes": "用户将随机4/7伤害一次的草稿改为3/5伤害两次；取消正式旧3/6格挡，保持建造/升级。",
         "damage_rules": "独立箭塔伤害，沿用箭塔不受力量/虚弱/易伤影响的口径，受格挡；技能牌不会触发单体攻击牌监听或直接攻击伤害收益。每段结算前从当前可命中敌人中随机选目标，无目标则结束。",
-        "confirmation": "用户已指定基础3、升级5、两次伤害；两次分别随机选敌为当前补充建议，可命中同一敌人。"
+        "confirmation": "用户已指定基础3、升级5、两次伤害；两次分别随机选敌为当前补充建议，可命中同一敌人。",
+        "integration_status": "已合并正式cards、CSV和总览卡牌条目；运行时尚未同步。"
       },
       {
         "id": "GENERAL_BUILD_BARRACKS",
@@ -2755,14 +2770,14 @@
       }
     ],
     "build_rules": "四牌本轮建议仍普通技能1→1费，目标保持自己，随机/全体伤害自动选敌；先结算特色即时效果再建设，所有普通建设仍受现有上限、解锁分支、实际升级召集与3名上限约束。满级时建设不升级，但即时效果仍可结算。",
-    "implementation_order": "审阅后同步电云与四资源牌、四建造牌（共9张，其中兵营/法师建造数值保留）正式效果与目录；电云7金币已先落实。再编码可复用能量/选中降费/四建造即时效果与标准建设，接原版命令/修饰器及动态字段，不新增静态战斗状态。",
+    "implementation_order": "后续按正式cards同步运行时目录、效果、费用与多重战斧技能牌型；其余未确认提案继续讨论，不能用旧提案覆盖已确认cards。",
     "review_checklist": {
       "context": "已读取项目入口、数据、现有实装与原作能源相关源码/中文本地化",
       "clarification": "用户已确认加费指可复用能量回复，并追加指定卡牌降费",
       "options": "已提供即时/延迟、临时/持续降费组合与替代路线",
       "scope_review": "数量/稀有度/牌型/ID不变；电云7、箭塔3/5两次、军粮人数供能与已选降费组合已确认。军粮只统计本人存活士兵，保持法术冷却/塔上限/兵种/英雄来源约束。",
       "user_review": "降费组合已选择，修筑箭塔3/5两次已指定；军粮已选择1费无消耗、6/9格挡及每兵1能量最多3。其他未明确数字继续审阅；正式效果与代码尚未合并。",
-      "implementation": "电云7金币已依用户明确数字先实现；其余新数值是待审阅设计，没有把资源牌/建造草稿写入战斗逻辑。"
+      "implementation": "仅电云7金币已实装；其余确认修改已写正式设计，运行时待用户编码指示。"
     },
     "selected_cost_mode": "用户明确选择推荐组合：商人行会0费无消耗，手牌最多1/2张塔牌本回合减1；玄奥研究1/0费消耗，选中法术本场战斗减1，最低0。"
   }
