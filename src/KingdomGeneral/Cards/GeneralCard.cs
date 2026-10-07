@@ -4,6 +4,8 @@ using KingdomGeneral.CardPools;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.HoverTips;
+using KingdomGeneral.Mechanics;
 
 namespace KingdomGeneral.Cards;
 
@@ -24,12 +26,14 @@ public abstract class GeneralCard : CustomCardModel
     public string DesignId => _definition.Id;
     public string? ConstructionChoiceTitle { get; private set; }
     public string? ConstructionChoiceDescription { get; private set; }
+    public GeneralTowerBranch ConstructionChoiceBranch { get; private set; }
     public override string Title => ConstructionChoiceTitle ?? base.Title;
-    internal void SetConstructionChoice(string title, string description)
+    internal void SetConstructionChoice(string title, string description, GeneralTowerBranch branch = GeneralTowerBranch.None)
     {
         AssertMutable();
         ConstructionChoiceTitle = title;
         ConstructionChoiceDescription = description;
+        ConstructionChoiceBranch = branch;
     }
     public bool IsEffectImplemented => _definition.Implemented;
     public override CardPoolModel Pool => ModelDb.CardPool<GeneralCardPool>();
@@ -38,6 +42,8 @@ public abstract class GeneralCard : CustomCardModel
     public override IEnumerable<CardKeyword> CanonicalKeywords => _definition.StandardKeywords.Select(Enum.Parse<CardKeyword>);
     public override List<(string, string)> Localization => [("title", _definition.Name), ("description", _definition.Description)];
     public override string CustomPortraitPath => CardModel.MissingPortraitPath;
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => ConstructionChoiceBranch == GeneralTowerBranch.None
+        ? GeneralTowerHoverTips.ForCard(DesignId) : GeneralTowerHoverTips.ForTower(ConstructionChoiceBranch.Kind(), ConstructionChoiceBranch);
 
     // Presentation-only cards deliberately execute no designed combat effects.
     protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;

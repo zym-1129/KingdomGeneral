@@ -100,6 +100,8 @@ def main():
                 f"- **确认状态**：{c['status']}", "",
                 f"- **原作对应**：{c['origin']}", "",
             ]
+            if "card_text" in c:
+                lines += ["- **游戏牌面**：" + c["card_text"].replace("\n", " "), ""]
     document = DOCUMENT.read_text(encoding="utf-8")
     assert document.count(START) == document.count(END) == 1
     before, rest = document.split(START)
@@ -125,7 +127,8 @@ def main():
     DOCUMENT.write_text(document, encoding="utf-8")
 
     with (DATA.parent / "general-cards.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(cards[0]))
+        fieldnames = list(dict.fromkeys(key for card in cards for key in card))
+        writer = csv.DictWriter(stream, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows({**c, "keywords": "/".join(c["keywords"])} for c in cards)
     print(f"PASS: exported {len(cards)} cards; audited Defect baseline plus documented design adjustments match every cell.")

@@ -87,7 +87,8 @@ public static class GeneralTowerCmd
                     title = branchText[selected.Branch + ".title"];
                     description = branchText[selected.Branch + ".description"].Replace("{Damage}", damage.ToString()).Replace("{Progress}", "0");
                 }
-                card.SetConstructionChoice(title + " " + new[] { "I", "II", "III", "IV" }[level - 1], description);
+                card.SetConstructionChoice(title + " " + new[] { "I", "II", "III", "IV" }[level - 1], description,
+                    level == 4 ? Unlock(player, option.Item1)!.Branch : GeneralTowerBranch.None);
                 card.SetToFreeThisCombat();
                 return (option.Item1, (CardModel)card);
             }).ToArray();

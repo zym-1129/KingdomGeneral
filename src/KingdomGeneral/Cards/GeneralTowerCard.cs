@@ -11,14 +11,7 @@ public abstract class GeneralTowerCard(string id) : GeneralCard(id)
 {
     public abstract GeneralTowerBranch Branch { get; }
     public override IEnumerable<CardKeyword> CanonicalKeywords => [..base.CanonicalKeywords, GeneralSpellKeywords.Tower];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => Branch switch
-    {
-        GeneralTowerBranch.Rangers => [HoverTipFactory.FromPower<PoisonPower>()],
-        GeneralTowerBranch.ArcaneArchers => [HoverTipFactory.FromPower<WeakPower>()],
-        GeneralTowerBranch.Sorcerer => [HoverTipFactory.FromPower<GeneralCursePower>()],
-        GeneralTowerBranch.Dwaarp => [HoverTipFactory.FromPower<GeneralBurnPower>()],
-        _ => []
-    };
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => GeneralTowerHoverTips.ForTower(Branch.Kind(), Branch);
     protected override Task OnPlay(PlayerChoiceContext context, CardPlay play) =>
         GeneralTowerCmd.SelectBranch(context, Owner, Branch, this);
 }

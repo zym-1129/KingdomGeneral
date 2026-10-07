@@ -3,6 +3,7 @@ using KingdomGeneral.Localization;
 using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.HoverTips;
 
 namespace KingdomGeneral.Powers;
 
@@ -33,6 +34,7 @@ public abstract class GeneralTowerPower : CustomPowerModel
         : new LocString("powers", Id.Entry + "." + ActiveBranch + ".title");
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => GeneralTowerHoverTips.ForTower(Kind, ActiveBranch);
     public override List<(string, string)> Localization => GeneralLocalization.Load("powers", LocalizationSection);
     public override string CustomPackedIconPath => "res://images/atlases/power_atlas.sprites/loop_power.tres";
     public override string CustomBigIconPath => "res://images/powers/loop_power.png";

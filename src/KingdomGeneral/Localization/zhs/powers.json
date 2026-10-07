@@ -14,43 +14,77 @@
   },
   "ArcherTower": {
     "title": "箭塔",
-    "description": "当前{Amount}级。每打出一张单体攻击牌后，对随机敌人造成{Damage}点伤害。不受力量、易伤或虚弱影响。",
+    "description": "每打出单体攻击牌，随机造成{Damage}伤害。",
     "Rangers.title": "游侠匿所",
-    "Rangers.description": "每打出一张单体攻击牌后，对随机存活可命中敌人造成{Damage}伤害，并对同一存活目标施加1中毒；每2个本人回合，对所有敌人施加-2力量。",
+    "Rangers.description": "每打出单体攻击牌，随机造成{Damage}伤害并施加1中毒。每2回合，使所有敌人失去2力量。",
     "Musketeers.title": "火枪手要塞",
-    "Musketeers.description": "每打出一张单体攻击牌后，对随机存活可命中敌人造成{Damage}伤害；每触发3次此效果，对所有敌人造成24伤害。",
+    "Musketeers.description": "每打出单体攻击牌，随机造成{Damage}伤害。每触发3次，对所有敌人造成24伤害。",
     "ArcaneArchers.title": "奥术弓手塔",
-    "ArcaneArchers.description": "每打出一张单体攻击牌后，对随机存活可命中敌人造成{Damage}伤害，忽略格挡；每触发2次此效果，对所有敌人造成8伤害，忽略格挡，并对随机存活可命中的敌人施加1虚弱。"
+    "ArcaneArchers.description": "每打出单体攻击牌，随机造成{Damage}伤害，忽略格挡。每触发2次，对所有敌人造成8伤害，忽略格挡，并随机施加1虚弱。",
+    "Rangers.mechanic.title": "游侠匿所机制",
+    "Rangers.mechanic.description": "箭击后向同一存活敌人施加1中毒。每2个本人回合开始使所有敌人失去2力量。箭击不受力量、虚弱或易伤影响。",
+    "Musketeers.mechanic.title": "火枪手要塞机制",
+    "Musketeers.mechanic.description": "每3次箭塔行动触发一次全体24伤害。行动次数跨回合累计，换分支保留进度；每张单体攻击牌只计一次。",
+    "ArcaneArchers.mechanic.title": "奥术弓手塔机制",
+    "ArcaneArchers.mechanic.description": "箭击与爆裂箭均忽略格挡。每2次箭塔行动触发全体8伤害，随后向随机存活敌人施加1虚弱。计数跨回合累计，换分支保留。",
+    "mechanic.title": "箭塔机制",
+    "mechanic.description": "单体攻击牌打出后，箭塔随机攻击一次。I/II/III级造成1/2/4伤害，不受力量、虚弱或易伤影响。每张牌只触发一次。"
   },
   "ArtilleryTower": {
     "title": "炮塔",
-    "description": "当前{Amount}级。你的群体攻击牌忽略敌人格挡，每段伤害增加{Damage}。",
+    "description": "群体攻击牌忽略格挡，每段伤害增加{Damage}。",
     "Tesla.title": "特斯拉X104",
-    "Tesla.description": "你的群体攻击牌忽略敌人格挡，每段伤害增加9。你的单体攻击牌额外攻击其他所有存活可命中敌人1次，溅射伤害参考万向斩计算。每打出一张攻击牌后，对所有敌人造成6伤害。",
+    "Tesla.description": "群体攻击牌忽略格挡，每段伤害增加9。单体攻击牌溅射其他敌人。每打出攻击牌，对所有敌人造成6伤害。",
     "BattleMecha.title": "T200型战斗机甲",
-    "BattleMecha.description": "你的群体攻击牌忽略敌人格挡，每段伤害增加9。每个本人回合首次打出群体攻击牌后，发射2枚大黄蜂导弹，各对随机存活可命中敌人造成10伤害。",
+    "BattleMecha.description": "群体攻击牌忽略格挡，每段伤害增加9。每回合首次打出群体攻击牌后，发射2枚导弹，各造成10伤害。",
     "Dwaarp.title": "自动钻地武器平台",
-    "Dwaarp.description": "你的群体攻击牌忽略敌人格挡，每段伤害增加9。每个本人回合首次打出群体攻击牌后，触发熔炉爆裂：对所有敌人造成4伤害，并对所有存活敌人施加2灼伤。"
+    "Dwaarp.description": "群体攻击牌忽略格挡，每段伤害增加9。每回合首次打出群体攻击牌后，对所有敌人造成4伤害并施加2灼伤。",
+    "Tesla.mechanic.title": "特斯拉X104机制",
+    "Tesla.mechanic.description": "单体攻击牌对主目标造成的总攻击伤害，会向其他敌人各溅射一次。溅射不再次计算力量、虚弱或易伤，仍受其他敌人格挡；不复制卡牌的非伤害效果。",
+    "BattleMecha.mechanic.title": "T200型战斗机甲机制",
+    "BattleMecha.mechanic.description": "每个本人回合首次群体攻击牌触发两枚10伤害导弹，各自随机选择存活敌人。导弹不享受炮塔对群体攻击牌的加成。",
+    "Dwaarp.mechanic.title": "自动钻地武器平台机制",
+    "Dwaarp.mechanic.description": "每个本人回合首次群体攻击牌触发熔炉爆裂，全体4伤害并向存活敌人施加2灼伤。熔炉爆裂不重复享受群体攻击牌加成。",
+    "mechanic.title": "炮塔机制",
+    "mechanic.description": "群体攻击牌忽略敌人格挡，每段伤害在I/II/III级增加3/6/9。此加成只作用于群体攻击牌，仍结算原本的力量、虚弱和易伤。"
   },
   "MageTower": {
     "title": "法师塔",
-    "description": "当前{Amount}级。每回合打出第2张技能牌后，对随机敌人造成{Damage}点伤害，忽略格挡，并减少其1点敏捷。",
+    "description": "每回合打出第2张技能牌后，随机造成{Damage}伤害，忽略格挡，并减少目标1敏捷。",
     "Sorcerer.title": "魔法师",
-    "Sorcerer.description": "每个本人回合打出第2张技能牌后，对随机存活可命中敌人造成8伤害，忽略格挡；对同一存活目标施加-1敏捷和1回合诅咒。诅咒：受到的伤害增加25%，敌方回合开始时失去4生命，忽略格挡；叠加只增加持续回合数。",
+    "Sorcerer.description": "每回合打出第2张技能牌后，随机造成8伤害，忽略格挡，减少目标1敏捷并施加1回合诅咒。",
     "BlazingGem.title": "炙热宝石",
-    "BlazingGem.description": "每个本人回合打出第2张技能牌后，对随机存活可命中敌人造成8伤害，忽略格挡，并使同一存活目标失去1敏捷。连续命中同一目标时，每次射线伤害额外增加6，最高26；更换目标后恢复为8。被本塔射线击杀的敌人自爆，对其他所有敌人造成6伤害。",
+    "BlazingGem.description": "每回合打出第2张技能牌后，发射射线并减少目标1敏捷。射线忽略格挡，连续命中同一敌人造成8/14/20/26伤害。击杀时，对其他敌人造成6伤害。",
     "Mausoleum.title": "死灵墓",
-    "Mausoleum.description": "每个本人回合打出第2张技能牌后，对随机存活可命中敌人造成8伤害，忽略格挡，并使同一存活目标失去1敏捷；每触发2次此效果，召集1名守墓石像鬼（10生命、2攻击）。"
+    "Mausoleum.description": "每回合打出第2张技能牌后，随机造成8伤害，忽略格挡，并减少目标1敏捷。每触发2次，召集1名守墓石像鬼。",
+    "Sorcerer.mechanic.title": "魔法师机制",
+    "Sorcerer.mechanic.description": "每个本人回合只在第2张技能牌后行动一次。攻击忽略格挡，同一存活目标失去1敏捷并获得1回合诅咒。",
+    "BlazingGem.mechanic.title": "炙热宝石机制",
+    "BlazingGem.mechanic.description": "射线随机选择敌人，忽略格挡。连续命中同一目标，伤害由8依次提高至14、20、26；换目标重置8。射线击杀引发一次6伤害爆炸，爆炸不继续触发射线。",
+    "Mausoleum.mechanic.title": "死灵墓机制",
+    "Mausoleum.mechanic.description": "每2次法师塔行动召集1名守墓石像鬼（10生命、2攻击）。次数跨回合累计，换分支保留；召集共享3名士兵上限。",
+    "mechanic.title": "法师塔机制",
+    "mechanic.description": "每个本人回合打出第2张技能牌后，随机攻击一次。I/II/III级造成3/5/7伤害，忽略格挡，并使同一存活敌人失去1敏捷。"
   },
   "BarracksTower": {
     "title": "兵营",
-    "description": "当前{Amount}级。每次升级立即召集{Soldier}；每2个本人回合开始补充1名。补兵进度{Progress}/2。满员替换最早召集者。",
+    "description": "升级时立即召集{Soldier}，每2回合补充1名。",
     "HolyOrder.title": "神圣秩序",
-    "HolyOrder.description": "每2个本人回合自动召集1名圣骑士。圣骑士每个本人回合开始恢复自身4生命；每2个本人回合额外释放一次神圣打击，对所有敌人造成6伤害。圣骑士12生命、3攻击；每次实际升级立即召集当前等级对应士兵。补兵进度{Progress}/2。",
+    "HolyOrder.description": "每2回合召集1名圣骑士。圣骑士每回合自疗4，回合末交替进行单体3伤害的攻击与全体6伤害的神圣打击。",
     "Barbarians.title": "蛮族大殿",
-    "Barbarians.description": "每个本人回合开始召集1名蛮族（8生命、5攻击）。蛮族自然攻击后对其他敌人造成2伤害。每次实际升级立即召集当前等级对应士兵；满员替换最早召集者。",
+    "Barbarians.description": "每回合召集1名蛮族。蛮族攻击后，对其他敌人造成2伤害。",
     "BladeSingers.title": "咏剑士殿堂",
-    "BladeSingers.description": "每2个本人回合自动召集1名咏剑士。咏剑士10生命、3攻击；剑刃乱舞：每次自然攻击对同一目标造成3伤害2次。当咏剑士按召集顺序承担敌人攻击时，整次剩余攻击伤害由其承担；即使被击倒，溢出也不伤及将军。每次实际升级立即召集当前等级对应士兵。补兵进度{Progress}/2。"
+    "BladeSingers.description": "每2回合召集1名咏剑士。咏剑士攻击2次，并代挡整次敌人攻击。",
+    "HolyOrder.mechanic.title": "神圣秩序机制",
+    "HolyOrder.mechanic.description": "圣骑士12生命、3基础攻击。每个本人回合开始自疗4。回合末从召集当回合起轮替：先单体攻击，再由本人发动全体6伤害的神圣打击；神圣打击替代普通攻击。",
+    "Barbarians.mechanic.title": "蛮族大殿机制",
+    "Barbarians.mechanic.description": "蛮族8生命、5攻击。普通攻击命中主目标后，对其他敌人各造成2伤害。攻击不受虚弱影响，受易伤影响。",
+    "BladeSingers.mechanic.title": "咏剑士殿堂机制",
+    "BladeSingers.mechanic.description": "咏剑士10生命、3攻击，每次普通攻击对同一敌人攻击2次。先结算将军格挡，再按召集顺序承伤；轮到咏剑士时，该次敌人攻击的溢出不伤将军。状态失血不代挡。",
+    "mechanic.title": "兵营机制",
+    "mechanic.description": "每次实际升级立即召集1名当前兵种。I/II/III级为民兵/步兵/骑士，每2个本人回合开始补充1名。IV级按当前分支补兵，换分支保留等待进度。",
+    "summon.title": "召集",
+    "summon.description": "士兵有独立生命，最多3名。满员时最早召集者退场。先结算将军格挡，再由最早存活士兵承担敌人攻击；普通士兵溢出伤将军。士兵在本人回合末攻击，不受虚弱影响，受易伤影响。"
   },
   "Gerald": {
     "title": "英雄：杰拉尔德爵士",
@@ -123,19 +157,19 @@
   },
   "ArcherUnlock": {
     "title": "箭塔四级解锁",
-    "description": "箭塔的等级上限提高至IV级。普通建设可以继续升级；达到IV级时启用已选择的分支。不可叠加。"
+    "description": "箭塔等级上限提高至IV级。"
   },
   "BarracksUnlock": {
     "title": "兵营四级解锁",
-    "description": "兵营的等级上限提高至IV级。普通建设可以继续升级；达到IV级时启用已选择的分支。不可叠加。"
+    "description": "兵营等级上限提高至IV级。"
   },
   "MageUnlock": {
     "title": "法师塔四级解锁",
-    "description": "法师塔的等级上限提高至IV级。普通建设可以继续升级；达到IV级时启用已选择的分支。不可叠加。"
+    "description": "法师塔等级上限提高至IV级。"
   },
   "ArtilleryUnlock": {
     "title": "炮塔四级解锁",
-    "description": "炮塔的等级上限提高至IV级。普通建设可以继续升级；达到IV级时启用已选择的分支。不可叠加。"
+    "description": "炮塔等级上限提高至IV级。"
   },
   "TowerCurse": {
     "title": "诅咒",

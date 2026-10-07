@@ -17,7 +17,8 @@
   },
   "Paladin": {
     "name": "圣骑士",
-    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。每个本人回合开始恢复4生命，每2个本人回合结束额外对所有敌人造成6伤害。不受虚弱影响，受易伤影响。"
+    "attackIntentDescription": "回合结束时，对随机敌人造成{Damage}伤害。下一次行动改为神圣打击。",
+    "holyStrikeIntentDescription": "神圣打击：回合结束时，对所有敌人造成6伤害。替代普通攻击，下一次行动恢复单体攻击。"
   },
   "Barbarian": {
     "name": "蛮族",

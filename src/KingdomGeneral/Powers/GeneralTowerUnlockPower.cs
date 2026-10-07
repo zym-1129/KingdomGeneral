@@ -2,6 +2,7 @@ using BaseLib.Abstracts;
 using KingdomGeneral.Localization;
 using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.HoverTips;
 
 namespace KingdomGeneral.Powers;
 
@@ -12,6 +13,8 @@ public abstract class GeneralTowerUnlockPower : CustomPowerModel
     public void Select(GeneralTowerBranch branch) { AssertMutable(); Branch = branch; InvokeDisplayAmountChanged(); }
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => Branch == GeneralTowerBranch.None ? []
+        : GeneralTowerHoverTips.ForTower(Branch.Kind(), Branch);
     public override List<(string, string)> Localization => GeneralLocalization.Load("powers", LocalizationSection);
     public override string CustomPackedIconPath => "res://images/atlases/power_atlas.sprites/loop_power.tres";
     public override string CustomBigIconPath => "res://images/powers/loop_power.png";

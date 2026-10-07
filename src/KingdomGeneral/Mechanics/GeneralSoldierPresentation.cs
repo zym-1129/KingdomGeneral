@@ -14,6 +14,11 @@ namespace KingdomGeneral.Mechanics;
 public static class GeneralSoldierPresentation
 {
     private const string AttackIntentName = "GeneralSoldierAttackIntent";
+    public static async Task RefreshAttackIntent(Creature soldier)
+    {
+        if (MegaCrit.Sts2.Core.TestSupport.TestMode.IsOn || !soldier.IsAlive || soldier.CombatState is null) return;
+        if (soldier.GetCreatureNode() is { } node) await node.UpdateIntent(Array.Empty<Creature>());
+    }
 
     public static void Register(Harmony harmony)
     {

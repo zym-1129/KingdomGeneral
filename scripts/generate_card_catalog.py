@@ -93,8 +93,8 @@ def upgrade_description(base, upgraded):
 
 
 def export_card(card):
-    base = clean_effect(card["base_effect"], card)
-    upgraded = clean_effect(upgrade_effect(card), card)
+    base = clean_effect(card.get("card_text", card["base_effect"]), card)
+    upgraded = base if "card_text" in card else clean_effect(upgrade_effect(card), card)
     if card["id"] == "GENERAL_STRIKE":
         base = upgraded = "造成{Damage:diff()}点伤害。"
     elif card["id"] == "GENERAL_DEFEND":

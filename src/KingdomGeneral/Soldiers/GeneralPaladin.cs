@@ -3,12 +3,15 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace KingdomGeneral.Soldiers;
 
 public sealed class GeneralPaladin : GeneralSoldier
 {
-    private int _holyProgress;
+    private bool _nextHolyStrike;
+    public bool NextHolyStrike => _nextHolyStrike;
+    public int NextAttackDamage => NextHolyStrike ? 6 : AttackDamage;
     protected override string LocalizationSection => "Paladin";
     public override int MinInitialHp => 12;
     public override int MaxInitialHp => 12;
@@ -19,16 +22,24 @@ public sealed class GeneralPaladin : GeneralSoldier
         if (side != CombatSide.Player || !Creature.IsAlive || Creature.CombatState != state
             || Creature.PetOwner is not { } player || !player.Creature.IsAlive || !participants.Contains(player.Creature)) return;
         await CreatureCmd.Heal(Creature, 4);
-        _holyProgress = Math.Min(2, _holyProgress + 1);
     }
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
     {
-        await base.BeforeSideTurnEnd(context, side, participants);
-        if (side != CombatSide.Player || !Creature.IsAlive || _holyProgress < 2
+        if (side != CombatSide.Player || !Creature.IsAlive
             || Creature.PetOwner is not { } player || !player.Creature.IsAlive || !participants.Contains(player.Creature)) return;
-        _holyProgress = 0;
+        if (!NextHolyStrike)
+        {
+            if (GeneralTowerDamage.Enemies(Creature).Length == 0) return;
+            await GeneralSoldierCmd.Attack(context, Creature);
+            _nextHolyStrike = true;
+            await GeneralSoldierPresentation.RefreshAttackIntent(Creature);
+            return;
+        }
         var targets = GeneralTowerDamage.Enemies(Creature);
-        if (targets.Length > 0)
-            await CreatureCmd.Damage(context, targets, 6, MegaCrit.Sts2.Core.ValueProps.ValueProp.Move, Creature, null, null);
+        if (targets.Length == 0) return;
+        await CreatureCmd.TriggerAnim(Creature, "Attack", 0.2f);
+        await CreatureCmd.Damage(context, targets, 6, ValueProp.Move, Creature, null, null);
+        _nextHolyStrike = false;
+        await GeneralSoldierPresentation.RefreshAttackIntent(Creature);
     }
 }

@@ -123,7 +123,7 @@ internal static class FourthTierTowerCombatChecks
             Check(e.CurrentHp==97,"First paladin turn is natural three only");
             await ((GeneralPaladin)paladin.Monster!).BeforeSideTurnStart(context,CombatSide.Player,[p.Creature],s);
             await ((GeneralPaladin)paladin.Monster!).BeforeSideTurnEnd(context,CombatSide.Player,[p.Creature]);
-            Check(paladin.CurrentHp==12 && e.CurrentHp==88,"Second turn natural three plus six holy strike");
+            Check(paladin.CurrentHp==12 && e.CurrentHp==91,"Second turn holy strike six replaces natural three");
             await barracks.BeforeHandDraw(p,context,s);
             Check(barracks.RecruitmentProgress==1,"IV barracks keeps two-turn recruitment clock");
             await Activate(p,GeneralTowerBranch.BladeSingers);
