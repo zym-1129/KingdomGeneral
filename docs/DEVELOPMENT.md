@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.7.3按原版Power/卡牌句式修订全部塔显示文本。99卡牌（34实装/65占位）、17英雄、12张IV塔与8兵种逻辑/数值不变，Release零警告零错误，121反馈与158 IV及既有回归通过。0.7.2轮替/悬停功能经用户复测并清理，最近验收v0.7.2；0.7.3文本待游戏复测。
+本轮状态：0.7.3全部塔文本通过用户复测，临时部署已清理，6本体/8其他Mod文件SHA-256及完整集合一致，最近验收v0.7.3。继续进行0.7.4全部99张卡牌基础/升级描述修订，仅展示文本，数值与机制不变。
 
 更新日期：2026-10-07（Asia/Shanghai）
 文档状态：0.6.1用户反馈“没有问题，可以保存版本了”，阿斯拉/电云/尼鲁头像及血条下英雄Buff头像通过用户复测。进程检查确认游戏已退出，临时DLL/清单及空目录已删除，receipt=removed；game-hero-icons-before.json的6本体/8其他Mod文件SHA-256及完整集合一致。最近验收版本保存为本地Git v0.6.1；95种卡牌、22种实际效果、73种占位。验收依据为用户反馈，不扩大为完整玩法、全部英雄交互或多人验收。
@@ -1183,3 +1183,7 @@ Build-General.ps1与SmokeTests Release均零警告零错误；99模型、198描�
 ### 0.7.3临时部署待复测
 
 0.7.3已独立临时部署到mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test。game-tower-text-before.json与game-tower-text-after.json核对6本体/8其他Mod SHA-256和完整集合一致。待用户复测塔标题、正文与卡牌的措辞/排版；退出游戏后按receipt执行Deploy-General.ps1 -Mode Remove，再用python .work/tower-text-baseline.py cleanup复核。当前只保存待复测Git提交，不创建v0.7.3验收标签。
+
+### 0.7.3用户验收与清理
+
+用户反馈“没有问题”，全部塔标题、直接效果描述和原版句式通过本轮复测。确认游戏退出后执行Deploy-General.ps1 -Mode Remove，删除本轮DLL/清单及空目录；python .work/tower-text-baseline.py cleanup复核6本体/8其他Mod SHA-256及完整集合一致，receipt=removed。更新三个入口，保存本地Git v0.7.3，未扩大为完整玩法/多人/平衡验收。用户同时授权继续同步全部99卡基础和升级描述，按原版中文描述修订，独立为0.7.4。
