@@ -3,7 +3,7 @@
   "name": "王国保卫战：将军（四级塔原型）",
   "author": "KingdomGeneral Mod Project",
   "description": "新增可选将军和99种图鉴卡牌，17张英雄、12张四级塔、四系基础塔、八种士兵及流血、灼伤、诅咒和火雨冷却已实装；共34种实际效果，其余65种卡牌占位。",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

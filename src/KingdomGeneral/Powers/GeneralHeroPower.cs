@@ -143,7 +143,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
         if (Hero == GeneralHero.Bonehart && target.IsAlive)
             await PowerCmd.Apply<PoisonPower>(context, target, 2, Owner, null);
         if (Hero == GeneralHero.Dianyun && !Turn.Fired)
-        { Turn.Fired = true; await PlayerCmd.GainGold(2, Owner.Player!); }
+        { Turn.Fired = true; await PlayerCmd.GainGold(7, Owner.Player!); }
     }
     public override async Task AfterDamageReceived(PlayerChoiceContext context, Creature target, DamageResult result,
         ValueProp props, Creature? dealer, CardModel? cardSource)

@@ -1428,9 +1428,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n所有士兵恢复{Heal:diff()}点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得2金币。",
-    "baseText": "获得6点[gold]格挡[/gold]。\n所有士兵恢复4点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得2金币。",
-    "upgradedText": "获得9点[gold]格挡[/gold]。\n所有士兵恢复6点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得2金币。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n所有士兵恢复{Heal:diff()}点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得7金币。",
+    "baseText": "获得6点[gold]格挡[/gold]。\n所有士兵恢复4点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得7金币。",
+    "upgradedText": "获得9点[gold]格挡[/gold]。\n所有士兵恢复6点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得7金币。",
     "implemented": true
   },
   {

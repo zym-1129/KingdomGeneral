@@ -173,10 +173,10 @@ internal static class HeroCombatChecks
         Check(player.Gold==gold,"Dianyun requires actual HP damage");
         await CreatureCmd.Damage(context,enemy,3,ValueProp.Move,player.Creature,strike,null);
         await CreatureCmd.Damage(context,enemy,3,ValueProp.Move,player.Creature,strike,null);
-        Check(player.Gold==gold+2,"Dianyun gives exactly two gold once");
+        Check(player.Gold==gold+7,"Dianyun gives exactly seven gold once");
         await Set(GeneralHero.Alleria);await Set(GeneralHero.Dianyun);
-        await CreatureCmd.Damage(context,enemy,3,ValueProp.Move,player.Creature,strike,null);Check(player.Gold==gold+2,"Gold not farmed by switching");
-        await Start();await CreatureCmd.Damage(context,enemy,3,ValueProp.Move,player.Creature,strike,null);Check(player.Gold==gold+4,"Gold resets next owner turn");
+        await CreatureCmd.Damage(context,enemy,3,ValueProp.Move,player.Creature,strike,null);Check(player.Gold==gold+7,"Gold not farmed by switching");
+        await Start();await CreatureCmd.Damage(context,enemy,3,ValueProp.Move,player.Creature,strike,null);Check(player.Gold==gold+14,"Gold resets next owner turn");
         await Set(GeneralHero.TenShi);await Played(strike);await Played(strike);await Played(strike);await Played(strike);
         Check(player.Creature.GetPowerAmount<StrengthPower>()==1,"Ten Shi only second attack, not fourth");
         await Set(GeneralHero.Wilbur); hp=enemy.CurrentHp;
