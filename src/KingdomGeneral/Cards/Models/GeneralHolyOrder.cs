@@ -1,7 +1,8 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+using KingdomGeneral.Mechanics;
+
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralHolyOrder : GeneralCard
+public sealed class GeneralHolyOrder() : GeneralTowerCard("GENERAL_HOLY_ORDER")
 {
-    public GeneralHolyOrder() : base("GENERAL_HOLY_ORDER") { }
+    public override GeneralTowerBranch Branch => GeneralTowerBranch.HolyOrder;
 }

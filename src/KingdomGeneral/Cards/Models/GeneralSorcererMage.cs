@@ -1,7 +1,8 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+using KingdomGeneral.Mechanics;
+
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralSorcererMage : GeneralCard
+public sealed class GeneralSorcererMage() : GeneralTowerCard("GENERAL_SORCERER_MAGE")
 {
-    public GeneralSorcererMage() : base("GENERAL_SORCERER_MAGE") { }
+    public override GeneralTowerBranch Branch => GeneralTowerBranch.Sorcerer;
 }

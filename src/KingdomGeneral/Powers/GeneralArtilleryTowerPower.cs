@@ -2,17 +2,75 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using KingdomGeneral.Mechanics;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace KingdomGeneral.Powers;
 
 public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
 {
     protected override string LocalizationSection => "ArtilleryTower";
-    protected override int EffectAmount => Level * 3;
+    public override GeneralTowerKind Kind => GeneralTowerKind.Artillery;
+    protected override int EffectAmount => Math.Min(Level, 3) * 3;
+    private Dictionary<CardModel, (Creature Target, int Damage)>? _splash;
+    protected override void DeepCloneFields() { base.DeepCloneFields(); _splash = null; }
+    public override Task BeforeHandDraw(Player player, PlayerChoiceContext context, ICombatState state)
+    {
+        if (player == Owner.Player && state == Owner.CombatState) { ResetBranchTurns(); _splash?.Clear(); }
+        return Task.CompletedTask;
+    }
     public bool Affects(Creature? dealer, CardModel? card, ValueProp props) =>
         dealer == Owner && Owner.IsAlive && card?.Owner.Creature == Owner
         && card.Type == CardType.Attack && card.TargetType == TargetType.AllEnemies && props.IsPoweredAttack();
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
         Affects(dealer, cardSource, props) ? EffectAmount : 0m;
+    public override Task AfterDamageGiven(PlayerChoiceContext context, Creature? dealer, DamageResult result,
+        ValueProp props, Creature target, CardModel? cardSource)
+    {
+        if (ActiveBranch != GeneralTowerBranch.Tesla || dealer != Owner || target.Side != CombatSide.Enemy
+            || !props.IsPoweredAttack() || cardSource?.Owner.Creature != Owner || cardSource.Type != CardType.Attack
+            || cardSource.TargetType is not (TargetType.AnyEnemy or TargetType.RandomEnemy)) return Task.CompletedTask;
+        _splash ??= new();
+        var prior = _splash.GetValueOrDefault(cardSource);
+        if (prior.Target is null || prior.Target == target)
+            _splash[cardSource] = (target, prior.Damage + result.TotalDamage + result.OverkillDamage);
+        return Task.CompletedTask;
+    }
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay play)
+    {
+        if (play.Card.Owner.Creature != Owner || !Owner.IsAlive || play.Card.Type != CardType.Attack) return;
+        var branch = ActiveBranch;
+        if (branch == GeneralTowerBranch.Tesla)
+        {
+            if (_splash?.Remove(play.Card, out var splash) == true && splash.Damage > 0)
+            {
+                var other = GeneralTowerDamage.Enemies(Owner).Where(e => e != splash.Target).ToArray();
+                if (other.Length > 0)
+                    await CreatureCmd.Damage(context, other, splash.Damage, ValueProp.Unpowered | ValueProp.Move, Owner, null, null);
+            }
+            await GeneralTowerDamage.All(context, Owner, 6);
+        }
+        else if (play.Card.TargetType == TargetType.AllEnemies && !Progress.UsedThisTurn
+            && branch is GeneralTowerBranch.BattleMecha or GeneralTowerBranch.Dwaarp)
+        {
+            Progress.UsedThisTurn = true;
+            if (branch == GeneralTowerBranch.BattleMecha)
+            {
+                for (var i = 0; i < 2; i++)
+                    if (GeneralTowerCmd.RandomEnemy(Owner) is { } target)
+                        await CreatureCmd.Damage(context, target, 10, ValueProp.Unpowered | GeneralTowerDamage.TowerEffect, Owner, null, null);
+            }
+            else
+            {
+                await GeneralTowerDamage.All(context, Owner, 4);
+                foreach (var target in GeneralTowerDamage.Enemies(Owner))
+                    await PowerCmd.Apply<GeneralBurnPower>(context, target, 2, Owner, null);
+            }
+        }
+        else _splash?.Remove(play.Card);
+    }
 }

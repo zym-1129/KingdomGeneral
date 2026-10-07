@@ -1,5 +1,6 @@
 using System.Reflection;
 using KingdomGeneral.Soldiers;
+using KingdomGeneral.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -23,6 +24,28 @@ public static class GeneralSoldierCmd
         ?? throw new MissingMethodException("PlayerCombatState.OnPetDied");
 
     public static async Task<Creature?> Summon(PlayerChoiceContext context, Player player, int level)
+        => level switch
+        {
+            1 => await SummonSpecies<GeneralMilitia>(context, player),
+            2 => await SummonSpecies<GeneralFootman>(context, player),
+            _ => await SummonSpecies<GeneralKnight>(context, player)
+        };
+
+    public static Task<Creature?> SummonBarracks(PlayerChoiceContext context, Player player)
+    {
+        var tower = player.Creature.GetPower<GeneralBarracksTowerPower>();
+        return tower?.ActiveBranch switch
+        {
+            GeneralTowerBranch.HolyOrder => SummonSpecies<GeneralPaladin>(context, player),
+            GeneralTowerBranch.Barbarians => SummonSpecies<GeneralBarbarian>(context, player),
+            GeneralTowerBranch.BladeSingers => SummonSpecies<GeneralBladeSinger>(context, player),
+            _ => Summon(context, player, tower?.Level ?? 1)
+        };
+    }
+    public static Task<Creature?> SummonGargoyle(PlayerChoiceContext context, Player player) => SummonSpecies<GeneralGargoyle>(context, player);
+    public static Task<Creature?> SummonDesertWarrior(PlayerChoiceContext context, Player player) => SummonSpecies<GeneralDesertWarrior>(context, player);
+
+    private static async Task<Creature?> SummonSpecies<T>(PlayerChoiceContext context, Player player) where T : GeneralSoldier
     {
         if (!player.Creature.IsAlive || player.Creature.CombatState is null) return null;
         var active = Active(player);
@@ -32,25 +55,7 @@ public static class GeneralSoldierCmd
             DetachPet.Invoke(player.PlayerCombatState, [oldest]);
             await CreatureCmd.Escape(oldest);
         }
-        var soldier = level switch
-        {
-            1 => await PlayerCmd.AddPet<GeneralMilitia>(player),
-            2 => await PlayerCmd.AddPet<GeneralFootman>(player),
-            _ => await PlayerCmd.AddPet<GeneralKnight>(player)
-        };
-        if (GeneralHeroCmd.Active(player) is { } hero) await hero.AfterSoldierSummoned(soldier);
-        return soldier;
-    }
-
-    public static async Task<Creature?> SummonDesertWarrior(PlayerChoiceContext context, Player player)
-    {
-        if (!player.Creature.IsAlive || player.Creature.CombatState is null) return null;
-        if (Active(player) is { Count: >= 3 } active)
-        {
-            DetachPet.Invoke(player.PlayerCombatState, [active[0]]);
-            await CreatureCmd.Escape(active[0]);
-        }
-        var soldier = await PlayerCmd.AddPet<GeneralDesertWarrior>(player);
+        var soldier = await PlayerCmd.AddPet<T>(player);
         if (GeneralHeroCmd.Active(player) is { } hero) await hero.AfterSoldierSummoned(soldier);
         return soldier;
     }
@@ -63,6 +68,12 @@ public static class GeneralSoldierCmd
         if (target is null || !target.IsAlive || target.CombatState != soldier.CombatState) return;
         await CreatureCmd.TriggerAnim(soldier, "Attack", 0.2f);
         if (!soldier.IsAlive || !target.IsAlive) return;
-        await CreatureCmd.Damage(context, target, model.AttackDamage, ValueProp.Move, soldier, null, null);
+        for (var i = 0; i < model.AttackHits && soldier.IsAlive && target.IsAlive; i++)
+            await CreatureCmd.Damage(context, target, model.AttackDamage, ValueProp.Move, soldier, null, null);
+        if (soldier.IsAlive && model is GeneralBarbarian)
+        {
+            var others = GeneralTowerDamage.Enemies(soldier).Where(e => e != target).ToArray();
+            if (others.Length > 0) await CreatureCmd.Damage(context, others, 2, ValueProp.Move, soldier, null, null);
+        }
     }
 }

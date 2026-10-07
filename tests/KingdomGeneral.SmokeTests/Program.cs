@@ -72,19 +72,19 @@ var customCharacters = (IEnumerable)baseLib.GetType("BaseLib.Patches.Content.Cus
 Require(customCharacters.Cast<object>().Contains(model), "The actual BaseLib constructor registers the character.");
 var pool = Get("CardPool");
 var cards = ((IEnumerable)Read(pool, "AllCards")).Cast<object>().ToArray();
-Require(cards.Length == 95 && cards.Select(card => Read(card, "DesignId")).Distinct().Count() == 95, "95 unique cards in the actual pool.");
+Require(cards.Length == 99 && cards.Select(card => Read(card, "DesignId")).Distinct().Count() == 99, "99 unique cards in the actual pool.");
 Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
 Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
 Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
-Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 22, "All 17 heroes, Strike, Defend, Arterial Strike, Rain of Fire and construction implement designed effects.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 34, "All 17 heroes, Strike, Defend, Arterial Strike, Rain of Fire and construction implement designed effects.");
 
 using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
 using var catalogDocument = JsonDocument.Parse(catalogStream);
 var catalog = catalogDocument.RootElement.EnumerateArray().ToDictionary(item => item.GetProperty("id").GetString()!, item => item.Clone());
 Require(cards.Count(card => Read(card, "Rarity").ToString() == "Basic") == 4 && cards.Count(card => Read(card, "Rarity").ToString() == "Ancient") == 2, "Basic and Ancient rarity counts.");
 var solo = cards.Where(card => catalog[(string)Read(card, "DesignId")].GetProperty("pool").GetString() == "Solo").ToArray();
-Require(solo.Length == 84, "84 solo reward designs.");
-foreach (var expected in new[] { ("Common", "Attack", 12), ("Common", "Skill", 8), ("Uncommon", "Attack", 10), ("Uncommon", "Skill", 18), ("Uncommon", "Power", 10), ("Rare", "Attack", 9), ("Rare", "Skill", 8), ("Rare", "Power", 9) })
+Require(solo.Length == 88, "88 solo reward designs.");
+foreach (var expected in new[] { ("Common", "Attack", 12), ("Common", "Skill", 8), ("Uncommon", "Attack", 10), ("Uncommon", "Skill", 18), ("Uncommon", "Power", 12), ("Rare", "Attack", 9), ("Rare", "Skill", 8), ("Rare", "Power", 11) })
     Require(solo.Count(card => Read(card, "Rarity").ToString() == expected.Item1 && Read(card, "Type").ToString() == expected.Item2) == expected.Item3, "Rarity/type cross count: " + expected);
 
 // Test-only localization fixture: populate memory without initializing Godot or reading/writing saves.
@@ -130,8 +130,9 @@ var towerPresentationCases = await TowerPresentationChecks.Run();
 var towerCombatCases = await TowerCombatChecks.Run();
 var heroCombatCases = await HeroCombatChecks.Run();
 var heroPortraitCases = HeroPortraitChecks.Run();
+var fourthTierTowerCases = await FourthTierTowerCombatChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases,
+    spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));

@@ -1,7 +1,8 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+using KingdomGeneral.Mechanics;
+
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralRangersHideout : GeneralCard
+public sealed class GeneralRangersHideout() : GeneralTowerCard("GENERAL_RANGERS_HIDEOUT")
 {
-    public GeneralRangersHideout() : base("GENERAL_RANGERS_HIDEOUT") { }
+    public override GeneralTowerBranch Branch => GeneralTowerBranch.Rangers;
 }

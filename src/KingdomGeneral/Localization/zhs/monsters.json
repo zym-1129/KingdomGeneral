@@ -14,5 +14,21 @@
   "DesertWarrior": {
     "name": "沙漠勇士",
     "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
+  },
+  "Paladin": {
+    "name": "圣骑士",
+    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。每个本人回合开始恢复4生命，每2个本人回合结束额外对所有敌人造成6伤害。不受虚弱影响，受易伤影响。"
+  },
+  "Barbarian": {
+    "name": "蛮族",
+    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。同时对其他敌人造成2伤害。不受虚弱影响，受易伤影响。"
+  },
+  "BladeSinger": {
+    "name": "咏剑士",
+    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。对同一目标攻击2次。代挡整次敌人攻击，溢出不伤将军。不受虚弱影响，受易伤影响。"
+  },
+  "Gargoyle": {
+    "name": "守墓石像鬼",
+    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。不受虚弱影响，受易伤影响。"
   }
 }

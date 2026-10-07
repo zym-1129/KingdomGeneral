@@ -6,14 +6,18 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 
 namespace KingdomGeneral.Powers;
 
 public sealed class GeneralMageTowerPower : GeneralTowerPower
 {
     private bool _firedThisTurn;
+    private Creature? _lastRayTarget;
+    private int _rayCharge;
     protected override string LocalizationSection => "MageTower";
-    protected override int EffectAmount => new[] { 3, 5, 7 }[Level - 1];
+    public override GeneralTowerKind Kind => GeneralTowerKind.Mages;
+    protected override int EffectAmount => new[] { 3, 5, 7, 8 }[Level - 1];
     public override Task BeforeHandDraw(Player player, PlayerChoiceContext context, ICombatState state)
     {
         if (player == Owner.Player && state == Owner.CombatState) _firedThisTurn = false;
@@ -30,9 +34,29 @@ public sealed class GeneralMageTowerPower : GeneralTowerPower
         _firedThisTurn = true;
         var target = GeneralTowerCmd.RandomEnemy(Owner);
         if (target is null) return;
-        await CreatureCmd.Damage(context, target, EffectAmount,
-            ValueProp.Unpowered | ValueProp.Unblockable, Owner, null, null);
+        var branch = ActiveBranch;
+        var progress = Progress;
+        var damage = EffectAmount;
+        if (branch == GeneralTowerBranch.BlazingGem)
+        {
+            _rayCharge = target == _lastRayTarget ? Math.Min(_rayCharge + 1, 3) : 0;
+            _lastRayTarget = target;
+            damage = 8 + 6 * _rayCharge;
+        }
+        await CreatureCmd.Damage(context, target, damage,
+            ValueProp.Unpowered | ValueProp.Unblockable | GeneralTowerDamage.TowerEffect, Owner, null, null);
         if (target.IsAlive && target.CombatState == state)
+        {
             await PowerCmd.Apply<DexterityPower>(context, target, -1m, Owner, null);
+            if (branch == GeneralTowerBranch.Sorcerer)
+                await PowerCmd.Apply<GeneralCursePower>(context, target, 1, Owner, null);
+        }
+        if (branch == GeneralTowerBranch.BlazingGem && target.IsDead)
+            await GeneralTowerDamage.All(context, Owner, 6, except: target);
+        if (branch == GeneralTowerBranch.Mausoleum && ++progress.Actions >= 2)
+        {
+            progress.Actions = 0;
+            if (Owner.Player is { } player) await GeneralSoldierCmd.SummonGargoyle(context, player);
+        }
     }
 }

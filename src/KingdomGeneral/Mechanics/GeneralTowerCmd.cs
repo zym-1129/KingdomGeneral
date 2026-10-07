@@ -14,6 +14,39 @@ public enum GeneralTowerKind { Archers, Barracks, Mages, Artillery }
 
 public static class GeneralTowerCmd
 {
+    public static GeneralTowerUnlockPower? Unlock(Player player, GeneralTowerKind kind) => kind switch
+    {
+        GeneralTowerKind.Archers => player.Creature.GetPower<GeneralArcherUnlockPower>(),
+        GeneralTowerKind.Barracks => player.Creature.GetPower<GeneralBarracksUnlockPower>(),
+        GeneralTowerKind.Mages => player.Creature.GetPower<GeneralMageUnlockPower>(),
+        _ => player.Creature.GetPower<GeneralArtilleryUnlockPower>()
+    };
+    public static int MaxLevel(Player player, GeneralTowerKind kind) =>
+        Unlock(player, kind) is { Branch: not GeneralTowerBranch.None } ? 4 : 3;
+
+    public static async Task SelectBranch(PlayerChoiceContext context, Player player, GeneralTowerBranch branch, CardModel? source)
+    {
+        if (branch == GeneralTowerBranch.None || !player.Creature.IsAlive || player.Creature.CombatState is null) return;
+        var kind = branch.Kind();
+        var unlock = Unlock(player, kind);
+        if (unlock is null)
+        {
+            GeneralTowerUnlockPower prototype = kind switch
+            {
+                GeneralTowerKind.Archers => ModelDb.Power<GeneralArcherUnlockPower>(),
+                GeneralTowerKind.Barracks => ModelDb.Power<GeneralBarracksUnlockPower>(),
+                GeneralTowerKind.Mages => ModelDb.Power<GeneralMageUnlockPower>(),
+                _ => ModelDb.Power<GeneralArtilleryUnlockPower>()
+            };
+            var mutable = (GeneralTowerUnlockPower)prototype.ToMutable();
+            mutable.Select(branch);
+            await PowerCmd.Apply(context, mutable, player.Creature, 1, player.Creature, source);
+            unlock = Unlock(player, kind);
+        }
+        unlock?.Select(branch);
+        Get(player, kind)?.RefreshBranch();
+        await Build(context, player, kind, source);
+    }
     public static GeneralTowerPower? Get(Player player, GeneralTowerKind kind) => kind switch
     {
         GeneralTowerKind.Archers => player.Creature.GetPower<GeneralArcherTowerPower>(),
@@ -30,7 +63,7 @@ public static class GeneralTowerCmd
             (GeneralTowerKind.Mages, ModelDb.Card<GeneralBuildMages>()),
             (GeneralTowerKind.Artillery, ModelDb.Card<GeneralBuildArtillery>())
         ];
-        return options.Where(option => (Get(player, option.Item1)?.Level ?? 0) < 3)
+        return options.Where(option => (Get(player, option.Item1)?.Level ?? 0) < MaxLevel(player, option.Item1))
             .Select(option =>
             {
                 var level = (Get(player, option.Item1)?.Level ?? 0) + 1;
@@ -39,13 +72,22 @@ public static class GeneralTowerCmd
                 var text = GeneralLocalization.Load("tower_choices", option.Item1.ToString()).ToDictionary(p => p.Item1, p => p.Item2);
                 var damage = option.Item1 switch
                 {
-                    GeneralTowerKind.Archers => new[] { 1, 2, 4 }[level - 1],
-                    GeneralTowerKind.Artillery => level * 3,
-                    _ => new[] { 3, 5, 7 }[level - 1]
+                    GeneralTowerKind.Archers => new[] { 1, 2, 4, 4 }[level - 1],
+                    GeneralTowerKind.Artillery => Math.Min(level, 3) * 3,
+                    _ => new[] { 3, 5, 7, 8 }[level - 1]
                 };
-                card.SetConstructionChoice(text["title"] + " " + new[] { "I", "II", "III" }[level - 1],
-                    text["description"].Replace("{Damage}", damage.ToString())
-                        .Replace("{Soldier}", new[] { "民兵（6生命／2攻击）", "步兵（8生命／3攻击）", "骑士（10生命／4攻击）" }[level - 1]));
+                if (option.Item1 == GeneralTowerKind.Archers && GeneralHeroCmd.Active(player)?.Hero == GeneralHero.Eridan) damage += 3;
+                var title = text["title"];
+                var description = text["description"].Replace("{Damage}", damage.ToString())
+                    .Replace("{Soldier}", new[] { "民兵（6生命／2攻击）", "步兵（8生命／3攻击）", "骑士（10生命／4攻击）", "当前分支士兵" }[level - 1]);
+                if (level == 4 && Unlock(player, option.Item1) is { } selected)
+                {
+                    var section = option.Item1 switch { GeneralTowerKind.Archers => "ArcherTower", GeneralTowerKind.Barracks => "BarracksTower", GeneralTowerKind.Mages => "MageTower", _ => "ArtilleryTower" };
+                    var branchText = GeneralLocalization.Load("powers", section).ToDictionary(p => p.Item1, p => p.Item2);
+                    title = branchText[selected.Branch + ".title"];
+                    description = branchText[selected.Branch + ".description"].Replace("{Damage}", damage.ToString()).Replace("{Progress}", "0");
+                }
+                card.SetConstructionChoice(title + " " + new[] { "I", "II", "III", "IV" }[level - 1], description);
                 card.SetToFreeThisCombat();
                 return (option.Item1, (CardModel)card);
             }).ToArray();
@@ -53,14 +95,14 @@ public static class GeneralTowerCmd
     public static async Task Build(PlayerChoiceContext context, Player player, GeneralTowerKind kind, CardModel? source)
     {
         if (!player.Creature.IsAlive || player.Creature.CombatState is null
-            || (Get(player, kind)?.Level ?? 0) >= 3) return;
+            || (Get(player, kind)?.Level ?? 0) >= MaxLevel(player, kind)) return;
         switch (kind)
         {
             case GeneralTowerKind.Archers:
                 await PowerCmd.Apply<GeneralArcherTowerPower>(context, player.Creature, 1, player.Creature, source); break;
             case GeneralTowerKind.Barracks:
                 await PowerCmd.Apply<GeneralBarracksTowerPower>(context, player.Creature, 1, player.Creature, source);
-                await GeneralSoldierCmd.Summon(context, player, Get(player, kind)!.Level); break;
+                await GeneralSoldierCmd.SummonBarracks(context, player); break;
             case GeneralTowerKind.Mages:
                 await PowerCmd.Apply<GeneralMageTowerPower>(context, player.Creature, 1, player.Creature, source); break;
             case GeneralTowerKind.Artillery:

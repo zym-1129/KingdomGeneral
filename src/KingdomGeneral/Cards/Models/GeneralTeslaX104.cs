@@ -1,7 +1,8 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+using KingdomGeneral.Mechanics;
+
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralTeslaX104 : GeneralCard
+public sealed class GeneralTeslaX104() : GeneralTowerCard("GENERAL_TESLA_X104")
 {
-    public GeneralTeslaX104() : base("GENERAL_TESLA_X104") { }
+    public override GeneralTowerBranch Branch => GeneralTowerBranch.Tesla;
 }

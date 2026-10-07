@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "src/KingdomGeneral/Cards/Models"
 OUTPUT = ROOT / "src/KingdomGeneral/Localization/zhs/cards.json"
 IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST", "GENERAL_RAIN_OF_FIRE", "GENERAL_ESTABLISH_LINE", 'GENERAL_GERALD', 'GENERAL_ALLERIA', 'GENERAL_ALRIC', 'GENERAL_ERIDAN', 'GENERAL_ASRA', 'GENERAL_ELORA', 'GENERAL_MAGNUS', 'GENERAL_EISKALT', 'GENERAL_BONEHART', 'GENERAL_NYRU', 'GENERAL_VEZNAN', 'GENERAL_DIANYUN', 'GENERAL_TEN_SHI', 'GENERAL_WILBUR', 'GENERAL_ASHBITE', 'GENERAL_NIVUS', 'GENERAL_DENAS'}
+IMPLEMENTED.update({'GENERAL_ARCANE_ARCHERS', 'GENERAL_DWAARP', 'GENERAL_SORCERER_MAGE', 'GENERAL_MUSKETEER_GARRISON', 'GENERAL_BLADE_SINGERS_HALL', 'GENERAL_TESLA_X104', 'GENERAL_HOLY_ORDER', 'GENERAL_BLAZING_GEM', 'GENERAL_RANGERS_HIDEOUT', 'GENERAL_SPECTERS_MAUSOLEUM', 'GENERAL_BARBARIAN_HALL', 'GENERAL_BATTLE_MECHA_T200'})
 
 
 def class_name(card_id):
@@ -65,7 +66,7 @@ def clean_effect(text, card):
     text = re.sub(r"(\d+)(流血|灼伤|中毒|易伤|虚弱|力量)", r"\1层\2", text)
     # Standard card keywords are rendered by CardModel.GetDescriptionForPile.
     text = re.sub(r"(?:获得|添加)?(?:消耗|保留|固有|虚无)[。；]?", "", text)
-    if "防御塔" in card["keywords"]:
+    if "防御塔" in card["keywords"] and card["id"] not in {'GENERAL_ARCANE_ARCHERS', 'GENERAL_DWAARP', 'GENERAL_SORCERER_MAGE', 'GENERAL_MUSKETEER_GARRISON', 'GENERAL_BLADE_SINGERS_HALL', 'GENERAL_TESLA_X104', 'GENERAL_HOLY_ORDER', 'GENERAL_BLAZING_GEM', 'GENERAL_RANGERS_HIDEOUT', 'GENERAL_SPECTERS_MAUSOLEUM', 'GENERAL_BARBARIAN_HALL', 'GENERAL_BATTLE_MECHA_T200'}:
         text = "防御塔。\n" + text
     if card["cooldown"] is not None:
         text = f"法术。冷却{card['cooldown']}。\n" + text
@@ -130,7 +131,7 @@ def export_card(card):
 def main(check):
     data = json.loads((ROOT / "docs/design/general-cards.json").read_text(encoding="utf-8"))
     catalog = [export_card(card) for card in data["cards"]]
-    assert len(catalog) == len({c["id"] for c in catalog}) == len({c["className"] for c in catalog}) == 95
+    assert len(catalog) == len({c["id"] for c in catalog}) == len({c["className"] for c in catalog}) == 99
     encoded = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
     if check:
         assert OUTPUT.read_text(encoding="utf-8") == encoded, "Run generate_card_catalog.py to synchronize the card catalog."
@@ -150,7 +151,7 @@ def main(check):
                 f"public sealed class {card['className']} : GeneralCard\n{{\n"
                 f"    public {card['className']}() : base(\"{card['id']}\") {{ }}\n}}\n", encoding="utf-8")
             created += 1
-    assert len(list(MODELS.glob("*.cs"))) == 95, "Unexpected source count in Cards/Models."
+    assert len(list(MODELS.glob("*.cs"))) == 99, "Unexpected source count in Cards/Models."
     print(json.dumps({"cards": len(catalog), "implemented": len(IMPLEMENTED), "created_files": created, "check": check}))
 
 

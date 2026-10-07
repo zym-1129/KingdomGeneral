@@ -1,7 +1,8 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+using KingdomGeneral.Mechanics;
+
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralBarbarianHall : GeneralCard
+public sealed class GeneralBarbarianHall() : GeneralTowerCard("GENERAL_BARBARIAN_HALL")
 {
-    public GeneralBarbarianHall() : base("GENERAL_BARBARIAN_HALL") { }
+    public override GeneralTowerBranch Branch => GeneralTowerBranch.Barbarians;
 }

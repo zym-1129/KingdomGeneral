@@ -18,6 +18,7 @@ namespace KingdomGeneral.Soldiers;
 public abstract class GeneralSoldier : CustomMonsterModel, ILocalizationProvider
 {
     public abstract int BaseAttackDamage { get; }
+    public virtual int AttackHits => 1;
     public int AttackBonus { get; private set; }
     public int AttackDamage => BaseAttackDamage + AttackBonus;
     public void AddAttackBonus(int amount) { AssertMutable(); AttackBonus += amount; }

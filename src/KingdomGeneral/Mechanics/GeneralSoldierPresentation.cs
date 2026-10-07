@@ -75,7 +75,10 @@ public static class GeneralSoldierPresentation
             node.IntentContainer.AddChild(intent);
         }
         intent.SetFrozen(false);
-        intent.UpdateIntent(new GeneralSoldierAttackIntent((GeneralSoldier)node.Entity.Monster!),
+        var soldier = (GeneralSoldier)node.Entity.Monster!;
+        MegaCrit.Sts2.Core.MonsterMoves.Intents.AbstractIntent attack = soldier.AttackHits > 1
+            ? new GeneralSoldierMultiAttackIntent(soldier) : new GeneralSoldierAttackIntent(soldier);
+        intent.UpdateIntent(attack,
             Array.Empty<Creature>(), node.Entity);
         node.IntentContainer.Size = new Vector2(128f, 64f);
         node.IntentContainer.Position = new Vector2(-64f, node.Hitbox.Position.Y - 76f);
