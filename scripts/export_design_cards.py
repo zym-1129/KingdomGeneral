@@ -101,7 +101,8 @@ def main():
                 f"- **原作对应**：{c['origin']}", "",
             ]
             if "card_text" in c:
-                lines += ["- **游戏牌面**：" + c["card_text"].replace("\n", " "), ""]
+                lines += ["- **游戏牌面（基础）**：" + c["card_text"].replace("\n", " "),
+                          "- **游戏牌面（升级）**：" + c.get("upgraded_card_text", c["card_text"]).replace("\n", " "), ""]
     document = DOCUMENT.read_text(encoding="utf-8")
     assert document.count(START) == document.count(END) == 1
     before, rest = document.split(START)

@@ -53,7 +53,22 @@ def upgrade_effect(card):
     return upgraded
 
 
+def format_card_text(text, card):
+    """Format authored presentation text without reinterpreting its rules."""
+    # Placeholder custom keywords keep their established display-only path.
+    if not card["id"] in IMPLEMENTED:
+        if "防御塔" in card["keywords"]:
+            text += "\n防御塔。"
+        if card["cooldown"] is not None:
+            text += f"\n法术。冷却{card['cooldown']}。"
+    words = ["格挡", "力量", "敏捷", "虚弱", "易伤", "中毒", "流血", "灼伤", "诅咒",
+             "抽牌堆", "弃牌堆", "手牌", "法术", "英雄", "防御塔", "召集", "击晕", "升级"]
+    return re.sub("|".join(sorted(words, key=len, reverse=True)), lambda m: f"[gold]{m[0]}[/gold]", text)
+
+
 def clean_effect(text, card):
+    if "card_text" in card:
+        return format_card_text(text, card)
     text = re.sub(r"（以不可叠加Power实现）", "", text)
     text = text.replace("Buff变为：", "效果变为：")
     text = text.replace("（本人回合开始计时，不需要打出技能牌）", "")
@@ -96,24 +111,24 @@ def upgrade_description(base, upgraded):
 
 def export_card(card):
     base = clean_effect(card.get("card_text", card["base_effect"]), card)
-    upgraded = base if "card_text" in card else clean_effect(upgrade_effect(card), card)
+    upgraded = clean_effect(card.get("upgraded_card_text", card["card_text"]), card) if "card_text" in card else clean_effect(upgrade_effect(card), card)
     if card["id"] == "GENERAL_STRIKE":
         base = upgraded = "造成{Damage:diff()}点伤害。"
     elif card["id"] == "GENERAL_DEFEND":
         base = upgraded = "获得{Block:diff()}点[gold]格挡[/gold]。"
     elif card["id"] == "GENERAL_ESTABLISH_LINE":
-        base = upgraded = "获得{Block:diff()}点[gold]格挡[/gold]。选择一个塔系，建造或升级其防御塔。"
+        base = upgraded = "获得{Block:diff()}点[gold]格挡[/gold]。\n选择一个塔系，建造或[gold]升级[/gold]其[gold]防御塔[/gold]。"
     elif card["id"] == "GENERAL_SWORD_THRUST":
-        base = upgraded = "造成{Damage:diff()}点伤害，施加{Bleed:diff()}层[gold]流血[/gold]。"
+        base = upgraded = "造成{Damage:diff()}点伤害。\n给予{Bleed:diff()}层[gold]流血[/gold]。"
     elif card["id"] == "GENERAL_RAIN_OF_FIRE":
-        base = upgraded = "对所有敌人造成{Damage:diff()}点伤害，施加{Burn:diff()}层[gold]灼伤[/gold]。"
+        base = upgraded = "对所有敌人造成{Damage:diff()}点伤害。\n给予所有敌人{Burn:diff()}层[gold]灼伤[/gold]。"
     description = upgrade_description(base, upgraded)
     if "英雄" in card["keywords"]:
         immediate, passive = base.split("切换为", 1)
         for name, pattern in [("Damage", r"\d+(?=点伤害)"), ("Block", r"\d+(?=点\[gold\]格挡)"),
                               ("Draw", r"(?<=抽)\d+(?=张牌)"), ("Poison", r"\d+(?=层\[gold\]中毒)"),
                               ("Weak", r"\d+(?=层\[gold\]虚弱)"), ("Burn", r"\d+(?=层\[gold\]灼伤)"),
-                              ("Heal", r"(?<=恢复)\d+(?=生命)")]:
+                              ("Heal", r"(?<=恢复)\d+(?=点生命)")]:
             immediate = re.sub(pattern, "{" + name + ":diff()}", immediate)
         description = immediate + "切换为" + passive
     targets = {"自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}

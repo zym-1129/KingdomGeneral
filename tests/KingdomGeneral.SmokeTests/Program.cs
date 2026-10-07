@@ -202,9 +202,9 @@ void CheckUpgradeHighlight()
         var expectedText = definition.GetProperty("upgradedText").GetString()!;
         if (id == "GENERAL_STRIKE") expectedText = "造成9点伤害。";
         if (id == "GENERAL_DEFEND") expectedText = "获得8点格挡。";
-        if (id == "GENERAL_SWORD_THRUST") expectedText = "造成11点伤害，施加4层流血。";
-        if (id == "GENERAL_ESTABLISH_LINE") expectedText = "获得4点格挡。选择一个塔系，建造或升级其防御塔。";
-        if (id == "GENERAL_RAIN_OF_FIRE") expectedText = "对所有敌人造成18点伤害，施加6层灼伤。";
+        if (id == "GENERAL_SWORD_THRUST") expectedText = "造成11点伤害。\n给予4层流血。";
+        if (id == "GENERAL_ESTABLISH_LINE") expectedText = "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。";
+        if (id == "GENERAL_RAIN_OF_FIRE") expectedText = "对所有敌人造成18点伤害。\n给予所有敌人6层灼伤。";
         Require(StripTags(rendered).Contains(StripTags(expectedText)), "Preview keeps full upgraded effect: " + id);
         cardModel.GetMethod("FinalizeUpgradeInternal")!.Invoke(preview, null);
         var normal = (string)descriptionMethod.Invoke(preview, new[] { noPile, null })!;
@@ -219,11 +219,11 @@ void CheckDescription(object card, JsonElement definition, bool upgraded)
     var expected = definition.GetProperty(upgraded ? "upgradedText" : "baseText").GetString()!;
     if (definition.GetProperty("id").GetString() == "GENERAL_STRIKE") expected = "造成" + (upgraded ? "9" : "6") + "点伤害。";
     if (definition.GetProperty("id").GetString() == "GENERAL_DEFEND") expected = "获得" + (upgraded ? "8" : "5") + "点[gold]格挡[/gold]。";
-    if (definition.GetProperty("id").GetString() == "GENERAL_ESTABLISH_LINE") expected = "获得4点格挡。选择一个塔系，建造或升级其防御塔。";
-    if (definition.GetProperty("id").GetString() == "GENERAL_SWORD_THRUST") expected = "造成" + (upgraded ? "11" : "8") + "点伤害，施加" + (upgraded ? "4" : "3") + "层流血。";
+    if (definition.GetProperty("id").GetString() == "GENERAL_ESTABLISH_LINE") expected = "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。";
+    if (definition.GetProperty("id").GetString() == "GENERAL_SWORD_THRUST") expected = "造成" + (upgraded ? "11" : "8") + "点伤害。\n给予" + (upgraded ? "4" : "3") + "层流血。";
     if (definition.GetProperty("id").GetString() == "GENERAL_RAIN_OF_FIRE")
     {
-        expected = "对所有敌人造成" + (upgraded ? "18" : "14") + "点伤害，施加" + (upgraded ? "6" : "4") + "层灼伤。";
+        expected = "对所有敌人造成" + (upgraded ? "18" : "14") + "点伤害。\n给予所有敌人" + (upgraded ? "6" : "4") + "层灼伤。";
         Require(Regex.Matches(StripTags(rendered), "法术").Count == 1 && Regex.Matches(StripTags(rendered), "冷却2").Count == 1,
             "Spell and Cooldown2 append exactly once through keyword attributes.");
     }
