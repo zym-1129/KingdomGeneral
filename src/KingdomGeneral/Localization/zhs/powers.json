@@ -20,7 +20,7 @@
     "Musketeers.title": "火枪手要塞",
     "Musketeers.description": "每打出一张单体攻击牌后，对随机存活可命中敌人造成{Damage}伤害；每触发3次此效果，对所有敌人造成24伤害。",
     "ArcaneArchers.title": "奥术弓手塔",
-    "ArcaneArchers.description": "每打出一张单体攻击牌后，对随机存活可命中敌人造成{Damage}伤害，忽略格挡；每触发3次此效果，对所有敌人造成8伤害，忽略格挡。"
+    "ArcaneArchers.description": "每打出一张单体攻击牌后，对随机存活可命中敌人造成{Damage}伤害，忽略格挡；每触发2次此效果，对所有敌人造成8伤害，忽略格挡，并对随机存活可命中的敌人施加1虚弱。"
   },
   "ArtilleryTower": {
     "title": "炮塔",

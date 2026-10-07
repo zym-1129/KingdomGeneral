@@ -14,6 +14,7 @@ public abstract class GeneralTowerCard(string id) : GeneralCard(id)
     protected override IEnumerable<IHoverTip> ExtraHoverTips => Branch switch
     {
         GeneralTowerBranch.Rangers => [HoverTipFactory.FromPower<PoisonPower>()],
+        GeneralTowerBranch.ArcaneArchers => [HoverTipFactory.FromPower<WeakPower>()],
         GeneralTowerBranch.Sorcerer => [HoverTipFactory.FromPower<GeneralCursePower>()],
         GeneralTowerBranch.Dwaarp => [HoverTipFactory.FromPower<GeneralBurnPower>()],
         _ => []

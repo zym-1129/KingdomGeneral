@@ -28,11 +28,14 @@ public sealed class GeneralArcherTowerPower : GeneralTowerPower
             | (branch == GeneralTowerBranch.ArcaneArchers ? ValueProp.Unblockable : 0), Owner, null, null);
         if (branch == GeneralTowerBranch.Rangers && target.IsAlive && target.CombatState == Owner.CombatState)
             await PowerCmd.Apply<PoisonPower>(context, target, 1, Owner, null);
-        if (branch is GeneralTowerBranch.Musketeers or GeneralTowerBranch.ArcaneArchers && ++progress.Actions >= 3)
+        var actionThreshold = branch == GeneralTowerBranch.ArcaneArchers ? 2 : 3;
+        if (branch is GeneralTowerBranch.Musketeers or GeneralTowerBranch.ArcaneArchers && ++progress.Actions >= actionThreshold)
         {
             progress.Actions = 0;
             await GeneralTowerDamage.All(context, Owner, branch == GeneralTowerBranch.Musketeers ? 24 : 8,
                 GeneralTowerDamage.FixedArrow | (branch == GeneralTowerBranch.ArcaneArchers ? ValueProp.Unblockable : 0));
+            if (branch == GeneralTowerBranch.ArcaneArchers && GeneralTowerCmd.RandomEnemy(Owner) is { } weakTarget)
+                await PowerCmd.Apply<WeakPower>(context, weakTarget, 1, Owner, null);
         }
     }
     public override async Task BeforeHandDraw(Player player, PlayerChoiceContext context, ICombatState state)
