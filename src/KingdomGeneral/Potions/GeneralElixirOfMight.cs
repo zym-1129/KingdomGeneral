@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace KingdomGeneral.Potions;
 
-public sealed class GeneralElixirOfMight() : GeneralPotion("GENERAL_POTION_ELIXIR_OF_MIGHT", "strength_potion")
+public sealed class GeneralElixirOfMight() : GeneralPotion("GENERAL_POTION_ELIXIR_OF_MIGHT")
 {
     public override PotionRarity Rarity => PotionRarity.Common;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Summon", 1)];

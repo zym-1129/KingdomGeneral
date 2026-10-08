@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace KingdomGeneral.Relics;
 
-public sealed class GeneralElynieSword() : GeneralRelic("GENERAL_RELIC_MJOLNIR", "lizard_tail")
+public sealed class GeneralElynieSword() : GeneralRelic("GENERAL_RELIC_MJOLNIR")
 {
     private bool _wasUsed;
     private bool _preventingHit;

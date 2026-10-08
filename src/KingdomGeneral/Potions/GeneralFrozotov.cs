@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace KingdomGeneral.Potions;
 
-public sealed class GeneralFrozotov() : GeneralPotion("GENERAL_POTION_FROZOTOV", "weak_potion")
+public sealed class GeneralFrozotov() : GeneralPotion("GENERAL_POTION_FROZOTOV")
 {
     public override PotionRarity Rarity => PotionRarity.Uncommon;
     public override TargetType TargetType => TargetType.AllEnemies;

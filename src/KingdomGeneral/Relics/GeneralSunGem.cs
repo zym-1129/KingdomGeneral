@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.Rooms;
 
 namespace KingdomGeneral.Relics;
 
-public sealed class GeneralSunGem() : GeneralRelic("GENERAL_RELIC_SUN_GEM", "oddly_smooth_stone")
+public sealed class GeneralSunGem() : GeneralRelic("GENERAL_RELIC_SUN_GEM")
 {
     private int _turn = -1;
     private int _energyReadyTurn = -1;

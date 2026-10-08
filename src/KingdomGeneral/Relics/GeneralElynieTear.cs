@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Localization;
 
 namespace KingdomGeneral.Relics;
 
-public abstract class GeneralStartingTear(string id, string icon) : GeneralRelic(id, icon)
+public abstract class GeneralStartingTear(string id) : GeneralRelic(id)
 {
     private bool _deployed;
     protected abstract int Towers { get; }
@@ -41,13 +41,13 @@ public abstract class GeneralStartingTear(string id, string icon) : GeneralRelic
     }
 }
 
-public sealed class GeneralElynieTear() : GeneralStartingTear("GENERAL_RELIC_HAMMER_OF_AGES", "cracked_core")
+public sealed class GeneralElynieTear() : GeneralStartingTear("GENERAL_RELIC_HAMMER_OF_AGES")
 {
     protected override int Towers => 1;
     public override RelicModel GetUpgradeReplacement() => ModelDb.Relic<GeneralCorruptedElynieTear>();
 }
 
-public sealed class GeneralCorruptedElynieTear() : GeneralStartingTear("GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED", "infused_core")
+public sealed class GeneralCorruptedElynieTear() : GeneralStartingTear("GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED")
 {
     protected override int Towers => 2;
 }

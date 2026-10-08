@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.10.1 loaded: General potion catalog startup cache fix; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.10.2 loaded: explicit missing-art placeholders for General relics and potions; BaseLib required.");
     }
 }

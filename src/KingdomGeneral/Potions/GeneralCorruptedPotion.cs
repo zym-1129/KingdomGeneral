@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace KingdomGeneral.Potions;
 
-public sealed class GeneralCorruptedPotion() : GeneralPotion("GENERAL_POTION_CORRUPTED_POTION", "poison_potion")
+public sealed class GeneralCorruptedPotion() : GeneralPotion("GENERAL_POTION_CORRUPTED_POTION")
 {
     public override PotionRarity Rarity => PotionRarity.Rare;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Levels", 1), new HpLossVar(2)];

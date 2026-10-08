@@ -12,7 +12,7 @@ using KingdomGeneral.Powers;
 
 namespace KingdomGeneral.Relics;
 
-public sealed class GeneralAncientHammer() : GeneralRelic("GENERAL_RELIC_TEAR_OF_ELYNIE", "vajra")
+public sealed class GeneralAncientHammer() : GeneralRelic("GENERAL_RELIC_TEAR_OF_ELYNIE")
 {
     private int _attacks;
     public override RelicRarity Rarity => RelicRarity.Uncommon;

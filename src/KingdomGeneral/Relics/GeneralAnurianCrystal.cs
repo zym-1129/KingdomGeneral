@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Rooms;
 
 namespace KingdomGeneral.Relics;
 
-public sealed class GeneralAnurianCrystal() : GeneralRelic("GENERAL_RELIC_ANURIAN_CRYSTAL", "frozen_egg")
+public sealed class GeneralAnurianCrystal() : GeneralRelic("GENERAL_RELIC_ANURIAN_CRYSTAL")
 {
     private bool _usedThisTurn;
     public override RelicRarity Rarity => RelicRarity.Common;
