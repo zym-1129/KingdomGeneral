@@ -18,7 +18,7 @@
   },
   "GENERAL_RELIC_TEAR_OF_ELYNIE": {
     "title": "远古战锤",
-    "description": "每回合打出第[blue]3[/blue]张攻击牌后，对所有敌人造成[blue]6[/blue]点伤害，施加[blue]1[/blue]层[gold]虚弱[/gold]。",
+    "description": "每打出[blue]3[/blue]张攻击牌，对所有敌人造成[blue]6[/blue]点伤害，施加[blue]1[/blue]层[gold]虚弱[/gold]。",
     "flavor": "现在是锤子时间！"
   },
   "GENERAL_RELIC_ANURIAN_CRYSTAL": {
@@ -28,7 +28,7 @@
   },
   "GENERAL_RELIC_SUN_GEM": {
     "title": "烈阳宝石",
-    "description": "每回合箭塔、炮塔或法师塔首次行动后，对随机敌人造成[blue]4[/blue]点伤害，无视其格挡。",
+    "description": "每回合首次建造或升级防御塔时，获得[blue]1[/blue]点能量。",
     "flavor": "日光穿透云层，也穿透敌人的防线。"
   }
 }

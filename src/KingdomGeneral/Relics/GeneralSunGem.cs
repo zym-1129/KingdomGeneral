@@ -1,39 +1,63 @@
-using KingdomGeneral.Mechanics;
-using KingdomGeneral.Powers;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Rooms;
 
 namespace KingdomGeneral.Relics;
 
 public sealed class GeneralSunGem() : GeneralRelic("GENERAL_RELIC_SUN_GEM", "oddly_smooth_stone")
 {
+    private int _turn = -1;
+    private int _energyReadyTurn = -1;
     private bool _usedThisTurn;
+    private bool _pendingEnergy;
     public override RelicRarity Rarity => RelicRarity.Shop;
-    public override bool ShowCounter => InCombat && CombatManager.Instance.IsInProgress;
-    public override int DisplayAmount => _usedThisTurn ? 1 : 0;
-    private void SetUsed(bool used)
-    { _usedThisTurn = used; Status = used ? RelicStatus.Disabled : RelicStatus.Normal; InvokeDisplayAmountChanged(); }
-    public override Task BeforeCombatStart() { SetUsed(false); return Task.CompletedTask; }
-    public override Task AfterCombatEnd(CombatRoom room) => BeforeCombatStart();
-    public override Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side,
-        IReadOnlyList<Creature> participants, ICombatState state)
+
+    public override Task BeforeCombatStart()
     {
-        if (InCombat && side == CombatSide.Player && state == Owner.Creature.CombatState && participants.Contains(Owner.Creature))
-            SetUsed(false);
+        _turn = _energyReadyTurn = -1;
+        _usedThisTurn = _pendingEnergy = false;
+        Status = RelicStatus.Normal;
         return Task.CompletedTask;
     }
-    internal async Task AfterTowerAction(PlayerChoiceContext context, GeneralTowerKind kind)
+    public override Task AfterCombatEnd(CombatRoom room) => BeforeCombatStart();
+
+    private void UpdateTurn()
     {
-        if (!InCombat || _usedThisTurn || kind == GeneralTowerKind.Barracks) return;
-        SetUsed(true);
-        var enemy = GeneralTowerCmd.RandomEnemy(Owner.Creature);
-        if (enemy is null) return;
+        var turn = Owner.PlayerCombatState!.TurnNumber;
+        if (_turn == turn) return;
+        _turn = turn;
+        _usedThisTurn = _pendingEnergy = false;
+        Status = RelicStatus.Normal;
+    }
+
+    public override async Task AfterEnergyReset(Player player)
+    {
+        if (!InCombat || player != Owner) return;
+        UpdateTurn();
+        _energyReadyTurn = _turn;
+        if (!_pendingEnergy) return;
+        _pendingEnergy = false;
         Flash();
-        await CreatureCmd.Damage(context, enemy, 4, GeneralHeroPower.PassiveDamage | ValueProp.Unblockable, Owner.Creature, null, null);
+        await PlayerCmd.GainEnergy(1, Owner);
+    }
+
+    internal async Task AfterTowerBuilt()
+    {
+        if (!InCombat) return;
+        UpdateTurn();
+        if (_usedThisTurn) return;
+        _usedThisTurn = true;
+        Status = RelicStatus.Disabled;
+        // Starter towers are built before energy resets. Keep their reward until that reset;
+        // late acquisition in the play phase can grant energy immediately without waiting a turn.
+        if (_energyReadyTurn != _turn && Owner.PlayerCombatState!.Phase is PlayerTurnPhase.None or PlayerTurnPhase.Start)
+        {
+            _pendingEnergy = true;
+            return;
+        }
+        Flash();
+        await PlayerCmd.GainEnergy(1, Owner);
     }
 }

@@ -13,13 +13,11 @@ public sealed class GeneralElynieSword() : GeneralRelic("GENERAL_RELIC_MJOLNIR",
     private bool _preventingHit;
     public override RelicRarity Rarity => RelicRarity.Rare;
     public override bool IsUsedUp => WasUsed;
-    public override bool ShowCounter => true;
-    public override int DisplayAmount => WasUsed ? 0 : 1;
     [SavedProperty]
     public bool WasUsed
     {
         get => _wasUsed;
-        set { AssertMutable(); _wasUsed = value; Status = value ? RelicStatus.Disabled : RelicStatus.Normal; InvokeDisplayAmountChanged(); }
+        set { AssertMutable(); _wasUsed = value; Status = value ? RelicStatus.Disabled : RelicStatus.Normal; }
     }
     // After player block and soldier redirection, prevent only the fatal HP loss.
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props,

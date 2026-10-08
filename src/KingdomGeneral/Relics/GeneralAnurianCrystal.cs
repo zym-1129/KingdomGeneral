@@ -11,10 +11,8 @@ public sealed class GeneralAnurianCrystal() : GeneralRelic("GENERAL_RELIC_ANURIA
 {
     private bool _usedThisTurn;
     public override RelicRarity Rarity => RelicRarity.Common;
-    public override bool ShowCounter => InCombat && CombatManager.Instance.IsInProgress;
-    public override int DisplayAmount => _usedThisTurn ? 1 : 0;
     private void SetUsed(bool used)
-    { _usedThisTurn = used; Status = used ? RelicStatus.Disabled : RelicStatus.Normal; InvokeDisplayAmountChanged(); }
+    { _usedThisTurn = used; Status = used ? RelicStatus.Disabled : RelicStatus.Normal; }
     public override Task BeforeCombatStart() { SetUsed(false); return Task.CompletedTask; }
     public override Task AfterCombatEnd(CombatRoom room) => BeforeCombatStart();
     public override Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side,

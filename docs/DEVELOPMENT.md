@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.9.2按用户要求将四件额外专属遗物分为每种品质各1件：普通阿努瑞水晶、罕见远古战锤、稀有艾纳妮圣剑、商店烈阳宝石；效果与计数不变，初始/欧洛巴斯升级遗物保持。Release零警告零错误，90项遗物及全部既有回归、64资源路径通过。0.9.0/0.9.1临时包已清理，无游戏验收标签；最近验收v0.8.2。 0.9.2已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-qualities-before/after.json的6本体/8其他Mod哈希及完整集合一致。测试结束退出后执行Deploy-General.ps1 -Mode Remove及python .work/relic-qualities-baseline.py cleanup，复核基线后再保存验收标签。
+本轮状态：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，Release零警告零错误、132项遗物及全部既有回归、64资源路径通过；0.9.2临时包已清理，6本体/8其他Mod哈希与集合一致；最近验收v0.8.2，无0.9.x验收标签。 0.9.3已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-rules-before/after.json的6本体/8其他Mod SHA256及完整集合一致。测试结束且退出游戏后必须执行Deploy-General.ps1 -Mode Remove及python .work/relic-rules-baseline.py cleanup，再按反馈保存验收标签。
 
 更新日期：2026-10-08（Asia/Shanghai）
 文档状态：0.6.1用户反馈“没有问题，可以保存版本了”，阿斯拉/电云/尼鲁头像及血条下英雄Buff头像通过用户复测。进程检查确认游戏已退出，临时DLL/清单及空目录已删除，receipt=removed；game-hero-icons-before.json的6本体/8其他Mod文件SHA-256及完整集合一致。最近验收版本保存为本地Git v0.6.1；95种卡牌、22种实际效果、73种占位。验收依据为用户反馈，不扩大为完整玩法、全部英雄交互或多人验收。
@@ -9,9 +9,9 @@
 
 最新角色状态：基础最大生命75、初始75／75仍为平衡提案，当前最小原型暂用此值；不每战回满。用户反馈选角介绍过长，要求精简、保留自己添加的内容并参考原版排版；本次按现装原版一次换行整理为身份/战斗特点两段，保留“游戏王国保卫战的玩家”及三项称谓，第二段为“召集英雄与士兵，筑起防线，以号令守护王国，征战高塔。”，同步总览与嵌入文本。角色名仍为将军，精简后的实际排版待游戏内复测。用户已验证旧版能够选中、开局和进入战斗；未将该测试视作75血量最终确认。
 
-最新代码与部署：0.9.2按用户要求将四件额外专属遗物分为每种品质各1件：普通阿努瑞水晶、罕见远古战锤、稀有艾纳妮圣剑、商店烈阳宝石；效果与计数不变，初始/欧洛巴斯升级遗物保持。Release零警告零错误，90项遗物及全部既有回归、64资源路径通过。0.9.0/0.9.1临时包已清理，无游戏验收标签；最近验收v0.8.2。 0.9.2已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-qualities-before/after.json的6本体/8其他Mod哈希及完整集合一致。测试结束退出后执行Deploy-General.ps1 -Mode Remove及python .work/relic-qualities-baseline.py cleanup，复核基线后再保存验收标签。
+最新代码与部署：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，Release零警告零错误、132项遗物及全部既有回归、64资源路径通过；0.9.2临时包已清理，6本体/8其他Mod哈希与集合一致；最近验收v0.8.2，无0.9.x验收标签。 0.9.3已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-rules-before/after.json的6本体/8其他Mod SHA256及完整集合一致。测试结束且退出游戏后必须执行Deploy-General.ps1 -Mode Remove及python .work/relic-rules-baseline.py cleanup，再按反馈保存验收标签。
 
-最新遗物范围：0.9.2按用户要求将四件额外专属遗物分为每种品质各1件：普通阿努瑞水晶、罕见远古战锤、稀有艾纳妮圣剑、商店烈阳宝石；效果与计数不变，初始/欧洛巴斯升级遗物保持。Release零警告零错误，90项遗物及全部既有回归、64资源路径通过。0.9.0/0.9.1临时包已清理，无游戏验收标签；最近验收v0.8.2。
+最新遗物范围：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，Release零警告零错误、132项遗物及全部既有回归、64资源路径通过；0.9.2临时包已清理，6本体/8其他Mod哈希与集合一致；最近验收v0.8.2，无0.9.x验收标签。
 
 最新药水状态：用户以“好的”认可普通神奇药酒召集1步兵、罕见冰冻药水群体2虚弱＋8格挡、稀有腐化药剂所有已建塔受各自上限约束升1级再各额外行动的方案。药水不解锁IV分支、不刷新正常行动计数/兵营进度，召集沿用3名限制；未展示的扩展交互/实现细则与试玩平衡仍待核对，集中于总览，未实现药水。
 
@@ -1331,3 +1331,11 @@ Build-General.ps1与SmokeTests Release零警告零错误；99模型/198描述/99
 本轮0.9.2遗物品质调整：用户先要求至少1件商店，后明确四件额外专属每种品质各1件，最终采用普通阿努瑞水晶、罕见远古战锤、稀有艾纳妮圣剑、商店烈阳宝石。直接修改总览原条目及RelicRarity，所有效果、稳定ID、计数和初始两种保持。本机MerchantInventory有Shop品质遗物槽，RelicGrabBag按品质独立队列初始化；90项检查新增原生Shop抽取、Common/Uncommon/Rare分别获取对应模型及普通抽取不移除Shop队列。新品质针对新冒险初始化，不修改用户已有存档袋。Build-General与SmokeTests Release零警告零错误，全部回归保持。确认游戏无进程，旧0.9.0及中间0.9.1各按receipt删除两文件/空目录并复核6本体/8其他Mod基线；无显式验收，不打标签。下一步部署0.9.2并由用户复测，退出后清理并保存验收。
 
 本轮0.9.2部署记录：确认无SlayTheSpire2进程，relic-qualities-baseline.py before对照0.9.1清理快照、Install及after通过。0.9.2已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-qualities-before/after.json的6本体/8其他Mod哈希及完整集合一致。测试结束退出后执行Deploy-General.ps1 -Mode Remove及python .work/relic-qualities-baseline.py cleanup，复核基线后再保存验收标签。 未启动游戏，不把90本地检查计为游戏验收；源码/正式设计与技术记录保存待复测Git提交。
+
+本轮0.9.3遗物规则实现：用户明确只有远古战锤保留图标数字；战锤改为每3张攻击触发6全体＋1虚弱，本轮采用跨回合累计、每战清零。同回合第3/6/9张均触发，技能/能力、重复回放、塔/士兵不推进，显示0/1/2，2时原生高亮，触发后归零继续。移除水晶/圣剑/宝石的ShowCounter、DisplayAmount及数字通知，不删除水晶回合标记或圣剑SavedProperty整局标记。
+
+烈阳宝石从RecordAction的4穿透附伤改为Build实际等级增加后回复1能量，四塔系合计每本人回合一次，含III→IV，满级无效建设及同级IV换分支不占次数。采用持有者PlayerCombatState.TurnNumber识别新回合，避免初始泪比宝石更早执行时重复重置使用标记。预建属于实际建造：首回合奖能在AfterEnergyReset发放，避免原版能量重置覆盖；两座预建仍只奖一次，反向遗物顺序相同；中途Play阶段取得宝石立即奖能。实际DLL核对PlayerTurnPhase和AfterEnergyReset、PlayerCmd.GainEnergy，未写本体/其他Mod或用户存档。
+
+本地执行Build-General.ps1、dotnet build SmokeTests Release及实际程序集测试，零警告零错误；132遗物检查、99模型/198描述/99升级着色/8原版标签、16流血/39冷却灼伤/44塔士兵/37显示/223英雄/58头像/158四级塔/121塔反馈/254单人牌/418对白通过。verify_character_assets.py 64路径及2文件包通过，git diff --check通过。旧0.9.2在无游戏进程后按receipt Remove，仅删本轮两个文件/空目录；relic-qualities-baseline.py after及cleanup核对6本体/8其他Mod SHA256与完整集合一致，旧版未验收不打标签。正式总览原遗物条目及药水联动边界、AGENTS与本文同步；卡牌/兵种/CSV不变。下一步独立部署0.9.3复测数字隐藏、战锤重复与跨回合、宝石预建/建设回能；退出后按新receipt清理并核对game-relic-rules-before.json，再按反馈保存验收版本。
+
+本轮0.9.3部署记录：确认无SlayTheSpire2进程；独立relic-rules-baseline.py before对照旧0.9.2清理快照通过，Install和after通过。0.9.3已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-rules-before/after.json的6本体/8其他Mod SHA256及完整集合一致。测试结束且退出游戏后必须执行Deploy-General.ps1 -Mode Remove及python .work/relic-rules-baseline.py cleanup，再按反馈保存验收标签。 本轮代码/正式设计/技术记录保存本地Git待复测提交，不创建v0.9.3验收标签，最近验收仍v0.8.2。

@@ -96,8 +96,9 @@ public static class GeneralTowerCmd
     }
     public static async Task Build(PlayerChoiceContext context, Player player, GeneralTowerKind kind, CardModel? source)
     {
+        var previousLevel = Get(player, kind)?.Level ?? 0;
         if (!player.Creature.IsAlive || player.Creature.CombatState is null
-            || (Get(player, kind)?.Level ?? 0) >= MaxLevel(player, kind)) return;
+            || previousLevel >= MaxLevel(player, kind)) return;
         switch (kind)
         {
             case GeneralTowerKind.Archers:
@@ -111,10 +112,11 @@ public static class GeneralTowerCmd
             case GeneralTowerKind.Artillery:
                 await PowerCmd.Apply<GeneralArtilleryTowerPower>(context, player.Creature, 1, player.Creature, source); break;
         }
+        if ((Get(player, kind)?.Level ?? 0) > previousLevel && player.GetRelic<GeneralSunGem>() is { } gem)
+            await gem.AfterTowerBuilt();
     }
     public static async Task RecordAction(PlayerChoiceContext context, Player player, GeneralTowerKind kind)
     {
-        if (player.GetRelic<GeneralSunGem>() is { } gem) await gem.AfterTowerAction(context, kind);
         if (player.Creature.GetPower<GeneralUnitedFrontPower>() is { } united) await united.Record(context, kind);
         if (kind == GeneralTowerKind.Artillery && player.Creature.GetPower<GeneralShockPower>() is { } shock) await shock.Trigger(context);
     }

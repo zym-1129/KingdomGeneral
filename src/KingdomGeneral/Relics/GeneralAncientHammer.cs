@@ -21,25 +21,20 @@ public sealed class GeneralAncientHammer() : GeneralRelic("GENERAL_RELIC_TEAR_OF
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>()];
     private void RefreshCounter()
     {
-        Status = _attacks >= 3 ? RelicStatus.Disabled : _attacks == 2 ? RelicStatus.Active : RelicStatus.Normal;
+        Status = _attacks == 2 ? RelicStatus.Active : RelicStatus.Normal;
         InvokeDisplayAmountChanged();
     }
     public override Task BeforeCombatStart() { _attacks = 0; RefreshCounter(); return Task.CompletedTask; }
     public override Task AfterCombatEnd(CombatRoom room) => BeforeCombatStart();
-    public override Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side,
-        IReadOnlyList<Creature> participants, ICombatState state)
-    {
-        if (InCombat && side == CombatSide.Player && state == Owner.Creature.CombatState && participants.Contains(Owner.Creature))
-        { _attacks = 0; RefreshCounter(); }
-        return Task.CompletedTask;
-    }
     public override async Task AfterCardPlayedLate(PlayerChoiceContext context, CardPlay play)
     {
         if (!InCombat || play.Card.Owner != Owner || play.Card.Type != CardType.Attack
-            || play.PlayIndex != play.PlayCount - 1 || _attacks >= 3) return;
+            || play.PlayIndex != play.PlayCount - 1) return;
         _attacks++;
         RefreshCounter();
         if (_attacks != 3) return;
+        _attacks = 0;
+        RefreshCounter();
         Flash();
         var enemies = Owner.Creature.CombatState!.HittableEnemies.ToArray();
         await CreatureCmd.Damage(context, enemies, 6, GeneralHeroPower.PassiveDamage, Owner.Creature, null, null);

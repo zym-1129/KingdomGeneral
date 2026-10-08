@@ -137,9 +137,9 @@ internal static class GeneralRelicChecks
         Reset(); sword = Add<GeneralElynieSword>(); player.Creature.SetCurrentHpInternal(75);
         await CreatureCmd.Damage(context, player.Creature, 1000, ValueProp.Unpowered | ValueProp.Unblockable, enemy, null, null);
         Check(player.Creature.CurrentHp == 52, "Sword restores to 70 percent instead of adding 70 percent to previous HP");
-        Check(sword.DisplayAmount == 0 && sword.ShowCounter, "Sword shows its exhausted lifetime charge");
+        Check(!sword.ShowCounter, "Exhausted sword has no numeric icon counter");
         Reset(); sword = Add<GeneralElynieSword>();
-        Check(sword.DisplayAmount == 1, "Unused sword displays one remaining charge");
+        Check(!sword.ShowCounter, "Unused sword has no numeric icon counter");
         player.Creature.SetCurrentHpInternal(1);
         await PowerCmd.Apply<GeneralBleedPower>(context, player.Creature, 4, enemy, null);
         await player.Creature.GetPower<GeneralBleedPower>()!.BeforeSideTurnEnd(context, CombatSide.Player, [player.Creature]);
@@ -149,51 +149,62 @@ internal static class GeneralRelicChecks
         Check(player.Creature.CurrentHp == 52 && sword.WasUsed, "Native zero-HP death fallback protects non-damage HP loss routes");
         Reset(); var unused = Add<GeneralElynieSword>();
         var unusedCopy = (GeneralElynieSword)RelicModel.FromSerializable(unused.ToSerializable());
-        Check(!unusedCopy.WasUsed && unusedCopy.DisplayAmount == 1, "Unused sword save retains its charge");
+        Check(!unusedCopy.WasUsed && !unusedCopy.ShowCounter, "Unused sword save retains its charge without displaying a number");
 
         Reset(); var hammer = Add<GeneralAncientHammer>(); var changes = 0; hammer.DisplayAmountChanged += () => changes++;
-        await Start(hammer);
-        Check(hammer.ShowCounter && hammer.DisplayAmount == 0, "Native relic counter starts at zero in combat");
+        await hammer.BeforeCombatStart();
+        Check(hammer.ShowCounter && hammer.DisplayAmount == 0, "Only hammer starts a visible native counter in combat");
         await hammer.AfterCardPlayedLate(context, Play(Card<GeneralDefend>()));
         Check(hammer.DisplayAmount == 0, "Skills do not advance hammer");
         await hammer.AfterCardPlayedLate(context, Play(Card<GeneralStrike>(), 0, 2));
         Check(hammer.DisplayAmount == 0, "Replays do not count until final replay");
-        for (var n = 1; n <= 3; n++)
+        for (var n = 1; n <= 9; n++)
         {
             await hammer.AfterCardPlayedLate(context, Play(Card<GeneralStrike>()));
-            Check(hammer.DisplayAmount == n, "Native counter advances: " + n);
+            Check(hammer.DisplayAmount == n % 3, "Counter repeats each group of three: " + n);
+            Check(enemy.CurrentHp == 10000 - 6 * (n / 3) && enemy.GetPowerAmount<WeakPower>() == n / 3,
+                "Every third attack deals six damage and one Weak without a turn limit: " + n);
         }
-        Check(enemy.CurrentHp == 9994 && enemy.GetPowerAmount<WeakPower>() == 1 && changes >= 4,
-            "Third attack deals hammer damage, Weak, and publishes UI updates");
-        for (var n = 0; n < 3; n++) await hammer.AfterCardPlayedLate(context, Play(Card<GeneralStrike>()));
-        Check(hammer.DisplayAmount == 3 && enemy.CurrentHp == 9994, "Hammer is once per owner turn");
+        Check(changes >= 13 && hammer.Status == RelicStatus.Normal, "Repeated procs publish UI updates and do not disable the hammer");
+        for (var n = 0; n < 2; n++) await hammer.AfterCardPlayedLate(context, Play(Card<GeneralStrike>()));
+        Check(hammer.DisplayAmount == 2 && hammer.Status == RelicStatus.Active, "Two attacks highlight the upcoming hammer proc");
         await hammer.BeforeSideTurnStart(context, CombatSide.Enemy, [enemy], state);
-        Check(hammer.DisplayAmount == 3, "Enemy turn does not reset hammer");
         await Start(hammer);
-        Check(hammer.DisplayAmount == 0 && hammer.Status == RelicStatus.Normal, "Owner turn resets hammer counter and activation");
+        Check(hammer.DisplayAmount == 2, "Neither enemy nor owner turn clears incomplete attack groups");
+        await hammer.AfterCardPlayedLate(context, Play(Card<GeneralStrike>()));
+        Check(hammer.DisplayAmount == 0 && enemy.CurrentHp == 9976 && enemy.GetPowerAmount<WeakPower>() == 4,
+            "Third attack across the turn boundary procs normally");
+        await hammer.AfterCardPlayedLate(context, Play(Card<GeneralStrike>()));
+        await hammer.AfterCombatEnd(null!); await hammer.BeforeCombatStart();
+        Check(hammer.DisplayAmount == 0 && hammer.Status == RelicStatus.Normal, "A new combat clears leftover attacks");
         Reset(); hammer = Add<GeneralAncientHammer>(); await PowerCmd.Apply<GeneralKnowledgePower>(context, player.Creature, 100, player.Creature, null);
         await CreatureCmd.GainBlock(enemy, 5, ValueProp.Unpowered, null);
         for (var n = 0; n < 3; n++) await hammer.AfterCardPlayedLate(context, Play(Card<GeneralStrike>()));
         Check(enemy.CurrentHp == 9993 && enemy.Block == 0, "Knowledge doubles hammer's six damage; enemy block still applies");
+        Reset(); hammer = Add<GeneralAncientHammer>(); var secondEnemy = SpellCombatChecks.AddEnemy(state);
+        secondEnemy.SetMaxHpInternal(10000); secondEnemy.SetCurrentHpInternal(10000);
+        for (var n = 0; n < 3; n++) await hammer.AfterCardPlayedLate(context, Play(Card<GeneralStrike>()));
+        Check(enemy.CurrentHp == 9994 && secondEnemy.CurrentHp == 9994 && enemy.GetPowerAmount<WeakPower>() == 1
+            && secondEnemy.GetPowerAmount<WeakPower>() == 1, "Hammer damages and weakens every live target");
 
         Reset(); var crystal = Add<GeneralAnurianCrystal>(); var crystalEvents = 0; crystal.DisplayAmountChanged += () => crystalEvents++;
         var fire = Card<GeneralRainOfFire>();
         await fire.AfterCardPlayed(context, Play(fire, 0, 2, GeneralCooldownPile.Cooldown));
-        Check(fire.RemainingCooldown == 0 && crystal.DisplayAmount == 0, "Nonfinal replay does not start/discount cooldown");
+        Check(fire.RemainingCooldown == 0 && crystal.Status == RelicStatus.Normal, "Nonfinal replay does not start/discount cooldown");
         await fire.AfterCardPlayed(context, Play(fire, 1, 2, GeneralCooldownPile.Cooldown));
-        Check(fire.RemainingCooldown == 1 && crystal.ShowCounter && crystal.DisplayAmount == 1 && crystalEvents == 1, "First real cooldown gets one reduction and native counter update");
+        Check(fire.RemainingCooldown == 1 && !crystal.ShowCounter && crystal.Status == RelicStatus.Disabled && crystalEvents == 0, "First real cooldown gets one reduction without numeric counter updates");
         var fire2 = Card<GeneralRainOfFire>();
         await fire2.AfterCardPlayed(context, Play(fire2, pile: GeneralCooldownPile.Cooldown));
         Check(fire2.RemainingCooldown == 2, "Second spell keeps its normal cooldown");
         await Start(crystal);
-        Check(crystal.DisplayAmount == 0, "Owner turn resets crystal counter");
+        Check(crystal.Status == RelicStatus.Normal && !crystal.ShowCounter, "Owner turn refreshes crystal opportunity without a number");
         var fire3 = Card<GeneralRainOfFire>();
         await fire3.AfterCardPlayed(context, Play(fire3, pile: PileType.Exhaust));
-        Check(crystal.DisplayAmount == 0 && fire3.RemainingCooldown == 0, "Exhausted spell consumes no crystal opportunity");
+        Check(crystal.Status == RelicStatus.Normal && fire3.RemainingCooldown == 0, "Exhausted spell consumes no crystal opportunity");
         // Crystal is invoked only on the real cooldown-entry path; use its stable integration point to inspect thresholds.
         var reduce = typeof(GeneralAnurianCrystal).GetMethod("ReduceCooldown", BindingFlags.Instance | BindingFlags.NonPublic)!;
-        Check((int)reduce.Invoke(crystal, [fire3, 1])! == 1 && crystal.DisplayAmount == 0, "Cooldown one neither changes nor consumes opportunity");
-        Check((int)reduce.Invoke(crystal, [fire3, 3])! == 2 && crystal.DisplayAmount == 1, "Cooldown three discounts to two");
+        Check((int)reduce.Invoke(crystal, [fire3, 1])! == 1 && crystal.Status == RelicStatus.Normal, "Cooldown one neither changes nor consumes opportunity");
+        Check((int)reduce.Invoke(crystal, [fire3, 3])! == 2 && crystal.Status == RelicStatus.Disabled, "Cooldown three discounts to two");
         Reset(); crystal = Add<GeneralAnurianCrystal>(); fire = Card<GeneralRainOfFire>();
         await fire.AfterCardPlayed(context, Play(fire, pile: GeneralCooldownPile.Cooldown));
         await CardPileCmd.Add(fire, GeneralCooldownPile.Cooldown);
@@ -201,35 +212,73 @@ internal static class GeneralRelicChecks
         Check(fire.RemainingCooldown == 0 && fire.Pile == player.PlayerCombatState!.DrawPile && fire.CooldownTurns == 2,
             "Discounted real copy returns to draw pile next turn; printed base cooldown remains two");
 
-        Reset(); var gem = Add<GeneralSunGem>(); var gemEvents = 0; gem.DisplayAmountChanged += () => gemEvents++;
-        await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Barracks, null);
-        Check(gem.DisplayAmount == 0 && enemy.CurrentHp == 10000, "Barracks recruitment is not an output tower action");
-        await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
-        Check(gem.DisplayAmount == 0 && enemy.CurrentHp == 10000, "Building output tower does not proc gem");
-        await CreatureCmd.GainBlock(enemy, 100, ValueProp.Unpowered, null);
-        await player.Creature.GetPower<GeneralArcherTowerPower>()!.Act(context);
-        Check(gem.DisplayAmount == 1 && gem.ShowCounter && gemEvents == 1 && enemy.CurrentHp == 9996 && enemy.Block == 99,
-            "First arrow action applies independent four piercing relic damage and UI counter");
-        await player.Creature.GetPower<GeneralArcherTowerPower>()!.Act(context);
-        Check(enemy.CurrentHp == 9996 && gemEvents == 1, "Extra arrow action cannot recursively retrigger gem");
-        await Start(gem); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
-        await player.Creature.GetPower<GeneralMageTowerPower>()!.Act(context);
-        Check(enemy.CurrentHp == 9989 && gem.DisplayAmount == 1, "Next owner turn mage action triggers its three damage plus gem four");
-        Reset(); gem = Add<GeneralSunGem>(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
-        await Hook.AfterCardPlayed(state, context, Play(Card<GeneralBuildArtillery>()));
-        Check(enemy.CurrentHp == 9996 && gem.DisplayAmount == 1, "Artillery attack-contribution action also triggers gem");
-        foreach (var kind in new[] { GeneralTowerKind.Archers, GeneralTowerKind.Mages, GeneralTowerKind.Artillery })
+        async Task BeginEnergyTurn()
         {
-            Reset(); gem = Add<GeneralSunGem>();
-            await PowerCmd.Apply<GeneralKnowledgePower>(context, player.Creature, 100, player.Creature, null);
-            await PowerCmd.Apply<StrengthPower>(context, player.Creature, 50, player.Creature, null);
-            await PowerCmd.Apply<WeakPower>(context, player.Creature, 1, player.Creature, null);
-            await PowerCmd.Apply<VulnerablePower>(context, enemy, 1, player.Creature, null);
-            await CreatureCmd.GainBlock(enemy, 100, ValueProp.Unpowered, null);
-            await GeneralTowerCmd.RecordAction(context, player, kind);
-            Check(enemy.CurrentHp == 9988 && enemy.Block == 100,
-                "Gem ignores player Strength/Weak and block, accepts target Vulnerable and Knowledge: " + kind + ", HP=" + enemy.CurrentHp + ", block=" + enemy.Block);
+            player.PlayerCombatState!.ResetEnergy();
+            await Hook.AfterEnergyReset(state, player);
         }
+        foreach (var kind in Enum.GetValues<GeneralTowerKind>())
+        {
+            Reset(); var currentGem = Add<GeneralSunGem>();
+            await currentGem.BeforeCombatStart(); await BeginEnergyTurn();
+            var energy = player.PlayerCombatState!.Energy;
+            await GeneralTowerCmd.Build(context, player, kind, null);
+            Check(player.PlayerCombatState.Energy == energy + 1 && currentGem.Status == RelicStatus.Disabled
+                && !currentGem.ShowCounter && enemy.CurrentHp == 10000, "First construction grants one energy without gem damage: " + kind);
+            await GeneralTowerCmd.Build(context, player, kind, null);
+            Check(player.PlayerCombatState.Energy == energy + 1, "Another upgrade this turn grants no further energy: " + kind);
+            player.PlayerCombatState.IncrementTurnNumber(); await BeginEnergyTurn();
+            energy = player.PlayerCombatState.Energy;
+            await GeneralTowerCmd.Build(context, player, kind, null);
+            Check(GeneralTowerCmd.Get(player, kind)!.Level == 3 && player.PlayerCombatState.Energy == energy + 1,
+                "Next owner turn's actual upgrade grants energy: " + kind);
+            player.PlayerCombatState.IncrementTurnNumber(); await BeginEnergyTurn(); energy = player.PlayerCombatState.Energy;
+            await GeneralTowerCmd.Build(context, player, kind, null);
+            Check(player.PlayerCombatState.Energy == energy && currentGem.Status == RelicStatus.Normal,
+                "At max level failed construction preserves energy and opportunity: " + kind);
+            await GeneralTowerCmd.RecordAction(context, player, kind);
+            Check(player.PlayerCombatState.Energy == energy && currentGem.Status == RelicStatus.Normal && enemy.CurrentHp == 10000,
+                "Tower actions no longer proc Sun Gem: " + kind);
+        }
+        Reset(); var gem = Add<GeneralSunGem>(); var gemEvents = 0; gem.DisplayAmountChanged += () => gemEvents++;
+        await gem.BeforeCombatStart(); await BeginEnergyTurn();
+        await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
+        await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
+        Check(player.PlayerCombatState!.Energy == player.PlayerCombatState.MaxEnergy + 1 && gemEvents == 0,
+            "Different tower kinds share a single energy reward and publish no numeric event");
+        for (var i = 0; i < 2; i++) await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
+        player.PlayerCombatState.IncrementTurnNumber(); await BeginEnergyTurn();
+        await GeneralTowerCmd.SelectBranch(context, player, GeneralTowerBranch.Rangers, null);
+        Check(GeneralTowerCmd.Get(player, GeneralTowerKind.Archers)!.Level == 4 && player.PlayerCombatState.Energy == player.PlayerCombatState.MaxEnergy + 1,
+            "Actual III to IV unlock upgrade grants energy");
+        player.PlayerCombatState.IncrementTurnNumber(); await BeginEnergyTurn();
+        await GeneralTowerCmd.SelectBranch(context, player, GeneralTowerBranch.Musketeers, null);
+        Check(player.PlayerCombatState.Energy == player.PlayerCombatState.MaxEnergy && gem.Status == RelicStatus.Normal,
+            "Switching IV branch at the same level does not grant energy or consume the opportunity");
+        await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
+        Check(player.PlayerCombatState.Energy == player.PlayerCombatState.MaxEnergy + 1, "Successful other tower upgrade still gets the preserved reward");
+        foreach (var isUpgraded in new[] { false, true })
+        {
+            Reset(); Selector.Index = 0;
+            RelicModel tear = isUpgraded ? Add<GeneralCorruptedElynieTear>() : Add<GeneralElynieTear>();
+            gem = Add<GeneralSunGem>();
+            await tear.BeforeCombatStart(); await gem.BeforeCombatStart();
+            await Start(tear); await Start(gem);
+            Check(player.PlayerCombatState!.Energy == 0, "Prebuild energy waits for the native reset: " + isUpgraded);
+            await BeginEnergyTurn();
+            Check(player.PlayerCombatState.Energy == player.PlayerCombatState.MaxEnergy + 1 && gem.Status == RelicStatus.Disabled,
+                "One or two starter prebuilds reward energy once after reset regardless of relic hook order: " + isUpgraded);
+            await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
+            Check(player.PlayerCombatState.Energy == player.PlayerCombatState.MaxEnergy + 1, "First-turn card build cannot double-proc after starter prebuild");
+            await Hook.AfterEnergyReset(state, player);
+            Check(player.PlayerCombatState.Energy == player.PlayerCombatState.MaxEnergy + 1, "Repeated reset hook does not pay a queued reward twice");
+        }
+        Reset(); gem = Add<GeneralSunGem>(); await gem.BeforeCombatStart(); await Start(gem);
+        Selector.Index = 0; await Start(Add<GeneralElynieTear>()); await BeginEnergyTurn();
+        Check(player.PlayerCombatState!.Energy == player.PlayerCombatState.MaxEnergy + 1, "Reverse relic order also preserves starter reward");
+        Reset(); player.PlayerCombatState!.Phase = PlayerTurnPhase.Play; player.PlayerCombatState.ResetEnergy();
+        gem = Add<GeneralSunGem>(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
+        Check(player.PlayerCombatState.Energy == player.PlayerCombatState.MaxEnergy + 1, "Mid-turn acquisition rewards construction immediately");
         Reset(); Selector.Index = 0;
         foreach (var kind in Enum.GetValues<GeneralTowerKind>()) await GeneralTowerCmd.Build(context, player, kind, null);
         await Start(Add<GeneralCorruptedElynieTear>());
@@ -238,8 +287,9 @@ internal static class GeneralRelicChecks
         var other = SpellCombatChecks.MakePlayer(2); state.AddPlayer(other); other.ResetCombatState();
         var foreignAttack = state.CreateCard(ModelDb.Card<GeneralStrike>(), other);
         for (var i = 0; i < 3; i++) await hammer.AfterCardPlayedLate(context, Play(foreignAttack));
-        await GeneralTowerCmd.RecordAction(context, other, GeneralTowerKind.Archers);
-        Check(hammer.DisplayAmount == 0 && gem.DisplayAmount == 0 && crystal.DisplayAmount == 0, "Other player's attacks and tower actions cannot consume owner relics");
+        await GeneralTowerCmd.Build(context, other, GeneralTowerKind.Archers, null);
+        Check(hammer.DisplayAmount == 0 && gem.Status == RelicStatus.Normal && crystal.Status == RelicStatus.Normal
+            && owner.PlayerCombatState!.Energy == 0, "Other player's attacks and construction cannot consume owner relics");
         await hammer.AfterCombatEnd(null!); await gem.AfterCombatEnd(null!); await crystal.AfterCombatEnd(null!);
         Check(hammer.Status == RelicStatus.Normal && gem.Status == RelicStatus.Normal && crystal.Status == RelicStatus.Normal,
             "Combat end clears transient counters and restores map icon status");

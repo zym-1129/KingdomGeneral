@@ -3,7 +3,7 @@
   "name": "王国保卫战：将军（专属遗物测试）",
   "author": "KingdomGeneral Mod Project",
   "description": "新增将军、99种卡牌、专属对白与六件遗物；初始遗物可通过欧洛巴斯升级。92张基础/单人牌已接入效果，5多人及2先古牌保留占位。需BaseLib3.4.7。",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,
