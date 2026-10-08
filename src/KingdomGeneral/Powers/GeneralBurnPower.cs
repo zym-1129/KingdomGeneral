@@ -44,7 +44,7 @@ public sealed class GeneralBurnPower : CustomPowerModel
         if (side != CombatSide.Enemy || Owner.Side != side || !participants.Contains(Owner)
             || !Owner.IsAlive || Owner.CombatState != combatState || Amount <= 0 || RemainingTurns <= 0) return;
         await CreatureCmd.Damage(context, Owner, Amount,
-            ValueProp.Unblockable | ValueProp.Unpowered, null, null);
+            ValueProp.Unblockable | ValueProp.Unpowered, Applier, null, null);
         if (!Owner.IsAlive || Owner.GetPower<GeneralBurnPower>() != this) return;
         DynamicVars["Duration"].BaseValue -= 1m;
         if (RemainingTurns == 0) await PowerCmd.Remove(this);

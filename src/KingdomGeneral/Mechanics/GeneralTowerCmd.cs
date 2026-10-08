@@ -76,7 +76,7 @@ public static class GeneralTowerCmd
                     GeneralTowerKind.Artillery => Math.Min(level, 3) * 3,
                     _ => new[] { 3, 5, 7, 8 }[level - 1]
                 };
-                if (option.Item1 == GeneralTowerKind.Archers && GeneralHeroCmd.Active(player)?.Hero == GeneralHero.Eridan) damage += 3;
+                if (option.Item1 == GeneralTowerKind.Archers && GeneralHeroCmd.Has(player, GeneralHero.Eridan)) damage += 3;
                 var title = text["title"];
                 var description = text["description"].Replace("{Damage}", damage.ToString())
                     .Replace("{Soldier}", new[] { "民兵（6生命／2攻击）", "步兵（8生命／3攻击）", "骑士（10生命／4攻击）", "当前分支士兵" }[level - 1]);
@@ -103,12 +103,18 @@ public static class GeneralTowerCmd
                 await PowerCmd.Apply<GeneralArcherTowerPower>(context, player.Creature, 1, player.Creature, source); break;
             case GeneralTowerKind.Barracks:
                 await PowerCmd.Apply<GeneralBarracksTowerPower>(context, player.Creature, 1, player.Creature, source);
-                await GeneralSoldierCmd.SummonBarracks(context, player); break;
+                await GeneralSoldierCmd.SummonBarracks(context, player);
+                await RecordAction(context, player, kind); break;
             case GeneralTowerKind.Mages:
                 await PowerCmd.Apply<GeneralMageTowerPower>(context, player.Creature, 1, player.Creature, source); break;
             case GeneralTowerKind.Artillery:
                 await PowerCmd.Apply<GeneralArtilleryTowerPower>(context, player.Creature, 1, player.Creature, source); break;
         }
+    }
+    public static async Task RecordAction(PlayerChoiceContext context, Player player, GeneralTowerKind kind)
+    {
+        if (player.Creature.GetPower<GeneralUnitedFrontPower>() is { } united) await united.Record(context, kind);
+        if (kind == GeneralTowerKind.Artillery && player.Creature.GetPower<GeneralShockPower>() is { } shock) await shock.Trigger(context);
     }
     public static Creature? RandomEnemy(Creature owner)
     {

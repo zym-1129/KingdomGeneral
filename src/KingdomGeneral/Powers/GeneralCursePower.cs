@@ -27,7 +27,7 @@ public sealed class GeneralCursePower : CustomPowerModel
         IReadOnlyList<Creature> participants, ICombatState state)
     {
         if (side == CombatSide.Enemy && Owner.Side == side && Owner.IsAlive && Owner.CombatState == state && participants.Contains(Owner))
-            await CreatureCmd.Damage(context, Owner, 4, ValueProp.Unpowered | ValueProp.Unblockable, null, null);
+            await CreatureCmd.Damage(context, Owner, 4, ValueProp.Unpowered | ValueProp.Unblockable, Applier, null, null);
     }
     public override async Task AfterSideTurnEndLate(PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
     {

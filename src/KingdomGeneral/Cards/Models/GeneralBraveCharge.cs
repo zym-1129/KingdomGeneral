@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralBraveCharge : GeneralCard
+public sealed class GeneralBraveCharge : GeneralActionCard
 {
     public GeneralBraveCharge() : base("GENERAL_BRAVE_CHARGE") { }
 }

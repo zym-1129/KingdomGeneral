@@ -1,0 +1,217 @@
+using System.Reflection;
+using KingdomGeneral.Cards;
+using KingdomGeneral.Cards.Models;
+using KingdomGeneral.Mechanics;
+using KingdomGeneral.Powers;
+using KingdomGeneral.Soldiers;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.CardRewardAlternatives;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.TestSupport;
+using MegaCrit.Sts2.Core.ValueProps;
+
+internal static class SoloCardCombatChecks
+{
+    public static async Task<int> Run()
+    {
+        var cases = 0;
+        var context = new ThrowingPlayerChoiceContext();
+        using var selector = CardSelectCmd.PushSelector(new Selector());
+        var (state, player, enemy) = SpellCombatChecks.MakeCombat();
+        T New<T>(bool upgraded = false) where T : CardModel
+        {
+            var card = (T)state.CreateCard(ModelDb.Card<T>(), player);
+            if (upgraded) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
+            return card;
+        }
+        void Check(bool passed, string reason) { if (!passed) throw new InvalidOperationException(reason); cases++; }
+        void Reset()
+        { (state, player, enemy) = SpellCombatChecks.MakeCombat(); enemy.SetMaxHpInternal(10000); enemy.SetCurrentHpInternal(10000); }
+        void Fill()
+        {
+            for (var i = 0; i < 12; i++) player.PlayerCombatState!.DrawPile.AddInternal(New<GeneralStrike>());
+        }
+        async Task Cast(CardModel card, Creature? target = null)
+        {
+            if (card.Pile is null) player.PlayerCombatState!.PlayPile.AddInternal(card);
+            var result = (CardLocation)card.GetType().GetMethod("GetResultLocationForCardPlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(card, null)!;
+            var play = new CardPlay { Card = card, Player = player, Target = target, ResultPile = result.pileType,
+                Resources = default, IsAutoPlay = false, PlayIndex = 0, PlayCount = 1 };
+            await Hook.BeforeCardPlayed(state, play);
+            await (Task)card.GetType().GetMethod("OnPlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(card, [context, play])!;
+            CombatManager.Instance.History.CardPlayFinished(state, play);
+            await Hook.AfterCardPlayed(state, context, play);
+            if (result.pileType != PileType.None) await CardPileCmd.Add(card, result.pileType);
+        }
+        async Task Troops(int count = 2)
+        { for (var i = 0; i < count; i++) await GeneralSoldierCmd.Summon(context, player, 1); }
+        // Execute every new card in both states with real command/choice hooks.
+        // This catches missing ModelDb dependencies, invalid pile destinations,
+        // unformatted selection prompts and accidentally incomplete dispatch.
+        foreach (var prototype in ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().AllCards.OfType<GeneralActionCard>())
+        foreach (var upgraded in new[] { false, true })
+        {
+            Reset(); Fill(); await Troops();
+            foreach (var kind in Enum.GetValues<GeneralTowerKind>()) await GeneralTowerCmd.Build(context, player, kind, null);
+            await GeneralHeroCmd.Switch(context, player, GeneralHero.Gerald, null);
+            player.PlayerCombatState!.DiscardPile.AddInternal(New<GeneralDefend>());
+            player.PlayerCombatState.DiscardPile.AddInternal(New<GeneralStrike>());
+            player.PlayerCombatState.Hand.AddInternal(New<GeneralRainOfFire>());
+            player.PlayerCombatState.DrawPile.AddInternal(New<GeneralEngineerDrills>());
+            var cooling = New<GeneralLightningBolt>(); typeof(GeneralSpellCard).GetProperty("RemainingCooldown")!.SetValue(cooling, 1);
+            await CardPileCmd.Add(cooling, GeneralCooldownPile.Cooldown);
+            var card = state.CreateCard(prototype, player);
+            if (upgraded) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
+            try { await Cast(card, enemy); }
+            catch (Exception ex) { throw new InvalidOperationException($"Execution failed: {prototype.DesignId}, upgraded={upgraded}", ex); }
+            Check(card is GeneralSpellCard { CooldownTurns: > 0 } ? card.Pile?.Type == GeneralCooldownPile.Cooldown
+                : card.Pile?.Type != GeneralCooldownPile.Cooldown, "Only actual spells enter cooldown: " + prototype.DesignId);
+        }
+        foreach (var upgraded in new[] { false, true })
+        {
+            Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
+            await Cast(New<GeneralArrowVolley>(upgraded), enemy);
+            Check(enemy.CurrentHp == 10000 - 2 - (upgraded ? 3 : 2), "Double arrows includes one normal trigger plus one/two commanded triggers");
+            Reset(); await Troops(3);
+            var energy = player.PlayerCombatState!.Energy;
+            await Cast(New<GeneralFieldSupplies>(upgraded));
+            Check(player.Creature.Block == (upgraded ? 9 : 6) && player.PlayerCombatState.Energy == energy + 3, "Rations supplies current-turn energy per live soldier");
+            Reset(); await Troops();
+            await Cast(New<GeneralShieldBash>(upgraded));
+            var troop = GeneralSoldierCmd.Active(player)[0];
+            await PowerCmd.Apply<WeakPower>(context, troop, 2, null, null);
+            await PowerCmd.Apply<VulnerablePower>(context, enemy, 2, null, null);
+            await GeneralSoldierCmd.Attack(context, troop, enemy);
+            Check(enemy.CurrentHp == 10000 - (upgraded ? 9 : 7), "Troop Strength participates, own Weak ignored, target Vulnerable retained");
+            Reset(); await Troops();
+            await Cast(New<GeneralBraveCharge>(upgraded), enemy);
+            Check(enemy.CurrentHp == 10000 - (upgraded ? 24 : 16), "Blade dance repeats twice/thrice for each soldier");
+            Reset(); await Cast(New<GeneralBuildArtillery>(upgraded));
+            Check(enemy.CurrentHp == 9994 && player.Creature.GetPowerAmount<GeneralArtilleryTowerPower>() == 1, "Cannon construction always six damage before building");
+            Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
+            await Cast(New<GeneralArtilleryCover>(upgraded));
+            Check(enemy.CurrentHp == 10000 - (upgraded ? 19 : 15) && enemy.GetPowerAmount<GeneralBurnPower>() == (upgraded ? 9 : 6), "Furnace applies tower bonus and conditional extra burn");
+            Reset(); await Cast(New<GeneralFrozenFront>(upgraded), enemy);
+            Check(enemy.CurrentHp == (upgraded ? 8000 : 8500), "Ice spike uses actual enemy maximum life percentage");
+            Reset(); Fill(); await Cast(New<GeneralScoutReport>(upgraded));
+            Check(player.PlayerCombatState!.Hand.Cards.Count == (upgraded ? 3 : 2) && player.Creature.GetPowerAmount<VigorPower>() == (upgraded ? 5 : 3), "Falconer draws and grants native Vigor");
+            Reset(); Fill(); await Cast(New<GeneralTacticalRetreat>(upgraded));
+            Check(player.Creature.Block == (upgraded ? 14 : 10) && player.PlayerCombatState!.DiscardPile.Cards.Count == 3
+                && player.PlayerCombatState.Hand.Cards.Count == 0, "Perfect parry draws then discards exactly two");
+            Reset(); await Troops();
+            foreach (var unit in GeneralSoldierCmd.Active(player)) unit.SetCurrentHpInternal(1);
+            await Cast(New<GeneralGarrison>(upgraded));
+            Check(GeneralSoldierCmd.Active(player).All(t => t.CurrentHp == (upgraded ? 5 : 4) && t.Block == (upgraded ? 4 : 3)), "Sanctuary heals and blocks each soldier independently");
+            var first = GeneralSoldierCmd.Active(player)[0];
+            await CreatureCmd.Damage(context, player.Creature, player.Creature.Block + 4, ValueProp.Move, enemy, null, null);
+            Check(first.CurrentHp == (upgraded ? 5 : 3) && first.Block == 0, "Redirected attack consumes troop block after General block");
+        }
+        Reset(); player.Gold = 2; await Cast(New<GeneralRebuildLine>());
+        Check(player.Gold == 0 && GeneralSoldierCmd.Active(player).Count == 3, "Insufficient gold still recruits three");
+        var retired = GeneralSoldierCmd.Active(player).ToArray(); await Cast(New<GeneralRebuildLine>());
+        Check(GeneralSoldierCmd.Active(player).Count == 3 && retired.All(t => t.IsAlive && !state.ContainsCreature(t)), "Zero gold repeated recruitment retires oldest without death");
+        Reset(); await Cast(New<GeneralHeroRotation>());
+        await GeneralHeroCmd.Switch(context, player, GeneralHero.Eridan, null);
+        await GeneralHeroCmd.Switch(context, player, GeneralHero.Denas, null);
+        Check(GeneralHeroCmd.All(player).Select(p => p.Hero).SequenceEqual(new[] { GeneralHero.Eridan, GeneralHero.Denas }), "Dual mode maintains two distinct heroes in arrival order");
+        await GeneralHeroCmd.Switch(context, player, GeneralHero.Eridan, null);
+        await GeneralHeroCmd.Switch(context, player, GeneralHero.Nivus, null);
+        Check(GeneralHeroCmd.All(player).Select(p => p.Hero).SequenceEqual(new[] { GeneralHero.Denas, GeneralHero.Nivus }), "Same hero does not refresh order, next new hero replaces oldest");
+        await Troops(1);
+        Check(GeneralSoldierCmd.Active(player)[0].MaxHp == 10, "Denas works while second hero coexists");
+        await Cast(New<GeneralLightningBolt>(), enemy);
+        Check(enemy.CurrentHp == 9985, "Second resident Nivus adds spell damage");
+        Reset(); Fill();
+        var spell0 = New<GeneralRainOfFire>(); player.PlayerCombatState!.Hand.AddInternal(spell0);
+        await Cast(New<GeneralRoyalReserves>());
+        Check(spell0.EnergyCost.GetWithModifiers(CostModifiers.All) == 0, "Research sets selected actual hand spell to zero for combat");
+        await Cast(spell0);
+        await Hook.BeforeHandDraw(state, player, context); await Hook.BeforeHandDraw(state, player, context);
+        Check(spell0.Pile?.Type == PileType.Draw && spell0.EnergyCost.GetWithModifiers(CostModifiers.All) == 0, "Research cost survives actual cooldown return");
+        Reset(); await Cast(New<GeneralSpellCoordination>());
+        var rain = New<GeneralRainOfFire>(); await Cast(rain);
+        Check(rain.EnergyCost.GetWithModifiers(CostModifiers.All) == 1, "Restock decreases used actual spell cost after use");
+        await Hook.BeforeHandDraw(state, player, context); await Hook.BeforeHandDraw(state, player, context);
+        await Cast(rain);
+        Check(rain.EnergyCost.GetWithModifiers(CostModifiers.All) == 0, "Second use further reduces same spell");
+        Reset(); rain = New<GeneralRainOfFire>(); await Cast(rain);
+        await Cast(New<GeneralTimeDispatch>(true));
+        Check(rain.Pile?.Type == PileType.Hand && rain.RemainingCooldown == 0 && rain.EnergyCost.GetWithModifiers(CostModifiers.All) == 0
+            && !player.Creature.HasPower<GeneralCooldownPower>(), "Gnome returns same spell, clears cooldown and discounts this turn");
+        rain.EnergyCost.EndOfTurnCleanup();
+        Check(rain.EnergyCost.GetWithModifiers(CostModifiers.All) == 2, "Gnome temporary discount expires without changing combat base");
+        await Cast(rain);
+        Check(rain.RemainingCooldown == 2, "Returned spell can start a fresh full cooldown");
+        Reset(); await Cast(New<GeneralEngineerDrills>());
+        var builder = New<GeneralBuildArchers>(); player.PlayerCombatState!.Hand.AddInternal(builder);
+        Check(builder.EnergyCost.GetWithModifiers(CostModifiers.All) == 0, "Logistics discounts next tower card");
+        await Cast(builder);
+        var nextBuilder = New<GeneralBuildMages>(); player.PlayerCombatState.Hand.AddInternal(nextBuilder);
+        Check(nextBuilder.EnergyCost.GetWithModifiers(CostModifiers.All) == 1, "First tower card consumes logistics discount");
+        Reset(); Fill(); await Cast(New<GeneralUnitedFront>());
+        var baseline = player.PlayerCombatState!.Energy;
+        foreach (var kind in Enum.GetValues<GeneralTowerKind>()) await GeneralTowerCmd.RecordAction(context, player, kind);
+        Check(player.PlayerCombatState.Energy == baseline + 2 && player.PlayerCombatState.Hand.Cards.Count == 2, "Four distinct actions yield energy and draw");
+        foreach (var kind in Enum.GetValues<GeneralTowerKind>()) await GeneralTowerCmd.RecordAction(context, player, kind);
+        Check(player.PlayerCombatState.Energy == baseline + 2, "United front only once per turn");
+        Reset(); await Cast(New<GeneralShieldwallDrills>()); await Troops(1);
+        var armored = GeneralSoldierCmd.Active(player).Single();
+        Check(armored.MaxHp == 8 && armored.CurrentHp == 8 && player.Creature.Block == 0, "Fine armor applies only to future recruits, no immediate General block");
+        await player.Creature.GetPower<GeneralFineArmorPower>()!.AfterPlayerTurnStart(context, player);
+        Check(armored.Block == 2, "Fine armor blocks each soldier at turn start");
+        Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
+        await Cast(New<GeneralBattlefieldAcademy>());
+        await player.Creature.GetPower<GeneralArcherTowerPower>()!.Act(context);
+        await player.Creature.GetPower<GeneralArcherTowerPower>()!.Act(context);
+        Check(enemy.GetPowerAmount<GeneralBleedPower>() == 6, "Every commanded arrow action bleeds its living target");
+        Reset(); Fill(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
+        await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
+        await Cast(New<GeneralRuneResonance>());
+        await Cast(New<GeneralForTheKingdom>());
+        var hp = enemy.CurrentHp;
+        await player.Creature.GetPower<GeneralMageTowerPower>()!.Act(context);
+        Check(enemy.CurrentHp == hp - 15, "Mage base plus magic bonus plus temporary universal tower bonus");
+        await CreatureCmd.Damage(context, enemy, 10, ValueProp.Move, player.Creature, New<GeneralRainOfFire>(), null);
+        Check(enemy.CurrentHp == hp - 34, "Universal tower bonus increases cannon contribution only once");
+        foreach (var upgraded in new[] { false, true })
+        {
+            Reset(); await Cast(New<GeneralRoyalArsenal>(upgraded));
+            await Cast(New<GeneralRoyalArsenal>(upgraded));
+            Check(player.Creature.Powers.OfType<GeneralKnowledgePower>().Count() == 1 && player.Creature.GetPowerAmount<GeneralKnowledgePower>() == (upgraded ? 100 : 50), "Knowledge repeated casts never stack");
+            await Cast(New<GeneralStrike>(), enemy);
+            Check(enemy.CurrentHp == 10000 - (upgraded ? 12 : 9), "Knowledge scales direct General attacks");
+            await Troops(1); hp = enemy.CurrentHp;
+            await GeneralSoldierCmd.Attack(context, GeneralSoldierCmd.Active(player)[0], enemy);
+            Check(enemy.CurrentHp == hp - (upgraded ? 4 : 3), "Knowledge scales soldier damage");
+            await PowerCmd.Apply<GeneralBurnPower>(context, enemy, 4, player.Creature, null); hp = enemy.CurrentHp;
+            await enemy.GetPower<GeneralBurnPower>()!.BeforeSideTurnStart(context, CombatSide.Enemy, [enemy], state);
+            Check(enemy.CurrentHp == hp - (upgraded ? 8 : 6) && enemy.GetPowerAmount<GeneralBurnPower>() == 4, "Knowledge scales burn HP loss without altering stacks");
+            await PowerCmd.Apply<GeneralBleedPower>(context, enemy, 6, player.Creature, null); hp = enemy.CurrentHp;
+            await enemy.GetPower<GeneralBleedPower>()!.BeforeSideTurnEnd(context, CombatSide.Enemy, [enemy]);
+            Check(enemy.CurrentHp == hp - (upgraded ? 12 : 9), "Knowledge scales bleed independently");
+            await PowerCmd.Apply<PoisonPower>(context, enemy, 4, player.Creature, null); hp = enemy.CurrentHp;
+            Check(enemy.GetPower<PoisonPower>()!.CalculateTotalDamageNextTurn() == (upgraded ? 8 : 6), "Native poison preview includes Knowledge source multiplier");
+            await enemy.GetPower<PoisonPower>()!.Trigger();
+            Check(enemy.CurrentHp == hp - (upgraded ? 8 : 6) && enemy.GetPowerAmount<PoisonPower>() == 3, "Knowledge scales native poison and keeps normal decrement");
+            var ownHp = player.Creature.CurrentHp; Fill();
+            await Cast(New<GeneralStopClickingSheep>());
+            Check(player.Creature.CurrentHp == ownHp - 2, "Knowledge never increases own HP payment");
+        }
+        Reset(); await Cast(New<GeneralRoyalArsenal>()); await Cast(New<GeneralRoyalArsenal>(true)); await Cast(New<GeneralRoyalArsenal>());
+        Check(player.Creature.GetPowerAmount<GeneralKnowledgePower>() == 100 && player.Creature.Powers.OfType<GeneralKnowledgePower>().Count() == 1,
+            "Upgraded Knowledge replaces weaker percentage; weaker replay cannot stack or downgrade");
+        SpellCombatChecks.SetTurnState(null);
+        return cases;
+    }
+    private sealed class Selector : ICardSelector
+    {
+        public Task<IEnumerable<CardModel>> GetSelectedCards(IEnumerable<CardModel> options, int minSelect, int maxSelect) => Task.FromResult(options.Take(maxSelect));
+        public CardRewardSelection GetSelectedCardReward(IReadOnlyList<CardCreationResult> options, IReadOnlyList<CardRewardAlternative> alternatives) => throw new NotSupportedException();
+    }
+}

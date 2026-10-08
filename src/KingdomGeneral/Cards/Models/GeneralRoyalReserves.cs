@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralRoyalReserves : GeneralCard
+public sealed class GeneralRoyalReserves : GeneralActionCard
 {
     public GeneralRoyalReserves() : base("GENERAL_ROYAL_RESERVES") { }
 }

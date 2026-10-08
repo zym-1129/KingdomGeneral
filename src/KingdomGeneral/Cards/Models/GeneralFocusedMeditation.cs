@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralFocusedMeditation : GeneralCard
+public sealed class GeneralFocusedMeditation : GeneralActionCard
 {
     public GeneralFocusedMeditation() : base("GENERAL_FOCUSED_MEDITATION") { }
 }

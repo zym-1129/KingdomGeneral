@@ -131,6 +131,14 @@ def export_card(card):
                               ("Heal", r"(?<=恢复)\d+(?=点生命)")]:
             immediate = re.sub(pattern, "{" + name + ":diff()}", immediate)
         description = immediate + "切换为" + passive
+    if card["id"] in IMPLEMENTED and card["id"] not in {'GENERAL_DEFEND', 'GENERAL_DWAARP', 'GENERAL_MUSKETEER_GARRISON', 'GENERAL_DENAS', 'GENERAL_BATTLE_MECHA_T200', 'GENERAL_TEN_SHI', 'GENERAL_ELORA', 'GENERAL_SORCERER_MAGE', 'GENERAL_STRIKE', 'GENERAL_ARCANE_ARCHERS', 'GENERAL_NYRU', 'GENERAL_ALLERIA', 'GENERAL_RAIN_OF_FIRE', 'GENERAL_SWORD_THRUST', 'GENERAL_BLAZING_GEM', 'GENERAL_MAGNUS', 'GENERAL_TESLA_X104', 'GENERAL_ASRA', 'GENERAL_WILBUR', 'GENERAL_GERALD', 'GENERAL_ASHBITE', 'GENERAL_BONEHART', 'GENERAL_HOLY_ORDER', 'GENERAL_ERIDAN', 'GENERAL_VEZNAN', 'GENERAL_RANGERS_HIDEOUT', 'GENERAL_BARBARIAN_HALL', 'GENERAL_SPECTERS_MAUSOLEUM', 'GENERAL_BLADE_SINGERS_HALL', 'GENERAL_NIVUS', 'GENERAL_ESTABLISH_LINE', 'GENERAL_ALRIC', 'GENERAL_EISKALT', 'GENERAL_DIANYUN'} and card["type"] != "Power":
+        dynamic_base, dynamic_up = base, upgraded
+        for var, pattern in [("Damage", r"\d+(?=点伤害)"), ("Block", r"(?<=获得)\d+(?=点\[gold\]格挡)"), ("Draw", r"(?<=抽)\d+(?=张牌)")]:
+            if var == "Draw" and card["id"] in {"GENERAL_RALLY", "GENERAL_QUICK_CAST"}:
+                continue
+            dynamic_base = re.sub(pattern, "{" + var + ":diff()}", dynamic_base, count=1)
+            dynamic_up = re.sub(pattern, "{" + var + ":diff()}", dynamic_up, count=1)
+        description = upgrade_description(dynamic_base, dynamic_up)
     targets = {"自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}
     # A soldier command still requires choosing the enemy that will receive its attack.
     target = "AnyEnemy" if card["id"] == "GENERAL_RALLY" else targets[card["target"]]
@@ -147,6 +155,7 @@ def export_card(card):
 
 def main(check):
     data = json.loads((ROOT / "docs/design/general-cards.json").read_text(encoding="utf-8"))
+    IMPLEMENTED.update(c["id"] for c in data["cards"] if c["pool"] in {"Basic", "Solo"})
     catalog = [export_card(card) for card in data["cards"]]
     assert len(catalog) == len({c["id"] for c in catalog}) == len({c["className"] for c in catalog}) == 99
     encoded = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"

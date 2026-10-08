@@ -27,7 +27,7 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
         && card.Type == CardType.Attack && card.TargetType == TargetType.AllEnemies && props.IsPoweredAttack();
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
-        Affects(dealer, cardSource, props) ? EffectAmount : 0m;
+        Affects(dealer, cardSource, props) ? EffectAmount + GeneralTowerDamage.Flat(Owner, Kind, target) : 0m;
     public override Task AfterDamageGiven(PlayerChoiceContext context, Creature? dealer, DamageResult result,
         ValueProp props, Creature target, CardModel? cardSource)
     {
@@ -50,7 +50,7 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
             {
                 var other = GeneralTowerDamage.Enemies(Owner).Where(e => e != splash.Target).ToArray();
                 if (other.Length > 0)
-                    await CreatureCmd.Damage(context, other, splash.Damage, ValueProp.Unpowered | ValueProp.Move, Owner, null, null);
+                    await CreatureCmd.Damage(context, other, splash.Damage + GeneralTowerDamage.Flat(Owner, Kind) * (1m + Owner.GetPowerAmount<GeneralKnowledgePower>() / 100m), ValueProp.Unpowered | ValueProp.Move | GeneralTowerDamage.AlreadyScaled, Owner, null, null);
             }
             await GeneralTowerDamage.All(context, Owner, 6);
         }
@@ -62,7 +62,7 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
             {
                 for (var i = 0; i < 2; i++)
                     if (GeneralTowerCmd.RandomEnemy(Owner) is { } target)
-                        await CreatureCmd.Damage(context, target, 10, ValueProp.Unpowered | GeneralTowerDamage.TowerEffect, Owner, null, null);
+                        await CreatureCmd.Damage(context, target, 10 + GeneralTowerDamage.Flat(Owner, Kind, target), ValueProp.Unpowered | GeneralTowerDamage.TowerEffect, Owner, null, null);
             }
             else
             {
@@ -72,5 +72,7 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
             }
         }
         else _splash?.Remove(play.Card);
+        if (play.Card.TargetType == TargetType.AllEnemies || branch == GeneralTowerBranch.Tesla)
+            await GeneralTowerCmd.RecordAction(context, Owner.Player!, Kind);
     }
 }

@@ -12,15 +12,45 @@ using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Models.Powers;
+using KingdomGeneral.Powers;
 
 namespace KingdomGeneral.Soldiers;
 
 public abstract class GeneralSoldier : CustomMonsterModel, ILocalizationProvider
 {
+    private decimal _pendingBlock;
+    private bool _redirected;
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        _pendingBlock = 0;
+        if (!_redirected || target != Creature || dealer?.Side != CombatSide.Enemy || !props.IsPoweredAttack() || props.HasFlag(ValueProp.Unblockable)) return amount;
+        _pendingBlock = Math.Min(amount, Creature.Block);
+        return amount - _pendingBlock;
+    }
+    public override Task AfterModifyingHpLostAfterOsty()
+    {
+        if (_pendingBlock > 0) Creature.DamageBlockInternal(_pendingBlock, ValueProp.Move);
+        _pendingBlock = 0;
+        _redirected = false;
+        return Task.CompletedTask;
+    }
     public abstract int BaseAttackDamage { get; }
     public virtual int AttackHits => 1;
     public int AttackBonus { get; private set; }
     public int AttackDamage => BaseAttackDamage + AttackBonus;
+    public int PreviewAttackDamage
+    {
+        get
+        {
+            var damage = this is GeneralPaladin paladin ? paladin.NextAttackDamage : AttackDamage;
+            if (!IsMutable) return damage;
+            damage += Creature.GetPowerAmount<StrengthPower>();
+            var multiplier = 1m + (Creature.PetOwner?.Creature.GetPowerAmount<GeneralKnowledgePower>() ?? 0) / 100m;
+            return (int)Math.Max(0, damage * multiplier);
+        }
+    }
     public void AddAttackBonus(int amount) { AssertMutable(); AttackBonus += amount; }
     protected abstract string LocalizationSection { get; }
     public string LocTable => "monsters";
@@ -56,6 +86,7 @@ public abstract class GeneralSoldier : CustomMonsterModel, ILocalizationProvider
         if (player is null || target != player.Creature || dealer?.Side != CombatSide.Enemy
             || !props.IsPoweredAttack() || !Creature.IsAlive || amount <= 0
             || GeneralSoldierCmd.Active(player).FirstOrDefault() != Creature) return target;
+        _redirected = true;
         return Creature;
     }
 }

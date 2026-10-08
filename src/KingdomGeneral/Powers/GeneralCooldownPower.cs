@@ -14,6 +14,14 @@ namespace KingdomGeneral.Powers;
 
 public sealed class GeneralCooldownPower : CustomPowerModel
 {
+    public static async Task Synchronize(PlayerChoiceContext context, Player player)
+    {
+        var power = player.Creature.GetPower<GeneralCooldownPower>();
+        var count = GeneralCooldownPile.For(player)?.Cards.Count ?? 0;
+        if (power is null) return;
+        if (count == 0) await PowerCmd.Remove(power);
+        else if (power.Amount != count) await PowerCmd.ModifyAmount(context, power, count - power.Amount, null, null);
+    }
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     public override List<(string, string)> Localization => GeneralLocalization.Load("powers", "Cooldown");

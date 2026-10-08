@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralHoldTheLine : GeneralCard
+public sealed class GeneralHoldTheLine : GeneralActionCard
 {
     public GeneralHoldTheLine() : base("GENERAL_HOLD_THE_LINE") { }
 }

@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralForestAmbush : GeneralCard
+public sealed class GeneralForestAmbush : GeneralActionCard
 {
     public GeneralForestAmbush() : base("GENERAL_FOREST_AMBUSH") { }
 }

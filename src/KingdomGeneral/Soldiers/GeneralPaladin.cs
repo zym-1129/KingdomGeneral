@@ -39,6 +39,7 @@ public sealed class GeneralPaladin : GeneralSoldier
         if (targets.Length == 0) return;
         await CreatureCmd.TriggerAnim(Creature, "Attack", 0.2f);
         await CreatureCmd.Damage(context, targets, 6, ValueProp.Move, Creature, null, null);
+        await GeneralSoldierCmd.AfterAttack(context, Creature, targets);
         _nextHolyStrike = false;
         await GeneralSoldierPresentation.RefreshAttackIntent(Creature);
     }

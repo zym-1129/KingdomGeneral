@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.ValueProps;
+using KingdomGeneral.Powers;
 
 namespace KingdomGeneral.Mechanics;
 
@@ -10,11 +11,18 @@ public static class GeneralTowerDamage
     // Marks distinguish ordinary tower damage from direct HP loss and fixed arrow shots.
     public const ValueProp TowerEffect = (ValueProp)(1 << 21);
     public const ValueProp FixedArrow = (ValueProp)(1 << 22);
+    public const ValueProp AlreadyScaled = (ValueProp)(1 << 23);
+    public static int Flat(Creature owner, GeneralTowerKind kind, Creature? target = null) =>
+        owner.GetPowerAmount<GeneralTurnTowerDamagePower>()
+        + (kind == GeneralTowerKind.Archers && owner.Player is { } player && GeneralHeroCmd.Has(player, GeneralHero.Eridan) ? 3 : 0)
+        + (kind == GeneralTowerKind.Mages ? 6 * owner.GetPowerAmount<GeneralMagicPower>() : 0)
+        + (kind == GeneralTowerKind.Archers && target?.Block == 0 ? 3 * owner.GetPowerAmount<GeneralObsidianPower>() : 0);
     public static Creature[] Enemies(Creature owner) => owner.CombatState?.HittableEnemies.ToArray() ?? [];
-    public static async Task All(PlayerChoiceContext context, Creature owner, int damage, ValueProp extra = 0, Creature? except = null)
+    public static async Task All(PlayerChoiceContext context, Creature owner, int damage, ValueProp extra = 0, Creature? except = null, GeneralTowerKind kind = GeneralTowerKind.Artillery)
     {
         var targets = Enemies(owner).Where(e => e != except).ToArray();
         if (targets.Length > 0 && owner.IsAlive)
-            await CreatureCmd.Damage(context, targets, damage, ValueProp.Unpowered | TowerEffect | extra, owner, null, null);
+            foreach (var target in targets.Where(t => t.IsAlive))
+                await CreatureCmd.Damage(context, target, damage + Flat(owner, kind, target), ValueProp.Unpowered | TowerEffect | extra, owner, null, null);
     }
 }

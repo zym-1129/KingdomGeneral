@@ -32,7 +32,7 @@ public sealed class GeneralBleedPower : CustomPowerModel
 
         var stacks = Amount;
         await CreatureCmd.Damage(choiceContext, Owner, stacks,
-            ValueProp.Unblockable | ValueProp.Unpowered, null, null);
+            ValueProp.Unblockable | ValueProp.Unpowered, Applier, null, null);
         _pendingVulnerable = stacks >= 10 && Owner.IsAlive;
     }
 

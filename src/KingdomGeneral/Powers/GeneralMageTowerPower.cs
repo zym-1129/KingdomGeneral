@@ -32,6 +32,12 @@ public sealed class GeneralMageTowerPower : GeneralTowerPower
             entry.Actor == Owner && entry.HappenedThisTurn(state) && entry.CardPlay.Card.Type == CardType.Skill);
         if (count != 2) return;
         _firedThisTurn = true;
+        await Act(context);
+    }
+    public async Task Act(PlayerChoiceContext context)
+    {
+        var state = Owner.CombatState;
+        if (state is null || !Owner.IsAlive) return;
         var target = GeneralTowerCmd.RandomEnemy(Owner);
         if (target is null) return;
         var branch = ActiveBranch;
@@ -43,7 +49,7 @@ public sealed class GeneralMageTowerPower : GeneralTowerPower
             _lastRayTarget = target;
             damage = 8 + 6 * _rayCharge;
         }
-        await CreatureCmd.Damage(context, target, damage,
+        await CreatureCmd.Damage(context, target, damage + GeneralTowerDamage.Flat(Owner, Kind, target),
             ValueProp.Unpowered | ValueProp.Unblockable | GeneralTowerDamage.TowerEffect, Owner, null, null);
         if (target.IsAlive && target.CombatState == state)
         {
@@ -52,11 +58,12 @@ public sealed class GeneralMageTowerPower : GeneralTowerPower
                 await PowerCmd.Apply<GeneralCursePower>(context, target, 1, Owner, null);
         }
         if (branch == GeneralTowerBranch.BlazingGem && target.IsDead)
-            await GeneralTowerDamage.All(context, Owner, 6, except: target);
+            await GeneralTowerDamage.All(context, Owner, 6, except: target, kind: Kind);
         if (branch == GeneralTowerBranch.Mausoleum && ++progress.Actions >= 2)
         {
             progress.Actions = 0;
             if (Owner.Player is { } player) await GeneralSoldierCmd.SummonGargoyle(context, player);
         }
+        await GeneralTowerCmd.RecordAction(context, Owner.Player!, Kind);
     }
 }

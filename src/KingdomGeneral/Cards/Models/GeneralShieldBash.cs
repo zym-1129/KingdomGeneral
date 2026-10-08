@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralShieldBash : GeneralCard
+public sealed class GeneralShieldBash : GeneralActionCard
 {
     public GeneralShieldBash() : base("GENERAL_SHIELD_BASH") { }
 }

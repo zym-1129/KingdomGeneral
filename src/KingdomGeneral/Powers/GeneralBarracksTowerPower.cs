@@ -29,5 +29,6 @@ public sealed class GeneralBarracksTowerPower : GeneralTowerPower
         if (RecruitmentProgress < RecruitmentInterval) return;
         RecruitmentProgress = 0;
         await GeneralSoldierCmd.SummonBarracks(context, player);
+        await GeneralTowerCmd.RecordAction(context, player, Kind);
     }
 }

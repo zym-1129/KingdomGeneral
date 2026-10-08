@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralSoulImpact : GeneralCard
+public sealed class GeneralSoulImpact : GeneralActionCard
 {
     public GeneralSoulImpact() : base("GENERAL_SOUL_IMPACT") { }
 }

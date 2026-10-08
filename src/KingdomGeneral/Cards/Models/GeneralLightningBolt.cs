@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralLightningBolt : GeneralCard
+public sealed class GeneralLightningBolt : GeneralActionCard
 {
     public GeneralLightningBolt() : base("GENERAL_LIGHTNING_BOLT") { }
 }

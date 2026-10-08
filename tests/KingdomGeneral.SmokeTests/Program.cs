@@ -40,7 +40,7 @@ var names = new[]
     "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Powers.FastenPower",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Monsters.TwigSlimeS"
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Monsters.TwigSlimeS"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
@@ -76,7 +76,7 @@ Require(cards.Length == 99 && cards.Select(card => Read(card, "DesignId")).Disti
 Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
 Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
 Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
-Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 34, "All 17 heroes, Strike, Defend, Arterial Strike, Rain of Fire and construction implement designed effects.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 92, "All 17 heroes, Strike, Defend, Arterial Strike, Rain of Fire and construction implement designed effects.");
 
 using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
 using var catalogDocument = JsonDocument.Parse(catalogStream);
@@ -84,7 +84,7 @@ var catalog = catalogDocument.RootElement.EnumerateArray().ToDictionary(item => 
 Require(cards.Count(card => Read(card, "Rarity").ToString() == "Basic") == 4 && cards.Count(card => Read(card, "Rarity").ToString() == "Ancient") == 2, "Basic and Ancient rarity counts.");
 var solo = cards.Where(card => catalog[(string)Read(card, "DesignId")].GetProperty("pool").GetString() == "Solo").ToArray();
 Require(solo.Length == 88, "88 solo reward designs.");
-foreach (var expected in new[] { ("Common", "Attack", 12), ("Common", "Skill", 8), ("Uncommon", "Attack", 10), ("Uncommon", "Skill", 18), ("Uncommon", "Power", 12), ("Rare", "Attack", 9), ("Rare", "Skill", 8), ("Rare", "Power", 11) })
+foreach (var expected in new[] { ("Common", "Attack", 11), ("Common", "Skill", 9), ("Uncommon", "Attack", 11), ("Uncommon", "Skill", 16), ("Uncommon", "Power", 13), ("Rare", "Attack", 8), ("Rare", "Skill", 9), ("Rare", "Power", 11) })
     Require(solo.Count(card => Read(card, "Rarity").ToString() == expected.Item1 && Read(card, "Type").ToString() == expected.Item2) == expected.Item3, "Rarity/type cross count: " + expected);
 
 // Test-only localization fixture: populate memory without initializing Godot or reading/writing saves.
@@ -132,8 +132,9 @@ var heroCombatCases = await HeroCombatChecks.Run();
 var heroPortraitCases = HeroPortraitChecks.Run();
 var towerFeedbackCases = await TowerFeedbackChecks.Run();
 var fourthTierTowerCases = await FourthTierTowerCombatChecks.Run();
+var soloCardCombatCases = await SoloCardCombatChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -196,7 +197,9 @@ void CheckUpgradeHighlight()
         if (id == "GENERAL_DEFEND") expected = new[] { "8" };
         if (id == "GENERAL_SWORD_THRUST") expected = new[] { "11", "4" };
         if (id == "GENERAL_RAIN_OF_FIRE") expected = new[] { "18", "6" };
-        if (id == "GENERAL_REINFORCEMENTS") expected = new[] { "步" };
+        if (id == "GENERAL_REINFORCEMENTS") expected = new[] { "2" };
+        if (id == "GENERAL_BRAVE_CHARGE") expected = new[] { "三" };
+        if (id == "GENERAL_REPEATING_CROSSBOW") expected = new[] { "六" };
         Require(greenParts.SequenceEqual(expected),
             "Only changed effect fields may be green: " + id + " => " + rendered);
         var expectedText = definition.GetProperty("upgradedText").GetString()!;
@@ -261,6 +264,7 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     }
     tables.Add("powers", Activator.CreateInstance(locTable, new object?[] { "powers", powers, null })!);
     tables.Add("monsters", Activator.CreateInstance(locTable, new object?[] { "monsters", ReadPckTranslations("localization/zhs/monsters.json"), null })!);
+    tables.Add("static_hover_tips", Activator.CreateInstance(locTable, new object?[] { "static_hover_tips", ReadPckTranslations("localization/zhs/static_hover_tips.json"), null })!);
     tables.Add("intents", Activator.CreateInstance(locTable, new object?[] { "intents", ReadPckTranslations("localization/zhs/intents.json"), null })!);
     locManager.GetField("_tables", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, tables);
     locManager.GetMethod("LoadLocFormatters", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null);

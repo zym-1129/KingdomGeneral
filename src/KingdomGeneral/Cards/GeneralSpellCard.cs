@@ -12,19 +12,19 @@ public abstract class GeneralSpellCard(string id) : GeneralCard(id)
     protected abstract CardKeyword CooldownKeyword { get; }
     public int RemainingCooldown { get; internal set; }
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
-        [..base.CanonicalKeywords, GeneralSpellKeywords.Spell, CooldownKeyword];
+        CooldownTurns > 0 ? [..base.CanonicalKeywords, GeneralSpellKeywords.Spell, CooldownKeyword] : base.CanonicalKeywords;
 
     protected override CardLocation GetResultLocationForCardPlay()
     {
         var original = base.GetResultLocationForCardPlay();
-        return original.pileType == PileType.Discard
+        return CooldownTurns > 0 && original.pileType == PileType.Discard
             ? new CardLocation(Owner, GeneralCooldownPile.Cooldown, CardPilePosition.Bottom)
             : original;
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay play)
     {
-        if (play.Card != this || play.PlayIndex != play.PlayCount - 1
+        if (CooldownTurns <= 0 || play.Card != this || play.PlayIndex != play.PlayCount - 1
             || play.ResultPile != GeneralCooldownPile.Cooldown || RemainingCooldown > 0) return;
         RemainingCooldown = CooldownTurns;
         await PowerCmd.Apply<GeneralCooldownPower>(context, Owner.Creature, 1m, Owner.Creature, this);

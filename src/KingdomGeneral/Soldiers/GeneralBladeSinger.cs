@@ -16,5 +16,5 @@ public sealed class GeneralBladeSinger : GeneralSoldier
     // HP loss after redirection so that this enemy attack has no overkill to forward.
     public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource) => target == Creature && dealer?.Side == CombatSide.Enemy && props.IsPoweredAttack()
-        ? Math.Min(amount, Creature.CurrentHp) : amount;
+        ? Math.Min(base.ModifyHpLostAfterOsty(target, amount, props, dealer, cardSource), Creature.CurrentHp) : base.ModifyHpLostAfterOsty(target, amount, props, dealer, cardSource);
 }

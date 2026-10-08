@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralRuneResonance : GeneralCard
+public sealed class GeneralRuneResonance : GeneralActionCard
 {
     public GeneralRuneResonance() : base("GENERAL_RUNE_RESONANCE") { }
 }

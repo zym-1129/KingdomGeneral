@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralBuildArchers : GeneralCard
+public sealed class GeneralBuildArchers : GeneralActionCard
 {
     public GeneralBuildArchers() : base("GENERAL_BUILD_ARCHERS") { }
 }

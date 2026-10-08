@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralQuickCast : GeneralCard
+public sealed class GeneralQuickCast : GeneralActionCard
 {
     public GeneralQuickCast() : base("GENERAL_QUICK_CAST") { }
 }

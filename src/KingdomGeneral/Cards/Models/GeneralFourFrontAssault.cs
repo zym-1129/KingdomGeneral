@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralFourFrontAssault : GeneralCard
+public sealed class GeneralFourFrontAssault : GeneralActionCard
 {
     public GeneralFourFrontAssault() : base("GENERAL_FOUR_FRONT_ASSAULT") { }
 }

@@ -56,7 +56,8 @@ public static class GeneralSoldierCmd
             await CreatureCmd.Escape(oldest);
         }
         var soldier = await PlayerCmd.AddPet<T>(player);
-        if (GeneralHeroCmd.Active(player) is { } hero) await hero.AfterSoldierSummoned(soldier);
+        if (player.Creature.GetPower<GeneralFineArmorPower>() is { } armor) await CreatureCmd.GainMaxHp(soldier, 2 * armor.Amount);
+        foreach (var hero in GeneralHeroCmd.All(player)) await hero.AfterSoldierSummoned(soldier);
         return soldier;
     }
 
@@ -70,10 +71,17 @@ public static class GeneralSoldierCmd
         if (!soldier.IsAlive || !target.IsAlive) return;
         for (var i = 0; i < model.AttackHits && soldier.IsAlive && target.IsAlive; i++)
             await CreatureCmd.Damage(context, target, model.AttackDamage, ValueProp.Move, soldier, null, null);
+        await AfterAttack(context, soldier, [target]);
         if (soldier.IsAlive && model is GeneralBarbarian)
         {
             var others = GeneralTowerDamage.Enemies(soldier).Where(e => e != target).ToArray();
             if (others.Length > 0) await CreatureCmd.Damage(context, others, 2, ValueProp.Move, soldier, null, null);
         }
+    }
+    public static async Task AfterAttack(PlayerChoiceContext context, Creature soldier, IEnumerable<Creature> targets)
+    {
+        if (soldier.PetOwner?.Creature.GetPower<GeneralMoonBladePower>() is not { } moon) return;
+        foreach (var target in targets.Distinct().Where(t => t.IsAlive && t.CombatState == soldier.CombatState))
+            await CreatureCmd.Damage(context, target, 2 * moon.Amount, ValueProp.Unpowered | ValueProp.Unblockable, soldier, null, null);
     }
 }

@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralStopClickingSheep : GeneralCard
+public sealed class GeneralStopClickingSheep : GeneralActionCard
 {
     public GeneralStopClickingSheep() : base("GENERAL_STOP_CLICKING_SHEEP") { }
 }

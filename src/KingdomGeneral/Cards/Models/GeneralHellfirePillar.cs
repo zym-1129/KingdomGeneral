@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralHellfirePillar : GeneralCard
+public sealed class GeneralHellfirePillar : GeneralActionCard
 {
     public GeneralHellfirePillar() : base("GENERAL_HELLFIRE_PILLAR") { }
 }

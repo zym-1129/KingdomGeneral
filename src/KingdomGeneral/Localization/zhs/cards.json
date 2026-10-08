@@ -90,26 +90,26 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:6|4}点伤害两次。",
-    "baseText": "造成4点伤害两次。",
-    "upgradedText": "造成6点伤害两次。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害两次。\n额外触发{IfUpgraded:show:2|1}次箭塔效果。",
+    "baseText": "造成1点伤害两次。\n额外触发1次箭塔效果。",
+    "upgradedText": "造成1点伤害两次。\n额外触发2次箭塔效果。",
+    "implemented": true
   },
   {
     "id": "GENERAL_SHIELD_BASH",
     "className": "GeneralShieldBash",
     "name": "多重战斧",
     "pool": "Solo",
-    "type": "Attack",
+    "type": "Skill",
     "rarity": "Common",
-    "target": "AnyEnemy",
+    "target": "Self",
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:7|5}点伤害两次。",
-    "baseText": "造成5点伤害两次。",
-    "upgradedText": "造成7点伤害两次。",
-    "implemented": false
+    "description": "你的所有士兵获得{IfUpgraded:show:4|3}点[gold]力量[/gold]。",
+    "baseText": "你的所有士兵获得3点[gold]力量[/gold]。",
+    "upgradedText": "你的所有士兵获得4点[gold]力量[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_FOCUS_FIRE",
@@ -122,10 +122,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:11|8}点伤害。\n给予{IfUpgraded:show:2|1}层[gold]易伤[/gold]。",
-    "baseText": "造成8点伤害。\n给予1层[gold]易伤[/gold]。",
-    "upgradedText": "造成11点伤害。\n给予2层[gold]易伤[/gold]。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害。\n给予{IfUpgraded:show:3|2}层[gold]易伤[/gold]。",
+    "baseText": "造成8点伤害。\n给予2层[gold]易伤[/gold]。",
+    "upgradedText": "造成11点伤害。\n给予3层[gold]易伤[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ANTI_CAVALRY",
@@ -135,18 +135,18 @@
     "type": "Attack",
     "rarity": "Common",
     "target": "AnyEnemy",
-    "cost": 1,
-    "upgradedCost": 1,
+    "cost": 2,
+    "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:15|11}点伤害，无视[gold]格挡[/gold]。",
-    "baseText": "造成11点伤害，无视[gold]格挡[/gold]。",
-    "upgradedText": "造成15点伤害，无视[gold]格挡[/gold]。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害两次。\n你的所有士兵立即攻击一次。",
+    "baseText": "造成10点伤害两次。\n你的所有士兵立即攻击一次。",
+    "upgradedText": "造成12点伤害两次。\n你的所有士兵立即攻击一次。",
+    "implemented": true
   },
   {
     "id": "GENERAL_AIR_FIRST",
     "className": "GeneralAirFirst",
-    "name": "先打飞的！",
+    "name": "王国防空战",
     "pool": "Solo",
     "type": "Attack",
     "rarity": "Common",
@@ -154,10 +154,10 @@
     "cost": 0,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:6|4}点伤害。\n如果敌人意图攻击，给予1层[gold]虚弱[/gold]。",
-    "baseText": "造成4点伤害。\n如果敌人意图攻击，给予1层[gold]虚弱[/gold]。",
-    "upgradedText": "造成6点伤害。\n如果敌人意图攻击，给予1层[gold]虚弱[/gold]。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害。\n触发1次法师塔效果。",
+    "baseText": "造成4点伤害。\n触发1次法师塔效果。",
+    "upgradedText": "造成6点伤害。\n触发1次法师塔效果。",
+    "implemented": true
   },
   {
     "id": "GENERAL_FOREST_AMBUSH",
@@ -170,10 +170,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:10|7}点伤害。\n如果敌人意图不是攻击，额外造成6点伤害。",
-    "baseText": "造成7点伤害。\n如果敌人意图不是攻击，额外造成6点伤害。",
-    "upgradedText": "造成10点伤害。\n如果敌人意图不是攻击，额外造成6点伤害。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
+    "baseText": "造成9点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
+    "upgradedText": "造成12点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
+    "implemented": true
   },
   {
     "id": "GENERAL_CLEAR_STRAGGLERS",
@@ -183,13 +183,13 @@
     "type": "Attack",
     "rarity": "Common",
     "target": "AllEnemies",
-    "cost": 1,
-    "upgradedCost": 1,
+    "cost": 3,
+    "upgradedCost": 3,
     "standardKeywords": [],
-    "description": "对所有敌人造成{IfUpgraded:show:9|6}点伤害。",
-    "baseText": "对所有敌人造成6点伤害。",
-    "upgradedText": "对所有敌人造成9点伤害。",
-    "implemented": false
+    "description": "对所有敌人造成{Damage:diff()}点伤害。",
+    "baseText": "对所有敌人造成24点伤害。",
+    "upgradedText": "对所有敌人造成32点伤害。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ALLERIA",
@@ -250,10 +250,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:15|11}点伤害。\n[gold]法术[/gold]。冷却1。",
-    "baseText": "造成11点伤害。\n[gold]法术[/gold]。冷却1。",
-    "upgradedText": "造成15点伤害。\n[gold]法术[/gold]。冷却1。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害。",
+    "baseText": "造成11点伤害。",
+    "upgradedText": "造成15点伤害。",
+    "implemented": true
   },
   {
     "id": "GENERAL_BUILD_ARCHERS",
@@ -264,12 +264,12 @@
     "rarity": "Common",
     "target": "Self",
     "cost": 1,
-    "upgradedCost": 1,
+    "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "建造或[gold]升级[/gold]箭塔。\n获得{IfUpgraded:show:6|3}点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "baseText": "建造或[gold]升级[/gold]箭塔。\n获得3点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "upgradedText": "建造或[gold]升级[/gold]箭塔。\n获得6点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "implemented": false
+    "description": "对随机敌人造成{Damage:diff()}点伤害两次。\n建造或[gold]升级[/gold]箭塔。",
+    "baseText": "对随机敌人造成3点伤害两次。\n建造或[gold]升级[/gold]箭塔。",
+    "upgradedText": "对随机敌人造成3点伤害两次。\n建造或[gold]升级[/gold]箭塔。",
+    "implemented": true
   },
   {
     "id": "GENERAL_BUILD_BARRACKS",
@@ -280,12 +280,12 @@
     "rarity": "Common",
     "target": "Self",
     "cost": 1,
-    "upgradedCost": 1,
+    "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "建造或[gold]升级[/gold]兵营。\n获得{IfUpgraded:show:7|4}点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "baseText": "建造或[gold]升级[/gold]兵营。\n获得4点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "upgradedText": "建造或[gold]升级[/gold]兵营。\n获得7点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "implemented": false
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n建造或[gold]升级[/gold]兵营。",
+    "baseText": "获得4点[gold]格挡[/gold]。\n建造或[gold]升级[/gold]兵营。",
+    "upgradedText": "获得4点[gold]格挡[/gold]。\n建造或[gold]升级[/gold]兵营。",
+    "implemented": true
   },
   {
     "id": "GENERAL_BUILD_MAGES",
@@ -296,12 +296,12 @@
     "rarity": "Common",
     "target": "Self",
     "cost": 1,
-    "upgradedCost": 1,
+    "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "建造或[gold]升级[/gold]法师塔。\n抽{IfUpgraded:show:2|1}张牌。\n[gold]防御塔[/gold]。",
-    "baseText": "建造或[gold]升级[/gold]法师塔。\n抽1张牌。\n[gold]防御塔[/gold]。",
-    "upgradedText": "建造或[gold]升级[/gold]法师塔。\n抽2张牌。\n[gold]防御塔[/gold]。",
-    "implemented": false
+    "description": "抽{Draw:diff()}张牌。\n建造或[gold]升级[/gold]法师塔。",
+    "baseText": "抽1张牌。\n建造或[gold]升级[/gold]法师塔。",
+    "upgradedText": "抽1张牌。\n建造或[gold]升级[/gold]法师塔。",
+    "implemented": true
   },
   {
     "id": "GENERAL_BUILD_ARTILLERY",
@@ -312,12 +312,12 @@
     "rarity": "Common",
     "target": "Self",
     "cost": 1,
-    "upgradedCost": 1,
+    "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "建造或[gold]升级[/gold]炮塔。\n获得{IfUpgraded:show:6|3}点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "baseText": "建造或[gold]升级[/gold]炮塔。\n获得3点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "upgradedText": "建造或[gold]升级[/gold]炮塔。\n获得6点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "implemented": false
+    "description": "对所有敌人造成{Damage:diff()}点伤害。\n建造或[gold]升级[/gold]炮塔。",
+    "baseText": "对所有敌人造成6点伤害。\n建造或[gold]升级[/gold]炮塔。",
+    "upgradedText": "对所有敌人造成6点伤害。\n建造或[gold]升级[/gold]炮塔。",
+    "implemented": true
   },
   {
     "id": "GENERAL_FIELD_SUPPLIES",
@@ -330,10 +330,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得6点[gold]格挡[/gold]。\n抽{IfUpgraded:show:2|1}张牌。",
-    "baseText": "获得6点[gold]格挡[/gold]。\n抽1张牌。",
-    "upgradedText": "获得6点[gold]格挡[/gold]。\n抽2张牌。",
-    "implemented": false
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n每有一名士兵，获得1点能量。",
+    "baseText": "获得6点[gold]格挡[/gold]。\n每有一名士兵，获得1点能量。",
+    "upgradedText": "获得9点[gold]格挡[/gold]。\n每有一名士兵，获得1点能量。",
+    "implemented": true
   },
   {
     "id": "GENERAL_HOLD_THE_LINE",
@@ -344,12 +344,12 @@
     "rarity": "Common",
     "target": "Self",
     "cost": 1,
-    "upgradedCost": 1,
+    "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "获得{IfUpgraded:show:11|8}点[gold]格挡[/gold]。\n如果你有兵营，额外获得3点[gold]格挡[/gold]。",
-    "baseText": "获得8点[gold]格挡[/gold]。\n如果你有兵营，额外获得3点[gold]格挡[/gold]。",
-    "upgradedText": "获得11点[gold]格挡[/gold]。\n如果你有兵营，额外获得3点[gold]格挡[/gold]。",
-    "implemented": false
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n每有一名士兵，额外获得1点[gold]格挡[/gold]。",
+    "baseText": "获得3点[gold]格挡[/gold]。\n每有一名士兵，额外获得1点[gold]格挡[/gold]。",
+    "upgradedText": "获得3点[gold]格挡[/gold]。\n每有一名士兵，额外获得1点[gold]格挡[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_REINFORCEMENTS",
@@ -362,10 +362,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得4点[gold]格挡[/gold]。\n[gold]召集[/gold]1名{IfUpgraded:show:步|民}兵。\n[gold]法术[/gold]。冷却1。",
-    "baseText": "获得4点[gold]格挡[/gold]。\n[gold]召集[/gold]1名民兵。\n[gold]法术[/gold]。冷却1。",
-    "upgradedText": "获得4点[gold]格挡[/gold]。\n[gold]召集[/gold]1名步兵。\n[gold]法术[/gold]。冷却1。",
-    "implemented": false
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n[gold]召集[/gold]{IfUpgraded:show:2|1}名民兵。",
+    "baseText": "获得4点[gold]格挡[/gold]。\n[gold]召集[/gold]1名民兵。",
+    "upgradedText": "获得4点[gold]格挡[/gold]。\n[gold]召集[/gold]2名民兵。",
+    "implemented": true
   },
   {
     "id": "GENERAL_RALLY",
@@ -378,10 +378,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得{IfUpgraded:show:8|5}点[gold]格挡[/gold]。\n令一名士兵攻击该敌人。\n如果你有驻场[gold]英雄[/gold]，抽1张牌。",
-    "baseText": "获得5点[gold]格挡[/gold]。\n令一名士兵攻击该敌人。\n如果你有驻场[gold]英雄[/gold]，抽1张牌。",
-    "upgradedText": "获得8点[gold]格挡[/gold]。\n令一名士兵攻击该敌人。\n如果你有驻场[gold]英雄[/gold]，抽1张牌。",
-    "implemented": false
+    "description": "令你的所有士兵攻击该敌人一次。\n如果你有驻场[gold]英雄[/gold]，抽1张牌。",
+    "baseText": "令你的所有士兵攻击该敌人一次。\n如果你有驻场[gold]英雄[/gold]，抽1张牌。",
+    "upgradedText": "令你的所有士兵攻击该敌人一次。\n如果你有驻场[gold]英雄[/gold]，抽1张牌。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ERIDAN",
@@ -426,10 +426,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:4|3}点伤害四次。",
-    "baseText": "造成3点伤害四次。",
-    "upgradedText": "造成4点伤害四次。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害{IfUpgraded:show:六|五}次。",
+    "baseText": "造成2点伤害五次。",
+    "upgradedText": "造成2点伤害六次。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ARTILLERY_COVER",
@@ -442,10 +442,10 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "对所有敌人造成{IfUpgraded:show:14|10}点伤害。\n给予所有敌人{IfUpgraded:show:6|4}层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予2层[gold]灼伤[/gold]。",
-    "baseText": "对所有敌人造成10点伤害。\n给予所有敌人4层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予2层[gold]灼伤[/gold]。",
-    "upgradedText": "对所有敌人造成14点伤害。\n给予所有敌人6层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予2层[gold]灼伤[/gold]。",
-    "implemented": false
+    "description": "对所有敌人造成{Damage:diff()}点伤害。\n给予所有敌人{IfUpgraded:show:6|4}层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予{IfUpgraded:show:3|2}层[gold]灼伤[/gold]。",
+    "baseText": "对所有敌人造成12点伤害。\n给予所有敌人4层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予2层[gold]灼伤[/gold]。",
+    "upgradedText": "对所有敌人造成16点伤害。\n给予所有敌人6层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予3层[gold]灼伤[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_BRAVE_CHARGE",
@@ -458,10 +458,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:9|7}点伤害两次。",
-    "baseText": "造成7点伤害两次。",
-    "upgradedText": "造成9点伤害两次。",
-    "implemented": false
+    "description": "每有一名士兵，造成{Damage:diff()}点伤害{IfUpgraded:show:三|两}次。",
+    "baseText": "每有一名士兵，造成4点伤害两次。",
+    "upgradedText": "每有一名士兵，造成4点伤害三次。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ICE_LANCE",
@@ -474,10 +474,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:18|14}点伤害。\n给予{IfUpgraded:show:2|1}层[gold]虚弱[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "baseText": "造成14点伤害。\n给予1层[gold]虚弱[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "upgradedText": "造成18点伤害。\n给予2层[gold]虚弱[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害。\n给予{IfUpgraded:show:2|1}层[gold]虚弱[/gold]。",
+    "baseText": "造成14点伤害。\n给予1层[gold]虚弱[/gold]。",
+    "upgradedText": "造成18点伤害。\n给予2层[gold]虚弱[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_SOUL_IMPACT",
@@ -490,10 +490,10 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "对所有敌人造成{IfUpgraded:show:24|18}点伤害。\n[gold]法术[/gold]。冷却2。",
-    "baseText": "对所有敌人造成18点伤害。\n[gold]法术[/gold]。冷却2。",
-    "upgradedText": "对所有敌人造成24点伤害。\n[gold]法术[/gold]。冷却2。",
-    "implemented": false
+    "description": "对所有敌人造成{Damage:diff()}点伤害。\n所有敌人失去2点[gold]力量[/gold]。",
+    "baseText": "对所有敌人造成18点伤害。\n所有敌人失去2点[gold]力量[/gold]。",
+    "upgradedText": "对所有敌人造成20点伤害。\n所有敌人失去2点[gold]力量[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ELORA",
@@ -530,7 +530,7 @@
   {
     "id": "GENERAL_EMERGENCY_BUILD",
     "className": "GeneralEmergencyBuild",
-    "name": "紧急施工",
+    "name": "天意宝石",
     "pool": "Solo",
     "type": "Skill",
     "rarity": "Uncommon",
@@ -538,15 +538,15 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "将一座I或II级[gold]防御塔[/gold][gold]升级[/gold]1级。\n获得{IfUpgraded:show:12|8}点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "baseText": "将一座I或II级[gold]防御塔[/gold][gold]升级[/gold]1级。\n获得8点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "upgradedText": "将一座I或II级[gold]防御塔[/gold][gold]升级[/gold]1级。\n获得12点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "implemented": false
+    "description": "你的所有士兵的最大生命值增加{IfUpgraded:show:8|6}。\n抽{Draw:diff()}张牌。",
+    "baseText": "你的所有士兵的最大生命值增加6。\n抽2张牌。",
+    "upgradedText": "你的所有士兵的最大生命值增加8。\n抽2张牌。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ROTATE_GUARDS",
     "className": "GeneralRotateGuards",
-    "name": "轮换岗哨",
+    "name": "我的！",
     "pool": "Solo",
     "type": "Skill",
     "rarity": "Uncommon",
@@ -556,10 +556,10 @@
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "选择[gold]弃牌堆[/gold]中的最多{IfUpgraded:show:3|2}张牌，按指定顺序放到[gold]抽牌堆[/gold]顶部。",
-    "baseText": "选择[gold]弃牌堆[/gold]中的最多2张牌，按指定顺序放到[gold]抽牌堆[/gold]顶部。",
-    "upgradedText": "选择[gold]弃牌堆[/gold]中的最多3张牌，按指定顺序放到[gold]抽牌堆[/gold]顶部。",
-    "implemented": false
+    "description": "选择[gold]弃牌堆[/gold]中的最多{IfUpgraded:show:2|1}张牌，加入[gold]手牌[/gold]。",
+    "baseText": "选择[gold]弃牌堆[/gold]中的最多1张牌，加入[gold]手牌[/gold]。",
+    "upgradedText": "选择[gold]弃牌堆[/gold]中的最多2张牌，加入[gold]手牌[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_SCOUT_REPORT",
@@ -572,10 +572,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "抽{IfUpgraded:show:3|2}张牌。\n本回合下一张攻击牌的伤害增加{IfUpgraded:show:5|3}点。",
-    "baseText": "抽2张牌。\n本回合下一张攻击牌的伤害增加3点。",
-    "upgradedText": "抽3张牌。\n本回合下一张攻击牌的伤害增加5点。",
-    "implemented": false
+    "description": "抽{Draw:diff()}张牌。\n获得{IfUpgraded:show:5|3}点活力。",
+    "baseText": "抽2张牌。\n获得3点活力。",
+    "upgradedText": "抽3张牌。\n获得5点活力。",
+    "implemented": true
   },
   {
     "id": "GENERAL_SUPPLY_LINE",
@@ -588,10 +588,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得{IfUpgraded:show:14|10}点[gold]格挡[/gold]。\n下回合开始时，获得{IfUpgraded:show:8|6}点[gold]格挡[/gold]。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n下回合开始时，获得{IfUpgraded:show:8|6}点[gold]格挡[/gold]。",
     "baseText": "获得10点[gold]格挡[/gold]。\n下回合开始时，获得6点[gold]格挡[/gold]。",
     "upgradedText": "获得14点[gold]格挡[/gold]。\n下回合开始时，获得8点[gold]格挡[/gold]。",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "GENERAL_TACTICAL_RETREAT",
@@ -604,10 +604,10 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得{IfUpgraded:show:14|10}点[gold]格挡[/gold]。\n抽1张牌。\n丢弃1张牌。",
-    "baseText": "获得10点[gold]格挡[/gold]。\n抽1张牌。\n丢弃1张牌。",
-    "upgradedText": "获得14点[gold]格挡[/gold]。\n抽1张牌。\n丢弃1张牌。",
-    "implemented": false
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n抽{Draw:diff()}张牌。\n丢弃2张牌。",
+    "baseText": "获得10点[gold]格挡[/gold]。\n抽2张牌。\n丢弃2张牌。",
+    "upgradedText": "获得14点[gold]格挡[/gold]。\n抽2张牌。\n丢弃2张牌。",
+    "implemented": true
   },
   {
     "id": "GENERAL_FOCUSED_MEDITATION",
@@ -617,13 +617,13 @@
     "type": "Skill",
     "rarity": "Uncommon",
     "target": "Self",
-    "cost": 1,
-    "upgradedCost": 1,
+    "cost": 0,
+    "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "选择一张冷却中的[gold]法术[/gold]，冷却减少{IfUpgraded:show:2|1}回合，最低为1回合。\n抽1张牌。",
-    "baseText": "选择一张冷却中的[gold]法术[/gold]，冷却减少1回合，最低为1回合。\n抽1张牌。",
-    "upgradedText": "选择一张冷却中的[gold]法术[/gold]，冷却减少2回合，最低为1回合。\n抽1张牌。",
-    "implemented": false
+    "description": "选择一张冷却中的[gold]法术[/gold]，冷却减少{IfUpgraded:show:2|1}回合，最低为1回合。\n抽{Draw:diff()}张牌。",
+    "baseText": "选择一张冷却中的[gold]法术[/gold]，冷却减少1回合，最低为1回合。\n抽2张牌。",
+    "upgradedText": "选择一张冷却中的[gold]法术[/gold]，冷却减少2回合，最低为1回合。\n抽2张牌。",
+    "implemented": true
   },
   {
     "id": "GENERAL_QUICK_CAST",
@@ -635,13 +635,11 @@
     "target": "Self",
     "cost": 0,
     "upgradedCost": 0,
-    "standardKeywords": [
-      "Exhaust"
-    ],
-    "description": "本回合下一张IV级[gold]防御塔[/gold]牌的费用减少{IfUpgraded:show:2|1}，最低为0。",
-    "baseText": "本回合下一张IV级[gold]防御塔[/gold]牌的费用减少1，最低为0。",
-    "upgradedText": "本回合下一张IV级[gold]防御塔[/gold]牌的费用减少2，最低为0。",
-    "implemented": false
+    "standardKeywords": [],
+    "description": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
+    "baseText": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
+    "upgradedText": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
+    "implemented": true
   },
   {
     "id": "GENERAL_RUNE_SHIELD",
@@ -654,26 +652,28 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "本回合，所有塔的伤害增加{IfUpgraded:show:6|4}点。\n抽1张牌。\n[gold]法术[/gold]。冷却2。",
-    "baseText": "本回合，所有塔的伤害增加4点。\n抽1张牌。\n[gold]法术[/gold]。冷却2。",
-    "upgradedText": "本回合，所有塔的伤害增加6点。\n抽1张牌。\n[gold]法术[/gold]。冷却2。",
-    "implemented": false
+    "description": "本回合，所有塔行动造成的伤害增加{IfUpgraded:show:6|4}点。\n抽{Draw:diff()}张牌。",
+    "baseText": "本回合，所有塔行动造成的伤害增加4点。\n抽2张牌。",
+    "upgradedText": "本回合，所有塔行动造成的伤害增加6点。\n抽2张牌。",
+    "implemented": true
   },
   {
     "id": "GENERAL_FROZEN_FRONT",
     "className": "GeneralFrozenFront",
-    "name": "冰河时代",
+    "name": "冰刺",
     "pool": "Solo",
-    "type": "Skill",
+    "type": "Attack",
     "rarity": "Uncommon",
-    "target": "AllEnemies",
+    "target": "AnyEnemy",
     "cost": 1,
     "upgradedCost": 1,
-    "standardKeywords": [],
-    "description": "给予所有敌人{IfUpgraded:show:2|1}层[gold]虚弱[/gold]。\n获得{IfUpgraded:show:6|4}点[gold]格挡[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "baseText": "给予所有敌人1层[gold]虚弱[/gold]。\n获得4点[gold]格挡[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "upgradedText": "给予所有敌人2层[gold]虚弱[/gold]。\n获得6点[gold]格挡[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "implemented": false
+    "standardKeywords": [
+      "Exhaust"
+    ],
+    "description": "造成等同于该敌人最大生命值{IfUpgraded:show:20|15}%的伤害。",
+    "baseText": "造成等同于该敌人最大生命值15%的伤害。",
+    "upgradedText": "造成等同于该敌人最大生命值20%的伤害。",
+    "implemented": true
   },
   {
     "id": "GENERAL_HOLY_AEGIS",
@@ -686,10 +686,10 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "给予所有敌人{IfUpgraded:show:3|2}层[gold]虚弱[/gold]。\n获得{IfUpgraded:show:16|12}点[gold]格挡[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "baseText": "给予所有敌人2层[gold]虚弱[/gold]。\n获得12点[gold]格挡[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "upgradedText": "给予所有敌人3层[gold]虚弱[/gold]。\n获得16点[gold]格挡[/gold]。\n[gold]法术[/gold]。冷却2。",
-    "implemented": false
+    "description": "给予所有敌人{IfUpgraded:show:3|2}层[gold]虚弱[/gold]。\n获得{Block:diff()}点[gold]格挡[/gold]。",
+    "baseText": "给予所有敌人2层[gold]虚弱[/gold]。\n获得14点[gold]格挡[/gold]。",
+    "upgradedText": "给予所有敌人3层[gold]虚弱[/gold]。\n获得20点[gold]格挡[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_STOP_CLICKING_SHEEP",
@@ -701,13 +701,11 @@
     "target": "Self",
     "cost": 0,
     "upgradedCost": 0,
-    "standardKeywords": [
-      "Exhaust"
-    ],
-    "description": "失去2点生命。\n抽{IfUpgraded:show:4|3}张牌。",
+    "standardKeywords": [],
+    "description": "失去2点生命。\n抽{Draw:diff()}张牌。",
     "baseText": "失去2点生命。\n抽3张牌。",
     "upgradedText": "失去2点生命。\n抽4张牌。",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "GENERAL_ANOTHER_WAVE",
@@ -717,15 +715,13 @@
     "type": "Skill",
     "rarity": "Uncommon",
     "target": "AllEnemies",
-    "cost": 1,
+    "cost": 0,
     "upgradedCost": 0,
-    "standardKeywords": [
-      "Exhaust"
-    ],
-    "description": "获得2点能量。\n抽2张牌。\n所有敌人获得1点[gold]力量[/gold]。",
-    "baseText": "获得2点能量。\n抽2张牌。\n所有敌人获得1点[gold]力量[/gold]。",
-    "upgradedText": "获得2点能量。\n抽2张牌。\n所有敌人获得1点[gold]力量[/gold]。",
-    "implemented": false
+    "standardKeywords": [],
+    "description": "获得{IfUpgraded:show:3|2}点能量。\n所有敌人获得1点[gold]力量[/gold]。",
+    "baseText": "获得2点能量。\n所有敌人获得1点[gold]力量[/gold]。",
+    "upgradedText": "获得3点能量。\n所有敌人获得1点[gold]力量[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_GARRISON",
@@ -740,28 +736,26 @@
     "standardKeywords": [
       "Retain"
     ],
-    "description": "获得{IfUpgraded:show:12|9}点[gold]格挡[/gold]。\n下回合开始时，获得{IfUpgraded:show:6|4}点[gold]格挡[/gold]。",
-    "baseText": "获得9点[gold]格挡[/gold]。\n下回合开始时，获得4点[gold]格挡[/gold]。",
-    "upgradedText": "获得12点[gold]格挡[/gold]。\n下回合开始时，获得6点[gold]格挡[/gold]。",
-    "implemented": false
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n你的所有士兵恢复{IfUpgraded:show:4|3}点生命并获得{IfUpgraded:show:4|3}点[gold]格挡[/gold]。",
+    "baseText": "获得9点[gold]格挡[/gold]。\n你的所有士兵恢复3点生命并获得3点[gold]格挡[/gold]。",
+    "upgradedText": "获得12点[gold]格挡[/gold]。\n你的所有士兵恢复4点生命并获得4点[gold]格挡[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_HERO_ROTATION",
     "className": "GeneralHeroRotation",
-    "name": "英雄轮换",
+    "name": "双英雄模式",
     "pool": "Solo",
-    "type": "Skill",
+    "type": "Power",
     "rarity": "Uncommon",
     "target": "Self",
-    "cost": 0,
+    "cost": 1,
     "upgradedCost": 0,
-    "standardKeywords": [
-      "Exhaust"
-    ],
-    "description": "将[gold]弃牌堆[/gold]中的一张[gold]英雄[/gold]牌放入[gold]手牌[/gold]。\n抽{IfUpgraded:show:2|1}张牌。",
-    "baseText": "将[gold]弃牌堆[/gold]中的一张[gold]英雄[/gold]牌放入[gold]手牌[/gold]。\n抽1张牌。",
-    "upgradedText": "将[gold]弃牌堆[/gold]中的一张[gold]英雄[/gold]牌放入[gold]手牌[/gold]。\n抽2张牌。",
-    "implemented": false
+    "standardKeywords": [],
+    "description": "你可以同时驻场两名不同的[gold]英雄[/gold]。\n切换[gold]英雄[/gold]时，优先替换最早驻场的[gold]英雄[/gold]。",
+    "baseText": "你可以同时驻场两名不同的[gold]英雄[/gold]。\n切换[gold]英雄[/gold]时，优先替换最早驻场的[gold]英雄[/gold]。",
+    "upgradedText": "你可以同时驻场两名不同的[gold]英雄[/gold]。\n切换[gold]英雄[/gold]时，优先替换最早驻场的[gold]英雄[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_RANGERS_HIDEOUT",
@@ -835,13 +829,13 @@
     "type": "Power",
     "rarity": "Uncommon",
     "target": "Self",
-    "cost": 2,
-    "upgradedCost": 1,
+    "cost": 1,
+    "upgradedCost": 0,
     "standardKeywords": [],
     "description": "每回合第一张[gold]防御塔[/gold]牌的费用减少1，最低为0。",
     "baseText": "每回合第一张[gold]防御塔[/gold]牌的费用减少1，最低为0。",
     "upgradedText": "每回合第一张[gold]防御塔[/gold]牌的费用减少1，最低为0。",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "GENERAL_QUIVER_SUPPLIES",
@@ -857,7 +851,7 @@
     "description": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加3点。",
     "baseText": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加3点。",
     "upgradedText": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加3点。",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "GENERAL_SHIELDWALL_DRILLS",
@@ -870,10 +864,10 @@
     "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "此后[gold]召集[/gold]的士兵最大生命与初始生命增加2点。",
-    "baseText": "此后[gold]召集[/gold]的士兵最大生命与初始生命增加2点。",
-    "upgradedText": "此后[gold]召集[/gold]的士兵最大生命与初始生命增加2点。",
-    "implemented": false
+    "description": "此后[gold]召集[/gold]的士兵最大生命值增加2。\n在你的回合开始时，你的所有士兵获得2点[gold]格挡[/gold]。",
+    "baseText": "此后[gold]召集[/gold]的士兵最大生命值增加2。\n在你的回合开始时，你的所有士兵获得2点[gold]格挡[/gold]。",
+    "upgradedText": "此后[gold]召集[/gold]的士兵最大生命值增加2。\n在你的回合开始时，你的所有士兵获得2点[gold]格挡[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_RUNE_RESONANCE",
@@ -886,10 +880,10 @@
     "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "法师塔造成的伤害增加3点。",
-    "baseText": "法师塔造成的伤害增加3点。",
-    "upgradedText": "法师塔造成的伤害增加3点。",
-    "implemented": false
+    "description": "法师塔行动造成的伤害增加6点。",
+    "baseText": "法师塔行动造成的伤害增加6点。",
+    "upgradedText": "法师塔行动造成的伤害增加6点。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ARTILLERY_SPOTTER",
@@ -905,7 +899,7 @@
     "description": "每回合炮塔首次行动后，给予所有敌人1层[gold]虚弱[/gold]。",
     "baseText": "每回合炮塔首次行动后，给予所有敌人1层[gold]虚弱[/gold]。",
     "upgradedText": "每回合炮塔首次行动后，给予所有敌人1层[gold]虚弱[/gold]。",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "GENERAL_LEGION_DISCIPLINE",
@@ -921,7 +915,7 @@
     "description": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视[gold]格挡[/gold]。每次攻击仅触发一次。",
     "baseText": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视[gold]格挡[/gold]。每次攻击仅触发一次。",
     "upgradedText": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视[gold]格挡[/gold]。每次攻击仅触发一次。",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "GENERAL_THUNDER_STRIKE",
@@ -934,10 +928,10 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "对随机敌人造成{IfUpgraded:show:11|8}点伤害三次。每次独立选择目标。\n[gold]法术[/gold]。冷却2。",
-    "baseText": "对随机敌人造成8点伤害三次。每次独立选择目标。\n[gold]法术[/gold]。冷却2。",
-    "upgradedText": "对随机敌人造成11点伤害三次。每次独立选择目标。\n[gold]法术[/gold]。冷却2。",
-    "implemented": false
+    "description": "对随机敌人造成{Damage:diff()}点伤害三次。每次独立选择目标。",
+    "baseText": "对随机敌人造成8点伤害三次。每次独立选择目标。",
+    "upgradedText": "对随机敌人造成11点伤害三次。每次独立选择目标。",
+    "implemented": true
   },
   {
     "id": "GENERAL_EISKALT",
@@ -982,10 +976,10 @@
     "cost": 3,
     "upgradedCost": 3,
     "standardKeywords": [],
-    "description": "对所有敌人造成{IfUpgraded:show:34|26}点伤害。\n给予所有敌人{IfUpgraded:show:2|1}层[gold]虚弱[/gold]。\n[gold]法术[/gold]。冷却3。",
-    "baseText": "对所有敌人造成26点伤害。\n给予所有敌人1层[gold]虚弱[/gold]。\n[gold]法术[/gold]。冷却3。",
-    "upgradedText": "对所有敌人造成34点伤害。\n给予所有敌人2层[gold]虚弱[/gold]。\n[gold]法术[/gold]。冷却3。",
-    "implemented": false
+    "description": "对所有敌人造成{Damage:diff()}点伤害。\n给予所有敌人{IfUpgraded:show:3|2}层[gold]虚弱[/gold]和{IfUpgraded:show:6|4}层[gold]灼伤[/gold]。",
+    "baseText": "对所有敌人造成26点伤害。\n给予所有敌人2层[gold]虚弱[/gold]和4层[gold]灼伤[/gold]。",
+    "upgradedText": "对所有敌人造成32点伤害。\n给予所有敌人3层[gold]虚弱[/gold]和6层[gold]灼伤[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_DRAGON_BREATH",
@@ -998,26 +992,26 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:8|6}点伤害五次。\n[gold]法术[/gold]。冷却2。",
-    "baseText": "造成6点伤害五次。\n[gold]法术[/gold]。冷却2。",
-    "upgradedText": "造成8点伤害五次。\n[gold]法术[/gold]。冷却2。",
-    "implemented": false
+    "description": "造成{Damage:diff()}点伤害五次。",
+    "baseText": "造成6点伤害五次。",
+    "upgradedText": "造成8点伤害五次。",
+    "implemented": true
   },
   {
     "id": "GENERAL_FINISHING_FIRE",
     "className": "GeneralFinishingFire",
     "name": "终结一钉",
     "pool": "Solo",
-    "type": "Attack",
+    "type": "Skill",
     "rarity": "Rare",
-    "target": "AnyEnemy",
+    "target": "AllEnemies",
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:28|22}点伤害。\n给予{IfUpgraded:show:2|1}层[gold]虚弱[/gold]。",
-    "baseText": "造成22点伤害。\n给予1层[gold]虚弱[/gold]。",
-    "upgradedText": "造成28点伤害。\n给予2层[gold]虚弱[/gold]。",
-    "implemented": false
+    "description": "触发{IfUpgraded:show:4|3}次箭塔效果。\n给予所有敌人{IfUpgraded:show:3|2}层[gold]虚弱[/gold]。",
+    "baseText": "触发3次箭塔效果。\n给予所有敌人2层[gold]虚弱[/gold]。",
+    "upgradedText": "触发4次箭塔效果。\n给予所有敌人3层[gold]虚弱[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_RAIN_OF_ARROWS",
@@ -1030,26 +1024,26 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "造成{IfUpgraded:show:8|6}点伤害四次。\n如果你的箭塔为IV级，改为五次。",
-    "baseText": "造成6点伤害四次。\n如果你的箭塔为IV级，改为五次。",
-    "upgradedText": "造成8点伤害四次。\n如果你的箭塔为IV级，改为五次。",
-    "implemented": false
+    "description": "你的箭塔每有1级，造成{Damage:diff()}点伤害一次。",
+    "baseText": "你的箭塔每有1级，造成10点伤害一次。",
+    "upgradedText": "你的箭塔每有1级，造成14点伤害一次。",
+    "implemented": true
   },
   {
     "id": "GENERAL_FOUR_FRONT_ASSAULT",
     "className": "GeneralFourFrontAssault",
-    "name": "群簇极限轰炸",
+    "name": "群簇轰炸",
     "pool": "Solo",
     "type": "Attack",
     "rarity": "Rare",
     "target": "AllEnemies",
-    "cost": 3,
-    "upgradedCost": 3,
+    "cost": 2,
+    "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "对所有敌人造成{IfUpgraded:show:8|6}点伤害三次。",
+    "description": "对所有敌人造成{Damage:diff()}点伤害三次。",
     "baseText": "对所有敌人造成6点伤害三次。",
     "upgradedText": "对所有敌人造成8点伤害三次。",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "GENERAL_NYRU",
@@ -1075,20 +1069,20 @@
     "type": "Skill",
     "rarity": "Rare",
     "target": "Self",
-    "cost": 2,
-    "upgradedCost": 2,
+    "cost": 3,
+    "upgradedCost": 3,
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "抽2张牌。\n本回合，所有塔造成的伤害与提供的[gold]格挡[/gold]增加{IfUpgraded:show:9|6}点。",
-    "baseText": "抽2张牌。\n本回合，所有塔造成的伤害与提供的[gold]格挡[/gold]增加6点。",
-    "upgradedText": "抽2张牌。\n本回合，所有塔造成的伤害与提供的[gold]格挡[/gold]增加9点。",
-    "implemented": false
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n本回合，所有塔行动造成的伤害增加{IfUpgraded:show:8|6}点。",
+    "baseText": "获得20点[gold]格挡[/gold]。\n本回合，所有塔行动造成的伤害增加6点。",
+    "upgradedText": "获得25点[gold]格挡[/gold]。\n本回合，所有塔行动造成的伤害增加8点。",
+    "implemented": true
   },
   {
     "id": "GENERAL_WE_CAN_HOLD",
     "className": "GeneralWeCanHold",
-    "name": "这次一定能守住！",
+    "name": "你能走到这里很了不起",
     "pool": "Solo",
     "type": "Skill",
     "rarity": "Rare",
@@ -1098,15 +1092,15 @@
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "获得{IfUpgraded:show:24|18}点[gold]格挡[/gold]。\n如果你的生命不高于最大生命的一半，[gold]格挡[/gold]翻倍。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n如果你的生命不高于最大生命的一半，[gold]格挡[/gold]翻倍。",
     "baseText": "获得18点[gold]格挡[/gold]。\n如果你的生命不高于最大生命的一半，[gold]格挡[/gold]翻倍。",
     "upgradedText": "获得24点[gold]格挡[/gold]。\n如果你的生命不高于最大生命的一半，[gold]格挡[/gold]翻倍。",
-    "implemented": false
+    "implemented": true
   },
   {
     "id": "GENERAL_EMERGENCY_MOBILIZATION",
     "className": "GeneralEmergencyMobilization",
-    "name": "紧急总动员",
+    "name": "启动资金",
     "pool": "Solo",
     "type": "Skill",
     "rarity": "Rare",
@@ -1116,10 +1110,10 @@
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "从[gold]抽牌堆[/gold]中选择[gold]英雄[/gold]、[gold]防御塔[/gold]、[gold]法术[/gold]牌各最多一张，放入[gold]手牌[/gold]。同一张牌只能选一次。",
-    "baseText": "从[gold]抽牌堆[/gold]中选择[gold]英雄[/gold]、[gold]防御塔[/gold]、[gold]法术[/gold]牌各最多一张，放入[gold]手牌[/gold]。同一张牌只能选一次。",
-    "upgradedText": "从[gold]抽牌堆[/gold]中选择[gold]英雄[/gold]、[gold]防御塔[/gold]、[gold]法术[/gold]牌各最多一张，放入[gold]手牌[/gold]。同一张牌只能选一次。",
-    "implemented": false
+    "description": "从[gold]抽牌堆[/gold]中选择攻击、技能、能力牌各最多一张，加入[gold]手牌[/gold]。",
+    "baseText": "从[gold]抽牌堆[/gold]中选择攻击、技能、能力牌各最多一张，加入[gold]手牌[/gold]。",
+    "upgradedText": "从[gold]抽牌堆[/gold]中选择攻击、技能、能力牌各最多一张，加入[gold]手牌[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_TIME_DISPATCH",
@@ -1134,26 +1128,26 @@
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "选择最多两张冷却中的[gold]法术[/gold]，冷却各减少2回合，最低为1回合。\n抽{IfUpgraded:show:3|2}张牌。",
-    "baseText": "选择最多两张冷却中的[gold]法术[/gold]，冷却各减少2回合，最低为1回合。\n抽2张牌。",
-    "upgradedText": "选择最多两张冷却中的[gold]法术[/gold]，冷却各减少2回合，最低为1回合。\n抽3张牌。",
-    "implemented": false
+    "description": "将所有冷却中的[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少{IfUpgraded:show:2|1}，最低为0。",
+    "baseText": "将所有冷却中的[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少1，最低为0。",
+    "upgradedText": "将所有冷却中的[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少2，最低为0。",
+    "implemented": true
   },
   {
     "id": "GENERAL_REBUILD_LINE",
     "className": "GeneralRebuildLine",
-    "name": "阵地重整",
+    "name": "6元3士兵",
     "pool": "Solo",
     "type": "Skill",
     "rarity": "Rare",
     "target": "Self",
-    "cost": 2,
-    "upgradedCost": 2,
+    "cost": 0,
+    "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "选择最多两座I或II级[gold]防御塔[/gold]，各[gold]升级[/gold]1级。\n获得{IfUpgraded:show:16|12}点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "baseText": "选择最多两座I或II级[gold]防御塔[/gold]，各[gold]升级[/gold]1级。\n获得12点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "upgradedText": "选择最多两座I或II级[gold]防御塔[/gold]，各[gold]升级[/gold]1级。\n获得16点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "implemented": false
+    "description": "失去6金币。\n[gold]召集[/gold]3名民兵。",
+    "baseText": "失去6金币。\n[gold]召集[/gold]3名民兵。",
+    "upgradedText": "失去6金币。\n[gold]召集[/gold]3名民兵。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ROYAL_RESERVES",
@@ -1163,15 +1157,15 @@
     "type": "Skill",
     "rarity": "Rare",
     "target": "Self",
-    "cost": 0,
+    "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "抽{IfUpgraded:show:3|2}张牌。\n本回合下一张法师塔牌的费用减少1，最低为0。",
-    "baseText": "抽2张牌。\n本回合下一张法师塔牌的费用减少1，最低为0。",
-    "upgradedText": "抽3张牌。\n本回合下一张法师塔牌的费用减少1，最低为0。",
-    "implemented": false
+    "description": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌，使其在本场战斗的费用变为0。",
+    "baseText": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌，使其在本场战斗的费用变为0。",
+    "upgradedText": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌，使其在本场战斗的费用变为0。",
+    "implemented": true
   },
   {
     "id": "GENERAL_MUSKETEER_GARRISON",
@@ -1216,10 +1210,10 @@
     "cost": 2,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "每回合箭塔首次攻击后，给予其目标3层[gold]流血[/gold]。",
-    "baseText": "每回合箭塔首次攻击后，给予其目标3层[gold]流血[/gold]。",
-    "upgradedText": "每回合箭塔首次攻击后，给予其目标3层[gold]流血[/gold]。",
-    "implemented": false
+    "description": "箭塔行动后，给予本次行动的存活目标3层[gold]流血[/gold]。",
+    "baseText": "箭塔行动后，给予本次行动的存活目标3层[gold]流血[/gold]。",
+    "upgradedText": "箭塔行动后，给予本次行动的存活目标3层[gold]流血[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_KINGDOM_BANNER",
@@ -1229,13 +1223,13 @@
     "type": "Power",
     "rarity": "Rare",
     "target": "Self",
-    "cost": 2,
+    "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "在你的回合开始时，每名士兵使你获得2点[gold]格挡[/gold]。",
-    "baseText": "在你的回合开始时，每名士兵使你获得2点[gold]格挡[/gold]。",
-    "upgradedText": "在你的回合开始时，每名士兵使你获得2点[gold]格挡[/gold]。",
-    "implemented": false
+    "description": "在你的回合开始时，每名士兵使你获得{IfUpgraded:show:4|3}点[gold]格挡[/gold]。",
+    "baseText": "在你的回合开始时，每名士兵使你获得3点[gold]格挡[/gold]。",
+    "upgradedText": "在你的回合开始时，每名士兵使你获得4点[gold]格挡[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_SPELL_COORDINATION",
@@ -1248,10 +1242,10 @@
     "cost": 2,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，冷却减少1回合，最低为1回合。\n抽1张牌。",
-    "baseText": "每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，冷却减少1回合，最低为1回合。\n抽1张牌。",
-    "upgradedText": "每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，冷却减少1回合，最低为1回合。\n抽1张牌。",
-    "implemented": false
+    "description": "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少1，最低为0。",
+    "baseText": "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少1，最低为0。",
+    "upgradedText": "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少1，最低为0。",
+    "implemented": true
   },
   {
     "id": "GENERAL_UNITED_FRONT",
@@ -1261,13 +1255,13 @@
     "type": "Power",
     "rarity": "Rare",
     "target": "Self",
-    "cost": 2,
-    "upgradedCost": 1,
+    "cost": 1,
+    "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "每回合，四种塔都行动过后，获得1点能量并抽2张牌。每回合仅触发一次。",
-    "baseText": "每回合，四种塔都行动过后，获得1点能量并抽2张牌。每回合仅触发一次。",
-    "upgradedText": "每回合，四种塔都行动过后，获得1点能量并抽2张牌。每回合仅触发一次。",
-    "implemented": false
+    "description": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
+    "baseText": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
+    "upgradedText": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ROYAL_ARSENAL",
@@ -1278,12 +1272,12 @@
     "rarity": "Rare",
     "target": "Self",
     "cost": 3,
-    "upgradedCost": 2,
+    "upgradedCost": 3,
     "standardKeywords": [],
-    "description": "所有塔造成的伤害增加3点。",
-    "baseText": "所有塔造成的伤害增加3点。",
-    "upgradedText": "所有塔造成的伤害增加3点。",
-    "implemented": false
+    "description": "你造成的伤害增加{IfUpgraded:show:100|50}%。不可叠加。",
+    "baseText": "你造成的伤害增加50%。不可叠加。",
+    "upgradedText": "你造成的伤害增加100%。不可叠加。",
+    "implemented": true
   },
   {
     "id": "GENERAL_JOINT_CONSTRUCTION",

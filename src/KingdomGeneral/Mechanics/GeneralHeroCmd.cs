@@ -9,7 +9,9 @@ namespace KingdomGeneral.Mechanics;
 
 public static class GeneralHeroCmd
 {
-    public static GeneralHeroPower? Active(Player player) => player.Creature.Powers.OfType<GeneralHeroPower>().SingleOrDefault();
+    public static IReadOnlyList<GeneralHeroPower> All(Player player) => player.Creature.Powers.OfType<GeneralHeroPower>().ToArray();
+    public static GeneralHeroPower? Active(Player player) => All(player).FirstOrDefault();
+    public static bool Has(Player player, GeneralHero hero) => All(player).Any(p => p.Hero == hero);
     public static GeneralHeroPower Prototype(GeneralHero hero) => hero switch
     {
         GeneralHero.Gerald => ModelDb.Power<GeneralGeraldPower>(),
@@ -35,11 +37,13 @@ public static class GeneralHeroCmd
     public static async Task Switch(PlayerChoiceContext context, Player player, GeneralHero hero, CardModel? source, CardPlay? entryPlay = null)
     {
         if (!player.Creature.IsAlive || player.Creature.CombatState is null) return;
-        var previous = Active(player);
-        if (previous?.Hero == hero) return;
+        var active = All(player);
+        if (active.Any(p => p.Hero == hero)) return;
+        var previous = active.FirstOrDefault();
         var next = (GeneralHeroPower)Prototype(hero).ToMutable();
         next.Initialize(previous?.TurnLedger ?? new(), entryPlay);
-        if (previous is not null) await PowerCmd.Remove(previous);
+        var capacity = player.Creature.HasPower<GeneralDualHeroPower>() ? 2 : 1;
+        if (active.Count >= capacity && previous is not null) await PowerCmd.Remove(previous);
         await PowerCmd.Apply(context, next, player.Creature, 1, player.Creature, source);
     }
 }

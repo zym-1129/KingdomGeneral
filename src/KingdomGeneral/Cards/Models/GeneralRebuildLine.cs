@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralRebuildLine : GeneralCard
+public sealed class GeneralRebuildLine : GeneralActionCard
 {
     public GeneralRebuildLine() : base("GENERAL_REBUILD_LINE") { }
 }

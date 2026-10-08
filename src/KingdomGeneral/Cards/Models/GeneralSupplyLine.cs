@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralSupplyLine : GeneralCard
+public sealed class GeneralSupplyLine : GeneralActionCard
 {
     public GeneralSupplyLine() : base("GENERAL_SUPPLY_LINE") { }
 }

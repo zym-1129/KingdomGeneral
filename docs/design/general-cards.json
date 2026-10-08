@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "0.7.5落实电云7金币，其他可复用能量/指定降费/普通建造特色为待用户审阅草稿；0.7.4临时部署已清理，不补打验收标签，最近验收v0.7.3。",
+  "status": "0.8.0全部92张基础/单人常规牌接入效果，5多人与2先古牌保留占位；Release与本地执行检查通过，等待游戏复测，最近验收v0.7.3。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -97,10 +97,11 @@
       "upgraded_effect": "造成9伤害。",
       "design_role": "基础攻击",
       "origin": "尖塔通用基础牌",
-      "status": "初版设计建议；未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "StrikeDefect",
       "card_text": "造成6点伤害。",
-      "upgraded_card_text": "造成9点伤害。"
+      "upgraded_card_text": "造成9点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_DEFEND",
@@ -117,10 +118,11 @@
       "upgraded_effect": "获得8格挡。",
       "design_role": "基础防守",
       "origin": "尖塔通用基础牌",
-      "status": "初版设计建议；未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "DefendDefect",
       "card_text": "获得5点格挡。",
-      "upgraded_card_text": "获得8点格挡。"
+      "upgraded_card_text": "获得8点格挡。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ESTABLISH_LINE",
@@ -139,10 +141,11 @@
       "upgraded_effect": "费用降至0；获得4格挡，并选择一个塔系，完成同样的建造或升级。",
       "design_role": "四个塔系的起始建设入口",
       "origin": "王国保卫战通用建设主题",
-      "status": "用户确认牌效；0.5.1修复选塔描述并通过用户复测，已清理",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Dualcast",
       "card_text": "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。",
-      "upgraded_card_text": "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。"
+      "upgraded_card_text": "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_GERALD",
@@ -161,10 +164,11 @@
       "upgraded_effect": "获得10格挡。切换为英雄：杰拉尔德爵士；驻场时，每当你受到敌人的攻击，对攻击者造成等同于本次被格挡抵消的伤害。",
       "design_role": "起始守备英雄；以格挡抵消量反射敌方攻击",
       "origin": "KR1：Gerald Lightseeker；沿用用户称呼",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Zap",
       "card_text": "获得8点格挡。\n切换为英雄：杰拉尔德爵士。\n将你格挡掉的敌人攻击伤害反弹给攻击者。",
-      "upgraded_card_text": "获得10点格挡。\n切换为英雄：杰拉尔德爵士。\n将你格挡掉的敌人攻击伤害反弹给攻击者。"
+      "upgraded_card_text": "获得10点格挡。\n切换为英雄：杰拉尔德爵士。\n将你格挡掉的敌人攻击伤害反弹给攻击者。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SWORD_THRUST",
@@ -181,10 +185,11 @@
       "upgraded_effect": "造成11伤害，施加4流血。",
       "design_role": "直接攻击与流血积累",
       "origin": "王国保卫战2：动脉打击；原作要点：圣殿骑士切断动脉，造成伤害并附加流血。本地名称键：TOWER_TEMPLAR_ARTERIAL_NAME；尖塔效果为回合制改编。",
-      "status": "名称、1费、8/11伤害、3/4流血及失血忽略格挡已确认；持有者所属方回合结束结算、不衰减、每次结算≥10层且存活施加1易伤已确认；0.3.0实装完成并通过用户测试，临时部署已清理",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Uproar",
       "card_text": "造成8点伤害。\n给予3层流血。",
-      "upgraded_card_text": "造成11点伤害。\n给予4层流血。"
+      "upgraded_card_text": "造成11点伤害。\n给予4层流血。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ARROW_VOLLEY",
@@ -201,11 +206,12 @@
       "upgraded_effect": "造成1点伤害两次。额外触发2次箭塔效果。",
       "design_role": "低直接伤害、额外发动箭塔行动",
       "origin": "王国保卫战2：双箭齐发；原作要点：弓箭手有机会同时射出两支箭。本地名称键：UPGRADE_ARCHER_SV_TWIN_SHOT_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "ColdSnap",
       "card_text": "造成1点伤害两次。\n额外触发1次箭塔效果。",
       "upgraded_card_text": "造成1点伤害两次。\n额外触发2次箭塔效果。",
-      "design_rules": "此单体攻击牌正常触发箭塔1次，牌内额外触发基础1/升级2次，合计2/3次；两段直接攻击不各自追加正常触发。需有已建箭塔，按当前等级/分支执行，未建时不建设或临时生成塔。"
+      "design_rules": "此单体攻击牌正常触发箭塔1次，牌内额外触发基础1/升级2次，合计2/3次；两段直接攻击不各自追加正常触发。需有已建箭塔，按当前等级/分支执行，未建时不建设或临时生成塔。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SHIELD_BASH",
@@ -222,11 +228,12 @@
       "upgraded_effect": "你的所有士兵获得4点力量。",
       "design_role": "强化全体存活士兵的力量",
       "origin": "王国保卫战1：多重战斧；原作要点：蛮族增加战斧，提升攻击伤害。本地名称键：TOWER_BARBARIANS_DOUBLE_AXE_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "SweepingBeam",
       "card_text": "你的所有士兵获得3点力量。",
       "upgraded_card_text": "你的所有士兵获得4点力量。",
-      "design_rules": "只给予本人存活士兵实体力量，不给予将军或英雄Power；移除旧的两次直接攻击。按纯强化效果整理为技能牌，费用不变。"
+      "design_rules": "只给予本人存活士兵实体力量，不给予将军或英雄Power；移除旧的两次直接攻击。按纯强化效果整理为技能牌，费用不变。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_FOCUS_FIRE",
@@ -243,10 +250,11 @@
       "upgraded_effect": "造成11点伤害。给予3层易伤。",
       "design_role": "弱点标记与后续集火",
       "origin": "王国保卫战6：揭示弱点；原作要点：标记目标，提高其受到的各来源伤害。本地名称键：TOWER_ARCHERS_4_SKILL_A_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "FocusedStrike",
       "card_text": "造成8点伤害。\n给予2层易伤。",
-      "upgraded_card_text": "造成11点伤害。\n给予3层易伤。"
+      "upgraded_card_text": "造成11点伤害。\n给予3层易伤。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ANTI_CAVALRY",
@@ -263,11 +271,12 @@
       "upgraded_effect": "造成12点伤害两次。你的所有士兵立即攻击一次。",
       "design_role": "两次长矛攻击并命令全体士兵攻击",
       "origin": "王国保卫战3：远古橡木矛；原作要点：森林守护者投掷造成真实伤害的长矛。本地名称键：TOWER_FOREST_KEEPERS_OAK_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Claw",
       "card_text": "造成10点伤害两次。\n你的所有士兵立即攻击一次。",
       "upgraded_card_text": "造成12点伤害两次。\n你的所有士兵立即攻击一次。",
-      "design_rules": "本轮按完整新效果替换旧效果，不保留旧忽略格挡；所有本人存活士兵各立即发动一次其攻击，不消耗或重置自然回合末行动。"
+      "design_rules": "本轮按完整新效果替换旧效果，不保留旧忽略格挡；所有本人存活士兵各立即发动一次其攻击，不消耗或重置自然回合末行动。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_AIR_FIRST",
@@ -284,11 +293,12 @@
       "upgraded_effect": "造成6点伤害。触发1次法师塔效果。",
       "design_role": "免费攻击并额外发动法师塔行动",
       "origin": "系列对空优先的王国防空战梗；本轮名称与效果按用户指定改编。",
-      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "BallLightning",
       "card_text": "造成4点伤害。\n触发1次法师塔效果。",
       "upgraded_card_text": "造成6点伤害。\n触发1次法师塔效果。",
-      "design_rules": "旧攻击意图条件和虚弱移除；法师塔须已建造，按当前等级/分支额外行动一次。正常第二张技能计数不因这张攻击牌增加或重置。"
+      "design_rules": "旧攻击意图条件和虚弱移除；法师塔须已建造，按当前等级/分支额外行动一次。正常第二张技能计数不因这张攻击牌增加或重置。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_FOREST_AMBUSH",
@@ -305,11 +315,12 @@
       "upgraded_effect": "造成12点伤害。如果敌人的意图不是攻击，额外造成6点伤害。",
       "design_role": "以敌人非攻击意图替代概率偷袭",
       "origin": "王国保卫战2：偷袭；原作要点：刺客有机会发动额外伤害的偷袭。本地名称键：TOWER_ASSASSIN_SNEAK_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "GoForTheEyes",
       "card_text": "造成9点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
       "upgraded_card_text": "造成12点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
-      "design_rules": "仅将基础伤害7/10改为9/12；保留敌人非攻击意图时额外6点伤害。"
+      "design_rules": "仅将基础伤害7/10改为9/12；保留敌人非攻击意图时额外6点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_CLEAR_STRAGGLERS",
@@ -326,10 +337,11 @@
       "upgraded_effect": "对所有敌人造成32点伤害。",
       "design_role": "霰弹清场",
       "origin": "王国保卫战1：霰弹射击；原作要点：火枪手的爆炸霰弹造成范围伤害。本地名称键：TOWER_MUSKETEERS_SHRAPNEL_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前修改；设计已同步，仍为运行时占位牌。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "CompileDriver",
       "card_text": "对所有敌人造成24点伤害。",
-      "upgraded_card_text": "对所有敌人造成32点伤害。"
+      "upgraded_card_text": "对所有敌人造成32点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ALLERIA",
@@ -348,10 +360,11 @@
       "upgraded_effect": "造成13伤害。切换为英雄：艾瑞莉雅；驻场时，每回合首次打出攻击牌后，对所有敌人造成6伤害。",
       "design_role": "攻击触发的范围支援",
       "origin": "王国保卫战1：Alleria Swiftwind；本机HERO_ARCHER_NAME为艾莉瑞雅·迅风，本轮采用用户称呼艾瑞莉雅，稳定ID不变；范围支援为Mod改编。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Barrage",
       "card_text": "造成10点伤害。\n切换为英雄：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。",
-      "upgraded_card_text": "造成13点伤害。\n切换为英雄：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。"
+      "upgraded_card_text": "造成13点伤害。\n切换为英雄：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ALRIC",
@@ -371,10 +384,11 @@
       "upgraded_effect": "造成7伤害，获得7格挡。切换为英雄：阿尔里奇；驻场时，每回合打出至少一张技能牌和一张攻击牌后，召集1名沙漠勇士。每回合仅1次，顺序不限。",
       "design_role": "攻守结合、每回合召集沙漠勇士",
       "origin": "王国保卫战2：阿尔里奇的沙漠勇士；本地键HERO_ALRIC_SANDWARRIORS_DESCRIPTION_1确认召唤阻截/攻击单位。兵种数值与沙躯特性为Mod改编。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "BeamCell",
       "card_text": "造成5点伤害。\n获得5点格挡。\n切换为英雄：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，召集1名沙漠勇士。顺序不限，每回合仅触发一次。",
-      "upgraded_card_text": "造成7点伤害。\n获得7点格挡。\n切换为英雄：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，召集1名沙漠勇士。顺序不限，每回合仅触发一次。"
+      "upgraded_card_text": "造成7点伤害。\n获得7点格挡。\n切换为英雄：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，召集1名沙漠勇士。顺序不限，每回合仅触发一次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_RAIN_OF_FIRE",
@@ -394,10 +408,11 @@
       "upgraded_effect": "对所有敌人造成18伤害，施加6灼伤；费用和冷却不变。",
       "design_role": "火雨爆发与持续两回合的灼伤",
       "origin": "王国保卫战1：天降火雨与焦土大地；陨石轰炸后点燃地面持续灼烧。本地名称/说明键：POWER_FIREBALL_NAME、UPGRADE_RAINUPSCORCHEDEARTH_DESCRIPTION；两回合灼伤为尖塔改编。",
-      "status": "0.4.1已通过本地及用户测试，临时部署已清理；灼伤在敌方回合开始结算。2费14/18全体伤害＋4/6灼伤，冷却2；原型数值未完成平衡。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "MomentumStrike",
       "card_text": "对所有敌人造成14点伤害。\n给予所有敌人4层灼伤。",
-      "upgraded_card_text": "对所有敌人造成18点伤害。\n给予所有敌人6层灼伤。"
+      "upgraded_card_text": "对所有敌人造成18点伤害。\n给予所有敌人6层灼伤。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_LIGHTNING_BOLT",
@@ -417,10 +432,11 @@
       "upgraded_effect": "造成15伤害；冷却不变。",
       "design_role": "单体闪电法术",
       "origin": "王国保卫战1：闪电；原作要点：闪电打击单个敌人。本地名称键：POWER_LIGHTNING_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "GunkUp",
       "card_text": "造成11点伤害。",
-      "upgraded_card_text": "造成15点伤害。"
+      "upgraded_card_text": "造成15点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BUILD_ARCHERS",
@@ -439,11 +455,12 @@
       "upgraded_effect": "对随机敌人造成3点伤害两次。建造或升级箭塔。",
       "design_role": "随机两次输出与箭塔建设",
       "origin": "四类基础塔之一",
-      "status": "用户确认普通建造牌升级0费；设计已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "BoostAway",
       "card_text": "对随机敌人造成3点伤害两次。\n建造或升级箭塔。",
       "upgraded_card_text": "对随机敌人造成3点伤害两次。\n建造或升级箭塔。",
-      "design_rules": "独立箭塔伤害，沿用箭塔不受力量/虚弱/易伤影响的口径，受格挡；技能牌不会触发单体攻击牌监听或直接攻击伤害收益。每段结算前从当前可命中敌人中随机选目标，无目标则结束。 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。"
+      "design_rules": "独立箭塔伤害，沿用箭塔不受力量/虚弱/易伤影响的口径，受格挡；技能牌不会触发单体攻击牌监听或直接攻击伤害收益。每段结算前从当前可命中敌人中随机选目标，无目标则结束。 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BUILD_BARRACKS",
@@ -462,11 +479,12 @@
       "upgraded_effect": "获得4点格挡。建造或升级兵营。",
       "design_role": "兵营建设",
       "origin": "四类基础塔之一",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Coolheaded",
       "card_text": "获得4点格挡。\n建造或升级兵营。",
       "upgraded_card_text": "获得4点格挡。\n建造或升级兵营。",
-      "design_rules": " 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。"
+      "design_rules": " 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BUILD_MAGES",
@@ -485,11 +503,12 @@
       "upgraded_effect": "抽1张牌。建造或升级法师塔。",
       "design_role": "法师塔建设与轮转",
       "origin": "四类基础塔之一",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Hologram",
       "card_text": "抽1张牌。\n建造或升级法师塔。",
       "upgraded_card_text": "抽1张牌。\n建造或升级法师塔。",
-      "design_rules": " 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。"
+      "design_rules": " 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BUILD_ARTILLERY",
@@ -508,11 +527,12 @@
       "upgraded_effect": "对所有敌人造成6点伤害。建造或升级炮塔。",
       "design_role": "群体输出与炮塔建设",
       "origin": "四类基础塔之一",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "ChargeBattery",
       "card_text": "对所有敌人造成6点伤害。\n建造或升级炮塔。",
       "upgraded_card_text": "对所有敌人造成6点伤害。\n建造或升级炮塔。",
-      "design_rules": "用户已确认基础与升级均6点伤害，升级只降为0费。保持技能牌：独立塔附伤不吃将军力量/虚弱、受易伤与格挡，不额外享受炮塔对群体攻击牌的加成/穿透。 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。"
+      "design_rules": "用户已确认基础与升级均6点伤害，升级只降为0费。保持技能牌：独立塔附伤不吃将军力量/虚弱、受易伤与格挡，不额外享受炮塔对群体攻击牌的加成/穿透。 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_FIELD_SUPPLIES",
@@ -529,11 +549,12 @@
       "upgraded_effect": "获得9点格挡。每有一名士兵，获得1点能量。",
       "design_role": "以存活士兵人数回复当回合能量",
       "origin": "王国保卫战4：军粮；原作要点：战术科技提高军营单位生命值。本地名称键：KR4_UPGRADE_TACTICIAN_WAR_RATIONS_TITLE；尖塔效果为回合制改编。",
-      "status": "用户已确认当前设计；尚未同步运行时效果。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Hotfix",
       "card_text": "获得6点格挡。\n每有一名士兵，获得1点能量。",
       "upgraded_card_text": "获得9点格挡。\n每有一名士兵，获得1点能量。",
-      "design_rules": "仅统计所属玩家在能量效果结算时存活的GeneralSoldier实体，最多3名；不计英雄Power、其他玩家或敌方单位。无士兵获得0能量，格挡照常；不牺牲或治疗士兵。正常支付1费后，0/1/2/3名士兵的净能量变化为-1/0/+1/+2；升级只增加格挡。"
+      "design_rules": "仅统计所属玩家在能量效果结算时存活的GeneralSoldier实体，最多3名；不计英雄Power、其他玩家或敌方单位。无士兵获得0能量，格挡照常；不牺牲或治疗士兵。正常支付1费后，0/1/2/3名士兵的净能量变化为-1/0/+1/+2；升级只增加格挡。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_HOLD_THE_LINE",
@@ -550,11 +571,12 @@
       "upgraded_effect": "获得3点格挡。每有一名士兵，额外获得1点格挡。",
       "design_role": "以存活士兵人数提供格挡",
       "origin": "王国保卫战2：防御姿态；原作要点：提高兵营士兵的护甲。本地名称键：UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Leap",
       "card_text": "获得3点格挡。\n每有一名士兵，额外获得1点格挡。",
       "upgraded_card_text": "获得3点格挡。\n每有一名士兵，额外获得1点格挡。",
-      "design_rules": "仅统计本人存活士兵，当前最多3名；基础总格挡3至6，升级只降費。移除已有兵营条件。"
+      "design_rules": "仅统计本人存活士兵，当前最多3名；基础总格挡3至6，升级只降費。移除已有兵营条件。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_REINFORCEMENTS",
@@ -575,11 +597,12 @@
       "upgraded_effect": "获得4点格挡。召集2名民兵。",
       "design_role": "通过法术召集援军，但士兵后续行动不依赖施法",
       "origin": "KR1—5 援军主题；保留前轮基础数值",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Turbo",
       "card_text": "获得4点格挡。\n召集1名民兵。",
       "upgraded_card_text": "获得4点格挡。\n召集2名民兵。",
-      "design_rules": "基础不变，升级改召集两名民兵；保留法术、冷却1和费用。逐名召集，遵循三名上限及最早士兵退场规则。"
+      "design_rules": "基础不变，升级改召集两名民兵；保留法术、冷却1和费用。逐名召集，遵循三名上限及最早士兵退场规则。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_RALLY",
@@ -596,11 +619,12 @@
       "upgraded_effect": "令你的所有士兵攻击该敌人一次。如果你有驻场英雄，抽1张牌。",
       "design_role": "士兵额外攻击与英雄配合",
       "origin": "王国保卫战2：团队精神；原作要点：扩大士兵集结范围并提高治疗效率。本地名称键：UPGRADE_BARRACK_SV_ESPRIT_DE_CORPS_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "LightningRod",
       "card_text": "令你的所有士兵攻击该敌人一次。\n如果你有驻场英雄，抽1张牌。",
       "upgraded_card_text": "令你的所有士兵攻击该敌人一次。\n如果你有驻场英雄，抽1张牌。",
-      "design_rules": "移除旧5/8格挡；所有本人存活士兵攻击所选敌人，各一次。英雄条件与抽1保持。用户未指定新的升级差异，基础与升级正文一致，费用仍1/1。额外攻击不重置自然行动。"
+      "design_rules": "移除旧5/8格挡；所有本人存活士兵攻击所选敌人，各一次。英雄条件与抽1保持。用户未指定新的升级差异，基础与升级正文一致，费用仍1/1。额外攻击不重置自然行动。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ERIDAN",
@@ -619,10 +643,11 @@
       "upgraded_effect": "即时伤害变为8两次；英雄效果不变。",
       "design_role": "箭塔英雄",
       "origin": "KR3：Eridan；中文工作译名",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "RocketPunch",
       "card_text": "造成6点伤害两次。\n切换为英雄：艾瑞丹。\n箭塔造成的伤害增加3点。",
-      "upgraded_card_text": "造成8点伤害两次。\n切换为英雄：艾瑞丹。\n箭塔造成的伤害增加3点。"
+      "upgraded_card_text": "造成8点伤害两次。\n切换为英雄：艾瑞丹。\n箭塔造成的伤害增加3点。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ASRA",
@@ -641,10 +666,11 @@
       "upgraded_effect": "即时伤害增加至14，即时中毒增加至4；英雄效果不变。",
       "design_role": "持续伤害英雄",
       "origin": "KR4：Asra；中文工作译名与代次需本地再核对",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Null",
       "card_text": "造成10点伤害。\n给予3层中毒。\n切换为英雄：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标2层中毒。",
-      "upgraded_card_text": "造成14点伤害。\n给予4层中毒。\n切换为英雄：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标2层中毒。"
+      "upgraded_card_text": "造成14点伤害。\n给予4层中毒。\n切换为英雄：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标2层中毒。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_REPEATING_CROSSBOW",
@@ -661,10 +687,11 @@
       "upgraded_effect": "造成2点伤害六次。",
       "design_role": "连弩多段射击",
       "origin": "王国保卫战2：弹幕；原作要点：弩兵连续快速射出多支弩箭。本地名称键：TOWER_CROSSBOW_BARRAGE_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Synthesis",
       "card_text": "造成2点伤害五次。",
-      "upgraded_card_text": "造成2点伤害六次。"
+      "upgraded_card_text": "造成2点伤害六次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ARTILLERY_COVER",
@@ -681,11 +708,12 @@
       "upgraded_effect": "对所有敌人造成16点伤害。给予所有敌人6层灼伤。如果你有炮塔，额外给予3层灼伤。",
       "design_role": "以两回合灼伤对应熔炉持续火焰，炮塔增强火势",
       "origin": "王国保卫战2：熔炉爆裂；震地钻灼烧周围敌人。本地名称/说明键：TOWER_DWAARP_BLAST_NAME、TOWER_DWAARP_BLAST_DESCRIPTION；两回合灼伤为尖塔改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Ftl",
       "card_text": "对所有敌人造成12点伤害。\n给予所有敌人4层灼伤。\n如果你有炮塔，额外给予2层灼伤。",
       "upgraded_card_text": "对所有敌人造成16点伤害。\n给予所有敌人6层灼伤。\n如果你有炮塔，额外给予3层灼伤。",
-      "design_rules": "已有任意等级炮塔即可获得额外灼伤；基础共6、升级共9层。无炮塔仍4/6层。沿用敌方回合开始结算两次、叠层并整体刷新两回合的灼伤。"
+      "design_rules": "已有任意等级炮塔即可获得额外灼伤；基础共6、升级共9层。无炮塔仍4/6层。沿用敌方回合开始结算两次、叠层并整体刷新两回合的灼伤。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BRAVE_CHARGE",
@@ -702,11 +730,12 @@
       "upgraded_effect": "每有一名士兵，造成4点伤害三次。",
       "design_role": "按士兵数量发动多段剑舞",
       "origin": "王国保卫战3：剑刃乱舞；原作要点：剑咏者连续发动两次攻击。本地名称键：TOWER_BLADE_BLADE_DANCE_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Refract",
       "card_text": "每有一名士兵，造成4点伤害两次。",
       "upgraded_card_text": "每有一名士兵，造成4点伤害三次。",
-      "design_rules": "统计本人存活士兵数N，对选中敌人造成4点伤害2N/3N次。N为0不造成伤害；当前三名时6/9段。每段4不随升级增加。"
+      "design_rules": "统计本人存活士兵数N，对选中敌人造成4点伤害2N/3N次。N为0不造成伤害；当前三名时6/9段。每段4不随升级增加。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ICE_LANCE",
@@ -726,10 +755,11 @@
       "upgraded_effect": "造成18伤害，施加2虚弱；冷却不变。",
       "design_role": "以虚弱近似冰霜减速",
       "origin": "王国保卫战6：凛冬怒咏；原作要点：以冰霜造成伤害并减缓敌人。本地名称键：POWER_WINTERSONGS_WRATH_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Scrape",
       "card_text": "造成14点伤害。\n给予1层虚弱。",
-      "upgraded_card_text": "造成18点伤害。\n给予2层虚弱。"
+      "upgraded_card_text": "造成18点伤害。\n给予2层虚弱。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SOUL_IMPACT",
@@ -749,10 +779,11 @@
       "upgraded_effect": "对所有敌人造成20点伤害。所有敌人失去2点力量。",
       "design_role": "范围灵魂冲击，移除不对应原作的中毒",
       "origin": "王国保卫战4：灵魂冲击；原作要点：短暂延迟后冲击地面，对敌人造成大量伤害。本地名称键：POWER_SOUL_IMPACT_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "TeslaCoil",
       "card_text": "对所有敌人造成18点伤害。\n所有敌人失去2点力量。",
-      "upgraded_card_text": "对所有敌人造成20点伤害。\n所有敌人失去2点力量。"
+      "upgraded_card_text": "对所有敌人造成20点伤害。\n所有敌人失去2点力量。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ELORA",
@@ -771,10 +802,11 @@
       "upgraded_effect": "获得10格挡，对所有敌人施加2虚弱。切换为英雄：伊罗拉；驻场时，每回合首次施放法术后，对所有敌人施加2虚弱。",
       "design_role": "控制型法术英雄",
       "origin": "KR1：Elora Wintersong；中文工作译名",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Chill",
       "card_text": "获得7点格挡。\n给予所有敌人1层虚弱。\n切换为英雄：伊罗拉。\n每回合首次施放法术后，给予所有敌人2层虚弱。",
-      "upgraded_card_text": "获得10点格挡。\n给予所有敌人2层虚弱。\n切换为英雄：伊罗拉。\n每回合首次施放法术后，给予所有敌人2层虚弱。"
+      "upgraded_card_text": "获得10点格挡。\n给予所有敌人2层虚弱。\n切换为英雄：伊罗拉。\n每回合首次施放法术后，给予所有敌人2层虚弱。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_MAGNUS",
@@ -793,10 +825,11 @@
       "upgraded_effect": "抽3张牌。切换为英雄：马格纳斯；驻场时，每回合首次施放法术后，对所有敌人造成12伤害。",
       "design_role": "法术输出英雄",
       "origin": "王国保卫战1：Magnus Spellbane，本机HERO_MAGE_NAME为马格纳斯·灾祸魔导；奥术范围输出改编。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Glasswork",
       "card_text": "抽2张牌。\n切换为英雄：马格纳斯。\n每回合首次施放法术后，对所有敌人造成12点伤害。",
-      "upgraded_card_text": "抽3张牌。\n切换为英雄：马格纳斯。\n每回合首次施放法术后，对所有敌人造成12点伤害。"
+      "upgraded_card_text": "抽3张牌。\n切换为英雄：马格纳斯。\n每回合首次施放法术后，对所有敌人造成12点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_EMERGENCY_BUILD",
@@ -813,11 +846,12 @@
       "upgraded_effect": "你的所有士兵的最大生命值增加8。抽2张牌。",
       "design_role": "提高存活士兵最大生命并轮转手牌",
       "origin": "本轮由用户将紧急施工改名天意宝石，效果改为士兵生命强化与抽牌；具体原作来源待核对。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Compact",
       "card_text": "你的所有士兵的最大生命值增加6。\n抽2张牌。",
       "upgraded_card_text": "你的所有士兵的最大生命值增加8。\n抽2张牌。",
-      "design_rules": "只强化本人当前存活士兵，不自动强化之后召集的士兵；移除建设/升级塔和格挡及防御塔词条。生命强化限当前战斗实体。实现建议沿用原生GainMaxHp，原生会同步恢复实际增加的生命量；用户未单独指定恢复行为，不将这一建议标为确认。"
+      "design_rules": "只强化本人当前存活士兵，不自动强化之后召集的士兵；移除建设/升级塔和格挡及防御塔词条。生命强化限当前战斗实体。实现建议沿用原生GainMaxHp，原生会同步恢复实际增加的生命量；用户未单独指定恢复行为，不将这一建议标为确认。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ROTATE_GUARDS",
@@ -836,11 +870,12 @@
       "upgraded_effect": "从弃牌堆选择最多2张牌加入手牌。",
       "design_role": "从弃牌堆取回指定牌",
       "origin": "本轮用户将轮换岗哨改名我的！，改为取回弃牌；具体原作梗来源待核对。",
-      "status": "用户指定名称和完整效果；正式设计已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Scavenge",
       "card_text": "选择弃牌堆中的最多1张牌，加入手牌。",
       "upgraded_card_text": "选择弃牌堆中的最多2张牌，加入手牌。",
-      "design_rules": "选中的真实弃牌副本直接加入手牌，不复制牌，不再放抽牌堆顶；可选择少于上限。保留消耗。"
+      "design_rules": "选中的真实弃牌副本直接加入手牌，不复制牌，不再放抽牌堆顶；可选择少于上限。保留消耗。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SCOUT_REPORT",
@@ -857,11 +892,12 @@
       "upgraded_effect": "抽3张牌。获得5点活力。",
       "design_role": "侦察抽牌与原版活力强化",
       "origin": "王国保卫战2：驯鹰者；原作要点：猎鹰扩大附近防御塔射程并提高弩兵暴击机会。本地名称键：TOWER_CROSSBOW_FALCONER_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Skim",
       "card_text": "抽2张牌。\n获得3点活力。",
       "upgraded_card_text": "抽3张牌。\n获得5点活力。",
-      "design_rules": "活力使用原版VigorPower，不自建下一张攻击修饰状态。"
+      "design_rules": "活力使用原版VigorPower，不自建下一张攻击修饰状态。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SUPPLY_LINE",
@@ -878,10 +914,11 @@
       "upgraded_effect": "获得14格挡。下个自己回合开始获得8格挡。",
       "design_role": "援军持续防守，移除原来的能量补给",
       "origin": "王国保卫战1：军团士兵；原作要点：提升援军生命与护甲。本地名称键：UPGRADE_REINFORCEMENTLEVEL4_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Tempest",
       "card_text": "获得10点格挡。\n下回合开始时，获得6点格挡。",
-      "upgraded_card_text": "获得14点格挡。\n下回合开始时，获得8点格挡。"
+      "upgraded_card_text": "获得14点格挡。\n下回合开始时，获得8点格挡。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_TACTICAL_RETREAT",
@@ -898,10 +935,11 @@
       "upgraded_effect": "获得14点格挡。抽2张牌。丢弃2张牌。",
       "design_role": "用格挡与手牌调整近似闪避",
       "origin": "王国保卫战3：完美闪避；原作要点：剑咏者有机会短暂无敌，避开攻击。本地名称键：TOWER_BLADE_PERFECT_PARRY_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "WhiteNoise",
       "card_text": "获得10点格挡。\n抽2张牌。\n丢弃2张牌。",
-      "upgraded_card_text": "获得14点格挡。\n抽2张牌。\n丢弃2张牌。"
+      "upgraded_card_text": "获得14点格挡。\n抽2张牌。\n丢弃2张牌。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_FOCUSED_MEDITATION",
@@ -918,11 +956,12 @@
       "upgraded_effect": "选择一张冷却中的法术，冷却减少2回合，最低为1回合。抽2张牌。",
       "design_role": "主动法术冷却缩减",
       "origin": "王国保卫战6：加速施法；原作要点：火雨科技缩短法术冷却时间。本地名称键：POWER_RAIN_OF_FIRE_L2A_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Darkness",
       "card_text": "选择一张冷却中的法术，冷却减少1回合，最低为1回合。\n抽2张牌。",
       "upgraded_card_text": "选择一张冷却中的法术，冷却减少2回合，最低为1回合。\n抽2张牌。",
-      "design_rules": "选择所属玩家真实冷却区副本，不复制牌；没有可选法术时抽牌仍结算。减少后最低1，不能立刻取回牌。"
+      "design_rules": "选择所属玩家真实冷却区副本，不复制牌；没有可选法术时抽牌仍结算。减少后最低1，不能立刻取回牌。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_QUICK_CAST",
@@ -939,11 +978,12 @@
       "upgraded_effect": "每有一种已建防御塔，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
       "design_role": "按已建塔系回复能量与抽牌",
       "origin": "王国保卫战4：商人行会；原作要点：降低防御塔特殊技能的金币价格。本地名称键：KR4_UPGRADE_TACTICIAN_MERCHANT_TITLE；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Overclock",
       "card_text": "每有一种已建防御塔，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
       "upgraded_card_text": "每有一种已建防御塔，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
-      "design_rules": "仅统计本人已建箭塔/兵营/法师塔/炮塔的不同塔系，数量0至4，收益min(2,塔系数)。IV分支或解锁Power不另计种类；未建塔不计。彻底取代选定塔牌降费稿，无消耗。未指定升级差异，基础/升级一致。"
+      "design_rules": "仅统计本人已建箭塔/兵营/法师塔/炮塔的不同塔系，数量0至4，收益min(2,塔系数)。IV分支或解锁Power不另计种类；未建塔不计。彻底取代选定塔牌降费稿，无消耗。未指定升级差异，基础/升级一致。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_RUNE_SHIELD",
@@ -963,11 +1003,12 @@
       "upgraded_effect": "本回合，所有塔行动造成的伤害增加6点。抽2张牌。",
       "design_role": "塔伤害强化法术",
       "origin": "王国保卫战6：皇家号令；原作要点：短时间提高周围防御塔的伤害。本地名称键：POWER_ROYAL_EDICT_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "ShadowShield",
       "card_text": "本回合，所有塔行动造成的伤害增加4点。\n抽2张牌。",
       "upgraded_card_text": "本回合，所有塔行动造成的伤害增加6点。\n抽2张牌。",
-      "design_rules": "保留1/1费、法术冷却2，本回合全部箭塔/炮塔/法师塔及所有IV分支行动伤害增加4/6，包含卡牌命令额外行动；不增加兵营士兵攻击。"
+      "design_rules": "保留1/1费、法术冷却2，本回合全部箭塔/炮塔/法师塔及所有IV分支行动伤害增加4/6，包含卡牌命令额外行动；不增加兵营士兵攻击。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_FROZEN_FRONT",
@@ -986,11 +1027,12 @@
       "upgraded_effect": "造成等同于该敌人最大生命值20%的伤害。",
       "design_role": "按目标最大生命计算基础伤害的单体攻击",
       "origin": "本轮由用户将冰河时代改名冰刺，移除原减速/格挡效果，改为比例单体伤害；具体原作来源待核对。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "DoubleEnergy",
       "card_text": "造成等同于该敌人最大生命值15%的伤害。",
       "upgraded_card_text": "造成等同于该敌人最大生命值20%的伤害。",
-      "design_rules": "保留1/1费，移除法术与冷却2，加入消耗。按单体直接伤害整理为攻击牌；最大生命15%/20%为基础伤害，建议按原版攻击命令结算/取整并受正常攻击修正与格挡，用户未另定穿透或固定失血。"
+      "design_rules": "保留1/1费，移除法术与冷却2，加入消耗。按单体直接伤害整理为攻击牌；最大生命15%/20%为基础伤害，建议按原版攻击命令结算/取整并受正常攻击修正与格挡，用户未另定穿透或固定失血。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_HOLY_AEGIS",
@@ -1010,10 +1052,11 @@
       "upgraded_effect": "给予所有敌人3层虚弱。获得20点格挡。",
       "design_role": "以削弱敌人和格挡表达后撤争取的防守时间",
       "origin": "王国保卫战6：传送符印；原作要点：把部分敌人沿路径向后传送。本地名称键：POWER_TELEPORTATION_SIGIL_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Glacier",
       "card_text": "给予所有敌人2层虚弱。\n获得14点格挡。",
-      "upgraded_card_text": "给予所有敌人3层虚弱。\n获得20点格挡。"
+      "upgraded_card_text": "给予所有敌人3层虚弱。\n获得20点格挡。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_STOP_CLICKING_SHEEP",
@@ -1030,10 +1073,11 @@
       "upgraded_effect": "抽4张牌。",
       "design_role": "有代价的轮转与彩蛋梗",
       "origin": "KR1 点羊彩蛋；出处需在原作成就中核对",
-      "status": "用户确认去掉消耗；正式设计已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Synchronize",
       "card_text": "失去2点生命。\n抽3张牌。",
-      "upgraded_card_text": "失去2点生命。\n抽4张牌。"
+      "upgraded_card_text": "失去2点生命。\n抽4张牌。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ANOTHER_WAVE",
@@ -1050,11 +1094,12 @@
       "upgraded_effect": "获得3点能量。所有敌人获得1点力量。",
       "design_role": "冒险推进与波次梗",
       "origin": "提前迎战的玩家战术主题",
-      "status": "用户指定当前设计；正式牌表已同步，运行时仍占位未实现。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "BootSequence",
       "card_text": "获得2点能量。\n所有敌人获得1点力量。",
       "upgraded_card_text": "获得3点能量。\n所有敌人获得1点力量。",
-      "design_rules": "无消耗，去掉旧抽2；每次使用均给予所有存活敌人1力量，升级能量2提高到3。"
+      "design_rules": "无消耗，去掉旧抽2；每次使用均给予所有存活敌人1力量，升级能量2提高到3。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_GARRISON",
@@ -1073,11 +1118,12 @@
       "upgraded_effect": "获得12点格挡。你的所有士兵恢复4点生命并获得4点格挡。",
       "design_role": "将军格挡与全体士兵治疗和格挡",
       "origin": "王国保卫战6：守护圣域；原作要点：圣域恢复友军生命并提高护甲。本地名称键：TOWER_PRIESTESS_4_SKILL_A_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "FightThrough",
       "card_text": "获得9点格挡。\n你的所有士兵恢复3点生命并获得3点格挡。",
       "upgraded_card_text": "获得12点格挡。\n你的所有士兵恢复4点生命并获得4点格挡。",
-      "design_rules": "保留1/1费及保留词条；只作用本人存活士兵，不复活。移除旧的下回合将军格挡。"
+      "design_rules": "保留1/1费及保留词条；只作用本人存活士兵，不复活。移除旧的下回合将军格挡。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_HERO_ROTATION",
@@ -1094,11 +1140,12 @@
       "upgraded_effect": "你可以同时驻场两名不同的英雄。切换英雄时，优先替换最早驻场的英雄。",
       "design_role": "扩展英雄驻场上限为两个不同英雄",
       "origin": "原创军令",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Fusion",
       "card_text": "你可以同时驻场两名不同的英雄。\n切换英雄时，优先替换最早驻场的英雄。",
       "upgraded_card_text": "你可以同时驻场两名不同的英雄。\n切换英雄时，优先替换最早驻场的英雄。",
-      "design_rules": "施加不可叠加Power，上限固定2，不随重复使用继续增加。默认上限1；能力存在时第二名不同英雄加入，已有两名时新英雄替换最早获得的英雄Buff。同名不增加第二份，不重置驻场先后顺序/每回合次数/每次驻场限制为沿用现有规则的补充建议。基础1费、升级0费，驻场上限和替换规则不变，基础/升级正文相同。"
+      "design_rules": "施加不可叠加Power，上限固定2，不随重复使用继续增加。默认上限1；能力存在时第二名不同英雄加入，已有两名时新英雄替换最早获得的英雄Buff。同名不增加第二份，不重置驻场先后顺序/每回合次数/每次驻场限制为沿用现有规则的补充建议。基础1费、升级0费，驻场上限和替换规则不变，基础/升级正文相同。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_RANGERS_HIDEOUT",
@@ -1118,10 +1165,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "箭塔上限解锁与控制专精",
       "origin": "王国保卫战1：TOWER_RANGERS_NAME游侠匿所、TOWER_RANGERS_POISON_DESCRIPTION_1剧毒箭矢（3秒15毒伤）、TOWER_RANGERS_THORNS_DESCRIPTION_1森林之怒困敌并造成持续伤害；本轮4伤害/1中毒与每2回合全体-2力量为用户指定Mod规则，不把减力量声称为原作效果。",
-      "status": "用户指定费用、IV上限解锁/升一级及本轮分支核心效果；额外计时/倍率/切换边界仍为建议，尚未编写IV代码；本轮已确认保留III基础、重合行动强化合并一次，不另加重复基础伤害或补兵；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Loop",
       "card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层中毒。\n每2回合开始时，所有敌人失去2点力量。",
-      "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层中毒。\n每2回合开始时，所有敌人失去2点力量。"
+      "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层中毒。\n每2回合开始时，所有敌人失去2点力量。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_HOLY_ORDER",
@@ -1142,10 +1190,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "兵营IV上限解锁与圣骑士召集",
       "origin": "王国保卫战1：TOWER_PALADINS_NAME神圣秩序、TOWER_PALADINS_HEALING_NAME治疗之光、TOWER_PALADINS_HOLY_STRIKE_DESCRIPTION_1（攻击概率触发25—45神圣范围伤害）；固定每2回合6伤害是用户指定Mod改编。",
-      "status": "用户确认费用1→0、圣骑士自疗4与每2回合神圣打击全体6；补兵2回合、圣骑士12生命/3攻击及独立技能计时为保留草案；IV已于0.7.0实施；本轮已确认保留III基础、重合行动强化合并一次，不另加重复基础伤害或补兵；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。；圣骑士从召集当回合起单体3/全体6轮替并替代普通攻击为用户最新确认，0.7.2真实回合钩子验证通过。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Feral",
       "card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名圣骑士。\n圣骑士在你的回合开始时恢复4点生命，回合结束时交替进行单体3点伤害的攻击与全体6点伤害的神圣打击。",
-      "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名圣骑士。\n圣骑士在你的回合开始时恢复4点生命，回合结束时交替进行单体3点伤害的攻击与全体6点伤害的神圣打击。"
+      "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名圣骑士。\n圣骑士在你的回合开始时恢复4点生命，回合结束时交替进行单体3点伤害的攻击与全体6点伤害的神圣打击。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SORCERER_MAGE",
@@ -1165,10 +1214,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "法师塔上限解锁与控制专精",
       "origin": "王国保卫战1：TOWER_SORCERER_NAME魔法师，TOWER_SORCERER_DESCRIPTION为伤害并暂时降低护甲。8穿透伤害/-1敏捷及诅咒25%/4点/持续回合数为用户Mod改编，诅咒是敌方Debuff而非诅咒卡牌。",
-      "status": "用户指定费用、IV上限解锁/升一级及本轮分支核心效果；额外计时/倍率/切换边界仍为建议，尚未编写IV代码；本轮已确认保留III基础、重合行动强化合并一次，不另加重复基础伤害或补兵；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Subroutine",
       "card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，使其失去1点敏捷并给予1回合诅咒。",
-      "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，使其失去1点敏捷并给予1回合诅咒。"
+      "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，使其失去1点敏捷并给予1回合诅咒。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_TESLA_X104",
@@ -1188,10 +1238,11 @@
       "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
       "design_role": "炮塔上限解锁与攻防专精",
       "origin": "王国保卫战1：TOWER_TESLA_CHARGED_BOLT_DESCRIPTION_1连锁闪电弧射4目标；TOWER_TESLA_OVERCHARGE_DESCRIPTION_1过载对周围全体造成10—20伤害。群体+9/穿透、单体溅射与每张攻击后全体6为用户Mod规则；现装STS2 Omnislice按主目标DamageResult.TotalDamage+OverkillDamage溅射其他目标，并不重新打牌。",
-      "status": "用户指定费用、IV上限解锁/升一级及本轮分支核心效果；额外计时/倍率/切换边界仍为建议，尚未编写IV代码；本轮已确认保留III基础、重合行动强化合并一次，不另加重复基础伤害或补兵；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Thunder",
       "card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
-      "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。"
+      "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ENGINEER_DRILLS",
@@ -1208,10 +1259,11 @@
       "upgraded_effect": "每回合第一张防御塔牌的费用减少1，最低为0。",
       "design_role": "把建造成本优惠扩展为每回合一次塔牌优惠",
       "origin": "王国保卫战1：战地后勤；原作要点：降低炮塔建造金币成本。本地名称键：UPGRADE_ENGINEERSUPFIELDLOGISTICS_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定费用1/0；效果保持，设计已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Capacitor",
       "card_text": "每回合第一张防御塔牌的费用减少1，最低为0。",
-      "upgraded_card_text": "每回合第一张防御塔牌的费用减少1，最低为0。"
+      "upgraded_card_text": "每回合第一张防御塔牌的费用减少1，最低为0。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_QUIVER_SUPPLIES",
@@ -1228,10 +1280,11 @@
       "upgraded_effect": "费用降至0；对没有格挡的目标仍增加3伤害。",
       "design_role": "无格挡目标的箭塔伤害加成",
       "origin": "王国保卫战3：黑曜石箭头；原作要点：弓箭手攻击无甲目标时造成最大伤害。本地名称键：UPGRADE_ARCHER_EL_OBSIDIAN_HEADS_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Iteration",
       "card_text": "箭塔对没有格挡的敌人造成的伤害增加3点。",
-      "upgraded_card_text": "箭塔对没有格挡的敌人造成的伤害增加3点。"
+      "upgraded_card_text": "箭塔对没有格挡的敌人造成的伤害增加3点。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SHIELDWALL_DRILLS",
@@ -1248,11 +1301,12 @@
       "upgraded_effect": "此后召集的士兵最大生命值增加2。在你的回合开始时，你的所有士兵获得2点格挡。",
       "design_role": "新兵最大生命与持续士兵格挡",
       "origin": "王国保卫战1：精良护甲；原作要点：士兵装备更好的护甲。本地名称键：UPGRADE_BARRACKSUPBETTERARMOR_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Storm",
       "card_text": "此后召集的士兵最大生命值增加2。\n在你的回合开始时，你的所有士兵获得2点格挡。",
       "upgraded_card_text": "此后召集的士兵最大生命值增加2。\n在你的回合开始时，你的所有士兵获得2点格挡。",
-      "design_rules": "保留1/0费；生命强化只作用后续召集的本人新兵，已有士兵不增加最大生命；新兵以增加后的满生命入场。每个本人回合开始对所有存活士兵给予2格挡，包含能力前已有士兵。"
+      "design_rules": "保留1/0费；生命强化只作用后续召集的本人新兵，已有士兵不增加最大生命；新兵以增加后的满生命入场。每个本人回合开始对所有存活士兵给予2格挡，包含能力前已有士兵。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_RUNE_RESONANCE",
@@ -1269,11 +1323,12 @@
       "upgraded_effect": "法师塔行动造成的伤害增加6点。",
       "design_role": "法师塔伤害强化",
       "origin": "王国保卫战1：强化魔力；原作要点：提高法师塔攻击伤害。本地名称键：UPGRADE_MAGESUPEMPOWEREDMAGIC_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Smokestack",
       "card_text": "法师塔行动造成的伤害增加6点。",
       "upgraded_card_text": "法师塔行动造成的伤害增加6点。",
-      "design_rules": "保留1/0费；覆盖法师塔I—III及所有IV分支的所有伤害行动，包括牌内命令的额外行动。不只增强基础第2技能触发。"
+      "design_rules": "保留1/0费；覆盖法师塔I—III及所有IV分支的所有伤害行动，包括牌内命令的额外行动。不只增强基础第2技能触发。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ARTILLERY_SPOTTER",
@@ -1290,10 +1345,11 @@
       "upgraded_effect": "费用降至0；炮塔首次行动后仍对所有敌人施加1虚弱。",
       "design_role": "炮击控制近似为虚弱",
       "origin": "王国保卫战1：震骇效应；原作要点：炮击有机会击晕敌人。本地名称键：UPGRADE_ENGINEERSSVUPSHOCKANDAWE_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "BulkUp",
       "card_text": "每回合炮塔首次行动后，给予所有敌人1层虚弱。",
-      "upgraded_card_text": "每回合炮塔首次行动后，给予所有敌人1层虚弱。"
+      "upgraded_card_text": "每回合炮塔首次行动后，给予所有敌人1层虚弱。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_LEGION_DISCIPLINE",
@@ -1310,10 +1366,11 @@
       "upgraded_effect": "费用降至0；士兵攻击的穿透追加伤害仍为2。",
       "design_role": "士兵武器附加魔法伤害",
       "origin": "王国保卫战3：月铸剑刃；原作要点：兵营武器附加魔法伤害。本地名称键：UPGRADE_BARRACK_EL_MOON_FORGED_BLADES_NAME；尖塔效果为回合制改编。",
-      "status": "召集独立血条/3名混编/单名承伤溢出将军/满员选退场替换由用户确认；兵种、数值及攻击退场边界为待审阅草案",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Hailstorm",
       "card_text": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视格挡。每次攻击仅触发一次。",
-      "upgraded_card_text": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视格挡。每次攻击仅触发一次。"
+      "upgraded_card_text": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视格挡。每次攻击仅触发一次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_THUNDER_STRIKE",
@@ -1333,10 +1390,11 @@
       "upgraded_effect": "对随机敌人造成11伤害，重复三次，每次重新选择目标；冷却不变。",
       "design_role": "连续闪电轰炸",
       "origin": "王国保卫战3：闪电箭打击；原作要点：闪电箭轰炸敌人。本地名称键：POWER_THUNDER_NAME；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Shatter",
       "card_text": "对随机敌人造成8点伤害三次。每次独立选择目标。",
-      "upgraded_card_text": "对随机敌人造成11点伤害三次。每次独立选择目标。"
+      "upgraded_card_text": "对随机敌人造成11点伤害三次。每次独立选择目标。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_EISKALT",
@@ -1355,10 +1413,11 @@
       "upgraded_effect": "对所有敌人造成16伤害。切换为英雄：艾斯酷特；驻场时，当你累计花费4点能量后，击晕所有敌人1回合。每次驻场仅1次。",
       "design_role": "能量累计触发的全场冰冻控制",
       "origin": "王国保卫战4：本机HERO_EISKALT_NAME为艾斯酷特；HERO_EISKALT_SKILL_ULTIMATE_1_DESCRIPTION的全场冰冻/眩晕。击晕结算参考塔二吹哨，具体原生API实现前核对。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "FlakCannon",
       "card_text": "对所有敌人造成16点伤害。\n切换为英雄：艾斯酷特。\n本次驻场中累计花费4点能量后，击晕所有敌人1回合。每次驻场仅触发一次。",
-      "upgraded_card_text": "对所有敌人造成16点伤害。\n切换为英雄：艾斯酷特。\n本次驻场中累计花费4点能量后，击晕所有敌人1回合。每次驻场仅触发一次。"
+      "upgraded_card_text": "对所有敌人造成16点伤害。\n切换为英雄：艾斯酷特。\n本次驻场中累计花费4点能量后，击晕所有敌人1回合。每次驻场仅触发一次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BONEHART",
@@ -1377,10 +1436,11 @@
       "upgraded_effect": "对所有敌人造成28伤害。切换为英雄：波恩哈特；驻场时，每当你对敌人造成直接攻击伤害，向该敌人施加2中毒。每当一个敌人死亡，对所有存活敌人造成20伤害。",
       "design_role": "直接攻击感染与敌人死亡爆炸",
       "origin": "王国保卫战2：HERO_DRACOLICH_NAME为波恩哈特；瘟疫载体/疾病新星与HERO_DRACOLICH_UNSTABLEDISEASE_DESCRIPTION_1的感染死亡爆炸改编。加毒只计将军直接攻击伤害为用户明确回复。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "AdaptiveStrike",
       "card_text": "对所有敌人造成20点伤害。\n切换为英雄：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层中毒。\n每当一个敌人死亡时，对所有敌人造成20点伤害。",
-      "upgraded_card_text": "对所有敌人造成28点伤害。\n切换为英雄：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层中毒。\n每当一个敌人死亡时，对所有敌人造成20点伤害。"
+      "upgraded_card_text": "对所有敌人造成28点伤害。\n切换为英雄：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层中毒。\n每当一个敌人死亡时，对所有敌人造成20点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_HELLFIRE_PILLAR",
@@ -1400,10 +1460,11 @@
       "upgraded_effect": "对所有敌人造成32点伤害。给予所有敌人3层虚弱和6层灼伤。",
       "design_role": "以范围伤害与虚弱改编火柱和眩晕",
       "origin": "王国保卫战5：烈焰火柱；原作要点：烈焰喷射器使地面喷出火柱，造成伤害并眩晕敌人。本地名称键：TOWER_FLAMESPITTER_4_SKILL_COLUMNS_1_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "IceLance",
       "card_text": "对所有敌人造成26点伤害。\n给予所有敌人2层虚弱和4层灼伤。",
-      "upgraded_card_text": "对所有敌人造成32点伤害。\n给予所有敌人3层虚弱和6层灼伤。"
+      "upgraded_card_text": "对所有敌人造成32点伤害。\n给予所有敌人3层虚弱和6层灼伤。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_DRAGON_BREATH",
@@ -1423,10 +1484,11 @@
       "upgraded_effect": "造成8伤害五次；冷却不变。",
       "design_role": "把持续雷云改为单体多段打击",
       "origin": "王国保卫战4：完美风暴；原作要点：乌云持续打击一个敌人。本地名称键：TOWER_DEEP_DEVILS_LEVEL4_STORM_TITLE_1；尖塔效果为回合制改编。",
-      "status": "原作技能对应改编草案；费用与数值未平衡验证",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "AllForOne",
       "card_text": "造成6点伤害五次。",
-      "upgraded_card_text": "造成8点伤害五次。"
+      "upgraded_card_text": "造成8点伤害五次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_FINISHING_FIRE",
@@ -1443,11 +1505,12 @@
       "upgraded_effect": "触发4次箭塔效果。给予所有敌人3层虚弱。",
       "design_role": "连续发动箭塔行动与全体虚弱",
       "origin": "王国保卫战5：终结一钉；原作要点：强化弩炮最后一击并眩晕目标。本地名称键：TOWER_BALLISTA_4_SKILL_FINAL_SHOT_1_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "HelixDrill",
       "card_text": "触发3次箭塔效果。\n给予所有敌人2层虚弱。",
       "upgraded_card_text": "触发4次箭塔效果。\n给予所有敌人3层虚弱。",
-      "design_rules": "移除旧22/28直接伤害，按塔行动军令整理为技能牌，保留2/2费。实际触发箭塔总计3/4次，不因攻击牌正常触发额外加一次。须已建箭塔，按当前等级/分支执行；无箭塔仍给予全体虚弱。"
+      "design_rules": "移除旧22/28直接伤害，按塔行动军令整理为技能牌，保留2/2费。实际触发箭塔总计3/4次，不因攻击牌正常触发额外加一次。须已建箭塔，按当前等级/分支执行；无箭塔仍给予全体虚弱。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_RAIN_OF_ARROWS",
@@ -1464,11 +1527,12 @@
       "upgraded_effect": "你的箭塔每有1级，造成14点伤害一次。",
       "design_role": "箭塔配合的高速箭雨",
       "origin": "王国保卫战6：狂袭箭矢；原作要点：弓箭塔高速连发箭矢，造成爆发伤害。本地名称键：TOWER_ARCHERS_4_ULT_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "MeteorStrike",
       "card_text": "你的箭塔每有1级，造成10点伤害一次。",
       "upgraded_card_text": "你的箭塔每有1级，造成14点伤害一次。",
-      "design_rules": "保留2/2费，对选中敌人按当前箭塔等级N发动N段10/14伤害，I至IV为1至4段，未建塔N=0。这是将军攻击牌本体伤害，非塔行动伤害；正常单体攻击牌监听按整张牌一次。"
+      "design_rules": "保留2/2费，对选中敌人按当前箭塔等级N发动N段10/14伤害，I至IV为1至4段，未建塔N=0。这是将军攻击牌本体伤害，非塔行动伤害；正常单体攻击牌监听按整张牌一次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_FOUR_FRONT_ASSAULT",
@@ -1485,10 +1549,11 @@
       "upgraded_effect": "对所有敌人造成8伤害，重复三次。",
       "design_role": "三轮集束范围攻击",
       "origin": "王国保卫战1：群簇极限轰炸；原作要点：大贝莎把炸弹分裂成多个小炸弹进行范围轰炸。本地名称键：TOWER_BFG_CLUSTER_NAME；尖塔效果为回合制改编。",
-      "status": "用户指定改名与2/2费用，原全体6/8伤害三次保持；运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Hyperbeam",
       "card_text": "对所有敌人造成6点伤害三次。",
-      "upgraded_card_text": "对所有敌人造成8点伤害三次。"
+      "upgraded_card_text": "对所有敌人造成8点伤害三次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_NYRU",
@@ -1507,10 +1572,11 @@
       "upgraded_effect": "即时抽牌增加至2；英雄效果不变。",
       "design_role": "冷却支援英雄",
       "origin": "KR5：Nyru；中文工作译名",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "MultiCast",
       "card_text": "获得12点格挡。\n抽1张牌。\n切换为英雄：尼鲁。\n每回合首次施放法术后，选择一张冷却中的法术，冷却减少1回合，最低为1回合。",
-      "upgraded_card_text": "获得12点格挡。\n抽2张牌。\n切换为英雄：尼鲁。\n每回合首次施放法术后，选择一张冷却中的法术，冷却减少1回合，最低为1回合。"
+      "upgraded_card_text": "获得12点格挡。\n抽2张牌。\n切换为英雄：尼鲁。\n每回合首次施放法术后，选择一张冷却中的法术，冷却减少1回合，最低为1回合。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_FOR_THE_KINGDOM",
@@ -1529,11 +1595,12 @@
       "upgraded_effect": "获得25点格挡。本回合，所有塔行动造成的伤害增加8点。",
       "design_role": "三核混合构筑的爆发军令",
       "origin": "号召主题原创梗卡；非官方台词引用",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Modded",
       "card_text": "获得20点格挡。\n本回合，所有塔行动造成的伤害增加6点。",
       "upgraded_card_text": "获得25点格挡。\n本回合，所有塔行动造成的伤害增加8点。",
-      "design_rules": "保留技能牌及消耗。沿用旧稿本回合期限；移除旧抽2及塔格挡加成，改为将军20/25格挡与塔行动伤害6/8加成。覆盖箭塔/炮塔/法师塔I—IV所有行动，不增加士兵攻击。"
+      "design_rules": "保留技能牌及消耗。沿用旧稿本回合期限；移除旧抽2及塔格挡加成，改为将军20/25格挡与塔行动伤害6/8加成。覆盖箭塔/炮塔/法师塔I—IV所有行动，不增加士兵攻击。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_WE_CAN_HOLD",
@@ -1552,10 +1619,11 @@
       "upgraded_effect": "基础格挡增加至24。",
       "design_role": "濒危守备与玩家梗",
       "origin": "用户指定名字呼应一代维兹南Boss关对白“你能走到这里很了不起！”，本地键VEZNAN_TAUNT_0001；其他效果保持。",
-      "status": "用户指定只改名，18/24格挡及半生命翻倍、2/2费和消耗保持；运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Voltaic",
       "card_text": "获得18点格挡。\n如果你的生命不高于最大生命的一半，格挡翻倍。",
-      "upgraded_card_text": "获得24点格挡。\n如果你的生命不高于最大生命的一半，格挡翻倍。"
+      "upgraded_card_text": "获得24点格挡。\n如果你的生命不高于最大生命的一半，格挡翻倍。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_EMERGENCY_MOBILIZATION",
@@ -1574,11 +1642,12 @@
       "upgraded_effect": "从抽牌堆中选择攻击、技能、能力牌各最多一张，加入手牌。",
       "design_role": "按牌型检索三种组件",
       "origin": "原创军令",
-      "status": "用户指定当前设计；正式牌表已同步，运行时尚未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "GeneticAlgorithm",
       "card_text": "从抽牌堆中选择攻击、技能、能力牌各最多一张，加入手牌。",
       "upgraded_card_text": "从抽牌堆中选择攻击、技能、能力牌各最多一张，加入手牌。",
-      "design_rules": "保留1/0费和消耗；从所属玩家抽牌堆选真实副本，攻击/技能/能力各至多一张，总计至多3张。移除英雄/塔/法术标签筛选，不复制。"
+      "design_rules": "保留1/0费和消耗；从所属玩家抽牌堆选真实副本，攻击/技能/能力各至多一张，总计至多3张。移除英雄/塔/法术标签筛选，不复制。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_TIME_DISPATCH",
@@ -1597,11 +1666,12 @@
       "upgraded_effect": "将所有冷却中的法术加入手牌。它们本回合的费用减少2，最低为0。",
       "design_role": "立刻取回全部冷却法术并提供当回合减费",
       "origin": "王国保卫战2：侏儒技术；原作要点：缩短炮塔特殊技能的重装时间。本地名称键：UPGRADE_ENGINEER_SV_GNOMISH_TINKERING_NAME；尖塔效果为回合制改编。",
-      "status": "用户已选择立即重装方案；正式设计已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Supercritical",
       "card_text": "将所有冷却中的法术加入手牌。\n它们本回合的费用减少1，最低为0。",
       "upgraded_card_text": "将所有冷却中的法术加入手牌。\n它们本回合的费用减少2，最低为0。",
-      "design_rules": "从本人冷却区取回真实法术副本并移除各自旧冷却记录，不复制或改永久牌组。只对本次取回的法术给予本回合减费1/2，最低0；其他手牌或之后自行回来的法术不享受。再施放时正常启动原本冷却，回合结束只移除此临时减费，保留原有本场战斗长期修饰；满手按原生牌堆行为实现前核对。"
+      "design_rules": "从本人冷却区取回真实法术副本并移除各自旧冷却记录，不复制或改永久牌组。只对本次取回的法术给予本回合减费1/2，最低0；其他手牌或之后自行回来的法术不享受。再施放时正常启动原本冷却，回合结束只移除此临时减费，保留原有本场战斗长期修饰；满手按原生牌堆行为实现前核对。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_REBUILD_LINE",
@@ -1620,11 +1690,12 @@
       "upgraded_effect": "失去6金币。召集3名民兵。",
       "design_role": "以少量金币迅速补齐民兵阵容",
       "origin": "用户指定6元3士兵梗卡，替换原阵地重整；具体梗出处不额外确立。",
-      "status": "用户已确认当前设计；正式牌表已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Reboot",
       "card_text": "失去6金币。\n召集3名民兵。",
       "upgraded_card_text": "失去6金币。\n召集3名民兵。",
-      "design_rules": "无消耗，移除旧防御塔词条、升级塔和格挡。用户选择金币不足仍可打出：失去min(6,当前金币)，金币不低于0，再顺序召集3名民兵；0金币也可召集。沿用三名士兵上限与满员自动替换最早者，替换不算死亡。基础与升级均0费和相同效果，未自行追加升级收益。"
+      "design_rules": "无消耗，移除旧防御塔词条、升级塔和格挡。用户选择金币不足仍可打出：失去min(6,当前金币)，金币不低于0，再顺序召集3名民兵；0金币也可召集。沿用三名士兵上限与满员自动替换最早者，替换不算死亡。基础与升级均0费和相同效果，未自行追加升级收益。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ROYAL_RESERVES",
@@ -1643,11 +1714,12 @@
       "upgraded_effect": "选择一张手牌中的法术牌，使其在本场战斗的费用变为0。",
       "design_role": "选定法术副本本场战斗持续降费",
       "origin": "王国保卫战1：玄奥研究；原作要点：降低法师塔建造成本。本地名称键：UPGRADE_MAGESUPHERMETICSTUDY_NAME；尖塔效果为回合制改编。",
-      "status": "用户已确认当前设计；正式牌表已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "SignalBoost",
       "card_text": "选择一张手牌中的法术牌，使其在本场战斗的费用变为0。",
       "upgraded_card_text": "选择一张手牌中的法术牌，使其在本场战斗的费用变为0。",
-      "design_rules": "保留1/0费和消耗。选中本人当前手牌的真实法术副本，将其本场战斗费用设为0，不仅减1；进入冷却、再回抽牌堆仍保留。不得更改永久牌组、缩短冷却或复制牌。"
+      "design_rules": "保留1/0费和消耗。选中本人当前手牌的真实法术副本，将其本场战斗费用设为0，不仅减1；进入冷却、再回抽牌堆仍保留。不得更改永久牌组、缩短冷却或复制牌。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_MUSKETEER_GARRISON",
@@ -1667,10 +1739,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "箭塔上限解锁与单体收束专精",
       "origin": "王国保卫战1：TOWER_MUSKETEERS_NAME火枪手要塞、TOWER_MUSKETEERS_SHRAPNEL_DESCRIPTION_1霰弹射击范围50—200伤害。原来的低血量狙击秒杀改编撤下，改为用户指定4伤害与3次后全体24。",
-      "status": "用户指定费用、IV上限解锁/升一级及本轮分支核心效果；额外计时/倍率/切换边界仍为建议，尚未编写IV代码；本轮已确认保留III基础、重合行动强化合并一次，不另加重复基础伤害或补兵；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "EchoForm",
       "card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成24点伤害。",
-      "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成24点伤害。"
+      "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成24点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BARBARIAN_HALL",
@@ -1691,10 +1764,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "兵营IV上限解锁与蛮族召集",
       "origin": "王国保卫战1：蛮族大殿；原作要点：蛮族承担拦截，旋风斩攻击周围敌人。本地名称键：TOWER_BARBARIANS_NAME；尖塔效果为回合制改编。",
-      "status": "用户确认费用1→0与IV解锁/升级模板；保留每回合补1蛮族的草案，兵种8/5与旋风斩特性待审阅；本轮不实现；本轮已确认保留III基础、重合行动强化合并一次，不另加重复基础伤害或补兵；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "ConsumingShadow",
       "card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：在你的回合开始时，召集1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。",
-      "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：在你的回合开始时，召集1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。"
+      "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：在你的回合开始时，召集1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BATTLEFIELD_ACADEMY",
@@ -1711,11 +1785,12 @@
       "upgraded_effect": "箭塔行动后，给予本次行动的存活目标3层流血。",
       "design_role": "箭塔持续积累流血",
       "origin": "王国保卫战3：放血射击；原作要点：弓箭有机会造成流血。本地名称键：UPGRADE_ARCHER_EL_BLOODLETTING_SHOOT_NAME；尖塔效果为回合制改编。",
-      "status": "用户已确认当前设计；正式牌表已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Coolant",
       "card_text": "箭塔行动后，给予本次行动的存活目标3层流血。",
       "upgraded_card_text": "箭塔行动后，给予本次行动的存活目标3层流血。",
-      "design_rules": "保留2/1费能力，移除每回合首次限制，每次箭塔行动均触发，包括I—III/IV及牌内额外行动。对该次行动实际作用的存活目标加3流血，同一行动同一目标最多一次；多段不重复算行动，范围行动对其实际目标分别结算；无效/死亡目标不重定向。流血层数不受伤害倍率增加，失血结算可受知识之卷倍率。"
+      "design_rules": "保留2/1费能力，移除每回合首次限制，每次箭塔行动均触发，包括I—III/IV及牌内额外行动。对该次行动实际作用的存活目标加3流血，同一行动同一目标最多一次；多段不重复算行动，范围行动对其实际目标分别结算；无效/死亡目标不重定向。流血层数不受伤害倍率增加，失血结算可受知识之卷倍率。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_KINGDOM_BANNER",
@@ -1732,11 +1807,12 @@
       "upgraded_effect": "在你的回合开始时，每名士兵使你获得4点格挡。",
       "design_role": "混编士兵提供持续阵线格挡",
       "origin": "王国保卫战3：附魔护甲；原作要点：兵营为士兵配备改良护甲。本地名称键：UPGRADE_BARRACK_EL_ENCHANTED_ARMOR_NAME；尖塔效果为回合制改编。",
-      "status": "用户已确认当前设计；正式牌表已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Defragment",
       "card_text": "在你的回合开始时，每名士兵使你获得3点格挡。",
       "upgraded_card_text": "在你的回合开始时，每名士兵使你获得4点格挡。",
-      "design_rules": "本人存活士兵数量0至3，每回合开始给将军3N/4N格挡，不给士兵自身格挡；与精良护甲不同。基础/升级均1费，满三名9/12基础格挡。"
+      "design_rules": "本人存活士兵数量0至3，每回合开始给将军3N/4N格挡，不给士兵自身格挡；与精良护甲不同。基础/升级均1费，满三名9/12基础格挡。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SPELL_COORDINATION",
@@ -1753,11 +1829,12 @@
       "upgraded_effect": "每次施放法术后，使其在本场战斗的费用减少1，最低为0。",
       "design_role": "反复施放同一法术副本获得持续减费",
       "origin": "王国保卫战6：高效补货；原作要点：侏儒商店科技缩短法术冷却。本地名称键：POWER_SOARING_SHOP_L2B_NAME；尖塔效果为回合制改编。",
-      "status": "用户已确认当前设计；正式牌表已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Spinner",
       "card_text": "每次施放法术后，使其在本场战斗的费用减少1，最低为0。",
       "upgraded_card_text": "每次施放法术后，使其在本场战斗的费用减少1，最低为0。",
-      "design_rules": "保留2/1费能力，移除旧每回合首次限制、选其他冷却牌和抽牌。每次成功施放法术后，减少刚使用的真实副本本场战斗费用1，最低0；随冷却/抽牌堆流转保留，不影响同名其他副本，不改变永久牌组。减费在本次支付之后，不退回本次已经支付的能量；本场战斗时限沿用现有费用修饰约定。"
+      "design_rules": "保留2/1费能力，移除旧每回合首次限制、选其他冷却牌和抽牌。每次成功施放法术后，减少刚使用的真实副本本场战斗费用1，最低0；随冷却/抽牌堆流转保留，不影响同名其他副本，不改变永久牌组。减费在本次支付之后，不退回本次已经支付的能量；本场战斗时限沿用现有费用修饰约定。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_UNITED_FRONT",
@@ -1774,11 +1851,12 @@
       "upgraded_effect": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。每回合仅触发一次。",
       "design_role": "四塔混合构筑的收益",
       "origin": "原创能力",
-      "status": "用户已确认当前设计；正式牌表已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "TrashToTreasure",
       "card_text": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
       "upgraded_card_text": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
-      "design_rules": "本人回合内四个不同塔系各有实际行动后触发一次，不是只建四塔就触发；自然/牌内额外塔行动都可计入，IV按所属基础塔系。炮塔为群体攻击贡献伤害算其行动，兵营实际自动/升级召集算其行动；独立士兵攻击与英雄/普通召集牌不冒充兵营行动。账户按本人/战斗/回合隔离，不因升级、切换分支或重复获得能力重置。"
+      "design_rules": "本人回合内四个不同塔系各有实际行动后触发一次，不是只建四塔就触发；自然/牌内额外塔行动都可计入，IV按所属基础塔系。炮塔为群体攻击贡献伤害算其行动，兵营实际自动/升级召集算其行动；独立士兵攻击与英雄/普通召集牌不冒充兵营行动。账户按本人/战斗/回合隔离，不因升级、切换分支或重复获得能力重置。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ROYAL_ARSENAL",
@@ -1791,15 +1869,16 @@
       "target": "自己",
       "keywords": [],
       "cooldown": null,
-      "base_effect": "你造成的伤害增加50%。",
-      "upgraded_effect": "你造成的伤害增加100%。",
+      "base_effect": "你造成的伤害增加50%。不可叠加。",
+      "upgraded_effect": "你造成的伤害增加100%。不可叠加。",
       "design_role": "扩大全部我方伤害的常驻能力",
       "origin": "王国保卫战6：知识之卷；原作要点：魔法书短暂强化周围防御塔的伤害。本地名称键：TOWER_WIZARD_4_SKILL_B_NAME；尖塔效果为回合制改编。",
-      "status": "用户已确认当前设计；正式牌表已同步，运行时未同步。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "MachineLearning",
-      "card_text": "你造成的伤害增加50%。",
-      "upgraded_card_text": "你造成的伤害增加100%。",
-      "design_rules": "保留正式原名知识之卷（用户写知识之券视为同一张牌）、稳定ID与能力牌类型。用户已选择全部我方对敌伤害：将军攻击/法术、箭塔/炮塔/法师塔I—IV各行动、兵营及其他士兵、英雄被动、我方施加的流血/灼伤/中毒/诅咒持续伤害，均按基础1.5倍/升级2倍放大。不改变状态层数或持续时间，敌人自身来源伤害、将军/士兵自身损失生命、状态/诅咒牌自伤、生命支付不放大。与固定塔附加伤害及其他伤害修正组合、取整须沿原版路径核对；不以改变DoT层数替代结算倍率，不凭触发倍率新增英雄收益。"
+      "card_text": "你造成的伤害增加50%。不可叠加。",
+      "upgraded_card_text": "你造成的伤害增加100%。不可叠加。",
+      "design_rules": "保留正式原名知识之卷（用户写知识之券视为同一张牌）、稳定ID与能力牌类型。用户已选择全部我方对敌伤害：将军攻击/法术、箭塔/炮塔/法师塔I—IV各行动、兵营及其他士兵、英雄被动、我方施加的流血/灼伤/中毒/诅咒持续伤害，均按基础1.5倍/升级2倍放大。不改变状态层数或持续时间，敌人自身来源伤害、将军/士兵自身损失生命、状态/诅咒牌自伤、生命支付不放大。与固定塔附加伤害及其他伤害修正组合、取整须沿原版路径核对；不以改变DoT层数替代结算倍率，不凭触发倍率新增英雄收益。 知识之卷Power不可叠加；重复打出不累加倍率，同名能力只保留一份。 本轮实现采用较强倍率覆盖：基础与升级同时打出时只保留100%，不降回50%。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_JOINT_CONSTRUCTION",
@@ -1818,10 +1897,11 @@
       "upgraded_effect": "双方格挡各增加至9。",
       "design_role": "多人建设支援",
       "origin": "原创多人专属",
-      "status": "初版设计建议；未平衡验证",
+      "status": "本轮明确排除，运行时保留占位与正式设计描述。",
       "reference_slot": "Hibernate",
       "card_text": "选择你的一个塔系，建造或升级其防御塔。\n你和一名队友各获得6点格挡。",
-      "upgraded_card_text": "选择你的一个塔系，建造或升级其防御塔。\n你和一名队友各获得9点格挡。"
+      "upgraded_card_text": "选择你的一个塔系，建造或升级其防御塔。\n你和一名队友各获得9点格挡。",
+      "runtime_implemented": false
     },
     {
       "id": "GENERAL_SHARED_SUPPLIES",
@@ -1838,10 +1918,11 @@
       "upgraded_effect": "双方各抽2张牌。",
       "design_role": "多人轮转支援",
       "origin": "原创多人专属",
-      "status": "初版设计建议；未平衡验证",
+      "status": "本轮明确排除，运行时保留占位与正式设计描述。",
       "reference_slot": "Ignition",
       "card_text": "你和一名队友各抽1张牌。",
-      "upgraded_card_text": "你和一名队友各抽2张牌。"
+      "upgraded_card_text": "你和一名队友各抽2张牌。",
+      "runtime_implemented": false
     },
     {
       "id": "GENERAL_COVER_ROTATION",
@@ -1858,10 +1939,11 @@
       "upgraded_effect": "基础格挡各增加至12。",
       "design_role": "多人守备支援",
       "origin": "原创多人专属",
-      "status": "初版设计建议；未平衡验证",
+      "status": "本轮明确排除，运行时保留占位与正式设计描述。",
       "reference_slot": "EnergySurge",
       "card_text": "你和一名队友各获得8点格挡。\n如果你有驻场英雄，双方额外获得2点格挡。",
-      "upgraded_card_text": "你和一名队友各获得12点格挡。\n如果你有驻场英雄，双方额外获得2点格挡。"
+      "upgraded_card_text": "你和一名队友各获得12点格挡。\n如果你有驻场英雄，双方额外获得2点格挡。",
+      "runtime_implemented": false
     },
     {
       "id": "GENERAL_BATTLEFIELD_COOPERATION",
@@ -1880,10 +1962,11 @@
       "upgraded_effect": "费用降至1。",
       "design_role": "多人爆发准备",
       "origin": "原创多人专属",
-      "status": "初版设计建议；未平衡验证",
+      "status": "本轮明确排除，运行时保留占位与正式设计描述。",
       "reference_slot": "ImitationLearning",
       "card_text": "所有玩家抽1张牌并获得1点能量。",
-      "upgraded_card_text": "所有玩家抽1张牌并获得1点能量。"
+      "upgraded_card_text": "所有玩家抽1张牌并获得1点能量。",
+      "runtime_implemented": false
     },
     {
       "id": "GENERAL_ALLIANCE_OATH",
@@ -1900,10 +1983,11 @@
       "upgraded_effect": "费用降至1。",
       "design_role": "多人英雄守备能力",
       "origin": "原创多人专属",
-      "status": "初版设计建议；未平衡验证",
+      "status": "本轮明确排除，运行时保留占位与正式设计描述。",
       "reference_slot": "OneForAll",
       "card_text": "每回合首次打出英雄牌后，所有玩家获得5点格挡。",
-      "upgraded_card_text": "每回合首次打出英雄牌后，所有玩家获得5点格挡。"
+      "upgraded_card_text": "每回合首次打出英雄牌后，所有玩家获得5点格挡。",
+      "runtime_implemented": false
     },
     {
       "id": "GENERAL_KINGDOM_ATLAS",
@@ -1923,10 +2007,11 @@
       "upgraded_effect": "抽牌增加至2。",
       "design_role": "远古奖励的建设捷径",
       "origin": "原创远古专属；获得入口尚未设计",
-      "status": "初版设计建议；未平衡验证",
+      "status": "本轮明确排除，运行时保留占位与正式设计描述。",
       "reference_slot": "Quadcast",
       "card_text": "选择一个塔系，将空塔位或I/II级塔建为III级。\n抽1张牌。",
-      "upgraded_card_text": "选择一个塔系，将空塔位或I/II级塔建为III级。\n抽2张牌。"
+      "upgraded_card_text": "选择一个塔系，将空塔位或I/II级塔建为III级。\n抽2张牌。",
+      "runtime_implemented": false
     },
     {
       "id": "GENERAL_GENERAL_EPIC",
@@ -1943,10 +2028,11 @@
       "upgraded_effect": "费用降至1。",
       "design_role": "远古奖励的持续指挥能力",
       "origin": "原创远古专属；获得入口尚未设计",
-      "status": "初版设计建议；未平衡验证",
+      "status": "本轮明确排除，运行时保留占位与正式设计描述。",
       "reference_slot": "BiasedCognition",
       "card_text": "在你的回合开始时，随机一座I或II级防御塔升级1级。\n每回合首次打出英雄牌后，选择一张冷却中的法术，冷却减少1回合，最低为1回合。",
-      "upgraded_card_text": "在你的回合开始时，随机一座I或II级防御塔升级1级。\n每回合首次打出英雄牌后，选择一张冷却中的法术，冷却减少1回合，最低为1回合。"
+      "upgraded_card_text": "在你的回合开始时，随机一座I或II级防御塔升级1级。\n每回合首次打出英雄牌后，选择一张冷却中的法术，冷却减少1回合，最低为1回合。",
+      "runtime_implemented": false
     },
     {
       "id": "GENERAL_VEZNAN",
@@ -1965,10 +2051,11 @@
       "upgraded_effect": "对所有敌人造成24伤害，无视格挡。切换为英雄：维兹南；驻场时，每回合首次施放法术后，使当前生命最低的敌人失去15生命；若该效果击败敌人，获得1能量。",
       "design_role": "范围穿透与灵魂燃烧斩杀",
       "origin": "王国保卫战3：HERO_ELVES_VEZNAN_SOULBURN_DESCRIPTION_1的生命阈值解体、ARCANENOVA范围魔法；本稿结合奥术新星式群体攻击与灵魂燃烧，15失血及返能为Mod改编，不召唤恶魔。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "ExtraHero_Veznan",
       "card_text": "对所有敌人造成20点伤害，无视格挡。\n切换为英雄：维兹南。\n每回合首次施放法术后，使生命最低的敌人失去15点生命。若击杀，获得1点能量。",
-      "upgraded_card_text": "对所有敌人造成24点伤害，无视格挡。\n切换为英雄：维兹南。\n每回合首次施放法术后，使生命最低的敌人失去15点生命。若击杀，获得1点能量。"
+      "upgraded_card_text": "对所有敌人造成24点伤害，无视格挡。\n切换为英雄：维兹南。\n每回合首次施放法术后，使生命最低的敌人失去15点生命。若击杀，获得1点能量。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_DIANYUN",
@@ -1987,10 +2074,11 @@
       "upgraded_effect": "获得9格挡，为所有士兵恢复6生命。切换为英雄：电云；驻场时，每回合首次对敌人造成直接攻击伤害，获得7金币。",
       "design_role": "神圣雨露支援与孔明灯收益",
       "origin": "王国保卫战4：HERO_DIANYUN_SKILL_DIVINE_RAIN_1_DESCRIPTION为友军治疗；HERO_DIANYUN_SKILL_PASSIVE_1_DESCRIPTION为死亡产生黄金的孔明灯。士兵治疗为Mod草稿；每回合首次伤害7金币为用户指定改编，已不同于原作死亡触发。",
-      "status": "用户最新确认每回合首次将军直接攻击伤害获得7金币；0.7.5同步实现，待游戏复测。即时格挡/士兵治疗与伤害来源限制不变。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Chaos",
       "card_text": "获得6点格挡。\n所有士兵恢复4点生命。\n切换为英雄：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得7金币。",
-      "upgraded_card_text": "获得9点格挡。\n所有士兵恢复6点生命。\n切换为英雄：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得7金币。"
+      "upgraded_card_text": "获得9点格挡。\n所有士兵恢复6点生命。\n切换为英雄：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得7金币。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_TEN_SHI",
@@ -2009,10 +2097,11 @@
       "upgraded_effect": "对所有敌人造成10伤害，施加5灼伤。切换为英雄：天十；驻场时，每回合打出第二张攻击牌后，获得1力量。",
       "design_role": "火焰冲刺范围灼伤与连续进攻成长",
       "origin": "王国保卫战1：HERO_10YR_NAME确认天十；HERO_10YR_SPECIAL列钢铁时间与火焰冲刺。本轮采用火焰冲刺式全体伤害/灼伤与连续攻击转力量的用户设计，不冒称原作数值或无敌已实装。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "ExtraHero_TenShi",
       "card_text": "对所有敌人造成8点伤害。\n给予所有敌人4层灼伤。\n切换为英雄：天十。\n每回合打出第2张攻击牌后，获得1点力量。",
-      "upgraded_card_text": "对所有敌人造成10点伤害。\n给予所有敌人5层灼伤。\n切换为英雄：天十。\n每回合打出第2张攻击牌后，获得1点力量。"
+      "upgraded_card_text": "对所有敌人造成10点伤害。\n给予所有敌人5层灼伤。\n切换为英雄：天十。\n每回合打出第2张攻击牌后，获得1点力量。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_WILBUR",
@@ -2031,10 +2120,11 @@
       "upgraded_effect": "造成5伤害四次。切换为英雄：威尔伯；驻场时，在你的回合结束时，对随机敌人造成3伤害四次。",
       "design_role": "多段火力与无人机持续扫射",
       "origin": "王国保卫战3：HERO_ELVES_GYRO_MISSILE_DESCRIPTION_1的M.A.D.导弹主题；HERO_ELVES_GYRO_DRONES_DESCRIPTION_1的四架PewPew无人机。用户改为即时四段攻击；被动每次分别随机选敌，不创建承伤实体、不占士兵名额。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Sunder",
       "card_text": "造成4点伤害四次。\n切换为英雄：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害四次。",
-      "upgraded_card_text": "造成5点伤害四次。\n切换为英雄：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害四次。"
+      "upgraded_card_text": "造成5点伤害四次。\n切换为英雄：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害四次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ASHBITE",
@@ -2053,10 +2143,11 @@
       "upgraded_effect": "对所有敌人造成16伤害，施加4灼伤。切换为英雄：阿什比特；驻场时，每回合首次打出攻击牌后，对所有敌人施加2灼伤。",
       "design_role": "火焰吐息、灼伤叠层与刷新",
       "origin": "王国保卫战2：HERO_DRAGON_BLAZINGBREATH_DESCRIPTION_1、REIGNOFFIRE_DESCRIPTION_1为范围火焰与点燃；王国保卫战6：HERO_ASHBITE_SKILL_A_1_DESCRIPTION及TALENT_1_DESCRIPTION为火焰吐息和普攻燃烧。沿用Mod两次敌方回合开始灼伤，不照搬原作持续秒数。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "ExtraHero_Ashbite",
       "card_text": "对所有敌人造成12点伤害。\n给予所有敌人3层灼伤。\n切换为英雄：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人2层灼伤。",
-      "upgraded_card_text": "对所有敌人造成16点伤害。\n给予所有敌人4层灼伤。\n切换为英雄：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人2层灼伤。"
+      "upgraded_card_text": "对所有敌人造成16点伤害。\n给予所有敌人4层灼伤。\n切换为英雄：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人2层灼伤。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_NIVUS",
@@ -2075,10 +2166,11 @@
       "upgraded_effect": "抽3张牌。切换为英雄：纽维斯；驻场时，你的法术牌每段伤害增加4点。",
       "design_role": "奥术集中强化法术、多段法术收益",
       "origin": "王国保卫战2：HERO_WIZARD_ARCANEFOCUS_DESCRIPTION_1的基础攻击强化，MAGICMISSILE_DESCRIPTION_1的多枚魔法飞弹。强化所有法术牌伤害是Mod改编，不增加灼伤/流血/中毒失血。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "ExtraHero_Nivus",
       "card_text": "抽2张牌。\n切换为英雄：纽维斯。\n你的法术牌每段直接伤害增加4点。",
-      "upgraded_card_text": "抽3张牌。\n切换为英雄：纽维斯。\n你的法术牌每段直接伤害增加4点。"
+      "upgraded_card_text": "抽3张牌。\n切换为英雄：纽维斯。\n你的法术牌每段直接伤害增加4点。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_DENAS",
@@ -2098,10 +2190,11 @@
       "upgraded_effect": "获得16格挡，召集1名骑士。切换为英雄：迪纳斯；驻场时，每回合首次召集士兵时，使该士兵最大生命与当前生命增加4，攻击增加2。",
       "design_role": "皇家号令与精锐护卫",
       "origin": "王国保卫战1：HERO_DENAS_SPECIAL的皇家号令；王国保卫战3：HERO_ELVES_DENAS_DEFENDER_DESCRIPTION_1召唤骑士护卫。跨国王/王子形象合成同一英雄牌，复用既有骑士；入场强化持续到该士兵退场/死亡为草稿。",
-      "status": "0.6.1即时效果与英雄Power本地验证通过，头像经用户复测并保存版本；完整机制/多人/平衡未验收，补充结算边界见总览",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Rainbow",
       "card_text": "获得12点格挡。\n召集1名骑士。\n切换为英雄：迪纳斯。\n每回合首次召集的士兵最大生命与当前生命增加4点，攻击伤害增加2点。",
-      "upgraded_card_text": "获得16点格挡。\n召集1名骑士。\n切换为英雄：迪纳斯。\n每回合首次召集的士兵最大生命与当前生命增加4点，攻击伤害增加2点。"
+      "upgraded_card_text": "获得16点格挡。\n召集1名骑士。\n切换为英雄：迪纳斯。\n每回合首次召集的士兵最大生命与当前生命增加4点，攻击伤害增加2点。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BLADE_SINGERS_HALL",
@@ -2122,10 +2215,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "双段攻击精锐，生命与基础骑士同档",
       "origin": "王国保卫战3：TOWER_BARRACKS_BLADE_NAME咏剑士殿堂；TOWER_BLADE_BLADE_DANCE_DESCRIPTION_1剑刃乱舞最多斩击2次、25—35伤害。Mod10生命/3×2自然攻击为下调草稿；完美闪避/利刃大师仅保留为原作参考，本稿不额外叠加减伤或攻速。",
-      "status": "用户确认咏剑士仅代挡敌人攻击、整次承受、溢出不伤将军；沿用最早召集存活士兵先承伤。兵营强化合并一次，改召分支士兵，保留自动补兵、实际升级立即召集与等待进度，不另补骑士。10生命/3×2及补兵2回合仍为当前草稿，费用/IV模板已确认，本轮已实现；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "TowerExpansion:BladeSingers",
       "card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。",
-      "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。"
+      "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BATTLE_MECHA_T200",
@@ -2145,10 +2239,11 @@
       "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
       "design_role": "每回合一次双导弹支援",
       "origin": "王国保卫战2：TOWER_MECH_NAME；TOWER_MECH_MISSILE_DESCRIPTION_1齐发2枚必中的大黄蜂导弹、各20—80伤害。Mod每本人回合首次群体牌触发2枚10伤害导弹为用户本轮指定数值；撤下此前废油全体虚弱叠加提案。",
-      "status": "用户确认导弹每枚10伤害，保留III炮塔群体穿透/每段+9；每本人回合首次群体牌触发两枚随机导弹沿用当前设计。费用2→1与IV模板已确认；稀有度等扩展边界仍待审阅，本轮已实现；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "TowerExpansion:MechaT200",
       "card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成10点伤害2次。",
-      "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成10点伤害2次。"
+      "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成10点伤害2次。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_DWAARP",
@@ -2168,10 +2263,11 @@
       "upgraded_effect": "费用降至1；上限解锁、一级升级与IV效果不变。",
       "design_role": "以每回合一次熔炉爆裂提供群体灼伤",
       "origin": "王国保卫战2：TOWER_DWAARP_NAME自动钻地武器平台；TOWER_DWAARP_BLAST_NAME熔炉爆裂、BLAST_DESCRIPTION_1灼烧近距离敌人、5秒100伤害。Mod即时4伤害、2灼伤、每本人回合首次群体牌触发为下调草稿；重点采用熔炉爆裂，不加入岩芯钻。",
-      "status": "用户反馈新增塔整体过于慷慨；本稿下调数值、限制额外行动频率并减少叠加特性。费用/IV模板已确认，新效果、兵种和稀有度仍为助手草稿，待审阅，本轮已实现；本轮已确认保留III基础、重合行动强化合并一次，不另加重复基础伤害或补兵；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "CreativeAi",
       "card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成4点伤害并给予2层灼伤。",
-      "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成4点伤害并给予2层灼伤。"
+      "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成4点伤害并给予2层灼伤。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_BLAZING_GEM",
@@ -2191,10 +2287,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "有限充能射线与小额击杀收益",
       "origin": "王国保卫战4：TOWER_DARK_ARMY_BLAZING_WATCHER_MENU_TITLE炙热宝石；MENU_DESCRIPTION为持续锁定提高射线威力，LIMIT_REMOVAL_DESCRIPTION_1扩增宝石增加充能，INNER_VOLATILITY_DESCRIPTION_1射线击杀自爆32—38伤害。Mod射线8/14/20/26为用户本轮指定数值，击杀自爆6沿用当前草稿，不照搬原作伤害。",
-      "status": "用户确认射线8/14/20/26；连续命中同一目标每次+6、最高26，换目标归8。保留III法师基础并强化合并一次、减1敏捷；击杀自爆6与稀有度等沿用当前草稿。费用1→0与IV模板已确认，本轮已实现；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "Buffer",
       "card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。",
-      "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。"
+      "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_SPECTERS_MAUSOLEUM",
@@ -2215,10 +2312,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "保留单次射击，以低频守墓士兵补充防线",
       "origin": "王国保卫战4：TOWER_FALLEN_ONES_SPIRITS_MENU_TITLE死灵墓；GARGOYLES_DESCRIPTION_1召唤守墓石像鬼协同作战。Mod单次8穿透、每2次行动召集10生命/2攻击实体为下调草稿；撤下双段8伤害与通灵储存扩展，不增加附体效果。",
-      "status": "用户确认累计触发2次后召集，保留III法师基础并强化合并一次：单次8穿透、减1敏捷，不叠额外7伤害或重复减敏捷。10生命/2攻击石像鬼及8伤害仍为当前数值草稿；费用/IV模板已确认，本轮已实现；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "TowerExpansion:Mausoleum",
       "card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n每触发2次，召集1名守墓石像鬼。",
-      "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n每触发2次，召集1名守墓石像鬼。"
+      "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n每触发2次，召集1名守墓石像鬼。",
+      "runtime_implemented": true
     },
     {
       "id": "GENERAL_ARCANE_ARCHERS",
@@ -2238,10 +2336,11 @@
       "upgraded_effect": "费用降至0；上限解锁、一级升级与IV效果不变。",
       "design_role": "穿透魔法箭与低额爆裂箭矢",
       "origin": "王国保卫战3：TOWER_ARCANE_NAME奥术弓手塔、TOWER_ARCANE_BURST_DESCRIPTION_1爆裂箭矢造成80魔法范围伤害。Mod4穿透箭矢/每2次全体8穿透并随机施加1虚弱为用户最新强化；睡眠箭矢和削弱魔法抗性只保留为原作参考，本稿不同时叠加击晕及减敏捷。",
-      "status": "用户反馈新增塔整体过于慷慨；本稿下调数值、限制额外行动频率并减少叠加特性。费用/IV模板已确认，新效果、兵种和稀有度仍为助手草稿，待审阅，本轮已实现；本轮已确认保留III基础、重合行动强化合并一次，不另加重复基础伤害或补兵；用户授权采用当前稿编码，152项IV专项与牌面检查通过，游戏复测/组合平衡待完成。；用户最新明确：爆裂每2次箭塔行动触发，并向随机存活可命中敌人施加1虚弱；0.7.1修订，本地专项和描述检查通过，待用户复测。；0.7.2牌面与Buff精简，补独立机制悬停，具体判定留设计说明。",
+      "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "TowerExpansion:ArcaneArchers",
       "card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视格挡。\n每触发2次，对所有敌人造成8点伤害，无视格挡，并对随机敌人给予1层虚弱。",
-      "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视格挡。\n每触发2次，对所有敌人造成8点伤害，无视格挡，并对随机敌人给予1层虚弱。"
+      "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视格挡。\n每触发2次，对所有敌人造成8点伤害，无视格挡，并对随机敌人给予1层虚弱。",
+      "runtime_implemented": true
     }
   ],
   "design_document": "../将军角色设计总览.md",
@@ -2416,7 +2515,7 @@
       "included": "常规触发、卡牌命令额外行动、IV普通与分支伤害；炮塔对群体攻击的额外伤害贡献也纳入，每段增加一次该塔贡献，不重复增加整张牌本体伤害。",
       "excluded": "兵营士兵攻击不是这三种塔行动；英雄与普通卡牌本体伤害不自动获得塔行动加成。",
       "mage_only": "强化魔力只影响法师塔I—IV的全部行动。",
-      "runtime_status": "范围说明已同步设计，运行时待后续编码核对。"
+      "runtime_status": "0.8.0实现通用与法师专属塔行动增伤，炮塔只增加贡献一次；本地回归通过，待游戏复测。"
     }
   },
   "retired_cards": [
@@ -2551,14 +2650,14 @@
       }
     },
     "distribution_status": "88常规/99完整及稀有度保持；双英雄模式技能转能力、终结一钉直接伤害移除后整理为技能。当前常规30攻击/34技能/24能力，完整31攻击/42技能/26能力；原版统计不改。",
-    "runtime_status": "0.7.5运行时99牌/34实装/65占位仍保持；本轮仅设计同步，未构建或部署，最近验收v0.7.3。"
+    "runtime_status": "0.8.0全部92张基础/单人常规牌接入效果，5多人与2先古牌保留占位；Release与本地执行检查通过，等待游戏复测，最近验收v0.7.3。"
   },
   "hero_design_rules": {
     "alric": "用户确认每回合一次，技能和攻击顺序不限",
     "bonehart_poison": "用户确认仅将军直接攻击伤害触发2中毒；每段/每敌人实际受伤的计法建议待审阅",
     "bonehart_explosion": "用户指定任何敌人死亡后20范围伤害；死亡爆炸可连锁、每死亡实体只处理一次为待审阅边界",
     "eiskalt": "用户指定每次驻场仅一次，花费4能量后全体击晕1回合；累计跨回合、仅计驻场后的实际出牌支付、同名重打不重置为待审阅建议",
-    "runtime_implementation": "0.6.1全部17英雄、95张卡牌；223机制/58头像与路由检查通过，英雄头像显示经用户复测并清理保存Git版本；完整机制/多人未验收；0.6.0头像未通过已清理",
+    "runtime_implementation": "0.8.0保留17英雄并支持双驻场；旧223英雄检查通过，新增双英雄交互检查通过；最近头像游戏验收仍0.6.1。",
     "ten_shi": "用户确认每回合第二张攻击牌后获得1力量，每回合仅一次；第4/6张不重复触发",
     "dianyun": "用户确认仅将军直接攻击伤害触发每回合一次7金币；塔/士兵/英雄被动/流血/灼伤/中毒不触发，实际正攻击伤害建议作为成功伤害口径",
     "self_damage_exclusion": "用户明确：灼伤、腐朽等状态/诅咒导致将军自身受伤，不触发英雄伤害收益或盾反；伤害收益须将军攻击牌实际伤及敌人",
@@ -2569,7 +2668,7 @@
       "distinct_heroes_only": true,
       "replacement_order": "已有两个不同英雄时，优先替换最早获得的英雄Buff。",
       "same_hero_replay": "只结算即时效果，不复制同名Power或刷新驻场先后顺序，沿用原有限次规则。",
-      "runtime_status": "仅设计已变更，现有运行时仍只支持一名英雄。"
+      "runtime_status": "0.8.0双英雄容量、同名不刷新与按获得顺序替换已实现，本地检查通过。"
     }
   },
   "iv_tower_design_rules": {
@@ -2830,7 +2929,8 @@
       "scope": "用户确认全部本人来源的对敌伤害，包含士兵/塔/英雄被动与持续伤害。",
       "self_damage_excluded": true,
       "status_layers_unchanged": true,
-      "runtime_status": "仅设计已同步，原版失血/独立塔伤害路径须在实现时单独核对。"
+      "runtime_status": "0.8.0不可叠加，保留较强倍率；本人/士兵/塔/英雄被动与我方对敌持续伤害已接入，自伤排除，本地检查通过。",
+      "stackable": false
     },
     "efficient_restock": "对刚施放的真实法术副本给予本场战斗-1费用，最低0，随冷却流转保留；不退款、不改变永久牌组。"
   }

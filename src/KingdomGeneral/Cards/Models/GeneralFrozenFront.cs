@@ -1,7 +1,7 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
+// Effect execution and dynamic values are shared by GeneralActionCard.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralFrozenFront : GeneralCard
+public sealed class GeneralFrozenFront : GeneralActionCard
 {
     public GeneralFrozenFront() : base("GENERAL_FROZEN_FRONT") { }
 }
