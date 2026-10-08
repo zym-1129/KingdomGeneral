@@ -15,7 +15,7 @@ namespace KingdomGeneral.Relics;
 public sealed class GeneralAncientHammer() : GeneralRelic("GENERAL_RELIC_TEAR_OF_ELYNIE", "vajra")
 {
     private int _attacks;
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Uncommon;
     public override bool ShowCounter => InCombat && CombatManager.Instance.IsInProgress;
     public override int DisplayAmount => _attacks;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WeakPower>()];

@@ -10,7 +10,7 @@ namespace KingdomGeneral.Relics;
 public sealed class GeneralAnurianCrystal() : GeneralRelic("GENERAL_RELIC_ANURIAN_CRYSTAL", "frozen_egg")
 {
     private bool _usedThisTurn;
-    public override RelicRarity Rarity => RelicRarity.Rare;
+    public override RelicRarity Rarity => RelicRarity.Common;
     public override bool ShowCounter => InCombat && CombatManager.Instance.IsInProgress;
     public override int DisplayAmount => _usedThisTurn ? 1 : 0;
     private void SetUsed(bool used)

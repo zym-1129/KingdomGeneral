@@ -13,7 +13,7 @@ namespace KingdomGeneral.Relics;
 public sealed class GeneralSunGem() : GeneralRelic("GENERAL_RELIC_SUN_GEM", "oddly_smooth_stone")
 {
     private bool _usedThisTurn;
-    public override RelicRarity Rarity => RelicRarity.Uncommon;
+    public override RelicRarity Rarity => RelicRarity.Shop;
     public override bool ShowCounter => InCombat && CombatManager.Instance.IsInProgress;
     public override int DisplayAmount => _usedThisTurn ? 1 : 0;
     private void SetUsed(bool used)
