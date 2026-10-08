@@ -52,6 +52,49 @@ internal static class SoloCardCombatChecks
         }
         async Task Troops(int count = 2)
         { for (var i = 0; i < count; i++) await GeneralSoldierCmd.Summon(context, player, 1); }
+        async Task Activate(GeneralTowerBranch branch)
+        {
+            for (var i = 0; i < 3; i++) await GeneralTowerCmd.Build(context, player, branch.Kind(), null);
+            await GeneralTowerCmd.SelectBranch(context, player, branch, null);
+        }
+        foreach (var upgraded in new[] { false, true })
+        foreach (var branch in new[] { GeneralTowerBranch.Rangers, GeneralTowerBranch.Musketeers, GeneralTowerBranch.ArcaneArchers })
+        foreach (var volley in new[] { false, true })
+        {
+            Reset(); await Activate(branch);
+            CardModel card = volley ? New<GeneralArrowVolley>(upgraded) : New<GeneralFinishingFire>(upgraded);
+            var actions = volley ? upgraded ? 3 : 2 : upgraded ? 4 : 3;
+            await Cast(card, enemy);
+            var burst = branch == GeneralTowerBranch.Musketeers ? actions / 3 * 24
+                : branch == GeneralTowerBranch.ArcaneArchers ? actions / 2 * 8 : 0;
+            Check(enemy.CurrentHp == 10000 - actions * 4 - burst - (volley ? 2 : 0),
+                $"Tower command executes one base action per count and advances periodic bursts: {branch}, volley={volley}, upgraded={upgraded}");
+            Check(enemy.GetPowerAmount<PoisonPower>() == (branch == GeneralTowerBranch.Rangers ? actions : 0)
+                && enemy.GetPowerAmount<StrengthPower>() == 0,
+                "Ranger commanded attacks each add one poison without advancing turn-based Strength reduction");
+            if (branch == GeneralTowerBranch.ArcaneArchers)
+                Check(enemy.GetPowerAmount<WeakPower>() == actions / 2 + (volley ? 0 : upgraded ? 3 : 2),
+                    "Arcane bursts add one Weak each, plus Finishing fire's separate card debuff");
+        }
+        foreach (var upgraded in new[] { false, true })
+        {
+            Reset(); await Activate(GeneralTowerBranch.Sorcerer);
+            await Cast(New<GeneralAirFirst>(upgraded), enemy);
+            Check(enemy.CurrentHp == 10000 - (upgraded ? 6 : 4) - 8 && enemy.GetPowerAmount<DexterityPower>() == -1
+                && enemy.GetPowerAmount<GeneralCursePower>() == 1,
+                "Mage command executes strengthened base attack and attached Sorcerer debuffs once");
+            Reset(); await Activate(GeneralTowerBranch.Mausoleum);
+            await Cast(New<GeneralAirFirst>(upgraded), enemy);
+            Check(GeneralSoldierCmd.Active(player).Count == 0, "First Mausoleum commanded action does not recruit early");
+            await Cast(New<GeneralAirFirst>(upgraded), enemy);
+            Check(GeneralSoldierCmd.Active(player).Count == 1 && enemy.GetPowerAmount<DexterityPower>() == -2
+                && enemy.CurrentHp == 10000 - 2 * ((upgraded ? 6 : 4) + 8),
+                "Two commanded base mage attacks advance Mausoleum recruitment exactly once");
+            Reset(); await Activate(GeneralTowerBranch.BlazingGem);
+            await Cast(New<GeneralAirFirst>(upgraded), enemy); await Cast(New<GeneralAirFirst>(upgraded), enemy);
+            Check(enemy.CurrentHp == 10000 - 2 * (upgraded ? 6 : 4) - 8 - 14 && enemy.GetPowerAmount<DexterityPower>() == -2,
+                "Commanded Gem rays use current base attack and advance same-target charge normally");
+        }
         Check(New<GeneralBuildArchers>().Type == CardType.Attack && New<GeneralBuildArchers>().TargetType == TargetType.RandomEnemy,
             "Archer construction is a random-target attack");
         Check(New<GeneralBuildArtillery>().Type == CardType.Attack && New<GeneralBuildArtillery>().TargetType == TargetType.AllEnemies,
