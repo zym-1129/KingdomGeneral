@@ -38,12 +38,14 @@ public sealed class GeneralBurnPower : CustomPowerModel
         return Task.CompletedTask;
     }
 
-    public override async Task BeforeSideTurnStart(PlayerChoiceContext context,
+    // Like native Poison, tick after per-creature turn initialization. Killing a
+    // participant in BeforeSideTurnStart leaves a detached corpse in that snapshot.
+    public override async Task AfterSideTurnStart(
         CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if (side != CombatSide.Enemy || Owner.Side != side || !participants.Contains(Owner)
             || !Owner.IsAlive || Owner.CombatState != combatState || Amount <= 0 || RemainingTurns <= 0) return;
-        await CreatureCmd.Damage(context, Owner, Amount,
+        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner, Amount,
             ValueProp.Unblockable | ValueProp.Unpowered, Applier, null, null);
         if (!Owner.IsAlive || Owner.GetPower<GeneralBurnPower>() != this) return;
         DynamicVars["Duration"].BaseValue -= 1m;

@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.11.1已加强魔眼及两类护卫：魔眼16单次/8×2、召唤时2虚弱；仆从6、触手9。生命160/18/18、行动周期及奖励保持。Release零警告零错误，133事件/敌人项与既有回归、53资源路径/正文检查通过。已临时部署指定mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；game-events-balance-before/after.json的6本体/8其他Mod哈希及集合一致。最近验收v0.11.0，新增数值待用户复测；退出后Remove及events-balance-baseline.py cleanup。
+本轮状态：0.11.2已修复灼伤/四级法师诅咒回合开始致死中断：改用原版中毒的AfterSideTurnStart，仍在敌人行动前结算。旧DLL同栈复现失败，新DLL通过22项原生初始化/致死后行动/流血末尾跨回合检查，40冷却灼伤、16流血与既有回归通过；Release零警告零错误，53资源路径/正文检查通过。流血代码/回合末时点保持。已临时部署指定mods/KingdomGeneral两文件，receipt=installed-awaiting-user-test；game-burn-turn-before/after.json的6本体/8其他Mod哈希及集合一致。最近验收v0.11.0，0.11.1未验收且已清理；0.11.2待用户复测，退出后Remove及burn-turn-baseline.py cleanup。
 
 更新日期：2026-10-08（Asia/Shanghai）
 文档状态：0.6.1用户反馈“没有问题，可以保存版本了”，阿斯拉/电云/尼鲁头像及血条下英雄Buff头像通过用户复测。进程检查确认游戏已退出，临时DLL/清单及空目录已删除，receipt=removed；game-hero-icons-before.json的6本体/8其他Mod文件SHA-256及完整集合一致。最近验收版本保存为本地Git v0.6.1；95种卡牌、22种实际效果、73种占位。验收依据为用户反馈，不扩大为完整玩法、全部英雄交互或多人验收。
@@ -17,7 +17,7 @@
 
 最新专属对话：0.8.2将总览现有21段57句接入，覆盖8位先古之民及建筑师；用户指定瓦库/达弗/坦克斯原话保持。418项实际程序集检查通过，角色ID/重复键/继续按钮/原版胜利回调及语言重载已验证。全局首遇仍优先，不自动补播索引0；不加入配音或改变礼物。用户确认正常通关；不扩大为全部先古候选或多人验收。
 
-最新专属事件：0.11.1已加强魔眼及两类护卫：魔眼16单次/8×2、召唤时2虚弱；仆从6、触手9。生命160/18/18、行动周期及奖励保持。Release零警告零错误，133事件/敌人项与既有回归、53资源路径/正文检查通过。已临时部署指定mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；game-events-balance-before/after.json的6本体/8其他Mod哈希及集合一致。最近验收v0.11.0，新增数值待用户复测；退出后Remove及events-balance-baseline.py cleanup。
+最新专属事件：0.11.2已修复灼伤/四级法师诅咒回合开始致死中断：改用原版中毒的AfterSideTurnStart，仍在敌人行动前结算。旧DLL同栈复现失败，新DLL通过22项原生初始化/致死后行动/流血末尾跨回合检查，40冷却灼伤、16流血与既有回归通过；Release零警告零错误，53资源路径/正文检查通过。流血代码/回合末时点保持。已临时部署指定mods/KingdomGeneral两文件，receipt=installed-awaiting-user-test；game-burn-turn-before/after.json的6本体/8其他Mod哈希及集合一致。最近验收v0.11.0，0.11.1未验收且已清理；0.11.2待用户复测，退出后Remove及burn-turn-baseline.py cleanup。
 
 最新兵种数值：用户选定均衡型，未强化的民兵6生命/2攻击、步兵8/3、骑士10/4已确认。圣骑士每个本人回合开始恢复自身4生命已确认。特殊兵种推荐圣骑士12/3、蛮族8/5、沙漠勇士6/3、黑暗骑士12/6，特殊生命/攻击、其余特性及补充结算边界仍待审阅。兵种数据加入现有JSON的soldiers字段，同步总览兵种段，不计入卡牌数量。
 
@@ -485,7 +485,7 @@ BaseLib 文档提供自定义角色及内容池支持，并说明可以用 `Plac
 - [x] 实现两个单人将军事件及魔眼/仆从/触手遭遇，确认魔眼仅第一幕、封印第二幕及以后；接入原版Boss三选一与本人正常遗物袋，128项本地检查通过。
 - [x] 0.11.0本轮用户反馈测试无问题，已退出并清理、基线复核一致；保存v0.11.0。
 - [x] 0.11.1三敌人攻击及魔眼虚弱加强，原生意图与实际命令/叠层检查通过，独立临时部署。
-- [ ] 用户复测0.11.1数值及第一幕强度；退出后Remove及events-balance-baseline.py cleanup，再保存验收版本。未覆盖读档节点继续验证。
+- [ ] 用户复测0.11.2灼伤/诅咒致死后的敌人行动和流血跨回合；魔眼加强数字保留，第一幕强度继续检查。退出后Remove及burn-turn-baseline.py cleanup，再保存验收版本。未覆盖读档节点继续验证。
 - [ ] 审阅专属对话措辞；实现前核对GENERAL分组/缓存、全局首遇遮蔽/补播、访问/胜利索引、重复r键、按钮/选择与存档/多人展示，保留建筑师原版通关收尾。
 - [ ] 审阅本批共享测试规则、起始牌组与具体卡牌效果，选择首个可验证的实现范围。
 - [ ] 选定核心玩法及首版范围。
@@ -1407,3 +1407,9 @@ SmokeTests Release零警告零错误，115专属池及135遗物/148药水/9目�
 本轮0.11.1平衡决策：用户要求增加魔眼、仆从、触手伤害及魔眼虚弱。采用魔眼12→16、6×2→8×2、虚弱1→2；仆从4→6、触手6→9。仅调整实际攻击和同一动作意图，生命/轮次/护卫转换/奖励不改，直接修改总览原敌人条目。无需新增机制或另建设计文档；数值为本轮按用户要求制定的初稿，待真实第一幕复测。
 
 本轮0.11.1实施与验证：同步三Monster的Attack和Single/MultiAttackIntent数值，魔眼召唤Apply Weak为2；版本清单与加载日志升0.11.1。事件专项更新真实扣血断言，并增加四种攻击原生意图数值及空位召唤第二次再加2虚弱检查，133项通过。实际Build-General.ps1、SmokeTests Release构建及程序集运行零警告零错误，既有回归保持通过；verify_character_assets.py通过53路径/2文件包和事件正文一致，git diff --check通过。无游戏进程时执行events-balance-baseline.py before、Deploy-General.ps1 -Mode Install及after；仅自己Mod两文件、6本体/8其他Mod哈希及集合一致，receipt=installed-awaiting-user-test。保存本地待复测提交，不创建v0.11.1验收标签；测试退出后Remove及cleanup。
+
+本轮0.11.2缺陷诊断与决策：用户报告多敌人时灼伤击杀后其余敌人不行动。godot.log实际栈为Hook.IterateCombatHookListeners→ShouldClearBlock→Creature.ClearBlock→AfterTurnStart→CombatManager.StartTurn空引用。新增TurnStartDamageChecks按实际参与者快照/BeforeTurnStart/BeforeSideTurnStart/AfterTurnStart/AfterBlockCleared/AfterSideTurnStart/TakeTurn顺序执行；旧0.11.1 DLL运行SmokeTests退出1、在同一ClearBlock栈失败，已建立可复现回归。原版StartTurn在Before钩子后还初始化快照内死亡生物，其CombatState已为空；原版PoisonPower用AfterSideTurnStart安全结算。决策仅将灼伤与相同路径诅咒迁至该阶段，维持开始时、行动前、层数/持续时间/来源倍率规则；不增加全局死亡跳过补丁或吞异常。0.11.1已按receipt Remove并events-balance-baseline.py cleanup，基线一致，未创建验收标签。
+
+本轮0.11.2修复与流血审计：GeneralBurnPower/GeneralCursePower改接原生AfterSideTurnStart，使用原版Poison同样的ThrowingPlayerChoiceContext；保留归属、参与者、存活、时长、叠层、Artifact与知识伤害来源。更新既有39项灼伤测试到真实新钩子，并新增旧Before钩子无扣血检查，共40项。TurnStartDamageChecks共22项，覆盖一名/多名/最后一名灼伤或诅咒致死、混合目标、非致死两次灼伤、不重复结算、每个存活敌人实际TakeTurn。流血调用实际EndEnemyTurnInternal而非仅Power callback，致死与10层非致死后本人回合初始化、两敌人下一轮16伤害各一次通过；原16流血与全部回归保持通过，流血代码不改。没有新增全局生命周期补丁、吞异常或诊断日志。
+
+实际Build-General.ps1、SmokeTests Release构建和程序集命令均通过、零警告零错误，133事件/22流程/40灼伤冷却/16流血及既有回归通过；verify_character_assets.py通过53资源/2文件包/正文一致，git diff --check通过。旧DLL执行同一新增复现时退出1，新DLL同一路径退出0；其余模拟仅省略原生场景横幅/等待/网络展示，不省略Creature和Hook命令，不声称已直接跑完整Godot主循环。独立burn-turn-baseline.py before、Install、after通过，6本体/8其他Mod哈希及集合一致，0.11.2仅临时部署自己两文件。保存本地待复测Git提交，最近验收v0.11.0；用户退出后Remove及cleanup，0.11.1/0.11.2均尚未创建验收标签。

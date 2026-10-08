@@ -23,11 +23,11 @@ public sealed class GeneralCursePower : CustomPowerModel
         Creature? dealer, CardModel? cardSource, CardPlay? play) => target == Owner && Owner.Side == CombatSide.Enemy
         && !props.HasFlag(GeneralTowerDamage.FixedArrow)
         && (!(props.HasFlag(ValueProp.Unpowered) && props.HasFlag(ValueProp.Unblockable)) || props.HasFlag(GeneralTowerDamage.TowerEffect)) ? 1.25m : 1m;
-    public override async Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side,
+    public override async Task AfterSideTurnStart(CombatSide side,
         IReadOnlyList<Creature> participants, ICombatState state)
     {
         if (side == CombatSide.Enemy && Owner.Side == side && Owner.IsAlive && Owner.CombatState == state && participants.Contains(Owner))
-            await CreatureCmd.Damage(context, Owner, 4, ValueProp.Unpowered | ValueProp.Unblockable, Applier, null, null);
+            await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner, 4, ValueProp.Unpowered | ValueProp.Unblockable, Applier, null, null);
     }
     public override async Task AfterSideTurnEndLate(PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
     {

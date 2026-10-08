@@ -150,8 +150,9 @@ var relicFeedbackCases = GeneralFeedbackChecks.Run();
 var potionCases = await GeneralPotionChecks.Run();
 var exclusivityCases = GeneralExclusivityChecks.Run();
 var eventCases = await GeneralEventChecks.Run();
+var turnStartDamageCases = await TurnStartDamageChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    eventCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    eventCases, turnStartDamageCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));

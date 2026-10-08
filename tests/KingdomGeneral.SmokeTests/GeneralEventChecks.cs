@@ -290,7 +290,7 @@ internal static class GeneralEventChecks
         return cases;
     }
 
-    private static RunState MakeRun(params Player[] players)
+    internal static RunState MakeRun(params Player[] players)
     {
         foreach (var player in players) GeneralFeedbackChecks.InitializeUnlocks(player, true);
         var rng = new RunRngSet("GENERAL-EVENT-TEST");

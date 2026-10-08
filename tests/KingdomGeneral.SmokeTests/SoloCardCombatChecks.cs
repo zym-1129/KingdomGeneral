@@ -301,7 +301,7 @@ internal static class SoloCardCombatChecks
             await GeneralSoldierCmd.Attack(context, GeneralSoldierCmd.Active(player)[0], enemy);
             Check(enemy.CurrentHp == hp - (upgraded ? 4 : 3), "Knowledge scales soldier damage");
             await PowerCmd.Apply<GeneralBurnPower>(context, enemy, 4, player.Creature, null); hp = enemy.CurrentHp;
-            await enemy.GetPower<GeneralBurnPower>()!.BeforeSideTurnStart(context, CombatSide.Enemy, [enemy], state);
+            await enemy.GetPower<GeneralBurnPower>()!.AfterSideTurnStart( CombatSide.Enemy, [enemy], state);
             Check(enemy.CurrentHp == hp - (upgraded ? 8 : 6) && enemy.GetPowerAmount<GeneralBurnPower>() == 4, "Knowledge scales burn HP loss without altering stacks");
             await PowerCmd.Apply<GeneralBleedPower>(context, enemy, 6, player.Creature, null); hp = enemy.CurrentHp;
             await enemy.GetPower<GeneralBleedPower>()!.BeforeSideTurnEnd(context, CombatSide.Enemy, [enemy]);

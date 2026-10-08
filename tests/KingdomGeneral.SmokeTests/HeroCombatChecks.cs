@@ -187,7 +187,7 @@ internal static class HeroCombatChecks
         (state,player,enemy)=SpellCombatChecks.MakeCombat();
         await Set(GeneralHero.Nivus); var rain=New<GeneralRainOfFire>();await Cast(rain);
         Check(enemy.CurrentHp==82 && enemy.GetPowerAmount<GeneralBurnPower>()==4,"Nivus adds four to spell direct damage only");
-        await enemy.GetPower<GeneralBurnPower>()!.BeforeSideTurnStart(context,CombatSide.Enemy,[enemy],state);
+        await enemy.GetPower<GeneralBurnPower>()!.AfterSideTurnStart(CombatSide.Enemy,[enemy],state);
         Check(enemy.CurrentHp==78,"Nivus does not increase burn loss");
         await Set(GeneralHero.Nyru);var newRain=New<GeneralRainOfFire>();
         var rainPlay=Play(newRain);await Cast(newRain,null,rainPlay);

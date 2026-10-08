@@ -165,7 +165,7 @@ internal static class FourthTierTowerCombatChecks
             var curse=e.GetPower<GeneralCursePower>()!;
             await CreatureCmd.Damage(context,e,8,ValueProp.Move|ValueProp.Unblockable,p.Creature,null,null);
             Check(e.CurrentHp==82,"Curse amplifies ordinary attack by 25 percent");
-            await curse.BeforeSideTurnStart(context,CombatSide.Enemy,[e],s);
+            await curse.AfterSideTurnStart(CombatSide.Enemy,[e],s);
             Check(e.CurrentHp==78 && e.Block==50,"Curse tick loses exactly four, bypasses block and its own multiplier");
             await PowerCmd.Apply<GeneralCursePower>(context,e,1,p.Creature,null);
             Check(curse.Amount==2,"Reapplication extends duration only");

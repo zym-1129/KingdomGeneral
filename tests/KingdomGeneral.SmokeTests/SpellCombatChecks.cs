@@ -97,11 +97,13 @@ internal static class SpellCombatChecks
         enemy.GainBlockInternal(50);
         await PowerCmd.Apply<VulnerablePower>(context, enemy, 3, null, null);
         await PowerCmd.Apply<WeakPower>(context, enemy, 3, null, null);
-        await burn.BeforeSideTurnStart(context, CombatSide.Player, new[] { enemy }, state);
+        await burn.BeforeSideTurnStart(context, CombatSide.Enemy, new[] { enemy }, state);
+        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Pre-initialization hook no longer ticks Burn");
+        await burn.AfterSideTurnStart(CombatSide.Player, new[] { enemy }, state);
         Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Burn ignores player-side start");
-        await burn.BeforeSideTurnStart(context, CombatSide.Enemy, Array.Empty<Creature>(), state);
+        await burn.AfterSideTurnStart(CombatSide.Enemy, Array.Empty<Creature>(), state);
         Check(enemy.CurrentHp == 68, "Burn ignores nonparticipants");
-        await burn.BeforeSideTurnStart(context, CombatSide.Enemy, new[] { enemy }, new CombatState());
+        await burn.AfterSideTurnStart(CombatSide.Enemy, new[] { enemy }, new CombatState());
         Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Burn ignores another combat's turn start");
         await burn.BeforeSideTurnEnd(context, CombatSide.Enemy, new[] { enemy });
         Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Old enemy turn-end hook no longer ticks Burn");
@@ -109,7 +111,7 @@ internal static class SpellCombatChecks
         try
         {
             MegaCrit.Sts2.Core.Context.LocalContext.NetId = player.NetId;
-            await Hook.BeforeSideTurnStart(state, CombatSide.Enemy, new[] { enemy });
+            await Hook.AfterSideTurnStart(state, CombatSide.Enemy, new[] { enemy });
         }
         finally { MegaCrit.Sts2.Core.Context.LocalContext.NetId = previousNetId; }
         Check(enemy.CurrentHp == 58 && enemy.Block == 50 && burn.Amount == 10 && burn.RemainingTurns == 1, "First tick bypasses block/multipliers without stack decay");
@@ -189,7 +191,7 @@ internal static class SpellCombatChecks
         async Task Tick(Creature target)
         {
             if (target.GetPower<GeneralBurnPower>() is { } power)
-                await power.BeforeSideTurnStart(context, CombatSide.Enemy, new[] { target }, state);
+                await power.AfterSideTurnStart(CombatSide.Enemy, new[] { target }, state);
         }
         async Task Cast(GeneralRainOfFire rain, CardPlay action)
         {
