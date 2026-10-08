@@ -13,6 +13,7 @@ public static class Entry
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
-        GD.Print("[KingdomGeneral] 0.9.2 loaded: one General exclusive relic per Common/Uncommon/Rare/Shop rarity; BaseLib required.");
+        GeneralRelicCatalogDiagnostics.Register();
+        GD.Print("[KingdomGeneral] 0.9.4 loaded: relic compendium/preview fixes and Merchant Guild upgrade; BaseLib required.");
     }
 }

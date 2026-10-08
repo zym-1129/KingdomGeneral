@@ -9,7 +9,7 @@ public sealed class GeneralRelicPool : CustomRelicPoolModel
 {
     public override string EnergyColorName => "ironclad";
     public override bool SeenByDefault => true;
-    // Starter forms remain visible in the library, but never enter reward/shop bags.
-    public override IEnumerable<RelicModel> GetUnlockedRelics(UnlockState unlockState) =>
-        AllRelics.Where(relic => relic.Rarity != RelicRarity.Starter);
+    // Unlocks also drive compendium visibility. Native RelicGrabBag.Populate(Player, Rng)
+    // filters Starter rarity from reward/shop queues independently.
+    public override IEnumerable<RelicModel> GetUnlockedRelics(UnlockState unlockState) => AllRelics;
 }

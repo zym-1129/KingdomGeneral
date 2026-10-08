@@ -106,7 +106,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                     ((GeneralSpellCard)card).RemainingCooldown = Math.Max(1, ((GeneralSpellCard)card).RemainingCooldown - V(1, 2)); break;
             case "GENERAL_QUICK_CAST":
                 var count = Math.Min(2, Enum.GetValues<GeneralTowerKind>().Count(k => GeneralTowerCmd.Get(Owner, k) is not null));
-                await PlayerCmd.GainEnergy(count, Owner); await CardPileCmd.Draw(context, count, Owner); break;
+                await PlayerCmd.GainEnergy(count, Owner); await CardPileCmd.Draw(context, count + V(0, 1), Owner); break;
             case "GENERAL_RUNE_SHIELD": await PowerCmd.Apply<GeneralTurnTowerDamagePower>(context, Owner.Creature, V(4, 6), Owner.Creature, this); break;
             case "GENERAL_HOLY_AEGIS": await AllDebuff<WeakPower>(context, V(2, 3)); break;
             case "GENERAL_STOP_CLICKING_SHEEP":

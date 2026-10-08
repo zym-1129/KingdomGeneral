@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Reflection;
 using System.Runtime.Loader;
 using System.Runtime.CompilerServices;
@@ -140,8 +140,9 @@ var fourthTierTowerCases = await FourthTierTowerCombatChecks.Run();
 var soloCardCombatCases = await SoloCardCombatChecks.Run();
 var dialogueCases = GeneralDialogueChecks.Run();
 var relicCases = await GeneralRelicChecks.Run();
+var relicFeedbackCases = GeneralFeedbackChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    relicCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    relicCases, relicFeedbackCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -192,13 +193,12 @@ void CheckUpgradeHighlight()
         var rendered = (string)cardModel.GetMethod("GetDescriptionForUpgradePreview")!.Invoke(preview, null)!;
         var greenParts = Regex.Matches(rendered, @"\[green\](.*?)\[/green\]", RegexOptions.Singleline)
             .Cast<Match>().Select(match => StripTags(match.Groups[1].Value)).ToArray();
-        // Independent oracle for the current catalog: all effect upgrades change
-        // only numeric fields, except Reinforcements replacing militia with infantry.
+        // Independent oracle: numeric changes plus explicit newly added upgrade text.
         var before = Regex.Matches(StripTags(definition.GetProperty("baseText").GetString()!), @"\d+")
             .Cast<Match>().Select(match => match.Value).ToArray();
         var after = Regex.Matches(StripTags(definition.GetProperty("upgradedText").GetString()!), @"\d+")
             .Cast<Match>().Select(match => match.Value).ToArray();
-        Require(before.Length == after.Length, "Numeric upgrade fixture shape: " + id);
+        Require(before.Length == after.Length || id == "GENERAL_QUICK_CAST", "Numeric upgrade fixture shape: " + id);
         var expected = before.Zip(after).Where(pair => pair.First != pair.Second).Select(pair => pair.Second).ToArray();
         if (id == "GENERAL_STRIKE") expected = new[] { "9" };
         if (id == "GENERAL_DEFEND") expected = new[] { "8" };
@@ -207,6 +207,7 @@ void CheckUpgradeHighlight()
         if (id == "GENERAL_REINFORCEMENTS") expected = new[] { "2" };
         if (id == "GENERAL_BRAVE_CHARGE") expected = new[] { "三" };
         if (id == "GENERAL_REPEATING_CROSSBOW") expected = new[] { "六" };
+        if (id == "GENERAL_QUICK_CAST") expected = new[] { "\n抽1张牌。" };
         Require(greenParts.SequenceEqual(expected),
             "Only changed effect fields may be green: " + id + " => " + rendered);
         var expectedText = definition.GetProperty("upgradedText").GetString()!;

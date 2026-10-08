@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using KingdomGeneral.Cards;
 using KingdomGeneral.Cards.Models;
 using KingdomGeneral.Mechanics;
@@ -56,6 +56,21 @@ internal static class SoloCardCombatChecks
         {
             for (var i = 0; i < 3; i++) await GeneralTowerCmd.Build(context, player, branch.Kind(), null);
             await GeneralTowerCmd.SelectBranch(context, player, branch, null);
+        }
+        foreach (var upgraded in new[] { false, true })
+        for (var towers = 0; towers <= 4; towers++)
+        {
+            Reset(); Fill();
+            foreach (var kind in Enum.GetValues<GeneralTowerKind>().Take(towers))
+                await GeneralTowerCmd.Build(context, player, kind, null);
+            var energy = player.PlayerCombatState!.Energy;
+            var merchant = New<GeneralQuickCast>(upgraded);
+            await Cast(merchant);
+            Check(player.PlayerCombatState.Energy == energy + Math.Min(2, towers), "Merchant Guild energy capped at two");
+            Check(player.PlayerCombatState.Hand.Cards.Count == Math.Min(2, towers) + (upgraded ? 1 : 0),
+                "Merchant Guild independently draws one extra on upgrade for tower count " + towers);
+            Check(merchant.EnergyCost.GetWithModifiers(CostModifiers.None) == 0 && merchant.Pile?.Type == PileType.Discard,
+                "Merchant Guild remains zero cost and reusable");
         }
         foreach (var upgraded in new[] { false, true })
         foreach (var branch in new[] { GeneralTowerBranch.Rangers, GeneralTowerBranch.Musketeers, GeneralTowerBranch.ArcaneArchers })

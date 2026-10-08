@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using BaseLib.Abstracts;
 using HarmonyLib;
 using KingdomGeneral.Cards;
@@ -34,13 +34,13 @@ internal static class GeneralRelicChecks
         var pool = ModelDb.RelicPool<GeneralRelicPool>();
         var relics = pool.AllRelics.Cast<GeneralRelic>().ToArray();
         Check(relics.Length == 6 && relics.Select(r => r.DesignId).Distinct().Count() == 6, "Six stable General relic identities");
-        Check(pool.GetUnlockedRelics(null!).Count() == 4 && pool.GetUnlockedRelics(null!).All(r => r.Rarity is RelicRarity.Common or RelicRarity.Uncommon or RelicRarity.Rare or RelicRarity.Shop),
-            "Only four exclusive non-starter relics enter normal grab bags");
+        Check(pool.GetUnlockedRelics(null!).Count() == 6,
+            "All six relics are unlocked for compendium details");
         Check(ModelDb.Relic<GeneralSunGem>().Rarity == RelicRarity.Shop
             && ModelDb.Relic<GeneralAnurianCrystal>().Rarity == RelicRarity.Common
             && ModelDb.Relic<GeneralAncientHammer>().Rarity == RelicRarity.Uncommon
             && ModelDb.Relic<GeneralElynieSword>().Rarity == RelicRarity.Rare
-            && pool.GetUnlockedRelics(null!).Select(r => r.Rarity).Distinct().Count() == 4,
+            && pool.GetUnlockedRelics(null!).Where(r => r.Rarity != RelicRarity.Starter).Select(r => r.Rarity).Distinct().Count() == 4,
             "Four exclusive relics occupy Common, Uncommon, Rare and Shop once each");
         var locPatch = typeof(CustomRelicModel).Assembly.GetType("BaseLib.Patches.Localization.ModelLocPatch", true)!;
         locPatch.GetMethod("AddModelLoc", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null,
@@ -56,12 +56,21 @@ internal static class GeneralRelicChecks
 
         var context = new ThrowingPlayerChoiceContext();
         var (state, player, enemy) = SpellCombatChecks.MakeCombat();
+        var nativeBag = new MegaCrit.Sts2.Core.Runs.RelicGrabBag();
+        GeneralFeedbackChecks.InitializeUnlocks(player);
+        nativeBag.Populate(player, new MegaCrit.Sts2.Core.Random.Rng(42));
+        var queues = (Dictionary<RelicRarity, List<RelicModel>>)typeof(MegaCrit.Sts2.Core.Runs.RelicGrabBag)
+            .GetField("_deques", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(nativeBag)!;
+        Check(!queues.ContainsKey(RelicRarity.Starter), "Actual player grab bag filters unlocked Starter relics");
+        Check(relics.Where(r => r.Rarity != RelicRarity.Starter).All(r => queues[r.Rarity].Contains(r)),
+            "Actual player grab bag includes all four normal General relics");
+        Check(queues.Values.SelectMany(r => r).Any(r => r is not GeneralRelic), "Shared relics remain in reward bag");
         var rewardBag = new MegaCrit.Sts2.Core.Runs.RelicGrabBag();
-        rewardBag.Populate(pool.GetUnlockedRelics(player.UnlockState), new MegaCrit.Sts2.Core.Random.Rng(42));
+        rewardBag.Populate(pool.GetUnlockedRelics(player.UnlockState).Where(r => r.Rarity != RelicRarity.Starter), new MegaCrit.Sts2.Core.Random.Rng(42));
         Check(rewardBag.PullFromFront(RelicRarity.Shop, state.RunState) is GeneralSunGem,
             "Native Shop rarity draw obtains the Sun Gem");
         var normalBag = new MegaCrit.Sts2.Core.Runs.RelicGrabBag();
-        normalBag.Populate(pool.GetUnlockedRelics(player.UnlockState), new MegaCrit.Sts2.Core.Random.Rng(42));
+        normalBag.Populate(pool.GetUnlockedRelics(player.UnlockState).Where(r => r.Rarity != RelicRarity.Starter), new MegaCrit.Sts2.Core.Random.Rng(42));
         foreach (var (rarity, expected) in new[] { (RelicRarity.Common, typeof(GeneralAnurianCrystal)),
             (RelicRarity.Uncommon, typeof(GeneralAncientHammer)), (RelicRarity.Rare, typeof(GeneralElynieSword)) })
             Check(normalBag.PullFromFront(rarity, state.RunState)?.GetType() == expected,

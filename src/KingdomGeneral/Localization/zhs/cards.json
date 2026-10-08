@@ -636,9 +636,9 @@
     "cost": 0,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
+    "description": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。{IfUpgraded:show:\n抽1张牌。|}",
     "baseText": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
-    "upgradedText": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
+    "upgradedText": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。\n抽1张牌。",
     "implemented": true
   },
   {

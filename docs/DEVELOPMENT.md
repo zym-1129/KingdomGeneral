@@ -1,6 +1,6 @@
-# 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
+﻿# 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，Release零警告零错误、132项遗物及全部既有回归、64资源路径通过；0.9.2临时包已清理，6本体/8其他Mod哈希与集合一致；最近验收v0.8.2，无0.9.x验收标签。 0.9.3已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-rules-before/after.json的6本体/8其他Mod SHA256及完整集合一致。测试结束且退出游戏后必须执行Deploy-General.ps1 -Mode Remove及python .work/relic-rules-baseline.py cleanup，再按反馈保存验收标签。
+本轮状态：0.9.4已修复初始/腐化遗物图鉴锁定、商人行会升级缺失及无持有者遗物预览的计数空引用；135遗物/38目录预览/284单人牌检查及既有回归通过，Release零警告零错误。FreeLoadout 0.11.0的六件列表源及搜索键本地通过，但用户完整列表缺失尚未复现，保留只读DEBUG-relic-catalog日志定位实际面板。0.9.3已清理，0.9.4已临时部署待复测，game-relic-feedback-before/after.json的6本体/8其他Mod哈希与集合一致；最近验收v0.8.2，未打0.9.x验收标签。测试退出后执行Deploy-General.ps1 -Mode Remove及python .work/relic-feedback-baseline.py cleanup。
 
 更新日期：2026-10-08（Asia/Shanghai）
 文档状态：0.6.1用户反馈“没有问题，可以保存版本了”，阿斯拉/电云/尼鲁头像及血条下英雄Buff头像通过用户复测。进程检查确认游戏已退出，临时DLL/清单及空目录已删除，receipt=removed；game-hero-icons-before.json的6本体/8其他Mod文件SHA-256及完整集合一致。最近验收版本保存为本地Git v0.6.1；95种卡牌、22种实际效果、73种占位。验收依据为用户反馈，不扩大为完整玩法、全部英雄交互或多人验收。
@@ -9,7 +9,7 @@
 
 最新角色状态：基础最大生命75、初始75／75仍为平衡提案，当前最小原型暂用此值；不每战回满。用户反馈选角介绍过长，要求精简、保留自己添加的内容并参考原版排版；本次按现装原版一次换行整理为身份/战斗特点两段，保留“游戏王国保卫战的玩家”及三项称谓，第二段为“召集英雄与士兵，筑起防线，以号令守护王国，征战高塔。”，同步总览与嵌入文本。角色名仍为将军，精简后的实际排版待游戏内复测。用户已验证旧版能够选中、开局和进入战斗；未将该测试视作75血量最终确认。
 
-最新代码与部署：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，Release零警告零错误、132项遗物及全部既有回归、64资源路径通过；0.9.2临时包已清理，6本体/8其他Mod哈希与集合一致；最近验收v0.8.2，无0.9.x验收标签。 0.9.3已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-rules-before/after.json的6本体/8其他Mod SHA256及完整集合一致。测试结束且退出游戏后必须执行Deploy-General.ps1 -Mode Remove及python .work/relic-rules-baseline.py cleanup，再按反馈保存验收标签。
+最新代码与部署：0.9.4已修复初始/腐化遗物图鉴锁定、商人行会升级缺失及无持有者遗物预览的计数空引用；135遗物/38目录预览/284单人牌检查及既有回归通过，Release零警告零错误。FreeLoadout 0.11.0的六件列表源及搜索键本地通过，但用户完整列表缺失尚未复现，保留只读DEBUG-relic-catalog日志定位实际面板。0.9.3已清理，0.9.4已临时部署待复测，game-relic-feedback-before/after.json的6本体/8其他Mod哈希与集合一致；最近验收v0.8.2，未打0.9.x验收标签。测试退出后执行Deploy-General.ps1 -Mode Remove及python .work/relic-feedback-baseline.py cleanup。
 
 最新遗物范围：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，Release零警告零错误、132项遗物及全部既有回归、64资源路径通过；0.9.2临时包已清理，6本体/8其他Mod哈希与集合一致；最近验收v0.8.2，无0.9.x验收标签。
 
@@ -1339,3 +1339,15 @@ Build-General.ps1与SmokeTests Release零警告零错误；99模型/198描述/99
 本地执行Build-General.ps1、dotnet build SmokeTests Release及实际程序集测试，零警告零错误；132遗物检查、99模型/198描述/99升级着色/8原版标签、16流血/39冷却灼伤/44塔士兵/37显示/223英雄/58头像/158四级塔/121塔反馈/254单人牌/418对白通过。verify_character_assets.py 64路径及2文件包通过，git diff --check通过。旧0.9.2在无游戏进程后按receipt Remove，仅删本轮两个文件/空目录；relic-qualities-baseline.py after及cleanup核对6本体/8其他Mod SHA256与完整集合一致，旧版未验收不打标签。正式总览原遗物条目及药水联动边界、AGENTS与本文同步；卡牌/兵种/CSV不变。下一步独立部署0.9.3复测数字隐藏、战锤重复与跨回合、宝石预建/建设回能；退出后按新receipt清理并核对game-relic-rules-before.json，再按反馈保存验收版本。
 
 本轮0.9.3部署记录：确认无SlayTheSpire2进程；独立relic-rules-baseline.py before对照旧0.9.2清理快照通过，Install和after通过。0.9.3已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relic-rules-before/after.json的6本体/8其他Mod SHA256及完整集合一致。测试结束且退出游戏后必须执行Deploy-General.ps1 -Mode Remove及python .work/relic-rules-baseline.py cleanup，再按反馈保存验收标签。 本轮代码/正式设计/技术记录保存本地Git待复测提交，不创建v0.9.3验收标签，最近验收仍v0.8.2。
+
+本轮0.9.4反馈检查：用户确认使用控制台Mod且完整列表中也找不到六件遗物。通过本机实际程序集识别FreeLoadout 0.11.0，其AddRelicsTab从ModelDb.AllRelicPools/AllRelics枚举，未按解锁、将军或名称过滤。实际源集合包含6件，真实SearchKeyOf中文名及运行时ID全部通过；原版控制台完成提示和ID取物也通过。原版中文名/设计ID不支持属于另一入口的正常限制，不能解释本次面板症状，未增加无关别名补丁。NRelic.Create/Reload未查询计数，因此已复现的无Owner战锤ShowCounter空引用是独立预览问题，不能声称它造成整表缺失。
+
+图鉴锁定的失败复现：旧GeneralRelicPool.GetUnlockedRelics排除Starter，使UnlockState.Relics遗漏艾纳妮之泪及腐化版；SeenByDefault只标已见，不解除该锁定。0.9.4改为解锁AllRelics，真实RelicGrabBag.Populate(Player,Rng)仍过滤Starter，测试确认两个初始遗物均在图鉴解锁集合、四个正常品质在奖励池且共享原版遗物保留。GeneralRelic.InCombat新增Owner空值保护，未取得的预览副本安全隐藏数字；战斗内战锤计数保持。
+
+商人行会正式条目直接更新：基础/升级均0费、无消耗，每种已建塔系获得1能量并抽1、各上限2；升级独立额外抽1，无塔也抽1、最多3张，能量仍最多2。GeneralActionCard实际Draw命令加V(0,1)，同步JSON/CSV/总览原条目/嵌入牌面；真实升级预览仅新增抽牌句标绿，原正文不变绿。新增0—4塔系×基础升级30项出牌检查，测试升级正文新增效果的独立预期。
+
+执行：python scripts/export_design_cards.py、generate_card_catalog.py；Build-General.ps1 Release零警告零错误；SmokeTests实际程序集135遗物/38目录预览/284单人牌、99模型/198描述/99升级着色及既有全部回归通过。38项含真实FreeLoadout SearchKeyOf及只读诊断Harmony钩子的挂载；测试无原生Godot面板，nativeRenderingTested=false。最小测试UnlockState通过仅测试的AllEncounters空集合初始化，未读写真实存档。verify_character_assets.py通过64路径/2文件包。
+
+控制台面板症状未复现，临时GeneralRelicCatalogDiagnostics在列表Build记录6件是否存在，并在AddRelicEntry结束记录将军条目completed或原异常；不替换列表、不吞异常、不改变取得操作。诊断前缀DEBUG-relic-catalog是本轮待复现用途，问题定位后删除；不能将本地模型及搜索键通过标为真实面板已修复。下一步用户重启打开添加遗物页后，读取实际godot.log，对照源集合与逐条构建结果继续诊断。
+
+部署：检查无SlayTheSpire2进程；relic-rules-baseline.py after、Remove及cleanup完成0.9.3清理，6本体/8其他Mod哈希与完整集合一致。独立relic-feedback-baseline.py before、Install、after通过，0.9.4仅临时部署指定mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；用户测试结束并退出后Remove及cleanup。代码/正式设计/验证记录保存为本地待复测提交，不创建v0.9.4验收标签，最近验收仍v0.8.2。
