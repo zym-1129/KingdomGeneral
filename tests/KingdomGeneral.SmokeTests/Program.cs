@@ -40,7 +40,7 @@ var names = new[]
     "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Powers.FastenPower",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Monsters.TwigSlimeS"
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Monsters.TwigSlimeS", "Enchantments.Instinct"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
@@ -84,7 +84,7 @@ var catalog = catalogDocument.RootElement.EnumerateArray().ToDictionary(item => 
 Require(cards.Count(card => Read(card, "Rarity").ToString() == "Basic") == 4 && cards.Count(card => Read(card, "Rarity").ToString() == "Ancient") == 2, "Basic and Ancient rarity counts.");
 var solo = cards.Where(card => catalog[(string)Read(card, "DesignId")].GetProperty("pool").GetString() == "Solo").ToArray();
 Require(solo.Length == 88, "88 solo reward designs.");
-foreach (var expected in new[] { ("Common", "Attack", 11), ("Common", "Skill", 9), ("Uncommon", "Attack", 11), ("Uncommon", "Skill", 16), ("Uncommon", "Power", 13), ("Rare", "Attack", 8), ("Rare", "Skill", 9), ("Rare", "Power", 11) })
+foreach (var expected in new[] { ("Common", "Attack", 13), ("Common", "Skill", 7), ("Uncommon", "Attack", 11), ("Uncommon", "Skill", 16), ("Uncommon", "Power", 13), ("Rare", "Attack", 8), ("Rare", "Skill", 9), ("Rare", "Power", 11) })
     Require(solo.Count(card => Read(card, "Rarity").ToString() == expected.Item1 && Read(card, "Type").ToString() == expected.Item2) == expected.Item3, "Rarity/type cross count: " + expected);
 
 // Test-only localization fixture: populate memory without initializing Godot or reading/writing saves.

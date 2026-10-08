@@ -89,7 +89,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                 for (var i = 0; i < V(1, 2); i++) await GeneralSoldierCmd.Summon(context, Owner, 1); break;
             case "GENERAL_RALLY":
                 await Command(context, troops, target);
-                if (GeneralHeroCmd.All(Owner).Count > 0) await CardPileCmd.Draw(context, 1, Owner); break;
+                if (GeneralHeroCmd.All(Owner).Count > 0) await CardPileCmd.Draw(context, V(1, 2), Owner); break;
             case "GENERAL_ARTILLERY_COVER":
                 await AllDebuff<GeneralBurnPower>(context, V(4, 6) + (Owner.Creature.HasPower<GeneralArtilleryTowerPower>() ? V(2, 3) : 0)); break;
             case "GENERAL_ICE_LANCE": await Debuff<WeakPower>(context, target, V(1, 2)); break;

@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Enchantments;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -51,6 +52,12 @@ internal static class SoloCardCombatChecks
         }
         async Task Troops(int count = 2)
         { for (var i = 0; i < count; i++) await GeneralSoldierCmd.Summon(context, player, 1); }
+        Check(New<GeneralBuildArchers>().Type == CardType.Attack && New<GeneralBuildArchers>().TargetType == TargetType.RandomEnemy,
+            "Archer construction is a random-target attack");
+        Check(New<GeneralBuildArtillery>().Type == CardType.Attack && New<GeneralBuildArtillery>().TargetType == TargetType.AllEnemies,
+            "Artillery construction is an all-enemy attack");
+        Check(ModelDb.Enchantment<Instinct>().CanEnchantCardType(New<GeneralFrozenFront>().Type),
+            "Native Instinct accepts Ice spike's attack type");
         // Execute every new card in both states with real command/choice hooks.
         // This catches missing ModelDb dependencies, invalid pile destinations,
         // unformatted selection prompts and accidentally incomplete dispatch.
@@ -75,6 +82,52 @@ internal static class SoloCardCombatChecks
         }
         foreach (var upgraded in new[] { false, true })
         {
+            Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
+            await Cast(New<GeneralDefend>());
+            await Cast(New<GeneralBuildArchers>(upgraded));
+            await Cast(New<GeneralBuildArtillery>(upgraded));
+            Check(enemy.GetPowerAmount<DexterityPower>() == 0,
+                "Attack builders do not advance the second-skill mage trigger");
+            await Cast(New<GeneralDefend>());
+            Check(enemy.GetPowerAmount<DexterityPower>() == -1,
+                "Mage fires on the actual second skill after attack builders");
+            Reset(); await GeneralHeroCmd.Switch(context, player, GeneralHero.Dianyun, null);
+            var gold = player.Gold; await Cast(New<GeneralBuildArchers>(upgraded));
+            Check(player.Gold == gold + 7,
+                "Archer construction's direct attack earns Dianyun's once-per-turn gold");
+            Reset(); await Cast(New<GeneralBuildArchers>(upgraded));
+            Check(enemy.CurrentHp == 9993 && player.Creature.GetPowerAmount<GeneralArcherTowerPower>() == 1,
+                "Archer construction hits twice and then triggers newly built tower once as an attack card");
+            Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
+            await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
+            await CreatureCmd.GainBlock(enemy, 100, ValueProp.Unpowered, null);
+            await Cast(New<GeneralBuildArtillery>(upgraded));
+            Check(enemy.CurrentHp == 9988 && enemy.Block == 100 && player.Creature.GetPowerAmount<GeneralArtilleryTowerPower>() == 3,
+                "Construction attack benefits from pre-existing II cannon bonus and penetration before upgrading");
+            foreach (var hero in new[] { false, true })
+            {
+                Reset(); Fill(); await Troops();
+                if (hero) await GeneralHeroCmd.Switch(context, player, GeneralHero.Gerald, null);
+                var rally = New<GeneralRally>(upgraded); await Cast(rally, enemy);
+                Check(enemy.CurrentHp == 9996 && player.PlayerCombatState!.Hand.Cards.Count == (hero ? upgraded ? 2 : 1 : 0)
+                    && rally.EnergyCost.GetWithModifiers(CostModifiers.All) == 1,
+                    "Rally retains one attack per troop and one energy; only conditional draw upgrades");
+            }
+            foreach (var strength in new[] { 0, 5 })
+            foreach (var instinct in new[] { false, true })
+            foreach (var knowledge in new[] { 0, 50, 100 })
+            {
+                Reset(); var ice = New<GeneralFrozenFront>(upgraded);
+                if (strength > 0) await PowerCmd.Apply<StrengthPower>(context, player.Creature, strength, player.Creature, null);
+                if (instinct) ice.EnchantInternal(ModelDb.Enchantment<Instinct>().ToMutable(), 1);
+                if (knowledge > 0) await PowerCmd.Apply<GeneralKnowledgePower>(context, player.Creature, knowledge, player.Creature, null);
+                await Cast(ice, enemy);
+                // Native Hook.ModifyDamage applies enchantment before additive
+                // combat powers (Strength), then applies combat multipliers.
+                var expected = (int)(((upgraded ? 2000m : 1500m) * (instinct ? 2m : 1m) + strength) * (1m + knowledge / 100m));
+                Check(enemy.CurrentHp == 10000 - expected,
+                    $"Ice spike native additive/multiplicative modifiers: upgrade={upgraded}, Strength={strength}, Instinct={instinct}, Knowledge={knowledge}, expected={expected}, actual={10000-enemy.CurrentHp}");
+            }
             Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
             await Cast(New<GeneralArrowVolley>(upgraded), enemy);
             Check(enemy.CurrentHp == 10000 - 2 - (upgraded ? 3 : 2), "Double arrows includes one normal trigger plus one/two commanded triggers");
