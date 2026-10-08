@@ -34,15 +34,6 @@ internal static class GeneralFeedbackChecks
         if (!string.IsNullOrEmpty(path))
         {
             var assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(path));
-            typeof(GeneralRelic).Assembly.GetType("KingdomGeneral.Mechanics.GeneralRelicCatalogDiagnostics", true)!
-                .GetMethod("Register", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, null);
-            foreach (var name in new[] { "Build", "AddRelicEntry" })
-            {
-                var method = assembly.GetType("FreeLoadout.Tabs.AddRelicsTab", true)!
-                    .GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic)!;
-                Check(HarmonyLib.Harmony.GetPatchInfo(method)!.Owners.Contains("KingdomGeneral.RelicCatalogDiagnostics"),
-                    "Read-only runtime diagnostic attaches to actual FreeLoadout method " + name);
-            }
             var searchKey = assembly.GetType("FreeLoadout.Tabs.AddRelicsTab", true)!
                 .GetMethod("SearchKeyOf", BindingFlags.NonPublic | BindingFlags.Static)!;
             foreach (var relic in relics)

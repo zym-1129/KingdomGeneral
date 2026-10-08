@@ -13,7 +13,6 @@ public static class Entry
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
-        GeneralRelicCatalogDiagnostics.Register();
         GD.Print("[KingdomGeneral] 0.9.4 loaded: relic compendium/preview fixes and Merchant Guild upgrade; BaseLib required.");
     }
 }
