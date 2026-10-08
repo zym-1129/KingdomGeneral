@@ -47,13 +47,14 @@ internal static class GeneralFeedbackChecks
         return cases;
     }
 
-    internal static void InitializeUnlocks(MegaCrit.Sts2.Core.Entities.Players.Player player)
+    internal static void InitializeUnlocks(MegaCrit.Sts2.Core.Entities.Players.Player player, bool all = false)
     {
         // The minimal fixture has no acts/encounters; prevent unrelated eager all-encounter initialization.
         new HarmonyLib.Harmony("KingdomGeneral.HeadlessUnlockEncounters").Patch(
             typeof(ModelDb).GetProperty("AllEncounters")!.GetMethod!,
             prefix: new HarmonyLib.HarmonyMethod(typeof(GeneralFeedbackChecks), nameof(EmptyEncounters)));
-        var unlocks = new MegaCrit.Sts2.Core.Unlocks.UnlockState([], [], 0);
+        var unlocks = new MegaCrit.Sts2.Core.Unlocks.UnlockState(
+            all ? MegaCrit.Sts2.Core.Timeline.EpochModel.AllEpochIds : [], [], all ? 999999999 : 0);
         typeof(MegaCrit.Sts2.Core.Entities.Players.Player).GetField("<UnlockState>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance)!
             .SetValue(player, unlocks);
     }

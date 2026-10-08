@@ -226,14 +226,14 @@ internal static class SpellCombatChecks
         return enemy;
     }
 
-    internal static Player MakePlayer(ulong id)
+    internal static Player MakePlayer(ulong id, CharacterModel? character = null)
     {
         // No inventory/unlock initialization: UnlockState's eager "all" field
         // requires every vanilla encounter. Use the actual player constructor
         // with an unused null unlock fixture, keeping the test ModelDb minimal.
         var constructor = typeof(Player).GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic)
             .Single(c => c.GetParameters().Length == 15);
-        return (Player)constructor.Invoke(new object?[] { ModelDb.Character<General>(), id,
+        return (Player)constructor.Invoke(new object?[] { character ?? ModelDb.Character<General>(), id,
             75, 75, 3, 99, 3, 0, new MegaCrit.Sts2.Core.Runs.RelicGrabBag(), null,
             null, null, null, null, null });
     }
