@@ -24,17 +24,28 @@ internal static class SpellCombatChecks
     public static void Setup()
     {
         var harmony = new Harmony("KingdomGeneral.HeadlessSpellChecks");
+        EnableHeadlessLogging();
+        harmony.Patch(AccessTools.PropertyGetter(typeof(MegaCrit.Sts2.Core.Saves.SaveManager), "Instance"),
+            prefix: new HarmonyMethod(typeof(SpellCombatChecks), nameof(NoTestSaveManager)));
+        GeneralCooldownPile.Register();
+        GeneralSpellKeywords.Register();
+        GeneralCombatPatches.Register();
+        SetupLocalizationAndPiles(harmony);
+    }
+
+    public static void EnableHeadlessLogging()
+    {
+        var harmony = new Harmony("KingdomGeneral.HeadlessLogging");
         // Logger checks Godot.OS even in TestMode. Replace only that environment
         // probe in this isolated test process; gameplay methods remain real.
         harmony.Patch(AccessTools.Method(typeof(MegaCrit.Sts2.Core.Logging.Logger), "GetIsRunningFromGodotEditor"),
             prefix: new HarmonyMethod(typeof(SpellCombatChecks), nameof(HeadlessLoggerProbe)));
         harmony.Patch(AccessTools.Method(typeof(MegaCrit.Sts2.Core.Logging.ConsoleLogPrinter), "Print"),
             prefix: new HarmonyMethod(typeof(SpellCombatChecks), nameof(SkipNativeLogPrint)));
-        harmony.Patch(AccessTools.PropertyGetter(typeof(MegaCrit.Sts2.Core.Saves.SaveManager), "Instance"),
-            prefix: new HarmonyMethod(typeof(SpellCombatChecks), nameof(NoTestSaveManager)));
-        GeneralCooldownPile.Register();
-        GeneralSpellKeywords.Register();
-        GeneralCombatPatches.Register();
+    }
+
+    private static void SetupLocalizationAndPiles(Harmony harmony)
+    {
         var keywordModel = ModelDb.GetById<GeneralSpellKeywords>(ModelDb.GetId<GeneralSpellKeywords>());
         typeof(CustomPiles).Assembly.GetType("BaseLib.Patches.Localization.ModelLocPatch", true)!
             .GetMethod("AddModelLoc", BindingFlags.NonPublic | BindingFlags.Static)!

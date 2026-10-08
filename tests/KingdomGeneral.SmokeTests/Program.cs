@@ -64,7 +64,9 @@ foreach (var type in customModels.Where(customInterface.IsAssignableFrom))
     prefixCache.GetType().GetProperty("Item")!.SetValue(prefixCache, "KINGDOMGENERAL-" + slug, new object[] { type });
 }
 typeof(SpellCombatChecks).GetMethod(nameof(SpellCombatChecks.EnableRuntimeIds))!.Invoke(null, new object[] { prefixPatch });
-database.GetMethod("Init", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, new object[] { models });
+// A startup consumer can cache the global potion catalog before General's constructor
+// registers its character. Exercise that order through the real ModelDb lifecycle.
+var potionCatalogCases = GeneralPotionCatalogChecks.Initialize(models, character, baseLib);
 var characterGetter = database.GetMethod("Character", BindingFlags.Public | BindingFlags.Static)!;
 var model = characterGetter.MakeGenericMethod(character).Invoke(null, null)!;
 Require((bool)Get("IsPlayable"), "The prototype is playable.");
@@ -146,7 +148,7 @@ var relicCases = await GeneralRelicChecks.Run();
 var relicFeedbackCases = GeneralFeedbackChecks.Run();
 var potionCases = await GeneralPotionChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    relicCases, relicFeedbackCases, potionCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    relicCases, relicFeedbackCases, potionCases, potionCatalogCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));

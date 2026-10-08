@@ -1,6 +1,6 @@
-﻿# 将军角色 Mod：开发入口
+# 将军角色 Mod：开发入口
 
-本轮状态：0.10.0已实装3种将军专属药水，普通神奇药酒召集1步兵，罕见冰冻药水全体2虚弱＋8格挡，稀有腐化药剂建造或升级四塔各1级后失去2生命，不再额外行动。Release零警告零错误、148药水及既有回归、73资源路径/2文件包通过；均使用原版药水消耗与动态描述。已临时部署指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-potions-before/after.json的6本体/8其他Mod哈希与集合一致。最近验收v0.9.4，本轮待用户复测，未打v0.10.0标签。测试退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/potions-baseline.py cleanup。
+本轮状态：0.10.1已修复可复现的药水启动缓存遗漏：在ModelDb.InitIds完成后刷新全局三层药水缓存，保留独立专属池与三瓶效果。新增9项目录时序检查、148药水及既有回归通过，Release零警告零错误，73资源路径/2文件包通过；真实控制台画面待复测。旧0.10.0因用户反馈缺药水未验收，已按receipt清理并复核基线。0.10.1已临时部署指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-potion-catalog-before/after.json的6本体/8其他Mod哈希与集合一致。最近验收v0.9.4，不打本轮验收标签。测试退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/potion-catalog-baseline.py cleanup。
 
 本文件适用于整个项目。开始工作时先阅读[开发与工作文档](docs/DEVELOPMENT.md)与[将军角色设计总览](docs/将军角色设计总览.md)，并按当前任务阅读相关源码。
 
@@ -69,7 +69,7 @@
 - 优先沿用模板和游戏现有生命周期、命令、存档机制；针对缺口再增加适配代码。
 - 战斗状态按所属玩家和战斗隔离；不要用静态可变字段保存塔、援军或战斗资源。
 - 内容名称与 ID 保持稳定；中文文本和逻辑分离，数值与实际效果保持一致。
-- 当前任务：0.10.0已实装3种将军专属药水，普通神奇药酒召集1步兵，罕见冰冻药水全体2虚弱＋8格挡，稀有腐化药剂建造或升级四塔各1级后失去2生命，不再额外行动。Release零警告零错误、148药水及既有回归、73资源路径/2文件包通过；均使用原版药水消耗与动态描述。已临时部署指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-potions-before/after.json的6本体/8其他Mod哈希与集合一致。最近验收v0.9.4，本轮待用户复测，未打v0.10.0标签。测试退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/potions-baseline.py cleanup。
+- 当前任务：0.10.1已修复可复现的药水启动缓存遗漏：在ModelDb.InitIds完成后刷新全局三层药水缓存，保留独立专属池与三瓶效果。新增9项目录时序检查、148药水及既有回归通过，Release零警告零错误，73资源路径/2文件包通过；真实控制台画面待复测。旧0.10.0因用户反馈缺药水未验收，已按receipt清理并复核基线。0.10.1已临时部署指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-potion-catalog-before/after.json的6本体/8其他Mod哈希与集合一致。最近验收v0.9.4，不打本轮验收标签。测试退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/potion-catalog-baseline.py cleanup。
 - scripts/generate_card_catalog.py从正式设计导出src/KingdomGeneral/Localization/zhs/cards.json并仅创建缺失的占位文件，不覆盖任何既有卡牌逻辑；Build-General.ps1先运行--check。设计文档的升级说明不直接复制为牌面，费用与原版词条独立存为属性。修改设计后先导出设计JSON/CSV，再同步卡牌目录；不要用生成器覆盖已实现卡牌。
 - 每次只完成一个可验证的小目标，不为尚未确定的玩法搭建大量基础设施。
 - 记录实际执行的命令、结果和未验证事项；编译通过与游戏内可玩分别报告。
@@ -87,7 +87,7 @@
 - 六代取材已确认均位于`D:\steam\steamapps\common`；此前52张原作取材记录（49张改名）及九条召集配套改法见总览。流血补充规则已确认、实装并通过用户测试；士兵补充细则和其余数值仍需审阅，不因找到原作文本而声称已经实现。
 - 原版统计证据：[本机v0.111.0卡池统计](docs/reference/sts2-v0.111.0-card-pools.md)。不要把卡池组成比例当作奖励概率，也不要将额外名额混入单人84种。
 - 编码准备：[本地源码阅读](docs/reference/2026-10-04-source-readiness.md)为历史接口记录。提供源码与现装v0.111.0有差异，准确API以实际DLL为准；0.4.0已核对BaseLib3.4.7 CustomPile/CustomEnums/自动关键词与实际抽牌前生命周期，冷却接BeforeHandDraw。只读反编译材料仍不纳入正式提交。
-- 当前已有角色项目、99卡牌（92实装/7占位）、17英雄、12 IV塔、四基础塔、八兵种、流血/灼伤/冷却/诅咒、21段对白和六件遗物。0.8.2通关验收并清理保存；0.9.4六件遗物经用户复测，临时包清理并保存v0.9.4，135项遗物检查通过。0.10.0三种药水已接入并通过148项本地检查，游戏待复测；多人/先古牌和事件仍未实现，组合平衡及真实存档待验证。
+- 当前已有角色项目、99卡牌（92实装/7占位）、17英雄、12 IV塔、四基础塔、八兵种、流血/灼伤/冷却/诅咒、21段对白和六件遗物。0.8.2通关验收并清理保存；0.9.4六件遗物经用户复测，临时包清理并保存v0.9.4，135项遗物检查通过。0.10.1三种药水已接入，148效果与9目录时序检查通过；0.10.0用户反馈控制台缺失，修复包待复测；多人/先古牌和事件仍未实现，组合平衡及真实存档待验证。
 - 游戏目录已确认：`D:\steam\steamapps\common\Slay the Spire 2`，版本v0.111.0、public-beta、Build24724944。BaseLib实际为3.4.7，位于D:\steam\steamapps\workshop\content\2868840\3737335127\BaseLib；所给反编译为3.4.5，现装DLL优先。首版没有PCK，不需要MegaDot导出；正式资源工具仍待核对。
 
 

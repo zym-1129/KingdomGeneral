@@ -13,6 +13,7 @@ public static class Entry
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
-        GD.Print("[KingdomGeneral] 0.10.0 loaded: three dedicated General potions; BaseLib required.");
+        GeneralPotionCatalogPatches.Register();
+        GD.Print("[KingdomGeneral] 0.10.1 loaded: General potion catalog startup cache fix; BaseLib required.");
     }
 }

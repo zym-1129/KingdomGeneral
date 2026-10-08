@@ -28,8 +28,6 @@ internal static class GeneralRelicChecks
     public static async Task<int> Run()
     {
         var cases = 0;
-        new Harmony("KingdomGeneral.HeadlessRelicCharacterPool").CreateClassProcessor(typeof(CustomRelicModel).Assembly
-            .GetType("BaseLib.Patches.Content.AddCustomCharacters", true)!).Patch();
         void Check(bool ok, string why) { if (!ok) throw new InvalidOperationException(why); cases++; }
         var pool = ModelDb.RelicPool<GeneralRelicPool>();
         var relics = pool.AllRelics.Cast<GeneralRelic>().ToArray();

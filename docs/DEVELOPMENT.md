@@ -1,6 +1,6 @@
-﻿# 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
+# 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.10.0已实装3种将军专属药水，普通神奇药酒召集1步兵，罕见冰冻药水全体2虚弱＋8格挡，稀有腐化药剂建造或升级四塔各1级后失去2生命，不再额外行动。Release零警告零错误、148药水及既有回归、73资源路径/2文件包通过；均使用原版药水消耗与动态描述。已临时部署指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-potions-before/after.json的6本体/8其他Mod哈希与集合一致。最近验收v0.9.4，本轮待用户复测，未打v0.10.0标签。测试退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/potions-baseline.py cleanup。
+本轮状态：0.10.1已修复可复现的药水启动缓存遗漏：在ModelDb.InitIds完成后刷新全局三层药水缓存，保留独立专属池与三瓶效果。新增9项目录时序检查、148药水及既有回归通过，Release零警告零错误，73资源路径/2文件包通过；真实控制台画面待复测。旧0.10.0因用户反馈缺药水未验收，已按receipt清理并复核基线。0.10.1已临时部署指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-potion-catalog-before/after.json的6本体/8其他Mod哈希与集合一致。最近验收v0.9.4，不打本轮验收标签。测试退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/potion-catalog-baseline.py cleanup。
 
 更新日期：2026-10-08（Asia/Shanghai）
 文档状态：0.6.1用户反馈“没有问题，可以保存版本了”，阿斯拉/电云/尼鲁头像及血条下英雄Buff头像通过用户复测。进程检查确认游戏已退出，临时DLL/清单及空目录已删除，receipt=removed；game-hero-icons-before.json的6本体/8其他Mod文件SHA-256及完整集合一致。最近验收版本保存为本地Git v0.6.1；95种卡牌、22种实际效果、73种占位。验收依据为用户反馈，不扩大为完整玩法、全部英雄交互或多人验收。
@@ -9,11 +9,11 @@
 
 最新角色状态：基础最大生命75、初始75／75仍为平衡提案，当前最小原型暂用此值；不每战回满。用户反馈选角介绍过长，要求精简、保留自己添加的内容并参考原版排版；本次按现装原版一次换行整理为身份/战斗特点两段，保留“游戏王国保卫战的玩家”及三项称谓，第二段为“召集英雄与士兵，筑起防线，以号令守护王国，征战高塔。”，同步总览与嵌入文本。角色名仍为将军，精简后的实际排版待游戏内复测。用户已验证旧版能够选中、开局和进入战斗；未将该测试视作75血量最终确认。
 
-最新代码与部署：0.10.0已实装3种将军专属药水，普通神奇药酒召集1步兵，罕见冰冻药水全体2虚弱＋8格挡，稀有腐化药剂建造或升级四塔各1级后失去2生命，不再额外行动。Release零警告零错误、148药水及既有回归、73资源路径/2文件包通过；均使用原版药水消耗与动态描述。已临时部署指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-potions-before/after.json的6本体/8其他Mod哈希与集合一致。最近验收v0.9.4，本轮待用户复测，未打v0.10.0标签。测试退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/potions-baseline.py cleanup。
+最新代码与部署：0.10.1已修复可复现的药水启动缓存遗漏：在ModelDb.InitIds完成后刷新全局三层药水缓存，保留独立专属池与三瓶效果。新增9项目录时序检查、148药水及既有回归通过，Release零警告零错误，73资源路径/2文件包通过；真实控制台画面待复测。旧0.10.0因用户反馈缺药水未验收，已按receipt清理并复核基线。0.10.1已临时部署指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-potion-catalog-before/after.json的6本体/8其他Mod哈希与集合一致。最近验收v0.9.4，不打本轮验收标签。测试退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/potion-catalog-baseline.py cleanup。
 
 最新遗物范围：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，0.9.4六件遗物经用户复测；移除临时诊断后Release零警告零错误、135项遗物及全部既有回归、64资源路径通过，临时包已清理，本体及其他Mod哈希与集合一致；最近验收v0.9.4。
 
-最新药水状态：0.10.0三种药水已实装，进入将军独立药水池并保留原版共享池，全部CombatOnly。腐化药剂四塔建造/升级各1级后失去2生命，撤下额外行动；普通步兵召集、罕见2全体虚弱＋8格挡保持。148项药水检查和既有回归通过，73路径资源校验通过；药水图暂用原版，实际展示与玩法待用户复测。
+最新药水状态：三瓶效果保持0.10.0，0.10.1修复可复现的全局目录缓存遗漏；新增9项时序检查确认控制台数据来源、原版池保留、无重复与专属范围，148效果检查保持通过。已临时部署待真实控制台列表及使用复测；缓存路径复现不等同于已确认用户实际画面唯一原因。
 
 最新专属对话：0.8.2将总览现有21段57句接入，覆盖8位先古之民及建筑师；用户指定瓦库/达弗/坦克斯原话保持。418项实际程序集检查通过，角色ID/重复键/继续按钮/原版胜利回调及语言重载已验证。全局首遇仍优先，不自动补播索引0；不加入配音或改变礼物。用户确认正常通关；不扩大为全部先古候选或多人验收。
 
@@ -473,7 +473,7 @@ BaseLib 文档提供自定义角色及内容池支持，并说明可以用 `Plac
 - [x] 核对本机药水品质与故障机器人专属示例、王国保卫战本地药水文本，提出普通/罕见/稀有各1种专属草案。
 - [x] 用户认可上一轮三种专属药水核心方案，同步确认状态。
 - [x] 核对药水池及使用生命周期，实装3专属，腐化药剂最新建造/升级四塔并失去2生命；148项本地检查覆盖原生消耗、上限、补兵、替换、隔离与描述。
-- [ ] 游戏复测三瓶描述/图标/使用及药水池，确认空位/IV塔阵、兵营进度、满员替换、低血量与圣剑；多人完整流程、随机奖励频率和平衡仍待观察。
+- [ ] 复测0.10.1控制台“添加药水”能看到三瓶，及描述/图标/原生使用；确认空位/IV塔阵、兵营进度、满员替换、低血量与圣剑。测试退出后Remove与potion-catalog-baseline.py cleanup，按反馈保存验收版本；多人完整流程、随机奖励频率和平衡仍待观察。
 - [x] 核对本机8位先古之民、建筑师中文/英文表及对白流程，按剧情、英雄语音与本地Boss关实句写入20段54句草案。
 - [x] 按用户原话追加瓦库恶魔引荐段并修改达弗/坦克斯复访回应，更新为21段57句，保留已有20个文案ID。
 - [x] 按用户选定的安布拉封印和全视之魔眼决战，核对二/五代本地剧情与名称，提出两个专属事件的正文、三项选择、结局及战斗草案。
@@ -1368,3 +1368,11 @@ Build-General.ps1与SmokeTests Release零警告零错误；99模型/198描述/99
 执行Build-General.ps1、SmokeTests Release均零警告零错误。新增148项调用真实PotionModel.OnUseWrapper（不以手工移除替代）及BaseLib注册/本地化/图标路径、PotionFactory/GetUnlockedPotions、FreeLoadout 0.11.0 AddPotionsTab.SearchKeyOf；原生当前瓶移除、0能量、3品质、存取恢复、召集/科技/满员、人工制品/不吃敏捷、空位/III/四种IV/满级、自损/知识/宝石/跨持有者、致命生命结算通过。99模型/198牌面/99升级着色、135遗物/36目录、284单人牌/418对话及所有既有回归保持通过。测试最初直接读取OutlinePath和弱化HoverTip图片调用了未初始化Godot原生环境，测试进程终止；改为核对实际BaseLib PackedOutlinePath并仅在测试屏蔽Power.Icon加载，正式代码未加绕过渲染补丁。verify_character_assets.py核对原版图集精灵和导入资源共73路径，包仅DLL/清单；nativeRenderingTested=false。
 
 临时部署：无SlayTheSpire2进程，独立potions-baseline.py before对照v0.9.4清理快照通过；Install/after成功，仅指定mods/KingdomGeneral两文件，receipt=installed-awaiting-user-test，6本体/8其他Mod SHA256及完整集合一致。旧0.9.4部署不再存在，构建包与源码保留。同步AGENTS/总览原药水章节/本文入口、待办及工作记录，保存本地Git待复测提交，不创建v0.10.0验收标签。下一步用户重启在药水图鉴/控制台添加三瓶后复测描述、使用、血量与塔级；退出后Remove和potions-baseline.py cleanup再按反馈保存版本。
+
+本轮0.10.1控制台药水目录修复：用户反馈0.10.0控制台无法看到药水。只读核对实际FreeLoadout0.11.0 AddPotionsTab，列表来源为ModelDb.AllPotionPools.SelectMany(AllPotions)；原版ModelDb将AllCharacterPotionPools/AllPotionPools/AllPotions缓存，角色集合在首次查询时固定。原有148药水检查在所有模型注册后执行，未覆盖缓存建立时序；这些通过不能证明用户实际面板可见。
+
+新增GeneralPotionCatalogChecks启动复现：先应用实际BaseLib AddCustomCharacters、构建除General外的模型，读取并缓存真实全局药水目录，再用原生ModelDb.Inject注册General并执行InitIds。未修复时实际SmokeTests命令退出1，报“FreeLoadout source is missing the three potions after late General registration.”；不是手工构造列表。测试初次遇到Harmony装载、日志环境与序列化缓存初始化限制，移至独立测试方法并复用隔离日志探针、初始化原生序列化缓存后到达上述失败；这些测试环境问题不当作游戏根因。
+
+实现GeneralPotionCatalogPatches：仅在原生InitIds末尾且General已存在时，将三层全局药水缓存置空，使后续列表重新枚举BaseLib已注册的角色池；不用共享池绕过专属范围，不替换FreeLoadout条目或取得逻辑，不改变药水效果。新增9项检查覆盖早读/晚注册、实际控制台来源、全局目录、原版集合完整保留、无重复、角色分类、共享池与其他角色专属范围；同一失败命令修复后通过。缓存遗漏是已复現并修复的路径，实际用户启动时序与Godot面板未直接观测，不认定它是唯一根因。无临时DEBUG诊断钩子。
+
+实际执行Build-General.ps1及SmokeTests Release，零警告零错误；9目录时序/148药水/135遗物/36遗物反馈/284单人牌/418对白及全部既有机制、99模型/198描述/99升级颜色检查通过。verify_character_assets.py通过73路径及2文件包。无游戏进程时按receipt Remove清理0.10.0，potions-baseline.py cleanup通过；新potion-catalog-baseline.py独立before/Install/after通过，6本体/8其他Mod SHA256与完整集合一致。0.10.1待真实控制台列表与使用复测，receipt=installed-awaiting-user-test，仅自己的两文件；0.10.0未验收，不打标签。三个入口原状态/药水章节/待办同步，代码保存待复测Git提交，最近验收仍v0.9.4。下一步用户重新启动在添加药水页检查神奇药酒、冰冻药水、腐化药剂并实际使用，退出后Remove及potion-catalog-baseline.py cleanup再按反馈继续修复或保存版本。
