@@ -1,4 +1,4 @@
-using Godot;
+﻿using Godot;
 using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Modding;
 
@@ -13,6 +13,6 @@ public static class Entry
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
-        GD.Print("[KingdomGeneral] 0.9.4 loaded: relic compendium/preview fixes and Merchant Guild upgrade; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.10.0 loaded: three dedicated General potions; BaseLib required.");
     }
 }

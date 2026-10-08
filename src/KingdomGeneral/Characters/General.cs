@@ -4,6 +4,7 @@ using KingdomGeneral.Localization;
 using KingdomGeneral.CardPools;
 using KingdomGeneral.RelicPools;
 using KingdomGeneral.Relics;
+using KingdomGeneral.PotionPools;
 using KingdomGeneral.Cards.Models;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
@@ -24,10 +25,10 @@ public sealed class General : PlaceholderCharacterModel
     public override int StartingHp => 75;
     public override int StartingGold => 99;
 
-    // Own gameplay pools; potions still use the temporary Ironclad pool.
+    // Dedicated gameplay pools; native shared rewards remain available.
     public override CardPoolModel CardPool => ModelDb.CardPool<GeneralCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<GeneralRelicPool>();
-    public override PotionPoolModel PotionPool => ModelDb.Character<Ironclad>().PotionPool;
+    public override PotionPoolModel PotionPool => ModelDb.PotionPool<GeneralPotionPool>();
     public override IEnumerable<CardModel> StartingDeck =>
     [
         ModelDb.Card<GeneralStrike>(), ModelDb.Card<GeneralStrike>(),

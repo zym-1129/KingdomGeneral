@@ -48,8 +48,11 @@ var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", thro
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
 var nativeRelicModels = game.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)
     && type.Namespace is "MegaCrit.Sts2.Core.Models.Relics" or "MegaCrit.Sts2.Core.Models.RelicPools");
+var nativePotionModels = game.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)
+    && (type.Namespace?.StartsWith("MegaCrit.Sts2.Core.Models.Potions", StringComparison.Ordinal) == true
+        || type.Namespace == "MegaCrit.Sts2.Core.Models.PotionPools"));
 var models = names.Select(name => game.GetType("MegaCrit.Sts2.Core.Models." + name, throwOnError: true)!)
-    .Concat(nativeRelicModels).Concat(customModels).Distinct().ToArray();
+    .Concat(nativeRelicModels).Concat(nativePotionModels).Concat(customModels).Distinct().ToArray();
 // Match BaseLib's runtime namespace. The old fixture skipped this patch and
 // therefore could not detect hardcoded, unprefixed localization keys.
 var prefixPatch = baseLib.GetType("BaseLib.Patches.Content.PrefixIdPatch", true)!;
@@ -141,8 +144,9 @@ var soloCardCombatCases = await SoloCardCombatChecks.Run();
 var dialogueCases = GeneralDialogueChecks.Run();
 var relicCases = await GeneralRelicChecks.Run();
 var relicFeedbackCases = GeneralFeedbackChecks.Run();
+var potionCases = await GeneralPotionChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    relicCases, relicFeedbackCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    relicCases, relicFeedbackCases, potionCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -277,6 +281,7 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     // Native language loading supplies English fallback. The beta's Chinese
     // ancient table omits common PROCEED keys required by the ending option.
     tables.Add("relics", Activator.CreateInstance(locTable, new object?[] { "relics", ReadPckTranslations("localization/zhs/relics.json"), null })!);
+    tables.Add("potions", Activator.CreateInstance(locTable, new object?[] { "potions", ReadPckTranslations("localization/zhs/potions.json"), null })!);
     var ancientFallback = Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/eng/ancients.json"), null })!;
     tables.Add("ancients", Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/zhs/ancients.json"), ancientFallback })!);
     locManager.GetField("_tables", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, tables);

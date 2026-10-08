@@ -8,9 +8,15 @@ import struct
 
 
 def verify(pck: Path, project_root: Path) -> dict:
-    source = "\n".join(path.read_text(encoding="utf-8") for folder in ("Characters", "Cards", "Powers", "Soldiers", "Relics")
+    source = "\n".join(path.read_text(encoding="utf-8") for folder in ("Characters", "Cards", "Powers", "Soldiers", "Relics", "Potions")
                        for path in (project_root / "src/KingdomGeneral" / folder).rglob("*.cs"))
     paths = re.findall(r'"res://([^"\n]+)"', source)
+    # Potion paths interpolate a temporary native icon name; verify the actual resources.
+    paths = [path for path in paths if "{icon}" not in path]
+    for icon in ("strength_potion", "weak_potion", "poison_potion"):
+        paths.extend((f"images/atlases/potion_atlas.sprites/{icon}.tres",
+                      f"images/atlases/potion_outline_atlas.sprites/{icon}.tres",
+                      f"images/potions/large/{icon}.png"))
     paths.append("images/atlases/card_atlas.sprites/beta.tres")  # Actual CardModel.MissingPortraitPath.
     # RelicModel builds these native paths from the temporary IconBaseName.
     for icon in ("cracked_core", "infused_core", "lizard_tail", "vajra", "frozen_egg", "oddly_smooth_stone"):

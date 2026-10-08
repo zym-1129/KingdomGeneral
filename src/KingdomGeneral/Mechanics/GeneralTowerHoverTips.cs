@@ -33,6 +33,7 @@ public static class GeneralTowerHoverTips
             case GeneralTowerBranch.Dwaarp: yield return HoverTipFactory.FromPower<GeneralBurnPower>(); break;
         }
     }
+    public static IHoverTip ForSummon() => Text(GeneralTowerKind.Barracks, "summon");
     public static IEnumerable<IHoverTip> ForCard(string designId) => designId switch
     {
         "GENERAL_BUILD_ARCHERS" => ForTower(GeneralTowerKind.Archers),
