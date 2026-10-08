@@ -12,6 +12,7 @@ public static class Entry
         GeneralCooldownPile.Register();
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();
-        GD.Print("[KingdomGeneral] 0.6.1 loaded: corrected hero portraits and combat buff icons; BaseLib required.");
+        GeneralDialoguePatches.Register();
+        GD.Print("[KingdomGeneral] 0.8.2 loaded: General ancient and Architect dialogues registered; BaseLib required.");
     }
 }

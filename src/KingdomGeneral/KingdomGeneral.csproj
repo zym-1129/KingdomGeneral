@@ -33,6 +33,7 @@
     <EmbeddedResource Include="Localization\zhs\keywords.json" />
     <EmbeddedResource Include="Localization\zhs\monsters.json" />
     <EmbeddedResource Include="Localization\zhs\tower_choices.json" />
+    <EmbeddedResource Include="Localization\zhs\dialogues.json" />
     <EmbeddedResource Include="Assets\HeroPortraits\*.png" />
     <EmbeddedResource Include="Assets\HeroPortraits\sources.json" />
     <None Update="KingdomGeneral.json" CopyToOutputDirectory="PreserveNewest" />

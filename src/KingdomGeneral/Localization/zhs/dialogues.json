@@ -1,0 +1,398 @@
+[
+  {
+    "id": "GENERAL_DIALOGUE_NEOW_FIRST",
+    "ancient": "NEOW",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "……指挥官……还能……继续吗……"
+      },
+      {
+        "speaker": "char",
+        "text": "军旗还在。就还有下一道防线。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "……那就……召集他们……上去……"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_NEOW_REPEAT",
+    "ancient": "NEOW",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "……你的……战争……还没结束……"
+      },
+      {
+        "speaker": "char",
+        "text": "为了王国。全军，重新集结。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_DARV_FIRST",
+    "ancient": "DARV",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "将军！我这儿有剑、有护甲，还有……能冒烟的好东西！"
+      },
+      {
+        "speaker": "char",
+        "text": "先给工兵。能用的带走，剩下的加固阵地。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "哈哈，连我的破烂也能上战场！"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_DARV_REPEAT",
+    "ancient": "DARV",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "还缺武器？那堆里自己找吧！"
+      },
+      {
+        "speaker": "char",
+        "text": "来把锤子，现在是锤子时间！"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_TEZCATARA_FIRST",
+    "ancient": "TEZCATARA",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "亲爱的，军旗都熏黑了！要我替你烧干净吗？"
+      },
+      {
+        "speaker": "char",
+        "text": "旗留下。前面的敌人，你可以烧。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "呵呵，好挑剔的小将军。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_TEZCATARA_REPEAT",
+    "ancient": "TEZCATARA",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "今天带着什么烦恼来呢，亲爱的？"
+      },
+      {
+        "speaker": "char",
+        "text": "需要点火？先给炮兵。军旗不许烧。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_OROBAS_FIRST",
+    "ancient": "OROBAS",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "军队！好多军队！！人类、精灵、黑甲骑士——谁听谁的？！"
+      },
+      {
+        "speaker": "char",
+        "text": "都听我的。曾经的敌人，也能守同一道防线。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "那我也要听！快讲！快讲！！"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_OROBAS_REPEAT",
+    "ancient": "OROBAS",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "这次懂了什么！？快说！！"
+      },
+      {
+        "speaker": "char",
+        "text": "知识就是力量。情报交给我，火力交给炮兵。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_PAEL_FIRST",
+    "ancient": "PAEL",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "将军……你身后总是有脚步声……不累吗……"
+      },
+      {
+        "speaker": "char",
+        "text": "从利尼维亚到沙漠，总有人等着我下令。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "那就……让我的一部分……替你分担吧……"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_PAEL_REPEAT",
+    "ancient": "PAEL",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "你又……走过了那么多战场……"
+      },
+      {
+        "speaker": "char",
+        "text": "这一段我来守。你歇着。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_NONUPEIPE_FIRST",
+    "ancient": "NONUPEIPE",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "这些补丁，也是你们王国的勋章吗？"
+      },
+      {
+        "speaker": "char",
+        "text": "这是利尼维亚的泥，沙漠的沙，还有黑暗军团的烟。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "有趣。你的下一身装束，该让整支军队都看得见。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_NONUPEIPE_REPEAT",
+    "ancient": "NONUPEIPE",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "你想让人怎样记住你，将军？"
+      },
+      {
+        "speaker": "char",
+        "text": "让他们记住，我们一起回来了。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_TANX_FIRST",
+    "ancient": "TANX",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "将军！！你的武器在哪儿？！"
+      },
+      {
+        "speaker": "char",
+        "text": "弓箭、法术、炮火。你想先试哪一种？"
+      },
+      {
+        "speaker": "ancient",
+        "text": "全都要！！让战场热闹起来！！"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_TANX_REPEAT",
+    "ancient": "TANX",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "这回别躲在军队后面！！"
+      },
+      {
+        "speaker": "char",
+        "text": "我没有恐惧。毕竟我可不想永生不死。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_VAKUU_FIRST",
+    "ancient": "VAKUU",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "替国王守城，替黑暗巫师征战……你很会挑主人。"
+      },
+      {
+        "speaker": "char",
+        "text": "维兹南把最难的战场交给我。你最好也先说明任务。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "任务很简单。价格，才值得慢慢谈。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_VAKUU_REPEAT",
+    "ancient": "VAKUU",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "又想借我的力量？你知道代价。"
+      },
+      {
+        "speaker": "char",
+        "text": "魔法从来不是免费的。说吧，这回要什么？"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_VAKUU_DEMONS",
+    "ancient": "VAKUU",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "摩洛克和奥洛克向我提起过你，利尼维亚守护者"
+      },
+      {
+        "speaker": "char",
+        "text": "那你应该知道我不会被恶魔欺骗"
+      },
+      {
+        "speaker": "ancient",
+        "text": "那么，做笔交易怎么样？"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_ARCHITECT_FIRST",
+    "ancient": "THE_ARCHITECT",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "你能走到这里很了不起！"
+      },
+      {
+        "speaker": "char",
+        "text": "维兹南也这么欢迎过我。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "需要策略指导吗？"
+      },
+      {
+        "speaker": "char",
+        "text": "利尼维亚守过，安布拉封过。现在，轮到你的防线了。"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_ARCHITECT_SECOND",
+    "ancient": "THE_ARCHITECT",
+    "visitIndex": 1,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "我们又面对面了。"
+      },
+      {
+        "speaker": "char",
+        "text": "守过利尼维亚，也率军抵过王城。攻守两边，我都熟。"
+      },
+      {
+        "speaker": "ancient",
+        "text": "你的攻城武器呢？"
+      },
+      {
+        "speaker": "char",
+        "text": "弓箭手，瞄准。炮兵，装填。准备迎接荣耀！"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_ARCHITECT_THIRD",
+    "ancient": "THE_ARCHITECT",
+    "visitIndex": 2,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "我听说了你的丰功伟绩，将军。"
+      },
+      {
+        "speaker": "char",
+        "text": "利尼维亚的城墙、安布拉的封印、维兹南的战旗。你想先问哪一场？"
+      },
+      {
+        "speaker": "ancient",
+        "text": "敌人犯错时我从不打断他们。"
+      },
+      {
+        "speaker": "char",
+        "text": "很好。那就别打断我的军令。全军，进攻！"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_ARCHITECT_REPEAT",
+    "ancient": "THE_ARCHITECT",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "不好意思，我们已经关门了，改天再来吧。"
+      },
+      {
+        "speaker": "char",
+        "text": "炮兵，替我敲门。"
+      }
+    ]
+  }
+]

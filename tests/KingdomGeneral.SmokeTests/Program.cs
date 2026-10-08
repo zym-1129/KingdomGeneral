@@ -39,6 +39,8 @@ var names = new[]
 {
     "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Powers.FastenPower",
+    "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
+    "Events.Neow", "Events.Darv", "Events.Tezcatara", "Events.Orobas", "Events.Pael", "Events.Nonupeipe", "Events.Tanx", "Events.Vakuu", "Events.TheArchitect",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
     "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Monsters.TwigSlimeS", "Enchantments.Instinct"
 };
@@ -133,8 +135,9 @@ var heroPortraitCases = HeroPortraitChecks.Run();
 var towerFeedbackCases = await TowerFeedbackChecks.Run();
 var fourthTierTowerCases = await FourthTierTowerCombatChecks.Run();
 var soloCardCombatCases = await SoloCardCombatChecks.Run();
+var dialogueCases = GeneralDialogueChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -266,6 +269,10 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     tables.Add("monsters", Activator.CreateInstance(locTable, new object?[] { "monsters", ReadPckTranslations("localization/zhs/monsters.json"), null })!);
     tables.Add("static_hover_tips", Activator.CreateInstance(locTable, new object?[] { "static_hover_tips", ReadPckTranslations("localization/zhs/static_hover_tips.json"), null })!);
     tables.Add("intents", Activator.CreateInstance(locTable, new object?[] { "intents", ReadPckTranslations("localization/zhs/intents.json"), null })!);
+    // Native language loading supplies English fallback. The beta's Chinese
+    // ancient table omits common PROCEED keys required by the ending option.
+    var ancientFallback = Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/eng/ancients.json"), null })!;
+    tables.Add("ancients", Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/zhs/ancients.json"), ancientFallback })!);
     locManager.GetField("_tables", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, tables);
     locManager.GetMethod("LoadLocFormatters", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null);
 }

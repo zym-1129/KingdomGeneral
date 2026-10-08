@@ -12,6 +12,8 @@ $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE = '1'
 $env:DOTNET_GENERATE_ASPNET_CERTIFICATE = 'false'
 & python (Join-Path $PSScriptRoot 'generate_card_catalog.py') --check
 if ($LASTEXITCODE -ne 0) { throw '卡牌目录未同步，请先执行generate_card_catalog.py。' }
+& python (Join-Path $PSScriptRoot 'sync_dialogue_catalog.py') --check
+if ($LASTEXITCODE -ne 0) { throw '对话目录未同步，请先执行sync_dialogue_catalog.py。' }
 & dotnet build $project -c Release '-p:NuGetAudit=false' '--ignore-failed-sources' "-p:GameDirectory=$GameDirectory" "-p:BaseLibDirectory=$BaseLibDirectory"
 if ($LASTEXITCODE -ne 0) { throw '构建失败，未生成部署包。' }
 $packageDirectory = Join-Path $projectRoot 'artifacts/KingdomGeneral'
