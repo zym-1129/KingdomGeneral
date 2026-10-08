@@ -81,6 +81,12 @@ public abstract class GeneralHeroPower : CustomPowerModel
         { turn.Fired = true; await GeneralSoldierCmd.SummonDesertWarrior(context, Owner.Player!); }
         if (play.Card.Type == CardType.Attack)
         {
+            if (Hero == GeneralHero.GeraldBeyond)
+                foreach (var soldier in GeneralSoldierCmd.Active(Owner.Player!))
+                {
+                    await CreatureCmd.GainBlock(soldier, 1, ValueProp.Unpowered, null);
+                    await PowerCmd.Apply<StrengthPower>(context, soldier, 1, Owner, null);
+                }
             if (Hero == GeneralHero.Alleria && !turn.Fired)
             { turn.Fired = true; await DamageAll(context, 6); }
             if (Hero == GeneralHero.Asra && !turn.Fired)
@@ -148,10 +154,10 @@ public abstract class GeneralHeroPower : CustomPowerModel
     public override async Task AfterDamageReceived(PlayerChoiceContext context, Creature target, DamageResult result,
         ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (IsActive && Hero == GeneralHero.Gerald && target == Owner && result.BlockedDamage > 0
+        if (IsActive && (Hero is GeneralHero.Gerald or GeneralHero.GeraldBeyond) && target == Owner && result.BlockedDamage > 0
             && props.IsPoweredAttack() && dealer is { IsAlive: true, Side: CombatSide.Enemy }
             && dealer.CombatState == Owner.CombatState)
-            await CreatureCmd.Damage(context, dealer, result.BlockedDamage, ValueProp.Unpowered, Owner, null, null);
+            await CreatureCmd.Damage(context, dealer, result.BlockedDamage * (Hero == GeneralHero.GeraldBeyond ? 2 : 1), ValueProp.Unpowered, Owner, null, null);
     }
     public override async Task AfterEnergySpent(CardModel card, int amount)
     {

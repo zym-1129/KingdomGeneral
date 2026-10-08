@@ -19,7 +19,7 @@ internal static class HeroPortraitChecks
         using var manifest = assembly.GetManifestResourceStream("KingdomGeneral.Assets.HeroPortraits.sources.json")!;
         using var data = JsonDocument.Parse(manifest);
         var entries = data.RootElement.EnumerateArray().ToArray();
-        var expected = Enum.GetNames<GeneralHero>().Order().ToArray();
+        var expected = Enum.GetValues<GeneralHero>().Select(GeneralHeroPortraits.PortraitSource).Distinct().Select(h => h.ToString()).Order().ToArray();
         // Validate the actual combat icon call site, not only the hover texture
         // getter. A getter can have been inlined before late mod registration.
         var reload = AccessTools.Method(typeof(NPower), "Reload");
@@ -69,7 +69,8 @@ internal static class HeroPortraitChecks
         {
             foreach (var hero in Enum.GetValues<GeneralHero>())
             {
-                var texture = DummyTexture(); cache.Add(hero, texture);
+                var source = GeneralHeroPortraits.PortraitSource(hero);
+                if (!cache.TryGetValue(source, out var texture)) { texture = DummyTexture(); cache.Add(source, texture); }
                 var power = GeneralHeroCmd.Prototype(hero);
                 if (!ReferenceEquals(GeneralHeroPortraits.CombatIcon(power), texture)
                     || !ReferenceEquals(GeneralHeroPortraits.CombatFlashIcon(power), texture))
@@ -85,7 +86,7 @@ internal static class HeroPortraitChecks
             harmony.Unpatch(smallGetter, HarmonyPatchType.All, harmony.Id);
             harmony.Unpatch(bigGetter, HarmonyPatchType.All, harmony.Id);
         }
-        return entries.Length + 3 + 2 + 17 * 2 + 2;
+        return entries.Length + 3 + 2 + Enum.GetValues<GeneralHero>().Length * 2 + 2;
     }
     private static Texture2D DummyTexture()
     {

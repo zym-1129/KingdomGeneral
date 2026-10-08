@@ -10,6 +10,7 @@ MODELS = ROOT / "src/KingdomGeneral/Cards/Models"
 OUTPUT = ROOT / "src/KingdomGeneral/Localization/zhs/cards.json"
 IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST", "GENERAL_RAIN_OF_FIRE", "GENERAL_ESTABLISH_LINE", 'GENERAL_GERALD', 'GENERAL_ALLERIA', 'GENERAL_ALRIC', 'GENERAL_ERIDAN', 'GENERAL_ASRA', 'GENERAL_ELORA', 'GENERAL_MAGNUS', 'GENERAL_EISKALT', 'GENERAL_BONEHART', 'GENERAL_NYRU', 'GENERAL_VEZNAN', 'GENERAL_DIANYUN', 'GENERAL_TEN_SHI', 'GENERAL_WILBUR', 'GENERAL_ASHBITE', 'GENERAL_NIVUS', 'GENERAL_DENAS'}
 IMPLEMENTED.update({'GENERAL_ARCANE_ARCHERS', 'GENERAL_DWAARP', 'GENERAL_SORCERER_MAGE', 'GENERAL_MUSKETEER_GARRISON', 'GENERAL_BLADE_SINGERS_HALL', 'GENERAL_TESLA_X104', 'GENERAL_HOLY_ORDER', 'GENERAL_BLAZING_GEM', 'GENERAL_RANGERS_HIDEOUT', 'GENERAL_SPECTERS_MAUSOLEUM', 'GENERAL_BARBARIAN_HALL', 'GENERAL_BATTLE_MECHA_T200'})
+IMPLEMENTED.update({'GENERAL_KINGDOM_ATLAS', 'GENERAL_GENERAL_EPIC'})
 
 
 def class_name(card_id):
@@ -139,6 +140,8 @@ def export_card(card):
             dynamic_base = re.sub(pattern, "{" + var + ":diff()}", dynamic_base, count=1)
             dynamic_up = re.sub(pattern, "{" + var + ":diff()}", dynamic_up, count=1)
         description = upgrade_description(dynamic_base, dynamic_up)
+    if card["id"] == "GENERAL_GENERAL_EPIC":
+        description = "本场战斗中，首次受到致命伤害时，防止此次伤害，并将生命恢复至最大生命的{HealPercent:diff()}%。\n不可叠加。"
     targets = {"自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}
     # A soldier command still requires choosing the enemy that will receive its attack.
     target = "AnyEnemy" if card["id"] == "GENERAL_RALLY" else targets[card["target"]]

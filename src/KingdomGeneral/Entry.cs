@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.11.2 loaded: Burn and tower curse tick after native turn initialization, before enemy actions; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.12.0 loaded: General ancient cards use BaseLib transcendence/tome integration; fatal protection is once per combat; BaseLib required.");
     }
 }

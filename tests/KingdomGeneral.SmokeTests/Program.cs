@@ -38,11 +38,12 @@ var database = game.GetType("MegaCrit.Sts2.Core.Models.ModelDb", throwOnError: t
 var names = new[]
 {
     "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn",
+    "Cards.Break", "Cards.Neutralize", "Cards.Suppress", "Cards.Unleash", "Cards.Protector", "Cards.FallingStar", "Cards.MeteorShower", "Cards.Dualcast", "Cards.Quadcast", "Cards.Doubt",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Relics.TouchOfOrobas", "Powers.FastenPower",
     "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
     "Events.Neow", "Events.Darv", "Events.Tezcatara", "Events.Orobas", "Events.Pael", "Events.Nonupeipe", "Events.Tanx", "Events.Vakuu", "Events.TheArchitect",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Monsters.TwigSlimeS", "Enchantments.Instinct",
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Monsters.TwigSlimeS", "Enchantments.Instinct", "Enchantments.Nimble",
     "Acts.Overgrowth", "Acts.Hive", "Acts.Glory", "Singleton.MultiplayerScalingModel"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
@@ -52,8 +53,10 @@ var nativeRelicModels = game.GetTypes().Where(type => !type.IsAbstract && abstra
 var nativePotionModels = game.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)
     && (type.Namespace?.StartsWith("MegaCrit.Sts2.Core.Models.Potions", StringComparison.Ordinal) == true
         || type.Namespace == "MegaCrit.Sts2.Core.Models.PotionPools"));
+var nativeCardModels = game.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)
+    && type.Namespace is "MegaCrit.Sts2.Core.Models.Cards" or "MegaCrit.Sts2.Core.Models.CardPools");
 var models = names.Select(name => game.GetType("MegaCrit.Sts2.Core.Models." + name, throwOnError: true)!)
-    .Concat(nativeRelicModels).Concat(nativePotionModels).Concat(customModels).Distinct().ToArray();
+    .Concat(nativeRelicModels).Concat(nativePotionModels).Concat(nativeCardModels).Concat(customModels).Distinct().ToArray();
 // Match BaseLib's runtime namespace. The old fixture skipped this patch and
 // therefore could not detect hardcoded, unprefixed localization keys.
 var prefixPatch = baseLib.GetType("BaseLib.Patches.Content.PrefixIdPatch", true)!;
@@ -87,7 +90,7 @@ Require(cards.Length == 99 && cards.Select(card => Read(card, "DesignId")).Disti
 Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
 Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
 Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
-Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 92, "All 17 heroes, Strike, Defend, Arterial Strike, Rain of Fire and construction implement designed effects.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 94, "Basic/solo and two Ancient cards implement designed effects; five multiplayer cards remain placeholders.");
 
 using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
 using var catalogDocument = JsonDocument.Parse(catalogStream);
@@ -151,8 +154,11 @@ var potionCases = await GeneralPotionChecks.Run();
 var exclusivityCases = GeneralExclusivityChecks.Run();
 var eventCases = await GeneralEventChecks.Run();
 var turnStartDamageCases = await TurnStartDamageChecks.Run();
+// Resolve this generic-helper fixture after the native dependency resolver is installed.
+var ancientCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("AncientCardChecks", true)!
+    .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    eventCases, turnStartDamageCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    eventCases, turnStartDamageCases, ancientCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -288,7 +294,7 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     // ancient table omits common PROCEED keys required by the ending option.
     tables.Add("relics", Activator.CreateInstance(locTable, new object?[] { "relics", ReadPckTranslations("localization/zhs/relics.json"), null })!);
     tables.Add("potions", Activator.CreateInstance(locTable, new object?[] { "potions", ReadPckTranslations("localization/zhs/potions.json"), null })!);
-    foreach (var table in new[] { "events", "encounters", "card_selection", "gameplay_ui", "characters" })
+    foreach (var table in new[] { "events", "encounters", "card_selection", "gameplay_ui", "characters", "enchantments" })
         tables.Add(table, Activator.CreateInstance(locTable, new object?[] { table, ReadPckTranslations("localization/zhs/" + table + ".json"), null })!);
     var ancientFallback = Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/eng/ancients.json"), null })!;
     tables.Add("ancients", Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/zhs/ancients.json"), ancientFallback })!);

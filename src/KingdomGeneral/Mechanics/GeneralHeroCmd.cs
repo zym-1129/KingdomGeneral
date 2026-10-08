@@ -15,6 +15,7 @@ public static class GeneralHeroCmd
     public static GeneralHeroPower Prototype(GeneralHero hero) => hero switch
     {
         GeneralHero.Gerald => ModelDb.Power<GeneralGeraldPower>(),
+        GeneralHero.GeraldBeyond => ModelDb.Power<GeneralGeraldBeyondPower>(),
         GeneralHero.Alleria => ModelDb.Power<GeneralAlleriaPower>(),
         GeneralHero.Alric => ModelDb.Power<GeneralAlricPower>(),
         GeneralHero.Eridan => ModelDb.Power<GeneralEridanPower>(),

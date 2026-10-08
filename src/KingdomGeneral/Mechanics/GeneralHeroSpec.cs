@@ -1,6 +1,6 @@
 namespace KingdomGeneral.Mechanics;
 
-public enum GeneralHero { Gerald, Alleria, Alric, Eridan, Asra, Elora, Magnus, Eiskalt, Bonehart, Nyru, Veznan, Dianyun, TenShi, Wilbur, Ashbite, Nivus, Denas }
+public enum GeneralHero { Gerald, Alleria, Alric, Eridan, Asra, Elora, Magnus, Eiskalt, Bonehart, Nyru, Veznan, Dianyun, TenShi, Wilbur, Ashbite, Nivus, Denas, GeraldBeyond }
 
 // Immutable card numbers. Turn/residence state belongs to the active Power.
 public sealed record GeneralHeroSpec(int Damage = 0, int UpDamage = 0, int Hits = 1,
@@ -11,6 +11,7 @@ public sealed record GeneralHeroSpec(int Damage = 0, int UpDamage = 0, int Hits 
     public static GeneralHeroSpec For(GeneralHero hero) => hero switch
     {
         GeneralHero.Gerald => new(Block: 8, UpBlock: 10),
+        GeneralHero.GeraldBeyond => new(Block: 12, UpBlock: 15),
         GeneralHero.Alleria => new(10, 13),
         GeneralHero.Alric => new(5, 7, Block: 5, UpBlock: 7),
         GeneralHero.Eridan => new(6, 8, Hits: 2),

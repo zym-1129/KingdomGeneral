@@ -35,6 +35,7 @@ internal static class HeroCombatChecks
         // Independent instant-effect oracle, not read from the implementation.
         var expected = new[] {
             (GeneralHero.Gerald,0,0,1,8,10,0,0,0,0,0,0),
+            (GeneralHero.GeraldBeyond,0,0,1,12,15,0,0,0,0,0,0),
             (GeneralHero.Alleria,10,13,1,0,0,0,0,0,0,0,0),
             (GeneralHero.Alric,5,7,1,5,7,0,0,0,0,0,0),
             (GeneralHero.Eridan,6,8,2,0,0,0,0,0,0,0,0),
@@ -53,7 +54,7 @@ internal static class HeroCombatChecks
             (GeneralHero.Denas,0,0,1,12,16,0,0,0,0,0,0)
         };
         var models = ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().AllCards.OfType<GeneralHeroCard>().ToArray();
-        Check(models.Length == 17, "17 distinct hero models");
+        Check(models.Length == 18, "17 normal heroes plus transcendent Gerald");
         foreach (var row in expected)
         foreach (var upgraded in new[] { false, true })
         {

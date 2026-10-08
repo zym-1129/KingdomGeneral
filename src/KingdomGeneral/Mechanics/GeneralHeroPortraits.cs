@@ -51,6 +51,7 @@ public static class GeneralHeroPortraits
     }
     private static Texture2D GetPortrait(GeneralHero hero)
     {
+        hero = PortraitSource(hero);
         if (!Textures.TryGetValue(hero, out var texture))
         {
             using var stream = typeof(GeneralHeroPortraits).Assembly.GetManifestResourceStream(
@@ -65,4 +66,5 @@ public static class GeneralHeroPortraits
         }
         return texture;
     }
+    public static GeneralHero PortraitSource(GeneralHero hero) => hero == GeneralHero.GeraldBeyond ? GeneralHero.Gerald : hero;
 }
