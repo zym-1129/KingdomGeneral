@@ -1,0 +1,45 @@
+using Godot;
+using KingdomGeneral.Encounters;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
+using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+
+namespace KingdomGeneral.Monsters;
+
+public sealed class GeneralOverseer : GeneralEventMonster
+{
+    public override int MinInitialHp => 160;
+    public override int MaxInitialHp => 160;
+    protected override string LocalizationSection => "Overseer";
+    protected override float PlaceholderScale => 1.5f;
+    protected override Color PlaceholderColor => new("C2A4FFFF");
+    protected override MonsterMoveStateMachine GenerateMoveStateMachine()
+    {
+        var gaze = new MoveState("GAZE", _ => Attack(12), new SingleAttackIntent(12));
+        var slam = new MoveState("TENTACLE_SLAM", _ => Attack(6, 2), new MultiAttackIntent(6, 2));
+        var summon = new MoveState("OTHERWORLDLY_SUMMON", Summon, new DebuffIntent(), new SummonIntent());
+        gaze.FollowUpState = slam; slam.FollowUpState = summon; summon.FollowUpState = gaze;
+        return new MonsterMoveStateMachine([gaze, slam, summon], gaze);
+    }
+    private async Task Summon(IReadOnlyList<Creature> targets)
+    {
+        foreach (var target in targets.Where(c => c.IsAlive))
+            await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), target, 1, Creature, null);
+        foreach (var slot in new[] { "second", "third" })
+        {
+            if (CombatState.Enemies.Any(c => c.IsAlive && c.SlotName == slot)) continue;
+            await CreatureCmd.Add<GeneralAcolyte>(CombatState, slot);
+            break;
+        }
+    }
+    public override Task AfterDeath(PlayerChoiceContext context, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+    {
+        if (creature == Creature && !wasRemovalPrevented && !Creature.IsAlive
+            && CombatState.Encounter is GeneralOverseerEncounter encounter) encounter.MarkDefeated();
+        // Native MinionPower removes remaining secondary enemies with their leader.
+        return Task.CompletedTask;
+    }
+}

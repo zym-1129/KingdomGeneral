@@ -42,7 +42,8 @@ var names = new[]
     "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
     "Events.Neow", "Events.Darv", "Events.Tezcatara", "Events.Orobas", "Events.Pael", "Events.Nonupeipe", "Events.Tanx", "Events.Vakuu", "Events.TheArchitect",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Monsters.TwigSlimeS", "Enchantments.Instinct"
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Monsters.TwigSlimeS", "Enchantments.Instinct",
+    "Acts.Overgrowth", "Acts.Hive", "Acts.Glory", "Singleton.MultiplayerScalingModel"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
@@ -148,8 +149,9 @@ var relicCases = await GeneralRelicChecks.Run();
 var relicFeedbackCases = GeneralFeedbackChecks.Run();
 var potionCases = await GeneralPotionChecks.Run();
 var exclusivityCases = GeneralExclusivityChecks.Run();
+var eventCases = await GeneralEventChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    eventCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -285,6 +287,8 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     // ancient table omits common PROCEED keys required by the ending option.
     tables.Add("relics", Activator.CreateInstance(locTable, new object?[] { "relics", ReadPckTranslations("localization/zhs/relics.json"), null })!);
     tables.Add("potions", Activator.CreateInstance(locTable, new object?[] { "potions", ReadPckTranslations("localization/zhs/potions.json"), null })!);
+    foreach (var table in new[] { "events", "encounters", "card_selection", "gameplay_ui", "characters" })
+        tables.Add(table, Activator.CreateInstance(locTable, new object?[] { table, ReadPckTranslations("localization/zhs/" + table + ".json"), null })!);
     var ancientFallback = Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/eng/ancients.json"), null })!;
     tables.Add("ancients", Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/zhs/ancients.json"), ancientFallback })!);
     locManager.GetField("_tables", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, tables);

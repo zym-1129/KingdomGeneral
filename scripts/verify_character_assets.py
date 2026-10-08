@@ -8,7 +8,7 @@ import struct
 
 
 def verify(pck: Path, project_root: Path) -> dict:
-    source = "\n".join(path.read_text(encoding="utf-8") for folder in ("Characters", "Cards", "Powers", "Soldiers", "Relics", "Potions")
+    source = "\n".join(path.read_text(encoding="utf-8") for folder in ("Characters", "Cards", "Powers", "Soldiers", "Relics", "Potions", "Events", "Encounters", "Monsters")
                        for path in (project_root / "src/KingdomGeneral" / folder).rglob("*.cs"))
     paths = re.findall(r'"res://([^"\n]+)"', source)
     paths.append("images/atlases/card_atlas.sprites/beta.tres")  # Actual CardModel.MissingPortraitPath.
@@ -82,7 +82,17 @@ def verify(pck: Path, project_root: Path) -> dict:
     section = design[design.index("### 选择角色时的介绍"):design.index("**文案状态**")]
     if loc["description"] != "\n".join(re.findall(r"^> (.*)$", section, re.M)):
         raise ValueError("The localization source differs from the current introduction in the design overview.")
-    return {"pck_entries": count, "verified_resource_paths": len(paths), "intro_exact": True, "package_files": 2}
+    events = json.loads((project_root / "src/KingdomGeneral/Localization/zhs/events.json").read_text(encoding="utf-8"))
+    event_section = design[design.index("## 将军专属事件"):design.index("\n## 英雄机制")]
+    for part, ident, pages in zip(event_section.split("### 事件")[1:],
+            ("GENERAL_EVENT_UMBRA_SEAL", "GENERAL_EVENT_OVERSEER_BATTLE"),
+            (("SEAL", "SHADOW", "LEAVE"), ("VICTORY", "CRYSTAL", "LEAVE"))):
+        if events[ident]["pages.INITIAL.description"] != "\n\n".join(re.findall(r"^> (.+)$", part, re.M)):
+            raise ValueError(f"Event opening differs from design: {ident}")
+        for page, ending in zip(pages, re.findall(r"结局文案：\*(.*?)\*", part)):
+            if events[ident][f"pages.{page}.description"] != ending:
+                raise ValueError(f"Event ending differs from design: {ident}/{page}")
+    return {"pck_entries": count, "verified_resource_paths": len(paths), "intro_exact": True, "event_text_exact": True, "package_files": 2}
 
 
 if __name__ == "__main__":

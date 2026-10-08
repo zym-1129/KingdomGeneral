@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.10.2 loaded: explicit missing-art placeholders for General relics and potions; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.11.0 loaded: General-exclusive Umbra Seal and Overseer battle events, native Boss card reward; BaseLib required.");
     }
 }

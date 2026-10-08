@@ -31,5 +31,20 @@
   "Gargoyle": {
     "name": "守墓石像鬼",
     "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。不受虚弱影响，受易伤影响。"
+  },
+  "Overseer": {
+    "name": "全视之魔眼",
+    "moves.GAZE.title": "注视",
+    "moves.TENTACLE_SLAM.title": "触须猛击",
+    "moves.OTHERWORLDLY_SUMMON.title": "异界召唤"
+  },
+  "Acolyte": {
+    "name": "邪教仆从",
+    "moves.ACOLYTE_ATTACK.title": "邪教袭击",
+    "moves.SACRIFICE.title": "献祭"
+  },
+  "AcolyteTentacle": {
+    "name": "仆从触手",
+    "moves.TENTACLE_ATTACK.title": "触手攻击"
   }
 }
