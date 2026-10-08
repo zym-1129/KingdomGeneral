@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.11.0 loaded: General-exclusive Umbra Seal and Overseer battle events, native Boss card reward; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.11.1 loaded: strengthened Overseer, acolyte and tentacle attacks, two Weak on summon; BaseLib required.");
     }
 }

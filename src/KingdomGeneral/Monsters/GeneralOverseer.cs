@@ -18,8 +18,8 @@ public sealed class GeneralOverseer : GeneralEventMonster
     protected override Color PlaceholderColor => new("C2A4FFFF");
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var gaze = new MoveState("GAZE", _ => Attack(12), new SingleAttackIntent(12));
-        var slam = new MoveState("TENTACLE_SLAM", _ => Attack(6, 2), new MultiAttackIntent(6, 2));
+        var gaze = new MoveState("GAZE", _ => Attack(16), new SingleAttackIntent(16));
+        var slam = new MoveState("TENTACLE_SLAM", _ => Attack(8, 2), new MultiAttackIntent(8, 2));
         var summon = new MoveState("OTHERWORLDLY_SUMMON", Summon, new DebuffIntent(), new SummonIntent());
         gaze.FollowUpState = slam; slam.FollowUpState = summon; summon.FollowUpState = gaze;
         return new MonsterMoveStateMachine([gaze, slam, summon], gaze);
@@ -27,7 +27,7 @@ public sealed class GeneralOverseer : GeneralEventMonster
     private async Task Summon(IReadOnlyList<Creature> targets)
     {
         foreach (var target in targets.Where(c => c.IsAlive))
-            await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), target, 1, Creature, null);
+            await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), target, 2, Creature, null);
         foreach (var slot in new[] { "second", "third" })
         {
             if (CombatState.Enemies.Any(c => c.IsAlive && c.SlotName == slot)) continue;

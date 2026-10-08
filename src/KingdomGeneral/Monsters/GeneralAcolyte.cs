@@ -18,7 +18,7 @@ public sealed class GeneralAcolyte : GeneralEventMonster
         await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var attack = new MoveState("ACOLYTE_ATTACK", _ => Attack(4), new SingleAttackIntent(4));
+        var attack = new MoveState("ACOLYTE_ATTACK", _ => Attack(6), new SingleAttackIntent(6));
         var sacrifice = new MoveState("SACRIFICE", Sacrifice, new SummonIntent());
         attack.FollowUpState = sacrifice; sacrifice.FollowUpState = sacrifice;
         return new MonsterMoveStateMachine([attack, sacrifice], attack);

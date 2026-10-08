@@ -21,6 +21,7 @@ using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.Singleton;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Random;
@@ -195,16 +196,24 @@ internal static class GeneralEventChecks
         var guards = state.Enemies.Where(c => c.Monster is GeneralAcolyte).ToArray();
         Check(boss.CurrentHp == 160 && guards.All(g => g.CurrentHp == 18 && g.IsSecondaryEnemy), "Actual spawn HP and native MinionPower.");
         foreach (var enemy in state.Enemies) enemy.Monster!.OnSideSwitch();
+        Check(boss.Monster!.NextMove.Intents.OfType<SingleAttackIntent>().Single().GetTotalDamage([playerCombat.Creature], boss) == 16,
+            "Native gaze intent displays the actual strengthened damage.");
         await boss.TakeTurn();
-        Check(playerCombat.Creature.CurrentHp == 63, "Actual gaze attack deals 12.");
-        boss.Monster!.RollMove([playerCombat.Creature]); await boss.TakeTurn();
-        Check(playerCombat.Creature.CurrentHp == 51, "Actual slam attacks twice for six.");
+        Check(playerCombat.Creature.CurrentHp == 59, "Actual gaze attack deals 16.");
+        boss.Monster!.RollMove([playerCombat.Creature]);
+        var slamIntent = boss.Monster.NextMove.Intents.OfType<MultiAttackIntent>().Single();
+        Check(slamIntent.GetTotalDamage([playerCombat.Creature], boss) == 16 && slamIntent.Repeats == 2,
+            "Native slam intent displays eight damage twice.");
+        await boss.TakeTurn();
+        Check(playerCombat.Creature.CurrentHp == 43, "Actual slam attacks twice for eight.");
         boss.Monster!.RollMove([playerCombat.Creature]);
         await boss.TakeTurn();
-        Check(playerCombat.Creature.GetPowerAmount<WeakPower>() == 1 && state.Enemies.Count == 3,
-            "Full guard slots: summon only applies one Weak.");
+        Check(playerCombat.Creature.GetPowerAmount<WeakPower>() == 2 && state.Enemies.Count == 3,
+            "Full guard slots: summon applies two Weak without adding a guard.");
+        Check(guards[0].Monster!.NextMove.Intents.OfType<SingleAttackIntent>().Single().GetTotalDamage([playerCombat.Creature], guards[0]) == 6,
+            "Native acolyte intent displays the actual strengthened damage.");
         await guards[0].TakeTurn();
-        Check(playerCombat.Creature.CurrentHp == 47, "Acolyte first move attacks for four.");
+        Check(playerCombat.Creature.CurrentHp == 37, "Acolyte first move attacks for six.");
         guards[0].Monster!.RollMove([playerCombat.Creature]);
         state.CurrentSide = CombatSide.Enemy;
         await guards[0].TakeTurn();
@@ -212,11 +221,13 @@ internal static class GeneralEventChecks
         Check(!state.ContainsCreature(guards[0]) && tentacle.SlotName == "second" && tentacle.CurrentHp == 18
             && state.Enemies.Count == 3, "Sacrifice replaces acolyte in its own guard slot without increasing count.");
         await tentacle.TakeTurn();
-        Check(playerCombat.Creature.CurrentHp == 47 && tentacle.Monster!.SpawnedThisTurn,
+        Check(playerCombat.Creature.CurrentHp == 37 && tentacle.Monster!.SpawnedThisTurn,
             "New tentacle cannot attack in its spawning enemy turn.");
         tentacle.Monster!.OnSideSwitch(); tentacle.Monster!.RollMove([playerCombat.Creature]);
+        Check(tentacle.Monster.NextMove.Intents.OfType<SingleAttackIntent>().Single().GetTotalDamage([playerCombat.Creature], tentacle) == 9,
+            "Native tentacle intent displays the actual strengthened damage.");
         await tentacle.TakeTurn();
-        Check(playerCombat.Creature.CurrentHp == 41, "Tentacle's next turn attacks for six.");
+        Check(playerCombat.Creature.CurrentHp == 28, "Tentacle's next turn attacks for nine.");
         await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), guards[1], 18, ValueProp.Unblockable | ValueProp.Unpowered, null, null);
         Check(state.Enemies.Count == 2 && state.Enemies.Count(c => c.Monster is GeneralAcolyteTentacle) == 1,
             "Killing an acolyte before sacrifice does not create a tentacle.");
@@ -226,6 +237,8 @@ internal static class GeneralEventChecks
             .Single(m => m.Id == "OTHERWORLDLY_SUMMON").PerformMove([playerCombat.Creature]);
         Check(state.Enemies.Count == 3 && state.Enemies.Single(c => c.Monster is GeneralAcolyte).SlotName == "third",
             "Summon fills only the empty guard slot.");
+        Check(playerCombat.Creature.GetPowerAmount<WeakPower>() == 4,
+            "A later summon adds another two Weak even when filling an empty slot.");
         var previousNetId = MegaCrit.Sts2.Core.Context.LocalContext.NetId;
         try
         {

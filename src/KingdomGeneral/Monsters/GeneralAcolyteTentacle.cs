@@ -18,7 +18,7 @@ public sealed class GeneralAcolyteTentacle : GeneralEventMonster
         await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var attack = new MoveState("TENTACLE_ATTACK", _ => Attack(6), new SingleAttackIntent(6));
+        var attack = new MoveState("TENTACLE_ATTACK", _ => Attack(9), new SingleAttackIntent(9));
         attack.FollowUpState = attack;
         return new MonsterMoveStateMachine([attack], attack);
     }
