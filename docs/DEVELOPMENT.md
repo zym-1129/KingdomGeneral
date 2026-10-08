@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.10.2用户反馈“没有问题”，遗物/药水占位图与本轮计数显示通过用户复测；已确认退出、按receipt清理临时两文件/空目录，game-item-placeholders-cleanup.json的6本体/8其他Mod哈希与集合一致，receipt=removed。最近验收保存本地Git v0.10.2。本轮新增115项专属池双向审计：将军＋五个原版角色、未解锁/全解锁、真实遗物奖励/商店袋与药水生成均不串池；原版五个随机药水事件同样只用本人＋通用池。正常获得互相隔离，控制台/显式指定授予属于例外；运行时无需改动。
+本轮状态：0.11.0用户反馈“测试完毕，没有问题”，两事件及魔眼专属遭遇通过本轮用户复测；未扩大为全部组合、真实自然出现概率或所有读档节点验收。已确认游戏退出，Deploy-General.ps1 -Mode Remove及events-baseline.py cleanup完成，仅删临时DLL/清单及空目录；game-events-before/cleanup.json的6本体/8其他Mod哈希与完整集合一致，receipt=removed。最近验收保存本地Git v0.11.0。用户另要求提高三敌人伤害及魔眼虚弱，另做0.11.1，不倒写为本次验收内容。
 
 更新日期：2026-10-08（Asia/Shanghai）
 文档状态：0.6.1用户反馈“没有问题，可以保存版本了”，阿斯拉/电云/尼鲁头像及血条下英雄Buff头像通过用户复测。进程检查确认游戏已退出，临时DLL/清单及空目录已删除，receipt=removed；game-hero-icons-before.json的6本体/8其他Mod文件SHA-256及完整集合一致。最近验收版本保存为本地Git v0.6.1；95种卡牌、22种实际效果、73种占位。验收依据为用户反馈，不扩大为完整玩法、全部英雄交互或多人验收。
@@ -17,7 +17,7 @@
 
 最新专属对话：0.8.2将总览现有21段57句接入，覆盖8位先古之民及建筑师；用户指定瓦库/达弗/坦克斯原话保持。418项实际程序集检查通过，角色ID/重复键/继续按钮/原版胜利回调及语言重载已验证。全局首遇仍优先，不自动补播索引0；不加入配音或改变礼物。用户确认正常通关；不扩大为全部先古候选或多人验收。
 
-最新专属事件：0.11.0已实现两个将军专属事件及魔眼/仆从/触手专属敌方遭遇。魔眼只在第一幕未知房间出现，封印在第二幕及以后，每局各至多一次；稀有三选一采用原版Boss的CardReward流程。Release零警告零错误，128项事件/敌人专项及既有回归、53资源路径和事件正文一致性检查通过；原生画面与读档待用户复测。最近验收仍v0.10.2，0.11.0尚未打验收标签。已临时部署指定mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；game-events-before/after.json的6本体/8其他Mod哈希及完整集合一致。测试退出后必须Remove及events-baseline.py cleanup。
+最新专属事件：0.11.0用户反馈“测试完毕，没有问题”，两事件及魔眼专属遭遇通过本轮用户复测；未扩大为全部组合、真实自然出现概率或所有读档节点验收。已确认游戏退出，Deploy-General.ps1 -Mode Remove及events-baseline.py cleanup完成，仅删临时DLL/清单及空目录；game-events-before/cleanup.json的6本体/8其他Mod哈希与完整集合一致，receipt=removed。最近验收保存本地Git v0.11.0。用户另要求提高三敌人伤害及魔眼虚弱，另做0.11.1，不倒写为本次验收内容。
 
 最新兵种数值：用户选定均衡型，未强化的民兵6生命/2攻击、步兵8/3、骑士10/4已确认。圣骑士每个本人回合开始恢复自身4生命已确认。特殊兵种推荐圣骑士12/3、蛮族8/5、沙漠勇士6/3、黑暗骑士12/6，特殊生命/攻击、其余特性及补充结算边界仍待审阅。兵种数据加入现有JSON的soldiers字段，同步总览兵种段，不计入卡牌数量。
 
@@ -483,7 +483,8 @@ BaseLib 文档提供自定义角色及内容池支持，并说明可以用 `Plac
 - [x] 按用户选定的安布拉封印和全视之魔眼决战，核对二/五代本地剧情与名称，提出两个专属事件的正文、三项选择、结局及战斗草案。
 - [x] 用户认可上一轮展示的事件方案，按指定把封印改为删1牌、胜利增加2遗物、炸毁水晶改150金币，同步正文/边界及确认状态。
 - [x] 实现两个单人将军事件及魔眼/仆从/触手遭遇，确认魔眼仅第一幕、封印第二幕及以后；接入原版Boss三选一与本人正常遗物袋，128项本地检查通过。
-- [ ] 用户复测0.11.0事件页面、取消删牌、魔眼三轮意图/献祭/召唤、胜利四行奖励、返回事件/地图及真实读档；第一幕战斗平衡待检验。测试退出后Remove及events-baseline.py cleanup，再保存验收版本。
+- [x] 0.11.0本轮用户反馈测试无问题，已退出并清理、基线复核一致；保存v0.11.0。
+- [ ] 另做0.11.1三敌人攻击及魔眼虚弱加强；第一幕平衡和未覆盖读档节点继续验证。
 - [ ] 审阅专属对话措辞；实现前核对GENERAL分组/缓存、全局首遇遮蔽/补播、访问/胜利索引、重复r键、按钮/选择与存档/多人展示，保留建筑师原版通关收尾。
 - [ ] 审阅本批共享测试规则、起始牌组与具体卡牌效果，选择首个可验证的实现范围。
 - [ ] 选定核心玩法及首版范围。
@@ -1399,3 +1400,5 @@ SmokeTests Release零警告零错误，115专属池及135遗物/148药水/9目�
 本轮0.11.0专属事件实现：读取现装v0.111.0及BaseLib3.4.7的CustomEventModel、CustomEncounterModel、EventModel、CreatureCmd、CardSelectCmd、CardReward、EventCombatSynchronizer、CombatRoom和MinionPower，反编译仅保留于.work/event-api。新增GeneralUmbraSeal、GeneralOverseerBattle、GeneralOverseerEncounter及魔眼/仆从/触手模型，本人/战斗/实体状态独立；不改本体或存档。两个事件各三选择，封印取消无支付，灵魂冲击+修正总览旧24为正式20全体及-2力量；魔眼升级/奖励按用户追加原生Boss和第一幕限定，不使用不可序列化手工CardReward。正常遗物袋耗尽对应品质时尝试其他普通品质，保证正常候选不串其他角色/商店/初始/先古或重复已有遗物。
 
 验证命令：Build-General.ps1、SmokeTests Release构建和真实程序集运行、verify_character_assets.py、git diff --check。Release零警告零错误，128事件/敌人项及99模型/198描述/99升级着色、284单人牌、418对白、135遗物/36反馈、148药水/9目录/115专属池、既有塔/英雄/状态回归通过；53资源路径/2文件包、事件正文/六结局与总览一致。测试运行原版命令、移动状态机、HP变化、献祭和Minion清理、Boss候选生成/奖励和预结束CombatRoom原生序列化；只替换无Godot测试进程的控制器替代奖励UI与场景/网络展示边界，不替换玩法命令。一次无Godot控制器初始化触发C0000005，改为测试进程UI边界隔离后全部通过，未向Mod添加测试补丁。nativeRenderingTested=false；真实出现/画面/读档及第一幕平衡待用户复测。已确认无SlayTheSpire2进程，执行python .work/events-baseline.py before、Deploy-General.ps1 -Mode Install及after；0.11.0仅临时部署指定mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test，6本体/8其他Mod哈希及集合一致。源码与验证记录保存待复测Git提交，不创建验收标签。下一步用户重启复测事件选择、专属战斗、胜利奖励及读档；退出后Remove、events-baseline.py cleanup，再按反馈保存验收版本。
+
+本轮0.11.0用户验收与清理：0.11.0用户反馈“测试完毕，没有问题”，两事件及魔眼专属遭遇通过本轮用户复测；未扩大为全部组合、真实自然出现概率或所有读档节点验收。已确认游戏退出，Deploy-General.ps1 -Mode Remove及events-baseline.py cleanup完成，仅删临时DLL/清单及空目录；game-events-before/cleanup.json的6本体/8其他Mod哈希与完整集合一致，receipt=removed。最近验收保存本地Git v0.11.0。用户另要求提高三敌人伤害及魔眼虚弱，另做0.11.1，不倒写为本次验收内容。实际执行Get-Process（无游戏进程）、events-baseline.py after、Deploy-General.ps1 -Mode Remove及cleanup，所有检查通过。此步仅更新验收记录，不修改运行时代码或重复无变化的机制检查。
