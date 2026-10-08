@@ -38,7 +38,7 @@ var database = game.GetType("MegaCrit.Sts2.Core.Models.ModelDb", throwOnError: t
 var names = new[]
 {
     "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn",
-    "Relics.BurningBlood", "Relics.StrikeDummy", "Powers.FastenPower",
+    "Relics.BurningBlood", "Relics.StrikeDummy", "Relics.TouchOfOrobas", "Powers.FastenPower",
     "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
     "Events.Neow", "Events.Darv", "Events.Tezcatara", "Events.Orobas", "Events.Pael", "Events.Nonupeipe", "Events.Tanx", "Events.Vakuu", "Events.TheArchitect",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
@@ -46,7 +46,10 @@ var names = new[]
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
-var models = names.Select(name => game.GetType("MegaCrit.Sts2.Core.Models." + name, throwOnError: true)!).Concat(customModels).ToArray();
+var nativeRelicModels = game.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)
+    && type.Namespace is "MegaCrit.Sts2.Core.Models.Relics" or "MegaCrit.Sts2.Core.Models.RelicPools");
+var models = names.Select(name => game.GetType("MegaCrit.Sts2.Core.Models." + name, throwOnError: true)!)
+    .Concat(nativeRelicModels).Concat(customModels).Distinct().ToArray();
 // Match BaseLib's runtime namespace. The old fixture skipped this patch and
 // therefore could not detect hardcoded, unprefixed localization keys.
 var prefixPatch = baseLib.GetType("BaseLib.Patches.Content.PrefixIdPatch", true)!;
@@ -66,7 +69,7 @@ Require((int)Get("StartingHp") == 75 && (int)Get("StartingGold") == 99, "Prototy
 var deck = ((IEnumerable)Get("StartingDeck")).Cast<object>().ToArray();
 Require(deck.Length == 10, "A complete temporary starting deck is available.");
 Require(deck.Count(card => card.GetType().Name == "GeneralStrike") == 4 && deck.Count(card => card.GetType().Name == "GeneralDefend") == 4 && deck.Count(card => card.GetType().Name == "GeneralEstablishLine") == 1 && deck.Count(card => card.GetType().Name == "GeneralGerald") == 1, "General starting deck contents.");
-Require(((IEnumerable)Get("StartingRelics")).Cast<object>().Single().GetType().Name == "BurningBlood", "Starting relic lookup works.");
+Require(((IEnumerable)Get("StartingRelics")).Cast<object>().Single().GetType().Name == "GeneralElynieTear", "General starts with the Tear of Elynie.");
 foreach (var property in new[] { "CardPool", "RelicPool", "PotionPool" }) Require(Get(property) is not null, "Pool lookup: " + property);
 var loc = ((IEnumerable)Get("Localization")).Cast<object>().ToArray();
 Require(loc.Length == 14, "Embedded localization loads from the actual assembly.");
@@ -136,8 +139,9 @@ var towerFeedbackCases = await TowerFeedbackChecks.Run();
 var fourthTierTowerCases = await FourthTierTowerCombatChecks.Run();
 var soloCardCombatCases = await SoloCardCombatChecks.Run();
 var dialogueCases = GeneralDialogueChecks.Run();
+var relicCases = await GeneralRelicChecks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    relicCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -271,6 +275,7 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     tables.Add("intents", Activator.CreateInstance(locTable, new object?[] { "intents", ReadPckTranslations("localization/zhs/intents.json"), null })!);
     // Native language loading supplies English fallback. The beta's Chinese
     // ancient table omits common PROCEED keys required by the ending option.
+    tables.Add("relics", Activator.CreateInstance(locTable, new object?[] { "relics", ReadPckTranslations("localization/zhs/relics.json"), null })!);
     var ancientFallback = Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/eng/ancients.json"), null })!;
     tables.Add("ancients", Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/zhs/ancients.json"), ancientFallback })!);
     locManager.GetField("_tables", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(instance, tables);

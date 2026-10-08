@@ -2,6 +2,7 @@ using KingdomGeneral.Cards.Models;
 using KingdomGeneral.Cards;
 using KingdomGeneral.Localization;
 using KingdomGeneral.Powers;
+using KingdomGeneral.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -113,6 +114,7 @@ public static class GeneralTowerCmd
     }
     public static async Task RecordAction(PlayerChoiceContext context, Player player, GeneralTowerKind kind)
     {
+        if (player.GetRelic<GeneralSunGem>() is { } gem) await gem.AfterTowerAction(context, kind);
         if (player.Creature.GetPower<GeneralUnitedFrontPower>() is { } united) await united.Record(context, kind);
         if (kind == GeneralTowerKind.Artillery && player.Creature.GetPower<GeneralShockPower>() is { } shock) await shock.Trigger(context);
     }

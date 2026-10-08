@@ -2,6 +2,8 @@ using BaseLib.Abstracts;
 using Godot;
 using KingdomGeneral.Localization;
 using KingdomGeneral.CardPools;
+using KingdomGeneral.RelicPools;
+using KingdomGeneral.Relics;
 using KingdomGeneral.Cards.Models;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
@@ -10,7 +12,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace KingdomGeneral.Characters;
 
-/// <summary>Selectable loading prototype; all gameplay content is explicitly temporary.</summary>
+/// <summary>Playable General with dedicated cards/relics and temporary Ironclad visual assets.</summary>
 public sealed class General : PlaceholderCharacterModel
 {
     // Keep the model identity separate from the character whose assets we reuse.
@@ -22,9 +24,9 @@ public sealed class General : PlaceholderCharacterModel
     public override int StartingHp => 75;
     public override int StartingGold => 99;
 
-    // Construction is implemented; the starting hero card remains a scaffold.
+    // Own gameplay pools; potions still use the temporary Ironclad pool.
     public override CardPoolModel CardPool => ModelDb.CardPool<GeneralCardPool>();
-    public override RelicPoolModel RelicPool => ModelDb.Character<Ironclad>().RelicPool;
+    public override RelicPoolModel RelicPool => ModelDb.RelicPool<GeneralRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.Character<Ironclad>().PotionPool;
     public override IEnumerable<CardModel> StartingDeck =>
     [
@@ -34,7 +36,7 @@ public sealed class General : PlaceholderCharacterModel
         ModelDb.Card<GeneralDefend>(), ModelDb.Card<GeneralDefend>(),
         ModelDb.Card<GeneralEstablishLine>(), ModelDb.Card<GeneralGerald>()
     ];
-    public override IReadOnlyList<RelicModel> StartingRelics => ModelDb.Character<Ironclad>().StartingRelics;
+    public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<GeneralElynieTear>()];
 
     public override Color EnergyLabelOutlineColor => new("806A20");
     public override Color DialogueColor => new("806A20");

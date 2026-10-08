@@ -13,6 +13,6 @@ public static class Entry
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
-        GD.Print("[KingdomGeneral] 0.8.2 loaded: General ancient and Architect dialogues registered; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.9.0 loaded: six General relics and Orobas starter upgrade; BaseLib required.");
     }
 }

@@ -1,5 +1,6 @@
 using KingdomGeneral.Mechanics;
 using KingdomGeneral.Powers;
+using KingdomGeneral.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -26,7 +27,7 @@ public abstract class GeneralSpellCard(string id) : GeneralCard(id)
     {
         if (CooldownTurns <= 0 || play.Card != this || play.PlayIndex != play.PlayCount - 1
             || play.ResultPile != GeneralCooldownPile.Cooldown || RemainingCooldown > 0) return;
-        RemainingCooldown = CooldownTurns;
+        RemainingCooldown = Owner.GetRelic<GeneralAnurianCrystal>()?.ReduceCooldown(this, CooldownTurns) ?? CooldownTurns;
         await PowerCmd.Apply<GeneralCooldownPower>(context, Owner.Creature, 1m, Owner.Creature, this);
     }
 }

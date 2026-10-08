@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.8.2用户确认可以正常通关；已确认游戏退出，删除本轮临时DLL/清单及空目录，receipt=removed。game-dialogues-before/cleanup.json的6本体/8其他Mod哈希及完整集合一致。99牌/92实装/7占位；验收依据为用户通关反馈，不扩大为完整多人或全部组合平衡。最近验收v0.8.2。本轮授权实现六件专属遗物，升级艾纳妮之泪通过欧洛巴斯的初始遗物升级入口取得。
+本轮状态：0.9.0已实现六件将军遗物，艾纳妮之泪为初始遗物，腐化版通过欧洛巴斯之触替换；四件额外专属进入将军正常遗物池。原版数字计数接入战锤0—3、水晶/宝石0—1、圣剑剩余1—0；Release零警告零错误，84项遗物检查及既有回归通过，64资源路径/2文件包通过。遗物游戏画面及玩法待复测；最近验收并清理保存v0.8.2。 0.9.0已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relics-before/after.json的6本体/8其他Mod SHA256及完整集合一致。用户测试结束并退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/relics-baseline.py cleanup，再按反馈保存验收版本。 本轮逐件复核六件遗物：6/6有实际效果，无占位；84项遗物专项与全部既有回归再次通过，欧洛巴斯实际替换、普通池排除初始两种、原生计数通知及圣剑原版存档还原已覆盖。游戏内遗物表现仍待用户复测。
 
 更新日期：2026-10-08（Asia/Shanghai）
 文档状态：0.6.1用户反馈“没有问题，可以保存版本了”，阿斯拉/电云/尼鲁头像及血条下英雄Buff头像通过用户复测。进程检查确认游戏已退出，临时DLL/清单及空目录已删除，receipt=removed；game-hero-icons-before.json的6本体/8其他Mod文件SHA-256及完整集合一致。最近验收版本保存为本地Git v0.6.1；95种卡牌、22种实际效果、73种占位。验收依据为用户反馈，不扩大为完整玩法、全部英雄交互或多人验收。
@@ -9,9 +9,9 @@
 
 最新角色状态：基础最大生命75、初始75／75仍为平衡提案，当前最小原型暂用此值；不每战回满。用户反馈选角介绍过长，要求精简、保留自己添加的内容并参考原版排版；本次按现装原版一次换行整理为身份/战斗特点两段，保留“游戏王国保卫战的玩家”及三项称谓，第二段为“召集英雄与士兵，筑起防线，以号令守护王国，征战高塔。”，同步总览与嵌入文本。角色名仍为将军，精简后的实际排版待游戏内复测。用户已验证旧版能够选中、开局和进入战斗；未将该测试视作75血量最终确认。
 
-最新代码与部署：0.8.2用户确认可以正常通关；已确认游戏退出，删除本轮临时DLL/清单及空目录，receipt=removed。game-dialogues-before/cleanup.json的6本体/8其他Mod哈希及完整集合一致。99牌/92实装/7占位；验收依据为用户通关反馈，不扩大为完整多人或全部组合平衡。最近验收v0.8.2。本轮授权实现六件专属遗物，升级艾纳妮之泪通过欧洛巴斯的初始遗物升级入口取得。
+最新代码与部署：0.9.0已实现六件将军遗物，艾纳妮之泪为初始遗物，腐化版通过欧洛巴斯之触替换；四件额外专属进入将军正常遗物池。原版数字计数接入战锤0—3、水晶/宝石0—1、圣剑剩余1—0；Release零警告零错误，84项遗物检查及既有回归通过，64资源路径/2文件包通过。遗物游戏画面及玩法待复测；最近验收并清理保存v0.8.2。 0.9.0已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relics-before/after.json的6本体/8其他Mod SHA256及完整集合一致。用户测试结束并退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/relics-baseline.py cleanup，再按反馈保存验收版本。
 
-最新遗物范围：初始艾纳妮之泪、升级被腐化的艾纳妮之泪，预建1/2座I塔效果仍为草案；艾纳妮圣剑免疫一次致命伤害并恢复至最大生命70%已确认，建议整局一次。用户撤下士兵治疗专属及祝福护符改名方案，改为远古战锤；当前建议每本人回合第3张攻击后6范围伤害＋1虚弱，每回合一次。另有阿努瑞水晶、烈阳宝石，共额外4专属。六个设计ID保留；战锤效果、稀有度、取得与补充边界见总览，未实现遗物。
+最新遗物范围：0.9.0已实现六件将军遗物，艾纳妮之泪为初始遗物，腐化版通过欧洛巴斯之触替换；四件额外专属进入将军正常遗物池。原版数字计数接入战锤0—3、水晶/宝石0—1、圣剑剩余1—0；Release零警告零错误，84项遗物检查及既有回归通过，64资源路径/2文件包通过。遗物游戏画面及玩法待复测；最近验收并清理保存v0.8.2。
 
 最新药水状态：用户以“好的”认可普通神奇药酒召集1步兵、罕见冰冻药水群体2虚弱＋8格挡、稀有腐化药剂所有已建塔受各自上限约束升1级再各额外行动的方案。药水不解锁IV分支、不刷新正常行动计数/兵营进度，召集沿用3名限制；未展示的扩展交互/实现细则与试玩平衡仍待核对，集中于总览，未实现药水。
 
@@ -1317,3 +1317,13 @@ Build-General.ps1与SmokeTests Release零警告零错误；99模型/198描述/99
 本轮0.8.2部署记录：确认游戏已退出；dialogues-baseline.py before对照0.8.1清理快照，Deploy-General.ps1 -Mode Install与after通过，仅指定mods/KingdomGeneral的DLL/清单。6本体/8其他ModSHA256及完整集合一致，receipt=installed-awaiting-user-test。418对话与254单人牌检查通过，46资源路径/2文件包通过，源码及三个入口保存待复测Git提交。下一步由用户重启并测试先古之民对白和建筑师末句胜利结算；退出后Remove、dialogues-baseline.py cleanup、复核基线，再按验收反馈保存版本标签。
 
 本轮0.8.2验收与遗物交接：用户确认“可以正常通关”。进程检查无SlayTheSpire2，dialogues-baseline.py after、Deploy-General.ps1 -Mode Remove、cleanup均通过；仅删除本轮DLL/清单及空目录，6本体/8其他Mod SHA256及集合保持。同步三个入口，保存本地Git v0.8.2验收版本。下一步实现总览六件遗物；用户明确腐化艾纳妮之泪由欧洛巴斯先古遗物升级初始遗物取得，不能加入普通奖励/商店池。
+
+本轮0.9.0遗物实现：用户授权六件专属遗物并明确升级由欧洛巴斯先古遗物取得，追加要求计数显示参考开信刀。实际DLL核对CustomRelicModel.GetUpgradeReplacement及BaseLib StarterUpgradePatches，接入原版TouchOfOrobas.SetupForPlayer/AfterObtained/RelicCmd.Replace，不修改先古选项或普通掉落。GeneralRelicPool含六件图鉴，GetUnlockedRelics仅四件普通专属，初始从铁甲燃烧之血替换为艾纳妮之泪。BeforeSideTurnStart一次选择空塔位并构建I塔，兵营即时召集及自然补兵进度验证。圣剑在AfterOsty末端拦截致命失血、按70%整数恢复，WasUsed原生保存，归零备用回调，后续伤害照常。战锤第三攻击后6全体+1虚弱；水晶实际末次回放冷却初始化时第一次>=2减1；宝石输出塔RecordAction后4穿透，不计兵营或递归。
+
+计数采用原版ShowCounter/DisplayAmount/InvokeDisplayAmountChanged，战锤0—3、水晶与宝石0—1、圣剑剩余1—0；本人回合/战斗重置和图标状态更新，原生数字层无需补丁。84项真实程序集遗物检查通过，涵盖BaseLib池/本地化/欧洛巴斯实际替换、四系选塔及占位、兵营计时、致命伤害0、整局保存与原生序列化还原、流血归零保护、回放/消耗/冷却到期、计数事件、敌人易伤/知识倍率及玩家隔离。初测发现Unpowered不吃原版易伤，改复用独立被动伤害标记，排除力量/虚弱和直接攻击英雄响应而保留易伤与知识。测试缓存用原版AssemblyInfo测试映射和ModelIdSerializationCache初始化，不读写用户存档。
+
+执行Build-General.ps1和SmokeTests Release均零警告零错误；99模型/198描述/99升级着色、254单人牌、418对话以及既有16/39/44/37/223/58/158/121回归保持；verify_character_assets.py新增六遗物小图/轮廓/大图校验，64路径及仅DLL/清单包通过。图标暂用游戏原版资源，未作美术生成。下一步独立临时部署0.9.0，用户复测开战选择、计数数字和欧洛巴斯升级及四件专属效果；测试退出后清理、核对基线，再创建验收标签。nativeRenderingTested=false，不以本地存档还原测试替代真实游戏读档验收。
+
+本轮0.9.0临时部署记录：确认无SlayTheSpire2进程，relics-baseline.py before对照0.8.2清理快照通过；Deploy-General.ps1 -Mode Install及after通过，6本体/8其他Mod哈希与集合一致，仅本轮DLL/清单，receipt=installed-awaiting-user-test。提交待复测源码/文档/检查，不创建v0.9.0验收标签。0.9.0已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test；game-relics-before/after.json的6本体/8其他Mod SHA256及完整集合一致。用户测试结束并退出后必须执行Deploy-General.ps1 -Mode Remove及python .work/relics-baseline.py cleanup，再按反馈保存验收版本。
+
+本轮遗物完整性复核：用户要求检查全部遗物是否实现。逐件对照总览原条目与GeneralRelic/六个具体模型、GeneralRelicPool、General角色入口、GeneralSpellCard冷却入口及GeneralTowerCmd行动入口，六件均有实际代码。复核BaseLib实际StarterUpgradePatches与TouchOfOrobas替换，未新增自定义古神选项。执行SmokeTests Release零警告零错误，84遗物专项及此前254单人牌/418对话和全部机制回归再次通过；verify_character_assets.py 64路径/2文件通过，relics-baseline.py after归属和6本体/8其他Mod哈希及集合一致。未改玩法或替换临时包，不标为游戏验收。0.9.0仍临时部署，测试结束退出后清理；后续处理反馈并按验收保存标签。
