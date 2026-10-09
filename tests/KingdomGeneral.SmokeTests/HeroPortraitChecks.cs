@@ -2,8 +2,11 @@ using System.Buffers.Binary;
 using System.Security.Cryptography;
 using System.Text.Json;
 using KingdomGeneral.Mechanics;
+using KingdomGeneral.Cards;
+using BaseLib.Abstracts;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Cards;
 using Godot;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -65,6 +68,9 @@ internal static class HeroPortraitChecks
         var bigGetter = AccessTools.PropertyGetter(typeof(PowerModel), nameof(PowerModel.BigIcon));
         harmony.Patch(smallGetter, prefix: new HarmonyMethod(typeof(HeroPortraitChecks), nameof(SmallFallback)) { priority = Priority.Last });
         harmony.Patch(bigGetter, prefix: new HarmonyMethod(typeof(HeroPortraitChecks), nameof(BigFallback)) { priority = Priority.Last });
+        var cardPortraitGetter = AccessTools.PropertyGetter(typeof(CardModel), nameof(CardModel.Portrait));
+        // Use the installed dependency's actual card texture patch, as in-game.
+        harmony.CreateClassProcessor(typeof(CustomCardModel).Assembly.GetType("BaseLib.Abstracts.CustomCardPortrait", true)!).Patch();
         try
         {
             foreach (var hero in Enum.GetValues<GeneralHero>())
@@ -79,14 +85,34 @@ internal static class HeroPortraitChecks
             if (!ReferenceEquals(GeneralHeroPortraits.CombatIcon(ModelDb.Power<WeakPower>()), _small)
                 || !ReferenceEquals(GeneralHeroPortraits.CombatFlashIcon(ModelDb.Power<WeakPower>()), _big))
                 throw new InvalidOperationException("Native non-hero small/big icons were changed.");
+            var cards = ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().AllCards.OfType<GeneralHeroCard>().ToArray();
+            if (cards.Length != 18 || ModelDb.Card<KingdomGeneral.Cards.Models.GeneralStrike>().CustomPortrait != null)
+                throw new InvalidOperationException("Only the 18 hero cards should receive hero portrait textures.");
+            foreach (var canonical in cards)
+            {
+                var texture = cache[GeneralHeroPortraits.PortraitSource(canonical.Hero)];
+                foreach (var upgraded in new[] { false, true })
+                {
+                    var card = (GeneralHeroCard)canonical.ToMutable();
+                    if (upgraded) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
+                    if (!ReferenceEquals(card.CustomPortrait, texture)
+                        || !ReferenceEquals(cardPortraitGetter.Invoke(card, null), texture))
+                        throw new InvalidOperationException("Card/BaseLib portrait differs from Buff texture: " + card.DesignId);
+                }
+            }
+            if (!Harmony.GetPatchInfo(AccessTools.Method(typeof(NCard), "UpdatePortrait")).Postfixes
+                .Any(patch => patch.PatchMethod.DeclaringType == typeof(GeneralHeroPortraits)
+                    && patch.PatchMethod.Name == "FitAncientHeroPortrait"))
+                throw new InvalidOperationException("Ancient hero portrait aspect handling is not registered.");
         }
         finally
         {
             cache.Clear();
             harmony.Unpatch(smallGetter, HarmonyPatchType.All, harmony.Id);
             harmony.Unpatch(bigGetter, HarmonyPatchType.All, harmony.Id);
+            harmony.Unpatch(cardPortraitGetter, HarmonyPatchType.All, harmony.Id);
         }
-        return entries.Length + 3 + 2 + Enum.GetValues<GeneralHero>().Length * 2 + 2;
+        return entries.Length + 3 + 2 + Enum.GetValues<GeneralHero>().Length * 2 + 2 + 18 * 4 + 2;
     }
     private static Texture2D DummyTexture()
     {

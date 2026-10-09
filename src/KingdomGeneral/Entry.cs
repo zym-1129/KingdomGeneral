@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.0 loaded: all 99 cards implemented; multiplayer allies receive recipient-owned soldiers/towers and native synchronized choices; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.13.1 loaded: all 99 cards implemented; 18 hero cards share their 17 original hero Buff portraits; BaseLib required.");
     }
 }

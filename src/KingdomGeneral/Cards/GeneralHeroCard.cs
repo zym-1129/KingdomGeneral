@@ -1,3 +1,4 @@
+using Godot;
 using KingdomGeneral.Mechanics;
 using KingdomGeneral.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -13,6 +14,7 @@ namespace KingdomGeneral.Cards;
 public abstract class GeneralHeroCard(string id) : GeneralCard(id)
 {
     public abstract GeneralHero Hero { get; }
+    public override Texture2D CustomPortrait => GeneralHeroPortraits.GetPortrait(Hero);
     public GeneralHeroSpec Spec => GeneralHeroSpec.For(Hero);
     public override IEnumerable<CardKeyword> CanonicalKeywords => [..base.CanonicalKeywords, GeneralSpellKeywords.Hero];
     protected override IEnumerable<DynamicVar> CanonicalVars =>

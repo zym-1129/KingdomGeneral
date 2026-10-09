@@ -1,7 +1,10 @@
 using Godot;
 using HarmonyLib;
 using KingdomGeneral.Powers;
+using KingdomGeneral.Cards;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using System.Runtime.CompilerServices;
 
@@ -11,6 +14,8 @@ public static class GeneralHeroPortraits
 {
     // Immutable art resources only; no combat state is cached here.
     private static readonly Dictionary<GeneralHero, Texture2D> Textures = [];
+    private sealed record PortraitLayout(TextureRect.StretchModeEnum StretchMode);
+    private static readonly ConditionalWeakTable<NCard, PortraitLayout> AncientLayouts = new();
     public static void Register(Harmony harmony)
     {
         foreach (var property in new[] { nameof(PowerModel.Icon), nameof(PowerModel.BigIcon) })
@@ -20,6 +25,23 @@ public static class GeneralHeroPortraits
         // initialization. Rewrite the native UI call site itself as well.
         harmony.Patch(AccessTools.Method(typeof(NPower), "Reload"),
             transpiler: new HarmonyMethod(typeof(GeneralHeroPortraits), nameof(CombatTextures)));
+        harmony.Patch(AccessTools.Method(typeof(NCard), "UpdatePortrait"),
+            postfix: new HarmonyMethod(typeof(GeneralHeroPortraits), nameof(FitAncientHeroPortrait)));
+    }
+    private static void FitAncientHeroPortrait(NCard __instance)
+    {
+        if (__instance.Model is GeneralHeroCard { Rarity: CardRarity.Ancient })
+        {
+            var portrait = __instance.GetNode<TextureRect>("%AncientPortrait");
+            AncientLayouts.GetValue(__instance, _ => new PortraitLayout(portrait.StretchMode));
+            portrait.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
+        }
+        else if (AncientLayouts.TryGetValue(__instance, out var original))
+        {
+            // Card nodes can be reused for another model; restore its native layout.
+            __instance.GetNode<TextureRect>("%AncientPortrait").StretchMode = original.StretchMode;
+            AncientLayouts.Remove(__instance);
+        }
     }
     private static IEnumerable<CodeInstruction> CombatTextures(IEnumerable<CodeInstruction> instructions)
     {
@@ -49,7 +71,7 @@ public static class GeneralHeroPortraits
         __result = GetPortrait(hero.Hero);
         return false;
     }
-    private static Texture2D GetPortrait(GeneralHero hero)
+    internal static Texture2D GetPortrait(GeneralHero hero)
     {
         hero = PortraitSource(hero);
         if (!Textures.TryGetValue(hero, out var texture))
