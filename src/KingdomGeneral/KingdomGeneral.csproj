@@ -40,6 +40,8 @@
     <EmbeddedResource Include="Localization\zhs\encounters.json" />
     <EmbeddedResource Include="Assets\HeroPortraits\*.png" />
     <EmbeddedResource Include="Assets\HeroPortraits\sources.json" />
+    <EmbeddedResource Include="Assets\HeroSelectionAudio\*.ogg" />
+    <EmbeddedResource Include="Assets\HeroSelectionAudio\sources.json" />
     <None Update="KingdomGeneral.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">

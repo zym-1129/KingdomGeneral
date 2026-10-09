@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-本轮状态：0.13.1已接入全部18张英雄卡图，复用与英雄Buff一致的17张原作头像；基础/升级同源，先古杰拉尔德复用Gerald并等比居中显示。Release零警告零错误，134头像/卡图检查及既有回归、55资源路径/2文件包通过。其余81张卡图未改；尚待用户游戏内复测，最近验收仍v0.13.0。
+本轮状态：0.13.2已为18张英雄牌接入17段王国保卫战原作语音，基础/升级一致，先古杰拉尔德共用普通版；每次出牌序列仅首段播放，多段攻击与重复施放不重复播。14段来自显式Select事件，四代3名英雄采用原taunt轮换组首句。Release零警告零错误，306语音专项、134头像及既有回归通过；原生听感和0.13.1英雄卡图仍待用户复测，最近验收仍v0.13.0。
 
 此前状态：0.10.2用户反馈“没有问题”，遗物/药水占位图与本轮计数显示通过用户复测；已确认退出、按receipt清理临时两文件/空目录，game-item-placeholders-cleanup.json的6本体/8其他Mod哈希与集合一致，receipt=removed。最近验收保存本地Git v0.10.2。本轮新增115项专属池双向审计：将军＋五个原版角色、未解锁/全解锁、真实遗物奖励/商店袋与药水生成均不串池；原版五个随机药水事件同样只用本人＋通用池。正常获得互相隔离，控制台/显式指定授予属于例外；运行时无需改动。
 
@@ -18,6 +18,8 @@
 - 卡牌取材已扩展为本机Steam安装的《王国保卫战》1—6代；优先核对本地中文名称与实际技能说明，名称和效果一起改，保留稳定ID与卡池分布。将军身份仍按原先确认的玩家指挥官定位。
 
 ## 工作约定
+
+- 英雄牌出牌语音：18张英雄牌共用17段原作Ogg，基础/升级相同，先古杰拉尔德同普通版。沿用头像所属代：一代杰拉尔德/艾瑞莉雅/伊罗拉/马格纳斯/天十，二代阿尔里奇/波恩哈特/阿什比特/纽维斯，三代艾瑞丹/维兹南/迪纳斯/威尔伯，四代阿斯拉/艾斯酷特/电云，五代尼鲁。前14段绑定原作显式Select事件；四代三名英雄未找到独立Select事件，采用其taunt轮换组首句，不能标为已核实的独立选中事件。使用BaseLib ModAudio的SFX通道，受游戏主音量与音效音量控制，保留原音量系数并禁止循环。每个原生CardPlay序列仅IsFirstInSeries播放，自动出牌同样一次；单张牌多段攻击及同次重放不重复，之后重新打出仍会播放。Buff被动、换场本身、预览/悬停不播放。来源及SHA256见src/KingdomGeneral/Assets/HeroSelectionAudio/sources.json；正式牌表selection_audio_source/selection_audio_status记录各牌绑定。0.13.2本地306项通过，实际听感/音量待用户复测。
 
 - 美术清单持续更新总览原章节，不另建日期素材方案。29种可见非英雄Power加12种IV分支为41种显示用途，四种上限解锁可复用基础塔图标；隐藏GeneralFateSpentPower无需美术。17张英雄头像已接入18种英雄Power，不误把Loop兜底路径当成头像缺失。99张卡图按模型去重，升级及建塔选项可复用；6遗物/3药水的小图、轮廓、大图是输出规格，不重复计算物品主题。动画套数与静态图片数不相加成虚假的文件总数。用户现已确认所有英雄卡使用同Buff的原作头像，18牌/17PNG；先古杰拉尔德复用Gerald，基础/升级一致，保持原头像图案和比例。正式cards的artwork_source/artwork_status记录素材与验收状态；0.13.1通过GeneralHeroCard.CustomPortrait直接复用GeneralHeroPortraits.GetPortrait缓存，18牌/17PNG，其他81牌不改。先古英雄头像等比居中，NCard复用为其他牌时恢复原StretchMode，UI状态用弱引用缓存、不保存战斗状态；本地路由通过不等于原生画面已验收。
 
@@ -78,7 +80,7 @@
 - 优先沿用模板和游戏现有生命周期、命令、存档机制；针对缺口再增加适配代码。
 - 战斗状态按所属玩家和战斗隔离；不要用静态可变字段保存塔、援军或战斗资源。
 - 内容名称与 ID 保持稳定；中文文本和逻辑分离，数值与实际效果保持一致。
-- 当前任务：0.13.1已实现18张英雄卡图，Release/134头像及既有回归/55资源路径通过，已独立临时部署，receipt=installed-awaiting-user-test；game-hero-card-portraits-before/after.json确认6本体/8其他Mod哈希及集合一致。等待用户复测普通/先古与升级卡图，退出后执行Deploy-General.ps1 -Mode Remove及python .work/hero-card-portraits-baseline.py cleanup，再保存通过的验收标签；当前不提前创建v0.13.1标签，最近验收仍v0.13.0。全部联机组合、完整读档与断线重连仍需检验。
+- 当前任务：0.13.2已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单；receipt=installed-awaiting-user-test。hero-selection-audio-baseline.py before/Install/after及game-hero-selection-audio-before/after.json确认6本体/8其他Mod SHA256及完整集合一致、本Mod文件与receipt哈希一致。用户测试结束并退出后执行Deploy-General.ps1 -Mode Remove，再执行python .work/hero-selection-audio-baseline.py cleanup。旧0.13.1已清理且未收到验收反馈，不补建标签；最近验收仍v0.13.0。
 - scripts/generate_card_catalog.py从正式设计导出src/KingdomGeneral/Localization/zhs/cards.json并仅创建缺失的占位文件，不覆盖任何既有卡牌逻辑；Build-General.ps1先运行--check。设计文档的升级说明不直接复制为牌面，费用与原版词条独立存为属性。修改设计后先导出设计JSON/CSV，再同步卡牌目录；不要用生成器覆盖已实现卡牌。
 - 每次只完成一个可验证的小目标，不为尚未确定的玩法搭建大量基础设施。
 - 记录实际执行的命令、结果和未验证事项；编译通过与游戏内可玩分别报告。

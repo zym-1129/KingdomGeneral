@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.1 loaded: all 99 cards implemented; 18 hero cards share their 17 original hero Buff portraits; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.13.2 loaded: all 99 cards implemented; 18 hero cards share 17 original portraits and selection voices; BaseLib required.");
     }
 }

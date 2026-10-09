@@ -31,6 +31,7 @@ public abstract class GeneralHeroCard(string id) : GeneralCard(id)
     {
         var state = CombatState;
         if (state is null || !Owner.Creature.IsAlive) return;
+        if (play.IsFirstInSeries) GeneralHeroAudio.Play(Hero);
         var targets = TargetType == TargetType.AllEnemies ? state.GetOpponentsOf(Owner.Creature).ToArray()
             : play.Target is { } target ? new[] { target } : [];
         if (Spec.Damage > 0 && targets.Length > 0)

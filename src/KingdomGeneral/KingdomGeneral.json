@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（英雄卡图测试）",
+  "name": "王国保卫战：将军（英雄语音测试）",
   "author": "KingdomGeneral Mod Project",
-  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。18张英雄牌使用与英雄Buff一致的王国保卫战头像，基础与升级共用。需BaseLib3.4.7。",
-  "version": "0.13.1",
+  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。18张英雄牌使用原作头像并在出牌时播放一次原作英雄选中语音，基础与升级共用。需BaseLib3.4.7。",
+  "version": "0.13.2",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,
