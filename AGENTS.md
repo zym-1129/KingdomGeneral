@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-本轮状态：0.13.2已为18张英雄牌接入17段王国保卫战原作语音，基础/升级一致，先古杰拉尔德共用普通版；每次出牌序列仅首段播放，多段攻击与重复施放不重复播。14段来自显式Select事件，四代3名英雄采用原taunt轮换组首句。Release零警告零错误，306语音专项、134头像及既有回归通过；原生听感和0.13.1英雄卡图仍待用户复测，最近验收仍v0.13.0。
+本轮状态：0.13.3已修复士兵攻击荆棘时错误消耗将军格挡：士兵直接承受反伤，先扣自身格挡，再扣自身生命；反伤致死不溢出将军。89项反伤专项及既有回归通过，原版奥斯蒂、将军承伤顺序保持。保留0.13.2英雄语音和0.13.1卡图，尚待用户游戏复测，最近验收仍v0.13.0。
 
 此前状态：0.10.2用户反馈“没有问题”，遗物/药水占位图与本轮计数显示通过用户复测；已确认退出、按receipt清理临时两文件/空目录，game-item-placeholders-cleanup.json的6本体/8其他Mod哈希与集合一致，receipt=removed。最近验收保存本地Git v0.10.2。本轮新增115项专属池双向审计：将军＋五个原版角色、未解锁/全解锁、真实遗物奖励/商店袋与药水生成均不串池；原版五个随机药水事件同样只用本人＋通用池。正常获得互相隔离，控制台/显式指定授予属于例外；运行时无需改动。
 
@@ -18,6 +18,8 @@
 - 卡牌取材已扩展为本机Steam安装的《王国保卫战》1—6代；优先核对本地中文名称与实际技能说明，名称和效果一起改，保留稳定ID与卡池分布。将军身份仍按原先确认的玩家指挥官定位。
 
 ## 工作约定
+
+- 士兵直接受伤与代挡分开：荆棘等反伤直接以发动攻击的GeneralSoldier为目标，先消耗其自身格挡再失血，不扣将军/队友格挡、不转给前排士兵，致死溢出不伤将军。将军受到敌方攻击时仍先扣将军格挡，再由最早存活士兵代挡，保留普通士兵溢出及咏剑士整次承担规则。0.13.3仅在原生CreatureCmd.Damage异步体的格挡归属查询中，为GeneralSoldier返回无主人格挡；不更改实际PetOwner、伤害来源、原版奥斯蒂或其他宠物，不替换整套伤害流程。补丁要求当前原生异步体恰有一个PetOwner访问，否则明确报错，不静默匹配错误位置。89项专项覆盖八兵种、自身格挡、后排目标、致死/多段、圣骑士群攻、蛮族溅射、知识与月刃、团队精神、本人/队友与奥斯蒂；游戏复测待完成。
 
 - 英雄牌出牌语音：18张英雄牌共用17段原作Ogg，基础/升级相同，先古杰拉尔德同普通版。沿用头像所属代：一代杰拉尔德/艾瑞莉雅/伊罗拉/马格纳斯/天十，二代阿尔里奇/波恩哈特/阿什比特/纽维斯，三代艾瑞丹/维兹南/迪纳斯/威尔伯，四代阿斯拉/艾斯酷特/电云，五代尼鲁。前14段绑定原作显式Select事件；四代三名英雄未找到独立Select事件，采用其taunt轮换组首句，不能标为已核实的独立选中事件。使用BaseLib ModAudio的SFX通道，受游戏主音量与音效音量控制，保留原音量系数并禁止循环。每个原生CardPlay序列仅IsFirstInSeries播放，自动出牌同样一次；单张牌多段攻击及同次重放不重复，之后重新打出仍会播放。Buff被动、换场本身、预览/悬停不播放。来源及SHA256见src/KingdomGeneral/Assets/HeroSelectionAudio/sources.json；正式牌表selection_audio_source/selection_audio_status记录各牌绑定。0.13.2本地306项通过，实际听感/音量待用户复测。
 
@@ -80,7 +82,7 @@
 - 优先沿用模板和游戏现有生命周期、命令、存档机制；针对缺口再增加适配代码。
 - 战斗状态按所属玩家和战斗隔离；不要用静态可变字段保存塔、援军或战斗资源。
 - 内容名称与 ID 保持稳定；中文文本和逻辑分离，数值与实际效果保持一致。
-- 当前任务：0.13.2已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单；receipt=installed-awaiting-user-test。hero-selection-audio-baseline.py before/Install/after及game-hero-selection-audio-before/after.json确认6本体/8其他Mod SHA256及完整集合一致、本Mod文件与receipt哈希一致。用户测试结束并退出后执行Deploy-General.ps1 -Mode Remove，再执行python .work/hero-selection-audio-baseline.py cleanup。旧0.13.1已清理且未收到验收反馈，不补建标签；最近验收仍v0.13.0。
+- 当前任务：0.13.3已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单，receipt=installed-awaiting-user-test。soldier-retaliation-baseline.py before/Install/after及game-soldier-retaliation-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，本Mod文件与receipt哈希一致。等待用户复测士兵荆棘、自身格挡、致死/群攻及保留的英雄头像语音；退出后Deploy-General.ps1 -Mode Remove，再python .work/soldier-retaliation-baseline.py cleanup。旧0.13.2已清理，0.13.1/0.13.2未获验收，不补标签；最近验收仍v0.13.0。
 - scripts/generate_card_catalog.py从正式设计导出src/KingdomGeneral/Localization/zhs/cards.json并仅创建缺失的占位文件，不覆盖任何既有卡牌逻辑；Build-General.ps1先运行--check。设计文档的升级说明不直接复制为牌面，费用与原版词条独立存为属性。修改设计后先导出设计JSON/CSV，再同步卡牌目录；不要用生成器覆盖已实现卡牌。
 - 每次只完成一个可验证的小目标，不为尚未确定的玩法搭建大量基础设施。
 - 记录实际执行的命令、结果和未验证事项；编译通过与游戏内可玩分别报告。

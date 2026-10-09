@@ -1,9 +1,9 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.13.2已为18张英雄牌接入17段王国保卫战原作语音，基础/升级一致，先古杰拉尔德共用普通版；每次出牌序列仅首段播放，多段攻击与重复施放不重复播。14段来自显式Select事件，四代3名英雄采用原taunt轮换组首句。Release零警告零错误，306语音专项、134头像及既有回归通过；原生听感和0.13.1英雄卡图仍待用户复测，最近验收仍v0.13.0。
+本轮状态：0.13.3已修复士兵攻击荆棘时错误消耗将军格挡：士兵直接承受反伤，先扣自身格挡，再扣自身生命；反伤致死不溢出将军。89项反伤专项及既有回归通过，原版奥斯蒂、将军承伤顺序保持。保留0.13.2英雄语音和0.13.1卡图，尚待用户游戏复测，最近验收仍v0.13.0。
 
-更新日期：2026-10-09（Asia/Shanghai）
-文档状态：0.13.2英雄语音与0.13.1卡图本地验证完成，待游戏复测；最近验收仍v0.13.0。
+更新日期：2026-10-10（Asia/Shanghai）
+文档状态：0.13.3士兵反伤修复本地通过，待游戏复测；最近验收仍v0.13.0。
 
 最新美术状态：[总览美术素材清单](将军角色设计总览.md#美术素材清单)区分独立主题、输出规格和动画资源套。48个具体Power中18英雄已有头像、1隐藏标记不需美术、29可见非英雄模型待补；加12个IV分支外观为41个显示用途，四解锁可共用基础塔图，得到37个图标主题方案，仍可与卡图复用。18张英雄牌已接入现有17张头像，余81张仍79Beta＋2铁甲借图；134头像/卡图检查通过，原生显示待复测。升级和建塔选项不翻倍。音频、特效与原生通用UI单列，不混算缺失图片。
 
@@ -11,7 +11,7 @@
 
 最新角色状态：基础最大生命75、初始75／75仍为平衡提案，当前最小原型暂用此值；不每战回满。用户反馈选角介绍过长，要求精简、保留自己添加的内容并参考原版排版；本次按现装原版一次换行整理为身份/战斗特点两段，保留“游戏王国保卫战的玩家”及三项称谓，第二段为“召集英雄与士兵，筑起防线，以号令守护王国，征战高塔。”，同步总览与嵌入文本。角色名仍为将军，精简后的实际排版待游戏内复测。用户已验证旧版能够选中、开局和进入战斗；未将该测试视作75血量最终确认。
 
-最新代码与部署：0.13.2已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单；receipt=installed-awaiting-user-test。hero-selection-audio-baseline.py before/Install/after及game-hero-selection-audio-before/after.json确认6本体/8其他Mod SHA256及完整集合一致、本Mod文件与receipt哈希一致。用户测试结束并退出后执行Deploy-General.ps1 -Mode Remove，再执行python .work/hero-selection-audio-baseline.py cleanup。旧0.13.1已清理且未收到验收反馈，不补建标签；最近验收仍v0.13.0。
+最新代码与部署：0.13.3已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单，receipt=installed-awaiting-user-test。soldier-retaliation-baseline.py before/Install/after及game-soldier-retaliation-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，本Mod文件与receipt哈希一致。等待用户复测士兵荆棘、自身格挡、致死/群攻及保留的英雄头像语音；退出后Deploy-General.ps1 -Mode Remove，再python .work/soldier-retaliation-baseline.py cleanup。旧0.13.2已清理，0.13.1/0.13.2未获验收，不补标签；最近验收仍v0.13.0。
 
 最新遗物范围：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，0.9.4六件遗物经用户复测；移除临时诊断后Release零警告零错误、135项遗物及全部既有回归、64资源路径通过，临时包已清理，本体及其他Mod哈希与集合一致；最近验收v0.9.4。 0.10.2六件小图/轮廓/大图统一改为missing_power.png缺失美术占位；效果和战锤数字保持，已通过用户复测、清理保存v0.10.2。 本轮专属池审计确认正常遗物袋仅本人专属＋通用池，初始与升级仍不进入普通奖励/商店；控制台显式发放可绕过。
 
@@ -521,12 +521,25 @@ BaseLib 文档提供自定义角色及内容池支持，并说明可以用 `Plac
 - [x] 用户确认18张英雄牌使用与Buff相同的17张英雄头像，正式JSON/CSV记录选材与待接入状态，基础与升级共用。
 - [x] 实现0.13.1英雄卡头像加载、先古卡等比显示及134头像/卡图本地检查。
 - [x] 实现17段英雄出牌语音、18牌首段播放与306项本地验证，保留原作音量及来源。
-- [ ] 0.13.2独立临时部署后复测18英雄语音及图鉴/基础升级/先古卡；用户退出后清理、复核独立基线并保存验收版本。
+- [x] 0.13.3复现并修复士兵荆棘消耗主人格挡，新增89项反伤专项通过；保持原版奥斯蒂及原有代挡规则。
+- [ ] 0.13.3独立部署复测士兵反伤及保留的18英雄语音/卡图；退出后清理、复核新基线并保存验收版本。
 - [ ] 继续确定其余81张卡图。
 
-下一步：等待用户复测已独立临时部署的0.13.2，检查18英雄语音及0.13.1卡图，包括基础/升级、先古杰拉尔德同源、多段攻击/重复施放不重复播放、游戏音效音量控制；退出后Remove及hero-selection-audio-baseline.py cleanup。其余81张卡图仍待选材；组合平衡、完整读档与断线重连继续后续检验。旧0.13.1已清理、未收到验收反馈，不补建标签。
+下一步：等待用户复测已临时部署的0.13.3，检查将军有格挡时士兵攻击荆棘、自身格挡、反伤致死及圣骑士群攻，并确认保留的英雄头像和出牌语音。用户退出后按receipt清理并执行soldier-retaliation-baseline.py cleanup，再按实际反馈保存验收标签。旧0.13.1/0.13.2未获验收，不补建标签；其余81张卡图、完整读档与全部联机组合继续后续检验。
 
 ## 12. 工作记录
+
+### 0.13.3士兵荆棘反伤修复
+
+用户报告士兵攻击荆棘敌人时反伤伤及将军。按diagnosing-bugs技能先建立实际GeneralSoldierCmd.Attack→原生ThornsPower→CreatureCmd.Damage回归；无主人格挡的首次最小测试通过，说明并非所有宠物反伤都扣错生命。加入将军5格挡后稳定复现：3荆棘后将军75生命/2格挡、民兵6生命；期望75/5、民兵3。先后考虑主人格挡共享、攻击者来源、代挡转移三种可证伪原因，再核对当前sts2.dll的ThornsPower与CreatureCmd.Damage实际实现：前者直接伤害dealer，士兵攻击也已用士兵作dealer；后者originalTarget.PetOwner?.Creature ?? originalTarget用于DamageBlockInternal，因此共享主人的格挡，而HP目标仍是士兵。症状精确为主人格挡被扣，未伪称最小测试观察到主人失血。
+
+新增GeneralSoldierDamagePatches，使用真实AsyncStateMachineAttribute找到7参数Damage异步体MoveNext，Transpiler只替换唯一get_PetOwner格挡查询，为GeneralSoldier返回null以走原始目标自身格挡分支；其他生物返回原PetOwner。保留标签/异常块、不改原生伤害/击杀/回调主体、不临时移除PetOwner、不加静态战斗队列。将军受到敌方攻击仍先扣本人格挡后执行既有代挡钩子；奥斯蒂和其他宠物维持原版。当前原生体若不再恰有一个查询会明确失败，避免版本变化后错配。士兵归属、知识倍率及多人所有权不变。
+
+新增SoldierRetaliationChecks 89项：八兵种×自身0/2/6格挡，主人生命与5格挡保持，自己的格挡/生命逐段扣除，原攻击数值不变；后排士兵自负反伤、致死移出Pets且无溢出将军/另一士兵、咏剑士致死停止第二段；真实回合末圣骑士单体与群体神圣打击、蛮族溅射、知识与月铸剑刃、实际团队精神OnPlay、将军本人的荆棘、原生奥斯蒂与死灵法师队友士兵共存均通过。首次夹具使用不存在的GeneralTeamSpirit名称，按稳定ID GENERAL_RALLY改为真实GeneralRally后编译通过，未改牌效。全部既有回归保持通过：99模型/198描述/99升级、16流血/40法术/22回合流程/50先古/100多人/233英雄/306语音/134头像/44基础塔/37显示/158IV/121塔反馈/284单人/418对白/135遗物/30反馈/145药水/9目录/115专属池/133事件。nativeRenderingTested=false，不冒称原生画面已复测。
+
+修复前DLL只存.work/KingdomGeneral-before-soldier-retaliation.dll；以同一89项夹具运行dotnet run --no-build --project tests/KingdomGeneral.SmokeTests -c Release -- .work/KingdomGeneral-before-soldier-retaliation.dll "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64" D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib退出1，首例准确报告General HP/block=75/2；新DLL相同夹具退出0。实际构建与SmokeTests Release零警告零错误，未添加运行时诊断日志。仅用于核查的全程序集IL临时文件已删除，反编译代码未提交。
+
+进程检查无SlayTheSpire2，旧0.13.2按hero-selection-audio-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup完成；6本体/8其他Mod SHA256及完整集合一致，receipt=removed、目标目录不存在。0.13.2及0.13.1卡图未收到用户验收反馈，不补建标签。版本清单/日志升0.13.3，正式JSON仅更新实现状态与集中士兵受伤规则，卡牌数值、费用、正文不变。三个入口直接同步；独立soldier-retaliation-baseline.py before、Deploy-General.ps1 -Mode Install及after通过，新game-soldier-retaliation-before/after.json核验6本体/8其他Mod SHA256及完整集合一致，仅本Mod DLL/清单且与receipt哈希相同，receipt=installed-awaiting-user-test。verify_character_assets.py通过55资源路径/2文件包，extract_hero_selection_audio.py --check通过17原音频；git diff --check通过。保存本地待复测提交，不提前创建v0.13.3验收标签。下一步用户复测、退出后按receipt Remove和独立cleanup。最近验收仍v0.13.0。
 
 ### 0.13.2英雄牌出牌语音
 
