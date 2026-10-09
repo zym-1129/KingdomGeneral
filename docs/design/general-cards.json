@@ -2921,7 +2921,501 @@
       "user_review": "用户本轮明确修改及侏儒技术选择已合并正式cards；用户最新确认双英雄模式基础1费、升级0费，正文及驻场规则相同。",
       "implementation": "仅电云7金币已实装；其余确认修改已写正式设计，运行时待用户编码指示。"
     },
-    "selected_cost_mode": "玄奥研究选定手牌法术的本场战斗费用设为0；商人行会保持按已建塔系数回复能量与抽牌，不再是塔牌减费。"
+    "selected_cost_mode": "玄奥研究选定手牌法术的本场战斗费用设为0；商人行会保持按已建塔系数回复能量与抽牌，不再是塔牌减费。",
+    "multiplayer_redesign": {
+      "stage": "待用户审阅，只有给队友召集士兵的方向已确认；五张具体费用/数值/词条未确认，不进入正式cards或运行时。",
+      "version_basis": "本机v0.111.0，现装sts2.dll SHA256与已有统计证据一致。",
+      "baseline_path": "docs/reference/sts2-v0.111.0-card-pools.csv",
+      "native_multiplayer": {
+        "Ironclad": {
+          "count": 5,
+          "rarity": {
+            "Uncommon": 3,
+            "Rare": 2
+          },
+          "types": {
+            "Skill": 2,
+            "Attack": 2,
+            "Power": 1
+          },
+          "cards": [
+            {
+              "character": "Ironclad",
+              "card_class": "Blaze",
+              "cost_expression": "2",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "炽焰"
+            },
+            {
+              "character": "Ironclad",
+              "card_class": "DemonicShield",
+              "cost_expression": "0",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "恶魔护盾"
+            },
+            {
+              "character": "Ironclad",
+              "card_class": "Midnight",
+              "cost_expression": "12",
+              "type": "Attack",
+              "rarity": "Rare",
+              "target": "AnyEnemy",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "午夜"
+            },
+            {
+              "character": "Ironclad",
+              "card_class": "Outrage",
+              "cost_expression": "0",
+              "type": "Attack",
+              "rarity": "Uncommon",
+              "target": "AnyEnemy",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "群情激愤"
+            },
+            {
+              "character": "Ironclad",
+              "card_class": "Tank",
+              "cost_expression": "1",
+              "type": "Power",
+              "rarity": "Rare",
+              "target": "Self",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "肉盾"
+            }
+          ]
+        },
+        "Silent": {
+          "count": 5,
+          "rarity": {
+            "Uncommon": 3,
+            "Rare": 2
+          },
+          "types": {
+            "Skill": 4,
+            "Power": 1
+          },
+          "cards": [
+            {
+              "character": "Silent",
+              "card_class": "BladeSymphony",
+              "cost_expression": "2",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AllAllies",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "刀刃交响曲"
+            },
+            {
+              "character": "Silent",
+              "card_class": "Concoct",
+              "cost_expression": "0",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "调制"
+            },
+            {
+              "character": "Silent",
+              "card_class": "Fade",
+              "cost_expression": "0",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "消影"
+            },
+            {
+              "character": "Silent",
+              "card_class": "Flanking",
+              "cost_expression": "2",
+              "type": "Skill",
+              "rarity": "Rare",
+              "target": "AnyEnemy",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "夹击"
+            },
+            {
+              "character": "Silent",
+              "card_class": "Sneaky",
+              "cost_expression": "2",
+              "type": "Power",
+              "rarity": "Rare",
+              "target": "Self",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "鬼祟"
+            }
+          ]
+        },
+        "Defect": {
+          "count": 5,
+          "rarity": {
+            "Uncommon": 3,
+            "Rare": 2
+          },
+          "types": {
+            "Skill": 4,
+            "Power": 1
+          },
+          "cards": [
+            {
+              "character": "Defect",
+              "card_class": "EnergySurge",
+              "cost_expression": "1",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AllAllies",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "能量涌动"
+            },
+            {
+              "character": "Defect",
+              "card_class": "Hibernate",
+              "cost_expression": "2",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "Self",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "休眠"
+            },
+            {
+              "character": "Defect",
+              "card_class": "Ignition",
+              "cost_expression": "1",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "引火"
+            },
+            {
+              "character": "Defect",
+              "card_class": "ImitationLearning",
+              "cost_expression": "1",
+              "type": "Skill",
+              "rarity": "Rare",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "模仿学习"
+            },
+            {
+              "character": "Defect",
+              "card_class": "OneForAll",
+              "cost_expression": "1",
+              "type": "Power",
+              "rarity": "Rare",
+              "target": "AllAllies",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "一心化万"
+            }
+          ]
+        },
+        "Necrobinder": {
+          "count": 5,
+          "rarity": {
+            "Rare": 2,
+            "Uncommon": 3
+          },
+          "types": {
+            "Power": 2,
+            "Skill": 3
+          },
+          "cards": [
+            {
+              "character": "Necrobinder",
+              "card_class": "Cacophony",
+              "cost_expression": "2",
+              "type": "Power",
+              "rarity": "Rare",
+              "target": "Self",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "不谐合曲"
+            },
+            {
+              "character": "Necrobinder",
+              "card_class": "GlimpseBeyond",
+              "cost_expression": "1",
+              "type": "Skill",
+              "rarity": "Rare",
+              "target": "AllAllies",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "彼岸一瞥"
+            },
+            {
+              "character": "Necrobinder",
+              "card_class": "LegionOfBone",
+              "cost_expression": "2",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AllAllies",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "骸骨军团"
+            },
+            {
+              "character": "Necrobinder",
+              "card_class": "Soulbound",
+              "cost_expression": "1",
+              "type": "Power",
+              "rarity": "Uncommon",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "灵魂绑定"
+            },
+            {
+              "character": "Necrobinder",
+              "card_class": "Underworld",
+              "cost_expression": "2",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "Self",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "幽冥之界"
+            }
+          ]
+        },
+        "Regent": {
+          "count": 5,
+          "rarity": {
+            "Uncommon": 3,
+            "Rare": 2
+          },
+          "types": {
+            "Skill": 4,
+            "Power": 1
+          },
+          "cards": [
+            {
+              "character": "Regent",
+              "card_class": "Constellation",
+              "cost_expression": "0",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "群星荟萃"
+            },
+            {
+              "character": "Regent",
+              "card_class": "HammerTime",
+              "cost_expression": "2",
+              "type": "Power",
+              "rarity": "Rare",
+              "target": "Self",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "锤子时间"
+            },
+            {
+              "character": "Regent",
+              "card_class": "Largesse",
+              "cost_expression": "0",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "慷慨捐助"
+            },
+            {
+              "character": "Regent",
+              "card_class": "Plot",
+              "cost_expression": "1",
+              "type": "Skill",
+              "rarity": "Uncommon",
+              "target": "AllAllies",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "筹划"
+            },
+            {
+              "character": "Regent",
+              "card_class": "Tutor",
+              "cost_expression": "1",
+              "type": "Skill",
+              "rarity": "Rare",
+              "target": "AnyAlly",
+              "multiplayer_constraint": "MultiplayerOnly",
+              "name": "指导"
+            }
+          ]
+        }
+      },
+      "approaches": [
+        "推荐：直接支援＋共享士兵。三张罕见提供输出/护盾/治疗，一张稀有分享骑士，一张稀有给予全队持续增伤。队友无需同角色。",
+        "纯资源后勤：主要共享抽牌/能量/格挡，容易理解，但与既有单人调度牌和原版多人牌更接近。",
+        "全面共享塔和英雄：角色辨识度高，但需要给其他角色增加塔位/驻场交互，本轮不建议扩大至此。"
+      ],
+      "confirmed_direction": "用户已确认允许给队友召集士兵，归队友控制并替队友承伤。",
+      "count_policy": "拟一对一替换5张旧多人占位：3罕见技能＋1稀有技能＋1稀有能力；99完整/88常规不增加，稳定ID保留。",
+      "cards": [
+        {
+          "id": "GENERAL_JOINT_CONSTRUCTION",
+          "name": "鼓舞",
+          "rarity": "Uncommon",
+          "type": "Skill",
+          "cost": 1,
+          "upgraded_cost": 1,
+          "target": "另一名存活玩家",
+          "keywords": [],
+          "card_text": "给予另一名玩家2点力量。\n你的所有士兵获得1点力量。",
+          "upgraded_card_text": "给予另一名玩家3点力量。\n你的所有士兵获得1点力量。",
+          "origin": "王国保卫战1：杰拉尔德爵士的鼓舞，改编为鼓舞友军与自己的士兵。",
+          "references": [
+            {
+              "game": 1,
+              "entries": {
+                "HERO_PALADIN_NAME": "杰拉尔德爵士",
+                "HERO_PALADIN_SPECIAL": "鼓舞， 惩戒之盾"
+              }
+            }
+          ],
+          "role": "可重复的单名队友输出支援，同时增强自己的阵容；不是召集，不改变兵种。",
+          "vanilla_reference": "炽焰：2费，给予另一名玩家5/7力量。本稿缩小队友增益、降低费用，并用存活士兵条件补充将军特色。",
+          "rules": [
+            "只选择另一名存活玩家，不可对自己使用；士兵部分只强化施法者已有的存活GeneralSoldier。",
+            "升级仅队友力量2→3，士兵始终+1力量；无消耗，力量持续本场战斗。"
+          ]
+        },
+        {
+          "id": "GENERAL_COVER_ROTATION",
+          "name": "黑曜庇护",
+          "rarity": "Uncommon",
+          "type": "Skill",
+          "cost": 1,
+          "upgraded_cost": 1,
+          "target": "另一名存活玩家",
+          "keywords": [],
+          "card_text": "给予另一名玩家12点格挡。\n其格挡被敌人击破或下回合开始时，对所有敌人造成8点伤害。",
+          "upgraded_card_text": "给予另一名玩家16点格挡。\n其格挡被敌人击破或下回合开始时，对所有敌人造成12点伤害。",
+          "origin": "王国保卫战5：赛莉恩的黑曜庇护，护盾破碎或效果结束时爆炸。",
+          "references": [
+            {
+              "game": 5,
+              "entries": {
+                "HERO_SPACE_ELF_NAME": "赛莉恩",
+                "HERO_SPACE_ELF_BLACK_AEGIS_TITLE": "黑曜庇护",
+                "HERO_SPACE_ELF_BLACK_AEGIS_DESCRIPTION_1": "为一名友军单位施加护盾，最多可承受%$heroes.hero_space_elf.black_aegis.shield_base[1]%$点伤害。护盾破碎或效果结束时爆炸，在一定范围内造成%$heroes.hero_space_elf.black_aegis.explosion_damage[1]%$点魔法伤害。"
+              }
+            }
+          ],
+          "role": "单名队友防守与延迟范围反击；防守方无需拥有将军机制。",
+          "vanilla_reference": "恶魔护盾展示跨玩家给予格挡；本稿的延迟爆炸来自原作黑曜庇护，不照搬原版牌的生命代价。",
+          "rules": [
+            "每次施加只爆炸一次：受保护玩家的正格挡被敌人攻击扣至0时优先触发，否则在下次玩家方回合开始触发并移除。",
+            "格挡使用原生共享格挡池，不另建第二条盾值；主动移除格挡、状态/诅咒自伤不触发提前爆炸。",
+            "同一施法者对同一目标重复施加时累加本批待爆伤害，结束时间不延后；不同施法者分别记录伤害归属。受援者死亡/离场且尚未触发时清除待爆效果；战斗结束统一清除。",
+            "爆炸归施法者，不吃力量/虚弱，沿用英雄独立伤害的对敌易伤和知识倍率；不算攻击牌、塔行动或法术，不触发箭塔/炮塔。"
+          ]
+        },
+        {
+          "id": "GENERAL_SHARED_SUPPLIES",
+          "name": "勇气旗帜",
+          "rarity": "Uncommon",
+          "type": "Skill",
+          "cost": 1,
+          "upgraded_cost": 1,
+          "target": "另一名存活玩家",
+          "keywords": [
+            "消耗"
+          ],
+          "card_text": "你和另一名玩家各回复3点生命。\n你的所有士兵回复3点生命。",
+          "upgraded_card_text": "你和另一名玩家各回复5点生命。\n你的所有士兵回复5点生命。",
+          "origin": "王国保卫战4：浚湃的勇气旗帜持续治疗附近盟友；群体治疗方向另参考2代德得尔的圣光。回合制改为一次治疗，不能复活。",
+          "references": [
+            {
+              "game": 4,
+              "entries": {
+                "HERO_NAGA_NAME": "浚湃",
+                "HERO_NAGA_SKILL_BANNER_ALLIES_1_NAME": "勇气旗帜 I",
+                "HERO_NAGA_SKILL_BANNER_ALLIES_1_DESCRIPTION": "在一组盟友附近放置一面旗帜，令靠近旗帜者回复9点生命值，持续4秒。"
+              }
+            },
+            {
+              "game": 2,
+              "entries": {
+                "HERO_PRIEST_NAME": "德得尔",
+                "HERO_PRIEST_HOLYLIGHT_TITLE": "圣光",
+                "HERO_PRIEST_HOLYLIGHT_DESCRIPTION_1": "最多为 2 名盟友附加治疗效果， 每人治疗 25 点生命值， 有 10% 的几率复活死亡盟友。"
+              }
+            }
+          ],
+          "role": "有限次数的玩家生命恢复和自己的士兵续航。",
+          "vanilla_reference": "沿用另一名玩家定向支援的目标结构；治疗是王国保卫战取材的独立改编，不声称为某张原版多人牌原效果。",
+          "rules": [
+            "基础/升级都1费并消耗；正式牌面由原版关键词自动显示消耗。",
+            "只治疗施法者、被选中的另一名存活玩家和施法者已有士兵；不治疗未被选中队友，不召集、不复活、不增加最大生命。"
+          ]
+        },
+        {
+          "id": "GENERAL_BATTLEFIELD_COOPERATION",
+          "name": "誓言守护者",
+          "rarity": "Rare",
+          "type": "Skill",
+          "cost": 2,
+          "upgraded_cost": 1,
+          "target": "所有存活玩家",
+          "keywords": [],
+          "card_text": "所有玩家各召集1名骑士。",
+          "upgraded_card_text": "所有玩家各召集1名骑士。",
+          "origin": "王国保卫战3：迪纳斯王子的誓言守护者召唤骑士护卫助战。",
+          "references": [
+            {
+              "game": 3,
+              "entries": {
+                "HERO_ELVES_DENAS_NAME": "迪纳斯王子",
+                "HERO_ELVES_DENAS_DEFENDER_TITLE": "誓言守护者",
+                "HERO_ELVES_DENAS_DEFENDER_DESCRIPTION_1": "召唤3名骑士护卫助战， 对抗邪恶部落。"
+              }
+            }
+          ],
+          "role": "将召集机制分享给所有队友，升级仅降费；无需队友为将军或拥有兵营。",
+          "vanilla_reference": "骸骨军团：2费罕见技能，所有玩家召唤6/8。本稿改为每名玩家拥有独立骑士，按稀有技能保留费用空间。",
+          "rules": [
+            "用户已确认可以给队友召集士兵，归队友控制并替队友承伤；每人1名，包含施法者。骑士沿用10生命/4攻击。",
+            "建议每名玩家独立最多3名GeneralSoldier，满员按本人最早召集者替换；奥斯蒂等原版专属召唤物不占该名额。",
+            "骑士为所属玩家承伤、在所属玩家回合结束攻击，卡牌目标指令由该玩家的现有控制来源决定，不允许任意手动点击攻击。",
+            "普通伤害仍先扣所属玩家格挡，再由其最早士兵承受，溢出回到该玩家；多个承伤体系（如奥斯蒂）并存的优先级留待实现前按原生流程核对，不在本轮宣称兼容验证。",
+            "所召骑士以后按所属玩家加成与伤害归属计算，不继承施法者的士兵强化或知识倍率。"
+          ]
+        },
+        {
+          "id": "GENERAL_ALLIANCE_OATH",
+          "name": "诏令天下",
+          "rarity": "Rare",
+          "type": "Power",
+          "cost": 2,
+          "upgraded_cost": 2,
+          "target": "所有存活玩家",
+          "keywords": [],
+          "card_text": "所有玩家获得2点力量。\n所有玩家的防御塔行动造成的伤害增加2点。",
+          "upgraded_card_text": "所有玩家获得3点力量。\n所有玩家的防御塔行动造成的伤害增加3点。",
+          "origin": "王国保卫战6：皇家号令提升周围防御塔伤害，诏令天下将作用范围变为全图。改编为全队战斗增益。",
+          "references": [
+            {
+              "game": 6,
+              "entries": {
+                "POWER_ROYAL_EDICT_NAME": "皇家号令",
+                "POWER_ROYAL_EDICT_DESC": "虽说样貌孱弱，但年迈的国王仍以其睿智而备受景仰。他一声号令便能鼓舞众人，强化防御塔的伤害。",
+                "POWER_ROYAL_EDICT_L6_NAME": "诏令天下",
+                "POWER_ROYAL_EDICT_L6_DESC": "将此法术的范围变为全图生效。"
+              }
+            }
+          ],
+          "role": "全队力量和塔的持续输出收益；非将军队友即使没有塔也受益。",
+          "vanilla_reference": "一心化万：1费稀有能力，全队0费攻击牌+3/4伤害。本稿2费，改为全队力量并补充塔伤。",
+          "rules": [
+            "包含施法者，力量和塔增伤均持续本场战斗；数值型效果暂建议可累加，尚待用户审阅。",
+            "塔增伤沿用既定通用范围：箭塔/炮塔/法师塔I—IV的全部行动和分支附伤，兵营士兵攻击不算塔行动。",
+            "炮塔仅增加它对群体攻击牌的额外贡献；力量对普通攻击的加成为独立效果，两项有各自来源，不把整张攻击牌重复视为塔行动。",
+            "不增加状态层数、持续伤害或生命损失；不会把力量给士兵，也不因名称源自原作法术而自动添加法术/冷却词条。"
+          ]
+        }
+      ]
+    }
   },
   "global_damage_rules": {
     "knowledge_scroll": {
