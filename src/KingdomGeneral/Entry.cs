@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.3 loaded: soldier retaliation uses the attacking soldier's own block; hero portraits and selection voices retained; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.13.4 loaded: soldier attacks ignore Personal Hive status generation; soldier retaliation, hero portraits and selection voices retained; BaseLib required.");
     }
 }

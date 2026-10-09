@@ -43,7 +43,7 @@ var names = new[]
     "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
     "Events.Neow", "Events.Darv", "Events.Tezcatara", "Events.Orobas", "Events.Pael", "Events.Nonupeipe", "Events.Tanx", "Events.Vakuu", "Events.TheArchitect",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Powers.ThornsPower", "Monsters.TwigSlimeS", "Monsters.Osty", "Powers.DieForYouPower", "Enchantments.Instinct", "Enchantments.Nimble",
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Powers.ThornsPower", "Powers.PersonalHivePower", "Monsters.TwigSlimeS", "Monsters.Osty", "Powers.DieForYouPower", "Enchantments.Instinct", "Enchantments.Nimble",
     "Acts.Overgrowth", "Acts.Hive", "Acts.Glory", "Singleton.MultiplayerScalingModel"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
@@ -144,6 +144,8 @@ var towerPresentationCases = await TowerPresentationChecks.Run();
 var towerCombatCases = await TowerCombatChecks.Run();
 var soldierRetaliationCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("SoldierRetaliationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
+var soldierHiveCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("SoldierHiveChecks", true)!
+    .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 // Install the audio request spy before hero resolution is JIT-compiled by other fixtures.
 var heroAudioCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("HeroAudioChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
@@ -165,7 +167,7 @@ var ancientCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType(
 var multiplayerCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("MultiplayerCardChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, heroAudioCases, towerCombatCases, soldierRetaliationCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, heroAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));

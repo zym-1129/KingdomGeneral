@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（士兵反伤修复）",
+  "name": "王国保卫战：将军（人体蜂房修复）",
   "author": "KingdomGeneral Mod Project",
-  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。修复士兵攻击荆棘时错误扣除将军格挡，反伤由攻击士兵自身承受；保留英雄头像与出牌语音。需BaseLib3.4.7。",
-  "version": "0.13.3",
+  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。士兵攻击不触发人体蜂房塞牌，修复相关回合中断；保留士兵反伤修复、英雄头像与出牌语音。需BaseLib3.4.7。",
+  "version": "0.13.4",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

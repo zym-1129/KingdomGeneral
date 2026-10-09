@@ -25,6 +25,7 @@ public static class GeneralCombatPatches
         harmony.CreateClassProcessor(typeof(ArtilleryPenetration)).Patch();
         harmony.CreateClassProcessor(typeof(SoldierIgnoresWeak)).Patch();
         harmony.CreateClassProcessor(typeof(GeneralSoldierDamagePatches)).Patch();
+        harmony.CreateClassProcessor(typeof(SoldierIgnoresPersonalHive)).Patch();
         harmony.CreateClassProcessor(typeof(ConstructionChoiceText)).Patch();
         harmony.CreateClassProcessor(typeof(HeroPassiveStrength)).Patch();
         harmony.CreateClassProcessor(typeof(AttributedPoison)).Patch();
@@ -98,6 +99,19 @@ public static class GeneralCombatPatches
             if (dealer?.GetPower<GeneralArtilleryTowerPower>()?.Affects(dealer, cardSource, props) == true
                 || cardSource is GeneralHeroCard { Hero: GeneralHero.Veznan } && props.IsPoweredAttack())
                 props |= ValueProp.Unblockable;
+        }
+    }
+
+    [HarmonyPatch(typeof(PersonalHivePower), nameof(PersonalHivePower.AfterDamageReceived))]
+    private static class SoldierIgnoresPersonalHive
+    {
+        private static bool Prefix(Creature? dealer, ref Task __result)
+        {
+            // Soldiers do not provoke Hive's status cards. Return a completed
+            // task so the native damage/turn-end pipeline can keep awaiting it.
+            if (dealer?.Monster is not GeneralSoldier) return true;
+            __result = Task.CompletedTask;
+            return false;
         }
     }
 

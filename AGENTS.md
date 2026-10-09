@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-本轮状态：0.13.3已修复士兵攻击荆棘时错误消耗将军格挡：士兵直接承受反伤，先扣自身格挡，再扣自身生命；反伤致死不溢出将军。89项反伤专项及既有回归通过，原版奥斯蒂、将军承伤顺序保持。保留0.13.2英雄语音和0.13.1卡图，尚待用户游戏复测，最近验收仍v0.13.0。
+本轮状态：0.13.4按用户最新要求：士兵攻击不触发人体蜂房塞牌，正常伤害和回合继续结算；将军本人及原版奥斯提维持原规则。112项蜂房、89项反伤和既有回归通过，包括回合末攻击后两敌人实际行动。保留英雄头像语音；游戏复测待完成，最近验收仍v0.13.0。
 
 此前状态：0.10.2用户反馈“没有问题”，遗物/药水占位图与本轮计数显示通过用户复测；已确认退出、按receipt清理临时两文件/空目录，game-item-placeholders-cleanup.json的6本体/8其他Mod哈希与集合一致，receipt=removed。最近验收保存本地Git v0.10.2。本轮新增115项专属池双向审计：将军＋五个原版角色、未解锁/全解锁、真实遗物奖励/商店袋与药水生成均不串池；原版五个随机药水事件同样只用本人＋通用池。正常获得互相隔离，控制台/显式指定授予属于例外；运行时无需改动。
 
@@ -18,6 +18,8 @@
 - 卡牌取材已扩展为本机Steam安装的《王国保卫战》1—6代；优先核对本地中文名称与实际技能说明，名称和效果一起改，保留稳定ID与卡池分布。将军身份仍按原先确认的玩家指挥官定位。
 
 ## 工作约定
+
+- 人体蜂房兼容：用户已确认GeneralSoldier攻击不触发PersonalHivePower的状态牌生成，群攻、多段及队友士兵同样适用。GeneralCombatPatches.SoldierIgnoresPersonalHive只跳过该原生回调，并将返回Task设为Task.CompletedTask供伤害/回合流程正常await；其他生物沿用原方法。真实伤害来源、PetOwner、荆棘及直接攻击英雄判定不变；将军本人和奥斯提仍受原版蜂房影响。112项专项验证无塞牌、正常伤害、跨回合敌人行动及89项荆棘回归通过，游戏复测待完成。
 
 - 士兵直接受伤与代挡分开：荆棘等反伤直接以发动攻击的GeneralSoldier为目标，先消耗其自身格挡再失血，不扣将军/队友格挡、不转给前排士兵，致死溢出不伤将军。将军受到敌方攻击时仍先扣将军格挡，再由最早存活士兵代挡，保留普通士兵溢出及咏剑士整次承担规则。0.13.3仅在原生CreatureCmd.Damage异步体的格挡归属查询中，为GeneralSoldier返回无主人格挡；不更改实际PetOwner、伤害来源、原版奥斯蒂或其他宠物，不替换整套伤害流程。补丁要求当前原生异步体恰有一个PetOwner访问，否则明确报错，不静默匹配错误位置。89项专项覆盖八兵种、自身格挡、后排目标、致死/多段、圣骑士群攻、蛮族溅射、知识与月刃、团队精神、本人/队友与奥斯蒂；游戏复测待完成。
 
@@ -82,7 +84,7 @@
 - 优先沿用模板和游戏现有生命周期、命令、存档机制；针对缺口再增加适配代码。
 - 战斗状态按所属玩家和战斗隔离；不要用静态可变字段保存塔、援军或战斗资源。
 - 内容名称与 ID 保持稳定；中文文本和逻辑分离，数值与实际效果保持一致。
-- 当前任务：0.13.3已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单，receipt=installed-awaiting-user-test。soldier-retaliation-baseline.py before/Install/after及game-soldier-retaliation-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，本Mod文件与receipt哈希一致。等待用户复测士兵荆棘、自身格挡、致死/群攻及保留的英雄头像语音；退出后Deploy-General.ps1 -Mode Remove，再python .work/soldier-retaliation-baseline.py cleanup。旧0.13.2已清理，0.13.1/0.13.2未获验收，不补标签；最近验收仍v0.13.0。
+- 当前任务：0.13.4已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单，receipt=installed-awaiting-user-test。personal-hive-baseline.py before/Install/after及game-personal-hive-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，本Mod文件与receipt一致。等待复测士兵攻击人体蜂房不塞牌且能进入敌方行动；退出后Deploy-General.ps1 -Mode Remove，再python .work/personal-hive-baseline.py cleanup。旧0.13.3已清理；0.13.1—0.13.3未获明确验收，不补标签，最近验收仍v0.13.0。
 - scripts/generate_card_catalog.py从正式设计导出src/KingdomGeneral/Localization/zhs/cards.json并仅创建缺失的占位文件，不覆盖任何既有卡牌逻辑；Build-General.ps1先运行--check。设计文档的升级说明不直接复制为牌面，费用与原版词条独立存为属性。修改设计后先导出设计JSON/CSV，再同步卡牌目录；不要用生成器覆盖已实现卡牌。
 - 每次只完成一个可验证的小目标，不为尚未确定的玩法搭建大量基础设施。
 - 记录实际执行的命令、结果和未验证事项；编译通过与游戏内可玩分别报告。

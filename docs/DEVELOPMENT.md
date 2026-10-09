@@ -1,9 +1,9 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-本轮状态：0.13.3已修复士兵攻击荆棘时错误消耗将军格挡：士兵直接承受反伤，先扣自身格挡，再扣自身生命；反伤致死不溢出将军。89项反伤专项及既有回归通过，原版奥斯蒂、将军承伤顺序保持。保留0.13.2英雄语音和0.13.1卡图，尚待用户游戏复测，最近验收仍v0.13.0。
+本轮状态：0.13.4按用户最新要求：士兵攻击不触发人体蜂房塞牌，正常伤害和回合继续结算；将军本人及原版奥斯提维持原规则。112项蜂房、89项反伤和既有回归通过，包括回合末攻击后两敌人实际行动。保留英雄头像语音；游戏复测待完成，最近验收仍v0.13.0。
 
 更新日期：2026-10-10（Asia/Shanghai）
-文档状态：0.13.3士兵反伤修复本地通过，待游戏复测；最近验收仍v0.13.0。
+文档状态：0.13.4人体蜂房修复本地通过，待游戏复测；最近验收仍v0.13.0。
 
 最新美术状态：[总览美术素材清单](将军角色设计总览.md#美术素材清单)区分独立主题、输出规格和动画资源套。48个具体Power中18英雄已有头像、1隐藏标记不需美术、29可见非英雄模型待补；加12个IV分支外观为41个显示用途，四解锁可共用基础塔图，得到37个图标主题方案，仍可与卡图复用。18张英雄牌已接入现有17张头像，余81张仍79Beta＋2铁甲借图；134头像/卡图检查通过，原生显示待复测。升级和建塔选项不翻倍。音频、特效与原生通用UI单列，不混算缺失图片。
 
@@ -11,7 +11,7 @@
 
 最新角色状态：基础最大生命75、初始75／75仍为平衡提案，当前最小原型暂用此值；不每战回满。用户反馈选角介绍过长，要求精简、保留自己添加的内容并参考原版排版；本次按现装原版一次换行整理为身份/战斗特点两段，保留“游戏王国保卫战的玩家”及三项称谓，第二段为“召集英雄与士兵，筑起防线，以号令守护王国，征战高塔。”，同步总览与嵌入文本。角色名仍为将军，精简后的实际排版待游戏内复测。用户已验证旧版能够选中、开局和进入战斗；未将该测试视作75血量最终确认。
 
-最新代码与部署：0.13.3已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单，receipt=installed-awaiting-user-test。soldier-retaliation-baseline.py before/Install/after及game-soldier-retaliation-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，本Mod文件与receipt哈希一致。等待用户复测士兵荆棘、自身格挡、致死/群攻及保留的英雄头像语音；退出后Deploy-General.ps1 -Mode Remove，再python .work/soldier-retaliation-baseline.py cleanup。旧0.13.2已清理，0.13.1/0.13.2未获验收，不补标签；最近验收仍v0.13.0。
+最新代码与部署：0.13.4已独立临时部署到授权mods/KingdomGeneral，仅DLL和清单，receipt=installed-awaiting-user-test。personal-hive-baseline.py before/Install/after及game-personal-hive-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，本Mod文件与receipt一致。等待复测士兵攻击人体蜂房不塞牌且能进入敌方行动；退出后Deploy-General.ps1 -Mode Remove，再python .work/personal-hive-baseline.py cleanup。旧0.13.3已清理；0.13.1—0.13.3未获明确验收，不补标签，最近验收仍v0.13.0。
 
 最新遗物范围：0.9.3按用户要求仅远古战锤保留原生图标计数；战锤每累计3张攻击牌触发6全体伤害＋1虚弱，可同回合多次触发、跨回合保留、每战清零；烈阳宝石每本人回合首次实际建造或升级任意塔获得1能量，开战预建也计入且在能量重置后发放。四件专属品质各一，初始/欧洛巴斯升级、水晶与圣剑效果保持。代码与正式遗物条目已同步，0.9.4六件遗物经用户复测；移除临时诊断后Release零警告零错误、135项遗物及全部既有回归、64资源路径通过，临时包已清理，本体及其他Mod哈希与集合一致；最近验收v0.9.4。 0.10.2六件小图/轮廓/大图统一改为missing_power.png缺失美术占位；效果和战锤数字保持，已通过用户复测、清理保存v0.10.2。 本轮专属池审计确认正常遗物袋仅本人专属＋通用池，初始与升级仍不进入普通奖励/商店；控制台显式发放可绕过。
 
@@ -522,12 +522,27 @@ BaseLib 文档提供自定义角色及内容池支持，并说明可以用 `Plac
 - [x] 实现0.13.1英雄卡头像加载、先古卡等比显示及134头像/卡图本地检查。
 - [x] 实现17段英雄出牌语音、18牌首段播放与306项本地验证，保留原作音量及来源。
 - [x] 0.13.3复现并修复士兵荆棘消耗主人格挡，新增89项反伤专项通过；保持原版奥斯蒂及原有代挡规则。
-- [ ] 0.13.3独立部署复测士兵反伤及保留的18英雄语音/卡图；退出后清理、复核新基线并保存验收版本。
+- [x] 0.13.4复现人体蜂房回合末空引用并按用户要求取消士兵塞牌，112项蜂房和89项反伤通过。
+- [ ] 0.13.4独立部署复测蜂房不塞牌、敌方正常行动及保留的反伤/头像/语音；退出后清理、复核新基线并保存验收版本。
 - [ ] 继续确定其余81张卡图。
 
-下一步：等待用户复测已临时部署的0.13.3，检查将军有格挡时士兵攻击荆棘、自身格挡、反伤致死及圣骑士群攻，并确认保留的英雄头像和出牌语音。用户退出后按receipt清理并执行soldier-retaliation-baseline.py cleanup，再按实际反馈保存验收标签。旧0.13.1/0.13.2未获验收，不补建标签；其余81张卡图、完整读档与全部联机组合继续后续检验。
+下一步：等待用户复测已临时部署的0.13.4，检查士兵攻击人体蜂房不塞牌且能正常进入敌方行动，将军本人仍按原版塞牌；保留荆棘修复和英雄头像语音。退出后Remove及personal-hive-baseline.py cleanup，再按实际反馈保存验收标签。0.13.1—0.13.3未获验收，不补建标签；其余81张卡图、完整读档及全部联机组合继续后续检验。
 
 ## 12. 工作记录
+
+### 0.13.4人体蜂房回合结束修复
+
+用户报告士兵攻击带人体蜂房的敌人后回合结束卡住，随后明确要求士兵不要加入状态牌。最终规则为GeneralSoldier攻击不触发PersonalHivePower塞牌，正常伤害与回合继续结算；将军本人及原版奥斯提保留原版规则。总览士兵章节、正式JSON和开发入口直接更新原条目，卡牌数值/正文/CSV不变。此规则覆盖命令、自然回合末、多段、群攻及队友士兵，仅针对人体蜂房，不增加全部负面状态免疫。
+
+godot.log实际3515—3533行记录PersonalHivePower.AfterDamageReceived→CardPileCmd.AddGeneratedCardToCombat/AddGeneratedCardsToCombat空引用，经GeneralSoldierCmd.Attack、GeneralSoldier.BeforeSideTurnEnd、Hook.BeforeSideTurnEnd传播至EndPlayerTurnPhaseOneInternal和回合循环。先新增最小SoldierHiveChecks，用真实民兵回合末攻击与原生蜂房1层，运行SmokeTests退出1、在同一AddGeneratedCardsToCombat栈失败。按diagnosing-bugs比较状态牌缺Owner、战斗提前清理、生成牌预览等待三种原因；现装sts2.dll原生PersonalHivePower只将Osty映射到PetOwner.Creature，再以dealer.Player创建Dazed。GeneralSoldier是Monster/Pet，Player为空，生成牌没有所属玩家；并非存活敌人主动跳过行动。
+
+GeneralCombatPatches.SoldierIgnoresPersonalHive前缀仅对GeneralSoldier跳过PersonalHivePower.AfterDamageReceived，返回Task.CompletedTask让原生伤害流程安全await。其他生物执行原方法；实际伤害命令的dealer、PetOwner不变，荆棘仍反给士兵，电云等将军直接攻击被动不改变。没有复制原生生成实现、改全局Player getter、吞异常或替换回合循环；原0.13.3格挡归属补丁保持。
+
+SoldierHiveChecks共112项：八兵种×蜂房1/2层×命令/自然回合末，检查无新增卡、原伤害/段数及真实PetOwner/Player；圣骑士单体和群体圣击、蛮族溅射、蜂房＋荆棘非致死/士兵先被反伤击倒、完全格挡/Unpowered无塞牌、电云不因士兵攻击获金币、队友双方均不新增卡、原版奥斯提及玩家仍正常获得Dazed。额外使用真实RunState/CombatState与Hook.BeforeSideTurnEnd，确认士兵造成2伤害且抽牌堆未新增卡，再按原生回合初始化顺序执行Hook和两只GeneralOverseer.TakeTurn；32攻击伤害扣民兵6生命后玩家为49，两敌人均实际行动。省略横幅、界面等待和网络展示，不声称启动完整原生主循环或双端联机。
+
+Build-General.ps1与SmokeTests Release零警告零错误；112蜂房、89反伤及全部既有回归通过，nativeRenderingTested=false。修复前DLL只留.work/KingdomGeneral-before-personal-hive.dll用于同夹具对照，不纳入Git/发布；无临时运行时诊断日志。版本清单/日志升0.13.4，头像语音保留，最近验收仍v0.13.0。
+
+进程检查游戏已退出；旧0.13.3先soldier-retaliation-baseline.py after核验，再Deploy-General.ps1 -Mode Remove及cleanup，6本体/8其他Mod SHA256与完整集合一致、receipt=removed、目标目录不存在。旧0.13.1—0.13.3未获明确验收，不补标签。独立personal-hive-baseline.py before、Deploy-General.ps1 -Mode Install、after均通过；新game-personal-hive-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，仅本Mod两文件且与receipt哈希一致，receipt=installed-awaiting-user-test。设计导出99牌/9兵种、卡牌/对白目录一致，verify_character_assets.py通过55资源路径/2文件包，git diff --check通过。保存本地待复测实现提交，不创建v0.13.4验收标签；用户退出后按当前receipt Remove及personal-hive-baseline.py cleanup。
 
 ### 0.13.3士兵荆棘反伤修复
 
