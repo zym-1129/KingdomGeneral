@@ -11,6 +11,7 @@ OUTPUT = ROOT / "src/KingdomGeneral/Localization/zhs/cards.json"
 IMPLEMENTED = {"GENERAL_STRIKE", "GENERAL_DEFEND", "GENERAL_SWORD_THRUST", "GENERAL_RAIN_OF_FIRE", "GENERAL_ESTABLISH_LINE", 'GENERAL_GERALD', 'GENERAL_ALLERIA', 'GENERAL_ALRIC', 'GENERAL_ERIDAN', 'GENERAL_ASRA', 'GENERAL_ELORA', 'GENERAL_MAGNUS', 'GENERAL_EISKALT', 'GENERAL_BONEHART', 'GENERAL_NYRU', 'GENERAL_VEZNAN', 'GENERAL_DIANYUN', 'GENERAL_TEN_SHI', 'GENERAL_WILBUR', 'GENERAL_ASHBITE', 'GENERAL_NIVUS', 'GENERAL_DENAS'}
 IMPLEMENTED.update({'GENERAL_ARCANE_ARCHERS', 'GENERAL_DWAARP', 'GENERAL_SORCERER_MAGE', 'GENERAL_MUSKETEER_GARRISON', 'GENERAL_BLADE_SINGERS_HALL', 'GENERAL_TESLA_X104', 'GENERAL_HOLY_ORDER', 'GENERAL_BLAZING_GEM', 'GENERAL_RANGERS_HIDEOUT', 'GENERAL_SPECTERS_MAUSOLEUM', 'GENERAL_BARBARIAN_HALL', 'GENERAL_BATTLE_MECHA_T200'})
 IMPLEMENTED.update({'GENERAL_KINGDOM_ATLAS', 'GENERAL_GENERAL_EPIC'})
+IMPLEMENTED.update({'GENERAL_COVER_ROTATION', 'GENERAL_JOINT_CONSTRUCTION', 'GENERAL_BATTLEFIELD_COOPERATION', 'GENERAL_ALLIANCE_OATH', 'GENERAL_SHARED_SUPPLIES'})
 
 
 def class_name(card_id):
@@ -132,7 +133,7 @@ def export_card(card):
                               ("Heal", r"(?<=恢复)\d+(?=点生命)")]:
             immediate = re.sub(pattern, "{" + name + ":diff()}", immediate)
         description = immediate + "切换为" + passive
-    if card["id"] in IMPLEMENTED and card["id"] not in {'GENERAL_DEFEND', 'GENERAL_DWAARP', 'GENERAL_MUSKETEER_GARRISON', 'GENERAL_DENAS', 'GENERAL_BATTLE_MECHA_T200', 'GENERAL_TEN_SHI', 'GENERAL_ELORA', 'GENERAL_SORCERER_MAGE', 'GENERAL_STRIKE', 'GENERAL_ARCANE_ARCHERS', 'GENERAL_NYRU', 'GENERAL_ALLERIA', 'GENERAL_RAIN_OF_FIRE', 'GENERAL_SWORD_THRUST', 'GENERAL_BLAZING_GEM', 'GENERAL_MAGNUS', 'GENERAL_TESLA_X104', 'GENERAL_ASRA', 'GENERAL_WILBUR', 'GENERAL_GERALD', 'GENERAL_ASHBITE', 'GENERAL_BONEHART', 'GENERAL_HOLY_ORDER', 'GENERAL_ERIDAN', 'GENERAL_VEZNAN', 'GENERAL_RANGERS_HIDEOUT', 'GENERAL_BARBARIAN_HALL', 'GENERAL_SPECTERS_MAUSOLEUM', 'GENERAL_BLADE_SINGERS_HALL', 'GENERAL_NIVUS', 'GENERAL_ESTABLISH_LINE', 'GENERAL_ALRIC', 'GENERAL_EISKALT', 'GENERAL_DIANYUN'} and card["type"] != "Power":
+    if card["id"] in IMPLEMENTED and card["id"] not in {'GENERAL_DEFEND', 'GENERAL_DWAARP', 'GENERAL_MUSKETEER_GARRISON', 'GENERAL_DENAS', 'GENERAL_BATTLE_MECHA_T200', 'GENERAL_TEN_SHI', 'GENERAL_ELORA', 'GENERAL_SORCERER_MAGE', 'GENERAL_STRIKE', 'GENERAL_ARCANE_ARCHERS', 'GENERAL_NYRU', 'GENERAL_ALLERIA', 'GENERAL_RAIN_OF_FIRE', 'GENERAL_SWORD_THRUST', 'GENERAL_BLAZING_GEM', 'GENERAL_MAGNUS', 'GENERAL_TESLA_X104', 'GENERAL_ASRA', 'GENERAL_WILBUR', 'GENERAL_GERALD', 'GENERAL_ASHBITE', 'GENERAL_BONEHART', 'GENERAL_HOLY_ORDER', 'GENERAL_ERIDAN', 'GENERAL_VEZNAN', 'GENERAL_RANGERS_HIDEOUT', 'GENERAL_BARBARIAN_HALL', 'GENERAL_SPECTERS_MAUSOLEUM', 'GENERAL_BLADE_SINGERS_HALL', 'GENERAL_NIVUS', 'GENERAL_ESTABLISH_LINE', 'GENERAL_ALRIC', 'GENERAL_EISKALT', 'GENERAL_DIANYUN'} and card["type"] != "Power" and card["pool"] != "MultiplayerOnly":
         dynamic_base, dynamic_up = base, upgraded
         for var, pattern in [("Damage", r"\d+(?=点伤害)"), ("Block", r"(?<=获得)\d+(?=点\[gold\]格挡)"), ("Draw", r"(?<=抽)\d+(?=张牌)")]:
             if var == "Draw" and card["id"] in {"GENERAL_RALLY", "GENERAL_QUICK_CAST"}:
@@ -142,7 +143,14 @@ def export_card(card):
         description = upgrade_description(dynamic_base, dynamic_up)
     if card["id"] == "GENERAL_GENERAL_EPIC":
         description = "本场战斗中，首次受到致命伤害时，防止此次伤害，并将生命恢复至最大生命的{HealPercent:diff()}%。\n不可叠加。"
-    targets = {"自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}
+    multiplayer_text = {
+        "GENERAL_JOINT_CONSTRUCTION": "给予另一名玩家{Strength:diff()}点[gold]力量[/gold]。\n你的所有士兵获得1点[gold]力量[/gold]。",
+        "GENERAL_COVER_ROTATION": "给予另一名玩家{Block:diff()}点[gold]格挡[/gold]。\n其[gold]格挡[/gold]被敌人击破或下回合开始时，对所有敌人造成{Blast:diff()}点伤害。",
+        "GENERAL_SHARED_SUPPLIES": "你和另一名玩家各回复{Heal:diff()}点生命。\n你的所有士兵回复{Heal:diff()}点生命。",
+        "GENERAL_ALLIANCE_OATH": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加{TowerDamage:diff()}点。",
+    }
+    description = multiplayer_text.get(card["id"], description)
+    targets = {"另一名存活玩家": "AnyAlly", "自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}
     # A soldier command still requires choosing the enemy that will receive its attack.
     target = "AnyEnemy" if card["id"] == "GENERAL_RALLY" else targets[card["target"]]
     standard = {"消耗": "Exhaust", "保留": "Retain", "固有": "Innate", "虚无": "Ethereal"}

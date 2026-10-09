@@ -13,7 +13,7 @@ public static class GeneralTowerDamage
     public const ValueProp FixedArrow = (ValueProp)(1 << 22);
     public const ValueProp AlreadyScaled = (ValueProp)(1 << 23);
     public static int Flat(Creature owner, GeneralTowerKind kind, Creature? target = null) =>
-        owner.GetPowerAmount<GeneralTurnTowerDamagePower>()
+        owner.GetPowerAmount<GeneralTurnTowerDamagePower>() + owner.GetPowerAmount<GeneralArchitectPower>()
         + (kind == GeneralTowerKind.Archers && owner.Player is { } player && GeneralHeroCmd.Has(player, GeneralHero.Eridan) ? 3 : 0)
         + (kind == GeneralTowerKind.Mages ? 6 * owner.GetPowerAmount<GeneralMagicPower>() : 0)
         + (kind == GeneralTowerKind.Archers && target?.Block == 0 ? 3 * owner.GetPowerAmount<GeneralObsidianPower>() : 0);

@@ -43,7 +43,7 @@ var names = new[]
     "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
     "Events.Neow", "Events.Darv", "Events.Tezcatara", "Events.Orobas", "Events.Pael", "Events.Nonupeipe", "Events.Tanx", "Events.Vakuu", "Events.TheArchitect",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Monsters.TwigSlimeS", "Enchantments.Instinct", "Enchantments.Nimble",
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Monsters.TwigSlimeS", "Monsters.Osty", "Powers.DieForYouPower", "Enchantments.Instinct", "Enchantments.Nimble",
     "Acts.Overgrowth", "Acts.Hive", "Acts.Glory", "Singleton.MultiplayerScalingModel"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
@@ -90,7 +90,7 @@ Require(cards.Length == 99 && cards.Select(card => Read(card, "DesignId")).Disti
 Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
 Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
 Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
-Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 94, "Basic/solo and two Ancient cards implement designed effects; five multiplayer cards remain placeholders.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 99, "All 99 cards, including five multiplayer cards, implement designed effects.");
 
 using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
 using var catalogDocument = JsonDocument.Parse(catalogStream);
@@ -157,8 +157,10 @@ var turnStartDamageCases = await TurnStartDamageChecks.Run();
 // Resolve this generic-helper fixture after the native dependency resolver is installed.
 var ancientCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("AncientCardChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
+var multiplayerCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("MultiplayerCardChecks", true)!
+    .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    eventCases, turnStartDamageCases, ancientCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, towerCombatCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));

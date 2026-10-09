@@ -1,7 +1,6 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralBattlefieldCooperation : GeneralCard
+public sealed class GeneralBattlefieldCooperation : GeneralMultiplayerCard
 {
     public GeneralBattlefieldCooperation() : base("GENERAL_BATTLEFIELD_COOPERATION") { }
 }

@@ -1282,7 +1282,7 @@
   {
     "id": "GENERAL_JOINT_CONSTRUCTION",
     "className": "GeneralJointConstruction",
-    "name": "联合施工",
+    "name": "鼓舞",
     "pool": "MultiplayerOnly",
     "type": "Skill",
     "rarity": "Uncommon",
@@ -1290,31 +1290,33 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "选择你的一个塔系，建造或[gold]升级[/gold]其[gold]防御塔[/gold]。\n你和一名队友各获得{IfUpgraded:show:9|6}点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "baseText": "选择你的一个塔系，建造或[gold]升级[/gold]其[gold]防御塔[/gold]。\n你和一名队友各获得6点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "upgradedText": "选择你的一个塔系，建造或[gold]升级[/gold]其[gold]防御塔[/gold]。\n你和一名队友各获得9点[gold]格挡[/gold]。\n[gold]防御塔[/gold]。",
-    "implemented": false
+    "description": "给予另一名玩家{Strength:diff()}点[gold]力量[/gold]。\n你的所有士兵获得1点[gold]力量[/gold]。",
+    "baseText": "给予另一名玩家2点[gold]力量[/gold]。\n你的所有士兵获得1点[gold]力量[/gold]。",
+    "upgradedText": "给予另一名玩家3点[gold]力量[/gold]。\n你的所有士兵获得1点[gold]力量[/gold]。",
+    "implemented": true
   },
   {
     "id": "GENERAL_SHARED_SUPPLIES",
     "className": "GeneralSharedSupplies",
-    "name": "共享补给",
+    "name": "勇气旗帜",
     "pool": "MultiplayerOnly",
     "type": "Skill",
     "rarity": "Uncommon",
     "target": "AnyAlly",
-    "cost": 0,
-    "upgradedCost": 0,
-    "standardKeywords": [],
-    "description": "你和一名队友各抽{IfUpgraded:show:2|1}张牌。",
-    "baseText": "你和一名队友各抽1张牌。",
-    "upgradedText": "你和一名队友各抽2张牌。",
-    "implemented": false
+    "cost": 1,
+    "upgradedCost": 1,
+    "standardKeywords": [
+      "Exhaust"
+    ],
+    "description": "你和另一名玩家各回复{Heal:diff()}点生命。\n你的所有士兵回复{Heal:diff()}点生命。",
+    "baseText": "你和另一名玩家各回复3点生命。\n你的所有士兵回复3点生命。",
+    "upgradedText": "你和另一名玩家各回复5点生命。\n你的所有士兵回复5点生命。",
+    "implemented": true
   },
   {
     "id": "GENERAL_COVER_ROTATION",
     "className": "GeneralCoverRotation",
-    "name": "掩护换防",
+    "name": "黑曜庇护",
     "pool": "MultiplayerOnly",
     "type": "Skill",
     "rarity": "Uncommon",
@@ -1322,44 +1324,42 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "你和一名队友各获得{IfUpgraded:show:12|8}点[gold]格挡[/gold]。\n如果你有驻场[gold]英雄[/gold]，双方额外获得2点[gold]格挡[/gold]。",
-    "baseText": "你和一名队友各获得8点[gold]格挡[/gold]。\n如果你有驻场[gold]英雄[/gold]，双方额外获得2点[gold]格挡[/gold]。",
-    "upgradedText": "你和一名队友各获得12点[gold]格挡[/gold]。\n如果你有驻场[gold]英雄[/gold]，双方额外获得2点[gold]格挡[/gold]。",
-    "implemented": false
+    "description": "给予另一名玩家{Block:diff()}点[gold]格挡[/gold]。\n其[gold]格挡[/gold]被敌人击破或下回合开始时，对所有敌人造成{Blast:diff()}点伤害。",
+    "baseText": "给予另一名玩家12点[gold]格挡[/gold]。\n其[gold]格挡[/gold]被敌人击破或下回合开始时，对所有敌人造成8点伤害。",
+    "upgradedText": "给予另一名玩家16点[gold]格挡[/gold]。\n其[gold]格挡[/gold]被敌人击破或下回合开始时，对所有敌人造成12点伤害。",
+    "implemented": true
   },
   {
     "id": "GENERAL_BATTLEFIELD_COOPERATION",
     "className": "GeneralBattlefieldCooperation",
-    "name": "战场协同",
+    "name": "誓言守护者",
     "pool": "MultiplayerOnly",
     "type": "Skill",
     "rarity": "Rare",
     "target": "AllAllies",
     "cost": 2,
     "upgradedCost": 1,
-    "standardKeywords": [
-      "Exhaust"
-    ],
-    "description": "所有玩家抽1张牌并获得1点能量。",
-    "baseText": "所有玩家抽1张牌并获得1点能量。",
-    "upgradedText": "所有玩家抽1张牌并获得1点能量。",
-    "implemented": false
+    "standardKeywords": [],
+    "description": "所有玩家各[gold]召集[/gold]1名骑士。",
+    "baseText": "所有玩家各[gold]召集[/gold]1名骑士。",
+    "upgradedText": "所有玩家各[gold]召集[/gold]1名骑士。",
+    "implemented": true
   },
   {
     "id": "GENERAL_ALLIANCE_OATH",
     "className": "GeneralAllianceOath",
-    "name": "同盟誓约",
+    "name": "建筑大师",
     "pool": "MultiplayerOnly",
     "type": "Power",
     "rarity": "Rare",
-    "target": "Self",
+    "target": "AllAllies",
     "cost": 2,
-    "upgradedCost": 1,
+    "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "每回合首次打出[gold]英雄[/gold]牌后，所有玩家获得5点[gold]格挡[/gold]。",
-    "baseText": "每回合首次打出[gold]英雄[/gold]牌后，所有玩家获得5点[gold]格挡[/gold]。",
-    "upgradedText": "每回合首次打出[gold]英雄[/gold]牌后，所有玩家获得5点[gold]格挡[/gold]。",
-    "implemented": false
+    "description": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加{TowerDamage:diff()}点。",
+    "baseText": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加2点。",
+    "upgradedText": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加3点。",
+    "implemented": true
   },
   {
     "id": "GENERAL_KINGDOM_ATLAS",

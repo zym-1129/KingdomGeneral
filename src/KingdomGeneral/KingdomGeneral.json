@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（先古牌测试）",
+  "name": "王国保卫战：将军（多人牌测试）",
   "author": "KingdomGeneral Mod Project",
-  "description": "新增将军、99种卡牌、专属对白、六件遗物及三种专属药水。94种卡牌已接入效果，5种多人牌保留占位。两张先古牌分别通过古老牙齿转化和尘封魔典获得；保留灼伤致死回合修复与两项专属事件。需BaseLib3.4.7。",
-  "version": "0.12.0",
+  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。五张多人牌分享骑士与I级防御塔，新增黑曜庇护和建筑大师Buff；真实联机待复测。需BaseLib3.4.7。",
+  "version": "0.13.0",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

@@ -1,7 +1,6 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralJointConstruction : GeneralCard
+public sealed class GeneralJointConstruction : GeneralMultiplayerCard
 {
     public GeneralJointConstruction() : base("GENERAL_JOINT_CONSTRUCTION") { }
 }

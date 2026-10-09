@@ -1,7 +1,6 @@
-// Catalog scaffold. Implement this card here when its mechanics are ready.
 namespace KingdomGeneral.Cards.Models;
 
-public sealed class GeneralAllianceOath : GeneralCard
+public sealed class GeneralAllianceOath : GeneralMultiplayerCard
 {
     public GeneralAllianceOath() : base("GENERAL_ALLIANCE_OATH") { }
 }
