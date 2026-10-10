@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码与最近游戏验收**v0.13.10（英雄技能与法术卡图）**，实现提交`bcba535`、验收见同名附注标签。新增14张原作英雄技能/法术卡图，共69张已有原作卡图、30张待补；99牌效果不变。本轮Release及全部本地回归通过，用户确认卡图无问题；临时包已清理，6本体/8其他Mod与本轮原before一致。
+更新日期：2026-10-10（Asia/Shanghai）。当前实现**v0.13.11（四级塔百科卡图，待游戏复测）**；最近游戏验收**v0.13.10**，实现提交`bcba535`、验收标签已保存。12张四级塔牌已接入原作百科演示图，共81张原作卡图、18张待补；99牌效果不变。Release、259项新增卡图检查及全部本地回归通过，等待游戏显示复测。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -31,7 +31,7 @@
 - 已核对环境：游戏`D:/steam/steamapps/common/Slay the Spire 2`，v0.111.0/public-beta/Build24724944；BaseLib3.4.7位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`。这是已有核查结果，每次环境变化后重新核对实际程序集。
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
 - 优先原版生命周期、命令、选择、随机流与存档机制；补丁只填实际缺口。战斗状态按玩家和战斗隔离，不用静态可变字段保存塔、士兵或冷却。
-- 当前包仅DLL＋清单，has_pck=false；英雄/科技/四级塔技能PNG与英雄Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
+- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/四级塔百科PNG与英雄Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
 
 ## 必须保持的机制规则
 
@@ -49,6 +49,8 @@
 - 18张四级塔技能来源牌使用原作技能图标，资源及来源为Assets/TowerSkillPortraits，复现脚本extract_tower_skill_portraits.py --check。1—3/5代静态重建菜单条目核对技能名与image；四代按四级深渊恶魔quickmenu绑定，六代按研究表title_key→img（含狂袭箭矢终极技能）。只白名单解析字面量/本地化标记，不执行游戏Lua。基础/升级共用，GeneralTowerSkillPortraits按DesignId路由，与科技牌共用唯一等比布局钩子，恢复复用节点；不替换Power图标。群簇轰炸沿用卡名，原技能为群簇极限轰炸。
 
 - 14张英雄技能/法术牌走GeneralHeroSpellPortraits，来源清单Assets/HeroSpellPortraits/sources.json，extract_hero_spell_portraits.py --check复现。冰刺取四代艾斯酷特冰峰；鼓舞取六代杰拉尔德英勇鼓舞；背负宿命之人取六代同名技能；闪电按用户指示取本机FL版收录的一代Flash图标。按DesignId、基础/升级同源，沿用唯一FitPortrait；不替换已接入的英雄头像/科技/塔技能卡图，不改Power或牌效。
+
+- 12张四级塔牌使用原作百科大全的四级防御塔演示图：游侠匿所、神圣秩序、魔法师、特斯拉X104、火枪手要塞、蛮族大殿、咏剑士殿堂、T200型战斗机甲、自动钻地武器平台、炙热宝石、死灵墓、奥术弓手塔。一至三代按原tower_data表中的实体名、icon覆盖值或索引及encyclopedia_tower_fmt核对大图，三代奥术弓手为17、咏剑士为20，不能按列表位置直接取图；四代按encyclopedia_settings的level4实体和img_idx核对PC高清百科图。完整保留原演示画面和比例，不用缩略图或技能按钮；基础/升级共用，不改Power或牌效。 来源Assets/TowerPortraits/sources.json，extract_tower_portraits.py --check复现；GeneralTowerPortraits按DesignId路由并沿用唯一FitPortrait。
 
 ### 防御塔与增伤
 
@@ -101,6 +103,6 @@
 ## 部署与下一步
 
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
-- v0.13.10用户确认卡图无问题；确认游戏已退出后，hero-spell-card-art-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup完成。receipt=removed、临时目录不存在，game-hero-spell-card-art-cleanup.json对照本轮原before核验6本体/8其他Mod SHA256及完整集合一致；仅删除本轮DLL、清单与空目录。
-- v0.13.10新增14张英雄技能/法术卡图，合计69张原作卡图，余30张（28 Beta＋打击/防御2借图）；用户已确认本轮新增卡图无问题，下一步为四级防御塔百科演示图。将军角色、8士兵/3事件敌人、6遗物/3药水/2事件静态图及非英雄Power仍待补。
-- 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.10反馈覆盖本轮英雄技能/法术卡图，不扩大认定。
+- v0.13.11两文件临时包已部署，receipt=installed-awaiting-user-test。独立game-tower-encyclopedia-art-before/after.json核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt哈希相符；测试结束退出后按tower-encyclopedia-art-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup对照本轮原before。v0.13.10已清理验收，不提前创建v0.13.11验收标签。
+- v0.13.11新增12张四级塔百科卡图，合计81张原作卡图，余18张（16 Beta＋打击/防御2借图）；下一步本轮图鉴/升级/战斗显示复测。将军角色、8士兵/3事件敌人、6遗物/3药水/2事件静态图及非英雄Power仍待补。
+- 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.10反馈覆盖上一轮英雄技能/法术卡图，不扩大认定。

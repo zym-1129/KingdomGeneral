@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（英雄技能与法术卡图）",
+  "name": "王国保卫战：将军（四级塔百科卡图）",
   "author": "KingdomGeneral Mod Project",
-  "description": "将军角色Mod：新增14张英雄技能与法术卡图（含FL版一代闪电、四代艾斯酷特冰刺），共69张原作卡图；保留99张牌及既有机制。依赖BaseLib。",
-  "version": "0.13.10",
+  "description": "将军角色Mod：12张四级塔牌使用原作百科演示图，共81张原作卡图；保留99张牌及既有机制。依赖BaseLib。",
+  "version": "0.13.11",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

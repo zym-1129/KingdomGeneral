@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.10 loaded: original hero skill and spell artwork for 14 cards; existing 55 card portraits retained; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.13.11 loaded: original encyclopedia illustrations for all 12 IV towers; existing 69 card portraits retained; BaseLib required.");
     }
 }
