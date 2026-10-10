@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码**v0.13.8**迪纳斯强化改为原版力量，待用户复测；最近验收**v0.13.6**（实现98e58ee）。238英雄机制及全部既有回归通过，19原作科技卡图保留，未创建0.13.8验收标签。
+更新日期：2026-10-10（Asia/Shanghai）。当前代码与最近游戏验收版本**v0.13.8**，实现提交`15d4416`，验收记录见同名附注标签。用户已确认迪纳斯力量修正无问题；本轮临时包已清理，receipt=removed，6本体/8其他Mod SHA256及完整集合与原before一致。此次只同步文档和验收状态，不改逻辑、不部署。
 
-v0.13.7已按receipt清理，game-technology-card-art-cleanup.json与原before一致，未补验收标签。v0.13.8已临时部署指定mods/KingdomGeneral，仅DLL＋清单；receipt=installed-awaiting-user-test。独立denas-strength-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt一致。用户测试结束并退出后after→Deploy-General.ps1 -Mode Remove→cleanup；最近验收仍v0.13.6。
+v0.13.8临时包已清理。进程检查游戏已退出，denas-strength-baseline.py after核验本轮两文件归属与哈希后，执行Deploy-General.ps1 -Mode Remove及denas-strength-baseline.py cleanup；receipt=removed、mods/KingdomGeneral不存在，game-denas-strength-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮另建独立基线。v0.13.7此前已清理，未补验收标签。
 
 ## 1. 接手时先读
 
@@ -12,7 +12,7 @@ v0.13.7已按receipt清理，game-technology-card-art-cleanup.json与原before�
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近验收v0.13.6覆盖本轮英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
+最近验收v0.13.8覆盖本轮迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
 
 ## 2. 已确认需求与角色身份
 
@@ -75,7 +75,7 @@ v0.13.7已按receipt清理，game-technology-card-art-cleanup.json与原before�
 
 ### 5.1 当前环境
 
-- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，最近附注标签v0.13.6；不补造更早历史。
+- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，最近附注标签v0.13.8；不补造更早历史。
 - 项目`src/KingdomGeneral/KingdomGeneral.csproj`，C#/.NET9；已核查SDK9.0.316与PowerShell。Mod ID为KingdomGeneral，独立角色模型，Placeholder仅复用视觉。
 - 游戏`D:/steam/steamapps/common/Slay the Spire 2`，已核查v0.111.0/41cef1ea、public-beta/Build24724944；BaseLib工坊3737335127，实际3.4.7。后续若本机版本变化，重新核对而非直接沿用旧签名。
 - 用户提供sts2.beta与BaseLib3.4.5反编译、其他Mod及旧AI项目为只读参考，现装程序集优先。[接口准备](reference/2026-10-04-source-readiness.md)及[原版统计](reference/sts2-v0.111.0-card-pools.md)保存原核查依据。
@@ -130,7 +130,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-0.13.8本轮Release和SmokeTests构建零警告零错误；238英雄机制通过，新增验证迪纳斯真实StrengthPower、基础攻击保持、攻击/意图单次增益、与其他力量叠加、切换/每回合/满员替换/不同玩家及战斗隔离。294科技卡图、134头像、1129语音及全部既有回归通过；99模型/198描述/99升级预览保持。55资源路径/两文件包与设计导出/目录一致性检查通过。nativeRenderingTested=false，游戏复测待用户；0.13.7不补验收标签。
+0.13.8实现阶段Release和SmokeTests构建零警告零错误；238英雄机制通过，新增验证迪纳斯真实StrengthPower、基础攻击保持、攻击/意图单次增益、与其他力量叠加、切换/每回合/满员替换/不同玩家及战斗隔离。294科技卡图、134头像、1129语音及全部既有回归通过；99模型/198描述/99升级预览保持。55资源路径/两文件包与设计导出/目录一致性检查通过。无头测试nativeRenderingTested=false；随后用户确认迪纳斯力量修正无问题，本轮保存仅执行一致性检查，不重复构建/机制测试。逐图、完整读档和全联机专项仍分别验证，0.13.7不补验收标签。
 
 人体蜂房以真实PersonalHivePower、士兵自然回合末及后续敌人行动验证；日志空引用来源为原生蜂房向dealer.Player添加状态牌时GeneralSoldier无Player，修复只取消士兵塞牌。荆棘以真实伤害管线验证自身格挡，不更改真实归属。具体用例/命令见第12节。
 
@@ -165,24 +165,24 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 - [x] v0.13.4蜂房修复用户反馈、临时包清理、原基线复核、验收提交a66e5ce及附注标签。
 - [x] 三文档正文全面梳理：移除已完成内容的待编码标记、更新实现数量/入口/待办、清理重复设计修订流水。
 - [x] v0.13.6英雄无声修复与轮换获用户反馈通过，临时包清理、原基线核验和验收保存完成。
+- [x] 19科技相关牌接入原作图标并完成本地检查，随v0.13.8保留；逐图原生显示专项不扩大认定。
+- [x] v0.13.8迪纳斯原版2力量、卡牌/Power描述及悬浮词条同步，用户反馈通过；临时包清理、原基线核验和验收保存完成。
 
 ### 真正待办
 
-- [x] 19科技相关牌接入原作图标并完成本地检查，待用户原生显示复测。
-- [x] 迪纳斯改为原版2力量，卡牌/Power描述及悬浮词条同步，本地验证通过，待游戏复测。
 - [ ] 按用户后续选择补齐62张卡图；继续将军、士兵、事件敌人、遗物/药水/事件与非英雄Power美术。素材独立主题/输出规格分开统计。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：用户查看0.13.8迪纳斯首次召集士兵的力量图标/意图/实际攻击，并继续核对科技卡图显示，结束并退出后核验本轮receipt→Remove→denas-strength-baseline.py cleanup→同步验收→保存附注版本。完整读档、联机同步与逐英雄逐句验证仍保留为专项待办。
+下一步：等待用户指定新的美术、玩法或兼容目标；v0.13.8复测、清理与保存已完成，不重复安排本轮部署或清理。完整读档、联机同步与逐英雄逐句验证仍保留为专项待办。
 
 ## 12. 工作记录
 
 ### 0.13.8迪纳斯新兵力量
 
-v0.13.8迪纳斯强化新兵改为原版2点力量（原为基础攻击加2），生命加4与每回合首次规则保持；卡牌/英雄Buff描述及力量悬浮说明同步。238项英雄机制及全部既有回归通过，已临时部署待用户复测。19张科技卡图保留，0.13.7未获专项验收、不补标签；最近游戏验收仍v0.13.6。
+v0.13.8迪纳斯力量修正获用户“没有问题，保存版本，更新3个文档”反馈通过。迪纳斯每回合首次召集的新兵获得原版2力量与4最大/当前生命；19张科技卡图保留。游戏已退出，本轮临时包按receipt清理，receipt=removed、mods/KingdomGeneral不存在；game-denas-strength-cleanup.json与原before的6本体/8其他Mod SHA256及完整集合一致。实现提交15d4416，验收记录见附注标签v0.13.8。此次只同步验收文档/状态，不改牌效、不重新构建或部署；不扩大为逐图、全联机或完整读档验收。
 
 用户明确要求把伤害+2改为力量+2。按diagnosing-bugs先将现有HeroCombatChecks中首次召集断言改为StrengthPower==2且基础攻击仍4，构建测试后对旧artifacts/KingdomGeneral/KingdomGeneral.dll运行SmokeTests：确定抛出“Denas first new soldier +4 HP/+2 Strength, without changing base damage”，复现缺少原版力量状态。已知规则明确，无需另做设计选项或扩大根因假设。根因为AfterSoldierSummoned调用model.AddAttackBonus(2)。
 
@@ -190,7 +190,9 @@ v0.13.8迪纳斯强化新兵改为原版2点力量（原为基础攻击加2）�
 
 回归238英雄项及全部既有项通过：真实士兵攻击与意图为骑士4+2=6，原始攻击仍4；后续其他来源+3力量合计5时民兵2+5=7，未重复加伤。力量离场行为遵循原版：存活士兵不因英雄切换失去力量；满员退场后的实体会清理原生Power，故测试验证留场士兵而不要求逃离实体保留Buff。没有新增诊断日志。
 
-v0.13.7已按receipt清理，game-technology-card-art-cleanup.json与原before一致，未补验收标签。v0.13.8已临时部署指定mods/KingdomGeneral，仅DLL＋清单；receipt=installed-awaiting-user-test。独立denas-strength-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt一致。用户测试结束并退出后after→Deploy-General.ps1 -Mode Remove→cleanup；最近验收仍v0.13.6。 用户反馈前仅保存实现提交，不创建验收标签。
+v0.13.8临时包已清理。进程检查游戏已退出，denas-strength-baseline.py after核验本轮两文件归属与哈希后，执行Deploy-General.ps1 -Mode Remove及denas-strength-baseline.py cleanup；receipt=removed、mods/KingdomGeneral不存在，game-denas-strength-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮另建独立基线。v0.13.7此前已清理，未补验收标签。
+
+用户验收与保存：用户反馈“没有问题，保存版本，更新3个文档”。确认游戏无进程后完成上述after→Remove→cleanup，直接同步三个入口当前版本、规则、待办、部署状态与正式JSON总状态。保留238英雄/294科技卡图/134头像/1129语音及全部既有实现阶段回归证据；本次不重新构建、不改卡牌或资源、不部署。执行99牌/9兵种导出、卡牌/对白一致性、三个入口本地链接、正式卡牌/兵种生成段与源码未变及Git差异检查。保存本地验收文档提交，并创建v0.13.8附注标签；实现提交15d4416。验收范围以本轮迪纳斯反馈为准，不给v0.13.7单独补标签或把反馈扩大为全部美术/联机/读档专项。
 
 ### 0.13.7原作科技卡图
 
