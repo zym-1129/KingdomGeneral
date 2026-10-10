@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.13为81张原作卡图增加不透明插画底层，修复透明像素/等比留白透出手牌青蓝提示光；399项真实布局钩子检查、原生局部渲染前后对照及全部回归通过，临时包已部署待手牌显示复测。99牌玩法/原始PNG不变，保留英雄和12塔建造音效；v0.13.12旧包已清理，最近验收v0.13.10。",
+  "status": "v0.13.13（实现5e6b7dd）卡图透蓝修复已获用户反馈通过；81张原作卡图不透明插画底层保留原图/比例/外沿提示及英雄Power头像。399项钩子检查、原生局部对照及既有回归证据保留；本轮临时包清理后receipt=removed，6本体/8其他Mod SHA256及完整集合与原before一致。99牌玩法和原图不变；逐塔音效、全部先古遮罩/逐图、读档与联机专项未扩大验收。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -5547,6 +5547,6 @@
     "placement": "ColorRect子节点，ShowBehindParent=true，FullRect，忽略鼠标",
     "reuse": "只创建一次；切换到非适用卡牌隐藏；跟随原生插画显隐/遮罩",
     "preserve": "原始PNG与透明边缘、图片比例、外沿可用提示光、英雄Power头像及牌效",
-    "validation": "399项真实FitPortrait路由/复用检查通过；独立原生CanvasGroup/TextureRect探针先红后绿，不代表完整游戏手牌/模糊遮罩全部验收"
+    "validation": "399项真实FitPortrait路由/复用检查、独立原生CanvasGroup/TextureRect前后对照通过；用户确认v0.13.13卡图透蓝修复无问题。全部先古/模糊遮罩和逐图显示仍属专项；临时包已清理并复核原基线。"
   }
 }
