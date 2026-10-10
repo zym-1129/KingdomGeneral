@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码**v0.13.7**科技卡图待原生显示复测；最近验收**v0.13.6**（实现98e58ee）。新增19原作科技PNG，卡牌效果、费用和正文保持；本轮本地检查通过，未创建0.13.7验收标签。
+更新日期：2026-10-10（Asia/Shanghai）。当前代码**v0.13.8**迪纳斯强化改为原版力量，待用户复测；最近验收**v0.13.6**（实现98e58ee）。238英雄机制及全部既有回归通过，19原作科技卡图保留，未创建0.13.8验收标签。
 
-v0.13.7科技卡图已临时部署至指定mods/KingdomGeneral，仅DLL＋清单；receipt=installed-awaiting-user-test。独立technology-card-art-baseline.py before/after与game-technology-card-art-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，两部署文件与receipt一致。用户测试结束并退出后核验after→Deploy-General.ps1 -Mode Remove→cleanup；最近游戏验收仍v0.13.6，未创建0.13.7验收标签。
+v0.13.7已按receipt清理，game-technology-card-art-cleanup.json与原before一致，未补验收标签。v0.13.8已临时部署指定mods/KingdomGeneral，仅DLL＋清单；receipt=installed-awaiting-user-test。独立denas-strength-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt一致。用户测试结束并退出后after→Deploy-General.ps1 -Mode Remove→cleanup；最近验收仍v0.13.6。
 
 ## 1. 接手时先读
 
@@ -26,7 +26,7 @@ v0.13.7科技卡图已临时部署至指定mods/KingdomGeneral，仅DLL＋清单
 
 ### 3.1 英雄
 
-17名常规英雄＋杰拉尔德先古变体，共18种Power。先结算卡牌即时效果再驻场；默认一名，双英雄模式允许两名不同英雄，满额替换最早者，同名重打不叠加或刷新顺序。每回合计数切走切回不刷新。电云首次直接攻击得7金币，波恩哈特只认将军直接攻击加毒，二者排除塔/士兵/持续伤害/自伤；完整数值见正式牌表。
+17名常规英雄＋杰拉尔德先古变体，共18种Power。先结算卡牌即时效果再驻场；默认一名，双英雄模式允许两名不同英雄，满额替换最早者，同名重打不叠加或刷新顺序。每回合计数切走切回不刷新。迪纳斯首次召集新兵+4最大/当前生命和原版2点力量，不再修改基础攻击；力量正常叠加并用于士兵伤害和预览，已授予的力量不随英雄离场移除。电云首次直接攻击得7金币，波恩哈特只认将军直接攻击加毒，二者排除塔/士兵/持续伤害/自伤；完整数值见正式牌表。
 
 18牌/18Power共用17PNG，先古杰拉尔德同Gerald。18张英雄牌共用17组原作语音，67个Ogg、69个轮换位置（去重音频但保留原组重复位置），基础/升级同源，先古杰拉尔德复用普通版资源、进度按具名英雄分别记录。实际获得英雄Power后播放选中语音；已有同名英雄时打出对应牌，按原组顺序播放下一句，播完循环。选中语音不推进轮换进度；每个原生CardPlay序列仅首次出牌可触发轮换，多段伤害及同次回放不重复。切走再切回播放选中语音，之后重打继续本场原进度；本人回合开始不重置，双英雄与队友分别计数，新战斗从首句开始。获得Buff的选中语音走原生AfterApplied，普通被动、预览/悬停不播放。四代阿斯拉/艾斯酷特/电云没有已核实的独立Select事件，继续以原taunt组首句代用；天十原组为含重复位置的随机组，本Mod按列出的5个位置顺序循环，其余原组按sequence/iterate原顺序。保留各播放用途的原音量系数、BaseLib ModAudio的SFX通道，非循环，无转码；选中和轮换可共用文件但有不同gain。来源、顺序、用途及SHA256见src/KingdomGeneral/Assets/HeroSelectionAudio/sources.json；正式牌表同步selection_audio_source/selection_audio_status/taunt_audio_sources/taunt_audio_status。v0.13.6已获用户本轮实际语音反馈通过，逐英雄逐句及联机专项仍不视为全覆盖。
 
@@ -130,7 +130,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-0.13.7本轮Release和SmokeTests构建零警告零错误；新增294项科技卡图（19PNG签名/尺寸/哈希、99牌正升级范围、实际CardModel.Portrait→BaseLib路由、布局注册）通过。19原作图逐一复现裁剪与来源哈希，英雄提取脚本--check保持通过。原生渲染待用户验证；0.13.6已有用户实际语音反馈。既有99模型/198描述/99升级预览/8原版打击防御标签、1129语音、112人体蜂房/89反伤、233英雄、134头像、100多人、50先古，以及物品/事件/塔/持续状态等全部既有回归通过；55资源路径/两文件包、99牌/9兵种导出、卡牌与对白目录一致性通过。67Ogg/69位置不变；无头进程nativeRenderingTested=false。
+0.13.8本轮Release和SmokeTests构建零警告零错误；238英雄机制通过，新增验证迪纳斯真实StrengthPower、基础攻击保持、攻击/意图单次增益、与其他力量叠加、切换/每回合/满员替换/不同玩家及战斗隔离。294科技卡图、134头像、1129语音及全部既有回归通过；99模型/198描述/99升级预览保持。55资源路径/两文件包与设计导出/目录一致性检查通过。nativeRenderingTested=false，游戏复测待用户；0.13.7不补验收标签。
 
 人体蜂房以真实PersonalHivePower、士兵自然回合末及后续敌人行动验证；日志空引用来源为原生蜂房向dealer.Player添加状态牌时GeneralSoldier无Player，修复只取消士兵塞牌。荆棘以真实伤害管线验证自身格挡，不更改真实归属。具体用例/命令见第12节。
 
@@ -169,15 +169,28 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 ### 真正待办
 
 - [x] 19科技相关牌接入原作图标并完成本地检查，待用户原生显示复测。
+- [x] 迪纳斯改为原版2力量，卡牌/Power描述及悬浮词条同步，本地验证通过，待游戏复测。
 - [ ] 按用户后续选择补齐62张卡图；继续将军、士兵、事件敌人、遗物/药水/事件与非英雄Power美术。素材独立主题/输出规格分开统计。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：用户查看0.13.7科技卡图普通/升级、图鉴/手牌显示，结束并退出后核验本轮receipt→Remove→technology-card-art-baseline.py cleanup→同步验收→保存附注版本。完整读档、联机同步与逐英雄逐句验证仍保留为专项待办。
+下一步：用户查看0.13.8迪纳斯首次召集士兵的力量图标/意图/实际攻击，并继续核对科技卡图显示，结束并退出后核验本轮receipt→Remove→denas-strength-baseline.py cleanup→同步验收→保存附注版本。完整读档、联机同步与逐英雄逐句验证仍保留为专项待办。
 
 ## 12. 工作记录
+
+### 0.13.8迪纳斯新兵力量
+
+v0.13.8迪纳斯强化新兵改为原版2点力量（原为基础攻击加2），生命加4与每回合首次规则保持；卡牌/英雄Buff描述及力量悬浮说明同步。238项英雄机制及全部既有回归通过，已临时部署待用户复测。19张科技卡图保留，0.13.7未获专项验收、不补标签；最近游戏验收仍v0.13.6。
+
+用户明确要求把伤害+2改为力量+2。按diagnosing-bugs先将现有HeroCombatChecks中首次召集断言改为StrengthPower==2且基础攻击仍4，构建测试后对旧artifacts/KingdomGeneral/KingdomGeneral.dll运行SmokeTests：确定抛出“Denas first new soldier +4 HP/+2 Strength, without changing base damage”，复现缺少原版力量状态。已知规则明确，无需另做设计选项或扩大根因假设。根因为AfterSoldierSummoned调用model.AddAttackBonus(2)。
+
+最小修正：回调接收召集来源PlayerChoiceContext，经PowerCmd.Apply<StrengthPower>(context,soldier,2,Owner,null)施加原版状态；保留SummonFired、GainMaxHp(4)、当前士兵归属/存活检查与意图刷新。GeneralDenasPower补原版力量悬浮说明。正式JSON只改迪纳斯四个描述字段，生成cards.json并导出CSV/总览原条目，powers.json同时同步；费用/即时格挡/先骑士后驻场次序不改。
+
+回归238英雄项及全部既有项通过：真实士兵攻击与意图为骑士4+2=6，原始攻击仍4；后续其他来源+3力量合计5时民兵2+5=7，未重复加伤。力量离场行为遵循原版：存活士兵不因英雄切换失去力量；满员退场后的实体会清理原生Power，故测试验证留场士兵而不要求逃离实体保留Buff。没有新增诊断日志。
+
+v0.13.7已按receipt清理，game-technology-card-art-cleanup.json与原before一致，未补验收标签。v0.13.8已临时部署指定mods/KingdomGeneral，仅DLL＋清单；receipt=installed-awaiting-user-test。独立denas-strength-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt一致。用户测试结束并退出后after→Deploy-General.ps1 -Mode Remove→cleanup；最近验收仍v0.13.6。 用户反馈前仅保存实现提交，不创建验收标签。
 
 ### 0.13.7原作科技卡图
 

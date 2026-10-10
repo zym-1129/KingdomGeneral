@@ -57,7 +57,7 @@ public static class GeneralSoldierCmd
         }
         var soldier = await PlayerCmd.AddPet<T>(player);
         if (player.Creature.GetPower<GeneralFineArmorPower>() is { } armor) await CreatureCmd.GainMaxHp(soldier, 2 * armor.Amount);
-        foreach (var hero in GeneralHeroCmd.All(player)) await hero.AfterSoldierSummoned(soldier);
+        foreach (var hero in GeneralHeroCmd.All(player)) await hero.AfterSoldierSummoned(context, soldier);
         return soldier;
     }
 

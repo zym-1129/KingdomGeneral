@@ -76,7 +76,9 @@ internal static class HeroCombatChecks
                 && e.GetPowerAmount<GeneralBurnPower>() == (upgraded ? row.Item12 : row.Item11), $"{card.Hero} instant poison/burn {upgraded}");
             if (card.Hero==GeneralHero.Elora) Check(e.GetPowerAmount<WeakPower>()==(upgraded?2:1) && other.GetPowerAmount<WeakPower>()==(upgraded?2:1), "Elora all-enemy Weak");
             if (card.Hero==GeneralHero.Dianyun) Check(soldier!.CurrentHp==(upgraded?7:5) && p.Creature.CurrentHp==75, "Dianyun heals soldiers only");
-            if (card.Hero==GeneralHero.Denas) Check(GeneralSoldierCmd.Active(p).Single().MaxHp==10 && ((GeneralSoldier)GeneralSoldierCmd.Active(p).Single().Monster!).AttackDamage==4, "Denas entry knight not retroactively enhanced");
+            if (card.Hero==GeneralHero.Denas) Check(GeneralSoldierCmd.Active(p).Single().MaxHp==10
+                && GeneralSoldierCmd.Active(p).Single().GetPowerAmount<StrengthPower>()==0
+                && ((GeneralSoldier)GeneralSoldierCmd.Active(p).Single().Monster!).AttackDamage==4, "Denas entry knight not retroactively enhanced");
             Check(GeneralHeroCmd.Active(p)?.Hero==card.Hero && p.Creature.Powers.OfType<GeneralHeroPower>().Count()==1, "Exactly one named Power");
         }
         var (state,player,enemy)=SpellCombatChecks.MakeCombat();
@@ -202,20 +204,35 @@ internal static class HeroCombatChecks
 
         (state,player,enemy)=SpellCombatChecks.MakeCombat();
         await Set(GeneralHero.Denas);var knight=await GeneralSoldierCmd.Summon(context,player,3);
-        Check(knight!.MaxHp==14 && knight.CurrentHp==14 && ((GeneralSoldier)knight.Monster!).AttackDamage==6,"Denas first new soldier +4 HP/+2 attack");
-        var militia=await GeneralSoldierCmd.Summon(context,player,1);Check(militia!.MaxHp==6 && ((GeneralSoldier)militia.Monster!).AttackDamage==2,"Denas second soldier unchanged");
+        Check(knight!.MaxHp==14 && knight.CurrentHp==14 && knight.GetPowerAmount<StrengthPower>()==2
+            && ((GeneralSoldier)knight.Monster!).AttackDamage==4,"Denas first new soldier +4 HP/+2 Strength, without changing base damage");
+        Check(((GeneralSoldier)knight.Monster!).PreviewAttackDamage==6,"Denas Strength included once in soldier intent preview");
+        var beforeSoldierAttack=enemy.CurrentHp;await GeneralSoldierCmd.Attack(context,knight,enemy);
+        Check(enemy.CurrentHp==beforeSoldierAttack-6,"Denas applies actual native Strength to soldier attack once");
+        var militia=await GeneralSoldierCmd.Summon(context,player,1);Check(militia!.MaxHp==6 && militia.GetPowerAmount<StrengthPower>()==0
+            && ((GeneralSoldier)militia.Monster!).AttackDamage==2,"Denas second soldier unchanged");
         await Set(GeneralHero.Gerald);await Set(GeneralHero.Denas);var sand2=await GeneralSoldierCmd.SummonDesertWarrior(context,player);
-        Check(sand2!.MaxHp==6,"Denas once per turn survives hero switching");
+        Check(sand2!.MaxHp==6 && sand2.GetPowerAmount<StrengthPower>()==0,"Denas once per turn survives hero switching");
+        Check(knight.GetPowerAmount<StrengthPower>()==2 && ((GeneralSoldier)knight.Monster!).AttackDamage==4,
+            "Native Strength remains on living soldier when hero is switched");
         await Start();var oldest=GeneralSoldierCmd.Active(player)[0];await GeneralSoldierCmd.SummonDesertWarrior(context,player);
-        Check(GeneralSoldierCmd.Active(player).Count==3 && !state.ContainsCreature(oldest) && GeneralSoldierCmd.Active(player).Last().MaxHp==10,"Denas enhances replacement, preserves cap and oldest retreat");
-        Check(((GeneralSoldier)knight.Monster!).AttackDamage==6 && ModelDb.Monster<GeneralKnight>().AttackDamage==4,"Entity buff persists without changing canonical species");
+        Check(GeneralSoldierCmd.Active(player).Count==3 && !state.ContainsCreature(oldest) && GeneralSoldierCmd.Active(player).Last().MaxHp==10
+            && GeneralSoldierCmd.Active(player).Last().GetPowerAmount<StrengthPower>()==2,"Denas enhances replacement next turn with Strength, preserves cap and oldest retreat");
+        Check(((GeneralSoldier)knight.Monster!).AttackDamage==4 && ModelDb.Monster<GeneralKnight>().AttackDamage==4,
+            "Denas Strength never changes soldier base damage or canonical species");
         var otherPlayer=SpellCombatChecks.MakePlayer(2);state.AddPlayer(otherPlayer);otherPlayer.ResetCombatState();
         await GeneralHeroCmd.Switch(context,otherPlayer,GeneralHero.Denas,null);
         var isolated=await GeneralSoldierCmd.Summon(context,otherPlayer,1);
-        Check(isolated!.MaxHp==10,"Hero counters isolated by owner");
+        Check(isolated!.MaxHp==10 && isolated.GetPowerAmount<StrengthPower>()==2,"Hero counters isolated by owner");
+        await PowerCmd.Apply<StrengthPower>(context,isolated,3,otherPlayer.Creature,null);
+        Check(isolated.GetPowerAmount<StrengthPower>()==5 && ((GeneralSoldier)isolated.Monster!).PreviewAttackDamage==7,
+            "Denas native Strength stacks with other soldier Strength in intent");
+        var beforeStackedAttack=enemy.CurrentHp;await GeneralSoldierCmd.Attack(context,isolated,enemy);
+        Check(enemy.CurrentHp==beforeStackedAttack-7,"Stacked soldier Strength affects real attack exactly once");
         var (nextState,nextPlayer,_)=SpellCombatChecks.MakeCombat();
         await GeneralHeroCmd.Switch(context,nextPlayer,GeneralHero.Denas,null);
-        Check((await GeneralSoldierCmd.Summon(context,nextPlayer,1))!.MaxHp==10,"Hero counters isolated by new combat");
+        var nextSoldier=await GeneralSoldierCmd.Summon(context,nextPlayer,1);
+        Check(nextSoldier!.MaxHp==10 && nextSoldier.GetPowerAmount<StrengthPower>()==2,"Hero counters isolated by new combat");
         SpellCombatChecks.SetTurnState(null);
         return cases;
 

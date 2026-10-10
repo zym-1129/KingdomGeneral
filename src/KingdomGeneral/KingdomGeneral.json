@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（科技卡图）",
+  "name": "王国保卫战：将军（迪纳斯力量修正）",
   "author": "KingdomGeneral Mod Project",
-  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。18张英雄牌使用原作头像，19张科技相关牌使用原作科技图标。需BaseLib3.4.7。",
-  "version": "0.13.7",
+  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。迪纳斯每回合首次召集的士兵获得2点力量与4点最大及当前生命。保留19张原作科技卡图。需BaseLib3.4.7。",
+  "version": "0.13.8",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

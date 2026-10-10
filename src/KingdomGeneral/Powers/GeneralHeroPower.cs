@@ -194,12 +194,12 @@ public abstract class GeneralHeroPower : CustomPowerModel
         IsActive && Hero == GeneralHero.Nivus && dealer == Owner && props.IsPoweredAttack()
         && (target is null || target.Side == CombatSide.Enemy && target.CombatState == Owner.CombatState)
         && cardSource?.Owner.Creature == Owner && cardSource.Keywords.Contains(GeneralSpellKeywords.Spell) ? 4 : 0;
-    public async Task AfterSoldierSummoned(Creature soldier)
+    public async Task AfterSoldierSummoned(PlayerChoiceContext context, Creature soldier)
     {
         if (!IsActive || Hero != GeneralHero.Denas || Turn.SummonFired || !soldier.IsAlive
-            || soldier.PetOwner?.Creature != Owner || soldier.Monster is not GeneralSoldier model) return;
+            || soldier.PetOwner?.Creature != Owner || soldier.Monster is not GeneralSoldier) return;
         Turn.SummonFired = true;
-        model.AddAttackBonus(2);
+        await PowerCmd.Apply<StrengthPower>(context, soldier, 2, Owner, null);
         await CreatureCmd.GainMaxHp(soldier, 4); // Native command heals the gained maximum once.
         if (soldier.GetCreatureNode() is { } node) await node.UpdateIntent([]);
     }
