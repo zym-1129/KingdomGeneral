@@ -1,4 +1,4 @@
-"""Copy original local KR hero selection Oggs without executing Lua or transcoding.
+"""Copy original local KR hero selection and taunt Oggs without Lua execution/transcoding.
 
 --check verifies the embedded files/provenance against installed source files.
 KR4 has rotating taunt groups rather than separate Select events; use their first line.
@@ -86,6 +86,7 @@ def vorbis_info(raw):
 
 def main(common, check):
     entries = []
+    assets = {}
     for hero, (game, key) in SELECTIONS.items():
         directory = common / GAMES[game]
         if game == 4:
@@ -105,6 +106,12 @@ def main(common, check):
             volume = float(info.get("volume", 1))
             evidence = {"binding": "first_line_of_rotating_taunt_group", "group": group_key,
                         "settings": settings_path, "settings_sha256": sha(settings)}
+            rotation = []
+            for slot, clip_key in enumerate(group["sounds"], 1):
+                clip = find(sounds, clip_key)
+                path = "KR4_PC/Sounds/Fx/VoiceOver/Heroes/" + clip["file"] + ".ogg"
+                rotation.append((slot, clip_key, path, (directory / path).read_bytes(), float(clip.get("volume", 1))))
+            rotation_mode = "iterate"
         else:
             with zipfile.ZipFile(directory / (GAMES[game] + ".exe")) as archive:
                 metadata = f"_assets/kr{game}-desktop/sounds/" + ("extra.lua" if hero == "TenShi" else "sounds.lua")
@@ -121,26 +128,49 @@ def main(common, check):
                 sound_key = key
                 volume = float(info["gain"])
                 evidence = {"binding": "explicit_select_event"}
+                group_key = key.removesuffix("Select")
+                group = sounds[group_key]
+                assert group["loop"] is False
+                rotation_mode = group["mode"]
+                rotation = [(slot, group_key, f"_assets/kr{game}-desktop/sounds/files/" + filename,
+                             archive.read(f"_assets/kr{game}-desktop/sounds/files/" + filename), float(group["gain"]))
+                            for slot, filename in sorted(group["files"].items()) if filename is not None]
         assert 0 < volume <= 1
         entry = {"hero": hero, "game": game, "sound_key": sound_key,
                  "metadata": metadata, "metadata_sha256": sha(raw_config),
                  "source": source, "sha256": sha(raw), "volume": volume,
                  **evidence, **vorbis_info(raw)}
-        target = OUTPUT / (hero + ".ogg")
+        select_file = hero + ".ogg"
+        assets[select_file] = raw
+        seen = {sha(raw): select_file}
+        clips = []
+        for slot, clip_key, path, data, gain in rotation:
+            digest = sha(data)
+            resource = seen.setdefault(digest, f"{hero}_Taunt{slot:02}.ogg")
+            assets[resource] = data
+            assert 0 < gain <= 1
+            clips.append({"slot": slot, "sound_key": clip_key, "source": path, "sha256": digest,
+                          "resource_file": resource, "volume": gain, **vorbis_info(data)})
+        entry.update({"resource_file": select_file, "taunt_group": group_key,
+                      "original_taunt_mode": rotation_mode, "playback_order": "listed_order_loop",
+                      "taunts": clips})
+        entries.append(entry)
+    for filename, raw in assets.items():
+        target = OUTPUT / filename
         if check:
-            assert target.read_bytes() == raw, f"Audio differs from source: {hero}"
+            assert target.read_bytes() == raw, f"Audio differs from source: {filename}"
         else:
             OUTPUT.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw)
-        entries.append(entry)
     manifest = OUTPUT / "sources.json"
     if check:
         assert json.loads(manifest.read_text(encoding="utf-8")) == entries
     else:
         manifest.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    assert len(list(OUTPUT.glob("*.ogg"))) == 17
-    print(json.dumps({"heroes": len(entries), "ogg_files": 17, "check": check,
-                      "copied_without_transcoding": True, "total_bytes": sum((OUTPUT / (e['hero'] + '.ogg')).stat().st_size for e in entries)}))
+    assert {p.name for p in OUTPUT.glob("*.ogg")} == set(assets)
+    print(json.dumps({"heroes": len(entries), "ogg_files": len(assets), "check": check,
+                      "taunt_slots": sum(len(e["taunts"]) for e in entries),
+                      "copied_without_transcoding": True, "total_bytes": sum(map(len, assets.values()))}))
 
 
 if __name__ == "__main__":

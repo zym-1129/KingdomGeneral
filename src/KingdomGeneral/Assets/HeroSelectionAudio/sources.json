@@ -11,7 +11,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 44100,
     "channels": 1,
-    "duration_seconds": 1.568141
+    "duration_seconds": 1.568141,
+    "resource_file": "Gerald.ogg",
+    "taunt_group": "HeroPaladinTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroPaladinTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Holy-Paladin-04a.ogg",
+        "sha256": "349d0bd2277fc0e5f9fb90438fcc4c1376e9989102aea47b179b884b234ad69b",
+        "resource_file": "Gerald_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.925873
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroPaladinTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Holy-Paladin-02c.ogg",
+        "sha256": "164d8b9528fef0cc2fa542091897a5015e8762ecbb12711297dd4eca931e2afd",
+        "resource_file": "Gerald_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.115193
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroPaladinTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Holy-Paladin-03b.ogg",
+        "sha256": "473e17956ade1cc1e7a2136ff8db121b31f63174d2d502018593e9b36d1479ef",
+        "resource_file": "Gerald_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.869433
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroPaladinTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Holy-Paladin-01c.ogg",
+        "sha256": "80270bea10ed43755de326e9650884746ef20f8438ee1cea6c0d01757166cc76",
+        "resource_file": "Gerald.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.568141
+      }
+    ]
   },
   {
     "hero": "Alleria",
@@ -25,7 +75,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 44100,
     "channels": 1,
-    "duration_seconds": 2.598707
+    "duration_seconds": 2.598707,
+    "resource_file": "Alleria.ogg",
+    "taunt_group": "HeroArcherTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroArcherTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Female-Elven-Archer-04b.ogg",
+        "sha256": "559c6cbfa199a5632ad041413a2526c0eb0576f0a3be9ba3a26660c91a7b1693",
+        "resource_file": "Alleria_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.339093
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroArcherTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Female-Elven-Archer-02c.ogg",
+        "sha256": "ad36204973dc858c7828ac5938e80410894bf65bc810b28b121159fc0410d415",
+        "resource_file": "Alleria.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.598707
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroArcherTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Female-Elven-Archer-03a.ogg",
+        "sha256": "14f5fa1454a56a93e1a3fb2a91f613e18869b18807dab65fe073ba53b729b838",
+        "resource_file": "Alleria_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.133265
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroArcherTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Female-Elven-Archer-01c.ogg",
+        "sha256": "5aafc1235d099cd147172fcaf2eda964f26aafacacad60c2a894afc6cd17a69f",
+        "resource_file": "Alleria_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.325147
+      }
+    ]
   },
   {
     "hero": "Elora",
@@ -39,7 +139,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 44100,
     "channels": 1,
-    "duration_seconds": 1.240454
+    "duration_seconds": 1.240454,
+    "resource_file": "Elora.ogg",
+    "taunt_group": "HeroFrostTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroFrostTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Frost-Mage-04a.ogg",
+        "sha256": "d0215f033dce177b6cc3ec1a28c86f155b22b1f999b6702b5c6cca0a9dd07471",
+        "resource_file": "Elora_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.58907
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroFrostTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Frost-Mage-03d.ogg",
+        "sha256": "25fe8d255d84099db89421f55baa3c0b9bbffb864dcbdad6f3d486349954213f",
+        "resource_file": "Elora_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 0.726939
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroFrostTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Frost-Mage-02c.ogg",
+        "sha256": "1be5c1123e6cc6ef162a76611112d5a9e3833a5579934c2f57d5b3d3609924e8",
+        "resource_file": "Elora_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.495306
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroFrostTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Frost-Mage-01a.ogg",
+        "sha256": "fe606643a77336615d037a017059e6aabf9ae42fb98e5b0de24123937f0eca80",
+        "resource_file": "Elora.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.240454
+      }
+    ]
   },
   {
     "hero": "Magnus",
@@ -53,7 +203,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 44100,
     "channels": 1,
-    "duration_seconds": 1.547415
+    "duration_seconds": 1.547415,
+    "resource_file": "Magnus.ogg",
+    "taunt_group": "HeroMageTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroMageTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Young-Mage-04c.ogg",
+        "sha256": "f81aceb1bb69bbf322647db4754d634cc8d9222de8b70222b26f6e2093f1839f",
+        "resource_file": "Magnus_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.377574
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroMageTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Young-Mage-02a.ogg",
+        "sha256": "65f8addcbe2bb00e6c0cbe0edca97babc5516bb6464f82a80e7bbe28c977b3e9",
+        "resource_file": "Magnus.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.547415
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroMageTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Young-Mage-03c.ogg",
+        "sha256": "7537f1f050f87f92e3f77e88d86faeab8a781ef806c769d322f2489f28e96c83",
+        "resource_file": "Magnus_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.85585
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroMageTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/Young-Mage-01d.ogg",
+        "sha256": "90fcef1cbb0f530f9d8b31fbece823161cb99150f16032fcd2df51a058a64d2f",
+        "resource_file": "Magnus_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.84941
+      }
+    ]
   },
   {
     "hero": "TenShi",
@@ -67,7 +267,68 @@
     "binding": "explicit_select_event",
     "sample_rate": 44100,
     "channels": 1,
-    "duration_seconds": 2.026644
+    "duration_seconds": 2.026644,
+    "resource_file": "TenShi.ogg",
+    "taunt_group": "TenShiTaunt",
+    "original_taunt_mode": "random",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "TenShiTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/TenShi_02c.ogg",
+        "sha256": "681864e48e9f8b97ef4dc122da3ec5579ccceaf6bf56e74ccbc2dd8c2482d588",
+        "resource_file": "TenShi.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.026644
+      },
+      {
+        "slot": 2,
+        "sound_key": "TenShiTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/TenShi_01c_and_a.ogg",
+        "sha256": "ffe840704ecb485b46e14dc2afeb1417e3d4453e456a212c665988fa4b6133b6",
+        "resource_file": "TenShi_Taunt02.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.514785
+      },
+      {
+        "slot": 3,
+        "sound_key": "TenShiTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/TenShi_01a_mmh.ogg",
+        "sha256": "a265207e422dd37b9a9bec5e68c59f1d3294a1a3b4063334349e92cec60e6164",
+        "resource_file": "TenShi_Taunt03.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 0.353469
+      },
+      {
+        "slot": 4,
+        "sound_key": "TenShiTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/TenShi_01a_mmh.ogg",
+        "sha256": "a265207e422dd37b9a9bec5e68c59f1d3294a1a3b4063334349e92cec60e6164",
+        "resource_file": "TenShi_Taunt03.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 0.353469
+      },
+      {
+        "slot": 5,
+        "sound_key": "TenShiTaunt",
+        "source": "_assets/kr1-desktop/sounds/files/TenShi_01a_mmh.ogg",
+        "sha256": "a265207e422dd37b9a9bec5e68c59f1d3294a1a3b4063334349e92cec60e6164",
+        "resource_file": "TenShi_Taunt03.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 0.353469
+      }
+    ]
   },
   {
     "hero": "Alric",
@@ -81,7 +342,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 22050,
     "channels": 1,
-    "duration_seconds": 1.183492
+    "duration_seconds": 1.183492,
+    "resource_file": "Alric.ogg",
+    "taunt_group": "HeroAlricTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroAlricTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/alric_taunt_confirm_1.ogg",
+        "sha256": "82a8e0a6657807e427c8f080af359df0ab43cd650bfbca912f1060725bd04140",
+        "resource_file": "Alric_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.359274
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroAlricTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/alric_taunt_confirm_2.ogg",
+        "sha256": "1c0d65b86706445282418de46877c81815205bb2845b9e16fb19d47f03b9b4f8",
+        "resource_file": "Alric.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.183492
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroAlricTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/alric_taunt_confirm_3.ogg",
+        "sha256": "d6f7411ce867788e1fa3c3f33e3fcb5533de720976bd7a0d1bbe96a818c8c497",
+        "resource_file": "Alric_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.597868
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroAlricTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/alric_taunt_confirm_4.ogg",
+        "sha256": "0d781ebbb9f8fbdc79d18d212d0aff0e94290fb19a7fcfcae9540b72677e8432",
+        "resource_file": "Alric_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 0.91932
+      }
+    ]
   },
   {
     "hero": "Bonehart",
@@ -95,7 +406,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 22050,
     "channels": 1,
-    "duration_seconds": 4.528934
+    "duration_seconds": 4.528934,
+    "resource_file": "Bonehart.ogg",
+    "taunt_group": "HeroDracolichTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroDracolichTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/Bonehart-01a_WET.ogg",
+        "sha256": "692036ef15a978eae0a6c9370ee763000bb448395861f754283253e952203ed5",
+        "resource_file": "Bonehart_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 3.205578
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroDracolichTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/Bonehart-02b_WET.ogg",
+        "sha256": "377e3815cbbbaad0ee65ab2140e7d5bd83ddab4cdb1d1f15e0e71afc02e8616d",
+        "resource_file": "Bonehart.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 4.528934
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroDracolichTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/Bonehart-03b_WET.ogg",
+        "sha256": "2a1e4dc5faf5764da11dc7ef9da908b8db7867ca5cfa39eba37edf67fc044da0",
+        "resource_file": "Bonehart_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 3.5761
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroDracolichTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/Bonehart-04c_WET.ogg",
+        "sha256": "0ecfebe2c9b2b40eb04545fb4d253f549ae55586d0425485d5203eac8f2941c8",
+        "resource_file": "Bonehart_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 3.277778
+      }
+    ]
   },
   {
     "hero": "Ashbite",
@@ -109,7 +470,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 22050,
     "channels": 1,
-    "duration_seconds": 2.008073
+    "duration_seconds": 2.008073,
+    "resource_file": "Ashbite.ogg",
+    "taunt_group": "HeroDragonTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroDragonTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/dragonHero_confirm1.ogg",
+        "sha256": "af838649ad0c0e84798d167c1b68fd3e5d225068ba2c4b52db1f8c60c31e86e9",
+        "resource_file": "Ashbite_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.652698
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroDragonTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/dragonHero_confirm2.ogg",
+        "sha256": "84ab3ac6accab65bc9473a8970c914fc737984ab58bb0c7fb7aab6ecc59ffb1c",
+        "resource_file": "Ashbite_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.71288
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroDragonTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/dragonHero_confirm3.ogg",
+        "sha256": "0b327e9701445e82b0b20729cb0b7ae83be51ea0ab8951ffa9eb0e075f1d4f9e",
+        "resource_file": "Ashbite_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.992154
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroDragonTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/dragonHero_confirm4.ogg",
+        "sha256": "129b0b805c13e61813760227cddb3efc2f376a3f16e686e2abe66c6eee6ac841",
+        "resource_file": "Ashbite.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.008073
+      }
+    ]
   },
   {
     "hero": "Nivus",
@@ -123,7 +534,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 22050,
     "channels": 1,
-    "duration_seconds": 1.401995
+    "duration_seconds": 1.401995,
+    "resource_file": "Nivus.ogg",
+    "taunt_group": "HeroWizardTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroWizardTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/wizzard_taunt_confirm_1.ogg",
+        "sha256": "d281ccd908f849250305ec28a7e445f2461aabc418339bd177308ce16e752931",
+        "resource_file": "Nivus.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.401995
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroWizardTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/wizzard_taunt_confirm_2.ogg",
+        "sha256": "812cac30219d1974eab7684342329efe13af60294c5465f2c3f7523bb4fe8253",
+        "resource_file": "Nivus_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.686531
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroWizardTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/wizzard_taunt_confirm_3.ogg",
+        "sha256": "0b7ae2450de423b839280c375253242d83722cec5b23b78ea6069aa655228c93",
+        "resource_file": "Nivus_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.911156
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroWizardTaunt",
+        "source": "_assets/kr2-desktop/sounds/files/wizzard_taunt_confirm_4.ogg",
+        "sha256": "0446e1550cbf223a9a420ffda271c8c9b21b1b770f8585a6f42959224ac42685",
+        "resource_file": "Nivus_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.791202
+      }
+    ]
   },
   {
     "hero": "Eridan",
@@ -137,7 +598,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 22050,
     "channels": 1,
-    "duration_seconds": 1.641678
+    "duration_seconds": 1.641678,
+    "resource_file": "Eridan.ogg",
+    "taunt_group": "ElvesHeroEridanTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "ElvesHeroEridanTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Eridan_Confirm-01d.ogg",
+        "sha256": "d8ea297738bac54114d4b9de49ce4f362831a41006a8cede8378128abe03da37",
+        "resource_file": "Eridan_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.161224
+      },
+      {
+        "slot": 2,
+        "sound_key": "ElvesHeroEridanTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Eridan_Confirm-03b.ogg",
+        "sha256": "385cb70344d640e9b5f9d44ada0cf21e2b47a98ad82c99e74ace8ca37dd1d970",
+        "resource_file": "Eridan.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.641678
+      },
+      {
+        "slot": 3,
+        "sound_key": "ElvesHeroEridanTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Eridan_Confirm03-01a.ogg",
+        "sha256": "b8e5c08713934483d93be107aa723cb11858b2de9c415b29327236d08e54a03e",
+        "resource_file": "Eridan_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.599546
+      },
+      {
+        "slot": 4,
+        "sound_key": "ElvesHeroEridanTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Eridan_confirmextra-01a.ogg",
+        "sha256": "a5cb50e4acaecca3394872d6ad149aa997e508012adb50230d372b2a4f66ada7",
+        "resource_file": "Eridan_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 1.529751
+      }
+    ]
   },
   {
     "hero": "Veznan",
@@ -151,7 +662,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 22050,
     "channels": 1,
-    "duration_seconds": 2.30907
+    "duration_seconds": 2.30907,
+    "resource_file": "Veznan.ogg",
+    "taunt_group": "ElvesHeroVeznanTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "ElvesHeroVeznanTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Veznan-confirm_01e.ogg",
+        "sha256": "bf6f7c0b0ed2a0747562278c086b008a28c4231cf675610995cd7ddbafa2714e",
+        "resource_file": "Veznan_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.804127
+      },
+      {
+        "slot": 2,
+        "sound_key": "ElvesHeroVeznanTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Veznan-confirm_02f.ogg",
+        "sha256": "03c3f12f231f0d4f13854c4b4e56d26877a97f7926251b1d71bb7301245d6c61",
+        "resource_file": "Veznan_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.210703
+      },
+      {
+        "slot": 3,
+        "sound_key": "ElvesHeroVeznanTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Veznan-confirm_03_custom_fb.ogg",
+        "sha256": "977bd7c0d5c12e0e9f9566196df842b2b66a06bb17e4be7807d4cec2dc39ac44",
+        "resource_file": "Veznan.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.30907
+      },
+      {
+        "slot": 4,
+        "sound_key": "ElvesHeroVeznanTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Veznan-confirm_04_custom_ec.ogg",
+        "sha256": "7d9c4986872926b6849c4e029e5f3df9d9e549b3b26021675057f734b8ebad9e",
+        "resource_file": "Veznan_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.328345
+      }
+    ]
   },
   {
     "hero": "Denas",
@@ -165,7 +726,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 22050,
     "channels": 1,
-    "duration_seconds": 2.210476
+    "duration_seconds": 2.210476,
+    "resource_file": "Denas.ogg",
+    "taunt_group": "ElvesHeroDenasTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "ElvesHeroDenasTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/PrinceDenas-confirm_01a.ogg",
+        "sha256": "65e9989a66ce6abaf3050a5bc91ba119bee4dedd2508f5f0b0a1e1b94ef23c22",
+        "resource_file": "Denas_Taunt01.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.75542
+      },
+      {
+        "slot": 2,
+        "sound_key": "ElvesHeroDenasTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/PrinceDenas-confirm_02c.ogg",
+        "sha256": "a6fa526824f064905026171e1e970ca8b79e30fd62141b45e9db24cd09b42044",
+        "resource_file": "Denas_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.408254
+      },
+      {
+        "slot": 3,
+        "sound_key": "ElvesHeroDenasTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/PrinceDenas-confirm_03b.ogg",
+        "sha256": "43ee8183cbced9186544f72168f944761c772fd73fe62c949d7ff9fb8d838f1f",
+        "resource_file": "Denas_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.266395
+      },
+      {
+        "slot": 4,
+        "sound_key": "ElvesHeroDenasTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/PrinceDenas-confirm_04a.ogg",
+        "sha256": "af4987eed4085aad8c1163777ce8e1f7f35fc8ae89e4f6265119b00a0ddf9686",
+        "resource_file": "Denas.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.210476
+      }
+    ]
   },
   {
     "hero": "Wilbur",
@@ -179,7 +790,57 @@
     "binding": "explicit_select_event",
     "sample_rate": 22050,
     "channels": 1,
-    "duration_seconds": 2.722993
+    "duration_seconds": 2.722993,
+    "resource_file": "Wilbur.ogg",
+    "taunt_group": "ElvesHeroGyroTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "ElvesHeroGyroTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Gyro_confirm-01c.ogg",
+        "sha256": "2a5e138b60b2c8fa084e33dbdb57bb1e869198aedb6a05f75607cc6b30b4e84d",
+        "resource_file": "Wilbur.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.722993
+      },
+      {
+        "slot": 2,
+        "sound_key": "ElvesHeroGyroTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Gyro_confirm-02c.ogg",
+        "sha256": "a4003139a1d4cf917ee89a701d1ff87dd2775d4a40ef954dd1d05945d6789faa",
+        "resource_file": "Wilbur_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.832063
+      },
+      {
+        "slot": 3,
+        "sound_key": "ElvesHeroGyroTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Gyro_confirm-03c.ogg",
+        "sha256": "18dfdfd7ef48e548375aee0860dd63cc2188cf58589fa0a3559d0af724fa827d",
+        "resource_file": "Wilbur_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.720862
+      },
+      {
+        "slot": 4,
+        "sound_key": "ElvesHeroGyroTaunt",
+        "source": "_assets/kr3-desktop/sounds/files/Gyro_confirm-04b.ogg",
+        "sha256": "2ec95b22e432c2263c69d148e770a65b7321f33ffb39f3acff290aced39ca01b",
+        "resource_file": "Wilbur_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration_seconds": 2.09542
+      }
+    ]
   },
   {
     "hero": "Asra",
@@ -196,7 +857,57 @@
     "settings_sha256": "668f44e943684193cc0a82007d085bd6dbb430c0c271e93c919d006a2653c403",
     "sample_rate": 32000,
     "channels": 1,
-    "duration_seconds": 2.0085
+    "duration_seconds": 2.0085,
+    "resource_file": "Asra.ogg",
+    "taunt_group": "group_hero_asra_taunt",
+    "original_taunt_mode": "iterate",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "hero_asra_taunt_1",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_asra_taunt_1.ogg",
+        "sha256": "931c0be903a10050cddc0a97ca32c45ad6b4bc7cc1e38f41ca665b4e161e2658",
+        "resource_file": "Asra.ogg",
+        "volume": 1.0,
+        "sample_rate": 32000,
+        "channels": 1,
+        "duration_seconds": 2.0085
+      },
+      {
+        "slot": 2,
+        "sound_key": "hero_asra_taunt_2",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_asra_taunt_2.ogg",
+        "sha256": "1c96c580fb648a26588a08c43c8d991fd7ccea56ce82e444e5efae6bb51c06a0",
+        "resource_file": "Asra_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 32000,
+        "channels": 1,
+        "duration_seconds": 1.627625
+      },
+      {
+        "slot": 3,
+        "sound_key": "hero_asra_taunt_3",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_asra_taunt_3.ogg",
+        "sha256": "a56b0b624f4ea0249f138c6bf33045f650adeb124d7d37563ed4332bd2f0c643",
+        "resource_file": "Asra_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 32000,
+        "channels": 1,
+        "duration_seconds": 2.360094
+      },
+      {
+        "slot": 4,
+        "sound_key": "hero_asra_taunt_4",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_asra_taunt_4.ogg",
+        "sha256": "fb636b86618749bde6b59da5e8ee0057252137c987e3acb36d3360e29f2380dc",
+        "resource_file": "Asra_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 32000,
+        "channels": 1,
+        "duration_seconds": 1.659437
+      }
+    ]
   },
   {
     "hero": "Eiskalt",
@@ -213,7 +924,57 @@
     "settings_sha256": "668f44e943684193cc0a82007d085bd6dbb430c0c271e93c919d006a2653c403",
     "sample_rate": 44100,
     "channels": 1,
-    "duration_seconds": 2.176735
+    "duration_seconds": 2.176735,
+    "resource_file": "Eiskalt.ogg",
+    "taunt_group": "group_hero_eiskalt_taunt",
+    "original_taunt_mode": "iterate",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "hero_eiskalt_taunt_1",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_eiskalt_taunt_1.ogg",
+        "sha256": "2430fba400e88988743ca58b0e55003b9f734c99ad030dd7c8ad3ee6a41b6bca",
+        "resource_file": "Eiskalt.ogg",
+        "volume": 0.5,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.176735
+      },
+      {
+        "slot": 2,
+        "sound_key": "hero_eiskalt_taunt_2",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_eiskalt_taunt_2.ogg",
+        "sha256": "d57a83325ea34246dc2db00c440facd574e53fd35fb0a6ae9391f46d13c9c6ed",
+        "resource_file": "Eiskalt_Taunt02.ogg",
+        "volume": 0.5,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.519524
+      },
+      {
+        "slot": 3,
+        "sound_key": "hero_eiskalt_taunt_3",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_eiskalt_taunt_3.ogg",
+        "sha256": "8afd50be8b377a66955e5bfd535fa31ef556e8ce164e86133c3c840a16a75fd0",
+        "resource_file": "Eiskalt_Taunt03.ogg",
+        "volume": 0.5,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.058934
+      },
+      {
+        "slot": 4,
+        "sound_key": "hero_eiskalt_taunt_4",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_eiskalt_taunt_4.ogg",
+        "sha256": "c4407870251f8069f317ccfc96e4d1dbd4b2af38595f5210cab12962307764ed",
+        "resource_file": "Eiskalt_Taunt04.ogg",
+        "volume": 0.5,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.247891
+      }
+    ]
   },
   {
     "hero": "Dianyun",
@@ -230,7 +991,57 @@
     "settings_sha256": "668f44e943684193cc0a82007d085bd6dbb430c0c271e93c919d006a2653c403",
     "sample_rate": 32000,
     "channels": 1,
-    "duration_seconds": 1.588437
+    "duration_seconds": 1.588437,
+    "resource_file": "Dianyun.ogg",
+    "taunt_group": "group_hero_dianyun_taunt",
+    "original_taunt_mode": "iterate",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "hero_dianyun_taunt_1",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_dianyun_taunt_1.ogg",
+        "sha256": "c08760365c1d118720ddbf0dadbccd7256318d95c3dacee76966a5fd04a41a71",
+        "resource_file": "Dianyun.ogg",
+        "volume": 0.5,
+        "sample_rate": 32000,
+        "channels": 1,
+        "duration_seconds": 1.588437
+      },
+      {
+        "slot": 2,
+        "sound_key": "hero_dianyun_taunt_2",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_dianyun_taunt_2.ogg",
+        "sha256": "2aabb88aaaca945c1fb2d5249388c9b0a0f5774e2de7d42093599da5660c8fce",
+        "resource_file": "Dianyun_Taunt02.ogg",
+        "volume": 1.0,
+        "sample_rate": 32000,
+        "channels": 1,
+        "duration_seconds": 1.661281
+      },
+      {
+        "slot": 3,
+        "sound_key": "hero_dianyun_taunt_3",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_dianyun_taunt_3.ogg",
+        "sha256": "fc38ca681327c53819c9c93cd91dd0e02c1ea69a6fcbfb15fcd04fb3e0e60203",
+        "resource_file": "Dianyun_Taunt03.ogg",
+        "volume": 1.0,
+        "sample_rate": 32000,
+        "channels": 1,
+        "duration_seconds": 2.188969
+      },
+      {
+        "slot": 4,
+        "sound_key": "hero_dianyun_taunt_4",
+        "source": "KR4_PC/Sounds/Fx/VoiceOver/Heroes/kr4_hero_dianyun_taunt_4.ogg",
+        "sha256": "335a67a36a5ecb6f7d8dcd44b09d676ae38d253b9eb084fd14d52ab87c257934",
+        "resource_file": "Dianyun_Taunt04.ogg",
+        "volume": 1.0,
+        "sample_rate": 32000,
+        "channels": 1,
+        "duration_seconds": 1.434687
+      }
+    ]
   },
   {
     "hero": "Nyru",
@@ -244,6 +1055,56 @@
     "binding": "explicit_select_event",
     "sample_rate": 44100,
     "channels": 1,
-    "duration_seconds": 2.217075
+    "duration_seconds": 2.217075,
+    "resource_file": "Nyru.ogg",
+    "taunt_group": "HeroNyruTaunt",
+    "original_taunt_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "taunts": [
+      {
+        "slot": 1,
+        "sound_key": "HeroNyruTaunt",
+        "source": "_assets/kr5-desktop/sounds/files/kr_voice_nyru_taunt2_var1c.ogg",
+        "sha256": "7a5892d0d536d051d6982d825c3cf70e3ec3ecc5654afc3de41ea21442d26df0",
+        "resource_file": "Nyru.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.217075
+      },
+      {
+        "slot": 2,
+        "sound_key": "HeroNyruTaunt",
+        "source": "_assets/kr5-desktop/sounds/files/kr_voice_nyru_taunt3_var1a.ogg",
+        "sha256": "2865318141da20d5536a4a010f76dd0d9262782a0b20135956ee64b02cd6470f",
+        "resource_file": "Nyru_Taunt02.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.728503
+      },
+      {
+        "slot": 3,
+        "sound_key": "HeroNyruTaunt",
+        "source": "_assets/kr5-desktop/sounds/files/kr_voice_nyru_taunt4_var1a.ogg",
+        "sha256": "9821ef2b6c064d4f08a4669b1a021c5cad1c579fbf69946e44b0e890dddaa6bf",
+        "resource_file": "Nyru_Taunt03.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 1.950227
+      },
+      {
+        "slot": 4,
+        "sound_key": "HeroNyruTaunt",
+        "source": "_assets/kr5-desktop/sounds/files/kr_voice_nyru_taunt_var1c.ogg",
+        "sha256": "ccbcc3ed918c4090e05ac2f14b5f778df3b95f38c29ae3f341cf0352568efe0f",
+        "resource_file": "Nyru_Taunt04.ogg",
+        "volume": 0.7,
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_seconds": 2.846417
+      }
+    ]
   }
 ]

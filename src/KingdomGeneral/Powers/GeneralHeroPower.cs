@@ -60,6 +60,12 @@ public abstract class GeneralHeroPower : CustomPowerModel
     private bool IsActive => IsMutable && Owner.IsAlive && Owner.CombatState is not null && Owner.Powers.Contains(this);
     public const ValueProp PassiveDamage = ValueProp.Move | (ValueProp)(1 << 20);
 
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        if (IsActive) GeneralHeroAudio.Play(Hero);
+        return Task.CompletedTask;
+    }
+
     public override Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side, IReadOnlyList<Creature> participants, ICombatState state)
     {
         if (IsActive && side == CombatSide.Player && Owner.CombatState == state && participants.Contains(Owner))

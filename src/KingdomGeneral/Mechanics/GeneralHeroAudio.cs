@@ -1,26 +1,33 @@
 using System.Text.Json;
+using System.Runtime.CompilerServices;
 using BaseLib.Audio;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.TestSupport;
+using MegaCrit.Sts2.Core.Entities.Players;
 
 namespace KingdomGeneral.Mechanics;
 
 public static class GeneralHeroAudio
 {
-    // Asset caches only; sequence identity is supplied by the native CardPlay.
-    private static readonly Dictionary<GeneralHero, SelectionSound> Sounds = [];
-    private static readonly Dictionary<GeneralHero, float> Volumes = LoadVolumes();
+    private static readonly Dictionary<string, HeroSound> Sounds = [];
+    private static readonly Dictionary<GeneralHero, VoiceSet> Voices = LoadVoices();
+    // Cosmetic progress is weakly attached to the native per-player combat lifetime.
+    // No gameplay state, RNG, save fields or references back to the player are retained.
+    private static readonly ConditionalWeakTable<PlayerCombatState, VoiceProgress> Progress = new();
+    private sealed class VoiceProgress { public Dictionary<GeneralHero, int> Next { get; } = []; }
+    private sealed record Clip(string File, float Volume);
+    private sealed record VoiceSet(Clip Selection, Clip[] Taunts);
 
-    private sealed record SelectionSound(GeneralHero Hero) : ModSound("kingdomgeneral_hero_" + Hero)
+    private sealed record HeroSound(string File) : ModSound("kingdomgeneral_hero_" + File)
     {
         private AudioStreamOggVorbis? _stream;
         public override AudioStream? GetOrLoadStream()
         {
             if (_stream is not null) return _stream;
-            using var source = typeof(GeneralHeroAudio).Assembly.GetManifestResourceStream(ResourceName(Hero))
-                ?? throw new InvalidOperationException("Missing hero selection audio: " + Hero);
+            using var source = typeof(GeneralHeroAudio).Assembly.GetManifestResourceStream(ResourcePrefix + File)
+                ?? throw new InvalidOperationException("Missing hero audio: " + File);
             using var bytes = new MemoryStream();
             source.CopyTo(bytes);
             _stream = AudioStreamOggVorbis.LoadFromBuffer(bytes.ToArray());
@@ -29,18 +36,34 @@ public static class GeneralHeroAudio
         }
     }
 
-    public static string ResourceName(GeneralHero hero) =>
-        $"KingdomGeneral.Assets.HeroSelectionAudio.{GeneralHeroPortraits.PortraitSource(hero)}.ogg";
+    private const string ResourcePrefix = "KingdomGeneral.Assets.HeroSelectionAudio.";
+    private static VoiceSet Voice(GeneralHero hero) => Voices[GeneralHeroPortraits.PortraitSource(hero)];
+    public static string ResourceName(GeneralHero hero) => ResourcePrefix + Voice(hero).Selection.File;
+    public static int TauntCount(GeneralHero hero) => Voice(hero).Taunts.Length;
+    public static string TauntResourceName(GeneralHero hero, int index) => ResourcePrefix + Voice(hero).Taunts[index].File;
+    public static float Volume(GeneralHero hero, int index = -1) =>
+        (index < 0 ? Voice(hero).Selection : Voice(hero).Taunts[index]).Volume;
 
-    public static void Play(GeneralHero hero)
+    public static void PlayTaunt(Player player, GeneralHero hero)
+    {
+        if (player.PlayerCombatState is not { } combat || !player.Creature.IsAlive
+            || player.Creature.CombatState is null || CombatManager.Instance.IsEnding) return;
+        var next = Progress.GetOrCreateValue(combat).Next;
+        var index = next.GetValueOrDefault(hero);
+        next[hero] = (index + 1) % TauntCount(hero);
+        Play(hero, index);
+    }
+
+    // index=-1 is the acquisition line; selection never advances the taunt group.
+    public static void Play(GeneralHero hero, int index = -1)
     {
         if (TestMode.IsOn || NonInteractiveMode.IsActive || CombatManager.Instance.IsEnding) return;
         try
         {
-            var source = GeneralHeroPortraits.PortraitSource(hero);
-            if (!Sounds.TryGetValue(source, out var sound)) Sounds.Add(source, sound = new SelectionSound(source));
+            var clip = index < 0 ? Voice(hero).Selection : Voice(hero).Taunts[index];
+            if (!Sounds.TryGetValue(clip.File, out var sound)) Sounds.Add(clip.File, sound = new HeroSound(clip.File));
             // BaseLib owns the SFX bus, player lifetime, volume settings and cleanup.
-            ModAudio.PlaySound(sound, volumeMult: Volumes[source]);
+            ModAudio.PlaySound(sound, volumeMult: clip.Volume);
         }
         catch (Exception error)
         {
@@ -49,7 +72,7 @@ public static class GeneralHeroAudio
         }
     }
 
-    private static Dictionary<GeneralHero, float> LoadVolumes()
+    private static Dictionary<GeneralHero, VoiceSet> LoadVoices()
     {
         using var source = typeof(GeneralHeroAudio).Assembly.GetManifestResourceStream(
             "KingdomGeneral.Assets.HeroSelectionAudio.sources.json")
@@ -57,6 +80,9 @@ public static class GeneralHeroAudio
         using var document = JsonDocument.Parse(source);
         return document.RootElement.EnumerateArray().ToDictionary(
             entry => Enum.Parse<GeneralHero>(entry.GetProperty("hero").GetString()!),
-            entry => entry.GetProperty("volume").GetSingle());
+            entry => new VoiceSet(ReadClip(entry), entry.GetProperty("taunts").EnumerateArray().Select(ReadClip).ToArray()));
     }
+
+    private static Clip ReadClip(JsonElement entry) =>
+        new(entry.GetProperty("resource_file").GetString()!, entry.GetProperty("volume").GetSingle());
 }

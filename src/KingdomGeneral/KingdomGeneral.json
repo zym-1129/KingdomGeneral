@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（人体蜂房修复）",
+  "name": "王国保卫战：将军（英雄语音轮换）",
   "author": "KingdomGeneral Mod Project",
-  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。士兵攻击不触发人体蜂房塞牌，修复相关回合中断；保留士兵反伤修复、英雄头像与出牌语音。需BaseLib3.4.7。",
-  "version": "0.13.4",
+  "description": "新增将军、99种已接入效果的卡牌、专属对白、六件遗物、三种药水及两项事件。获得英雄时播放选中语音，同名英雄驻场重打依次播放原作语音组，本场保留轮换进度。需BaseLib3.4.7。",
+  "version": "0.13.5",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,
