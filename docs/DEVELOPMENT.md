@@ -1,14 +1,14 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码与最近游戏验收版本**v0.13.6**，实现提交`98e58ee`，验收记录见同名附注标签。用户已确认英雄语音正常；本轮仅维护验收文档与状态，不改代码、不重复构建或部署。
+更新日期：2026-10-10（Asia/Shanghai）。当前代码**v0.13.7**科技卡图待原生显示复测；最近验收**v0.13.6**（实现98e58ee）。新增19原作科技PNG，卡牌效果、费用和正文保持；本轮本地检查通过，未创建0.13.7验收标签。
 
-v0.13.6临时包已清理。确认游戏退出后按receipt核验两文件，执行Deploy-General.ps1 -Mode Remove及hero-voice-loader-fix-baseline.py cleanup；receipt=removed、mods/KingdomGeneral不存在，game-hero-voice-loader-fix-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts包保留；下轮另建独立基线。
+v0.13.7科技卡图已临时部署至指定mods/KingdomGeneral，仅DLL＋清单；receipt=installed-awaiting-user-test。独立technology-card-art-baseline.py before/after与game-technology-card-art-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，两部署文件与receipt一致。用户测试结束并退出后核验after→Deploy-General.ps1 -Mode Remove→cleanup；最近游戏验收仍v0.13.6，未创建0.13.7验收标签。
 
 ## 1. 接手时先读
 
 先读根目录[AGENTS.md](../AGENTS.md)、本文第1—11节及[将军角色设计总览](将军角色设计总览.md)，再按用户最新任务阅读代码。总览记录当前设计，本文保存开发方法与执行证据，AGENTS提供接手约定。第12节是历史工作记录，其中“本轮”“待实现”“最近版本”仅描述当时，不能覆盖前文现状。
 
-当前99种卡牌全部接入效果，无空效果占位牌；18张英雄牌使用17张原作头像，18种英雄Power同源，17组共67个出牌语音Ogg已内嵌。美术仍有占位，不能把“99牌已实现”写成“美术已全部完成”。
+当前99种卡牌全部接入效果，无空效果占位牌；18张英雄牌使用17张原作头像，18种英雄Power同源，17组共67个出牌语音Ogg已内嵌；另有19张科技卡图，共37张牌使用原作图片，62张待补。美术仍有占位，不能把“99牌已实现”写成“美术已全部完成”。
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
@@ -122,6 +122,7 @@ python scripts/generate_card_catalog.py --check
 python scripts/sync_dialogue_catalog.py --check
 ./scripts/Build-General.ps1
 python scripts/verify_character_assets.py
+python scripts/extract_technology_portraits.py --check
 dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnableWorkloadResolver=false -p:NuGetAudit=false -- artifacts/KingdomGeneral/KingdomGeneral.dll "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64" "D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib"
 ```
 
@@ -129,7 +130,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-0.13.6本轮Release和SmokeTests构建零警告零错误；99模型/198描述/99升级预览/8原版打击防御标签、1129语音、112人体蜂房/89反伤、233英雄、134头像、100多人、50先古，以及物品/事件/塔/持续状态等全部既有回归通过；55资源路径/两文件包、99牌/9兵种导出、卡牌与对白目录一致性通过。音频--check核对本机原文件67Ogg/69位置一致，无转码。无头进程nativeRenderingTested=false；随后用户反馈实际语音正常，本轮保存阶段只执行文档/数据一致性检查，不冒称重新运行上述测试。
+0.13.7本轮Release和SmokeTests构建零警告零错误；新增294项科技卡图（19PNG签名/尺寸/哈希、99牌正升级范围、实际CardModel.Portrait→BaseLib路由、布局注册）通过。19原作图逐一复现裁剪与来源哈希，英雄提取脚本--check保持通过。原生渲染待用户验证；0.13.6已有用户实际语音反馈。既有99模型/198描述/99升级预览/8原版打击防御标签、1129语音、112人体蜂房/89反伤、233英雄、134头像、100多人、50先古，以及物品/事件/塔/持续状态等全部既有回归通过；55资源路径/两文件包、99牌/9兵种导出、卡牌与对白目录一致性通过。67Ogg/69位置不变；无头进程nativeRenderingTested=false。
 
 人体蜂房以真实PersonalHivePower、士兵自然回合末及后续敌人行动验证；日志空引用来源为原生蜂房向dealer.Player添加状态牌时GeneralSoldier无Player，修复只取消士兵塞牌。荆棘以真实伤害管线验证自身格挡，不更改真实归属。具体用例/命令见第12节。
 
@@ -167,15 +168,26 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 真正待办
 
-- [ ] 按用户后续选择补齐81张非英雄卡图；继续将军、士兵、事件敌人、遗物/药水/事件与非英雄Power美术。素材独立主题/输出规格分开统计。
+- [x] 19科技相关牌接入原作图标并完成本地检查，待用户原生显示复测。
+- [ ] 按用户后续选择补齐62张卡图；继续将军、士兵、事件敌人、遗物/药水/事件与非英雄Power美术。素材独立主题/输出规格分开统计。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：等待用户指定新的美术、玩法或兼容目标；不重复安排已结束的0.13.6试听/临时包清理。完整读档、联机同步与逐英雄逐句验证仍保留为专项待办。
+下一步：用户查看0.13.7科技卡图普通/升级、图鉴/手牌显示，结束并退出后核验本轮receipt→Remove→technology-card-art-baseline.py cleanup→同步验收→保存附注版本。完整读档、联机同步与逐英雄逐句验证仍保留为专项待办。
 
 ## 12. 工作记录
+
+### 0.13.7原作科技卡图
+
+v0.13.7科技卡图已实现：19张科技相关牌使用本机原作科技图标，基础与升级同源；牌效、费用和描述不变。Release零警告零错误，294项科技卡图检查及既有回归通过，原生显示待用户复测。最近游戏验收仍v0.13.6，不创建v0.13.7验收标签。
+
+19张科技相关牌已接入19张原作科技图标：军团士兵、战地后勤、精良护甲、强化魔力、玄奥研究、双箭齐发、防御姿态、团队精神、侏儒技术、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、军粮、商人行会、建筑大师、加速施法、高效补货。来源为本机1/2/3/4/6代；现有牌名未发现五代科技的明确对应，不为凑齐代数强配图片。震骇效应取二代Shock and Awe（当地中文“震慑”），保留卡名。图标原像素裁出、透明背景、保持比例，基础/升级同源；PNG及含名称键、帧、区域和SHA256的来源清单位于[TechnologyPortraits](../src/KingdomGeneral/Assets/TechnologyPortraits)。一至三代按科技索引核对，六代按title_key→img核对；四代三图按食物/存钱罐/建筑图纸及原文效果人工匹配，未冒称恢复其UI绑定。只接入卡图，相关Power仍未换图。
+
+新增extract_technology_portraits.py及只读LuaJIT常量审计器，英雄提取器兼容LuaJIT v2并通过原17头像--check。KR1使用ix桌面首参，KR2/3使用科技icon索引，KR6使用map_data标题到帧的直接绑定；只读源游戏、不执行Lua、不修改源图集。PNG嵌入DLL、通过GeneralCard.CustomPortrait和实际BaseLib接口加载；独立NCard后处理只调整19科技图的KeepAspectCentered，节点复用恢复原值，不影响英雄/普通牌。正式JSON逐牌记录artwork与technology_art_source，导出CSV及总览原条目；修正震骇效应的来源而不改名称/效果。
+
+Build-General及SmokeTests零警告零错误，294科技、134英雄头像、1129音频及全部既有回归通过；55原资源路径/两文件包核验通过，nativeRenderingTested=false。独立technology-card-art-baseline.py before使用上一轮cleanup核对6本体/8其他Mod完整集合与SHA256；after核验6本体/8其他Mod完整集合与SHA256一致，receipt=installed-awaiting-user-test，两部署文件哈希一致。部署状态见页首，不复用已结束before。用户反馈前仅保存实现，不创建验收标签。
 
 ### 0.13.6英雄语音无声修复
 

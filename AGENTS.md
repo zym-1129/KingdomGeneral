@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码与最近游戏验收版本：**v0.13.6**，实现提交`98e58ee`，验收记录见同名附注标签。本轮英雄语音修复与轮换获用户反馈通过；临时包已清理，receipt=removed，6本体/8其他Mod SHA256及完整集合与原before一致。此次只同步文档和验收状态，不改逻辑、不部署。
+更新日期：2026-10-10（Asia/Shanghai）。当前代码**v0.13.7**科技卡图待用户显示复测，最近游戏验收**v0.13.6**（实现98e58ee）。新增19张原作科技卡图，通过294项资源/实际BaseLib路由检查及既有回归；本轮不改牌效、不提前创建验收标签。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -20,7 +20,7 @@
 - 已核对环境：游戏`D:/steam/steamapps/common/Slay the Spire 2`，v0.111.0/public-beta/Build24724944；BaseLib3.4.7位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`。这是已有核查结果，每次环境变化后重新核对实际程序集。
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
 - 优先原版生命周期、命令、选择、随机流与存档机制；补丁只填实际缺口。战斗状态按玩家和战斗隔离，不用静态可变字段保存塔、士兵或冷却。
-- 当前包仅DLL＋清单，has_pck=false；英雄PNG/Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
+- 当前包仅DLL＋清单，has_pck=false；英雄/科技PNG与英雄Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
 
 ## 必须保持的机制规则
 
@@ -31,6 +31,8 @@
 - 杰拉尔德1费8/10格挡，盾反按被将军格挡抵消的敌方攻击伤害；先古版1→0费12/15格挡、双倍反射，攻击牌使存活士兵各获1格挡/1力量。先古版与普通版为不同具名英雄、共用头像。
 - 18张英雄牌与18种英雄Power共用17张原作头像，基础/升级同源，先古杰拉尔德复用Gerald；阿斯拉03、电云14、尼鲁第二图集03。小图/闪光及悬停大图均沿用已实现路由。
 - 英雄语音17组、67个Ogg/69轮换位置。实际获得Power由AfterApplied播放Select；同名驻场英雄牌仅IsFirstInSeries播放下一句，顺序循环。进度弱附着于原生PlayerCombatState，仅展示用途，不保存玩法资源/随机流；按玩家和具名英雄隔离，本场切换/回合不重置、新战斗重置，普通/先古杰拉尔德共用文件但分别计数。四代三名用taunt首句代Select，天十原随机5位置按原表顺序循环且保留重复。BaseLib SFX、原用途音量、非循环；来源/顺序/哈希在HeroSelectionAudio/sources.json。声音记录必须用独立AssetFile定位内嵌资源，不得复用继承的ModSound.File（含播放ID前缀）；新增测试覆盖真实构造/资源读取到解码入口，v0.13.6已获用户实际语音反馈通过，不代表逐句/全部联机专项覆盖。
+
+- 19张科技相关卡图使用原作科技图标，清单Assets/TechnologyPortraits/sources.json，脚本extract_technology_portraits.py --check复现。一/二/三/六代绑定核对，四代军粮7/商人行会11/建筑大师13为原图与效果人工匹配；不可冒称UI绑定。震骇效应对应二代Shock and Awe（本地“震慑”），卡名保留。GeneralTechnologyPortraits按DesignId路由、等比居中并恢复复用节点布局，不替换相关Power图标。
 
 ### 防御塔与增伤
 
@@ -83,6 +85,6 @@
 ## 部署与下一步
 
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
-- v0.13.6临时包已清理。确认游戏退出后按receipt核验两文件，执行Deploy-General.ps1 -Mode Remove及hero-voice-loader-fix-baseline.py cleanup；receipt=removed、mods/KingdomGeneral不存在，game-hero-voice-loader-fix-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts包保留；下轮另建独立基线。
-- v0.13.6试听、清理与保存已完成，下一实现目标等待用户指定。当前明确缺口：81张非英雄卡图、将军角色素材、8士兵/3事件敌人素材、6遗物/3药水/2事件静态图、非英雄Power图标。按总览美术原章节持续维护，不重复计升级图或规格。
+- v0.13.7科技卡图已临时部署至指定mods/KingdomGeneral，仅DLL＋清单；receipt=installed-awaiting-user-test。独立technology-card-art-baseline.py before/after与game-technology-card-art-before/after.json确认6本体/8其他Mod SHA256及完整集合一致，两部署文件与receipt一致。用户测试结束并退出后核验after→Deploy-General.ps1 -Mode Remove→cleanup；最近游戏验收仍v0.13.6，未创建0.13.7验收标签。
+- v0.13.6试听、清理与保存已完成；v0.13.7科技卡图待用户显示复测。当前明确缺口：62张卡图、将军角色素材、8士兵/3事件敌人素材、6遗物/3药水/2事件静态图、非英雄Power图标。按总览美术原章节持续维护，不重复计升级图或规格。
 - 需继续验证：英雄卡图的专项原生显示、语音逐英雄逐句与联机组合、完整战斗读档、断线重连和长期数值平衡。本轮用户确认语音修复正常，不扩大为这些专项全部通过。

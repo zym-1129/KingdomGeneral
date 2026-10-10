@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.6 loaded: hero audio asset names separated from playback IDs; acquisition and per-combat taunt rotation; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.13.7 loaded: 19 original technology card portraits; hero artwork and voice rotation retained; BaseLib required.");
     }
 }

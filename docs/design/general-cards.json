@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.6英雄语音无声修复与轮换已获用户“没有问题，保存版本，更新文档”反馈。游戏已退出，按receipt核验并删除临时DLL、清单和空目录；receipt=removed、部署目录不存在，game-hero-voice-loader-fix-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。实现提交98e58ee，验收记录保存为附注标签v0.13.6。保留1129语音项及既有本地回归证据，本次仅同步文档和验收状态，不改牌效、不重复构建、不重新部署；不扩大为逐英雄逐句、全部联机或完整读档验收。",
+  "status": "v0.13.7科技卡图已实现：19张科技相关牌使用本机原作科技图标，基础与升级同源；牌效、费用和描述不变。Release零警告零错误，294项科技卡图检查及既有回归通过，原生显示待用户复测。最近游戏验收仍v0.13.6，不创建v0.13.7验收标签。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -222,7 +222,16 @@
       "card_text": "造成1点伤害两次。\n额外触发1次箭塔效果。",
       "upgraded_card_text": "造成1点伤害两次。\n额外触发2次箭塔效果。",
       "design_rules": "此单体攻击牌正常触发箭塔1次，牌内额外触发基础1/升级2次，合计2/3次；两段直接攻击不各自追加正常触发。需有已建箭塔，按当前等级/分支执行，未建时不建设或临时生成塔。 “触发N次塔效果”逐次执行已建塔当前等级/分支的基础行动及其附带效果；游侠每次4伤害和1中毒，魔法师每次8穿透、减1敏捷和1回合诅咒。每次实际行动推进火枪手/奥术弓手/死灵墓等行动计数，达到阈值正常触发附加效果；炙热宝石同目标射线连续增长照常生效。不是每次直接重复全套周期效果，不推进游侠每2回合等时间计数，不消耗或刷新法师每回合第2技能的自然触发。目标逐次从当前存活可命中敌人中选择；无塔或无目标不临时生成塔或虚增行动计数。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ARROW_VOLLEY.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 2,
+        "upgrade": "archer_twin_shot",
+        "name_key": "UPGRADE_ARCHER_SV_TWIN_SHOT_NAME",
+        "frame": "Upgrades_Icons_0005",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_SHIELD_BASH",
@@ -587,7 +596,16 @@
       "card_text": "获得6点格挡。\n每有一名士兵，获得1点能量。",
       "upgraded_card_text": "获得9点格挡。\n每有一名士兵，获得1点能量。",
       "design_rules": "仅统计所属玩家在能量效果结算时存活的GeneralSoldier实体，最多3名；不计英雄Power、其他玩家或敌方单位。无士兵获得0能量，格挡照常；不牺牲或治疗士兵。正常支付1费后，0/1/2/3名士兵的净能量变化为-1/0/+1/+2；升级只增加格挡。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FIELD_SUPPLIES.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 4,
+        "upgrade": "war_rations",
+        "name_key": "KR4_UPGRADE_TACTICIAN_WAR_RATIONS_TITLE",
+        "frame": "upgrade_button_0007.png",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_HOLD_THE_LINE",
@@ -609,7 +627,16 @@
       "card_text": "获得3点格挡。\n每有一名士兵，额外获得1点格挡。",
       "upgraded_card_text": "获得3点格挡。\n每有一名士兵，额外获得1点格挡。",
       "design_rules": "仅统计本人存活士兵，当前最多3名；基础总格挡3至6，升级只降費。移除已有兵营条件。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_HOLD_THE_LINE.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 2,
+        "upgrade": "barrack_defensive_techniques",
+        "name_key": "UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME",
+        "frame": "Upgrades_Icons_0006",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_REINFORCEMENTS",
@@ -657,7 +684,16 @@
       "card_text": "令你的所有士兵攻击该敌人一次。\n如果你有驻场英雄，抽1张牌。",
       "upgraded_card_text": "令你的所有士兵攻击该敌人一次。\n如果你有驻场英雄，抽2张牌。",
       "design_rules": "基础与升级均1费，所有本人存活士兵攻击所选敌人一次；有驻场英雄时基础抽1张、升级抽2张牌。无驻场英雄不抽牌；额外攻击不重置自然行动，目标死亡后剩余士兵不改选随机敌人。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_RALLY.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 2,
+        "upgrade": "barrack_esprit_des_corps",
+        "name_key": "UPGRADE_BARRACK_SV_ESPRIT_DE_CORPS_NAME",
+        "frame": "Upgrades_Icons_0008",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_ERIDAN",
@@ -995,7 +1031,16 @@
       "reference_slot": "Tempest",
       "card_text": "获得10点格挡。\n下回合开始时，获得6点格挡。",
       "upgraded_card_text": "获得14点格挡。\n下回合开始时，获得8点格挡。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SUPPLY_LINE.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 1,
+        "upgrade": "reinforcement_level_4",
+        "name_key": "UPGRADE_REINFORCEMENTLEVEL4_NAME",
+        "frame": "Upgrades_Icons_0001",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_TACTICAL_RETREAT",
@@ -1038,7 +1083,16 @@
       "card_text": "选择一张冷却中的法术，冷却减少1回合，最低为1回合。\n抽2张牌。",
       "upgraded_card_text": "选择一张冷却中的法术，冷却减少2回合，最低为1回合。\n抽2张牌。",
       "design_rules": "选择所属玩家真实冷却区副本，不复制牌；没有可选法术时抽牌仍结算。减少后最低1，不能立刻取回牌。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FOCUSED_MEDITATION.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 6,
+        "upgrade": "power_rain_of_fire_l2a",
+        "name_key": "POWER_RAIN_OF_FIRE_L2A_NAME",
+        "frame": "power_upgrade_icons_rain_of_fire_1",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_QUICK_CAST",
@@ -1060,7 +1114,16 @@
       "card_text": "每有一种已建防御塔，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
       "upgraded_card_text": "每有一种已建防御塔，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。\n抽1张牌。",
       "design_rules": "仅统计本人已建箭塔/兵营/法师塔/炮塔的不同塔系，数量0至4，回能与对应抽牌均为min(2,塔系数)。升级独立额外抽1张牌，无塔也抽1张，最多仍只回复2能量、合计抽3张；基础/升级均0费，无消耗。IV分支或解锁Power不另计种类；未建塔不计。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_QUICK_CAST.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 4,
+        "upgrade": "merchant",
+        "name_key": "KR4_UPGRADE_TACTICIAN_MERCHANT_TITLE",
+        "frame": "upgrade_button_0011.png",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_RUNE_SHIELD",
@@ -1340,7 +1403,16 @@
       "reference_slot": "Capacitor",
       "card_text": "每回合第一张防御塔牌的费用减少1，最低为0。",
       "upgraded_card_text": "每回合第一张防御塔牌的费用减少1，最低为0。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ENGINEER_DRILLS.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 1,
+        "upgrade": "engineer_field_logistics",
+        "name_key": "UPGRADE_ENGINEERSUPFIELDLOGISTICS_NAME",
+        "frame": "Upgrades_Icons_0025",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_QUIVER_SUPPLIES",
@@ -1361,7 +1433,16 @@
       "reference_slot": "Iteration",
       "card_text": "箭塔对没有格挡的敌人造成的伤害增加3点。",
       "upgraded_card_text": "箭塔对没有格挡的敌人造成的伤害增加3点。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_QUIVER_SUPPLIES.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 3,
+        "upgrade": "archer_el_obsidian_heads",
+        "name_key": "UPGRADE_ARCHER_EL_OBSIDIAN_HEADS_NAME",
+        "frame": "Upgrades_Icons_0003",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_SHIELDWALL_DRILLS",
@@ -1383,7 +1464,16 @@
       "card_text": "此后召集的士兵最大生命值增加2。\n在你的回合开始时，你的所有士兵获得2点格挡。",
       "upgraded_card_text": "此后召集的士兵最大生命值增加2。\n在你的回合开始时，你的所有士兵获得2点格挡。",
       "design_rules": "保留1/0费；生命强化只作用后续召集的本人新兵，已有士兵不增加最大生命；新兵以增加后的满生命入场。每个本人回合开始对所有存活士兵给予2格挡，包含能力前已有士兵。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SHIELDWALL_DRILLS.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 1,
+        "upgrade": "barrack_better_armor",
+        "name_key": "UPGRADE_BARRACKSUPBETTERARMOR_NAME",
+        "frame": "Upgrades_Icons_0009",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_RUNE_RESONANCE",
@@ -1405,7 +1495,16 @@
       "card_text": "法师塔行动造成的伤害增加6点。",
       "upgraded_card_text": "法师塔行动造成的伤害增加6点。",
       "design_rules": "保留1/0费；覆盖法师塔I—III及所有IV分支的所有伤害行动，包括牌内命令的额外行动。不只增强基础第2技能触发。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_RUNE_RESONANCE.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 1,
+        "upgrade": "mage_empowered_magic",
+        "name_key": "UPGRADE_MAGESUPEMPOWEREDMAGIC_NAME",
+        "frame": "Upgrades_Icons_0021",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_ARTILLERY_SPOTTER",
@@ -1421,12 +1520,21 @@
       "base_effect": "每个自己回合炮塔首次行动后，对所有敌人施加1虚弱。",
       "upgraded_effect": "费用降至0；炮塔首次行动后仍对所有敌人施加1虚弱。",
       "design_role": "炮击控制近似为虚弱",
-      "origin": "王国保卫战1：震骇效应；原作要点：炮击有机会击晕敌人。本地名称键：UPGRADE_ENGINEERSSVUPSHOCKANDAWE_NAME；尖塔效果为回合制改编。",
+      "origin": "王国保卫战2：震骇效应（Shock and Awe；二代本地名“震慑”）；原作要点：炮塔攻击有概率使敌人晕眩。本地名称键：UPGRADE_ENGINEER_SV_SHOCK_AND_AWE_NAME；尖塔效果为回合制改编。",
       "status": "0.8.0按正式基础/升级效果实装，本地执行与描述检查通过；游戏复测及组合平衡未验收。",
       "reference_slot": "BulkUp",
       "card_text": "每回合炮塔首次行动后，给予所有敌人1层虚弱。",
       "upgraded_card_text": "每回合炮塔首次行动后，给予所有敌人1层虚弱。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ARTILLERY_SPOTTER.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 2,
+        "upgrade": "engineer_shock_and_awe",
+        "name_key": "UPGRADE_ENGINEER_SV_SHOCK_AND_AWE_NAME",
+        "frame": "Upgrades_Icons_0020",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_LEGION_DISCIPLINE",
@@ -1447,7 +1555,16 @@
       "reference_slot": "Hailstorm",
       "card_text": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视格挡。每次攻击仅触发一次。",
       "upgraded_card_text": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视格挡。每次攻击仅触发一次。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_LEGION_DISCIPLINE.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 3,
+        "upgrade": "barrack_el_moon_forged_blades",
+        "name_key": "UPGRADE_BARRACK_EL_MOON_FORGED_BLADES_NAME",
+        "frame": "Upgrades_Icons_0009",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_THUNDER_STRIKE",
@@ -1781,7 +1898,16 @@
       "card_text": "将所有冷却中的法术加入手牌。\n它们本回合的费用减少1，最低为0。",
       "upgraded_card_text": "将所有冷却中的法术加入手牌。\n它们本回合的费用减少2，最低为0。",
       "design_rules": "从本人冷却区取回真实法术副本并移除各自旧冷却记录，不复制或改永久牌组。只对本次取回的法术给予本回合减费1/2，最低0；其他手牌或之后自行回来的法术不享受。再施放时正常启动原本冷却，回合结束只移除此临时减费，保留原有本场战斗长期修饰；满手按原生牌堆行为实现前核对。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_TIME_DISPATCH.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 2,
+        "upgrade": "engineer_gnomish_tinkering",
+        "name_key": "UPGRADE_ENGINEER_SV_GNOMISH_TINKERING_NAME",
+        "frame": "Upgrades_Icons_0019",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_REBUILD_LINE",
@@ -1829,7 +1955,16 @@
       "card_text": "选择一张手牌中的法术牌，使其在本场战斗的费用变为0。",
       "upgraded_card_text": "选择一张手牌中的法术牌，使其在本场战斗的费用变为0。",
       "design_rules": "保留1/0费和消耗。选中本人当前手牌的真实法术副本，将其本场战斗费用设为0，不仅减1；进入冷却、再回抽牌堆仍保留。不得更改永久牌组、缩短冷却或复制牌。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ROYAL_RESERVES.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 1,
+        "upgrade": "mage_hermetic_study",
+        "name_key": "UPGRADE_MAGESUPHERMETICSTUDY_NAME",
+        "frame": "Upgrades_Icons_0020",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_MUSKETEER_GARRISON",
@@ -1900,7 +2035,16 @@
       "card_text": "箭塔行动后，给予本次行动的存活目标3层流血。",
       "upgraded_card_text": "箭塔行动后，给予本次行动的存活目标3层流血。",
       "design_rules": "保留2/1费能力，移除每回合首次限制，每次箭塔行动均触发，包括I—III/IV及牌内额外行动。对该次行动实际作用的存活目标加3流血，同一行动同一目标最多一次；多段不重复算行动，范围行动对其实际目标分别结算；无效/死亡目标不重定向。流血层数不受伤害倍率增加，失血结算可受知识之卷倍率。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_BATTLEFIELD_ACADEMY.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 3,
+        "upgrade": "archer_el_bloodletting_shoot",
+        "name_key": "UPGRADE_ARCHER_EL_BLOODLETTING_SHOOT_NAME",
+        "frame": "Upgrades_Icons_0005",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_KINGDOM_BANNER",
@@ -1922,7 +2066,16 @@
       "card_text": "在你的回合开始时，每名士兵使你获得3点格挡。",
       "upgraded_card_text": "在你的回合开始时，每名士兵使你获得4点格挡。",
       "design_rules": "本人存活士兵数量0至3，每回合开始给将军3N/4N格挡，不给士兵自身格挡；与精良护甲不同。基础/升级均1费，满三名9/12基础格挡。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_KINGDOM_BANNER.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 3,
+        "upgrade": "barrack_el_enchanted_armor",
+        "name_key": "UPGRADE_BARRACK_EL_ENCHANTED_ARMOR_NAME",
+        "frame": "Upgrades_Icons_0008",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_SPELL_COORDINATION",
@@ -1944,7 +2097,16 @@
       "card_text": "每次施放法术后，使其在本场战斗的费用减少1，最低为0。",
       "upgraded_card_text": "每次施放法术后，使其在本场战斗的费用减少1，最低为0。",
       "design_rules": "保留2/1费能力，移除旧每回合首次限制、选其他冷却牌和抽牌。每次成功施放法术后，减少刚使用的真实副本本场战斗费用1，最低0；随冷却/抽牌堆流转保留，不影响同名其他副本，不改变永久牌组。减费在本次支付之后，不退回本次已经支付的能量；本场战斗时限沿用现有费用修饰约定。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SPELL_COORDINATION.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 6,
+        "upgrade": "power_soaring_shop_l2b",
+        "name_key": "POWER_SOARING_SHOP_L2B_NAME",
+        "frame": "power_upgrade_icons_soaring_shop_4",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_UNITED_FRONT",
@@ -2102,7 +2264,16 @@
       "card_text": "所有玩家各选择建造1座I级防御塔。\n所有玩家的防御塔行动造成的伤害增加2点。",
       "upgraded_card_text": "所有玩家各选择建造1座I级防御塔。\n所有玩家的防御塔行动造成的伤害增加3点。",
       "runtime_implemented": true,
-      "design_rules": "所有存活玩家（包含施法者）分别从本人四种塔系的空塔位中选择1座，建成I级；已有塔不升级、不降级、不替换。无空位时跳过建造，仍获得持续塔增伤。 队友即使不是将军也能拥有四系塔位，并按相同规则获得和使用该塔；不能由施法者代选全部队友的塔。 兵营建成I级立即为该玩家召集1民兵，人数与强化按受援者本人计算；建造计入该玩家真实建设触发，施法者不因别人建塔重复触发自己的遗物。 建造是每次打出时的一次性即时效果；塔增伤为本场战斗持续Power，在每名受益玩家血条下显示建筑大师及实际累计+N伤害，独立于本回合皇家号令Power；同名Power叠加实际伤害增加量。 塔增伤覆盖箭塔/炮塔/法师塔I—IV的全部行动和分支附伤，不加兵营士兵伤害、状态层数或持续失血。炮塔只提高自身对群体攻击牌的额外贡献。 不授予力量，不解锁IV上限或分支；建设塔I级和持续增伤不因升级提高建造等级或数量。"
+      "design_rules": "所有存活玩家（包含施法者）分别从本人四种塔系的空塔位中选择1座，建成I级；已有塔不升级、不降级、不替换。无空位时跳过建造，仍获得持续塔增伤。 队友即使不是将军也能拥有四系塔位，并按相同规则获得和使用该塔；不能由施法者代选全部队友的塔。 兵营建成I级立即为该玩家召集1民兵，人数与强化按受援者本人计算；建造计入该玩家真实建设触发，施法者不因别人建塔重复触发自己的遗物。 建造是每次打出时的一次性即时效果；塔增伤为本场战斗持续Power，在每名受益玩家血条下显示建筑大师及实际累计+N伤害，独立于本回合皇家号令Power；同名Power叠加实际伤害增加量。 塔增伤覆盖箭塔/炮塔/法师塔I—IV的全部行动和分支附伤，不加兵营士兵伤害、状态层数或持续失血。炮塔只提高自身对群体攻击牌的额外贡献。 不授予力量，不解锁IV上限或分支；建设塔I级和持续增伤不因升级提高建造等级或数量。",
+      "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ALLIANCE_OATH.png",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "technology_art_source": {
+        "game": 4,
+        "upgrade": "supreme_architects",
+        "name_key": "KR4_UPGRADE_TACTICIAN_SUPREME_ARCHITECTS_TITLE",
+        "frame": "upgrade_button_0013.png",
+        "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_KINGDOM_ATLAS",

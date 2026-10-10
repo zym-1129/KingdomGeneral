@@ -1,0 +1,553 @@
+[
+  {
+    "card_id": "GENERAL_SUPPLY_LINE",
+    "name": "军团士兵",
+    "original_name": "军团士兵",
+    "game": 1,
+    "upgrade": "reinforcement_level_4",
+    "name_key": "UPGRADE_REINFORCEMENTLEVEL4_NAME",
+    "frame": "Upgrades_Icons_0001",
+    "file": "GENERAL_SUPPLY_LINE.png",
+    "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+    "region": [
+      496,
+      1374,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+    "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+    "sha256": "a3fc4a266a858751d046cf4633c7ed24665e17215e5380c8bfd565952098c524",
+    "identity_check": "Original upgrades.lua desktop ix first argument=1; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+    "binding": "kr1/upgrades.lua",
+    "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+  },
+  {
+    "card_id": "GENERAL_ENGINEER_DRILLS",
+    "name": "战地后勤",
+    "original_name": "战地后勤",
+    "game": 1,
+    "upgrade": "engineer_field_logistics",
+    "name_key": "UPGRADE_ENGINEERSUPFIELDLOGISTICS_NAME",
+    "frame": "Upgrades_Icons_0025",
+    "file": "GENERAL_ENGINEER_DRILLS.png",
+    "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+    "region": [
+      1237,
+      534,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+    "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+    "sha256": "4f21590f7bc9449b270a0a7a4159ac205b3722b3b688054e115105e03aebaf2b",
+    "identity_check": "Original upgrades.lua desktop ix first argument=25; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+    "binding": "kr1/upgrades.lua",
+    "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+  },
+  {
+    "card_id": "GENERAL_SHIELDWALL_DRILLS",
+    "name": "精良护甲",
+    "original_name": "精良护甲",
+    "game": 1,
+    "upgrade": "barrack_better_armor",
+    "name_key": "UPGRADE_BARRACKSUPBETTERARMOR_NAME",
+    "frame": "Upgrades_Icons_0009",
+    "file": "GENERAL_SHIELDWALL_DRILLS.png",
+    "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+    "region": [
+      496,
+      1822,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+    "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+    "sha256": "c8b7cc5eb4f110a2f85ddf42677afd52128f90ff8a98a8714d02657efdc6c5e9",
+    "identity_check": "Original upgrades.lua desktop ix first argument=9; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+    "binding": "kr1/upgrades.lua",
+    "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+  },
+  {
+    "card_id": "GENERAL_RUNE_RESONANCE",
+    "name": "强化魔力",
+    "original_name": "强化魔力",
+    "game": 1,
+    "upgrade": "mage_empowered_magic",
+    "name_key": "UPGRADE_MAGESUPEMPOWEREDMAGIC_NAME",
+    "frame": "Upgrades_Icons_0021",
+    "file": "GENERAL_RUNE_RESONANCE.png",
+    "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+    "region": [
+      1009,
+      534,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+    "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+    "sha256": "e442546c8713a8c79b54851d7aaecc3ccf4ed8a0689bc1a165ea2d41b47145ef",
+    "identity_check": "Original upgrades.lua desktop ix first argument=21; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+    "binding": "kr1/upgrades.lua",
+    "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+  },
+  {
+    "card_id": "GENERAL_ROYAL_RESERVES",
+    "name": "玄奥研究",
+    "original_name": "玄奥研究",
+    "game": 1,
+    "upgrade": "mage_hermetic_study",
+    "name_key": "UPGRADE_MAGESUPHERMETICSTUDY_NAME",
+    "frame": "Upgrades_Icons_0020",
+    "file": "GENERAL_ROYAL_RESERVES.png",
+    "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+    "region": [
+      952,
+      534,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+    "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+    "sha256": "31530bd29444df1518a0ebaea8384b029e5372f69e392066a75f5727b9aebf5f",
+    "identity_check": "Original upgrades.lua desktop ix first argument=20; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+    "binding": "kr1/upgrades.lua",
+    "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+  },
+  {
+    "card_id": "GENERAL_ARROW_VOLLEY",
+    "name": "双箭齐发",
+    "original_name": "双箭齐发",
+    "game": 2,
+    "upgrade": "archer_twin_shot",
+    "name_key": "UPGRADE_ARCHER_SV_TWIN_SHOT_NAME",
+    "frame": "Upgrades_Icons_0005",
+    "file": "GENERAL_ARROW_VOLLEY.png",
+    "metadata": "_assets/kr2-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      234,
+      6,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "1085b59062239ededed73dc3180e8151c0c086f871b85cd2d40b3325017dcb2e",
+    "atlasSha256": "513518a133e233a9d223180f02b2911adfcc5ed06389268681e157a023f9335e",
+    "sha256": "6ac6e3b82ec432cc3bd0afec54aae25c3c632855a49ba1a8ff5e9ca9a60696cb",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr2/upgrades.lua",
+    "bindingSha256": "55b15728907443c87246794356494aedd7d6a0cd987199ca06712b1acdb02535"
+  },
+  {
+    "card_id": "GENERAL_HOLD_THE_LINE",
+    "name": "防御姿态",
+    "original_name": "防御姿态",
+    "game": 2,
+    "upgrade": "barrack_defensive_techniques",
+    "name_key": "UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME",
+    "frame": "Upgrades_Icons_0006",
+    "file": "GENERAL_HOLD_THE_LINE.png",
+    "metadata": "_assets/kr2-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      291,
+      6,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "1085b59062239ededed73dc3180e8151c0c086f871b85cd2d40b3325017dcb2e",
+    "atlasSha256": "513518a133e233a9d223180f02b2911adfcc5ed06389268681e157a023f9335e",
+    "sha256": "e1d97ccfef86db5e1640019c1fdc381de0bcbbd435afa08dcaa2ad8122a3680a",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr2/upgrades.lua",
+    "bindingSha256": "55b15728907443c87246794356494aedd7d6a0cd987199ca06712b1acdb02535"
+  },
+  {
+    "card_id": "GENERAL_RALLY",
+    "name": "团队精神",
+    "original_name": "团队精神",
+    "game": 2,
+    "upgrade": "barrack_esprit_des_corps",
+    "name_key": "UPGRADE_BARRACK_SV_ESPRIT_DE_CORPS_NAME",
+    "frame": "Upgrades_Icons_0008",
+    "file": "GENERAL_RALLY.png",
+    "metadata": "_assets/kr2-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      405,
+      6,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "1085b59062239ededed73dc3180e8151c0c086f871b85cd2d40b3325017dcb2e",
+    "atlasSha256": "513518a133e233a9d223180f02b2911adfcc5ed06389268681e157a023f9335e",
+    "sha256": "a4db59242a10f6383f1c84c92d61f04dc6e1e90e8052b7745b4409264a050028",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr2/upgrades.lua",
+    "bindingSha256": "55b15728907443c87246794356494aedd7d6a0cd987199ca06712b1acdb02535"
+  },
+  {
+    "card_id": "GENERAL_TIME_DISPATCH",
+    "name": "侏儒技术",
+    "original_name": "侏儒技术",
+    "game": 2,
+    "upgrade": "engineer_gnomish_tinkering",
+    "name_key": "UPGRADE_ENGINEER_SV_GNOMISH_TINKERING_NAME",
+    "frame": "Upgrades_Icons_0019",
+    "file": "GENERAL_TIME_DISPATCH.png",
+    "metadata": "_assets/kr2-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      1032,
+      6,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "1085b59062239ededed73dc3180e8151c0c086f871b85cd2d40b3325017dcb2e",
+    "atlasSha256": "513518a133e233a9d223180f02b2911adfcc5ed06389268681e157a023f9335e",
+    "sha256": "b6b363fec80ac91d12dba42fc561a0c7a63092eed3bb13dcf7c3e9e27d69aff1",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr2/upgrades.lua",
+    "bindingSha256": "55b15728907443c87246794356494aedd7d6a0cd987199ca06712b1acdb02535"
+  },
+  {
+    "card_id": "GENERAL_ARTILLERY_SPOTTER",
+    "name": "震骇效应",
+    "original_name": "震慑",
+    "game": 2,
+    "upgrade": "engineer_shock_and_awe",
+    "name_key": "UPGRADE_ENGINEER_SV_SHOCK_AND_AWE_NAME",
+    "frame": "Upgrades_Icons_0020",
+    "file": "GENERAL_ARTILLERY_SPOTTER.png",
+    "metadata": "_assets/kr2-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr2-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      1089,
+      6,
+      51,
+      50
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      50
+    ],
+    "metadataSha256": "1085b59062239ededed73dc3180e8151c0c086f871b85cd2d40b3325017dcb2e",
+    "atlasSha256": "513518a133e233a9d223180f02b2911adfcc5ed06389268681e157a023f9335e",
+    "sha256": "a4af4074a1fe87cd864c8e4c7b1ba850e04543426e1729a2dd67902af28b9625",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr2/upgrades.lua",
+    "bindingSha256": "55b15728907443c87246794356494aedd7d6a0cd987199ca06712b1acdb02535"
+  },
+  {
+    "card_id": "GENERAL_QUIVER_SUPPLIES",
+    "name": "黑曜石箭头",
+    "original_name": "黑曜石箭头",
+    "game": 3,
+    "upgrade": "archer_el_obsidian_heads",
+    "name_key": "UPGRADE_ARCHER_EL_OBSIDIAN_HEADS_NAME",
+    "frame": "Upgrades_Icons_0003",
+    "file": "GENERAL_QUIVER_SUPPLIES.png",
+    "metadata": "_assets/kr3-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr3-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      1323,
+      124,
+      51,
+      51
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      51
+    ],
+    "metadataSha256": "91df8767449cbc784366e27de415772709497b1c7b2e2990e3db69da7abec063",
+    "atlasSha256": "96cdf7f33076ff043fd976058237b7a489494ce1b90ee97fd14e34c4b0af8f36",
+    "sha256": "8191bf9507252f691736cf738660080798f2c90f768eea5b699d6a898f5a57c5",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr3/upgrades.lua",
+    "bindingSha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71"
+  },
+  {
+    "card_id": "GENERAL_LEGION_DISCIPLINE",
+    "name": "月铸剑刃",
+    "original_name": "月铸剑刃",
+    "game": 3,
+    "upgrade": "barrack_el_moon_forged_blades",
+    "name_key": "UPGRADE_BARRACK_EL_MOON_FORGED_BLADES_NAME",
+    "frame": "Upgrades_Icons_0009",
+    "file": "GENERAL_LEGION_DISCIPLINE.png",
+    "metadata": "_assets/kr3-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr3-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      1665,
+      124,
+      51,
+      51
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      51
+    ],
+    "metadataSha256": "91df8767449cbc784366e27de415772709497b1c7b2e2990e3db69da7abec063",
+    "atlasSha256": "96cdf7f33076ff043fd976058237b7a489494ce1b90ee97fd14e34c4b0af8f36",
+    "sha256": "efa5daf4ceceb7b260127eb6664f73c459a8ae950908798d498534cfb1bb35db",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr3/upgrades.lua",
+    "bindingSha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71"
+  },
+  {
+    "card_id": "GENERAL_BATTLEFIELD_ACADEMY",
+    "name": "放血射击",
+    "original_name": "放血射击",
+    "game": 3,
+    "upgrade": "archer_el_bloodletting_shoot",
+    "name_key": "UPGRADE_ARCHER_EL_BLOODLETTING_SHOOT_NAME",
+    "frame": "Upgrades_Icons_0005",
+    "file": "GENERAL_BATTLEFIELD_ACADEMY.png",
+    "metadata": "_assets/kr3-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr3-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      1437,
+      124,
+      51,
+      51
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      51
+    ],
+    "metadataSha256": "91df8767449cbc784366e27de415772709497b1c7b2e2990e3db69da7abec063",
+    "atlasSha256": "96cdf7f33076ff043fd976058237b7a489494ce1b90ee97fd14e34c4b0af8f36",
+    "sha256": "d8abe8b4f6f6e05c70a6bdf35c7f23f017c7f938b513a77240a301c694913e9f",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr3/upgrades.lua",
+    "bindingSha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71"
+  },
+  {
+    "card_id": "GENERAL_KINGDOM_BANNER",
+    "name": "附魔护甲",
+    "original_name": "附魔护甲",
+    "game": 3,
+    "upgrade": "barrack_el_enchanted_armor",
+    "name_key": "UPGRADE_BARRACK_EL_ENCHANTED_ARMOR_NAME",
+    "frame": "Upgrades_Icons_0008",
+    "file": "GENERAL_KINGDOM_BANNER.png",
+    "metadata": "_assets/kr3-desktop/images/ipad/screen_map.lua",
+    "atlas": "_assets/kr3-desktop/images/ipad/screen_map-3.png",
+    "region": [
+      1608,
+      124,
+      51,
+      51
+    ],
+    "rotated": false,
+    "size": [
+      51,
+      51
+    ],
+    "metadataSha256": "91df8767449cbc784366e27de415772709497b1c7b2e2990e3db69da7abec063",
+    "atlasSha256": "96cdf7f33076ff043fd976058237b7a489494ce1b90ee97fd14e34c4b0af8f36",
+    "sha256": "5e8f5cb35bc2bb669a82bb59b3ba86763c023cb768135d5dcaebdce2fb90f35e",
+    "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+    "binding": "kr3/upgrades.lua",
+    "bindingSha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71"
+  },
+  {
+    "card_id": "GENERAL_FIELD_SUPPLIES",
+    "name": "军粮",
+    "original_name": "军粮",
+    "game": 4,
+    "upgrade": "war_rations",
+    "name_key": "KR4_UPGRADE_TACTICIAN_WAR_RATIONS_TITLE",
+    "frame": "upgrade_button_0007.png",
+    "file": "GENERAL_FIELD_SUPPLIES.png",
+    "metadata": "KR4/Sprites/HD/Map/kr4_map_upgrades.plist",
+    "atlas": "KR4/Sprites/HD/Map/kr4_map_upgrades.png",
+    "region": [
+      1,
+      1341,
+      140,
+      136
+    ],
+    "rotated": true,
+    "size": [
+      140,
+      136
+    ],
+    "metadataSha256": "ede4e22d301a0f5da41f5f6051eda6a4f19408a984eb43f7e0bfbf8129336ad2",
+    "atlasSha256": "5f78d32c1edc1bbcad1cfa90aad112a2e64b6879426461951f99c49c82f419af",
+    "sha256": "5ea5a09c24b54e6b1ec7d7501eae3e26f0f64726ac3935bf5107d18ae48a5568",
+    "identity_check": "Manual visual match: original food (7), savings (11), blueprints (13); original localized technology name/effect checked. Not a recovered UI binding.",
+    "binding": "KR4_PC/Localization/Localized_zh-cn",
+    "bindingSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953"
+  },
+  {
+    "card_id": "GENERAL_QUICK_CAST",
+    "name": "商人行会",
+    "original_name": "商人行会",
+    "game": 4,
+    "upgrade": "merchant",
+    "name_key": "KR4_UPGRADE_TACTICIAN_MERCHANT_TITLE",
+    "frame": "upgrade_button_0011.png",
+    "file": "GENERAL_QUICK_CAST.png",
+    "metadata": "KR4/Sprites/HD/Map/kr4_map_upgrades.plist",
+    "atlas": "KR4/Sprites/HD/Map/kr4_map_upgrades.png",
+    "region": [
+      285,
+      1515,
+      140,
+      136
+    ],
+    "rotated": false,
+    "size": [
+      140,
+      136
+    ],
+    "metadataSha256": "ede4e22d301a0f5da41f5f6051eda6a4f19408a984eb43f7e0bfbf8129336ad2",
+    "atlasSha256": "5f78d32c1edc1bbcad1cfa90aad112a2e64b6879426461951f99c49c82f419af",
+    "sha256": "0f6a2d595ceccba720e4e39b2e1626a4e6747ba1b06b19c3f9a0f2feb6099687",
+    "identity_check": "Manual visual match: original food (7), savings (11), blueprints (13); original localized technology name/effect checked. Not a recovered UI binding.",
+    "binding": "KR4_PC/Localization/Localized_zh-cn",
+    "bindingSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953"
+  },
+  {
+    "card_id": "GENERAL_ALLIANCE_OATH",
+    "name": "建筑大师",
+    "original_name": "建筑大师",
+    "game": 4,
+    "upgrade": "supreme_architects",
+    "name_key": "KR4_UPGRADE_TACTICIAN_SUPREME_ARCHITECTS_TITLE",
+    "frame": "upgrade_button_0013.png",
+    "file": "GENERAL_ALLIANCE_OATH.png",
+    "metadata": "KR4/Sprites/HD/Map/kr4_map_upgrades.plist",
+    "atlas": "KR4/Sprites/HD/Map/kr4_map_upgrades.png",
+    "region": [
+      1,
+      1629,
+      140,
+      136
+    ],
+    "rotated": true,
+    "size": [
+      140,
+      136
+    ],
+    "metadataSha256": "ede4e22d301a0f5da41f5f6051eda6a4f19408a984eb43f7e0bfbf8129336ad2",
+    "atlasSha256": "5f78d32c1edc1bbcad1cfa90aad112a2e64b6879426461951f99c49c82f419af",
+    "sha256": "cd7e46ed82b11c33389e953e7f56cb2827e94dd3d4d88be5c1ef9eee0e351a8a",
+    "identity_check": "Manual visual match: original food (7), savings (11), blueprints (13); original localized technology name/effect checked. Not a recovered UI binding.",
+    "binding": "KR4_PC/Localization/Localized_zh-cn",
+    "bindingSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953"
+  },
+  {
+    "card_id": "GENERAL_FOCUSED_MEDITATION",
+    "name": "加速施法",
+    "original_name": "加速施法",
+    "game": 6,
+    "upgrade": "power_rain_of_fire_l2a",
+    "name_key": "POWER_RAIN_OF_FIRE_L2A_NAME",
+    "frame": "power_upgrade_icons_rain_of_fire_1",
+    "file": "GENERAL_FOCUSED_MEDITATION.png",
+    "metadata": "_assets/kr6-desktop/images/ipad/room_tower.lua",
+    "atlas": "_assets/kr6-desktop/images/ipad/room_tower-1.png",
+    "region": [
+      1286,
+      3025,
+      118,
+      102
+    ],
+    "rotated": false,
+    "size": [
+      118,
+      102
+    ],
+    "metadataSha256": "b1091ca57f6251a85faab803fb04fc2ce27e5c389255fa6fdfd1cdf4002ef569",
+    "atlasSha256": "b9a8d097fc276014cc21c12738f379b2fe46ccc9acd68c9a908040443ebe0530",
+    "sha256": "81bcfd8e0981e84cb84dc155a5faf2f2909dcf3e8ec12e105b0e0e7bfe7847b2",
+    "identity_check": "Original map_data.lua binds localized technology title directly to image frame.",
+    "binding": "kr6-desktop/data/map_data.lua",
+    "bindingSha256": "658177c44208dce734087c10140e425d0cc26f8033f887beb34345a9fd58be3d"
+  },
+  {
+    "card_id": "GENERAL_SPELL_COORDINATION",
+    "name": "高效补货",
+    "original_name": "高效补货",
+    "game": 6,
+    "upgrade": "power_soaring_shop_l2b",
+    "name_key": "POWER_SOARING_SHOP_L2B_NAME",
+    "frame": "power_upgrade_icons_soaring_shop_4",
+    "file": "GENERAL_SPELL_COORDINATION.png",
+    "metadata": "_assets/kr6-desktop/images/ipad/room_tower.lua",
+    "atlas": "_assets/kr6-desktop/images/ipad/room_tower-1.png",
+    "region": [
+      1534,
+      1729,
+      118,
+      102
+    ],
+    "rotated": false,
+    "size": [
+      118,
+      102
+    ],
+    "metadataSha256": "b1091ca57f6251a85faab803fb04fc2ce27e5c389255fa6fdfd1cdf4002ef569",
+    "atlasSha256": "b9a8d097fc276014cc21c12738f379b2fe46ccc9acd68c9a908040443ebe0530",
+    "sha256": "e4076f4e5bbe14d287e942670515be4a3247ae18490f9f1c21f69bb22c4e18f1",
+    "identity_check": "Original map_data.lua binds localized technology title directly to image frame.",
+    "binding": "kr6-desktop/data/map_data.lua",
+    "bindingSha256": "658177c44208dce734087c10140e425d0cc26f8033f887beb34345a9fd58be3d"
+  }
+]

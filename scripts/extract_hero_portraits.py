@@ -52,7 +52,8 @@ class Reader:
         return [None, False, True][kind]
 
 def read_atlas(data):
-    r = Reader(data); assert r.take(3) == b'\x1bLJ' and r.take(1) == b'\x01'
+    r = Reader(data); assert r.take(3) == b'\x1bLJ'
+    version = r.take(1)[0]; assert version in (1, 2)
     flags = r.uleb()
     if not flags & 2: r.take(r.uleb())
     length = r.uleb(); end = r.pos + length
@@ -74,14 +75,16 @@ def read_atlas(data):
         constants.append(value)
     r.take(debug); assert r.pos == end and r.uleb() == 0 and r.pos == len(data)
     constants.reverse(); registers = {}; result = None
+    opcodes = (51, 50, 37, 58, 57, 72) if version == 1 else (53, 52, 39, 61, 60, 76)
+    duplicate, new, string, set_string, set_value, return_one = opcodes
     # Restrict interpretation to literal-table bytecode, not arbitrary Lua.
     for op, a, c, b in struct.iter_unpack('BBBB', code):
-        if op == 51: registers[a] = copy.deepcopy(constants[c + 256*b])  # TDUP
-        elif op == 50: registers[a] = {}  # TNEW
-        elif op == 37: registers[a] = constants[c + 256*b]  # KSTR
-        elif op == 58: registers[b][constants[c]] = registers[a]  # TSETS
-        elif op == 57: registers[b][registers[c]] = registers[a]  # TSETV
-        elif op == 72: result = registers[a]  # RET1
+        if op == duplicate: registers[a] = copy.deepcopy(constants[c + 256*b])  # TDUP
+        elif op == new: registers[a] = {}  # TNEW
+        elif op == string: registers[a] = constants[c + 256*b]  # KSTR
+        elif op == set_string: registers[b][constants[c]] = registers[a]  # TSETS
+        elif op == set_value: registers[b][registers[c]] = registers[a]  # TSETV
+        elif op == return_one: result = registers[a]  # RET1
         else: raise ValueError(f'Unsupported atlas instruction {op}')
     assert isinstance(result, dict)
     return result
