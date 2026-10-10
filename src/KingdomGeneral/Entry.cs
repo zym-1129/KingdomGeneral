@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.8 loaded: Denas grants native soldier Strength; original technology portraits and hero voice rotation retained; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.13.9 loaded: original IV tower skill artwork for 18 cards; hero and technology artwork retained; BaseLib required.");
     }
 }

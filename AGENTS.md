@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码与最近游戏验收版本**v0.13.8**，实现提交`15d4416`，验收记录见同名附注标签。用户已确认迪纳斯力量修正无问题；本轮临时包已清理，receipt=removed，6本体/8其他Mod SHA256及完整集合与原before一致。此次维护三份文档正文，并将文档同步提升为强制完成条件；不改逻辑、不部署、不新增游戏版本。
+更新日期：2026-10-10（Asia/Shanghai）。当前实现**v0.13.9（四级塔技能卡图，待游戏复测）**；最近游戏验收仍为**v0.13.8**，其实现提交`15d4416`、验收记录见同名附注标签。本轮为18张技能来源卡牌接入原作图标，不改牌效；Release及本地回归通过，临时两文件包已部署，receipt=installed-awaiting-user-test。6本体/8其他Mod SHA256及完整集合与本轮原before一致，用户复测退出后须清理。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -31,7 +31,7 @@
 - 已核对环境：游戏`D:/steam/steamapps/common/Slay the Spire 2`，v0.111.0/public-beta/Build24724944；BaseLib3.4.7位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`。这是已有核查结果，每次环境变化后重新核对实际程序集。
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
 - 优先原版生命周期、命令、选择、随机流与存档机制；补丁只填实际缺口。战斗状态按玩家和战斗隔离，不用静态可变字段保存塔、士兵或冷却。
-- 当前包仅DLL＋清单，has_pck=false；英雄/科技PNG与英雄Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
+- 当前包仅DLL＋清单，has_pck=false；英雄/科技/四级塔技能PNG与英雄Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
 
 ## 必须保持的机制规则
 
@@ -45,6 +45,8 @@
 - 英雄语音17组、67个Ogg/69轮换位置。实际获得Power由AfterApplied播放Select；同名驻场英雄牌仅IsFirstInSeries播放下一句，顺序循环。进度弱附着于原生PlayerCombatState，仅展示用途，不保存玩法资源/随机流；按玩家和具名英雄隔离，本场切换/回合不重置、新战斗重置，普通/先古杰拉尔德共用文件但分别计数。四代三名用taunt首句代Select，天十原随机5位置按原表顺序循环且保留重复。BaseLib SFX、原用途音量、非循环；来源/顺序/哈希在HeroSelectionAudio/sources.json。声音记录必须用独立AssetFile定位内嵌资源，不得复用继承的ModSound.File（含播放ID前缀）；新增测试覆盖真实构造/资源读取到解码入口，v0.13.6已获用户实际语音反馈通过，不代表逐句/全部联机专项覆盖。
 
 - 19张科技相关卡图使用原作科技图标，清单Assets/TechnologyPortraits/sources.json，脚本extract_technology_portraits.py --check复现。一/二/三/六代绑定核对，四代军粮7/商人行会11/建筑大师13为原图与效果人工匹配；不可冒称UI绑定。震骇效应对应二代Shock and Awe（本地“震慑”），卡名保留。GeneralTechnologyPortraits按DesignId路由、等比居中并恢复复用节点布局，不替换相关Power图标。
+
+- 18张四级塔技能来源牌使用原作技能图标，资源及来源为Assets/TowerSkillPortraits，复现脚本extract_tower_skill_portraits.py --check。1—3/5代静态重建菜单条目核对技能名与image；四代按四级深渊恶魔quickmenu绑定，六代按研究表title_key→img（含狂袭箭矢终极技能）。只白名单解析字面量/本地化标记，不执行游戏Lua。基础/升级共用，GeneralTowerSkillPortraits按DesignId路由，与科技牌共用唯一等比布局钩子，恢复复用节点；不替换Power图标。群簇轰炸沿用卡名，原技能为群簇极限轰炸。
 
 ### 防御塔与增伤
 
@@ -97,6 +99,6 @@
 ## 部署与下一步
 
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
-- v0.13.8临时包已清理。进程检查游戏已退出，denas-strength-baseline.py after核验本轮两文件归属与哈希后，执行Deploy-General.ps1 -Mode Remove及denas-strength-baseline.py cleanup；receipt=removed、mods/KingdomGeneral不存在，game-denas-strength-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮另建独立基线。v0.13.7此前已清理，未补验收标签。
-- v0.13.8迪纳斯力量修正已获用户反馈，清理与验收保存完成；下一实现目标等待用户指定。当前明确缺口：62张卡图、将军角色素材、8士兵/3事件敌人素材、6遗物/3药水/2事件静态图、非英雄Power图标。按总览美术原章节持续维护，不重复计升级图或规格。
-- 需继续验证：英雄卡图的专项原生显示、语音逐英雄逐句与联机组合、完整战斗读档、断线重连和长期数值平衡。本轮用户确认迪纳斯力量修正正常，不扩大为这些专项全部通过。
+- v0.13.9临时包已部署，receipt=installed-awaiting-user-test。独立基线为`.work/deployment/game-tower-skill-card-art-before.json`，after核验6本体/8其他Mod SHA256及完整集合不变，目标仅本轮DLL/清单。复测结束且退出游戏后，先用`tower-skill-card-art-baseline.py after`核验归属，再执行`Deploy-General.ps1 -Mode Remove`及baseline脚本cleanup，对照本轮原before。v0.13.8已结束并清理，不复用其基线，也不提前创建v0.13.9验收标签。
+- v0.13.9已为18张技能来源牌补图，共55张已有原作卡图、44张待补；下一步为游戏图鉴/升级/战斗牌面复测，完成清理后再保存验收版本。其余缺口为将军角色素材、8士兵/3事件敌人素材、6遗物/3药水/2事件静态图及非英雄Power图标；按总览原清单维护，不重复计升级图或规格。
+- 需继续验证：本轮18技能卡图的图鉴、升级及战斗原生显示；英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和长期数值平衡。v0.13.9本地检查不等于游戏复测通过，不扩大既有验收范围。

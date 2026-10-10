@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.8迪纳斯力量修正获用户“没有问题，保存版本，更新3个文档”反馈通过。迪纳斯每回合首次召集的新兵获得原版2力量与4最大/当前生命；19张科技卡图保留。游戏已退出，本轮临时包按receipt清理，receipt=removed、mods/KingdomGeneral不存在；game-denas-strength-cleanup.json与原before的6本体/8其他Mod SHA256及完整集合一致。实现提交15d4416，验收记录见附注标签v0.13.8。此次只同步验收文档/状态，不改牌效、不重新构建或部署；不扩大为逐图、全联机或完整读档验收。",
+  "status": "v0.13.9：18张四级塔技能来源牌已接入原作图标，本地检查通过、临时包待游戏复测；共55张原作卡图、44张待补；最近游戏验收仍v0.13.8。99牌玩法定义不变。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -200,7 +200,17 @@
       "reference_slot": "Uproar",
       "card_text": "造成8点伤害。\n给予3层流血。",
       "upgraded_card_text": "造成11点伤害。\n给予4层流血。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SWORD_THRUST.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 2,
+        "skill": "blood",
+        "name_key": "TOWER_TEMPLAR_ARTERIAL_NAME",
+        "frame": "special_icons_0026",
+        "original_name": "动脉打击",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_ARROW_VOLLEY",
@@ -253,7 +263,17 @@
       "card_text": "你的所有士兵获得3点力量。",
       "upgraded_card_text": "你的所有士兵获得4点力量。",
       "design_rules": "只给予本人存活士兵实体力量，不给予将军或英雄Power；移除旧的两次直接攻击。按纯强化效果整理为技能牌，费用不变。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SHIELD_BASH.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 1,
+        "skill": "dual",
+        "name_key": "TOWER_BARBARIANS_DOUBLE_AXE_NAME",
+        "frame": "special_icons_0012",
+        "original_name": "多重战斧",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_FOCUS_FIRE",
@@ -274,7 +294,17 @@
       "reference_slot": "FocusedStrike",
       "card_text": "造成8点伤害。\n给予2层易伤。",
       "upgraded_card_text": "造成11点伤害。\n给予3层易伤。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOCUS_FIRE.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 6,
+        "skill": "TOWER_ARCHERS_4_SKILL_A_NAME",
+        "name_key": "TOWER_ARCHERS_4_SKILL_A_NAME",
+        "frame": "tower_archers_special_icon_03",
+        "original_name": "揭示弱点",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_ANTI_CAVALRY",
@@ -296,7 +326,17 @@
       "card_text": "造成10点伤害两次。\n你的所有士兵立即攻击一次。",
       "upgraded_card_text": "造成12点伤害两次。\n你的所有士兵立即攻击一次。",
       "design_rules": "本轮按完整新效果替换旧效果，不保留旧忽略格挡；所有本人存活士兵各立即发动一次其攻击，不消耗或重置自然回合末行动。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ANTI_CAVALRY.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 3,
+        "skill": "oak",
+        "name_key": "TOWER_FOREST_KEEPERS_OAK_NAME",
+        "frame": "special_icons_0110",
+        "original_name": "远古橡木矛",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_AIR_FIRST",
@@ -340,7 +380,17 @@
       "card_text": "造成9点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
       "upgraded_card_text": "造成12点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
       "design_rules": "仅将基础伤害7/10改为9/12；保留敌人非攻击意图时额外6点伤害。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOREST_AMBUSH.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 2,
+        "skill": "sneak",
+        "name_key": "TOWER_ASSASSIN_SNEAK_NAME",
+        "frame": "special_icons_0024",
+        "original_name": "偷袭",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_CLEAR_STRAGGLERS",
@@ -361,7 +411,17 @@
       "reference_slot": "CompileDriver",
       "card_text": "对所有敌人造成24点伤害。",
       "upgraded_card_text": "对所有敌人造成32点伤害。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_CLEAR_STRAGGLERS.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 1,
+        "skill": "shrapnel",
+        "name_key": "TOWER_MUSKETEERS_SHRAPNEL_NAME",
+        "frame": "special_icons_0005",
+        "original_name": "霰弹射击",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_ALLERIA",
@@ -782,7 +842,17 @@
       "reference_slot": "Synthesis",
       "card_text": "造成2点伤害五次。",
       "upgraded_card_text": "造成2点伤害六次。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_REPEATING_CROSSBOW.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 2,
+        "skill": "multishot",
+        "name_key": "TOWER_CROSSBOW_BARRAGE_NAME",
+        "frame": "special_icons_0028",
+        "original_name": "弹幕",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_ARTILLERY_COVER",
@@ -804,7 +874,17 @@
       "card_text": "对所有敌人造成12点伤害。\n给予所有敌人4层灼伤。\n如果你有炮塔，额外给予2层灼伤。",
       "upgraded_card_text": "对所有敌人造成16点伤害。\n给予所有敌人6层灼伤。\n如果你有炮塔，额外给予3层灼伤。",
       "design_rules": "已有任意等级炮塔即可获得额外灼伤；基础共6、升级共9层。无炮塔仍4/6层。沿用敌方回合开始结算两次、叠层并整体刷新两回合的灼伤。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ARTILLERY_COVER.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 2,
+        "skill": "lava",
+        "name_key": "TOWER_DWAARP_BLAST_NAME",
+        "frame": "special_icons_0037",
+        "original_name": "熔炉爆裂",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_BRAVE_CHARGE",
@@ -826,7 +906,17 @@
       "card_text": "每有一名士兵，造成4点伤害两次。",
       "upgraded_card_text": "每有一名士兵，造成4点伤害三次。",
       "design_rules": "统计本人存活士兵数N，对选中敌人造成4点伤害2N/3N次。N为0不造成伤害；当前三名时6/9段。每段4不随升级增加。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_BRAVE_CHARGE.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 3,
+        "skill": "blade_dance",
+        "name_key": "TOWER_BLADE_BLADE_DANCE_NAME",
+        "frame": "special_icons_0104",
+        "original_name": "剑刃乱舞",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_ICE_LANCE",
@@ -1010,7 +1100,17 @@
       "card_text": "抽2张牌。\n获得3点活力。",
       "upgraded_card_text": "抽3张牌。\n获得5点活力。",
       "design_rules": "活力使用原版VigorPower，不自建下一张攻击修饰状态。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SCOUT_REPORT.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 2,
+        "skill": "eagle",
+        "name_key": "TOWER_CROSSBOW_FALCONER_NAME",
+        "frame": "special_icons_0029",
+        "original_name": "驯鹰者",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_SUPPLY_LINE",
@@ -1061,7 +1161,17 @@
       "reference_slot": "WhiteNoise",
       "card_text": "获得10点格挡。\n抽2张牌。\n丢弃2张牌。",
       "upgraded_card_text": "获得14点格挡。\n抽2张牌。\n丢弃2张牌。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_TACTICAL_RETREAT.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 3,
+        "skill": "perfect_parry",
+        "name_key": "TOWER_BLADE_PERFECT_PARRY_NAME",
+        "frame": "special_icons_0105",
+        "original_name": "完美闪避",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_FOCUSED_MEDITATION",
@@ -1263,7 +1373,17 @@
       "card_text": "获得9点格挡。\n你的所有士兵恢复3点生命并获得3点格挡。",
       "upgraded_card_text": "获得12点格挡。\n你的所有士兵恢复4点生命并获得4点格挡。",
       "design_rules": "保留1/1费及保留词条；只作用本人存活士兵，不复活。移除旧的下回合将军格挡。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_GARRISON.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 6,
+        "skill": "TOWER_PRIESTESS_4_SKILL_A_NAME",
+        "name_key": "TOWER_PRIESTESS_4_SKILL_A_NAME",
+        "frame": "tower_light_priestess_special_icon_01",
+        "original_name": "守护圣域",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_HERO_ROTATION",
@@ -1680,7 +1800,17 @@
       "reference_slot": "IceLance",
       "card_text": "对所有敌人造成26点伤害。\n给予所有敌人2层虚弱和4层灼伤。",
       "upgraded_card_text": "对所有敌人造成32点伤害。\n给予所有敌人3层虚弱和6层灼伤。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_HELLFIRE_PILLAR.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 5,
+        "skill": "skill_columns",
+        "name_key": "TOWER_FLAMESPITTER_4_SKILL_COLUMNS_1_NAME",
+        "frame": "special_icons_0023",
+        "original_name": "烈焰火柱",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_DRAGON_BREATH",
@@ -1704,7 +1834,17 @@
       "reference_slot": "AllForOne",
       "card_text": "造成6点伤害五次。",
       "upgraded_card_text": "造成8点伤害五次。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_DRAGON_BREATH.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 4,
+        "skill": "forward_deep_devils_reef_tower_shooter_cloud",
+        "name_key": "TOWER_DEEP_DEVILS_LEVEL4_STORM_TITLE_1",
+        "frame": "special_icons_0058.png",
+        "original_name": "完美风暴",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_FINISHING_FIRE",
@@ -1726,7 +1866,17 @@
       "card_text": "触发3次箭塔效果。\n给予所有敌人2层虚弱。",
       "upgraded_card_text": "触发4次箭塔效果。\n给予所有敌人3层虚弱。",
       "design_rules": "移除旧22/28直接伤害，按塔行动军令整理为技能牌，保留2/2费。实际触发箭塔总计3/4次，不因攻击牌正常触发额外加一次。须已建箭塔，按当前等级/分支执行；无箭塔仍给予全体虚弱。 “触发N次塔效果”逐次执行已建塔当前等级/分支的基础行动及其附带效果；游侠每次4伤害和1中毒，魔法师每次8穿透、减1敏捷和1回合诅咒。每次实际行动推进火枪手/奥术弓手/死灵墓等行动计数，达到阈值正常触发附加效果；炙热宝石同目标射线连续增长照常生效。不是每次直接重复全套周期效果，不推进游侠每2回合等时间计数，不消耗或刷新法师每回合第2技能的自然触发。目标逐次从当前存活可命中敌人中选择；无塔或无目标不临时生成塔或虚增行动计数。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FINISHING_FIRE.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 5,
+        "skill": "skill_final_shot",
+        "name_key": "TOWER_BALLISTA_4_SKILL_FINAL_SHOT_1_NAME",
+        "frame": "special_icons_0019",
+        "original_name": "终结一钉",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_RAIN_OF_ARROWS",
@@ -1748,7 +1898,17 @@
       "card_text": "你的箭塔每有1级，造成10点伤害一次。",
       "upgraded_card_text": "你的箭塔每有1级，造成14点伤害一次。",
       "design_rules": "保留2/2费，对选中敌人按当前箭塔等级N发动N段10/14伤害，I至IV为1至4段，未建塔N=0。这是将军攻击牌本体伤害，非塔行动伤害；正常单体攻击牌监听按整张牌一次。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_RAIN_OF_ARROWS.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 6,
+        "skill": "TOWER_ARCHERS_4_ULT_NAME",
+        "name_key": "TOWER_ARCHERS_4_ULT_NAME",
+        "frame": "tower_archers_special_icon_04",
+        "original_name": "狂袭箭矢",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_FOUR_FRONT_ASSAULT",
@@ -1769,7 +1929,17 @@
       "reference_slot": "Hyperbeam",
       "card_text": "对所有敌人造成6点伤害三次。",
       "upgraded_card_text": "对所有敌人造成8点伤害三次。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOUR_FRONT_ASSAULT.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 1,
+        "skill": "cluster",
+        "name_key": "TOWER_BFG_CLUSTER_NAME",
+        "frame": "special_icons_0018",
+        "original_name": "群簇极限轰炸",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_NYRU",
@@ -2150,7 +2320,17 @@
       "card_text": "你造成的伤害增加50%。不可叠加。",
       "upgraded_card_text": "你造成的伤害增加100%。不可叠加。",
       "design_rules": "保留正式原名知识之卷（用户写知识之券视为同一张牌）、稳定ID与能力牌类型。用户已选择全部我方对敌伤害：将军攻击/法术、箭塔/炮塔/法师塔I—IV各行动、兵营及其他士兵、英雄被动、我方施加的流血/灼伤/中毒/诅咒持续伤害，均按基础1.5倍/升级2倍放大。不改变状态层数或持续时间，敌人自身来源伤害、将军/士兵自身损失生命、状态/诅咒牌自伤、生命支付不放大。与固定塔附加伤害及其他伤害修正组合、取整须沿原版路径核对；不以改变DoT层数替代结算倍率，不凭触发倍率新增英雄收益。 知识之卷Power不可叠加；重复打出不累加倍率，同名能力只保留一份。 本轮实现采用较强倍率覆盖：基础与升级同时打出时只保留100%，不降回50%。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ROYAL_ARSENAL.png",
+      "artwork_status": "已接入原作四级塔技能图标，基础/升级共用；v0.13.9待游戏显示复测",
+      "tower_skill_art_source": {
+        "game": 6,
+        "skill": "TOWER_WIZARD_4_SKILL_B_NAME",
+        "name_key": "TOWER_WIZARD_4_SKILL_B_NAME",
+        "frame": "tower_mage_special_icon_02",
+        "original_name": "知识之卷",
+        "provenance": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json"
+      }
     },
     {
       "id": "GENERAL_JOINT_CONSTRUCTION",

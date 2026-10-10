@@ -1,14 +1,14 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码与最近游戏验收版本**v0.13.8**，实现提交`15d4416`，验收记录见同名附注标签。用户已确认迪纳斯力量修正无问题；本轮临时包已清理，receipt=removed，6本体/8其他Mod SHA256及完整集合与原before一致。此次维护三份文档正文，并将文档同步提升为强制完成条件；不改逻辑、不部署、不新增游戏版本。
+更新日期：2026-10-10（Asia/Shanghai）。当前实现**v0.13.9（四级塔技能卡图，待游戏复测）**；最近游戏验收仍为**v0.13.8**，其实现提交`15d4416`、验收记录见同名附注标签。本轮为18张技能来源卡牌接入原作图标，不改牌效；Release及本地回归通过，临时两文件包已部署，receipt=installed-awaiting-user-test。6本体/8其他Mod SHA256及完整集合与本轮原before一致，用户复测退出后须清理。
 
-v0.13.8临时包已清理。进程检查游戏已退出，denas-strength-baseline.py after核验本轮两文件归属与哈希后，执行Deploy-General.ps1 -Mode Remove及denas-strength-baseline.py cleanup；receipt=removed、mods/KingdomGeneral不存在，game-denas-strength-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮另建独立基线。v0.13.7此前已清理，未补验收标签。
+v0.13.9临时包已部署，receipt=installed-awaiting-user-test。独立基线为`.work/deployment/game-tower-skill-card-art-before.json`，after核验6本体/8其他Mod SHA256及完整集合不变，目标仅本轮DLL/清单。复测结束且退出游戏后，先用`tower-skill-card-art-baseline.py after`核验归属，再执行`Deploy-General.ps1 -Mode Remove`及baseline脚本cleanup，对照本轮原before。v0.13.8已结束并清理，不复用其基线，也不提前创建v0.13.9验收标签。
 
 ## 1. 接手时先读
 
 先读根目录[AGENTS.md](../AGENTS.md)、本文第1—11节及[将军角色设计总览](将军角色设计总览.md)，再按用户最新任务阅读代码。总览记录当前设计，本文保存开发方法与执行证据，AGENTS提供接手约定。开工即把三文档同步纳入本轮完成条件；执行AGENTS开头的优先工作守则及本文第7.1节，不能做完代码后仅口头声称文档已更新。第12节是历史工作记录，其中“本轮”“待实现”“最近版本”仅描述当时，不能覆盖前文现状。
 
-当前99种卡牌全部接入效果，无空效果占位牌；18张英雄牌使用17张原作头像，18种英雄Power同源，17组共67个出牌语音Ogg已内嵌；另有19张科技卡图，共37张牌使用原作图片，62张待补。美术仍有占位，不能把“99牌已实现”写成“美术已全部完成”。
+当前99种卡牌全部接入效果，无空效果占位牌；18英雄牌使用17原作头像，另19科技牌和18四级塔技能来源牌使用原作图标，共55张已有原作卡图，44张待补。18种英雄Power同源，语音17组67 Ogg/69轮换位置保持；卡图、原生显示验收和牌效完成分别统计。
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
@@ -29,6 +29,8 @@ v0.13.8临时包已清理。进程检查游戏已退出，denas-strength-baselin
 17名常规英雄＋杰拉尔德先古变体，共18种Power。先结算卡牌即时效果再驻场；默认一名，双英雄模式允许两名不同英雄，满额替换最早者，同名重打不叠加或刷新顺序。每回合计数切走切回不刷新。迪纳斯首次召集新兵+4最大/当前生命和原版2点力量，不再修改基础攻击；力量正常叠加并用于士兵伤害和预览，已授予的力量不随英雄离场移除。电云首次直接攻击得7金币，波恩哈特只认将军直接攻击加毒，二者排除塔/士兵/持续伤害/自伤；完整数值见正式牌表。
 
 18牌/18Power共用17PNG，先古杰拉尔德同Gerald。18张英雄牌共用17组原作语音，67个Ogg、69个轮换位置（去重音频但保留原组重复位置），基础/升级同源，先古杰拉尔德复用普通版资源、进度按具名英雄分别记录。实际获得英雄Power后播放选中语音；已有同名英雄时打出对应牌，按原组顺序播放下一句，播完循环。选中语音不推进轮换进度；每个原生CardPlay序列仅首次出牌可触发轮换，多段伤害及同次回放不重复。切走再切回播放选中语音，之后重打继续本场原进度；本人回合开始不重置，双英雄与队友分别计数，新战斗从首句开始。获得Buff的选中语音走原生AfterApplied，普通被动、预览/悬停不播放。四代阿斯拉/艾斯酷特/电云没有已核实的独立Select事件，继续以原taunt组首句代用；天十原组为含重复位置的随机组，本Mod按列出的5个位置顺序循环，其余原组按sequence/iterate原顺序。保留各播放用途的原音量系数、BaseLib ModAudio的SFX通道，非循环，无转码；选中和轮换可共用文件但有不同gain。来源、顺序、用途及SHA256见src/KingdomGeneral/Assets/HeroSelectionAudio/sources.json；正式牌表同步selection_audio_source/selection_audio_status/taunt_audio_sources/taunt_audio_status。v0.13.6已获用户本轮实际语音反馈通过，逐英雄逐句及联机专项仍不视为全覆盖。
+
+18张技能来源卡图走GeneralTowerSkillPortraits→GeneralCard.CustomPortrait→BaseLib原生Portrait路由；与科技牌共用GeneralTechnologyPortraits.FitPortrait，避免多个布局钩子互相覆盖。来源清单记录18张牌、六代游戏、名称键、绑定路径、图集区域/旋转和哈希；基础/升级同源，Power未换图。
 
 ### 3.2 塔
 
@@ -118,7 +120,7 @@ v0.13.8临时包已清理。进程检查游戏已退出，denas-strength-baselin
 
 - 核心机制与角色加载已完成，用户验证可选角、开局、进战斗。
 - 单人/多人/先古共99牌效和物品、事件、对白均已接入；对白用户反馈正常通关。当前任务已从扩充空效果转为美术补充、兼容修复与平衡验证。
-- 18张英雄牌与19张科技牌已使用原作图片，共37张；余62张卡图为60张Beta占位与2张打击/防御借图，角色、士兵等素材仍待补。英雄语音为17组67个Ogg、69个轮换位置；不宣称全部视觉或逐句听感验收。
+- 18张英雄牌、19张科技牌及18张四级塔技能来源牌已使用原作图片，共55张；余44张为42张Beta占位与2张打击/防御借图。角色、士兵等素材仍待补；语音17组67 Ogg/69轮换位置保持，不宣称全部视觉或逐句听感验收。
 - 最近游戏验收为v0.13.8迪纳斯力量修正；v0.13.4人体蜂房、v0.13.6英雄语音为此前专项反馈。不能据此将全部卡牌组合、全部读档节点、全部联机组合划为验收。
 - 本轮涉及的三文档正文已实际保存并通过第7.1节回读、差异及一致性核验，才具备报告完成和保存版本的条件。
 
@@ -134,6 +136,7 @@ python scripts/sync_dialogue_catalog.py --check
 ./scripts/Build-General.ps1
 python scripts/verify_character_assets.py
 python scripts/extract_technology_portraits.py --check
+python scripts/extract_tower_skill_portraits.py --check
 dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnableWorkloadResolver=false -p:NuGetAudit=false -- artifacts/KingdomGeneral/KingdomGeneral.dll "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64" "D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib"
 ```
 
@@ -141,7 +144,9 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-0.13.8实现阶段Release和SmokeTests构建零警告零错误；238英雄机制通过，新增验证迪纳斯真实StrengthPower、基础攻击保持、攻击/意图单次增益、与其他力量叠加、切换/每回合/满员替换/不同玩家及战斗隔离。294科技卡图、134头像、1129语音及全部既有回归通过；99模型/198描述/99升级预览保持。55资源路径/两文件包与设计导出/目录一致性检查通过。无头测试nativeRenderingTested=false；随后用户确认迪纳斯力量修正无问题，本轮保存仅执行一致性检查，不重复构建/机制测试。逐图、完整读档和全联机专项仍分别验证，0.13.7不补验收标签。
+v0.13.9 Release与SmokeTests构建零警告零错误，289技能卡图、294科技卡图、134英雄头像/卡图、1129语音及所有既有回归通过；99模型/198描述/99升级预览保持。两套图标来源提取--check通过，技能18张覆盖1—6代，55原生资源路径/两文件包核验通过。18张仅增加美术字段，其余81张定义不变，99牌玩法字段均与修改前一致；三文档和正式JSON/CSV同步。无头测试nativeRenderingTested=false，本轮临时包等待用户检查实际图鉴、升级和战斗显示，不提前记为游戏验收。
+
+此前0.13.8实现阶段Release和SmokeTests构建零警告零错误；238英雄机制通过，新增验证迪纳斯真实StrengthPower、基础攻击保持、攻击/意图单次增益、与其他力量叠加、切换/每回合/满员替换/不同玩家及战斗隔离。294科技卡图、134头像、1129语音及全部既有回归通过；99模型/198描述/99升级预览保持。55资源路径/两文件包与设计导出/目录一致性检查通过。无头测试nativeRenderingTested=false；随后用户确认迪纳斯力量修正无问题，本轮保存仅执行一致性检查，不重复构建/机制测试。逐图、完整读档和全联机专项仍分别验证，0.13.7不补验收标签。
 
 人体蜂房以真实PersonalHivePower、士兵自然回合末及后续敌人行动验证；日志空引用来源为原生蜂房向dealer.Player添加状态牌时GeneralSoldier无Player，修复只取消士兵塞牌。荆棘以真实伤害管线验证自身格挡，不更改真实归属。具体用例/命令见第12节。
 
@@ -179,17 +184,32 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 - [x] 19科技相关牌接入原作图标并完成本地检查，随v0.13.8保留；逐图原生显示专项不扩大认定。
 - [x] v0.13.8迪纳斯原版2力量、卡牌/Power描述及悬浮词条同步，用户反馈通过；临时包清理、原基线核验和验收保存完成。
 
+- [x] v0.13.9为18张四级塔技能来源牌接入原图，来源/内嵌/路由本地检查通过；游戏显示复测仍待完成。
+
 ### 真正待办
 
-- [ ] 按用户后续选择补齐62张卡图；继续将军、士兵、事件敌人、遗物/药水/事件与非英雄Power美术。素材独立主题/输出规格分开统计。
+- [ ] 先复测18张技能卡图，再按用户后续选择补齐44张卡图；继续将军、士兵、事件敌人、遗物/药水/事件与非英雄Power美术。素材独立主题/输出规格分开统计。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：等待用户指定新的美术、玩法或兼容目标；v0.13.8复测、清理与保存已完成，不重复安排本轮部署或清理。完整读档、联机同步与逐英雄逐句验证仍保留为专项待办。
+下一步：用户复测v0.13.9的18张技能卡图，检查图鉴、升级及战斗牌面；退出后核验归属、删除本轮临时包、对照独立before复核，再同步三文档并创建游戏验收版本。长期读档/联机/逐句验证仍为专项待办，不重复安排已完成的机制。
 
 ## 12. 工作记录
+
+### 0.13.9四级塔技能卡图（本地通过，待游戏复测）
+
+用户要求将名字来自四级塔技能的牌使用原作技能图片。核对正式origin与本机1—6代数据后接入18张：动脉打击、多重战斧、揭示弱点、远古橡木矛、偷袭、霰弹射击、弹幕、熔炉爆裂、剑刃乱舞、驯鹰者、完美闪避、守护圣域、烈焰火柱、完美风暴、终结一钉、狂袭箭矢、群簇轰炸、知识之卷。群簇轰炸保留用户卡名，对应群簇极限轰炸；狂袭箭矢取四级箭塔终极技能。塔建筑名称牌、法术名称牌及Power图标不混入本批。
+
+extract_tower_skill_portraits.py只读Steam文件：1—3/5代白名单还原tower_menus_data的表、_本地化标记与原菜单对象，技能名/image在同一条目；五代仅将i18n.cjk的熊猫语音分支保留为不透明元数据，不加载模块或执行Lua。四代towers_settings的level4 quickmenu将STORM tooltip直接绑定special_icons_0058；六代map_data的title_key直接绑定研究img，避免猜测技能序号。1—3代使用fullhd PNG、5/6代ipadhd_bc3 DDS原图集解码、四代HD PNG，均按原区域裁出、保留透明/比例，无绘制或放大重采样；来源清单保存名称键、绑定路径、原文件/输出SHA256、区域和尺寸，--check内存重建核对。
+
+GeneralTowerSkillPortraits缓存18张内嵌PNG，GeneralCard路由新增技能图；沿用科技牌唯一FitPortrait处理比例及复用节点恢复，不增加另一套互相干扰的布局补丁。正式18条增加artwork_source/artwork_status/tower_skill_art_source，其他牌和99牌玩法字段保持；导出CSV/总览，更新三入口当前数量55张原图/44张待补，不创建额外设计文档。
+
+实际检查：extract_tower_skill_portraits.py --check与科技提取--check通过；Build-General.ps1和SmokeTests零警告零错误，289技能图、294科技图、134头像/卡图、1129语音，238英雄、112蜂房、89反伤及全部既有回归通过；99模型/198描述/99升级预览、55资源路径及两文件包保持。无头nativeRenderingTested=false，联系表仅核对图案和透明裁切，原生显示等待用户复测。
+
+游戏进程不存在后建立独立game-tower-skill-card-art-before，6本体/8其他Mod与此前清理快照一致；Deploy-General.ps1 Install部署v0.13.9两文件，after核验原before完整集合/SHA256及receipt所属文件一致，receipt=installed-awaiting-user-test。最近验收仍v0.13.8，不创建0.13.9验收标签；用户结束测试退出后按本轮receipt和原before清理，不能以旧cleanup代替。
+
 
 ### 三文档维护守则强化（文档任务，不升游戏版本）
 

@@ -47,7 +47,9 @@ public static class GeneralTechnologyPortraits
 
     private static void FitPortrait(NCard __instance)
     {
-        if (__instance.Model is GeneralCard card && HasPortrait(card.DesignId))
+        // Keep a single fitting hook so reused nodes restore their original layout
+        // when moving between technology, tower skill and other card artwork.
+        if (__instance.Model is GeneralCard card && (HasPortrait(card.DesignId) || GeneralTowerSkillPortraits.HasPortrait(card.DesignId)))
         {
             var portrait = __instance.GetNode<TextureRect>("%Portrait");
             Layouts.GetValue(__instance, _ => new Layout(portrait.StretchMode));

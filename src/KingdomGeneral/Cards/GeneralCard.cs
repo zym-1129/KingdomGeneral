@@ -42,7 +42,8 @@ public abstract class GeneralCard : CustomCardModel
     public override IEnumerable<CardKeyword> CanonicalKeywords => _definition.StandardKeywords.Select(Enum.Parse<CardKeyword>);
     public override List<(string, string)> Localization => [("title", _definition.Name), ("description", _definition.Description)];
     public override string CustomPortraitPath => CardModel.MissingPortraitPath;
-    public override Godot.Texture2D? CustomPortrait => GeneralTechnologyPortraits.GetPortrait(DesignId) ?? base.CustomPortrait;
+    public override Godot.Texture2D? CustomPortrait => GeneralTowerSkillPortraits.GetPortrait(DesignId)
+        ?? GeneralTechnologyPortraits.GetPortrait(DesignId) ?? base.CustomPortrait;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => ConstructionChoiceBranch == GeneralTowerBranch.None
         ? GeneralTowerHoverTips.ForCard(DesignId) : GeneralTowerHoverTips.ForTower(ConstructionChoiceBranch.Kind(), ConstructionChoiceBranch);
 
