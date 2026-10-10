@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.5 loaded: hero acquisition selection voices and per-player combat taunt rotation; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.13.6 loaded: hero audio asset names separated from playback IDs; acquisition and per-combat taunt rotation; BaseLib required.");
     }
 }

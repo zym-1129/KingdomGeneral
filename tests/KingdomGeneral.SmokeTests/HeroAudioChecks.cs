@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
 using HarmonyLib;
+using Godot;
 using KingdomGeneral.Cards;
 using KingdomGeneral.Cards.Models;
 using KingdomGeneral.Mechanics;
@@ -20,6 +21,7 @@ internal static class HeroAudioChecks
     private static int _index;
     private static Player? _player;
     private static bool _active;
+    private static byte[]? _decoderInput;
 
     public static async Task<int> Run()
     {
@@ -28,6 +30,36 @@ internal static class HeroAudioChecks
         using var source = assembly.GetManifestResourceStream("KingdomGeneral.Assets.HeroSelectionAudio.sources.json")!;
         using var document = JsonDocument.Parse(source);
         var entries = document.RootElement.EnumerateArray().ToArray();
+        // Reach the real ModSound object and embedded-resource loader. Only the
+        // native Godot decoder is replaced in this headless process; routing-only
+        // tests cannot catch an inherited record property changing the file name.
+        var loaderHarmony = new Harmony("KingdomGeneral.HeadlessHeroStreamLoaderChecks");
+        var decoder = AccessTools.Method(typeof(AudioStreamOggVorbis), nameof(AudioStreamOggVorbis.LoadFromBuffer), [typeof(byte[])]);
+        var simplify = AccessTools.Method(typeof(StringExtensions), nameof(StringExtensions.SimplifyPath), [typeof(string)]);
+        // ModSound normalizes its identifier through a native Godot helper.
+        // These flat identifiers need no normalization; keep the real constructor.
+        loaderHarmony.Patch(simplify, prefix: new HarmonyMethod(typeof(HeroAudioChecks), nameof(FlatPath)));
+        loaderHarmony.Patch(decoder, prefix: new HarmonyMethod(typeof(HeroAudioChecks), nameof(CaptureDecoder)));
+        try
+        {
+            var soundType = typeof(GeneralHeroAudio).GetNestedType("HeroSound", BindingFlags.NonPublic)!;
+            foreach (var clip in entries.SelectMany(e => new[] { e }.Concat(e.GetProperty("taunts").EnumerateArray()))
+                .DistinctBy(e => e.GetProperty("resource_file").GetString()))
+            {
+                var filename = clip.GetProperty("resource_file").GetString()!;
+                var sound = (BaseLib.Audio.ModSound)Activator.CreateInstance(soundType, filename)!;
+                _decoderInput = null;
+                sound.GetOrLoadStream();
+                Check(_decoderInput is not null && Convert.ToHexString(SHA256.HashData(_decoderInput)).ToLowerInvariant()
+                    == clip.GetProperty("sha256").GetString(), "Actual sound loader reaches decoder with original bytes: " + filename);
+                Check(sound.File == "kingdomgeneral_hero_" + filename, "Playback ID remains namespaced separately from resource filename");
+            }
+        }
+        finally
+        {
+            loaderHarmony.Unpatch(decoder, HarmonyPatchType.All, loaderHarmony.Id);
+            loaderHarmony.Unpatch(simplify, HarmonyPatchType.All, loaderHarmony.Id);
+        }
         Check(entries.Length == 17, "17 distinct original selection voices");
         Check(entries.Select(e => e.GetProperty("hero").GetString()).Order().SequenceEqual(
             Enum.GetValues<GeneralHero>().Select(GeneralHeroPortraits.PortraitSource).Distinct().Select(h => h.ToString()).Order()),
@@ -182,4 +214,9 @@ internal static class HeroAudioChecks
 
     private static bool Capture(GeneralHero hero, int index)
     { _requests++; _hero = hero; _index = index; _active = _player is not null && GeneralHeroCmd.Has(_player, hero); return false; }
+
+    private static bool CaptureDecoder(byte[] __0, ref AudioStreamOggVorbis? __result)
+    { _decoderInput = __0; __result = null; return false; }
+    private static bool FlatPath(string __0, ref string __result)
+    { if (__0.Contains('/') || __0.Contains('\\')) throw new InvalidOperationException("Only flat audio IDs expected"); __result = __0; return false; }
 }

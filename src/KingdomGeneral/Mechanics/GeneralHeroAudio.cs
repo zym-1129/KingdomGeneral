@@ -20,14 +20,16 @@ public static class GeneralHeroAudio
     private sealed record Clip(string File, float Volume);
     private sealed record VoiceSet(Clip Selection, Clip[] Taunts);
 
-    private sealed record HeroSound(string File) : ModSound("kingdomgeneral_hero_" + File)
+    // File is inherited from ModSound and contains the namespaced playback ID.
+    // Keep the embedded asset filename separate from that identifier.
+    private sealed record HeroSound(string AssetFile) : ModSound("kingdomgeneral_hero_" + AssetFile)
     {
         private AudioStreamOggVorbis? _stream;
         public override AudioStream? GetOrLoadStream()
         {
             if (_stream is not null) return _stream;
-            using var source = typeof(GeneralHeroAudio).Assembly.GetManifestResourceStream(ResourcePrefix + File)
-                ?? throw new InvalidOperationException("Missing hero audio: " + File);
+            using var source = typeof(GeneralHeroAudio).Assembly.GetManifestResourceStream(ResourcePrefix + AssetFile)
+                ?? throw new InvalidOperationException("Missing hero audio: " + AssetFile);
             using var bytes = new MemoryStream();
             source.CopyTo(bytes);
             _stream = AudioStreamOggVorbis.LoadFromBuffer(bytes.ToArray());

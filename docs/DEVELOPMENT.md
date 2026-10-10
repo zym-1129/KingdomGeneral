@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码0.13.5英雄语音轮换本地通过、已临时部署待游戏试听；最近游戏验收v0.13.4（a66e5ce）。本轮仅调整语音播放及资源，不改牌效。
+更新日期：2026-10-10（Asia/Shanghai）。0.13.6英雄无声修复已临时部署，1129语音项及全部既有本地回归通过，待用户游戏试听。0.13.5用户报告无声，日志与新增实际资源加载测试确认ModSound.File继承属性混入播放ID前缀；已分离AssetFile修复，失败包清理完成。最近游戏验收仍v0.13.4（a66e5ce），不为未验收版本建标签。牌效与已确认的语音轮换规则不变。
 
-v0.13.4已验收并清理。当前0.13.5已临时部署，receipt=installed-awaiting-user-test；`game-hero-voice-rotation-before/after.json`确认6本体/8其他Mod SHA256与完整集合不变。待用户测试退出后按本轮receipt Remove及独立cleanup核验；当前不可声称已清理或已游戏验收。
+0.13.5失败包已按receipt清理，game-hero-voice-rotation-cleanup.json与原before一致。当前0.13.6已临时安装，仅DLL/清单，receipt=installed-awaiting-user-test；独立game-hero-voice-loader-fix-before/after.json核验6本体/8其他Mod SHA256及完整集合不变。用户退出后after核验→Deploy-General.ps1 -Mode Remove→python .work/hero-voice-loader-fix-baseline.py cleanup。
 
 ## 1. 接手时先读
 
@@ -129,7 +129,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-0.13.5本轮Release和SmokeTests构建零警告零错误；99模型/198描述/99升级预览/8原版打击防御标签、995语音、112人体蜂房/89反伤、233英雄、134头像、100多人、50先古，以及物品/事件/塔/持续状态等全部既有回归通过；55资源路径/两文件包、99牌/9兵种导出、卡牌与对白目录一致性通过。音频--check核对本机原文件67Ogg/69位置一致，无转码。无头进程nativeRenderingTested=false，尚未游戏试听。
+0.13.6本轮Release和SmokeTests构建零警告零错误；99模型/198描述/99升级预览/8原版打击防御标签、1129语音、112人体蜂房/89反伤、233英雄、134头像、100多人、50先古，以及物品/事件/塔/持续状态等全部既有回归通过；55资源路径/两文件包、99牌/9兵种导出、卡牌与对白目录一致性通过。音频--check核对本机原文件67Ogg/69位置一致，无转码。无头进程nativeRenderingTested=false，尚未游戏试听。
 
 人体蜂房以真实PersonalHivePower、士兵自然回合末及后续敌人行动验证；日志空引用来源为原生蜂房向dealer.Player添加状态牌时GeneralSoldier无Player，修复只取消士兵塞牌。荆棘以真实伤害管线验证自身格挡，不更改真实归属。具体用例/命令见第12节。
 
@@ -167,14 +167,24 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 ### 真正待办
 
 - [ ] 按用户后续选择补齐81张非英雄卡图；继续将军、士兵、事件敌人、遗物/药水/事件与非英雄Power美术。素材独立主题/输出规格分开统计。
-- [ ] 0.13.5定向核对获得Power选中语音、驻场重打轮换、切走切回继续、双英雄独立、实际音量及四代首句代用听感；英雄卡图原生显示仍需专项反馈。
+- [ ] 0.13.6修复版定向核对获得Power选中语音、驻场重打轮换、切走切回继续、双英雄独立、实际音量及四代首句代用听感；英雄卡图原生显示仍需专项反馈。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：0.13.5已临时部署，等待用户试听；用户退出后按本轮receipt清理并核对独立基线，通过后提交验收标签。完整读档、联机同步和音画专项不以无头测试替代。
+下一步：0.13.6已临时部署，等待用户再次试听；用户退出后按本轮receipt清理并核对独立基线，通过后提交验收标签。完整读档、联机同步和音画专项不以无头测试替代。
 
 ## 12. 工作记录
+
+### 0.13.6英雄语音无声修复
+
+用户报告0.13.5听不到声音，按diagnosing-bugs流程读取本机godot.log。日志4112、4170行分别确认Gerald选中与Taunt01已触发，但报Missing hero audio: kingdomgeneral_hero_Gerald.ogg/kingdomgeneral_hero_Gerald_Taunt01.ogg；因此触发缺失/全局音量并非本次报错根因。现装BaseLib.ModSound是record，已有只读File属性；派生record HeroSound(string File)复用了该继承属性，其值由基类构造设为带kingdomgeneral_hero_前缀的播放ID，资源读取因此查错名字。
+
+新增实际声音对象构造→GetOrLoadStream→解码入口回归，旧0.13.5 DLL稳定失败并报告与游戏日志相同的Missing hero audio。改为HeroSound(string AssetFile)，基类File仍为独立播放ID，内嵌资源只用AssetFile。语音轮换、原音量、67文件及99牌效不变，不修改游戏音量/本体/其他Mod。测试仅替换Godot SimplifyPath（平面ID恒等）及LoadFromBuffer的原生边界，保留真实ModSound构造与资源读取；不宣称无头测试实际解码或出声。首次夹具发现LoadFromBuffer重载歧义，指定byte[]；其后构造触及Godot原生SimplifyPath，无头缺少引擎导致进程退出，补齐上述仅测试替代后，旧包准确复现资源缺失。没有用绕过资源读取的模拟掩盖错误。
+
+Build-General.ps1及SmokeTests Release构建零警告零错误，1129语音项（新增67文件各验证原始数据到解码入口及播放ID，共134项）和全部既有回归通过；verify_character_assets.py通过55资源路径/两文件包。再次以.work/KingdomGeneral-before-voice-loader-fix.dll跑相同新测试，退出1、报Missing hero audio: kingdomgeneral_hero_Gerald.ogg，新DLL相同命令退出0。原作声音来源--check仍通过；未加运行时临时诊断日志，实际听感仍待用户再次反馈。
+
+确认游戏进程已退出，hero-voice-rotation-baseline.py after通过后Remove及cleanup，0.13.5失败包已删除且原6本体/8其他Mod哈希及完整集合一致。独立hero-voice-loader-fix-baseline.py before、Install、after通过，0.13.6仅两文件与receipt哈希一致；receipt=installed-awaiting-user-test。测试退出后按新receipt Remove与独立cleanup核验。同步三个文档原条目及JSON/CSV状态，保存本地修复提交，不创建0.13.5/0.13.6验收标签。
 
 ### 0.13.5英雄获得与驻场重打语音
 
