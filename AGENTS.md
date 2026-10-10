@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-10（Asia/Shanghai）。当前代码与最近游戏验收版本**v0.13.9**，实现提交`26e5aec`，验收记录见同名附注标签。用户确认18张四级塔技能卡图无问题；已退出并清理临时包，receipt=removed，6本体/8其他Mod SHA256及完整集合与本轮原before一致。99牌玩法定义不变，共55张原作卡图、44张待补。
+更新日期：2026-10-10（Asia/Shanghai）。当前实现**v0.13.10（英雄技能与法术卡图，待游戏复测）**；最近游戏验收**v0.13.9**，实现提交`26e5aec`、验收见同名附注标签。新增14张原作英雄技能/法术卡图，共69张已有原作卡图、30张待补；99牌效果不变。本轮Release及全部本地回归通过，临时两文件包已部署待游戏显示反馈；6本体/8其他Mod与本轮原before一致。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -47,6 +47,8 @@
 - 19张科技相关卡图使用原作科技图标，清单Assets/TechnologyPortraits/sources.json，脚本extract_technology_portraits.py --check复现。一/二/三/六代绑定核对，四代军粮7/商人行会11/建筑大师13为原图与效果人工匹配；不可冒称UI绑定。震骇效应对应二代Shock and Awe（本地“震慑”），卡名保留。GeneralTechnologyPortraits按DesignId路由、等比居中并恢复复用节点布局，不替换相关Power图标。
 
 - 18张四级塔技能来源牌使用原作技能图标，资源及来源为Assets/TowerSkillPortraits，复现脚本extract_tower_skill_portraits.py --check。1—3/5代静态重建菜单条目核对技能名与image；四代按四级深渊恶魔quickmenu绑定，六代按研究表title_key→img（含狂袭箭矢终极技能）。只白名单解析字面量/本地化标记，不执行游戏Lua。基础/升级共用，GeneralTowerSkillPortraits按DesignId路由，与科技牌共用唯一等比布局钩子，恢复复用节点；不替换Power图标。群簇轰炸沿用卡名，原技能为群簇极限轰炸。
+
+- 14张英雄技能/法术牌走GeneralHeroSpellPortraits，来源清单Assets/HeroSpellPortraits/sources.json，extract_hero_spell_portraits.py --check复现。冰刺取四代艾斯酷特冰峰；鼓舞取六代杰拉尔德英勇鼓舞；背负宿命之人取六代同名技能；闪电按用户指示取本机FL版收录的一代Flash图标。按DesignId、基础/升级同源，沿用唯一FitPortrait；不替换已接入的英雄头像/科技/塔技能卡图，不改Power或牌效。
 
 ### 防御塔与增伤
 
@@ -99,6 +101,6 @@
 ## 部署与下一步
 
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
-- v0.13.9临时包已清理，receipt=removed、mods/KingdomGeneral不存在。已确认游戏退出，按tower-skill-card-art-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup核验本轮两文件归属；game-tower-skill-card-art-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。下轮另建独立基线。
-- v0.13.9已为18张技能来源牌补图，共55张已有原作卡图、44张待补；本轮显示复测已获用户确认并清理；下一步核对英雄技能与法术来源卡图。其余缺口为将军角色素材、8士兵/3事件敌人素材、6遗物/3药水/2事件静态图及非英雄Power图标；按总览原清单维护，不重复计升级图或规格。
-- 需继续验证：英雄技能/法术来源新卡图、英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和长期数值平衡。v0.13.9用户反馈只覆盖本轮技能卡图，不扩大既有验收范围。
+- v0.13.10两文件临时包已部署，receipt=installed-awaiting-user-test。独立game-hero-spell-card-art-before/after.json核对6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt哈希相符；游戏复测结束且退出后hero-spell-card-art-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup，对照本轮原before。v0.13.9此前已清理并验收，不提前创建v0.13.10验收标签。
+- v0.13.10新增14张英雄技能/法术卡图，合计69张原作卡图，余30张（28 Beta＋打击/防御2借图）；下一步本轮图鉴、升级及战斗原生显示复测。将军角色、8士兵/3事件敌人、6遗物/3药水/2事件静态图及非英雄Power仍待补。
+- 需继续验证：本轮14张技能/法术卡图原生显示，英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.9反馈只覆盖上一轮四级塔技能卡图，不扩大认定。

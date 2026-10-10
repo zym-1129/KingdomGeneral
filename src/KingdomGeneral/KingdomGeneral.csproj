@@ -44,6 +44,8 @@
     <EmbeddedResource Include="Assets\TechnologyPortraits\sources.json" />
     <EmbeddedResource Include="Assets\TowerSkillPortraits\*.png" />
     <EmbeddedResource Include="Assets\TowerSkillPortraits\sources.json" />
+    <EmbeddedResource Include="Assets\HeroSpellPortraits\*.png" />
+    <EmbeddedResource Include="Assets\HeroSpellPortraits\sources.json" />
     <EmbeddedResource Include="Assets\HeroSelectionAudio\*.ogg" />
     <EmbeddedResource Include="Assets\HeroSelectionAudio\sources.json" />
     <None Update="KingdomGeneral.json" CopyToOutputDirectory="PreserveNewest" />
