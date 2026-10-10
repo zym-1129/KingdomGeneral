@@ -1,14 +1,14 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-10（Asia/Shanghai）。当前实现**v0.13.11（四级塔百科卡图，待游戏复测）**；最近游戏验收**v0.13.10**，实现提交`bcba535`、验收标签已保存。12张四级塔牌已接入原作百科演示图，共81张原作卡图、18张待补；99牌效果不变。Release、259项新增卡图检查及全部本地回归通过，等待游戏显示复测。
+更新日期：2026-10-10（Asia/Shanghai）。当前实现**v0.13.12（四级塔建造音效，待游戏复测）**；最近游戏验收**v0.13.10**（实现`bcba535`），验收标签保持。12张四级塔牌接入28个原作Ogg、27个轮换位置，747项音效专项及全部本地回归通过；81张原作卡图、18张待补及99牌玩法不变。等待游戏内听感与四级塔卡图显示复测。
 
-v0.13.11两文件临时包已部署，receipt=installed-awaiting-user-test。独立game-tower-encyclopedia-art-before/after.json核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt哈希相符；测试结束退出后按tower-encyclopedia-art-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup对照本轮原before。v0.13.10已清理验收，不提前创建v0.13.11验收标签。
+v0.13.12两文件临时包已部署，receipt=installed-awaiting-user-test。独立game-tower-build-audio-before/after.json核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt哈希相符；测试结束退出后按tower-build-audio-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup对照本轮原before。v0.13.11旧包在用户确认退出后已清理，原before/cleanup一致；未收到其独立显示验收，不创建v0.13.11或v0.13.12验收标签。
 
 ## 1. 接手时先读
 
 先读根目录[AGENTS.md](../AGENTS.md)、本文第1—11节及[将军角色设计总览](将军角色设计总览.md)，再按用户最新任务阅读代码。总览记录当前设计，本文保存开发方法与执行证据，AGENTS提供接手约定。开工即把三文档同步纳入本轮完成条件；执行AGENTS开头的优先工作守则及本文第7.1节，不能做完代码后仅口头声称文档已更新。第12节是历史工作记录，其中“本轮”“待实现”“最近版本”仅描述当时，不能覆盖前文现状。
 
-当前99种牌效全部接入；18英雄牌、19科技、18四级塔技能、14英雄技能/法术和12四级塔百科共81张使用原作图，18张待补（16 Beta＋2打击/防御借图）。18英雄Power及17组67 Ogg/69轮换位置保持；资源接入、本地验证、原生显示反馈分别统计。
+当前99种牌效全部接入；18英雄牌、19科技、18四级塔技能、14英雄技能/法术和12四级塔百科共81张使用原作图，18张待补（16 Beta＋2打击/防御借图）。18英雄Power及英雄17组67 Ogg/69轮换位置保持，另新增IV塔12组28 Ogg/27轮换位置；资源接入、本地验证、原生显示反馈分别统计。
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
@@ -37,6 +37,8 @@ v0.13.11两文件临时包已部署，receipt=installed-awaiting-user-test。独
 12张四级塔牌使用原作百科大全的四级防御塔演示图：游侠匿所、神圣秩序、魔法师、特斯拉X104、火枪手要塞、蛮族大殿、咏剑士殿堂、T200型战斗机甲、自动钻地武器平台、炙热宝石、死灵墓、奥术弓手塔。一至三代按原tower_data表中的实体名、icon覆盖值或索引及encyclopedia_tower_fmt核对大图，三代奥术弓手为17、咏剑士为20，不能按列表位置直接取图；四代按encyclopedia_settings的level4实体和img_idx核对PC高清百科图。完整保留原演示画面和比例，不用缩略图或技能按钮；基础/升级共用，不改Power或牌效。 GeneralTowerPortraits读取12张内嵌PNG，按稳定DesignId接入GeneralCard.CustomPortrait/BaseLib原生Portrait；与其他非英雄卡图共用唯一FitPortrait钩子，节点复用恢复原布局。extract_tower_portraits.py只重建连续TNEW/TDUP/TSETB字面表、不执行Lua；sources.json记录名称键、实体、UI绑定、图集帧/区域/旋转/尺寸及SHA256，--check在内存重新提取并逐字节比对。现有三套卡图测试排除新增路由，避免无头进程创建Godot真实纹理。
 
 ### 3.2 塔
+
+12张IV塔牌的建造音效由GeneralTowerCard.OnPlay在IsFirstInSeries时调用GeneralTowerAudio.PlayBuild，先请求音频再执行既有SelectBranch；基础/升级及自动打出一致，不以达到IV为播放前提。直接Build/SelectBranch、塔行动、普通建造牌、遗物与药水不触发此卡牌语音。六个原sequence事件保留全部原文件顺序并循环，按PlayerCombatState弱附着的玩家/分支索引独立记录，本场不中途重置，新战斗重置，不占玩法存档或随机流。T200的sound_events.insert数组同时播放MechTauntReady和MechSpawn；四代炙热宝石/死灵墓严格取level4.build_taunt_4。共12分支、27轮换位置、28 Ogg（555193字节），保留原gain/volume、非循环，经BaseLib SFX管理音量与生命周期。TowerSound使用独立AssetFile读取DLL，捕获播放异常避免中断建设；不复用继承的ModSound.File。extract_tower_build_audio.py只解析LuaJIT中原实体定义的局部sound_events.insert字面赋值及KR4 plist，不执行原作脚本、不转码；sources.json含实体/事件、绑定/音频哈希及codec/时长，--check重读原作逐字节核对。
 
 四固定塔位、I—IV成长、12种IV分支均实现。默认上限III；IV牌先保存分支/解锁IV再升一级，到IV才生效。同系互换、不同系共存，重合行动强化合并一次。非炮IV1→0费，炮系2→1费。
 
@@ -94,11 +96,11 @@ v0.13.11两文件临时包已部署，receipt=installed-awaiting-user-test。独
 ## 6. 代码组织与定位
 
 - `Entry.cs`、`Characters/General.cs`与CardPools/RelicPools/PotionPools：注册、角色起始配置和独立内容池。
-- `Cards/Models`：99个卡牌模型；`GeneralCard`/`GeneralHeroCard`/`GeneralSpellCard`负责共享描述、头像、语音及冷却入口。
+- `Cards/Models`：99个卡牌模型；`GeneralCard`/`GeneralHeroCard`/`GeneralSpellCard`负责共享描述、头像、英雄语音及冷却入口；`GeneralTowerCard`/`GeneralTowerAudio`负责IV牌建造音效。
 - `Powers`：英雄、塔、解锁、状态、科技、多人增伤/庇护与宿命；隐藏已用标记不要求美术。
 - `Mechanics/GeneralTowerCmd.cs`、`GeneralTowerDamage.cs`、`GeneralHeroCmd.cs`、`GeneralSoldierCmd.cs`、`GeneralCooldownPile.cs`：共享机制。
 - `Mechanics/GeneralCombatPatches.cs`、`GeneralSoldierDamagePatches.cs`、`GeneralSoldierPresentation.cs`、`GeneralDialoguePatches.cs`：实际版本适配，不向UI转移唯一机制状态。
-- Soldiers/Relics/Potions/Events/Monsters：对应实体内容；Localization/zhs为中文文本；Assets为英雄头像、科技/塔技能/英雄技能法术PNG、英雄Ogg及出处。
+- Soldiers/Relics/Potions/Events/Monsters：对应实体内容；Localization/zhs为中文文本；Assets为英雄头像、科技/塔技能/英雄技能法术PNG、英雄/塔建造Ogg及出处。
 - `scripts`：正式数据同步、构建、资源核验、部署清理；`tests/KingdomGeneral.SmokeTests`：真实程序集的独立进程检查。
 
 ## 7. 内容与卡牌描述维护
@@ -124,7 +126,7 @@ v0.13.11两文件临时包已部署，receipt=installed-awaiting-user-test。独
 
 - 核心机制与角色加载已完成，用户验证可选角、开局、进战斗。
 - 单人/多人/先古共99牌效和物品、事件、对白均已接入；对白用户反馈正常通关。当前任务已从扩充空效果转为美术补充、兼容修复与平衡验证。
-- 卡图已接入81张：18英雄、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科；余18张（16 Beta＋2借图）。本轮不改音效或机制，其余素材待补。
+- 卡图已接入81张：18英雄、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科；余18张（16 Beta＋2借图）。本轮为12张IV塔牌新增原作建造音效，其余素材待补。
 - 最近游戏验收为v0.13.10英雄技能/法术卡图；v0.13.9四级塔技能卡图；v0.13.8迪纳斯力量修正；v0.13.4人体蜂房、v0.13.6英雄语音为此前专项反馈。不能据此将全部卡牌组合、全部读档节点、全部联机组合划为验收。
 - 本轮涉及的三文档正文已实际保存并通过第7.1节回读、差异及一致性核验，才具备报告完成和保存版本的条件。
 
@@ -143,6 +145,7 @@ python scripts/extract_technology_portraits.py --check
 python scripts/extract_tower_skill_portraits.py --check
 python scripts/extract_hero_spell_portraits.py --check
 python scripts/extract_tower_portraits.py --check
+python scripts/extract_tower_build_audio.py --check
 dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnableWorkloadResolver=false -p:NuGetAudit=false -- artifacts/KingdomGeneral/KingdomGeneral.dll "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64" "D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib"
 ```
 
@@ -150,7 +153,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-Release及SmokeTests均零警告零错误；新增259项四级塔百科卡图检查覆盖12张内嵌PNG签名/尺寸/哈希、99牌基础与升级、真实CardModel.Portrait/BaseLib路由和唯一布局钩子。既有269英雄技能/法术、289塔技能、294科技、134头像、1129语音及全部玩法回归通过，99模型/198描述/99升级预览保持。四套提取--check和55资源路径/两文件包检查通过；nativeRenderingTested=false，本轮实际图鉴/升级/战斗显示待用户复测。99牌玩法字段与v0.13.10完全一致，仅12条新增素材元数据，JSON/CSV及三文档同步。
+Release及SmokeTests均零警告零错误；新增747项塔音效检查覆盖全部12张真实塔牌基础/升级、手动/自动打出、重复结算只播一次、原组顺序/循环、同分支副本共享进度、玩家和新战斗隔离、非卡牌建设不播放、死亡来源/空分支不播放。28个真实TowerSound构造与内嵌读取已送达替代的Godot解码入口，逐个核对SHA256、Vorbis、原音量及有限时长，验证T200两层并发和四代专属IV语音；无头进程不创建真实音频播放器。原作提取--check通过，55资源路径/两文件包通过；既有259塔百科卡图、1129英雄语音及全部玩法回归通过，99模型/198描述/99升级预览保持。正式JSON仅新增12条塔音效出处/状态并导出CSV，99牌玩法字段与v0.13.11实现e6a7943一致；三文档正文同步。nativeRenderingTested=false，真实听感与塔卡图显示待用户复测。
 
 此前0.13.8实现阶段Release和SmokeTests构建零警告零错误；238英雄机制通过，新增验证迪纳斯真实StrengthPower、基础攻击保持、攻击/意图单次增益、与其他力量叠加、切换/每回合/满员替换/不同玩家及战斗隔离。294科技卡图、134头像、1129语音及全部既有回归通过；99模型/198描述/99升级预览保持。55资源路径/两文件包与设计导出/目录一致性检查通过。无头测试nativeRenderingTested=false；随后用户确认迪纳斯力量修正无问题，本轮保存仅执行一致性检查，不重复构建/机制测试。逐图、完整读档和全联机专项仍分别验证，0.13.7不补验收标签。
 
@@ -190,21 +193,31 @@ Release及SmokeTests均零警告零错误；新增259项四级塔百科卡图检
 - [x] 19科技相关牌接入原作图标并完成本地检查，随v0.13.8保留；逐图原生显示专项不扩大认定。
 - [x] v0.13.8迪纳斯原版2力量、卡牌/Power描述及悬浮词条同步，用户反馈通过；临时包清理、原基线核验和验收保存完成。
 
-- [x] v0.13.11为全部12张四级塔牌接入原作百科演示图，内嵌、路由与来源本地检查通过；显示待复测。
+- [x] v0.13.12为12张IV塔牌接入原作建造音效，747项专项和全部回归通过；实际听感待复测。
+- [x] v0.13.11为全部12张四级塔牌接入原作百科演示图，内嵌、路由与来源本地检查通过；旧临时包已清理，显示随新包继续复测。
 - [x] v0.13.10新增14张英雄技能/法术来源卡图并同步原素材清单；本轮验证及显示反馈分别记录。
 - [x] v0.13.9为18张四级塔技能来源牌接入原图，来源/内嵌/路由本地检查通过；游戏显示复测已获用户确认并清理。
 
 ### 真正待办
 
-- [ ] 复测本轮12张四级塔百科卡图，再补余18张卡图；继续角色、士兵、事件敌人、遗物/药水/事件及非英雄Power美术。
+- [ ] 复测12张IV塔牌建造音效（含轮换、T200双层、四代IV语音）及保留的百科卡图，再补余18张卡图；继续角色、士兵、事件敌人、遗物/药水/事件及非英雄Power美术。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：复测v0.13.11的12张四级塔百科卡图，检查图鉴、升级和战斗牌面；测试退出后按本轮receipt核验→Remove→独立cleanup，再同步三文档保存验收。长期读档、联机、逐句语音等专项保持。
+下一步：复测v0.13.12的12张IV塔牌建造音效，检查基础/升级共用、原组轮换和重复结算；一并检查保留的百科卡图图鉴、升级和战斗牌面；测试退出后按本轮receipt核验→Remove→独立cleanup，再同步三文档保存验收。长期读档、联机、逐句语音等专项保持。
 
 ## 12. 工作记录
+
+### 0.13.12四级塔建造音效（待游戏复测）
+
+12张IV塔牌的建造音效由GeneralTowerCard.OnPlay在IsFirstInSeries时调用GeneralTowerAudio.PlayBuild，先请求音频再执行既有SelectBranch；基础/升级及自动打出一致，不以达到IV为播放前提。直接Build/SelectBranch、塔行动、普通建造牌、遗物与药水不触发此卡牌语音。六个原sequence事件保留全部原文件顺序并循环，按PlayerCombatState弱附着的玩家/分支索引独立记录，本场不中途重置，新战斗重置，不占玩法存档或随机流。T200的sound_events.insert数组同时播放MechTauntReady和MechSpawn；四代炙热宝石/死灵墓严格取level4.build_taunt_4。共12分支、27轮换位置、28 Ogg（555193字节），保留原gain/volume、非循环，经BaseLib SFX管理音量与生命周期。TowerSound使用独立AssetFile读取DLL，捕获播放异常避免中断建设；不复用继承的ModSound.File。extract_tower_build_audio.py只解析LuaJIT中原实体定义的局部sound_events.insert字面赋值及KR4 plist，不执行原作脚本、不转码；sources.json含实体/事件、绑定/音频哈希及codec/时长，--check重读原作逐字节核对。
+
+Release及SmokeTests均零警告零错误；新增747项塔音效检查覆盖全部12张真实塔牌基础/升级、手动/自动打出、重复结算只播一次、原组顺序/循环、同分支副本共享进度、玩家和新战斗隔离、非卡牌建设不播放、死亡来源/空分支不播放。28个真实TowerSound构造与内嵌读取已送达替代的Godot解码入口，逐个核对SHA256、Vorbis、原音量及有限时长，验证T200两层并发和四代专属IV语音；无头进程不创建真实音频播放器。原作提取--check通过，55资源路径/两文件包通过；既有259塔百科卡图、1129英雄语音及全部玩法回归通过，99模型/198描述/99升级预览保持。正式JSON仅新增12条塔音效出处/状态并导出CSV，99牌玩法字段与v0.13.11实现e6a7943一致；三文档正文同步。nativeRenderingTested=false，真实听感与塔卡图显示待用户复测。
+
+v0.13.12两文件临时包已部署，receipt=installed-awaiting-user-test。独立game-tower-build-audio-before/after.json核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt哈希相符；测试结束退出后按tower-build-audio-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup对照本轮原before。v0.13.11旧包在用户确认退出后已清理，原before/cleanup一致；未收到其独立显示验收，不创建v0.13.11或v0.13.12验收标签。
+
 
 ### 0.13.11四级塔百科卡图（待游戏复测）
 
@@ -212,7 +225,7 @@ Release及SmokeTests均零警告零错误；新增259项四级塔百科卡图检
 
 Release及SmokeTests均零警告零错误；新增259项四级塔百科卡图检查覆盖12张内嵌PNG签名/尺寸/哈希、99牌基础与升级、真实CardModel.Portrait/BaseLib路由和唯一布局钩子。既有269英雄技能/法术、289塔技能、294科技、134头像、1129语音及全部玩法回归通过，99模型/198描述/99升级预览保持。四套提取--check和55资源路径/两文件包检查通过；nativeRenderingTested=false，本轮实际图鉴/升级/战斗显示待用户复测。99牌玩法字段与v0.13.10完全一致，仅12条新增素材元数据，JSON/CSV及三文档同步。
 
-v0.13.11两文件临时包已部署，receipt=installed-awaiting-user-test。独立game-tower-encyclopedia-art-before/after.json核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt哈希相符；测试结束退出后按tower-encyclopedia-art-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup对照本轮原before。v0.13.10已清理验收，不提前创建v0.13.11验收标签。 保存待复测实现提交，不创建v0.13.11验收标签。
+v0.13.11实现提交e6a7943；用户在本轮音效任务确认游戏退出后，tower-encyclopedia-art-baseline.py after核对两文件归属，Deploy-General.ps1 -Mode Remove清理，再cleanup对照其原before。receipt转为removed、目录不存在，6本体/8其他Mod SHA256及完整集合一致。用户未给出该版独立显示验收，不补建v0.13.11标签；卡图随v0.13.12保留继续复测。
 
 ### 0.13.10英雄技能与法术卡图（用户反馈通过，已清理）
 

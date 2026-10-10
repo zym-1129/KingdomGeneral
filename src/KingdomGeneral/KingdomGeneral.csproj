@@ -50,6 +50,8 @@
     <EmbeddedResource Include="Assets\TowerPortraits\sources.json" />
     <EmbeddedResource Include="Assets\HeroSelectionAudio\*.ogg" />
     <EmbeddedResource Include="Assets\HeroSelectionAudio\sources.json" />
+    <EmbeddedResource Include="Assets\TowerBuildAudio\*.ogg" />
+    <EmbeddedResource Include="Assets\TowerBuildAudio\sources.json" />
     <None Update="KingdomGeneral.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">

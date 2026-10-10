@@ -12,6 +12,9 @@ public abstract class GeneralTowerCard(string id) : GeneralCard(id)
     public abstract GeneralTowerBranch Branch { get; }
     public override IEnumerable<CardKeyword> CanonicalKeywords => [..base.CanonicalKeywords, GeneralSpellKeywords.Tower];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => GeneralTowerHoverTips.ForTower(Branch.Kind(), Branch);
-    protected override Task OnPlay(PlayerChoiceContext context, CardPlay play) =>
-        GeneralTowerCmd.SelectBranch(context, Owner, Branch, this);
+    protected override Task OnPlay(PlayerChoiceContext context, CardPlay play)
+    {
+        if (play.IsFirstInSeries) GeneralTowerAudio.PlayBuild(Owner, Branch);
+        return GeneralTowerCmd.SelectBranch(context, Owner, Branch, this);
+    }
 }

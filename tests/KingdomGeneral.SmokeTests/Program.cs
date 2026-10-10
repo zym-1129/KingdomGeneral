@@ -141,6 +141,8 @@ CheckVanillaTagBonuses();
 var bleedCombatCases = await BleedCombatChecks.Run();
 var spellCombatCases = await SpellCombatChecks.Run();
 var towerPresentationCases = await TowerPresentationChecks.Run();
+var towerAudioCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("TowerAudioChecks", true)!
+    .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var towerCombatCases = await TowerCombatChecks.Run();
 var soldierRetaliationCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("SoldierRetaliationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
@@ -171,7 +173,7 @@ var ancientCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType(
 var multiplayerCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("MultiplayerCardChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 Console.WriteLine(JsonSerializer.Serialize(new { modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, heroAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));

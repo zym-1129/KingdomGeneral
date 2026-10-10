@@ -1,0 +1,536 @@
+[
+  {
+    "card_id": "GENERAL_RANGERS_HIDEOUT",
+    "branch": "Rangers",
+    "game": 1,
+    "binding": "sound_events.insert",
+    "entity": "tower_ranger",
+    "definition_instruction": 5450,
+    "assignment_instruction": 5786,
+    "settings": "kr1/game_templates.lua",
+    "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "ArcherRangerTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Ranger_Ready.ogg",
+          "resource_file": "Rangers_01_01.ogg",
+          "sha256": "091dcfa202cd60ea68e235ac607d09a6add0f5b2327563ac816f6c56e2d95873",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.320952
+        }
+      ],
+      [
+        {
+          "sound_key": "ArcherRangerTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Ranger_Taunt1.ogg",
+          "resource_file": "Rangers_02_01.ogg",
+          "sha256": "beb1b226d5e85084de95bf9dca2cda59d9327a4fc224cd6592493e163ebfc5f9",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.770522
+        }
+      ],
+      [
+        {
+          "sound_key": "ArcherRangerTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Ranger_Taunt2.ogg",
+          "resource_file": "Rangers_03_01.ogg",
+          "sha256": "f7e1f80dcb4c8379ccbc3c08aa963993333e4628edcb3e34d49e4bdf9f9aca4c",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.941202
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_HOLY_ORDER",
+    "branch": "HolyOrder",
+    "game": 1,
+    "binding": "sound_events.insert",
+    "entity": "tower_paladin",
+    "definition_instruction": 6404,
+    "assignment_instruction": 6614,
+    "settings": "kr1/game_templates.lua",
+    "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "BarrackPaladinTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Paladin_Ready.ogg",
+          "resource_file": "HolyOrder_01_01.ogg",
+          "sha256": "9a63081ada0493ddbb2bc208a9b0d57dbbbe5bdfa987bbd2f5402a8034a7364d",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.259955
+        }
+      ],
+      [
+        {
+          "sound_key": "BarrackPaladinTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Paladin_Taunt1.ogg",
+          "resource_file": "HolyOrder_02_01.ogg",
+          "sha256": "592bc1dc01d4a7a7cce9faeb4d5cb45cad49c37a8bc361ce42096c7d1f58cab6",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.183333
+        }
+      ],
+      [
+        {
+          "sound_key": "BarrackPaladinTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Paladin_Taunt2.ogg",
+          "resource_file": "HolyOrder_03_01.ogg",
+          "sha256": "6f5c216e0e4eff97fcf41a9b85828a6310d5e6e97fd8e3ab134fa711ba577233",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 0.934263
+        }
+      ],
+      [
+        {
+          "sound_key": "BarrackPaladinTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Paladin_Move.ogg",
+          "resource_file": "HolyOrder_04_01.ogg",
+          "sha256": "e8510471d7708709dbe7c5dd035a7448faba704a4259263d3b6147e91aa5a34e",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.142268
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_SORCERER_MAGE",
+    "branch": "Sorcerer",
+    "game": 1,
+    "binding": "sound_events.insert",
+    "entity": "tower_sorcerer",
+    "definition_instruction": 4246,
+    "assignment_instruction": 4543,
+    "settings": "kr1/game_templates.lua",
+    "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "MageSorcererTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Sorcerer_Ready.ogg",
+          "resource_file": "Sorcerer_01_01.ogg",
+          "sha256": "b63fdd81bc26a29cb1f8da2508e491ad7a398fce8ac012db00b62d85905d8e81",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 2.271769
+        }
+      ],
+      [
+        {
+          "sound_key": "MageSorcererTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Sorcerer_Taunt1.ogg",
+          "resource_file": "Sorcerer_02_01.ogg",
+          "sha256": "2c7f9657e0d5921b7b0529125164cce4a024415d219c41a6574b21da57062b66",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.734082
+        }
+      ],
+      [
+        {
+          "sound_key": "MageSorcererTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Sorcerer_Taunt2.ogg",
+          "resource_file": "Sorcerer_03_01.ogg",
+          "sha256": "84e3279634da3dcb4141f4885f9270aa11086dca0a994a54a477434a0c87b401",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.537959
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_TESLA_X104",
+    "branch": "Tesla",
+    "game": 1,
+    "binding": "sound_events.insert",
+    "entity": "tower_tesla",
+    "definition_instruction": 5130,
+    "assignment_instruction": 5325,
+    "settings": "kr1/game_templates.lua",
+    "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "original_mode": "single",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "EngineerTeslaTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Tesla_Ready.ogg",
+          "resource_file": "Tesla_01_01.ogg",
+          "sha256": "a0769694adee6d54202c858fda827b12f14941f2571b9ba7c30cc2e9f4bfbbc9",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.120952
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_MUSKETEER_GARRISON",
+    "branch": "Musketeers",
+    "game": 1,
+    "binding": "sound_events.insert",
+    "entity": "tower_musketeer",
+    "definition_instruction": 5791,
+    "assignment_instruction": 6060,
+    "settings": "kr1/game_templates.lua",
+    "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "ArcherMusketeerTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Muskateer_Ready.ogg",
+          "resource_file": "Musketeers_01_01.ogg",
+          "sha256": "af97c5761b1cbd0a98a7e3cd077c0a375affd9d9d09ce6c9a31970cd4018234e",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.418957
+        }
+      ],
+      [
+        {
+          "sound_key": "ArcherMusketeerTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Muskateer_Event1.ogg",
+          "resource_file": "Musketeers_02_01.ogg",
+          "sha256": "604e47b5cb078377c5a8110fc9a1109e818b6c2e040d78b4a25378b01906e5f8",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.139002
+        }
+      ],
+      [
+        {
+          "sound_key": "ArcherMusketeerTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Muskateer_Event2.ogg",
+          "resource_file": "Musketeers_03_01.ogg",
+          "sha256": "ada0674a8c6cd30f743f482263408f919e78d0365dba7121eed7ad3cdbd19ca6",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 2.034762
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_BARBARIAN_HALL",
+    "branch": "Barbarians",
+    "game": 1,
+    "binding": "sound_events.insert",
+    "entity": "tower_barbarian",
+    "definition_instruction": 6623,
+    "assignment_instruction": 6811,
+    "settings": "kr1/game_templates.lua",
+    "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "BarrackBarbarianTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Barbarian_Ready.ogg",
+          "resource_file": "Barbarians_01_01.ogg",
+          "sha256": "9fb989a98691d44ba05df359cf404de2afab926f8f6769ba3eededa8aa7d27e0",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.486893
+        }
+      ],
+      [
+        {
+          "sound_key": "BarrackBarbarianTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Barbarian_Taunt1.ogg",
+          "resource_file": "Barbarians_02_01.ogg",
+          "sha256": "21d0ebb14de0046e05f40fe58e7325ff808b5b437dfb82fa03c572af0739541a",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.190204
+        }
+      ],
+      [
+        {
+          "sound_key": "BarrackBarbarianTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Barbarian_Taunt2.ogg",
+          "resource_file": "Barbarians_03_01.ogg",
+          "sha256": "e223d4478cbbe50d4ce4848450fda2f8080a565de14e0e3232476e1c9361da66",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 0.948753
+        }
+      ],
+      [
+        {
+          "sound_key": "BarrackBarbarianTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Barbarian_Move.ogg",
+          "resource_file": "Barbarians_04_01.ogg",
+          "sha256": "683fee6256c5567f3749e57a537be02bf95757bc8513c49cc9fb0c2f068bbcab",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.30127
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_BLADE_SINGERS_HALL",
+    "branch": "BladeSingers",
+    "game": 3,
+    "binding": "sound_events.insert",
+    "entity": "tower_blade",
+    "definition_instruction": 14962,
+    "assignment_instruction": 15111,
+    "settings": "kr3/game_templates.lua",
+    "settings_sha256": "324276f9e73d5edf3ebf43afd5008f27819bb9ec71cfb303ccedf914c88c285c",
+    "metadata": "_assets/kr3-desktop/sounds/sounds.lua",
+    "metadata_sha256": "dcedaddaf797024e0a0835d54ef7514e119478a4da4de4538a71c9e7166920a0",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "ElvesBarrackBladesingerTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/Bladesinger_Ready[2]-01b.ogg",
+          "resource_file": "BladeSingers_01_01.ogg",
+          "sha256": "53f3260fc02d63ead660bed5cd8d1f61e78ecb09e0a78b8f6f3048fd1620673d",
+          "volume": 0.6,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.016916
+        }
+      ],
+      [
+        {
+          "sound_key": "ElvesBarrackBladesingerTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/Bladesinger_PerfectParry[2]-01d.ogg",
+          "resource_file": "BladeSingers_02_01.ogg",
+          "sha256": "bd013752236d596973915def758f73d0ecfd27448bd6eaf6dc11ce382c78e070",
+          "volume": 0.6,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.999184
+        }
+      ],
+      [
+        {
+          "sound_key": "ElvesBarrackBladesingerTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/Bladesinger_BladeDance[2]-01a.ogg",
+          "resource_file": "BladeSingers_03_01.ogg",
+          "sha256": "f785f4e8e6ba98f247c206d60e424d4b4a5435345140b915159cb39dccf1be74",
+          "volume": 0.6,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.26644
+        }
+      ],
+      [
+        {
+          "sound_key": "ElvesBarrackBladesingerTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/Bladesinger_SwirlingEdge[2]-01a.ogg",
+          "resource_file": "BladeSingers_04_01.ogg",
+          "sha256": "dcf2807d2de9b675c30bd33db9d5b6f0bdc3a0cc4f3da585ad043d969f1680c9",
+          "volume": 0.6,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.274376
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_BATTLE_MECHA_T200",
+    "branch": "BattleMecha",
+    "game": 2,
+    "binding": "sound_events.insert",
+    "entity": "tower_mech",
+    "definition_instruction": 5726,
+    "assignment_instruction": 5931,
+    "settings": "kr2/game_templates.lua",
+    "settings_sha256": "7aa84f39eebf1c09793224c472203e303539f927579d84a8e31ce96d4d0f6fb5",
+    "metadata": "_assets/kr2-desktop/sounds/sounds.lua",
+    "metadata_sha256": "f9351dd98b03de58160f1707f99dd4e16ea7d6b486256a40e7f7373d05af1bcf",
+    "original_mode": "simultaneous",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "MechTauntReady",
+          "source": "_assets/kr2-desktop/sounds/files/mecha_taunt_ready.ogg",
+          "resource_file": "BattleMecha_01_01.ogg",
+          "sha256": "486a366d330c03aec3063b81fb4119cb677a0238f621a2b05537e54b60748f02",
+          "volume": 0.8,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.719773
+        },
+        {
+          "sound_key": "MechSpawn",
+          "source": "_assets/kr2-desktop/sounds/files/mecha_spawn.ogg",
+          "resource_file": "BattleMecha_01_02.ogg",
+          "sha256": "5c9307f88a588e59e32703d26f55ac3889c93c485ec353ade4ada9cb97c8bbd9",
+          "volume": 0.8,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 4.401066
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_DWAARP",
+    "branch": "Dwaarp",
+    "game": 2,
+    "binding": "sound_events.insert",
+    "entity": "tower_dwaarp",
+    "definition_instruction": 5250,
+    "assignment_instruction": 5721,
+    "settings": "kr2/game_templates.lua",
+    "settings_sha256": "7aa84f39eebf1c09793224c472203e303539f927579d84a8e31ce96d4d0f6fb5",
+    "metadata": "_assets/kr2-desktop/sounds/sounds.lua",
+    "metadata_sha256": "f9351dd98b03de58160f1707f99dd4e16ea7d6b486256a40e7f7373d05af1bcf",
+    "original_mode": "single",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "EarthquakeTauntReady",
+          "source": "_assets/kr2-desktop/sounds/files/earthquake_taunt_ready.ogg",
+          "resource_file": "Dwaarp_01_01.ogg",
+          "sha256": "531863b245845427d6527b108add1b114cb87dfe9bfc4db96b76b05196fbfe33",
+          "volume": 0.8,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.972608
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_BLAZING_GEM",
+    "branch": "BlazingGem",
+    "game": 4,
+    "binding": "level4.build_taunt",
+    "entity": "dark_army_blazing_watcher_level4",
+    "settings": "KR4/Settings/towers_settings.plist",
+    "settings_sha256": "104bb601e3b02497071fca1b475a14c2567f59a4fca897033c7087e701073f86",
+    "metadata": "KR4_PC/Sounds/sounds.plist",
+    "metadata_sha256": "861a0f9be0565d09008c8ec6e7611085ee347a81e5b6b6f969a1b2e7542353c6",
+    "original_mode": "single",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "dark_army_blazing_mage_build_taunt_4",
+          "source": "KR4_PC/Sounds/Fx/VoiceOver/Towers/kr4_dark_army_blazing_mage_taunt_4.ogg",
+          "resource_file": "BlazingGem_01_01.ogg",
+          "sha256": "371e6100b4ff985dcec952af29a270973c02a3fa6b6fb139d5c672f38b6f2b63",
+          "volume": 1.0,
+          "sample_rate": 32000,
+          "channels": 1,
+          "duration_seconds": 3.277312
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_SPECTERS_MAUSOLEUM",
+    "branch": "Mausoleum",
+    "game": 4,
+    "binding": "level4.build_taunt",
+    "entity": "fallen_ones_spirit_mausoleum_level4",
+    "settings": "KR4/Settings/towers_settings.plist",
+    "settings_sha256": "104bb601e3b02497071fca1b475a14c2567f59a4fca897033c7087e701073f86",
+    "metadata": "KR4_PC/Sounds/sounds.plist",
+    "metadata_sha256": "861a0f9be0565d09008c8ec6e7611085ee347a81e5b6b6f969a1b2e7542353c6",
+    "original_mode": "single",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "fallen_ones_spirit_mausoleum_build_taunt_4",
+          "source": "KR4_PC/Sounds/Fx/VoiceOver/Towers/kr4_fallen_ones_spirit_mausoleum_taunt_4.ogg",
+          "resource_file": "Mausoleum_01_01.ogg",
+          "sha256": "c113e77470700d6ae2966f59934967aac660d48d2d84f367dcd73f1ba345669c",
+          "volume": 1.0,
+          "sample_rate": 32000,
+          "channels": 1,
+          "duration_seconds": 1.925062
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_ARCANE_ARCHERS",
+    "branch": "ArcaneArchers",
+    "game": 3,
+    "binding": "sound_events.insert",
+    "entity": "tower_arcane",
+    "definition_instruction": 9298,
+    "assignment_instruction": 9847,
+    "settings": "kr3/game_templates.lua",
+    "settings_sha256": "324276f9e73d5edf3ebf43afd5008f27819bb9ec71cfb303ccedf914c88c285c",
+    "metadata": "_assets/kr3-desktop/sounds/sounds.lua",
+    "metadata_sha256": "dcedaddaf797024e0a0835d54ef7514e119478a4da4de4538a71c9e7166920a0",
+    "original_mode": "single",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "ElvesArcherArcaneTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/ArcaneArcher_Ready-01a.ogg",
+          "resource_file": "ArcaneArchers_01_01.ogg",
+          "sha256": "2c63d93c61e77a935879aa29f7588cfd28fbdd244c468ec0a3430743de443005",
+          "volume": 0.6,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 2.10712
+        }
+      ]
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-10（Asia/Shanghai）。当前实现**v0.13.11（四级塔百科卡图，待游戏复测）**；最近游戏验收**v0.13.10**，实现提交`bcba535`、验收标签已保存。12张四级塔牌已接入原作百科演示图，共81张原作卡图、18张待补；99牌效果不变。Release、259项新增卡图检查及全部本地回归通过，等待游戏显示复测。
+更新日期：2026-10-10（Asia/Shanghai）。当前实现**v0.13.12（四级塔建造音效，待游戏复测）**；最近游戏验收**v0.13.10**（实现`bcba535`），验收标签保持。12张四级塔牌接入28个原作Ogg、27个轮换位置，747项音效专项及全部本地回归通过；81张原作卡图、18张待补及99牌玩法不变。等待游戏内听感与四级塔卡图显示复测。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -31,7 +31,7 @@
 - 已核对环境：游戏`D:/steam/steamapps/common/Slay the Spire 2`，v0.111.0/public-beta/Build24724944；BaseLib3.4.7位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`。这是已有核查结果，每次环境变化后重新核对实际程序集。
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
 - 优先原版生命周期、命令、选择、随机流与存档机制；补丁只填实际缺口。战斗状态按玩家和战斗隔离，不用静态可变字段保存塔、士兵或冷却。
-- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/四级塔百科PNG与英雄Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
+- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/四级塔百科PNG与英雄/四级塔建造Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
 
 ## 必须保持的机制规则
 
@@ -53,6 +53,8 @@
 - 12张四级塔牌使用原作百科大全的四级防御塔演示图：游侠匿所、神圣秩序、魔法师、特斯拉X104、火枪手要塞、蛮族大殿、咏剑士殿堂、T200型战斗机甲、自动钻地武器平台、炙热宝石、死灵墓、奥术弓手塔。一至三代按原tower_data表中的实体名、icon覆盖值或索引及encyclopedia_tower_fmt核对大图，三代奥术弓手为17、咏剑士为20，不能按列表位置直接取图；四代按encyclopedia_settings的level4实体和img_idx核对PC高清百科图。完整保留原演示画面和比例，不用缩略图或技能按钮；基础/升级共用，不改Power或牌效。 来源Assets/TowerPortraits/sources.json，extract_tower_portraits.py --check复现；GeneralTowerPortraits按DesignId路由并沿用唯一FitPortrait。
 
 ### 防御塔与增伤
+
+- 四级塔建造音效覆盖12张牌、28个Ogg/27个轮换位置，原作事件与文件见TowerBuildAudio/sources.json。GeneralTowerCard仅在CardPlay.IsFirstInSeries调用GeneralTowerAudio.PlayBuild；基础/升级、手动/自动打出共用，未到IV也随打牌播放，重复结算不重播。建造牌、初始遗物、药水及直接Build/SelectBranch不额外播放该语音；塔行动也不播放。原建造事件为sequence的按原组顺序循环，按玩家/塔分支弱附着PlayerCombatState，本场保留、新战斗重置；不消费玩法随机流。T200保留Ready＋Spawn两层同时播放，四代炙热宝石/死灵墓取level4的build_taunt_4。保留原gain、BaseLib SFX与非循环；独立AssetFile定位内嵌Ogg，不使用ModSound.File作资源名。提取--check逐字节复核原作绑定/音频，747项本地检查覆盖真实构造/解码入口与OnPlay；实际听感待v0.13.12用户复测。
 
 - 四固定塔位，I—IV等级；默认上限III。IV能力牌先保存/替换分支并以不可叠加Power解锁本塔系IV，再升1级；真正达IV才启用分支。同系互换、不同系共存，不能建出无分支IV。
 - 非炮IV牌1→0费，炮系IV牌2→1费，升级仅降费。III基础与分支重合行动合并一次：游侠总共4伤害＋1中毒，魔法师8穿透/-1敏捷/1回合诅咒；炮塔穿透/+9仅一份。
@@ -103,6 +105,6 @@
 ## 部署与下一步
 
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
-- v0.13.11两文件临时包已部署，receipt=installed-awaiting-user-test。独立game-tower-encyclopedia-art-before/after.json核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt哈希相符；测试结束退出后按tower-encyclopedia-art-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup对照本轮原before。v0.13.10已清理验收，不提前创建v0.13.11验收标签。
-- v0.13.11新增12张四级塔百科卡图，合计81张原作卡图，余18张（16 Beta＋打击/防御2借图）；下一步本轮图鉴/升级/战斗显示复测。将军角色、8士兵/3事件敌人、6遗物/3药水/2事件静态图及非英雄Power仍待补。
+- v0.13.12两文件临时包已部署，receipt=installed-awaiting-user-test。独立game-tower-build-audio-before/after.json核验6本体/8其他Mod SHA256及完整集合一致，部署文件与receipt哈希相符；测试结束退出后按tower-build-audio-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup对照本轮原before。v0.13.11旧包在用户确认退出后已清理，原before/cleanup一致；未收到其独立显示验收，不创建v0.13.11或v0.13.12验收标签。
+- v0.13.12新增全部12张四级塔牌的原作建造音效；下一步听感、轮换/重复结算及v0.13.11保留的图鉴/升级/战斗卡图显示复测。现有81张原作卡图，余18张（16 Beta＋打击/防御2借图）。将军角色、8士兵/3事件敌人、6遗物/3药水/2事件静态图及非英雄Power仍待补。
 - 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.10反馈覆盖上一轮英雄技能/法术卡图，不扩大认定。

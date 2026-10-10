@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（四级塔百科卡图）",
+  "name": "王国保卫战：将军（四级塔建造音效）",
   "author": "KingdomGeneral Mod Project",
-  "description": "将军角色Mod：12张四级塔牌使用原作百科演示图，共81张原作卡图；保留99张牌及既有机制。依赖BaseLib。",
-  "version": "0.13.11",
+  "description": "将军角色Mod：12张四级塔牌接入原作建造语音与音效，保留81张原作卡图、99张牌及既有机制。依赖BaseLib。",
+  "version": "0.13.12",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,
