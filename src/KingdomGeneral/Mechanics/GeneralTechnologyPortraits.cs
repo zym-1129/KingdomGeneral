@@ -25,6 +25,30 @@ public static class GeneralTechnologyPortraits
     }
     public static bool HasPortrait(string cardId) => CardIds.Contains(cardId);
 
+    public static bool NeedsBackdrop(MegaCrit.Sts2.Core.Models.CardModel? model) => model is GeneralCard card
+        && (card is GeneralHeroCard || HasPortrait(card.DesignId) || GeneralTowerSkillPortraits.HasPortrait(card.DesignId)
+            || GeneralHeroSpellPortraits.HasPortrait(card.DesignId) || GeneralTowerPortraits.HasPortrait(card.DesignId));
+
+    private const string BackdropName = "GeneralPortraitBackdrop";
+    private static void SetBackdrop(TextureRect portrait, bool visible)
+    {
+        var backdrop = portrait.GetNodeOrNull<ColorRect>(BackdropName);
+        if (visible && backdrop is null)
+        {
+            // The native playable-card highlight sits behind the illustration.
+            // Cover both transparent pixels and aspect-fitting gutters while
+            // leaving the card's exterior highlight and the source PNG intact.
+            backdrop = new ColorRect
+            {
+                Name = BackdropName, Color = new Color("2B2520"),
+                MouseFilter = Control.MouseFilterEnum.Ignore, ShowBehindParent = true
+            };
+            portrait.AddChild(backdrop);
+            backdrop.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        }
+        if (backdrop is not null) backdrop.Visible = visible;
+    }
+
     internal static Texture2D? GetPortrait(string cardId)
     {
         if (!HasPortrait(cardId)) return null;
@@ -47,6 +71,11 @@ public static class GeneralTechnologyPortraits
 
     private static void FitPortrait(NCard __instance)
     {
+        var needsBackdrop = NeedsBackdrop(__instance.Model);
+        // Each background inherits its portrait's native visibility and mask.
+        // Reused nodes hide it again for missing artwork and other characters.
+        SetBackdrop(__instance.GetNode<TextureRect>("%Portrait"), needsBackdrop);
+        SetBackdrop(__instance.GetNode<TextureRect>("%AncientPortrait"), needsBackdrop);
         // Keep a single fitting hook so reused nodes restore their original layout
         // when moving between technology, tower skills, hero skills/spells, tower illustrations and other artwork.
         if (__instance.Model is GeneralCard card && (HasPortrait(card.DesignId) || GeneralTowerSkillPortraits.HasPortrait(card.DesignId)

@@ -14,6 +14,6 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.12 loaded: original build sounds for all 12 IV towers (28 Oggs, 27 variants); 81 original card portraits retained; BaseLib required.");
+        GD.Print("[KingdomGeneral] 0.13.13 loaded: opaque portrait backing for 81 original-art cards; hero and tower build audio retained; BaseLib required.");
     }
 }

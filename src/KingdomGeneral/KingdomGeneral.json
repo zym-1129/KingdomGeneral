@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（四级塔建造音效）",
+  "name": "王国保卫战：将军（透明卡图显示修复）",
   "author": "KingdomGeneral Mod Project",
-  "description": "将军角色Mod：12张四级塔牌接入原作建造语音与音效，保留81张原作卡图、99张牌及既有机制。依赖BaseLib。",
-  "version": "0.13.12",
+  "description": "将军角色Mod：81张原作卡图增加插画底层，修复手牌透明区域透出青蓝提示光；保留99牌机制与英雄/塔建造音效。依赖BaseLib。",
+  "version": "0.13.13",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,
