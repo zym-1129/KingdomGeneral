@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.10：新增14张英雄技能/法术来源卡图，共69张原作卡图、30张待补；构建与本地回归通过，临时两文件包已部署待显示复测；最近验收v0.13.9已清理。99牌玩法定义不变。",
+  "status": "v0.13.10英雄技能/法术卡图用户确认无问题，临时包已清理验收；共69张原作卡图、30张待补。99牌玩法定义不变；下一步接入四级塔百科演示图。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -516,7 +516,7 @@
       "upgraded_card_text": "对所有敌人造成18点伤害。\n给予所有敌人6层灼伤。",
       "runtime_implemented": true,
       "artwork_source": "原作法术图标：王国保卫战1，天降火雨",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_RAIN_OF_FIRE",
         "name": "天降火雨",
@@ -578,7 +578,7 @@
       "upgraded_card_text": "造成15点伤害。",
       "runtime_implemented": true,
       "artwork_source": "原作法术图标：王国保卫战1，闪电；用户指定从本机FL版提取其收录的一代Flash闪电图标，不复用三代闪电箭打击。",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_LIGHTNING_BOLT",
         "name": "闪电",
@@ -800,7 +800,7 @@
       "design_rules": "基础不变，升级改召集两名民兵；保留法术、冷却1和费用。逐名召集，遵循三名上限及最早士兵退场规则。",
       "runtime_implemented": true,
       "artwork_source": "原作法术图标：王国保卫战1，呼叫援军",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_REINFORCEMENTS",
         "name": "呼叫援军",
@@ -1056,7 +1056,7 @@
       "upgraded_card_text": "造成18点伤害。\n给予2层虚弱。",
       "runtime_implemented": true,
       "artwork_source": "原作法术图标：王国保卫战6，凛冬怒咏",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_ICE_LANCE",
         "name": "凛冬怒咏",
@@ -1118,7 +1118,7 @@
       "upgraded_card_text": "对所有敌人造成20点伤害。\n所有敌人失去2点力量。",
       "runtime_implemented": true,
       "artwork_source": "原作法术图标：王国保卫战4，灵魂冲击",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_SOUL_IMPACT",
         "name": "灵魂冲击",
@@ -1450,7 +1450,7 @@
       "design_rules": "保留1/1费、法术冷却2，本回合全部箭塔/炮塔/法师塔及所有IV分支行动伤害增加4/6，包含卡牌命令额外行动；不增加兵营士兵攻击。",
       "runtime_implemented": true,
       "artwork_source": "原作法术图标：王国保卫战6，皇家号令",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_RUNE_SHIELD",
         "name": "皇家号令",
@@ -1512,7 +1512,7 @@
       "design_rules": "基础与升级均1费，消耗，无机械法术或冷却词条。敌人最大生命值的15%/20%为基础攻击伤害，按原版攻击结算力量、本能附魔、知识之卷、虚弱、易伤及格挡，末尾由原版取整。不是固定失血，不默认穿透。",
       "runtime_implemented": true,
       "artwork_source": "原作英雄技能图标：王国保卫战4艾斯酷特“冰峰”；用户指定冰刺取材于此，保留卡名。",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_FROZEN_FRONT",
         "name": "冰刺",
@@ -1574,7 +1574,7 @@
       "upgraded_card_text": "给予所有敌人3层虚弱。\n获得20点格挡。",
       "runtime_implemented": true,
       "artwork_source": "原作法术图标：王国保卫战6，传送符印",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_HOLY_AEGIS",
         "name": "传送符印",
@@ -2014,7 +2014,7 @@
       "upgraded_card_text": "对随机敌人造成11点伤害三次。每次独立选择目标。",
       "runtime_implemented": true,
       "artwork_source": "原作法术图标：王国保卫战3，闪电箭打击",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_THUNDER_STRIKE",
         "name": "闪电箭打击",
@@ -2696,7 +2696,7 @@
       "runtime_implemented": true,
       "design_rules": "只选择另一名存活玩家，不可对自己使用；士兵部分只强化施法者已有的存活GeneralSoldier。 升级仅队友力量2→3，士兵始终+1力量；无消耗，力量持续本场战斗。",
       "artwork_source": "原作英雄技能图标：王国保卫战6，英勇鼓舞 1级；牌名取材一代杰拉尔德鼓舞；使用六代同英雄英勇鼓舞技能图标，一代未有独立升级技能图。",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_JOINT_CONSTRUCTION",
         "name": "鼓舞",
@@ -2758,7 +2758,7 @@
       "runtime_implemented": true,
       "design_rules": "基础/升级都1费并消耗；正式牌面由原版关键词自动显示消耗。 只治疗施法者、被选中的另一名存活玩家和施法者已有士兵；不治疗未被选中队友，不召集、不复活、不增加最大生命。",
       "artwork_source": "原作英雄技能图标：王国保卫战4，勇气旗帜 I",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_SHARED_SUPPLIES",
         "name": "勇气旗帜",
@@ -2818,7 +2818,7 @@
       "runtime_implemented": true,
       "design_rules": "每次施加只爆炸一次：受保护玩家的正格挡被敌人攻击扣至0时优先触发，否则在下次玩家方回合开始触发并移除。 格挡使用原生共享格挡池，不另建第二条盾值；主动移除格挡、状态/诅咒自伤不触发提前爆炸。 同一施法者对同一目标重复施加时累加本批待爆伤害，结束时间不延后；不同施法者分别记录伤害归属。受援者死亡/离场且尚未触发时清除待爆效果；战斗结束统一清除。 爆炸归施法者，不吃力量/虚弱，沿用英雄独立伤害的对敌易伤和知识倍率；不算攻击牌、塔行动或法术，不触发箭塔/炮塔。",
       "artwork_source": "原作英雄技能图标：王国保卫战5，黑曜庇护",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_COVER_ROTATION",
         "name": "黑曜庇护",
@@ -2889,7 +2889,7 @@
       "runtime_implemented": true,
       "design_rules": "用户已确认可以给队友召集士兵，归队友控制并替队友承伤；每人1名，包含施法者。骑士沿用10生命/4攻击。 建议每名玩家独立最多3名GeneralSoldier，满员按本人最早召集者替换；奥斯蒂等原版专属召唤物不占该名额。 骑士为所属玩家承伤、在所属玩家回合结束攻击，卡牌目标指令由该玩家的现有控制来源决定，不允许任意手动点击攻击。 普通伤害仍先扣所属玩家格挡，再由其最早士兵承受，溢出回到该玩家；多个承伤体系（如奥斯蒂）并存的优先级留待实现前按原生流程核对，不在本轮宣称兼容验证。 所召骑士以后按所属玩家加成与伤害归属计算，不继承施法者的士兵强化或知识倍率。",
       "artwork_source": "原作英雄技能图标：王国保卫战3，誓言守护者",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_BATTLEFIELD_COOPERATION",
         "name": "誓言守护者",
@@ -3020,7 +3020,7 @@
       "upgraded_card_text": "本场战斗中，首次受到致命伤害时，防止此次伤害，并将生命恢复至最大生命的70%。\n不可叠加。",
       "runtime_implemented": true,
       "artwork_source": "原作英雄技能图标：王国保卫战6，背负宿命之人 1级",
-      "artwork_status": "已接入原作英雄技能/法术图标，基础/升级共用；v0.13.10待游戏显示复测",
+      "artwork_status": "v0.13.10已接入原作英雄技能/法术图标，基础/升级同源；用户反馈通过，临时包已清理。",
       "hero_spell_art_source": {
         "card_id": "GENERAL_GENERAL_EPIC",
         "name": "背负宿命之人",
