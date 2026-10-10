@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "0.13.6英雄无声修复已临时部署，1129语音项及全部既有本地回归通过，待用户游戏试听。0.13.5用户报告无声，日志与新增实际资源加载测试确认ModSound.File继承属性混入播放ID前缀；已分离AssetFile修复，失败包清理完成。最近游戏验收仍v0.13.4（a66e5ce），不为未验收版本建标签。牌效与已确认的语音轮换规则不变。",
+  "status": "v0.13.6英雄语音无声修复与轮换已获用户“没有问题，保存版本，更新文档”反馈。游戏已退出，按receipt核验并删除临时DLL、清单和空目录；receipt=removed、部署目录不存在，game-hero-voice-loader-fix-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。实现提交98e58ee，验收记录保存为附注标签v0.13.6。保留1129语音项及既有本地回归证据，本次仅同步文档和验收状态，不改牌效、不重复构建、不重新部署；不扩大为逐英雄逐句、全部联机或完整读档验收。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -172,14 +172,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Gerald.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_SWORD_THRUST",
@@ -379,14 +379,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Alleria.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Alleria.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Alleria_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Alleria.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Alleria_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Alleria_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_ALRIC",
@@ -414,14 +414,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Alric.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Alric.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Alric_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Alric.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Alric_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Alric_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_RAIN_OF_FIRE",
@@ -684,14 +684,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Eridan.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Eridan.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Eridan_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Eridan.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Eridan_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Eridan_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_ASRA",
@@ -718,14 +718,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Asra.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Asra.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Asra.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Asra_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Asra_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Asra_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_REPEATING_CROSSBOW",
@@ -865,14 +865,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Elora.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Elora.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Elora_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Elora_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Elora_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Elora.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_MAGNUS",
@@ -899,14 +899,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Magnus.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Magnus.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Magnus_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Magnus.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Magnus_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Magnus_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_EMERGENCY_BUILD",
@@ -1498,14 +1498,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Eiskalt.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Eiskalt.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Eiskalt.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Eiskalt_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Eiskalt_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Eiskalt_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_BONEHART",
@@ -1532,14 +1532,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Bonehart.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Bonehart.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Bonehart_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Bonehart.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Bonehart_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Bonehart_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_HELLFIRE_PILLAR",
@@ -1679,14 +1679,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Nyru.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Nyru.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Nyru.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Nyru_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Nyru_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Nyru_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_FOR_THE_KINGDOM",
@@ -2129,14 +2129,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Gerald.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_GENERAL_EPIC",
@@ -2184,14 +2184,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Veznan.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Veznan.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Veznan_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Veznan_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Veznan.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Veznan_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_DIANYUN",
@@ -2218,14 +2218,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Dianyun.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Dianyun.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Dianyun.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Dianyun_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Dianyun_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Dianyun_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_TEN_SHI",
@@ -2252,7 +2252,7 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/TenShi.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/TenShi.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/TenShi.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/TenShi_Taunt02.ogg",
@@ -2260,7 +2260,7 @@
         "src/KingdomGeneral/Assets/HeroSelectionAudio/TenShi_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/TenShi_Taunt03.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_WILBUR",
@@ -2287,14 +2287,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Wilbur.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Wilbur.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Wilbur.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Wilbur_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Wilbur_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Wilbur_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_ASHBITE",
@@ -2321,14 +2321,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Ashbite.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Ashbite.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Ashbite_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Ashbite_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Ashbite_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Ashbite.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_NIVUS",
@@ -2355,14 +2355,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Nivus.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Nivus.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Nivus.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Nivus_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Nivus_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Nivus_Taunt04.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_DENAS",
@@ -2390,14 +2390,14 @@
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Denas.png",
       "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Denas.ogg",
-      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。待游戏试听。",
+      "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Denas_Taunt01.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Denas_Taunt02.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Denas_Taunt03.ogg",
         "src/KingdomGeneral/Assets/HeroSelectionAudio/Denas.ogg"
       ],
-      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。待游戏试听。"
+      "taunt_audio_status": "0.13.6：同名英雄驻场重打依次播放，末尾循环；每玩家每具名英雄本场保留进度，基础/升级/不同副本共享，切换和新回合不重置，新战斗从首句开始。原组顺序含重复位置。用户已确认本轮语音正常（v0.13.6）。"
     },
     {
       "id": "GENERAL_BLADE_SINGERS_HALL",

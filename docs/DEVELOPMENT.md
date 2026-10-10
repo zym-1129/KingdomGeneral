@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-10（Asia/Shanghai）。0.13.6英雄无声修复已临时部署，1129语音项及全部既有本地回归通过，待用户游戏试听。0.13.5用户报告无声，日志与新增实际资源加载测试确认ModSound.File继承属性混入播放ID前缀；已分离AssetFile修复，失败包清理完成。最近游戏验收仍v0.13.4（a66e5ce），不为未验收版本建标签。牌效与已确认的语音轮换规则不变。
+更新日期：2026-10-10（Asia/Shanghai）。当前代码与最近游戏验收版本**v0.13.6**，实现提交`98e58ee`，验收记录见同名附注标签。用户已确认英雄语音正常；本轮仅维护验收文档与状态，不改代码、不重复构建或部署。
 
-0.13.5失败包已按receipt清理，game-hero-voice-rotation-cleanup.json与原before一致。当前0.13.6已临时安装，仅DLL/清单，receipt=installed-awaiting-user-test；独立game-hero-voice-loader-fix-before/after.json核验6本体/8其他Mod SHA256及完整集合不变。用户退出后after核验→Deploy-General.ps1 -Mode Remove→python .work/hero-voice-loader-fix-baseline.py cleanup。
+v0.13.6临时包已清理。确认游戏退出后按receipt核验两文件，执行Deploy-General.ps1 -Mode Remove及hero-voice-loader-fix-baseline.py cleanup；receipt=removed、mods/KingdomGeneral不存在，game-hero-voice-loader-fix-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts包保留；下轮另建独立基线。
 
 ## 1. 接手时先读
 
@@ -12,7 +12,7 @@
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近验收v0.13.4覆盖本轮人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或新音画专项均已验收。
+最近验收v0.13.6覆盖本轮英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
 
 ## 2. 已确认需求与角色身份
 
@@ -28,7 +28,7 @@
 
 17名常规英雄＋杰拉尔德先古变体，共18种Power。先结算卡牌即时效果再驻场；默认一名，双英雄模式允许两名不同英雄，满额替换最早者，同名重打不叠加或刷新顺序。每回合计数切走切回不刷新。电云首次直接攻击得7金币，波恩哈特只认将军直接攻击加毒，二者排除塔/士兵/持续伤害/自伤；完整数值见正式牌表。
 
-18牌/18Power共用17PNG，先古杰拉尔德同Gerald。18张英雄牌共用17组原作语音，67个Ogg、69个轮换位置（去重音频但保留原组重复位置），基础/升级同源，先古杰拉尔德复用普通版资源、进度按具名英雄分别记录。实际获得英雄Power后播放选中语音；已有同名英雄时打出对应牌，按原组顺序播放下一句，播完循环。选中语音不推进轮换进度；每个原生CardPlay序列仅首次出牌可触发轮换，多段伤害及同次回放不重复。切走再切回播放选中语音，之后重打继续本场原进度；本人回合开始不重置，双英雄与队友分别计数，新战斗从首句开始。获得Buff的选中语音走原生AfterApplied，普通被动、预览/悬停不播放。四代阿斯拉/艾斯酷特/电云没有已核实的独立Select事件，继续以原taunt组首句代用；天十原组为含重复位置的随机组，本Mod按列出的5个位置顺序循环，其余原组按sequence/iterate原顺序。保留各播放用途的原音量系数、BaseLib ModAudio的SFX通道，非循环，无转码；选中和轮换可共用文件但有不同gain。来源、顺序、用途及SHA256见src/KingdomGeneral/Assets/HeroSelectionAudio/sources.json；正式牌表同步selection_audio_source/selection_audio_status/taunt_audio_sources/taunt_audio_status。实际听感与音量仍待用户游戏复测。
+18牌/18Power共用17PNG，先古杰拉尔德同Gerald。18张英雄牌共用17组原作语音，67个Ogg、69个轮换位置（去重音频但保留原组重复位置），基础/升级同源，先古杰拉尔德复用普通版资源、进度按具名英雄分别记录。实际获得英雄Power后播放选中语音；已有同名英雄时打出对应牌，按原组顺序播放下一句，播完循环。选中语音不推进轮换进度；每个原生CardPlay序列仅首次出牌可触发轮换，多段伤害及同次回放不重复。切走再切回播放选中语音，之后重打继续本场原进度；本人回合开始不重置，双英雄与队友分别计数，新战斗从首句开始。获得Buff的选中语音走原生AfterApplied，普通被动、预览/悬停不播放。四代阿斯拉/艾斯酷特/电云没有已核实的独立Select事件，继续以原taunt组首句代用；天十原组为含重复位置的随机组，本Mod按列出的5个位置顺序循环，其余原组按sequence/iterate原顺序。保留各播放用途的原音量系数、BaseLib ModAudio的SFX通道，非循环，无转码；选中和轮换可共用文件但有不同gain。来源、顺序、用途及SHA256见src/KingdomGeneral/Assets/HeroSelectionAudio/sources.json；正式牌表同步selection_audio_source/selection_audio_status/taunt_audio_sources/taunt_audio_status。v0.13.6已获用户本轮实际语音反馈通过，逐英雄逐句及联机专项仍不视为全覆盖。
 
 ### 3.2 塔
 
@@ -75,7 +75,7 @@
 
 ### 5.1 当前环境
 
-- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，最近附注标签v0.13.4；不补造更早历史。
+- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，最近附注标签v0.13.6；不补造更早历史。
 - 项目`src/KingdomGeneral/KingdomGeneral.csproj`，C#/.NET9；已核查SDK9.0.316与PowerShell。Mod ID为KingdomGeneral，独立角色模型，Placeholder仅复用视觉。
 - 游戏`D:/steam/steamapps/common/Slay the Spire 2`，已核查v0.111.0/41cef1ea、public-beta/Build24724944；BaseLib工坊3737335127，实际3.4.7。后续若本机版本变化，重新核对而非直接沿用旧签名。
 - 用户提供sts2.beta与BaseLib3.4.5反编译、其他Mod及旧AI项目为只读参考，现装程序集优先。[接口准备](reference/2026-10-04-source-readiness.md)及[原版统计](reference/sts2-v0.111.0-card-pools.md)保存原核查依据。
@@ -129,7 +129,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-0.13.6本轮Release和SmokeTests构建零警告零错误；99模型/198描述/99升级预览/8原版打击防御标签、1129语音、112人体蜂房/89反伤、233英雄、134头像、100多人、50先古，以及物品/事件/塔/持续状态等全部既有回归通过；55资源路径/两文件包、99牌/9兵种导出、卡牌与对白目录一致性通过。音频--check核对本机原文件67Ogg/69位置一致，无转码。无头进程nativeRenderingTested=false，尚未游戏试听。
+0.13.6本轮Release和SmokeTests构建零警告零错误；99模型/198描述/99升级预览/8原版打击防御标签、1129语音、112人体蜂房/89反伤、233英雄、134头像、100多人、50先古，以及物品/事件/塔/持续状态等全部既有回归通过；55资源路径/两文件包、99牌/9兵种导出、卡牌与对白目录一致性通过。音频--check核对本机原文件67Ogg/69位置一致，无转码。无头进程nativeRenderingTested=false；随后用户反馈实际语音正常，本轮保存阶段只执行文档/数据一致性检查，不冒称重新运行上述测试。
 
 人体蜂房以真实PersonalHivePower、士兵自然回合末及后续敌人行动验证；日志空引用来源为原生蜂房向dealer.Player添加状态牌时GeneralSoldier无Player，修复只取消士兵塞牌。荆棘以真实伤害管线验证自身格挡，不更改真实归属。具体用例/命令见第12节。
 
@@ -143,7 +143,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 用户结束测试且游戏退出后：核验receipt的本轮两文件→`./scripts/Deploy-General.ps1 -Mode Remove`→对照本轮原before复核完整集合及哈希。Remove只删除核实归属文件与空目录，遇未知额外文件/变化先核对；不递归删除。源码、构建包和核查记录保留。下轮不复用已结束的before快照。
 
-用户复测通过后，同步三个入口、正式数据和状态，提交本地Git，为新验收版本创建附注v标签，不强制覆盖、不为未测/失败版本造标签。`.work`、artifacts、bin/obj、游戏/依赖/反编译材料与个人缓存不提交。远程创建/推送另按用户要求；仅文档维护使用独立提交，不改变v0.13.4游戏标签。
+用户复测通过后，同步三个入口、正式数据和状态，提交本地Git，为新验收版本创建附注v标签，不强制覆盖、不为未测/失败版本造标签。`.work`、artifacts、bin/obj、游戏/依赖/反编译材料与个人缓存不提交。远程创建/推送另按用户要求；仅文档维护使用独立提交，不改变既有游戏验收标签。
 
 ## 11. 当前决策、待办与下一步
 
@@ -163,16 +163,17 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 - [x] 英雄18牌/18Power共17头像；语音扩展17组/67文件/69轮换位置，来源、顺序与原音量已记录。
 - [x] v0.13.4蜂房修复用户反馈、临时包清理、原基线复核、验收提交a66e5ce及附注标签。
 - [x] 三文档正文全面梳理：移除已完成内容的待编码标记、更新实现数量/入口/待办、清理重复设计修订流水。
+- [x] v0.13.6英雄无声修复与轮换获用户反馈通过，临时包清理、原基线核验和验收保存完成。
 
 ### 真正待办
 
 - [ ] 按用户后续选择补齐81张非英雄卡图；继续将军、士兵、事件敌人、遗物/药水/事件与非英雄Power美术。素材独立主题/输出规格分开统计。
-- [ ] 0.13.6修复版定向核对获得Power选中语音、驻场重打轮换、切走切回继续、双英雄独立、实际音量及四代首句代用听感；英雄卡图原生显示仍需专项反馈。
+- [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：0.13.6已临时部署，等待用户再次试听；用户退出后按本轮receipt清理并核对独立基线，通过后提交验收标签。完整读档、联机同步和音画专项不以无头测试替代。
+下一步：等待用户指定新的美术、玩法或兼容目标；不重复安排已结束的0.13.6试听/临时包清理。完整读档、联机同步与逐英雄逐句验证仍保留为专项待办。
 
 ## 12. 工作记录
 
@@ -185,6 +186,8 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 Build-General.ps1及SmokeTests Release构建零警告零错误，1129语音项（新增67文件各验证原始数据到解码入口及播放ID，共134项）和全部既有回归通过；verify_character_assets.py通过55资源路径/两文件包。再次以.work/KingdomGeneral-before-voice-loader-fix.dll跑相同新测试，退出1、报Missing hero audio: kingdomgeneral_hero_Gerald.ogg，新DLL相同命令退出0。原作声音来源--check仍通过；未加运行时临时诊断日志，实际听感仍待用户再次反馈。
 
 确认游戏进程已退出，hero-voice-rotation-baseline.py after通过后Remove及cleanup，0.13.5失败包已删除且原6本体/8其他Mod哈希及完整集合一致。独立hero-voice-loader-fix-baseline.py before、Install、after通过，0.13.6仅两文件与receipt哈希一致；receipt=installed-awaiting-user-test。测试退出后按新receipt Remove与独立cleanup核验。同步三个文档原条目及JSON/CSV状态，保存本地修复提交，不创建0.13.5/0.13.6验收标签。
+
+用户验收与保存：用户反馈“没有问题，保存版本，更新文档”。Get-Process确认游戏退出；hero-voice-loader-fix-baseline.py after通过本轮两文件归属/哈希，Deploy-General.ps1 -Mode Remove及cleanup成功。receipt=removed、mods/KingdomGeneral不存在，game-hero-voice-loader-fix-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts包保留，三文档原条目及正式JSON/CSV同步验收状态；只执行导出、卡牌/对白一致性和Git差异核验，不改逻辑、不重复构建或机制回归、不重新部署。保存本地验收记录提交并创建附注标签v0.13.6，实现提交98e58ee；0.13.5为失败版本、不补标签。验收范围按本轮用户语音正常反馈记录，不扩大为逐英雄逐句、全部联机或完整战斗读档。
 
 ### 0.13.5英雄获得与驻场重打语音
 
