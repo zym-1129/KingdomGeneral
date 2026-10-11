@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-11（Asia/Shanghai）。当前实现**v0.13.14**：四张普通建造牌使用一代I级百科演示图，建设选择牌按目标I—III级显示，共12张原作演示图；IV选择复用已选分支图。Release零警告零错误，95项基础塔卡图检查及423项布局钩子检查、既有回归通过，游戏显示待用户复测。现有85张原作卡图，余14张（12 Beta＋打击/防御2借图）；99牌效果不变。最近游戏验收仍为v0.13.13（实现5e6b7dd），不提前创建新验收标签。
+更新日期：2026-10-11（Asia/Shanghai）。当前实现**v0.13.14**：四张普通建造牌使用一代I级百科演示图，建设选择牌按目标I—III级显示，共12张原作演示图；IV选择复用已选分支图。Release零警告零错误，95项基础塔卡图检查及423项布局钩子检查、既有回归通过，游戏显示已获本轮用户反馈通过。现有85张原作卡图，余14张（12 Beta＋打击/防御2借图）；99牌效果不变。最近游戏验收v0.13.14（实现f4ed013），用户确认本次卡图无问题。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -45,7 +45,7 @@
 - 18张英雄牌与18种英雄Power共用17张原作头像，基础/升级同源，先古杰拉尔德复用Gerald；阿斯拉03、电云14、尼鲁第二图集03。小图/闪光及悬停大图均沿用已实现路由。
 - 英雄语音17组、67个Ogg/69轮换位置。实际获得Power由AfterApplied播放Select；同名驻场英雄牌仅IsFirstInSeries播放下一句，顺序循环。进度弱附着于原生PlayerCombatState，仅展示用途，不保存玩法资源/随机流；按玩家和具名英雄隔离，本场切换/回合不重置、新战斗重置，普通/先古杰拉尔德共用文件但分别计数。四代三名用taunt首句代Select，天十原随机5位置按原表顺序循环且保留重复。BaseLib SFX、原用途音量、非循环；来源/顺序/哈希在HeroSelectionAudio/sources.json。声音记录必须用独立AssetFile定位内嵌资源，不得复用继承的ModSound.File（含播放ID前缀）；新增测试覆盖真实构造/资源读取到解码入口，v0.13.6已获用户实际语音反馈通过，不代表逐句/全部联机专项覆盖。
 
-- 85张已接入原作卡图的牌在NCard.%Portrait/%AncientPortrait下使用GeneralPortraitBackdrop不透明ColorRect（#2B2520FF，FullRect、ShowBehindParent、忽略鼠标），遮住透明像素和等比留白后方的原生青蓝可用提示层；保留插画比例、外沿提示光、原始PNG和英雄Power头像透明。沿用GeneralTechnologyPortraits唯一UpdatePortrait钩子，覆盖18英雄＋19科技＋18塔技能＋14英雄技能/法术＋12塔百科＋4基础塔建造牌及其等级选择图；复用时只创建一次，非适用卡牌隐藏，随原生插画显隐和CanvasGroup遮罩。不得全局关闭可用提示或给原始PNG永久填底。v0.13.13的399项真实钩子路由/复用检查和独立原生局部渲染探针通过，用户已确认透蓝修复无问题；v0.13.14扩展至423项并通过，新增卡图游戏显示待复测；不扩大为全部先古/模糊遮罩或逐图专项通过。
+- 85张已接入原作卡图的牌在NCard.%Portrait/%AncientPortrait下使用GeneralPortraitBackdrop不透明ColorRect（#2B2520FF，FullRect、ShowBehindParent、忽略鼠标），遮住透明像素和等比留白后方的原生青蓝可用提示层；保留插画比例、外沿提示光、原始PNG和英雄Power头像透明。沿用GeneralTechnologyPortraits唯一UpdatePortrait钩子，覆盖18英雄＋19科技＋18塔技能＋14英雄技能/法术＋12塔百科＋4基础塔建造牌及其等级选择图；复用时只创建一次，非适用卡牌隐藏，随原生插画显隐和CanvasGroup遮罩。不得全局关闭可用提示或给原始PNG永久填底。v0.13.13的399项真实钩子路由/复用检查和独立原生局部渲染探针通过，用户已确认透蓝修复无问题；v0.13.14扩展至423项并通过，新增卡图游戏显示已获本轮用户反馈通过；不扩大为全部先古/模糊遮罩或逐图专项通过。
 
 - 19张科技相关卡图使用原作科技图标，清单Assets/TechnologyPortraits/sources.json，脚本extract_technology_portraits.py --check复现。一/二/三/六代绑定核对，四代军粮7/商人行会11/建筑大师13为原图与效果人工匹配；不可冒称UI绑定。震骇效应对应二代Shock and Awe（本地“震慑”），卡名保留。GeneralTechnologyPortraits按DesignId路由、等比居中并恢复复用节点布局，不替换相关Power图标。
 
@@ -111,6 +111,6 @@
 
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
 - v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
-- v0.13.14基础塔百科卡图已临时部署到指定mods/KingdomGeneral，仅DLL与清单；receipt=installed-awaiting-user-test。basic-tower-art独立before/after已核对6本体与8其他Mod的SHA256及完整集合一致，等待用户游戏显示反馈。用户测试结束并退出后，核验receipt两文件→Deploy-General.ps1 -Mode Remove→basic-tower-art-baseline.py cleanup，对照原before完整集合及哈希后保存验收。
+- v0.13.14基础塔百科卡图已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-art-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交f4ed013，保存v0.13.14验收；此前未单项验收的音效、读档与联机专项不扩大认定。
 - 当前85张原作卡图、余14张（12 Beta＋打击/防御2借图）；下一步复测四普通建造牌及四塔I—III菜单卡图，保留12塔建造音效/IV百科卡图专项。角色、8士兵/3事件敌人、6遗物/3药水/2事件图及非英雄Power仍待补。
 - 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.13反馈覆盖本次卡图透蓝修复，不扩大为上述专项全部通过。

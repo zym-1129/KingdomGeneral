@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.14基础塔百科卡图：四张普通建造牌固定I级图，建设菜单I—III按目标级别、IV复用分支。85张原作卡图、余14张；99牌玩法不变。最近游戏验收仍为v0.13.13，本轮游戏复测待完成。",
+  "status": "v0.13.14基础塔百科卡图获用户反馈通过，临时包已清理且本体/其他Mod原基线一致；85张原作卡图，余14张，99牌效果不变。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -640,7 +640,7 @@
       "design_rules": "攻击牌，先随机造成3点伤害两次，再建造或升级箭塔。每段重新选择存活可命中目标；即时伤害按原版攻击结算力量、虚弱、易伤与格挡。打出后可触发单体攻击牌的塔与英雄监听，塔行动仍使用独立伤害规则。升级仅费用1降至0。",
       "runtime_implemented": true,
       "artwork_source": "王国保卫战1：I级弓兵塔百科大全演示图",
-      "artwork_status": "v0.13.14已接入：基础/升级固定I级，建设选择按目标I—III级显示，IV复用已选分支；95专项及423布局检查通过，游戏显示待用户复测。",
+      "artwork_status": "v0.13.14已接入：基础/升级固定I级，建设选择按目标I—III显示，IV复用分支；95专项/423布局通过，用户确认本次卡图无问题。",
       "basic_tower_art_sources": [
         {
           "asset_id": "ARCHERS_1",
@@ -785,7 +785,7 @@
       "design_rules": " 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。",
       "runtime_implemented": true,
       "artwork_source": "王国保卫战1：I级民兵兵营百科大全演示图",
-      "artwork_status": "v0.13.14已接入：基础/升级固定I级，建设选择按目标I—III级显示，IV复用已选分支；95专项及423布局检查通过，游戏显示待用户复测。",
+      "artwork_status": "v0.13.14已接入：基础/升级固定I级，建设选择按目标I—III显示，IV复用分支；95专项/423布局通过，用户确认本次卡图无问题。",
       "basic_tower_art_sources": [
         {
           "asset_id": "BARRACKS_1",
@@ -930,7 +930,7 @@
       "design_rules": " 用户最新确认：升级只将费用1降至0，即时伤害/格挡/抽牌不增加。",
       "runtime_implemented": true,
       "artwork_source": "王国保卫战1：I级法师塔百科大全演示图",
-      "artwork_status": "v0.13.14已接入：基础/升级固定I级，建设选择按目标I—III级显示，IV复用已选分支；95专项及423布局检查通过，游戏显示待用户复测。",
+      "artwork_status": "v0.13.14已接入：基础/升级固定I级，建设选择按目标I—III显示，IV复用分支；95专项/423布局通过，用户确认本次卡图无问题。",
       "basic_tower_art_sources": [
         {
           "asset_id": "MAGES_1",
@@ -1075,7 +1075,7 @@
       "design_rules": "群体攻击牌，先对所有敌人造成6点伤害，再建造或升级炮塔。即时伤害按原版攻击结算，并享受攻击结算时已存在炮塔的增伤与穿透；随后建造或升级不追溯改变本次伤害。升级仅费用1降至0。",
       "runtime_implemented": true,
       "artwork_source": "王国保卫战1：I级矮人炮塔百科大全演示图",
-      "artwork_status": "v0.13.14已接入：基础/升级固定I级，建设选择按目标I—III级显示，IV复用已选分支；95专项及423布局检查通过，游戏显示待用户复测。",
+      "artwork_status": "v0.13.14已接入：基础/升级固定I级，建设选择按目标I—III显示，IV复用分支；95专项/423布局通过，用户确认本次卡图无问题。",
       "basic_tower_art_sources": [
         {
           "asset_id": "ARTILLERY_1",
@@ -6035,7 +6035,7 @@
     "placement": "ColorRect子节点，ShowBehindParent=true，FullRect，忽略鼠标",
     "reuse": "只创建一次；切换到非适用卡牌隐藏；跟随原生插画显隐/遮罩",
     "preserve": "原始PNG与透明边缘、图片比例、外沿可用提示光、英雄Power头像及牌效",
-    "validation": "v0.13.14新增12张一代基础塔百科图，来源逐字节复现、95项内嵌/原生Portrait路由/真实建造选择专项及423项布局检查通过；完整回归与55资源路径通过。最近游戏验收v0.13.13，新增游戏显示待用户复测。",
+    "validation": "v0.13.14来源逐字节复现、95项基础塔卡图专项/423项布局检查及既有回归通过；用户确认本次卡图无问题，临时包已清理并核对原before。逐图、完整读档、联机等专项不扩大认定。",
     "construction_choices": "普通四建造牌固定I级；选择牌通过ConstructionChoiceLevel读取目标等级I—III对应图；IV通过ConstructionChoiceBranch复用既有分支图，不按标题解析、不改变玩法。"
   }
 }
