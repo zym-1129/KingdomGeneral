@@ -198,12 +198,32 @@ internal static class GeneralEventChecks
         foreach (var enemy in state.Enemies) enemy.Monster!.OnSideSwitch();
         Check(boss.Monster!.NextMove.Intents.OfType<SingleAttackIntent>().Single().GetTotalDamage([playerCombat.Creature], boss) == 16,
             "Native gaze intent displays the actual strengthened damage.");
+        Check(boss.GetPowerAmount<WeakPower>() == 0, "Unmodified gaze fixture has no Weak.");
+        // AttackIntent applies combat modifiers only for the local player.
+        var previousIntentNetId = MegaCrit.Sts2.Core.Context.LocalContext.NetId;
+        MegaCrit.Sts2.Core.Context.LocalContext.NetId = playerCombat.NetId;
+        await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), boss, 2, playerCombat.Creature, null);
+        var weakGazeDamage = boss.Monster.NextMove.Intents.OfType<SingleAttackIntent>().Single().GetTotalDamage([playerCombat.Creature], boss);
+        Check(weakGazeDamage == 12,
+            $"Native Weak makes strengthened gaze display 12, coinciding with the old base damage; actual={weakGazeDamage}, Weak={boss.GetPowerAmount<WeakPower>()}.");
+        await PowerCmd.Remove(boss.GetPower<WeakPower>()!);
+        Check(boss.Monster.NextMove.Intents.OfType<SingleAttackIntent>().Single().GetTotalDamage([playerCombat.Creature], boss) == 16,
+            "Removing Weak restores gaze preview to 16 without rebuilding its move.");
+        MegaCrit.Sts2.Core.Context.LocalContext.NetId = previousIntentNetId;
         await boss.TakeTurn();
         Check(playerCombat.Creature.CurrentHp == 59, "Actual gaze attack deals 16.");
         boss.Monster!.RollMove([playerCombat.Creature]);
         var slamIntent = boss.Monster.NextMove.Intents.OfType<MultiAttackIntent>().Single();
         Check(slamIntent.GetTotalDamage([playerCombat.Creature], boss) == 16 && slamIntent.Repeats == 2,
             "Native slam intent displays eight damage twice.");
+        MegaCrit.Sts2.Core.Context.LocalContext.NetId = playerCombat.NetId;
+        await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), boss, 2, playerCombat.Creature, null);
+        Check(slamIntent.GetTotalDamage([playerCombat.Creature], boss) == 12 && slamIntent.Repeats == 2,
+            "Native Weak makes strengthened slam display six twice, coinciding with the old base damage.");
+        await PowerCmd.Remove(boss.GetPower<WeakPower>()!);
+        Check(slamIntent.GetTotalDamage([playerCombat.Creature], boss) == 16 && boss.GetPowerAmount<WeakPower>() == 0,
+            "Removing Weak restores slam preview to eight twice before the actual attack.");
+        MegaCrit.Sts2.Core.Context.LocalContext.NetId = previousIntentNetId;
         await boss.TakeTurn();
         Check(playerCombat.Creature.CurrentHp == 43, "Actual slam attacks twice for eight.");
         boss.Monster!.RollMove([playerCombat.Creature]);

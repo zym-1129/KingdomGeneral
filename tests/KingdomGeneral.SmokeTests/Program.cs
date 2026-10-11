@@ -8,8 +8,8 @@ using System.Text.Json;
 
 try
 {
-if (args.Length != 3)
-    throw new ArgumentException("Arguments: prototype DLL, game's assembly directory, BaseLib directory.");
+if (args.Length is not (3 or 4))
+    throw new ArgumentException("Arguments: prototype DLL, game's assembly directory, BaseLib directory, optional compatibility dependency directory.");
 
 var directories = args.Select(Path.GetFullPath).ToArray();
 AssemblyLoadContext.Default.Resolving += (_, name) =>
