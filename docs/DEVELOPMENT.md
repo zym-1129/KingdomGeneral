@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-11（Asia/Shanghai）。当前实现**v0.13.16**：四基础塔I—III及12个IV分支Buff接入原作建造菜单图标，16个PNG覆盖20种塔/分支/解锁显示用途；III→IV及同级分支替换同步刷新小图、大图与闪光。581项新增图标检查及全部既有回归通过，Release零警告零错误，游戏显示待复测。85张原作卡图、余14张不变，剩余21种非英雄Power图标待补。最近游戏验收v0.13.15（验收133806e、实现fcc2908）。
+更新日期：2026-10-11（Asia/Shanghai）。当前代码与最近游戏验收版本**v0.13.16**，实现提交`d1379a9`，验收记录见同名附注标签。用户确认塔Buff原作建造图标无问题：16个PNG覆盖四基础塔I—III、12个IV分支及四解锁Power，共20种显示用途；升级及同级分支替换同步换图。581项图标检查及既有回归证据保留，本轮仅做验收清理、文档/数据核验和Git保存，不改逻辑、不重复构建。85张原作卡图、余14张不变，剩余21种非英雄Power图标待补。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -12,7 +12,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近验收v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
+最近验收v0.13.16覆盖塔Buff原作建造图标及切换刷新（实现d1379a9）；v0.13.15覆盖基础塔建造音效（实现fcc2908、验收133806e）；v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
 
 ## 2. 已确认需求与角色身份
 
@@ -42,7 +42,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 ### 3.2 塔
 
-防御塔Buff使用16张原作建造菜单图标：I—III四系分别共用一代Archers/Barracks/Mages/Artillery图，达到IV后按ActiveBranch换12个分支图，未到IV保持基础图；四个上限解锁Power复用基础塔图。一至三代按tower_menus_data的tw_upgrade/action_arg/tt_title→image核对，四代按metagame_settings的tower_groups.quickmenu.main_level→main_icon核对（炙热宝石/死灵墓为塔组各等级共用的建造按钮），不用百科演示图、技能图或通用升级箭头。来源Assets/TowerPowerIcons/sources.json，extract_tower_power_icons.py --check逐字节复现；保留原比例、透明和原按钮边框。GeneralTowerIcons仅缓存不可变纹理，按实时Power等级/分支路由Icon/BigIcon；沿用既有NPower.Reload的英雄/塔共享CombatIcon与CombatFlashIcon调用点，不增加第二个Reload转译补丁。原生OnDisplayAmountChanged前为塔/解锁Power调用Reload，确保升级及同级替换时图像先于闪光刷新；不改变等级数字、玩法、英雄头像、卡图或其他Power图标。
+防御塔Buff使用16张原作建造菜单图标：I—III四系分别共用一代Archers/Barracks/Mages/Artillery图，达到IV后按ActiveBranch换12个分支图，未到IV保持基础图；四个上限解锁Power复用基础塔图。一至三代按tower_menus_data的tw_upgrade/action_arg/tt_title→image核对，四代按metagame_settings的tower_groups.quickmenu.main_level→main_icon核对（炙热宝石/死灵墓为塔组各等级共用的建造按钮），不用百科演示图、技能图或通用升级箭头。来源Assets/TowerPowerIcons/sources.json，extract_tower_power_icons.py --check逐字节复现；保留原比例、透明和原按钮边框。GeneralTowerIcons仅缓存不可变纹理，按实时Power等级/分支路由Icon/BigIcon；沿用既有NPower.Reload的英雄/塔共享CombatIcon与CombatFlashIcon调用点，不增加第二个Reload转译补丁。原生OnDisplayAmountChanged前为塔/解锁Power调用Reload，确保升级及同级替换时图像先于闪光刷新；不改变等级数字、玩法、英雄头像、卡图或其他Power图标。 v0.13.16已获用户游戏反馈通过；本轮不改图标或玩法，未据此认定所有读档、联机与遮罩组合均已验收。
 
 基础塔音效为四组13个原作Ogg（222584字节），来源Assets/BasicTowerAudio/sources.json及extract_basic_tower_audio.py --check。原kr1/game_templates.lua的tower_archer_1/barrack_1/mage_1/engineer_1分别绑定ArcherTaunt/BarrackTaunt/MageTaunt/EngineerTaunt；II/III直接继承I，无insert覆盖，按原sounds.lua完整sequence顺序循环（箭3/兵4/法3/炮3）、gain=0.6、非循环、无转码。GeneralBasicTowerAudio复用已验证的BaseLib ModSound/SFX模式，以独立AssetFile读取DLL；进度弱附着PlayerCombatState、按玩家/塔系隔离，普通牌和确认选择共用，本场跨回合保留、新战斗重置，不占玩法随机流或存档。GeneralTowerCmd.BuildWithAudio先await原Build，再核实等级实际增加才播放；普通四牌仅IsFirstInSeries走此包装，重复结算继续原Build。建设阵地、两种初始遗物及建筑大师的真实选择确认共用包装，不在选择卡OnPlay或预览时播放；不改原Build签名或牌效。普通牌升已解锁IV仍播放本牌基础塔组；IV能力牌继续既有GeneralTowerAudio，不重复基础音效。腐化药剂等直接Build及塔行动保持静默。
 
@@ -91,7 +91,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 ### 5.1 当前环境
 
-- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，最近验收v0.13.15；不补造更早历史。
+- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，最近验收v0.13.16；不补造更早历史。
 - 项目`src/KingdomGeneral/KingdomGeneral.csproj`，C#/.NET9；已核查SDK9.0.316与PowerShell。Mod ID为KingdomGeneral，独立角色模型，Placeholder仅复用视觉。
 - 游戏`D:/steam/steamapps/common/Slay the Spire 2`，已核查v0.111.0/41cef1ea、public-beta/Build24724944；BaseLib工坊3737335127，实际3.4.7。后续若本机版本变化，重新核对而非直接沿用旧签名。
 - 用户提供sts2.beta与BaseLib3.4.5反编译、其他Mod及旧AI项目为只读参考，现装程序集优先。[接口准备](reference/2026-10-04-source-readiness.md)及[原版统计](reference/sts2-v0.111.0-card-pools.md)保存原核查依据。
@@ -147,7 +147,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 - 核心机制与角色加载已完成，用户验证可选角、开局、进战斗。
 - 单人/多人/先古共99牌效和物品、事件、对白均已接入；对白用户反馈正常通关。当前任务已从扩充空效果转为美术补充、兼容修复与平衡验证。
 - 卡图已接入85张：18英雄、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科、4普通建造牌；余14张（12 Beta＋2借图）。新增12张I—III百科图覆盖四系建造菜单，沿用已验收透蓝修复；新增游戏显示已获本轮用户反馈通过。
-- 当前v0.13.15基础塔音效已获用户反馈通过并清理；此前游戏验收包括v0.13.14基础塔百科卡图、v0.13.13卡图透蓝修复；v0.13.10英雄技能/法术卡图；v0.13.9四级塔技能卡图；v0.13.8迪纳斯力量修正；v0.13.4人体蜂房、v0.13.6英雄语音为此前专项反馈。不能据此将全部卡牌组合、全部读档节点、全部联机组合划为验收。
+- 当前v0.13.16塔Buff图标已获用户反馈通过并清理，16原图覆盖20种塔/分支/解锁显示用途、余21种非英雄Power图标；此前v0.13.15基础塔音效已通过并清理。此前游戏验收包括v0.13.14基础塔百科卡图、v0.13.13卡图透蓝修复；v0.13.10英雄技能/法术卡图；v0.13.9四级塔技能卡图；v0.13.8迪纳斯力量修正；v0.13.4人体蜂房、v0.13.6英雄语音为此前专项反馈。不能据此将全部卡牌组合、全部读档节点、全部联机组合划为验收。
 - 本轮涉及的三文档正文已实际保存并通过第7.1节回读、差异及一致性核验，才具备报告完成和保存版本的条件。
 
 ## 9. 验证与问题处理
@@ -176,11 +176,11 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-v0.13.16 Release零警告零错误；TowerIconChecks新增581项及全部既有回归通过：16PNG内嵌/签名/尺寸/SHA256、原作建造绑定、四塔I—III、12分支未到IV/达IV/同级替换、实际Icon/BigIcon/战斗/闪光/悬停路由、解锁复用及玩家隔离。真实NPower.Reload调用点和OnDisplayAmountChanged刷新注册均检查；无头测试使用纹理身份替身，nativeRenderingTested=false，真实节点显示待游戏复测。提取--check逐字节复现原图与清单，联系表已人工查看。首次用例枚举分支HoverTips时触及原生中毒图标加载，已仅为非塔/非英雄图标加夹具兜底，生产逻辑未因此变更。启动日志改读DLL内嵌清单version并验证0.13.16，避免旧硬编码误报。
+v0.13.16 Release零警告零错误；TowerIconChecks新增581项及全部既有回归通过：16PNG内嵌/签名/尺寸/SHA256、原作建造绑定、四塔I—III、12分支未到IV/达IV/同级替换、实际Icon/BigIcon/战斗/闪光/悬停路由、解锁复用及玩家隔离。真实NPower.Reload调用点和OnDisplayAmountChanged刷新注册均检查；无头测试使用纹理身份替身，nativeRenderingTested=false；该无头测试不作为原生渲染证据，真实游戏显示另由本轮用户“没有问题”反馈确认，不扩大为全部显示组合专项。提取--check逐字节复现原图与清单，联系表已人工查看。首次用例枚举分支HoverTips时触及原生中毒图标加载，已仅为非塔/非英雄图标加夹具兜底，生产逻辑未因此变更。启动日志改读DLL内嵌清单version并验证0.13.16，避免旧硬编码误报。
 
-v0.13.16塔Buff图标已临时部署，仅本轮DLL与清单，receipt=installed-awaiting-user-test；tower-power-icons独立before/after已核对所属两文件及6本体/8其他Mod的SHA256和完整集合一致，游戏显示待复测。三文档原章节保存后磁盘回读、差异和本地链接核对通过；99牌/9兵种设计与CSV不变，原有200个PNG/Ogg逐文件Git对象哈希一致，仅新增16个图标。卡牌/对白目录、数据导出、55资源路径/两文件包及git diff --check通过。本轮使用独立tower-power-icons基线，测试退出后按receipt核验→Remove→cleanup，不提前创建验收标签。
+v0.13.16塔Buff图标已获用户“没有问题，保存版本，更新文档”反馈，实现提交d1379a9。Get-Process确认无SlayTheSpire2进程，执行python .work/tower-power-icons-baseline.py after核验已安装两文件的归属与哈希，再执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、mods/KingdomGeneral不存在。game-tower-power-icons-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致，仅删本轮DLL/清单和空目录，源码与artifacts保留。本轮只同步三文档原章节及JSON素材验收状态，磁盘回读、Git差异和本地链接核对后执行设计导出、卡牌/对白目录与git diff --check；99牌/9兵种设计、CSV及素材均不改，不重复构建或机制测试。保存本地验收提交及v0.13.16附注标签，不推送远程。此前581图标专项、全部既有回归、16原图复现、原有200个PNG/Ogg对象哈希及55资源路径/两文件包检查证据保留；本次用户反馈不扩大为所有语音、读档、联机或其他未单项验收的美术专项。
 
-魔眼旧数值复核（2026-10-11）：godot.log记录v0.13.15及授权目录加载；只读核对本轮兼容副本KingdomGeneral_53266B87367F398C372D35B6015EF7FAF2F42164DF61514643FA70452E0D9509_527806bccebf4e8980c98cdcc1ed2294/KingdomGeneral.dll，SHA256=5AF03A38B5049FBEB9393B6FB2AC283FECEB1EFDAB7648C4BD9F09C7642DDB13。原包SHA256=825952197DFBF1A7334E42F8884E133973EECB2930C16CC855925718543C8438，与本轮receipt一致。SmokeTests新增可选第四个兼容依赖目录参数，分别实际加载上述兼容副本与artifacts原包，两次完整回归均通过，事件检查133→138：无虚弱16/8×2及真实伤害、仆从6/触手9、召唤2虚弱保持；设置LocalContext.NetId后施加原生Weak显示12/6×2，移除即恢复。首轮夹具未设置本地玩家导致预览不应用修正，已修正测试上下文；首次兼容副本运行缺CrossVersionCompat依赖，已通过可选目录加载真实依赖解决。命令：dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:NuGetAudit=false -- <兼容副本DLL> <游戏程序集目录> <BaseLib目录> <CrossVersionCompat目录>。原包使用既有三个参数入口。日志中有烈焰火柱出牌，但退出后的存档未保存当时敌人状态；用户不确定是否有虚弱，因此仅确认加强保留，不能认定该次显示原因或问题已解决。未修改玩法、游戏存档或其他Mod，不重新构建/部署游戏包。Entry仍硬编码旧启动日志0.13.13，列入下次构建修正；实际包版本应看清单/哈希。
+魔眼旧数值复核（2026-10-11）：godot.log记录v0.13.15及授权目录加载；只读核对本轮兼容副本KingdomGeneral_53266B87367F398C372D35B6015EF7FAF2F42164DF61514643FA70452E0D9509_527806bccebf4e8980c98cdcc1ed2294/KingdomGeneral.dll，SHA256=5AF03A38B5049FBEB9393B6FB2AC283FECEB1EFDAB7648C4BD9F09C7642DDB13。原包SHA256=825952197DFBF1A7334E42F8884E133973EECB2930C16CC855925718543C8438，与本轮receipt一致。SmokeTests新增可选第四个兼容依赖目录参数，分别实际加载上述兼容副本与artifacts原包，两次完整回归均通过，事件检查133→138：无虚弱16/8×2及真实伤害、仆从6/触手9、召唤2虚弱保持；设置LocalContext.NetId后施加原生Weak显示12/6×2，移除即恢复。首轮夹具未设置本地玩家导致预览不应用修正，已修正测试上下文；首次兼容副本运行缺CrossVersionCompat依赖，已通过可选目录加载真实依赖解决。命令：dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:NuGetAudit=false -- <兼容副本DLL> <游戏程序集目录> <BaseLib目录> <CrossVersionCompat目录>。原包使用既有三个参数入口。日志中有烈焰火柱出牌，但退出后的存档未保存当时敌人状态；用户不确定是否有虚弱，因此仅确认加强保留，不能认定该次显示原因或问题已解决。未修改玩法、游戏存档或其他Mod，不重新构建/部署游戏包。该次Entry仍硬编码旧启动日志0.13.13；已在v0.13.16改读内嵌清单并验证，实际包版本仍应结合清单/哈希核对。
 
 v0.13.15 Release零警告零错误；新增BasicTowerAudioChecks 240项通过，覆盖13资源真实ModSound构造→内嵌读取→Vorbis解码入口、SHA256、原音量、四普通牌基础/升级/自动打出及I—III逐级建设、满级无误播、重复结算不重复声音但照常升级、菜单与普通牌共享轮换、真实建设阵地I—III菜单与初始遗物确认、普通牌升解锁IV、玩家隔离/新战斗重置/死亡静默。完整SmokeTests通过，99模型/198描述/99升级预览、747 IV塔音效、1129英雄音效、95基础塔卡图、423布局及全部既有机制回归保持。提取--check逐字节复现13音频及继承绑定，55资源路径/两文件包通过；无头测试nativeRenderingTested=false，实际基础塔音效已获用户反馈通过；不扩大为逐句及联机专项验收。
 
@@ -245,9 +245,9 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 - [x] v0.13.15四普通牌及建造选择接入一代四系13段建造/升级音效，240专项及全部回归通过；游戏听感已获用户反馈通过，临时包已清理。
 
-### 真正待办
+- [x] v0.13.16塔Buff原作建造图标及切换刷新已获用户游戏反馈通过；581项本地图标检查证据保留。游戏退出后按tower-power-icons原before清理通过，receipt=removed，临时目录不存在。
 
-- [ ] v0.13.16塔Buff图标游戏复测：基础I—III、III→IV、小图/大图/闪光、同系IV替换与四解锁图标；测试退出后按tower-power-icons原before清理。
+### 真正待办
 
 - [ ] 补余14张卡图；继续角色、士兵、事件敌人、遗物/药水/事件及其余21种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
@@ -255,7 +255,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：复测v0.13.16塔Buff图标及分支刷新，结束退出后按独立tower-power-icons原before清理；继续余14张卡图及21种其他Power图标。魔眼无虚弱旧数值尚未复现，完整读档、联机与逐句语音专项保持。
+下一实现目标等待用户指定；v0.13.16塔Buff图标已验收并清理。剩余14张卡图与21种其余Power图标继续按原素材清单补充。魔眼游戏显示旧值未复现，勿无依据改平衡；读档、联机及音画专项保持。
 
 ## 12. 工作记录
 
