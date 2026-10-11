@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-11（Asia/Shanghai）。当前实现**v0.13.14**：四张普通建造牌使用一代I级百科演示图，建设选择牌按目标I—III级显示，共12张原作演示图；IV选择复用已选分支图。Release零警告零错误，95项基础塔卡图检查及423项布局钩子检查、既有回归通过，游戏显示已获本轮用户反馈通过。现有85张原作卡图，余14张（12 Beta＋打击/防御2借图）；99牌效果不变。最近游戏验收v0.13.14（实现f4ed013），用户确认本次卡图无问题。
+更新日期：2026-10-11（Asia/Shanghai）。当前实现**v0.13.15**：四张普通建造牌及箭塔/兵营/法师塔/炮塔I—III等建设选择接入一代原作建造/升级语音，四组13个Ogg，原顺序/音量、非循环；实际建造成功后播放，预览与满级不播。Release零警告零错误，240项新增音效检查及全部回归通过，听感待用户复测。85张原作卡图、余14张，99牌效果不变。最近游戏验收v0.13.14（实现f4ed013，验收提交90b2dba）。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -12,7 +12,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近验收v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
+最近验收v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
 
 ## 2. 已确认需求与角色身份
 
@@ -41,6 +41,8 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 共享卡图显示在GeneralTechnologyPortraits.FitPortrait中增加不透明底层：NeedsBackdrop识别85张已接入原作图的牌，分别在%Portrait和%AncientPortrait创建命名GeneralPortraitBackdrop的ColorRect子节点，#2B2520FF、FullRect、ShowBehindParent=true、MouseFilter.Ignore。底层遮住透明像素及等比缩放留白，卡图仍为原PNG、原比例，Power头像不变；不改原版Highlight/可用提示Shader，也不全局删光效。底层受父插画原生显隐和CanvasGroup遮罩约束，反复刷新复用同节点，切换到未补图牌/其他角色时隐藏，避免污染池化NCard。原有非英雄等比布局恢复及先古英雄布局钩子保持。
 
 ### 3.2 塔
+
+基础塔音效为四组13个原作Ogg（222584字节），来源Assets/BasicTowerAudio/sources.json及extract_basic_tower_audio.py --check。原kr1/game_templates.lua的tower_archer_1/barrack_1/mage_1/engineer_1分别绑定ArcherTaunt/BarrackTaunt/MageTaunt/EngineerTaunt；II/III直接继承I，无insert覆盖，按原sounds.lua完整sequence顺序循环（箭3/兵4/法3/炮3）、gain=0.6、非循环、无转码。GeneralBasicTowerAudio复用已验证的BaseLib ModSound/SFX模式，以独立AssetFile读取DLL；进度弱附着PlayerCombatState、按玩家/塔系隔离，普通牌和确认选择共用，本场跨回合保留、新战斗重置，不占玩法随机流或存档。GeneralTowerCmd.BuildWithAudio先await原Build，再核实等级实际增加才播放；普通四牌仅IsFirstInSeries走此包装，重复结算继续原Build。建设阵地、两种初始遗物及建筑大师的真实选择确认共用包装，不在选择卡OnPlay或预览时播放；不改原Build签名或牌效。普通牌升已解锁IV仍播放本牌基础塔组；IV能力牌继续既有GeneralTowerAudio，不重复基础音效。腐化药剂等直接Build及塔行动保持静默。
 
 12张IV塔牌的建造音效由GeneralTowerCard.OnPlay在IsFirstInSeries时调用GeneralTowerAudio.PlayBuild，先请求音频再执行既有SelectBranch；基础/升级及自动打出一致，不以达到IV为播放前提。直接Build/SelectBranch、塔行动、普通建造牌、遗物与药水不触发此卡牌语音。六个原sequence事件保留全部原文件顺序并循环，按PlayerCombatState弱附着的玩家/分支索引独立记录，本场不中途重置，新战斗重置，不占玩法存档或随机流。T200的sound_events.insert数组同时播放MechTauntReady和MechSpawn；四代炙热宝石/死灵墓严格取level4.build_taunt_4。共12分支、27轮换位置、28 Ogg（555193字节），保留原gain/volume、非循环，经BaseLib SFX管理音量与生命周期。TowerSound使用独立AssetFile读取DLL，捕获播放异常避免中断建设；不复用继承的ModSound.File。extract_tower_build_audio.py只解析LuaJIT中原实体定义的局部sound_events.insert字面赋值及KR4 plist，不执行原作脚本、不转码；sources.json含实体/事件、绑定/音频哈希及codec/时长，--check重读原作逐字节核对。
 
@@ -143,7 +145,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 - 核心机制与角色加载已完成，用户验证可选角、开局、进战斗。
 - 单人/多人/先古共99牌效和物品、事件、对白均已接入；对白用户反馈正常通关。当前任务已从扩充空效果转为美术补充、兼容修复与平衡验证。
 - 卡图已接入85张：18英雄、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科、4普通建造牌；余14张（12 Beta＋2借图）。新增12张I—III百科图覆盖四系建造菜单，沿用已验收透蓝修复；新增游戏显示已获本轮用户反馈通过。
-- 最近游戏验收为v0.13.13卡图透蓝修复；v0.13.10英雄技能/法术卡图；v0.13.9四级塔技能卡图；v0.13.8迪纳斯力量修正；v0.13.4人体蜂房、v0.13.6英雄语音为此前专项反馈。不能据此将全部卡牌组合、全部读档节点、全部联机组合划为验收。
+- 当前v0.13.15基础塔音效本地检查通过，听感待复测；最近游戏验收为v0.13.14基础塔百科卡图、v0.13.13卡图透蓝修复；v0.13.10英雄技能/法术卡图；v0.13.9四级塔技能卡图；v0.13.8迪纳斯力量修正；v0.13.4人体蜂房、v0.13.6英雄语音为此前专项反馈。不能据此将全部卡牌组合、全部读档节点、全部联机组合划为验收。
 - 本轮涉及的三文档正文已实际保存并通过第7.1节回读、差异及一致性核验，才具备报告完成和保存版本的条件。
 
 ## 9. 验证与问题处理
@@ -162,6 +164,7 @@ python scripts/extract_tower_skill_portraits.py --check
 python scripts/extract_hero_spell_portraits.py --check
 python scripts/extract_tower_portraits.py --check
 python scripts/extract_basic_tower_portraits.py --check
+python scripts/extract_basic_tower_audio.py --check
 python scripts/extract_tower_build_audio.py --check
 python scripts/test_portrait_backdrop_render.py
 dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnableWorkloadResolver=false -p:NuGetAudit=false -- artifacts/KingdomGeneral/KingdomGeneral.dll "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64" "D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib"
@@ -170,6 +173,10 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 文档整理仅执行对应一致性/链接/数据导出检查，不无故重新构建、测试机制或部署。源码机制修改则跑相关逻辑及所需回归；资源修改核对实际内嵌/路径。记录实际命令与结果，编译、本地逻辑、原生显示和用户反馈分别报告。
 
 ### 9.2 最近已有验证证据
+
+v0.13.15 Release零警告零错误；新增BasicTowerAudioChecks 240项通过，覆盖13资源真实ModSound构造→内嵌读取→Vorbis解码入口、SHA256、原音量、四普通牌基础/升级/自动打出及I—III逐级建设、满级无误播、重复结算不重复声音但照常升级、菜单与普通牌共享轮换、真实建设阵地I—III菜单与初始遗物确认、普通牌升解锁IV、玩家隔离/新战斗重置/死亡静默。完整SmokeTests通过，99模型/198描述/99升级预览、747 IV塔音效、1129英雄音效、95基础塔卡图、423布局及全部既有机制回归保持。提取--check逐字节复现13音频及继承绑定，55资源路径/两文件包通过；无头测试nativeRenderingTested=false，实际听感等待用户反馈。
+
+v0.13.15基础塔建造音效已临时部署，仅本轮DLL与清单，receipt=installed-awaiting-user-test；basic-tower-audio独立before/after已核对两文件归属及6本体/8其他Mod的SHA256和完整集合一致。测试结束且退出后按receipt核验→Remove→basic-tower-audio-baseline.py cleanup，再保存游戏验收；不提前创建v0.13.15标签。
 
 v0.13.14 Release零警告零错误；完整SmokeTests通过，新增95项BasicTowerPortraitChecks覆盖12PNG内嵌/尺寸/哈希、四普通牌基础与升级I级路由、真实GeneralTowerCmd.Choices和Build逐级I—III、III上限及全部12个IV分支复用。PortraitBackdropChecks从399扩展至423项，覆盖等级选择、普通/先古节点与复用隐藏；55资源路径、99模型/198描述/99升级预览及既有回归通过。extract_basic_tower_portraits.py --check重新读取原安装包，12张PNG及sources.json逐字节一致；12图接触表已人工查看。全部99牌玩法字段、既有PNG/Ogg保持不变。nativeRenderingTested=false，本轮未重跑已有局部渲染探针，不据无头检查宣称游戏UI验收。
 
@@ -228,6 +235,8 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 - [x] 本机六代图片/动画配置/音频归档、1476 DDS浏览副本、导航索引与全量哈希核验；Lua辅助恢复状态明确分离。
 - [x] v0.13.14四普通牌及四系I—III建设选择接入一代百科演示图，12原图复现、95专项/423布局与全部回归通过；游戏显示已获用户反馈通过。
 
+- [x] v0.13.15四普通牌及建造选择接入一代四系13段建造/升级音效，240专项及全部回归通过；游戏听感待反馈。
+
 ### 真正待办
 
 - [ ] 补余14张卡图；继续角色、士兵、事件敌人、遗物/药水/事件及非英雄Power美术。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
@@ -236,7 +245,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-下一步：复测v0.13.14四普通建造牌基础/升级固定I级图，建设选择四系I—III对应图、IV分支图及比例/外沿提示；测试结束退出后按本轮独立基线清理再保存验收。继续余14张卡图与角色/士兵等素材；塔建造音效、完整读档、联机和逐句语音仍按专项核对。
+下一步：复测v0.13.15四普通牌与建设选择I—III的音效，包含初始遗物选塔、基础/升级、连续建设的轮换及满级静默；测试结束退出后按basic-tower-audio原before清理，再保存验收。v0.13.14卡图已验收并清理；继续余14张卡图，完整读档、联机和逐句语音等专项保持。
 
 ## 12. 工作记录
 

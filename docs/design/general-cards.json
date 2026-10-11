@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.14基础塔百科卡图获用户反馈通过，临时包已清理且本体/其他Mod原基线一致；85张原作卡图，余14张，99牌效果不变。",
+  "status": "v0.13.15基础塔建造/升级音效：四普通牌及建造选择共享一代四组13段语音，240专项和全部回归通过，听感待复测；最近游戏验收v0.13.14，原测试包清理及原基线核验完成。99牌效果与85/14卡图数量保持。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -759,7 +759,78 @@
           "sha256": "8661b110d3f2fbef4fd54a97afff9c28a7e773566d79b9d4c6135169d4c0c683",
           "identity_check": "KR1 tower_data entity -> encyclopedia format/icon -> fullhd illustration; complete frame, unchanged aspect ratio."
         }
-      ]
+      ],
+      "tower_build_audio_source": {
+        "card_id": "GENERAL_BUILD_ARCHERS",
+        "kind": "Archers",
+        "game": 1,
+        "binding": "sound_events.insert",
+        "entity": "tower_archer_1",
+        "definition_instruction": 3119,
+        "assignment_instruction": 3371,
+        "inherited_levels": [
+          {
+            "entity": "tower_archer_2",
+            "inherits": "tower_archer_1",
+            "definition_instruction": 3376
+          },
+          {
+            "entity": "tower_archer_3",
+            "inherits": "tower_archer_1",
+            "definition_instruction": 3447
+          }
+        ],
+        "levels": [
+          1,
+          2,
+          3
+        ],
+        "settings": "kr1/game_templates.lua",
+        "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+        "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+        "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+        "original_mode": "sequence",
+        "playback_order": "listed_order_loop",
+        "variants": [
+          [
+            {
+              "sound_key": "ArcherTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Archer_Ready.ogg",
+              "resource_file": "Archers_01.ogg",
+              "sha256": "37a4d063d65fc8780772af10fd8c453ad533a7831b5016540709751688139d85",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.266395
+            }
+          ],
+          [
+            {
+              "sound_key": "ArcherTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Archer_Taunt1.ogg",
+              "resource_file": "Archers_02.ogg",
+              "sha256": "605f35b1aa56ebe6ee96b0108905b8f21efddba472777caeeaca0556ca8aa8b6",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.156077
+            }
+          ],
+          [
+            {
+              "sound_key": "ArcherTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Archer_Taunt2.ogg",
+              "resource_file": "Archers_03.ogg",
+              "sha256": "2e966e9fa2e6170f974a57889a99e6c8fda2eb71e28536b5177ce820f4aa0ce9",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.109501
+            }
+          ]
+        ]
+      },
+      "tower_build_audio_status": "v0.13.15一代基础塔insert原组：实际建造/升级成功且首次结算播放；与确认建设选择共享本场每玩家/塔系顺序，新战斗重置。原音量/非循环/无转码；240专项及完整回归通过，听感待用户复测。"
     },
     {
       "id": "GENERAL_BUILD_BARRACKS",
@@ -904,7 +975,90 @@
           "sha256": "4a96ea72b17a577538d66bd536581bb3714c6f4539416f4564c2d1b585ae276c",
           "identity_check": "KR1 tower_data entity -> encyclopedia format/icon -> fullhd illustration; complete frame, unchanged aspect ratio."
         }
-      ]
+      ],
+      "tower_build_audio_source": {
+        "card_id": "GENERAL_BUILD_BARRACKS",
+        "kind": "Barracks",
+        "game": 1,
+        "binding": "sound_events.insert",
+        "entity": "tower_barrack_1",
+        "definition_instruction": 3518,
+        "assignment_instruction": 3673,
+        "inherited_levels": [
+          {
+            "entity": "tower_barrack_2",
+            "inherits": "tower_barrack_1",
+            "definition_instruction": 3682
+          },
+          {
+            "entity": "tower_barrack_3",
+            "inherits": "tower_barrack_1",
+            "definition_instruction": 3717
+          }
+        ],
+        "levels": [
+          1,
+          2,
+          3
+        ],
+        "settings": "kr1/game_templates.lua",
+        "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+        "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+        "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+        "original_mode": "sequence",
+        "playback_order": "listed_order_loop",
+        "variants": [
+          [
+            {
+              "sound_key": "BarrackTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Barrack_Ready.ogg",
+              "resource_file": "Barracks_01.ogg",
+              "sha256": "2ecd9a99ab6f53dd2721824267fbbb9e8724537efd4a9cf198f3f39199f991de",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.694263
+            }
+          ],
+          [
+            {
+              "sound_key": "BarrackTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Barrack_Taunt1.ogg",
+              "resource_file": "Barracks_02.ogg",
+              "sha256": "d1124a6899dbe1d291a56add1fddb00c2a4ae89395787d01823389cc3987a697",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.061134
+            }
+          ],
+          [
+            {
+              "sound_key": "BarrackTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Barrack_Taunt2.ogg",
+              "resource_file": "Barracks_03.ogg",
+              "sha256": "431a4fa305a1e446b24b56fe07a9d5be435b213d6c946b0b160704a8475782e9",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.052698
+            }
+          ],
+          [
+            {
+              "sound_key": "BarrackTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Barrack_Move.ogg",
+              "resource_file": "Barracks_04.ogg",
+              "sha256": "e0ce75eec83ed1628d94cba823dd373c9ccc8a4f4c18491b50ae194a447f12c6",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 0.935079
+            }
+          ]
+        ]
+      },
+      "tower_build_audio_status": "v0.13.15一代基础塔insert原组：实际建造/升级成功且首次结算播放；与确认建设选择共享本场每玩家/塔系顺序，新战斗重置。原音量/非循环/无转码；240专项及完整回归通过，听感待用户复测。"
     },
     {
       "id": "GENERAL_BUILD_MAGES",
@@ -1049,7 +1203,78 @@
           "sha256": "4ab90733957fb123e376c8c1bcee08aa541bcf27fad25fe64e9f6e0fe8b4fca2",
           "identity_check": "KR1 tower_data entity -> encyclopedia format/icon -> fullhd illustration; complete frame, unchanged aspect ratio."
         }
-      ]
+      ],
+      "tower_build_audio_source": {
+        "card_id": "GENERAL_BUILD_MAGES",
+        "kind": "Mages",
+        "game": 1,
+        "binding": "sound_events.insert",
+        "entity": "tower_mage_1",
+        "definition_instruction": 2403,
+        "assignment_instruction": 2625,
+        "inherited_levels": [
+          {
+            "entity": "tower_mage_2",
+            "inherits": "tower_mage_1",
+            "definition_instruction": 2630
+          },
+          {
+            "entity": "tower_mage_3",
+            "inherits": "tower_mage_1",
+            "definition_instruction": 2693
+          }
+        ],
+        "levels": [
+          1,
+          2,
+          3
+        ],
+        "settings": "kr1/game_templates.lua",
+        "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+        "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+        "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+        "original_mode": "sequence",
+        "playback_order": "listed_order_loop",
+        "variants": [
+          [
+            {
+              "sound_key": "MageTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Mage_Ready.ogg",
+              "resource_file": "Mages_01.ogg",
+              "sha256": "9b620229bc83f3e9394b269663cbe08ed0fe5ecf920b991a225b97027413c4cb",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.65619
+            }
+          ],
+          [
+            {
+              "sound_key": "MageTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Mage_Taunt1.ogg",
+              "resource_file": "Mages_02.ogg",
+              "sha256": "65dcc5c7b2bb0661dd96596f31c4e9223e173aa994ad1d3b5069254b4a423561",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.084694
+            }
+          ],
+          [
+            {
+              "sound_key": "MageTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Mage_Taunt2.ogg",
+              "resource_file": "Mages_03.ogg",
+              "sha256": "18f551dd09de34f61fe2124e6d00b3f1aaf17ff75dcb9d0a619fc661592fa125",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.837687
+            }
+          ]
+        ]
+      },
+      "tower_build_audio_status": "v0.13.15一代基础塔insert原组：实际建造/升级成功且首次结算播放；与确认建设选择共享本场每玩家/塔系顺序，新战斗重置。原音量/非循环/无转码；240专项及完整回归通过，听感待用户复测。"
     },
     {
       "id": "GENERAL_BUILD_ARTILLERY",
@@ -1194,7 +1419,78 @@
           "sha256": "216e5d66b01e7606831606ad456a748409b006d3973e3f0a7ef24fcb059c0062",
           "identity_check": "KR1 tower_data entity -> encyclopedia format/icon -> fullhd illustration; complete frame, unchanged aspect ratio."
         }
-      ]
+      ],
+      "tower_build_audio_source": {
+        "card_id": "GENERAL_BUILD_ARTILLERY",
+        "kind": "Artillery",
+        "game": 1,
+        "binding": "sound_events.insert",
+        "entity": "tower_engineer_1",
+        "definition_instruction": 2756,
+        "assignment_instruction": 2931,
+        "inherited_levels": [
+          {
+            "entity": "tower_engineer_2",
+            "inherits": "tower_engineer_1",
+            "definition_instruction": 2936
+          },
+          {
+            "entity": "tower_engineer_3",
+            "inherits": "tower_engineer_1",
+            "definition_instruction": 3025
+          }
+        ],
+        "levels": [
+          1,
+          2,
+          3
+        ],
+        "settings": "kr1/game_templates.lua",
+        "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+        "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+        "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+        "original_mode": "sequence",
+        "playback_order": "listed_order_loop",
+        "variants": [
+          [
+            {
+              "sound_key": "EngineerTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Artillery_Ready.ogg",
+              "resource_file": "Artillery_01.ogg",
+              "sha256": "17f1188e4ee1949151d9587e2210913526de36d47d20d73d6cee5ecd9aa476a9",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.160385
+            }
+          ],
+          [
+            {
+              "sound_key": "EngineerTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Artillery_Taunt1.ogg",
+              "resource_file": "Artillery_02.ogg",
+              "sha256": "8729d9f00a686e200c9733d8da6361f5b8c60bc67243a96e472ed2ab628815c4",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.955896
+            }
+          ],
+          [
+            {
+              "sound_key": "EngineerTaunt",
+              "source": "_assets/kr1-desktop/sounds/files/Artillery_Taunt2.ogg",
+              "resource_file": "Artillery_03.ogg",
+              "sha256": "e346bf3dce618d4773506b61d64533fdc1d0ef68c7f5ae5e5e17945b250100b7",
+              "volume": 0.6,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 1.993832
+            }
+          ]
+        ]
+      },
+      "tower_build_audio_status": "v0.13.15一代基础塔insert原组：实际建造/升级成功且首次结算播放；与确认建设选择共享本场每玩家/塔系顺序，新战斗重置。原音量/非循环/无转码；240专项及完整回归通过，听感待用户复测。"
     },
     {
       "id": "GENERAL_FIELD_SUPPLIES",
@@ -6037,5 +6333,24 @@
     "preserve": "原始PNG与透明边缘、图片比例、外沿可用提示光、英雄Power头像及牌效",
     "validation": "v0.13.14来源逐字节复现、95项基础塔卡图专项/423项布局检查及既有回归通过；用户确认本次卡图无问题，临时包已清理并核对原before。逐图、完整读档、联机等专项不扩大认定。",
     "construction_choices": "普通四建造牌固定I级；选择牌通过ConstructionChoiceLevel读取目标等级I—III对应图；IV通过ConstructionChoiceBranch复用既有分支图，不按标题解析、不改变玩法。"
+  },
+  "basic_tower_audio_rules": {
+    "version": "v0.13.15",
+    "card_ids": [
+      "GENERAL_BUILD_ARCHERS",
+      "GENERAL_BUILD_BARRACKS",
+      "GENERAL_BUILD_MAGES",
+      "GENERAL_BUILD_ARTILLERY"
+    ],
+    "groups": 4,
+    "ogg_files": 13,
+    "menu_levels": [
+      1,
+      2,
+      3
+    ],
+    "scope": "普通四牌与建设阵地/初始遗物/建筑大师的实际确认选择共享原组；普通牌仅首次结算，建设成功才播放；预览/取消/满级静默。直接Build、药水和塔行动无额外播放。",
+    "progress": "每玩家/塔系弱附着PlayerCombatState，本场跨回合与副本共享，新战斗重置；不使用玩法随机流或存档。",
+    "validation": "240项本地音效专项与全部回归通过，实际听感待用户复测。"
   }
 }

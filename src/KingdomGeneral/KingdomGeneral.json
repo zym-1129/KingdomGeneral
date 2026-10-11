@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（基础塔百科卡图）",
+  "name": "王国保卫战：将军（基础塔建造音效）",
   "author": "KingdomGeneral Mod Project",
-  "description": "将军角色Mod：四张普通建造牌使用一代I级百科演示图，建设选项按I—III级显示，IV沿用分支图；共85张原作卡图。依赖BaseLib。",
-  "version": "0.13.14",
+  "description": "四张普通建造牌及I—III级建造选择接入王国保卫战一代原作建造/升级音效，依赖BaseLib。",
+  "version": "0.13.15",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

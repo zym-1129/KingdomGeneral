@@ -94,6 +94,13 @@ public static class GeneralTowerCmd
                 return (option.Item1, (CardModel)card);
             }).ToArray();
     }
+    public static async Task BuildWithAudio(PlayerChoiceContext context, Player player, GeneralTowerKind kind, CardModel? source)
+    {
+        var before = Get(player, kind)?.Level ?? 0;
+        await Build(context, player, kind, source);
+        var after = Get(player, kind)?.Level ?? 0;
+        if (after > before) GeneralBasicTowerAudio.PlayBuild(player, kind);
+    }
     public static async Task Build(PlayerChoiceContext context, Player player, GeneralTowerKind kind, CardModel? source)
     {
         var previousLevel = Get(player, kind)?.Level ?? 0;

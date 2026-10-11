@@ -78,12 +78,12 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
             case "GENERAL_ANTI_CAVALRY": await Command(context, troops); break;
             case "GENERAL_AIR_FIRST":
                 if (Owner.Creature.GetPower<GeneralMageTowerPower>() is { } mage) await mage.Act(context); break;
-            case "GENERAL_BUILD_ARCHERS": await Build(context, GeneralTowerKind.Archers); break;
-            case "GENERAL_BUILD_BARRACKS": await Build(context, GeneralTowerKind.Barracks); break;
+            case "GENERAL_BUILD_ARCHERS": await Build(context, GeneralTowerKind.Archers, play.IsFirstInSeries); break;
+            case "GENERAL_BUILD_BARRACKS": await Build(context, GeneralTowerKind.Barracks, play.IsFirstInSeries); break;
             case "GENERAL_BUILD_MAGES":
                 await CardPileCmd.Draw(context, DynamicVars["Draw"].BaseValue, Owner);
-                await Build(context, GeneralTowerKind.Mages); break;
-            case "GENERAL_BUILD_ARTILLERY": await Build(context, GeneralTowerKind.Artillery); break;
+                await Build(context, GeneralTowerKind.Mages, play.IsFirstInSeries); break;
+            case "GENERAL_BUILD_ARTILLERY": await Build(context, GeneralTowerKind.Artillery, play.IsFirstInSeries); break;
             case "GENERAL_FIELD_SUPPLIES": await PlayerCmd.GainEnergy(troops.Length, Owner); break;
             case "GENERAL_REINFORCEMENTS":
                 for (var i = 0; i < V(1, 2); i++) await GeneralSoldierCmd.Summon(context, Owner, 1); break;
@@ -163,7 +163,9 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
             await attack.Execute(context);
         }
     }
-    private Task Build(PlayerChoiceContext context, GeneralTowerKind kind) => GeneralTowerCmd.Build(context, Owner, kind, this);
+    private Task Build(PlayerChoiceContext context, GeneralTowerKind kind, bool audio) => audio
+        ? GeneralTowerCmd.BuildWithAudio(context, Owner, kind, this)
+        : GeneralTowerCmd.Build(context, Owner, kind, this);
     private async Task Arrow(PlayerChoiceContext context, int times)
     { for (var i = 0; i < times; i++) if (Owner.Creature.GetPower<GeneralArcherTowerPower>() is { } arrow) await arrow.Act(context); }
     private static async Task Command(PlayerChoiceContext context, IEnumerable<Creature> troops, Creature? target = null)

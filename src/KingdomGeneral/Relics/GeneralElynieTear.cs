@@ -36,7 +36,7 @@ public abstract class GeneralStartingTear(string id) : GeneralRelic(id)
             var chosen = (await CardSelectCmd.FromSimpleGrid(context, options.Select(option => option.Card).ToArray(), Owner,
                 new CardSelectorPrefs(new LocString("relics", Id.Entry + ".selectionScreenPrompt"), 1))).FirstOrDefault();
             if (chosen is not null)
-                await GeneralTowerCmd.Build(context, Owner, options.Single(option => option.Card == chosen).Kind, null);
+                await GeneralTowerCmd.BuildWithAudio(context, Owner, options.Single(option => option.Card == chosen).Kind, null);
         }
     }
 }

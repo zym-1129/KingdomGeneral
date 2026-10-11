@@ -50,6 +50,8 @@
     <EmbeddedResource Include="Assets\TowerPortraits\sources.json" />
     <EmbeddedResource Include="Assets\BasicTowerPortraits\*.png" />
     <EmbeddedResource Include="Assets\BasicTowerPortraits\sources.json" />
+    <EmbeddedResource Include="Assets\BasicTowerAudio\*.ogg" />
+    <EmbeddedResource Include="Assets\BasicTowerAudio\sources.json" />
     <EmbeddedResource Include="Assets\HeroSelectionAudio\*.ogg" />
     <EmbeddedResource Include="Assets\HeroSelectionAudio\sources.json" />
     <EmbeddedResource Include="Assets\TowerBuildAudio\*.ogg" />

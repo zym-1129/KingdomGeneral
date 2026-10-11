@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-11（Asia/Shanghai）。当前实现**v0.13.14**：四张普通建造牌使用一代I级百科演示图，建设选择牌按目标I—III级显示，共12张原作演示图；IV选择复用已选分支图。Release零警告零错误，95项基础塔卡图检查及423项布局钩子检查、既有回归通过，游戏显示已获本轮用户反馈通过。现有85张原作卡图，余14张（12 Beta＋打击/防御2借图）；99牌效果不变。最近游戏验收v0.13.14（实现f4ed013），用户确认本次卡图无问题。
+更新日期：2026-10-11（Asia/Shanghai）。当前实现**v0.13.15**：四张普通建造牌及箭塔/兵营/法师塔/炮塔I—III等建设选择接入一代原作建造/升级语音，四组13个Ogg，原顺序/音量、非循环；实际建造成功后播放，预览与满级不播。Release零警告零错误，240项新增音效检查及全部回归通过，听感待用户复测。85张原作卡图、余14张，99牌效果不变。最近游戏验收v0.13.14（实现f4ed013，验收提交90b2dba）。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -31,7 +31,7 @@
 - 已核对环境：游戏`D:/steam/steamapps/common/Slay the Spire 2`，v0.111.0/public-beta/Build24724944；BaseLib3.4.7位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`。这是已有核查结果，每次环境变化后重新核对实际程序集。
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
 - 优先原版生命周期、命令、选择、随机流与存档机制；补丁只填实际缺口。战斗状态按玩家和战斗隔离，不用静态可变字段保存塔、士兵或冷却。
-- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/基础及四级塔百科PNG与英雄/四级塔建造Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
+- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/基础及四级塔百科PNG与英雄/基础及四级塔建造Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
 - 六代原作参考档案固定在`C:/Users/Lenovo/Desktop/王国保卫战反编译文件/王国保卫战1`至`王国保卫战6`。主要交付图片、动画配置和原始音频：2948 PNG、1476 DDS、5621 Ogg/57 MP3，EXO3明文表934份及XML plist2256份；DDS另转PNG，动画保留图集与配置，尚未逐帧裁切或转GIF。先查根README及各代素材导航/媒体索引，再查提取清单与处理报告。Lua可读副本仅辅助查资源绑定，严格/不完整/失败分开，语法通过不等于语义完全还原；4代原生C++程序未恢复完整源码。批量脚本为scripts/export_kingdom_rush_reference.py，归档和外部工具放桌面/.work，不纳入Mod包或Git，不执行导出Lua、不反向覆盖安装文件；本轮已核对六代整个安装目录SHA256与文件集合一致，18773份原件及衍生文件哈希通过；浏览导航已生成；当前基础塔百科卡图另按原安装包精确提取并独立核验。
 
 ## 必须保持的机制规则
@@ -58,6 +58,8 @@
 - 四张普通建造牌（修筑箭塔、征召步兵、设立法师塔、架设炮塔）基础/升级均固定使用一代I级百科演示图。建设选择牌通过ConstructionChoiceLevel显示目标I—III级，共12张演示图；IV选项按ConstructionChoiceBranch复用现有分支图。普通牌升级不换成II级图，选择等级仅为展示元数据，不改建造结算。原图由一代tower_data实体、icon/索引、encyclopedia_tower_fmt与百科UI绑定定位，完整裁出高清图集画面并保持比例；不使用建造按钮或技能图标。资源/来源清单为Assets/BasicTowerPortraits，extract_basic_tower_portraits.py --check逐字节复核。GeneralBasicTowerPortraits优先接入CustomPortrait，复用唯一FitPortrait及不透明底层；不另加布局钩子、不改Power或牌效。新增4张目录卡图与8张仅菜单使用的等级变体，不增加卡牌数量。
 
 ### 防御塔与增伤
+
+- 基础塔音效为四组13个原作Ogg（222584字节），来源Assets/BasicTowerAudio/sources.json及extract_basic_tower_audio.py --check。原kr1/game_templates.lua的tower_archer_1/barrack_1/mage_1/engineer_1分别绑定ArcherTaunt/BarrackTaunt/MageTaunt/EngineerTaunt；II/III直接继承I，无insert覆盖，按原sounds.lua完整sequence顺序循环（箭3/兵4/法3/炮3）、gain=0.6、非循环、无转码。GeneralBasicTowerAudio复用已验证的BaseLib ModSound/SFX模式，以独立AssetFile读取DLL；进度弱附着PlayerCombatState、按玩家/塔系隔离，普通牌和确认选择共用，本场跨回合保留、新战斗重置，不占玩法随机流或存档。GeneralTowerCmd.BuildWithAudio先await原Build，再核实等级实际增加才播放；普通四牌仅IsFirstInSeries走此包装，重复结算继续原Build。建设阵地、两种初始遗物及建筑大师的真实选择确认共用包装，不在选择卡OnPlay或预览时播放；不改原Build签名或牌效。普通牌升已解锁IV仍播放本牌基础塔组；IV能力牌继续既有GeneralTowerAudio，不重复基础音效。腐化药剂等直接Build及塔行动保持静默。 本地240项专项及全部回归通过，实际听感待用户复测。
 
 - 四级塔建造音效覆盖12张牌、28个Ogg/27个轮换位置，原作事件与文件见TowerBuildAudio/sources.json。GeneralTowerCard仅在CardPlay.IsFirstInSeries调用GeneralTowerAudio.PlayBuild；基础/升级、手动/自动打出共用，未到IV也随打牌播放，重复结算不重播。建造牌、初始遗物、药水及直接Build/SelectBranch不额外播放该语音；塔行动也不播放。原建造事件为sequence的按原组顺序循环，按玩家/塔分支弱附着PlayerCombatState，本场保留、新战斗重置；不消费玩法随机流。T200保留Ready＋Spawn两层同时播放，四代炙热宝石/死灵墓取level4的build_taunt_4。保留原gain、BaseLib SFX与非循环；独立AssetFile定位内嵌Ogg，不使用ModSound.File作资源名。提取--check逐字节复核原作绑定/音频，747项本地检查覆盖真实构造/解码入口与OnPlay；实际听感待v0.13.12用户复测。
 
@@ -105,12 +107,13 @@
 - `generate_card_catalog.py`同步99张本地化并只创建缺失模型，不覆盖既有逻辑；Build-General.ps1先--check。对白改总览原段后运行`sync_dialogue_catalog.py`。
 - 三文档维护必须执行本文开头的优先工作守则，以及[开发文档第7.1节](docs/DEVELOPMENT.md#71-三份文档同步与完成核验)；保存、磁盘回读、差异核对和适用检查均为完成条件，不能只更新页首状态。
 - Git跟踪源码/脚本/测试/正式数据/文档，忽略.work、artifacts、bin/obj、依赖程序集、反编译材料及个人缓存。仅管理本地仓库；远程创建/推送需另有用户指示。
-- 游戏复测通过后：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，最近v0.13.13；仅文档维护另作提交、不升游戏版本。
+- 游戏复测通过后：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，最近v0.13.14；仅文档维护另作提交、不升游戏版本。
 
 ## 部署与下一步
 
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
 - v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 - v0.13.14基础塔百科卡图已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-art-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交f4ed013，保存v0.13.14验收；此前未单项验收的音效、读档与联机专项不扩大认定。
-- 当前85张原作卡图、余14张（12 Beta＋打击/防御2借图）；下一步复测四普通建造牌及四塔I—III菜单卡图，保留12塔建造音效/IV百科卡图专项。角色、8士兵/3事件敌人、6遗物/3药水/2事件图及非英雄Power仍待补。
+- v0.13.15基础塔建造音效已临时部署，仅本轮DLL与清单，receipt=installed-awaiting-user-test；basic-tower-audio独立before/after已核对两文件归属及6本体/8其他Mod的SHA256和完整集合一致。测试结束且退出后按receipt核验→Remove→basic-tower-audio-baseline.py cleanup，再保存游戏验收；不提前创建v0.13.15标签。
+- 当前85张原作卡图、余14张（12 Beta＋打击/防御2借图）；下一步复测四普通牌和建造选择的基础塔音效，保留12塔建造音效/IV百科卡图专项。角色、8士兵/3事件敌人、6遗物/3药水/2事件图及非英雄Power仍待补。
 - 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.13反馈覆盖本次卡图透蓝修复，不扩大为上述专项全部通过。

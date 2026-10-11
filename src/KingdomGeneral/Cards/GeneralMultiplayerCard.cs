@@ -88,7 +88,7 @@ public abstract class GeneralMultiplayerCard(string id) : GeneralCard(id)
                     {
                         var kind = options.Single(option => option.Card == selected).Kind;
                         if (GeneralTowerCmd.Get(player, kind) is null)
-                            await GeneralTowerCmd.Build(context, player, kind, this);
+                            await GeneralTowerCmd.BuildWithAudio(context, player, kind, this);
                     }
                 }
                 if (player.Creature.IsAlive && player.Creature.CombatState == CombatState)

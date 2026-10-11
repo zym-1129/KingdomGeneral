@@ -24,6 +24,6 @@ public sealed class GeneralEstablishLine : GeneralCard
         var selected = (await CardSelectCmd.FromSimpleGrid(context, options.Select(option => option.Card).ToArray(),
             Owner, new CardSelectorPrefs(SelectionScreenPrompt, 1))).FirstOrDefault();
         if (selected is not null)
-            await GeneralTowerCmd.Build(context, Owner, options.Single(option => option.Card == selected).Kind, this);
+            await GeneralTowerCmd.BuildWithAudio(context, Owner, options.Single(option => option.Card == selected).Kind, this);
     }
 }
