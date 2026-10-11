@@ -31,6 +31,7 @@ public static class GeneralCombatPatches
         harmony.CreateClassProcessor(typeof(AttributedPoison)).Patch();
         harmony.CreateClassProcessor(typeof(AttributedPoisonPreview)).Patch();
         GeneralHeroPortraits.Register(harmony);
+        GeneralTowerIcons.Register(harmony);
         GeneralTechnologyPortraits.Register(harmony);
         GeneralSoldierPresentation.Register(harmony);
     }

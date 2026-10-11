@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-11（Asia/Shanghai）。当前实现与最近游戏验收**v0.13.15**（实现fcc2908）：四普通建造牌及四系I—III建设选择的一代建造/升级音效已获用户反馈通过，四组13个Ogg、240项专项及既有回归保留。临时包已清理，原6本体/8其他Mod哈希与完整集合一致。85张原作卡图、余14张，99牌效果不变。魔眼旧数值反馈正在核对：本轮实际加载的兼容DLL本地复核为16、8×2、2虚弱，仆从6/触手9；虚弱可使意图显示12、6×2，但尚未确定用户当时的状态，不据此认定游戏问题已解决。
+更新日期：2026-10-11（Asia/Shanghai）。当前实现**v0.13.16**：四基础塔I—III及12个IV分支Buff接入原作建造菜单图标，16个PNG覆盖20种塔/分支/解锁显示用途；III→IV及同级分支替换同步刷新小图、大图与闪光。581项新增图标检查及全部既有回归通过，Release零警告零错误，游戏显示待复测。85张原作卡图、余14张不变，剩余21种非英雄Power图标待补。最近游戏验收v0.13.15（验收133806e、实现fcc2908）。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -31,7 +31,7 @@
 - 已核对环境：游戏`D:/steam/steamapps/common/Slay the Spire 2`，v0.111.0/public-beta/Build24724944；BaseLib3.4.7位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`。这是已有核查结果，每次环境变化后重新核对实际程序集。
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
 - 优先原版生命周期、命令、选择、随机流与存档机制；补丁只填实际缺口。战斗状态按玩家和战斗隔离，不用静态可变字段保存塔、士兵或冷却。
-- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/基础及四级塔百科PNG与英雄/基础及四级塔建造Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
+- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/基础及四级塔百科PNG、塔Buff建造图标与英雄/基础及四级塔建造Ogg内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
 - 六代原作参考档案固定在`C:/Users/Lenovo/Desktop/王国保卫战反编译文件/王国保卫战1`至`王国保卫战6`。主要交付图片、动画配置和原始音频：2948 PNG、1476 DDS、5621 Ogg/57 MP3，EXO3明文表934份及XML plist2256份；DDS另转PNG，动画保留图集与配置，尚未逐帧裁切或转GIF。先查根README及各代素材导航/媒体索引，再查提取清单与处理报告。Lua可读副本仅辅助查资源绑定，严格/不完整/失败分开，语法通过不等于语义完全还原；4代原生C++程序未恢复完整源码。批量脚本为scripts/export_kingdom_rush_reference.py，归档和外部工具放桌面/.work，不纳入Mod包或Git，不执行导出Lua、不反向覆盖安装文件；本轮已核对六代整个安装目录SHA256与文件集合一致，18773份原件及衍生文件哈希通过；浏览导航已生成；当前基础塔百科卡图另按原安装包精确提取并独立核验。
 
 ## 必须保持的机制规则
@@ -59,7 +59,9 @@
 
 ### 防御塔与增伤
 
-- 基础塔音效为四组13个原作Ogg（222584字节），来源Assets/BasicTowerAudio/sources.json及extract_basic_tower_audio.py --check。原kr1/game_templates.lua的tower_archer_1/barrack_1/mage_1/engineer_1分别绑定ArcherTaunt/BarrackTaunt/MageTaunt/EngineerTaunt；II/III直接继承I，无insert覆盖，按原sounds.lua完整sequence顺序循环（箭3/兵4/法3/炮3）、gain=0.6、非循环、无转码。GeneralBasicTowerAudio复用已验证的BaseLib ModSound/SFX模式，以独立AssetFile读取DLL；进度弱附着PlayerCombatState、按玩家/塔系隔离，普通牌和确认选择共用，本场跨回合保留、新战斗重置，不占玩法随机流或存档。GeneralTowerCmd.BuildWithAudio先await原Build，再核实等级实际增加才播放；普通四牌仅IsFirstInSeries走此包装，重复结算继续原Build。建设阵地、两种初始遗物及建筑大师的真实选择确认共用包装，不在选择卡OnPlay或预览时播放；不改原Build签名或牌效。普通牌升已解锁IV仍播放本牌基础塔组；IV能力牌继续既有GeneralTowerAudio，不重复基础音效。腐化药剂等直接Build及塔行动保持静默。 本地240项专项及全部回归通过，实际听感待用户复测。
+- 防御塔Buff使用16张原作建造菜单图标：I—III四系分别共用一代Archers/Barracks/Mages/Artillery图，达到IV后按ActiveBranch换12个分支图，未到IV保持基础图；四个上限解锁Power复用基础塔图。一至三代按tower_menus_data的tw_upgrade/action_arg/tt_title→image核对，四代按metagame_settings的tower_groups.quickmenu.main_level→main_icon核对（炙热宝石/死灵墓为塔组各等级共用的建造按钮），不用百科演示图、技能图或通用升级箭头。来源Assets/TowerPowerIcons/sources.json，extract_tower_power_icons.py --check逐字节复现；保留原比例、透明和原按钮边框。GeneralTowerIcons仅缓存不可变纹理，按实时Power等级/分支路由Icon/BigIcon；沿用既有NPower.Reload的英雄/塔共享CombatIcon与CombatFlashIcon调用点，不增加第二个Reload转译补丁。原生OnDisplayAmountChanged前为塔/解锁Power调用Reload，确保升级及同级替换时图像先于闪光刷新；不改变等级数字、玩法、英雄头像、卡图或其他Power图标。
+
+- 基础塔音效为四组13个原作Ogg（222584字节），来源Assets/BasicTowerAudio/sources.json及extract_basic_tower_audio.py --check。原kr1/game_templates.lua的tower_archer_1/barrack_1/mage_1/engineer_1分别绑定ArcherTaunt/BarrackTaunt/MageTaunt/EngineerTaunt；II/III直接继承I，无insert覆盖，按原sounds.lua完整sequence顺序循环（箭3/兵4/法3/炮3）、gain=0.6、非循环、无转码。GeneralBasicTowerAudio复用已验证的BaseLib ModSound/SFX模式，以独立AssetFile读取DLL；进度弱附着PlayerCombatState、按玩家/塔系隔离，普通牌和确认选择共用，本场跨回合保留、新战斗重置，不占玩法随机流或存档。GeneralTowerCmd.BuildWithAudio先await原Build，再核实等级实际增加才播放；普通四牌仅IsFirstInSeries走此包装，重复结算继续原Build。建设阵地、两种初始遗物及建筑大师的真实选择确认共用包装，不在选择卡OnPlay或预览时播放；不改原Build签名或牌效。普通牌升已解锁IV仍播放本牌基础塔组；IV能力牌继续既有GeneralTowerAudio，不重复基础音效。腐化药剂等直接Build及塔行动保持静默。 本地240项专项及全部回归通过，v0.13.15基础塔音效已获用户反馈通过并清理。
 
 - 四级塔建造音效覆盖12张牌、28个Ogg/27个轮换位置，原作事件与文件见TowerBuildAudio/sources.json。GeneralTowerCard仅在CardPlay.IsFirstInSeries调用GeneralTowerAudio.PlayBuild；基础/升级、手动/自动打出共用，未到IV也随打牌播放，重复结算不重播。建造牌、初始遗物、药水及直接Build/SelectBranch不额外播放该语音；塔行动也不播放。原建造事件为sequence的按原组顺序循环，按玩家/塔分支弱附着PlayerCombatState，本场保留、新战斗重置；不消费玩法随机流。T200保留Ready＋Spawn两层同时播放，四代炙热宝石/死灵墓取level4的build_taunt_4。保留原gain、BaseLib SFX与非循环；独立AssetFile定位内嵌Ogg，不使用ModSound.File作资源名。提取--check逐字节复核原作绑定/音频，747项本地检查覆盖真实构造/解码入口与OnPlay；实际听感待v0.13.12用户复测。
 
@@ -96,7 +98,7 @@
 - 药水普通神奇药酒召集1步兵，罕见冰冻药水全体2虚弱＋8格挡，稀有腐化药剂建造/升级四塔各1级后本人失去2生命；不授予IV分支、不额外行动，自损不经士兵、不保底1生命。均CombatOnly。
 - 遗物小图/轮廓/大图统一missing_power.png，药水统一missing_potion.png；不再借用原版具体物品图。角色、士兵及打击/防御当前的借图是已有待替换资源，不扩大到新增物品。
 - 两事件已实现：安布拉封印仅单人将军第二幕以后，魔眼决战仅第一幕未知房间，每局各至多一次。魔眼胜利100金币＋2正常袋遗物＋原版Boss稀有牌三选一；不另发普通战斗奖励或地图Boss结算。显式控制台可绕过自然候选限制。
-- 魔眼基础意图16、8×2，召唤施加2虚弱，仆从6/触手9；原生意图会受力量/虚弱等修正。排查旧数值须核对实际加载DLL与原生意图，测试要设置LocalContext.NetId才能覆盖本地玩家预览修正；无虚弱显示旧数值尚未复现，不只凭源码或虚弱推断关闭问题。当前Entry启动日志仍硬编码0.13.13，不能用该行判断包版本；下次构建应修正。
+- 魔眼基础意图16、8×2，召唤施加2虚弱，仆从6/触手9；原生意图会受力量/虚弱等修正。排查旧数值须核对实际加载DLL与原生意图，测试要设置LocalContext.NetId才能覆盖本地玩家预览修正；无虚弱显示旧数值尚未复现，不只凭源码或虚弱推断关闭问题。旧包Entry启动日志硬编码0.13.13；v0.13.16改为读取内嵌同源清单version，避免再误报旧版本。
 - 两张先古牌稳定ID保留，杰拉尔德经古老牙齿转化；背负宿命之人经达弗尘封魔典指定获得升级牌。不得让其自然混入常规奖励。
 - 专属对话21段57句覆盖8位先古之民及建筑师，使用真实角色Entry与BaseLib分组；保留全局firstVisitEver优先、访问/胜利索引、原版WinRun/Both收尾。用户已确认正常通关，无新增对白配音。
 - 五张多人牌均已实现并于v0.13.0获用户反馈通过；每受益玩家各自控制士兵、承伤、塔和增伤。建筑大师由每名受益Player选择空塔位建I、满塔不升级，独立GeneralArchitectPower持续增伤2/3；不得由施法者替队友选塔。
@@ -116,5 +118,6 @@
 - v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 - v0.13.14基础塔百科卡图已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-art-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交f4ed013，保存v0.13.14验收；此前未单项验收的音效、读档与联机专项不扩大认定。
 - v0.13.15基础塔建造音效已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-audio-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交fcc2908，保存v0.13.15验收；本次反馈不扩大为全部语音、读档或联机专项通过。
-- 当前85张原作卡图、余14张（12 Beta＋打击/防御2借图）；下一步继续核对魔眼意图反馈及补图，保留12塔建造音效/IV百科卡图专项。角色、8士兵/3事件敌人、6遗物/3药水/2事件图及非英雄Power仍待补。
+- v0.13.16塔Buff图标已临时部署，仅本轮DLL与清单，receipt=installed-awaiting-user-test；tower-power-icons独立before/after已核对所属两文件及6本体/8其他Mod的SHA256和完整集合一致，游戏显示待复测。本轮使用独立tower-power-icons基线，测试退出后按receipt核验→Remove→cleanup，不提前创建验收标签。
+- 当前85张原作卡图、余14张（12 Beta＋打击/防御2借图）；下一步复测塔Buff图标及切换刷新，继续保留魔眼意图反馈和12塔建造音效/IV百科卡图专项。角色、8士兵/3事件敌人、6遗物/3药水/2事件图及其余21种非英雄Power图标仍待补。
 - 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.13反馈覆盖本次卡图透蓝修复，不扩大为上述专项全部通过。

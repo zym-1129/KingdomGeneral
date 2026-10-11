@@ -1,0 +1,498 @@
+[
+  {
+    "asset_id": "Archers",
+    "game": 1,
+    "tower": "tower_build_archer",
+    "name_key": "TOWER_ARCHER_1_NAME",
+    "original_name": "弓兵塔",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/holder/1/1",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0001",
+    "region": [
+      830,
+      639,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Archers.png",
+    "sha256": "cd975c4bbb59e287327c72b4f8750eaee4a4a9beaa4392bfb7ae15547ebc9eab",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "Barracks",
+    "game": 1,
+    "tower": "tower_build_barrack",
+    "name_key": "TOWER_BARRACK_1_NAME",
+    "original_name": "民兵兵营",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/holder/1/2",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0002",
+    "region": [
+      1006,
+      639,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Barracks.png",
+    "sha256": "bc3f9aa6bf20fb5269f2f68f465ee793318b0e2148565a98398c4eb7a59e8616",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "Mages",
+    "game": 1,
+    "tower": "tower_build_mage",
+    "name_key": "TOWER_MAGE_1_NAME",
+    "original_name": "法师塔",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/holder/1/3",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0003",
+    "region": [
+      1182,
+      639,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Mages.png",
+    "sha256": "a56031114399dd4861cd69d393ef0994b837a23eac13b50a40b68295f01061ef",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "Artillery",
+    "game": 1,
+    "tower": "tower_build_engineer",
+    "name_key": "TOWER_ENGINEER_1_NAME",
+    "original_name": "矮人炮塔",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/holder/1/4",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0004",
+    "region": [
+      1358,
+      639,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Artillery.png",
+    "sha256": "0160f9f0fda8c95dca433259a8c7a018852b113120f0796df0585952d82b0b98",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "Rangers",
+    "game": 1,
+    "tower": "tower_ranger",
+    "name_key": "TOWER_RANGERS_NAME",
+    "original_name": "游侠匿所",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/archer/3/1",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0011",
+    "region": [
+      654,
+      1274,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Rangers.png",
+    "sha256": "bb0c5c754c1b38eac6e91553b985820d5b8054f1df6d3165406a6dc2ee1b7c08",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "Musketeers",
+    "game": 1,
+    "tower": "tower_musketeer",
+    "name_key": "TOWER_MUSKETEERS_NAME",
+    "original_name": "火枪手要塞",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/archer/3/2",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0010",
+    "region": [
+      654,
+      1116,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Musketeers.png",
+    "sha256": "e07d41fc721ff23bdf51b37f4d2b3d776fe8dff4d1cde58c3442e5db653e21af",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "ArcaneArchers",
+    "game": 3,
+    "tower": "tower_arcane",
+    "name_key": "TOWER_ARCANE_NAME",
+    "original_name": "奥术弓手塔",
+    "binding": "kr3/data/tower_menus_data.lua",
+    "binding_path": "/archer/3/1",
+    "bindingSha256": "5ee23af2c951590079ba5170de501ef9ae4aab096f25143f2e9dd99d00d572f8",
+    "localization": "_assets/kr3-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "db2725faacf4c47ecc9c00fc233efbd2578a868c32a3b8196d9cffa288a73ff7",
+    "metadata": "_assets/kr3-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "cbc8e91882cea078e0b54fe2937d5ec6b2674b2e89991ad511e89f1f26489330",
+    "atlas": "_assets/kr3-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "9193e86ee1facf8ca8bfbb550ff82eb32a8fe39ad80930432438069ed4f18303",
+    "frame": "main_icons_0108",
+    "region": [
+      1025,
+      680,
+      61,
+      59
+    ],
+    "rotated": false,
+    "size": [
+      61,
+      59
+    ],
+    "file": "ArcaneArchers.png",
+    "sha256": "093006e92ec49273f3937db7388bc538f9cfd82e5de6b8bb149abffc4a7459c3",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "HolyOrder",
+    "game": 1,
+    "tower": "tower_paladin",
+    "name_key": "TOWER_PALADINS_NAME",
+    "original_name": "神圣秩序",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/barrack/3/1",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0008",
+    "region": [
+      654,
+      800,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "HolyOrder.png",
+    "sha256": "b6c7636bbaa2d4c4a087ddeb85f144e212a882aa076793d07b7deb0b77b5ddd3",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "Barbarians",
+    "game": 1,
+    "tower": "tower_barbarian",
+    "name_key": "TOWER_BARBARIANS_NAME",
+    "original_name": "蛮族大殿",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/barrack/3/2",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0009",
+    "region": [
+      654,
+      958,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Barbarians.png",
+    "sha256": "74127527f56115812718ad9fb020feef9e04b31eaaeadbcbf5ec38334bd9e38a",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "BladeSingers",
+    "game": 3,
+    "tower": "tower_blade",
+    "name_key": "TOWER_BARRACKS_BLADE_NAME",
+    "original_name": "咏剑士殿堂",
+    "binding": "kr3/data/tower_menus_data.lua",
+    "binding_path": "/barrack/3/1",
+    "bindingSha256": "5ee23af2c951590079ba5170de501ef9ae4aab096f25143f2e9dd99d00d572f8",
+    "localization": "_assets/kr3-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "db2725faacf4c47ecc9c00fc233efbd2578a868c32a3b8196d9cffa288a73ff7",
+    "metadata": "_assets/kr3-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "cbc8e91882cea078e0b54fe2937d5ec6b2674b2e89991ad511e89f1f26489330",
+    "atlas": "_assets/kr3-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "9193e86ee1facf8ca8bfbb550ff82eb32a8fe39ad80930432438069ed4f18303",
+    "frame": "main_icons_0104",
+    "region": [
+      623,
+      1850,
+      61,
+      59
+    ],
+    "rotated": false,
+    "size": [
+      61,
+      59
+    ],
+    "file": "BladeSingers.png",
+    "sha256": "2b931f0dcb09d8e94467e05f338c205c6c49af67aaeb28f52e395df8bcc9be3c",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "Sorcerer",
+    "game": 1,
+    "tower": "tower_sorcerer",
+    "name_key": "TOWER_SORCERER_NAME",
+    "original_name": "魔法师",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/mage/3/2",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0007",
+    "region": [
+      1886,
+      639,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Sorcerer.png",
+    "sha256": "311b038a6b4fb5f87fbe73545684e80ef9f39a3152ef90b938306a02342c83ed",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "BlazingGem",
+    "game": 4,
+    "tower": "dark_army_blazing_watcher_level1",
+    "name_key": "TOWER_DARK_ARMY_BLAZING_WATCHER_MENU_TITLE",
+    "original_name": "炙热宝石",
+    "binding": "KR4/Settings/metagame_settings.plist",
+    "binding_path": "towers/tower_groups/18/quickmenu",
+    "bindingSha256": "f35746a95751f0c8dbac4629b7327b080df7611ca637108e6f8f90c7a7ca403c",
+    "localization": "KR4_PC/Localization/Localized_zh-cn",
+    "localizationSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953",
+    "metadata": "KR4/Sprites/HD/Gameplay/Gui/kr4_gui.plist",
+    "metadataSha256": "9c7f6ef17750a859ec8d2f357bf2075ead1912553daeb95a03f878b28fc903c6",
+    "atlas": "KR4/Sprites/HD/Gameplay/Gui/kr4_gui.png",
+    "atlasSha256": "2ab4148221ab1a2814d06e8b765a6b98269ed6d6994d7f73a9ec72382a6bd2a3",
+    "frame": "main_icons_0016.png",
+    "region": [
+      2655,
+      133,
+      136,
+      150
+    ],
+    "rotated": false,
+    "size": [
+      136,
+      150
+    ],
+    "file": "BlazingGem.png",
+    "sha256": "3e57b571d5e8a9e9926b4fbaa71261a8c1d3d2ef9f6070955b39df612a151d32",
+    "identity_check": "Original tower-group quickmenu.main_level binds its construction main_icon; KR4 shares this tower-group icon across levels, including IV."
+  },
+  {
+    "asset_id": "Mausoleum",
+    "game": 4,
+    "tower": "fallen_ones_spirit_mausoleum_level1",
+    "name_key": "TOWER_FALLEN_ONES_SPIRITS_MENU_TITLE",
+    "original_name": "死灵墓",
+    "binding": "KR4/Settings/metagame_settings.plist",
+    "binding_path": "towers/tower_groups/6/quickmenu",
+    "bindingSha256": "f35746a95751f0c8dbac4629b7327b080df7611ca637108e6f8f90c7a7ca403c",
+    "localization": "KR4_PC/Localization/Localized_zh-cn",
+    "localizationSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953",
+    "metadata": "KR4/Sprites/HD/Gameplay/Gui/kr4_gui.plist",
+    "metadataSha256": "9c7f6ef17750a859ec8d2f357bf2075ead1912553daeb95a03f878b28fc903c6",
+    "atlas": "KR4/Sprites/HD/Gameplay/Gui/kr4_gui.png",
+    "atlasSha256": "2ab4148221ab1a2814d06e8b765a6b98269ed6d6994d7f73a9ec72382a6bd2a3",
+    "frame": "main_icons_0012.png",
+    "region": [
+      2110,
+      459,
+      136,
+      150
+    ],
+    "rotated": false,
+    "size": [
+      136,
+      150
+    ],
+    "file": "Mausoleum.png",
+    "sha256": "520f72a73e984116b4b8de3cd18b5d4326a347ef46a9ded1b873e602f43657f8",
+    "identity_check": "Original tower-group quickmenu.main_level binds its construction main_icon; KR4 shares this tower-group icon across levels, including IV."
+  },
+  {
+    "asset_id": "Tesla",
+    "game": 1,
+    "tower": "tower_tesla",
+    "name_key": "TOWER_TESLA_NAME",
+    "original_name": "特拉斯x104",
+    "binding": "kr1/data/tower_menus_data.lua",
+    "binding_path": "/engineer/3/2",
+    "bindingSha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+    "metadata": "_assets/kr1-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "7651bd1fc631ddb9a4f30eee47028e280a2777d1569b02f752fe00ed9be16f05",
+    "atlas": "_assets/kr1-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "e791660d118cc779842f0ff944ca1e042ebccedff3c1f76bfc62f0e756d20085",
+    "frame": "main_icons_0012",
+    "region": [
+      654,
+      1432,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Tesla.png",
+    "sha256": "f393896f4ac7cdb8865b0ca2ce1035c582438baea6e6fbf9ca0ffe5331a71ed8",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "BattleMecha",
+    "game": 2,
+    "tower": "tower_mech",
+    "name_key": "TOWER_MECH_NAME",
+    "original_name": "T200 型战斗机甲",
+    "binding": "kr2/data/tower_menus_data.lua",
+    "binding_path": "/engineer/3/2",
+    "bindingSha256": "4bc63a5c0a1374caaf4c6c6d8a5e36970518ea4c6efa2587314278b492ab4276",
+    "localization": "_assets/kr2-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "a4bd484eee4fdaa08e7653dbd015f7ac64b27c096187ce912e385d26f529f1b0",
+    "metadata": "_assets/kr2-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "9d119812defb166004d0b8595875480c2e0294efbf2ffd8e30813d14a62839bd",
+    "atlas": "_assets/kr2-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "35f40e075a45fb18150e69aa39010a3483e638dbb80292bfddfbdd898858eee3",
+    "frame": "main_icons_0028",
+    "region": [
+      1897,
+      796,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "BattleMecha.png",
+    "sha256": "76f57b0a819345b7b3da775284810e9cc19cd187fcd4551c290b98370905efd2",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  },
+  {
+    "asset_id": "Dwaarp",
+    "game": 2,
+    "tower": "tower_dwaarp",
+    "name_key": "TOWER_DWAARP_NAME",
+    "original_name": "自动钻地武器平台",
+    "binding": "kr2/data/tower_menus_data.lua",
+    "binding_path": "/engineer/3/1",
+    "bindingSha256": "4bc63a5c0a1374caaf4c6c6d8a5e36970518ea4c6efa2587314278b492ab4276",
+    "localization": "_assets/kr2-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "a4bd484eee4fdaa08e7653dbd015f7ac64b27c096187ce912e385d26f529f1b0",
+    "metadata": "_assets/kr2-desktop/images/fullhd/gui_common.lua",
+    "metadataSha256": "9d119812defb166004d0b8595875480c2e0294efbf2ffd8e30813d14a62839bd",
+    "atlas": "_assets/kr2-desktop/images/fullhd/gui_common-2.png",
+    "atlasSha256": "35f40e075a45fb18150e69aa39010a3483e638dbb80292bfddfbdd898858eee3",
+    "frame": "main_icons_0027",
+    "region": [
+      1721,
+      796,
+      82,
+      73
+    ],
+    "rotated": false,
+    "size": [
+      82,
+      73
+    ],
+    "file": "Dwaarp.png",
+    "sha256": "c32f53fed1cb9f371a12aaad1d64be17002ffd5caa2e7aafe61c72f2436b7a66",
+    "identity_check": "Whitelisted original construction menu: tw_upgrade action_arg and tt_title bind directly to image; not encyclopedia art or skill/upgrade-arrow icon."
+  }
+]

@@ -27,6 +27,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="KingdomGeneral.json" />
+    <EmbeddedResource Include="Assets\TowerPowerIcons\*.png" />
+    <EmbeddedResource Include="Assets\TowerPowerIcons\sources.json" />
     <EmbeddedResource Include="Localization\zhs\characters.json" />
     <EmbeddedResource Include="Localization\zhs\cards.json" />
     <EmbeddedResource Include="Localization\zhs\powers.json" />

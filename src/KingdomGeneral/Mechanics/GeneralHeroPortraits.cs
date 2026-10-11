@@ -60,10 +60,12 @@ public static class GeneralHeroPortraits
     }
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Texture2D CombatIcon(PowerModel model)
-        => model is GeneralHeroPower hero ? GetPortrait(hero.Hero) : model.Icon;
+        => model is GeneralHeroPower hero ? GetPortrait(hero.Hero)
+            : GeneralTowerIcons.TryGet(model, out var texture) ? texture : model.Icon;
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Texture2D CombatFlashIcon(PowerModel model)
-        => model is GeneralHeroPower hero ? GetPortrait(hero.Hero) : model.BigIcon;
+        => model is GeneralHeroPower hero ? GetPortrait(hero.Hero)
+            : GeneralTowerIcons.TryGet(model, out var texture) ? texture : model.BigIcon;
 
     private static bool Portrait(PowerModel __instance, ref Texture2D __result)
     {

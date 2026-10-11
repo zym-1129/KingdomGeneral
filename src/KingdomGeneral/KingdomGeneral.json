@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（基础塔建造音效）",
+  "name": "王国保卫战：将军（防御塔Buff图标）",
   "author": "KingdomGeneral Mod Project",
-  "description": "四张普通建造牌及I—III级建造选择接入王国保卫战一代原作建造/升级音效，依赖BaseLib。",
-  "version": "0.13.15",
+  "description": "四种基础塔及12种四级塔分支Buff使用原作建造菜单图标，依赖BaseLib。",
+  "version": "0.13.16",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

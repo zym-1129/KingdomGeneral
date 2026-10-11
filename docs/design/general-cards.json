@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.15基础塔音效已获用户反馈通过：四普通牌及建设选择共享一代四组13段语音，240专项及回归保留；临时包已清理，原基线核验完成。魔眼加强值实际兼容DLL复核保留，旧数值反馈未复现。99牌效果与85/14卡图数量保持。",
+  "status": "v0.13.16塔Buff图标：16原作建造菜单PNG覆盖四基础塔/12分支/四解锁，共20显示用途，581专项及既有回归通过，游戏显示待复测；最近验收v0.13.15。99牌效果/85原作卡图/14缺图保持，余21种非英雄Power图标。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -6352,5 +6352,166 @@
     "scope": "普通四牌与建设阵地/初始遗物/建筑大师的实际确认选择共享原组；普通牌仅首次结算，建设成功才播放；预览/取消/满级静默。直接Build、药水和塔行动无额外播放。",
     "progress": "每玩家/塔系弱附着PlayerCombatState，本场跨回合与副本共享，新战斗重置；不使用玩法随机流或存档。",
     "validation": "240项本地音效专项与全部回归通过；用户确认基础塔音效无问题，临时包已清理并核对原before。逐句及联机专项不扩大认定。"
+  },
+  "tower_power_icon_rules": {
+    "version": "v0.13.16",
+    "png_files": 16,
+    "covered_display_uses": 20,
+    "remaining_non_hero_power_uses": 21,
+    "basic_levels": [
+      1,
+      2,
+      3
+    ],
+    "selection": "I—III共用一代塔系建造图；实际达IV才显示选定分支，未到IV保持基础图；四解锁标记复用基础图。",
+    "refresh": "原生DisplayAmountChanged前Reload同步小图/大图/闪光；同级IV切换不重建Power、不改变玩法。",
+    "source_manifest": "src/KingdomGeneral/Assets/TowerPowerIcons/sources.json",
+    "sources": [
+      {
+        "asset_id": "Archers",
+        "game": 1,
+        "tower": "tower_build_archer",
+        "binding_path": "/holder/1/1",
+        "frame": "main_icons_0001",
+        "file": "Archers.png",
+        "sha256": "cd975c4bbb59e287327c72b4f8750eaee4a4a9beaa4392bfb7ae15547ebc9eab"
+      },
+      {
+        "asset_id": "Barracks",
+        "game": 1,
+        "tower": "tower_build_barrack",
+        "binding_path": "/holder/1/2",
+        "frame": "main_icons_0002",
+        "file": "Barracks.png",
+        "sha256": "bc3f9aa6bf20fb5269f2f68f465ee793318b0e2148565a98398c4eb7a59e8616"
+      },
+      {
+        "asset_id": "Mages",
+        "game": 1,
+        "tower": "tower_build_mage",
+        "binding_path": "/holder/1/3",
+        "frame": "main_icons_0003",
+        "file": "Mages.png",
+        "sha256": "a56031114399dd4861cd69d393ef0994b837a23eac13b50a40b68295f01061ef"
+      },
+      {
+        "asset_id": "Artillery",
+        "game": 1,
+        "tower": "tower_build_engineer",
+        "binding_path": "/holder/1/4",
+        "frame": "main_icons_0004",
+        "file": "Artillery.png",
+        "sha256": "0160f9f0fda8c95dca433259a8c7a018852b113120f0796df0585952d82b0b98"
+      },
+      {
+        "asset_id": "Rangers",
+        "game": 1,
+        "tower": "tower_ranger",
+        "binding_path": "/archer/3/1",
+        "frame": "main_icons_0011",
+        "file": "Rangers.png",
+        "sha256": "bb0c5c754c1b38eac6e91553b985820d5b8054f1df6d3165406a6dc2ee1b7c08"
+      },
+      {
+        "asset_id": "Musketeers",
+        "game": 1,
+        "tower": "tower_musketeer",
+        "binding_path": "/archer/3/2",
+        "frame": "main_icons_0010",
+        "file": "Musketeers.png",
+        "sha256": "e07d41fc721ff23bdf51b37f4d2b3d776fe8dff4d1cde58c3442e5db653e21af"
+      },
+      {
+        "asset_id": "ArcaneArchers",
+        "game": 3,
+        "tower": "tower_arcane",
+        "binding_path": "/archer/3/1",
+        "frame": "main_icons_0108",
+        "file": "ArcaneArchers.png",
+        "sha256": "093006e92ec49273f3937db7388bc538f9cfd82e5de6b8bb149abffc4a7459c3"
+      },
+      {
+        "asset_id": "HolyOrder",
+        "game": 1,
+        "tower": "tower_paladin",
+        "binding_path": "/barrack/3/1",
+        "frame": "main_icons_0008",
+        "file": "HolyOrder.png",
+        "sha256": "b6c7636bbaa2d4c4a087ddeb85f144e212a882aa076793d07b7deb0b77b5ddd3"
+      },
+      {
+        "asset_id": "Barbarians",
+        "game": 1,
+        "tower": "tower_barbarian",
+        "binding_path": "/barrack/3/2",
+        "frame": "main_icons_0009",
+        "file": "Barbarians.png",
+        "sha256": "74127527f56115812718ad9fb020feef9e04b31eaaeadbcbf5ec38334bd9e38a"
+      },
+      {
+        "asset_id": "BladeSingers",
+        "game": 3,
+        "tower": "tower_blade",
+        "binding_path": "/barrack/3/1",
+        "frame": "main_icons_0104",
+        "file": "BladeSingers.png",
+        "sha256": "2b931f0dcb09d8e94467e05f338c205c6c49af67aaeb28f52e395df8bcc9be3c"
+      },
+      {
+        "asset_id": "Sorcerer",
+        "game": 1,
+        "tower": "tower_sorcerer",
+        "binding_path": "/mage/3/2",
+        "frame": "main_icons_0007",
+        "file": "Sorcerer.png",
+        "sha256": "311b038a6b4fb5f87fbe73545684e80ef9f39a3152ef90b938306a02342c83ed"
+      },
+      {
+        "asset_id": "BlazingGem",
+        "game": 4,
+        "tower": "dark_army_blazing_watcher_level1",
+        "binding_path": "towers/tower_groups/18/quickmenu",
+        "frame": "main_icons_0016.png",
+        "file": "BlazingGem.png",
+        "sha256": "3e57b571d5e8a9e9926b4fbaa71261a8c1d3d2ef9f6070955b39df612a151d32"
+      },
+      {
+        "asset_id": "Mausoleum",
+        "game": 4,
+        "tower": "fallen_ones_spirit_mausoleum_level1",
+        "binding_path": "towers/tower_groups/6/quickmenu",
+        "frame": "main_icons_0012.png",
+        "file": "Mausoleum.png",
+        "sha256": "520f72a73e984116b4b8de3cd18b5d4326a347ef46a9ded1b873e602f43657f8"
+      },
+      {
+        "asset_id": "Tesla",
+        "game": 1,
+        "tower": "tower_tesla",
+        "binding_path": "/engineer/3/2",
+        "frame": "main_icons_0012",
+        "file": "Tesla.png",
+        "sha256": "f393896f4ac7cdb8865b0ca2ce1035c582438baea6e6fbf9ca0ffe5331a71ed8"
+      },
+      {
+        "asset_id": "BattleMecha",
+        "game": 2,
+        "tower": "tower_mech",
+        "binding_path": "/engineer/3/2",
+        "frame": "main_icons_0028",
+        "file": "BattleMecha.png",
+        "sha256": "76f57b0a819345b7b3da775284810e9cc19cd187fcd4551c290b98370905efd2"
+      },
+      {
+        "asset_id": "Dwaarp",
+        "game": 2,
+        "tower": "tower_dwaarp",
+        "binding_path": "/engineer/3/1",
+        "frame": "main_icons_0027",
+        "file": "Dwaarp.png",
+        "sha256": "c32f53fed1cb9f371a12aaad1d64be17002ffd5caa2e7aafe61c72f2436b7a66"
+      }
+    ],
+    "validation": "581项本地图标专项及全部既有回归通过，原图逐字节复现，游戏显示待用户复测。"
   }
 }

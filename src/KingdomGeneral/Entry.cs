@@ -1,6 +1,7 @@
 ﻿using Godot;
 using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Modding;
+using System.Text.Json;
 
 namespace KingdomGeneral;
 
@@ -14,6 +15,8 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
-        GD.Print("[KingdomGeneral] 0.13.13 loaded: opaque portrait backing for 81 original-art cards; hero and tower build audio retained; BaseLib required.");
+        using var manifest = typeof(Entry).Assembly.GetManifestResourceStream("KingdomGeneral.KingdomGeneral.json")!;
+        using var metadata = JsonDocument.Parse(manifest);
+        GD.Print($"[KingdomGeneral] {metadata.RootElement.GetProperty("version").GetString()} loaded: original tower construction icons enabled; BaseLib required.");
     }
 }
