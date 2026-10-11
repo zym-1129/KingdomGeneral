@@ -41,7 +41,7 @@ internal static class PortraitBackdropChecks
             var modelField = AccessTools.Field(typeof(NCard), "_model");
             var fit = AccessTools.Method(typeof(GeneralTechnologyPortraits), "FitPortrait");
             var cards = ModelDb.CardPool<GeneralCardPool>().AllCards.OfType<GeneralCard>().ToArray();
-            Check(cards.Count(GeneralTechnologyPortraits.NeedsBackdrop) == 81, "All 81 original-art cards get backing, including 18 hero cards");
+            Check(cards.Count(GeneralTechnologyPortraits.NeedsBackdrop) == 85, "All 85 original-art cards get backing, including 18 hero cards");
             foreach (var canonical in cards)
             foreach (var upgraded in new[] { false, true })
             {
@@ -49,12 +49,22 @@ internal static class PortraitBackdropChecks
                 if (upgraded) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
                 var expected = card is GeneralHeroCard || GeneralTechnologyPortraits.HasPortrait(card.DesignId)
                     || GeneralTowerSkillPortraits.HasPortrait(card.DesignId) || GeneralHeroSpellPortraits.HasPortrait(card.DesignId)
-                    || GeneralTowerPortraits.HasPortrait(card.DesignId);
+                    || GeneralTowerPortraits.HasPortrait(card.DesignId) || GeneralBasicTowerPortraits.HasPortrait(card.DesignId);
                 modelField.SetValue(node, card);
                 Requests.Clear();
                 fit.Invoke(null, [node]);
                 Check(Requests.SequenceEqual(new[] { (_normal, expected), (_ancient, expected) }), "Real UpdatePortrait hook routes both ordinary and ancient backing: " + card.DesignId);
                 Check(GeneralTechnologyPortraits.NeedsBackdrop(card) == expected, "Base/upgrade scope stays consistent");
+            }
+            foreach (var canonical in cards.Where(c => GeneralBasicTowerPortraits.HasPortrait(c.DesignId)))
+            foreach (var level in new[] { 1, 2, 3 })
+            {
+                var choice = (GeneralCard)canonical.ToMutable();
+                AccessTools.Method(typeof(GeneralCard), "SetConstructionChoice").Invoke(choice,
+                    ["display title is not used for artwork", "description", GeneralTowerBranch.None, level]);
+                modelField.SetValue(node, choice); Requests.Clear(); fit.Invoke(null, [node]);
+                Check(Requests.SequenceEqual(new[] { (_normal, true), (_ancient, true) }), "Construction backing follows actual fit hook");
+                Check(_stretch == TextureRect.StretchModeEnum.KeepAspectCentered, "Construction level retains original illustration aspect ratio");
             }
             modelField.SetValue(node, ModelDb.Card<MegaCrit.Sts2.Core.Models.Cards.StrikeIronclad>());
             Requests.Clear(); fit.Invoke(null, [node]);

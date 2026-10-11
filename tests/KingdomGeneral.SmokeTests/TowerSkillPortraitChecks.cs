@@ -59,7 +59,7 @@ internal static class TowerSkillPortraitChecks
                             throw new InvalidOperationException("Native/BaseLib portrait did not reach tower skill image: " + card.DesignId);
                         checks += 2;
                     }
-                    else if (card is not GeneralHeroCard && !GeneralTechnologyPortraits.HasPortrait(card.DesignId) && !GeneralHeroSpellPortraits.HasPortrait(card.DesignId) && !GeneralTowerPortraits.HasPortrait(card.DesignId) && card.CustomPortrait != null)
+                    else if (card is not GeneralHeroCard && !GeneralTechnologyPortraits.HasPortrait(card.DesignId) && !GeneralHeroSpellPortraits.HasPortrait(card.DesignId) && !GeneralTowerPortraits.HasPortrait(card.DesignId) && !GeneralBasicTowerPortraits.HasPortrait(card.DesignId) && card.CustomPortrait != null)
                         throw new InvalidOperationException("Unrelated card received tower skill artwork: " + card.DesignId);
                     checks++;
                 }

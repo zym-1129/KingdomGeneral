@@ -27,13 +27,15 @@ public abstract class GeneralCard : CustomCardModel
     public string? ConstructionChoiceTitle { get; private set; }
     public string? ConstructionChoiceDescription { get; private set; }
     public GeneralTowerBranch ConstructionChoiceBranch { get; private set; }
+    public int ConstructionChoiceLevel { get; private set; }
     public override string Title => ConstructionChoiceTitle ?? base.Title;
-    internal void SetConstructionChoice(string title, string description, GeneralTowerBranch branch = GeneralTowerBranch.None)
+    internal void SetConstructionChoice(string title, string description, GeneralTowerBranch branch = GeneralTowerBranch.None, int level = 0)
     {
         AssertMutable();
         ConstructionChoiceTitle = title;
         ConstructionChoiceDescription = description;
         ConstructionChoiceBranch = branch;
+        ConstructionChoiceLevel = level;
     }
     public bool IsEffectImplemented => _definition.Implemented;
     public override CardPoolModel Pool => ModelDb.CardPool<GeneralCardPool>();
@@ -42,7 +44,8 @@ public abstract class GeneralCard : CustomCardModel
     public override IEnumerable<CardKeyword> CanonicalKeywords => _definition.StandardKeywords.Select(Enum.Parse<CardKeyword>);
     public override List<(string, string)> Localization => [("title", _definition.Name), ("description", _definition.Description)];
     public override string CustomPortraitPath => CardModel.MissingPortraitPath;
-    public override Godot.Texture2D? CustomPortrait => GeneralTowerPortraits.GetPortrait(DesignId)
+    public override Godot.Texture2D? CustomPortrait => GeneralBasicTowerPortraits.GetPortrait(this)
+        ?? GeneralTowerPortraits.GetPortrait(DesignId)
         ?? GeneralHeroSpellPortraits.GetPortrait(DesignId)
         ?? GeneralTowerSkillPortraits.GetPortrait(DesignId)
         ?? GeneralTechnologyPortraits.GetPortrait(DesignId) ?? base.CustomPortrait;
