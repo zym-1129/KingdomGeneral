@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-12（Asia/Shanghai）。v0.13.22为打击/防御接入2张原创卡图；全部99牌已有指定图片（85张既有原作图＋12张补充图＋2张原创图），无Beta/借图。用户已明确选定打击与防御两张定稿；打击黑左白右、单手劈中盾牌；游戏内显示已获用户反馈通过，临时包已清理。最近游戏验收为v0.13.22；v0.13.20/21未单独验收，不补造标签。其余7种非英雄Power图标未变。
+更新日期：2026-10-12（Asia/Shanghai）。v0.13.23接入8种士兵的原作本体、待机/攻击/死亡动画及圣骑士神圣打击动作和冲击特效。9张透明PNG图集、316帧、30段动作，448项新增检查及既有回归通过；独立引擎播放通过，完整游戏显示待复测。99张卡图保持，最近游戏验收v0.13.22（实现ba80048、验收c5cc6ff）已核验清理。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -86,7 +86,11 @@ GeneralTowerSkillAudio从GeneralActionCard及独立GeneralSwordThrust.OnPlay调�
 
 主人受敌方攻击先扣主人格挡，再由最早存活士兵代挡；普通溢出直达主人，不接力；咏剑士整次承担、不溢出。反伤直接打攻击士兵自己的格挡/生命，不用主人格挡、不转前排。蜂房仅对GeneralSoldier取消塞牌，原生将军/奥斯蒂行为保持。
 
-独立原生血条、跳字、固定间距、头顶攻击意图图标均已有代码，三基础兵种显示获用户反馈；表现继续使用缩小铁甲战士，未接入KR原作单位动画。
+独立原生血条、跳字、固定间距、头顶攻击意图图标均已有代码，三基础兵种显示获用户反馈；8种士兵本体已替换为原作逐帧图：民兵/步兵/骑士使用一代I—III兵营单位，圣骑士/蛮族使用一代各自四级兵营单位，咏剑士使用三代soldier_blade，沙漠勇士使用二代soldier_sand_warrior，守墓石像鬼使用四代fallen_ones_gargoyle。每种均有待机、普通攻击和死亡动作；圣骑士额外使用一代soldier_paladin_holystrike（31—59帧）及decal_paladin_holystrike（1—12帧），自然第二次攻击的全体6伤害由本人发动，卡牌命令仍为普通攻击、不推进圣击周期。原有生命/攻击/承伤/力量/易伤及荆棘/蜂房规则不变。
+
+GeneralSoldierAnimations通过BaseLib CreateCustomVisuals创建原生NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，不新增PCK或Spine依赖；按真实兵种选择图片，攻击非循环、结束回待机，死亡保持末帧并沿原生死亡等待/淡出。保留%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos唯一节点、原生血条/跳字/意图及固定阵型；AssetPaths剔除未存在的默认场景，仅保留原生意图资源，不再预加载铁甲场景。图片/帧数据仅缓存不可变资源，播放与普通攻击轮换存于各自节点；不占玩法随机流、不新增战斗存档资源。将军/原版奥斯蒂与事件敌人不走士兵动画入口。
+
+extract_soldier_animations.py从现装原件只读提取9张图集、316帧、30段动作（PNG共895529字节）；一至三代静态核对动画表、render prefix字面量赋值和FPS=30，解析alias并还原trim；四代核对单位animations_file、anchor、action_time及plist帧，还原trim/rotation。统一未裁切透明画布保留脚底和挥刀偏移，显示等比缩放到可读兵种尺寸。源绑定、动作范围、各帧区域/偏移、源件及成品SHA256见Assets/SoldierAnimations/sources.json，--check逐字节复现，不执行Lua、不修改原作；咏剑士命中显示时点第6帧明确为本Mod适配，不冒称原作时序。
 
 ### 3.4 法术、持续伤害与降费
 
@@ -119,7 +123,7 @@ GeneralSpellAudio由GeneralActionCard和独立GeneralRainOfFire的OnPlay入口�
 
 ### 5.1 当前环境
 
-- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，最近验收v0.13.16；不补造更早历史。
+- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，最近验收v0.13.22；不补造更早历史。
 - 项目`src/KingdomGeneral/KingdomGeneral.csproj`，C#/.NET9；已核查SDK9.0.316与PowerShell。Mod ID为KingdomGeneral，独立角色模型，Placeholder仅复用视觉。
 - 游戏`D:/steam/steamapps/common/Slay the Spire 2`，已核查v0.111.0/41cef1ea、public-beta/Build24724944；BaseLib工坊3737335127，实际3.4.7。后续若本机版本变化，重新核对而非直接沿用旧签名。
 - 用户提供sts2.beta与BaseLib3.4.5反编译、其他Mod及旧AI项目为只读参考，现装程序集优先。[接口准备](reference/2026-10-04-source-readiness.md)及[原版统计](reference/sts2-v0.111.0-card-pools.md)保存原核查依据。
@@ -175,7 +179,7 @@ GeneralSpellAudio由GeneralActionCard和独立GeneralRainOfFire的OnPlay入口�
 - 核心机制与角色加载已完成，用户验证可选角、开局、进战斗。
 - 单人/多人/先古共99牌效和物品、事件、对白均已接入；对白用户反馈正常通关。当前任务已从扩充空效果转为美术补充、兼容修复与平衡验证。
 - 卡图99张已全部接入：18英雄、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科、4普通建造牌＋12补充图＋2原创打击/防御，无Beta或借图。新增12张I—III百科图覆盖四系建造菜单，沿用已验收透蓝修复；v0.13.14基础塔百科卡图游戏显示已获用户反馈通过。
-本批v0.13.19音画已验收清理；v0.13.20旧包已核验清理，四张图随v0.13.21保留；本轮8张补图本地验证已通过，游戏显示待反馈。
+v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；当前v0.13.23士兵原作图片与动画本地/独立引擎通过，完整游戏待复测。
 - 本轮涉及的三文档正文已实际保存并通过第7.1节回读、差异及一致性核验，才具备报告完成和保存版本的条件。
 
 ## 9. 验证与问题处理
@@ -207,6 +211,8 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 文档整理仅执行对应一致性/链接/数据导出检查，不无故重新构建、测试机制或部署。源码机制修改则跑相关逻辑及所需回归；资源修改核对实际内嵌/路径。记录实际命令与结果，编译、本地逻辑、原生显示和用户反馈分别报告。
 
 ### 9.2 最近已有验证证据
+
+v0.13.23 Release零警告零错误，448项SoldierAnimationChecks覆盖8种实际召集/攻击、9份PNG及SHA256、316帧边界、30段动作、普通攻击轮换、原生预加载过滤和死亡时长；所有既有回归通过，包括89项反伤、112项蜂房、158项IV塔、37项士兵显示、100项多人、99模型/198描述/99升级。独立最小PCK引擎探针播放8种本体及神圣打击地面特效，验证帧推进、9次动画完成、返回待机、%Visuals唯一Owner路径以及播放中销毁；生成待机/攻击/圣击截图并人工核对。该探针不加载游戏工程/存档/Mod，不等于完整NCreature游戏显示验收。52原生资源路径/两文件包及原作逐字节提取检查通过。
 
 v0.13.22 Release零警告零错误；273项SupplementalPortraitChecks覆盖14张补充/原创图的PNG签名、尺寸、SHA256、基础/升级CustomPortrait→BaseLib原生Portrait路由及其余85牌隔离，新增打击/防御借图路径移除检查。423项PortraitBackdropChecks覆盖99牌两版本/两节点及复用；99牌全部走既有等比布局/防透蓝底层。完整SmokeTests含99模型、198描述、99升级和8项原版打击/防御词条加成通过。import_supplemental_portraits.py --check核对14成品；extract_basic_card_references.py --check逐字节重读四/六代人物2图与尖塔二原卡3图，打击与用户附图RGBA逐像素一致，防御保持已选版哈希。53原生路径/两文件包、卡目录/对白一致性通过。nativeRenderingTested=false，两张插画选材已获用户确认，游戏手牌/图鉴显示已获v0.13.22用户反馈通过。 三文档及正式牌表同步，282份既有PNG/Ogg/WAV与之前12条素材出处保持。首轮无头英雄夹具仍以打击无图片为假设，导致原生PNG构造进入无引擎进程；已移除过时假设，将打击/防御加载验证放入带纹理桩的Supplemental夹具，修正后完整回归通过。
 
@@ -278,6 +284,8 @@ v0.13.17未收到游戏验收反馈，不创建验收标签。确认游戏退出
 
 v0.13.22打击/防御卡图已获用户“没有问题”反馈（实现ba80048）。确认无游戏进程后，basic-card-art-baseline.py after核验归属→Deploy-General.ps1 Remove→cleanup完成；receipt=removed、临时目录不存在，6本体/8其他Mod的SHA256及完整集合与原before一致。此前素材保留，不补造v0.13.20/21标签，不扩大为全部读档/联机专项通过。
 
+v0.13.23士兵原作图片与动画测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。soldier-animation-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合不变，原before为.work/deployment/game-soldier-animation-before.json。用户测试结束且退出游戏后先python .work/soldier-animation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup；不提前创建v0.13.23验收标签。
+
 ## 11. 当前决策、待办与下一步
 
 ### 已执行的决策
@@ -315,15 +323,15 @@ v0.13.22打击/防御卡图已获用户“没有问题”反馈（实现ba80048�
 
 ### 真正待办
 
-本批v0.13.19音画已验收清理；v0.13.20旧包已核验清理，四张图随v0.13.21保留；本轮8张补图本地验证已通过，游戏显示待反馈。
+v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；当前v0.13.23士兵原作图片与动画本地/独立引擎通过，完整游戏待复测。
 
-- [x] 打击/防御原创插画已获用户反馈并清理；继续角色、士兵、事件敌人、遗物/药水/事件及其余7种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
+- [x] 打击/防御原创插画已获用户反馈并清理；继续士兵原作动画游戏复测及角色、事件敌人、遗物/药水/事件、其余7种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-本批v0.13.19音画已验收清理；v0.13.20旧包已核验清理，四张图随v0.13.21保留；本轮8张补图本地验证已通过，游戏显示待反馈。
+v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；当前v0.13.23士兵原作图片与动画本地/独立引擎通过，完整游戏待复测。
 
 ## 12. 工作记录
 

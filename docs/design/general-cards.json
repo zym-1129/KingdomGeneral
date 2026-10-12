@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.22打击/防御卡图已获用户“没有问题”反馈（实现ba80048）。确认无游戏进程后，basic-card-art-baseline.py after核验归属→Deploy-General.ps1 Remove→cleanup完成；receipt=removed、临时目录不存在，6本体/8其他Mod的SHA256及完整集合与原before一致。此前素材保留，不补造v0.13.20/21标签，不扩大为全部读档/联机专项通过。",
+  "status": "v0.13.23接入8种士兵的原作本体、待机/攻击/死亡动画及圣骑士神圣打击动作和冲击特效。9张透明PNG图集、316帧、30段动作，448项新增检查及既有回归通过；独立引擎播放通过，完整游戏显示待复测。99张卡图保持，最近游戏验收v0.13.22（实现ba80048、验收c5cc6ff）已核验清理。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -7594,7 +7594,20 @@
       "trait_effect": "成功召集时，将军获得1格挡。",
       "design_role": "早期补位与入场护卫",
       "origin": "一代基础民兵兵营；集结为Mod额外特性。",
-      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装"
+      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装",
+      "artwork_source": {
+        "asset_id": "Militia",
+        "game": 1,
+        "entity": "soldier_militia",
+        "file": "src/KingdomGeneral/Assets/SoldierAnimations/Militia.png",
+        "sha256": "01470c7d765672d680173994838e43f341069cb3dd578dccef29dd32cd861385",
+        "animation_names": [
+          "idle",
+          "attack",
+          "death"
+        ]
+      },
+      "artwork_status": "v0.13.23原作本体/待机/攻击/死亡动画已接入；本地及独立引擎通过、完整游戏待复测"
     },
     {
       "id": "GENERAL_SOLDIER_FOOTMAN",
@@ -7605,7 +7618,20 @@
       "trait_effect": "由卡牌命令攻击时，该次主目标伤害额外增加1；自然攻击没有此加成。",
       "design_role": "均衡兵种与命令配合",
       "origin": "一代基础步兵兵营；命令增伤为Mod额外特性。",
-      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装"
+      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装",
+      "artwork_source": {
+        "asset_id": "Footman",
+        "game": 1,
+        "entity": "soldier_footmen",
+        "file": "src/KingdomGeneral/Assets/SoldierAnimations/Footman.png",
+        "sha256": "4ffe6313d8e0fb67d71a0d879ee8a0af7fe1918bebe988e71dc342ef0778803d",
+        "animation_names": [
+          "idle",
+          "attack",
+          "death"
+        ]
+      },
+      "artwork_status": "v0.13.23原作本体/待机/攻击/死亡动画已接入；本地及独立引擎通过、完整游戏待复测"
     },
     {
       "id": "GENERAL_SOLDIER_KNIGHT",
@@ -7616,7 +7642,20 @@
       "trait_effect": "回合结束自然攻击完成后，将军获得1格挡。",
       "design_role": "基础前排与稳定输出",
       "origin": "一代基础骑士兵营；坚守为Mod额外特性。",
-      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装"
+      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装",
+      "artwork_source": {
+        "asset_id": "Knight",
+        "game": 1,
+        "entity": "soldier_knight",
+        "file": "src/KingdomGeneral/Assets/SoldierAnimations/Knight.png",
+        "sha256": "e4d96ad44035fa42a50674f22bf8afd622977a3fb7dadb109df27763657e6453",
+        "animation_names": [
+          "idle",
+          "attack",
+          "death"
+        ]
+      },
+      "artwork_status": "v0.13.23原作本体/待机/攻击/死亡动画已接入；本地及独立引擎通过、完整游戏待复测"
     },
     {
       "id": "GENERAL_SOLDIER_PALADIN",
@@ -7627,7 +7666,22 @@
       "trait_effect": "每个本人回合开始恢复自身4生命。本人回合末从召集当回合起交替进行普通单体攻击（基础3）和神圣打击（全体6），神圣打击由该士兵本人发动，替代该次普通攻击。每名圣骑士独立轮替，离场者不行动。",
       "design_role": "长线守备与自疗",
       "origin": "一代TOWER_PALADINS_HEALING_NAME对应治疗技能；数值为Mod改编。",
-      "status": "12生命/3基础攻击按授权设计实现；用户确认自疗4、从召集当回合回合末起单体3/全体6交替，圣击由本人发动且替代普通攻击。0.7.2真实钩子与意图检查通过，游戏复测待完成。"
+      "status": "12生命/3基础攻击按授权设计实现；用户确认自疗4、从召集当回合回合末起单体3/全体6交替，圣击由本人发动且替代普通攻击。0.7.2真实钩子与意图检查通过，游戏复测待完成。",
+      "artwork_source": {
+        "asset_id": "Paladin",
+        "game": 1,
+        "entity": "soldier_paladin",
+        "file": "src/KingdomGeneral/Assets/SoldierAnimations/Paladin.png",
+        "sha256": "9fa30b17a535824ca930685f08fce1434e786f7342924956a0bd51699637550d",
+        "animation_names": [
+          "idle",
+          "attack",
+          "attack2",
+          "holystrike",
+          "death"
+        ]
+      },
+      "artwork_status": "v0.13.23原作本体/待机/攻击/死亡动画已接入；本地及独立引擎通过、完整游戏待复测"
     },
     {
       "id": "GENERAL_SOLDIER_BARBARIAN",
@@ -7638,7 +7692,21 @@
       "trait_effect": "攻击主目标后，对其他所有敌人造成2伤害；每次士兵攻击只触发一次。",
       "design_role": "范围输出与快速补充",
       "origin": "一代TOWER_BARBARIANS_TWISTER_NAME对应旋风斩；数值为Mod改编。",
-      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。"
+      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。",
+      "artwork_source": {
+        "asset_id": "Barbarian",
+        "game": 1,
+        "entity": "soldier_barbarian",
+        "file": "src/KingdomGeneral/Assets/SoldierAnimations/Barbarian.png",
+        "sha256": "bbcf8e47eb36509c35b72855ac7f62dabaa9bbf80ae00262562cf1cf9cb2f4bd",
+        "animation_names": [
+          "idle",
+          "attack",
+          "attack2",
+          "death"
+        ]
+      },
+      "artwork_status": "v0.13.23原作本体/待机/攻击/死亡动画已接入；本地及独立引擎通过、完整游戏待复测"
     },
     {
       "id": "GENERAL_SOLDIER_SAND_WARRIOR",
@@ -7649,7 +7717,20 @@
       "trait_effect": "被敌方攻击击败时，对击败它的敌人施加1虚弱；退场不触发，沙躯为原创特性。",
       "design_role": "英雄补兵与死亡控制",
       "origin": "二代HERO_ALRIC_SANDWARRIORS_DESCRIPTION_1；沙躯为Mod原创。",
-      "status": "0.6.1随阿尔里奇实现6生命/3攻击、继承承伤/回合末攻击/上限及原生显示；机制本地验证通过，完整流程待验证；沙躯未实现、仍候选"
+      "status": "0.6.1随阿尔里奇实现6生命/3攻击、继承承伤/回合末攻击/上限及原生显示；机制本地验证通过，完整流程待验证；沙躯未实现、仍候选",
+      "artwork_source": {
+        "asset_id": "DesertWarrior",
+        "game": 2,
+        "entity": "soldier_sand_warrior",
+        "file": "src/KingdomGeneral/Assets/SoldierAnimations/DesertWarrior.png",
+        "sha256": "f51141c4767eacb7befd2cbf44ccb1897e89de53c10d1471b9763e68c1147ee7",
+        "animation_names": [
+          "idle",
+          "attack",
+          "death"
+        ]
+      },
+      "artwork_status": "v0.13.23原作本体/待机/攻击/死亡动画已接入；本地及独立引擎通过、完整游戏待复测"
     },
     {
       "id": "GENERAL_SOLDIER_DARK_KNIGHT",
@@ -7671,7 +7752,22 @@
       "trait_effect": "每次本人回合结束自然攻击对同一敌人造成3伤害2次；第二段前目标已死则停止，不重选。命令攻击是否沿用两段留待对应卡牌设计确认。仅代挡敌人攻击：先结算将军格挡，按最早召集的存活士兵顺序轮到咏剑士承伤时，由其承受整次剩余攻击；被击倒也不将溢出伤害传给将军。非敌人攻击的伤害、状态失血和主动支付生命不由此特性代挡；其他兵种仍沿用原溢出规则。",
       "design_role": "与骑士同档生命、以双段攻击表现精锐",
       "origin": "三代咏剑士剑刃乱舞；10生命/3攻击双段为下调草稿，完美闪避不在本稿叠加。",
-      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。"
+      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。",
+      "artwork_source": {
+        "asset_id": "BladeSinger",
+        "game": 3,
+        "entity": "soldier_blade",
+        "file": "src/KingdomGeneral/Assets/SoldierAnimations/BladeSinger.png",
+        "sha256": "4d2322060a069f2b707d42d97ff302dffe1676ae43373620dda60b1caa6b7803",
+        "animation_names": [
+          "idle",
+          "attack1",
+          "attack2",
+          "attack3",
+          "death"
+        ]
+      },
+      "artwork_status": "v0.13.23原作本体/待机/攻击/死亡动画已接入；本地及独立引擎通过、完整游戏待复测"
     },
     {
       "id": "GENERAL_SOLDIER_GARGOYLE",
@@ -7682,7 +7778,20 @@
       "trait_effect": "沿用士兵独立血条、最早召集者承伤和本人回合结束自然攻击；不额外带自疗或闪避。",
       "design_role": "法师塔低频召集的守墓护卫",
       "origin": "四代死灵墓GARGOYLES_DESCRIPTION_1守墓石像鬼；10生命/2攻击为下调草稿。",
-      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。"
+      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。",
+      "artwork_source": {
+        "asset_id": "Gargoyle",
+        "game": 4,
+        "entity": "fallen_ones_gargoyle",
+        "file": "src/KingdomGeneral/Assets/SoldierAnimations/Gargoyle.png",
+        "sha256": "222bcf12c7885a8fa5c3c7b8ef96f543b837666733aaf8c06e9d32a7e9b3aefc",
+        "animation_names": [
+          "idle",
+          "attack",
+          "death"
+        ]
+      },
+      "artwork_status": "v0.13.23原作本体/待机/攻击/死亡动画已接入；本地及独立引擎通过、完整游戏待复测"
     }
   ],
   "barracks_replenishment": {
@@ -8980,5 +9089,20 @@
     "new_display": "SupplementalPortraits现为14张（此前12张＋本轮2张原创图）；99张目录牌均有指定插画，Beta和打击/防御借图均为0。GeneralStrike/GeneralDefend移除铁甲战士CustomPortraitPath覆盖，复用GeneralCard→GeneralSupplementalPortraits及唯一FitPortrait/不透明底层。extract_basic_card_references.py --check只读核对四/六代人物图集和三张尖塔二PCK卡图；参考输入、完整提示词、成品尺寸/SHA256记入来源清单。SourceImages仅开发归档，不内嵌DLL；原创图只验证保留成品，不冒称原作提取图或可确定性重建。",
     "generated_cards": 2,
     "game_feedback": "v0.13.22打击/防御卡图已获用户“没有问题”反馈（实现ba80048）。确认无游戏进程后，basic-card-art-baseline.py after核验归属→Deploy-General.ps1 Remove→cleanup完成；receipt=removed、临时目录不存在，6本体/8其他Mod的SHA256及完整集合与原before一致。此前素材保留，不补造v0.13.20/21标签，不扩大为全部读档/联机专项通过。"
+  },
+  "soldier_animation_rules": {
+    "version": "0.13.23",
+    "soldiers": 8,
+    "png_sheets": 9,
+    "frames": 316,
+    "clips": 30,
+    "png_bytes": 895529,
+    "visuals": "8种士兵本体已替换为原作逐帧图：民兵/步兵/骑士使用一代I—III兵营单位，圣骑士/蛮族使用一代各自四级兵营单位，咏剑士使用三代soldier_blade，沙漠勇士使用二代soldier_sand_warrior，守墓石像鬼使用四代fallen_ones_gargoyle。每种均有待机、普通攻击和死亡动作；圣骑士额外使用一代soldier_paladin_holystrike（31—59帧）及decal_paladin_holystrike（1—12帧），自然第二次攻击的全体6伤害由本人发动，卡牌命令仍为普通攻击、不推进圣击周期。原有生命/攻击/承伤/力量/易伤及荆棘/蜂房规则不变。",
+    "implementation": "GeneralSoldierAnimations通过BaseLib CreateCustomVisuals创建原生NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，不新增PCK或Spine依赖；按真实兵种选择图片，攻击非循环、结束回待机，死亡保持末帧并沿原生死亡等待/淡出。保留%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos唯一节点、原生血条/跳字/意图及固定阵型；AssetPaths剔除未存在的默认场景，仅保留原生意图资源，不再预加载铁甲场景。图片/帧数据仅缓存不可变资源，播放与普通攻击轮换存于各自节点；不占玩法随机流、不新增战斗存档资源。将军/原版奥斯蒂与事件敌人不走士兵动画入口。",
+    "source": "extract_soldier_animations.py从现装原件只读提取9张图集、316帧、30段动作（PNG共895529字节）；一至三代静态核对动画表、render prefix字面量赋值和FPS=30，解析alias并还原trim；四代核对单位animations_file、anchor、action_time及plist帧，还原trim/rotation。统一未裁切透明画布保留脚底和挥刀偏移，显示等比缩放到可读兵种尺寸。源绑定、动作范围、各帧区域/偏移、源件及成品SHA256见Assets/SoldierAnimations/sources.json，--check逐字节复现，不执行Lua、不修改原作；咏剑士命中显示时点第6帧明确为本Mod适配，不冒称原作时序。",
+    "validation": "v0.13.23 Release零警告零错误，448项SoldierAnimationChecks覆盖8种实际召集/攻击、9份PNG及SHA256、316帧边界、30段动作、普通攻击轮换、原生预加载过滤和死亡时长；所有既有回归通过，包括89项反伤、112项蜂房、158项IV塔、37项士兵显示、100项多人、99模型/198描述/99升级。独立最小PCK引擎探针播放8种本体及神圣打击地面特效，验证帧推进、9次动画完成、返回待机、%Visuals唯一Owner路径以及播放中销毁；生成待机/攻击/圣击截图并人工核对。该探针不加载游戏工程/存档/Mod，不等于完整NCreature游戏显示验收。52原生资源路径/两文件包及原作逐字节提取检查通过。",
+    "game_feedback": "待游戏复测",
+    "asset_manifest": "src/KingdomGeneral/Assets/SoldierAnimations/sources.json",
+    "deployment": "v0.13.23士兵原作图片与动画测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。soldier-animation-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合不变，原before为.work/deployment/game-soldier-animation-before.json。用户测试结束且退出游戏后先python .work/soldier-animation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup；不提前创建v0.13.23验收标签。"
   }
 }

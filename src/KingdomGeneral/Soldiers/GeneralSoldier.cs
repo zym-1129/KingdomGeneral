@@ -55,17 +55,15 @@ public abstract class GeneralSoldier : CustomMonsterModel, ILocalizationProvider
     protected abstract string LocalizationSection { get; }
     public string LocTable => "monsters";
     public List<(string, string)> Localization => GeneralLocalization.Load("monsters", LocalizationSection);
-    public override string CustomVisualPath => "res://scenes/creature_visuals/ironclad.tscn";
     public override string CustomAttackSfx => "event:/sfx/characters/ironclad/ironclad_attack";
     public override bool HasDeathSfx => false;
-    public override NCreatureVisuals CreateCustomVisuals()
-    {
-        var visuals = ModelDb.Character<Ironclad>().CreateVisuals();
-        visuals.Scale = Vector2.One * 0.35f;
-        return visuals;
-    }
+    // Runtime-built raster nodes have no .tscn to preload. Keep all native
+    // intent assets while omitting the model's non-existent default scene.
+    public override IEnumerable<string> AssetPaths => base.AssetPaths.Where(path => path != VisualsPath);
+    public override NCreatureVisuals CreateCustomVisuals() => GeneralSoldierAnimations.CreateVisuals(this);
+    public override float DeathAnimLengthOverride => GeneralSoldierAnimations.DeathDuration(this);
     public override CreatureAnimator GenerateAnimator(MegaSprite controller) =>
-        ModelDb.Character<Ironclad>().GenerateAnimator(controller, Creature);
+        throw new InvalidOperationException("General soldiers use native raster SpriteFrames, not a Spine controller.");
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var idle = new MoveState("GENERAL_SOLDIER_IDLE", _ => Task.CompletedTask);

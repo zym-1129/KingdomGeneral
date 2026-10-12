@@ -67,16 +67,22 @@ public static class GeneralSoldierCmd
             || soldier.PetOwner?.Creature.IsAlive != true || soldier.CombatState is null) return;
         target ??= GeneralTowerCmd.RandomEnemy(soldier);
         if (target is null || !target.IsAlive || target.CombatState != soldier.CombatState) return;
-        await CreatureCmd.TriggerAnim(soldier, "Attack", 0.2f);
+        var animation = GeneralSoldierAnimations.BeginAttack(soldier);
+        await animation.WaitForHit();
         if (!soldier.IsAlive || !target.IsAlive) return;
         for (var i = 0; i < model.AttackHits && soldier.IsAlive && target.IsAlive; i++)
+        {
+            if (i > 0) await animation.WaitForHit(i);
+            if (!soldier.IsAlive || !target.IsAlive) break;
             await CreatureCmd.Damage(context, target, model.AttackDamage, ValueProp.Move, soldier, null, null);
+        }
         await AfterAttack(context, soldier, [target]);
         if (soldier.IsAlive && model is GeneralBarbarian)
         {
             var others = GeneralTowerDamage.Enemies(soldier).Where(e => e != target).ToArray();
             if (others.Length > 0) await CreatureCmd.Damage(context, others, 2, ValueProp.Move, soldier, null, null);
         }
+        await animation.Finish();
     }
     public static async Task AfterAttack(PlayerChoiceContext context, Creature soldier, IEnumerable<Creature> targets)
     {
