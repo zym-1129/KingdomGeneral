@@ -41,6 +41,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (CombatState is null || !Owner.Creature.IsAlive) return;
+        GeneralSpellAudio.PlayCast(this, play);
         var target = play.Target;
         var troops = GeneralSoldierCmd.Active(Owner).ToArray();
         var hits = DesignId switch

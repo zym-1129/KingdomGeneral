@@ -1,0 +1,342 @@
+[
+  {
+    "card_id": "GENERAL_RAIN_OF_FIRE",
+    "name": "天降火雨",
+    "game": 1,
+    "source_variant": "Steam original",
+    "entity": "power_fireball",
+    "binding": "sound_events.hit",
+    "definition_instruction": 4474,
+    "assignment_instruction": 4523,
+    "bytecode_version": 1,
+    "settings": "all/templates.lua",
+    "settings_sha256": "0dbd7729211e5781e66d06c2138477bcc8dcd58a853ccd89306031ed0edda824",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "sound_key": "FireballHit",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "sound_key": "FireballHit",
+          "source": "_assets/kr1-desktop/sounds/files/Sound_FireballHit.ogg",
+          "resource_file": "GENERAL_RAIN_OF_FIRE_01.ogg",
+          "sha256": "f4b855f689c302d798957cf7f7545eaa43e9455c1bd5fc0a6398d73594c3f507",
+          "volume": 0.5,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.173175
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_LIGHTNING_BOLT",
+    "name": "闪电",
+    "game": 1,
+    "source_variant": "FL local: first-game Flash lightning",
+    "settings": "kr3/game_templates-1.lua",
+    "settings_sha256": "1a74e1d53bb9a5d6ce017eb189743a50693762e69e31f84be7b8ef04e4e2ae69",
+    "entity": "power_lightning",
+    "binding": "sound_events.insert",
+    "note": "FL收录的一代Flash闪电攻击音；保留原WAV，不声称来自Steam一代。",
+    "metadata": "kr3-desktop/assets/sounds/1_sounds.lua",
+    "metadata_sha256": "57a1c51af6c74600b515a8cee4f772d8e37b1874007e53bed554dbbb2ae26c46",
+    "sound_key": "PowerLightning",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "sound_key": "PowerLightning",
+          "source": "kr3-desktop/assets/sounds/files/80__-3R.wav",
+          "resource_file": "GENERAL_LIGHTNING_BOLT_01.wav",
+          "sha256": "45130c235275fb1892ebc2d1259c5567bc7f750fd412efcac35472c92c81ea1d",
+          "volume": 0.8,
+          "sample_rate": 22050,
+          "channels": 2,
+          "sample_width": 2,
+          "duration_seconds": 2.253832
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_REINFORCEMENTS",
+    "name": "呼叫援军",
+    "game": 1,
+    "source_variant": "Steam original",
+    "binding": "sound_events.insert",
+    "entity": "re_farmer",
+    "definition_instruction": 9677,
+    "assignment_instruction": 9795,
+    "settings": "kr1/game_templates.lua",
+    "settings_sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "sound_key": "ReinforcementTaunt",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "ReinforcementTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Reinforcements_Event1.ogg",
+          "resource_file": "GENERAL_REINFORCEMENTS_01.ogg",
+          "sha256": "478325e14840ce5dd81fd0b0fa8c6b2984ba8e70f0ed1d0abc407e6f5b1a2f41",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 0.957392
+        }
+      ],
+      [
+        {
+          "sound_key": "ReinforcementTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Reinforcements_Event2.ogg",
+          "resource_file": "GENERAL_REINFORCEMENTS_02.ogg",
+          "sha256": "1bc44985b77bcc5e9aa8e639a7fe4d0bdd5ba2ed90e24f9948da2d2af425ce81",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.281383
+        }
+      ],
+      [
+        {
+          "sound_key": "ReinforcementTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Reinforcements_Event3.ogg",
+          "resource_file": "GENERAL_REINFORCEMENTS_03.ogg",
+          "sha256": "3cae395f7ff10f7e53d8326e1fe06b5f135d8c125370853269561a8a1e6db573",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.488571
+        }
+      ],
+      [
+        {
+          "sound_key": "ReinforcementTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Reinforcements_Event4.ogg",
+          "resource_file": "GENERAL_REINFORCEMENTS_04.ogg",
+          "sha256": "2438a6cc84bc0fc7ad406cd8d40a7b15947b0df0b0059a838d28406ce2dfd59a",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.193628
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_ICE_LANCE",
+    "name": "凛冬怒咏",
+    "game": 6,
+    "source_variant": "Steam original",
+    "entity": "decal_power_wintersongs_wrath_elora",
+    "binding": "sound_cast_base",
+    "definition_instruction": 33073,
+    "assignment_instruction": 33238,
+    "bytecode_version": 2,
+    "settings": "kr6/templates_game.lua",
+    "settings_sha256": "372a9870be7049c2b046c8297a9b7ac37efbbc8332d123ae3bbd568666a9b715",
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "sound_key": "PowersWintersongsWrathBaseCast",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "sound_key": "PowersWintersongsWrathBaseCast",
+          "source": "_assets/kr6-desktop/sounds/files/kr6_sfx_powers_wintersongsWrath_base_cast_v1.ogg",
+          "resource_file": "GENERAL_ICE_LANCE_01.ogg",
+          "sha256": "40e08fcf37eb4e68985756ffc902bad0a1d821607884357c72c10bcd34dad5d4",
+          "volume": 0.7,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 1.741406
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_SOUL_IMPACT",
+    "name": "灵魂冲击",
+    "game": 4,
+    "source_variant": "Steam original",
+    "settings": "KR4/Settings/power_settings.plist",
+    "settings_sha256": "2bfcd97ad325e327690ba85180fc5f24ddbc252966f10a1d38421c789fca5401",
+    "binding": "power_soul_impact/object/object/effect/sound_impact/id",
+    "group_members": [
+      "power_soulimpact_impact_var1",
+      "power_soulimpact_impact_var2",
+      "power_soulimpact_impact_var3"
+    ],
+    "note": "原作无顺序字段的爆炸组按列出顺序轮换；不消费玩法随机流。",
+    "metadata": "KR4_PC/Sounds/sounds.plist",
+    "metadata_sha256": "861a0f9be0565d09008c8ec6e7611085ee347a81e5b6b6f969a1b2e7542353c6",
+    "sound_key": "group_power_soulimpact_impact",
+    "original_mode": "group",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "group_power_soulimpact_impact",
+          "source": "KR4_PC/Sounds/Fx/Powers/kr4_power_soulimpact_impact_var1.ogg",
+          "resource_file": "GENERAL_SOUL_IMPACT_01.ogg",
+          "sha256": "5d99be01ce9ee23e2f8860a56c8d057c9835491faf39a035c231e44464ecfa3b",
+          "volume": 1.0,
+          "sample_rate": 32000,
+          "channels": 1,
+          "duration_seconds": 1.5
+        }
+      ],
+      [
+        {
+          "sound_key": "group_power_soulimpact_impact",
+          "source": "KR4_PC/Sounds/Fx/Powers/kr4_power_soulimpact_impact_var2.ogg",
+          "resource_file": "GENERAL_SOUL_IMPACT_02.ogg",
+          "sha256": "aece72b221939d7a39eb97858cf26f6a7baafcc1d3e305e38b33b679390c3a35",
+          "volume": 1.0,
+          "sample_rate": 32000,
+          "channels": 1,
+          "duration_seconds": 1.5
+        }
+      ],
+      [
+        {
+          "sound_key": "group_power_soulimpact_impact",
+          "source": "KR4_PC/Sounds/Fx/Powers/kr4_power_soulimpact_impact_var3.ogg",
+          "resource_file": "GENERAL_SOUL_IMPACT_03.ogg",
+          "sha256": "db4a4e550ddf96bc0bcdcad7347d66b204ec9690f7f9ba420f45cec5922594f7",
+          "volume": 1.0,
+          "sample_rate": 32000,
+          "channels": 1,
+          "duration_seconds": 1.5
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_RUNE_SHIELD",
+    "name": "皇家号令",
+    "game": 6,
+    "source_variant": "Steam original",
+    "entity": "power_royal_edict_control",
+    "binding": "sound_cast",
+    "definition_instruction": 162131,
+    "assignment_instruction": 162225,
+    "bytecode_version": 2,
+    "settings": "kr6/templates_game.lua",
+    "settings_sha256": "372a9870be7049c2b046c8297a9b7ac37efbbc8332d123ae3bbd568666a9b715",
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "sound_key": "PowersRoyalDecreeCastLvl1",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "sound_key": "PowersRoyalDecreeCastLvl1",
+          "source": "_assets/kr6-desktop/sounds/files/kr6_sfx_powers_royalDecree_lvl1_v4.ogg",
+          "resource_file": "GENERAL_RUNE_SHIELD_01.ogg",
+          "sha256": "74c292200e9c5e03af4e1400ae5c8b4b17f8d0ed39c66824e5601a645ffe8b75",
+          "volume": 0.5,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 3.457188
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_HOLY_AEGIS",
+    "name": "传送符印",
+    "game": 6,
+    "source_variant": "Steam original",
+    "entity": "aura_teleportation_sigil",
+    "binding": "sound_in_out",
+    "definition_instruction": 138578,
+    "assignment_instruction": 138630,
+    "bytecode_version": 2,
+    "settings": "kr6/templates_game.lua",
+    "settings_sha256": "372a9870be7049c2b046c8297a9b7ac37efbbc8332d123ae3bbd568666a9b715",
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "sound_key": "PowersTeleportSigilInOut",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "sound_key": "PowersTeleportSigilInOut",
+          "source": "_assets/kr6-desktop/sounds/files/kr6_sfx_powers_teleportSigil_teleport_in-out_v1.ogg",
+          "resource_file": "GENERAL_HOLY_AEGIS_01.ogg",
+          "sha256": "e2d29390c6cd6621a38d22a4588a0972b7f4a5e224e392e41032ea571229bb36",
+          "volume": 0.7,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 2.179184
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_THUNDER_STRIKE",
+    "name": "闪电箭打击",
+    "game": 3,
+    "source_variant": "Steam original",
+    "entity": "fx_power_thunder_1",
+    "binding": "sound_events.insert",
+    "definition_instruction": 78017,
+    "assignment_instruction": 78072,
+    "bytecode_version": 1,
+    "settings": "kr3/game_templates.lua",
+    "settings_sha256": "324276f9e73d5edf3ebf43afd5008f27819bb9ec71cfb303ccedf914c88c285c",
+    "metadata": "_assets/kr3-desktop/sounds/sounds.lua",
+    "metadata_sha256": "dcedaddaf797024e0a0835d54ef7514e119478a4da4de4538a71c9e7166920a0",
+    "sound_key": "CommonLightning",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "variants": [
+      [
+        {
+          "sound_key": "CommonLightning",
+          "source": "_assets/kr3-desktop/sounds/files/kr3_sfx_lightning_op1.ogg",
+          "resource_file": "GENERAL_THUNDER_STRIKE_01.ogg",
+          "sha256": "b0740eeebb4c4f1144b436b829cebedea02cd74e70244470ec5e310b64b37bfb",
+          "volume": 1.0,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 2.368231
+        }
+      ],
+      [
+        {
+          "sound_key": "CommonLightning",
+          "source": "_assets/kr3-desktop/sounds/files/kr3_sfx_lightning_op2.ogg",
+          "resource_file": "GENERAL_THUNDER_STRIKE_02.ogg",
+          "sha256": "6131b0493c6680671e5d668d85b09944f4009126c9f1f9b556c872ca1f5005fe",
+          "volume": 1.0,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 2.182313
+        }
+      ],
+      [
+        {
+          "sound_key": "CommonLightning",
+          "source": "_assets/kr3-desktop/sounds/files/kr3_sfx_lightning_op3.ogg",
+          "resource_file": "GENERAL_THUNDER_STRIKE_03.ogg",
+          "sha256": "7aae5bf1e9833217f0b667a55b6e1d6164cd0fbe3d12d3915cf2a21de772616b",
+          "volume": 1.0,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 2.244331
+        }
+      ]
+    ]
+  }
+]

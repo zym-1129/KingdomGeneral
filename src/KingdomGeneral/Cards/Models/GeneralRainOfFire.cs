@@ -22,6 +22,7 @@ public sealed class GeneralRainOfFire : GeneralSpellCard
     {
         var state = CombatState;
         if (state is null) return;
+        GeneralSpellAudio.PlayCast(this, play);
         var targets = state.GetOpponentsOf(Owner.Creature).ToArray();
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, play)
             .TargetingAllOpponents(state).WithHitFx("vfx/vfx_attack_slash").Execute(context);
