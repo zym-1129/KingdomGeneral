@@ -1,0 +1,67 @@
+using System.Buffers.Binary;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
+using HarmonyLib;
+using KingdomGeneral.Cards;
+using KingdomGeneral.Cards.Models;
+using KingdomGeneral.Mechanics;
+using KingdomGeneral.Monsters;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Models;
+
+internal static class CombatEffectChecks
+{
+    public static async Task<int> Run()
+    {
+        var cases = 0;
+        void Check(bool condition, string why) { cases++; if (!condition) throw new InvalidOperationException(why); }
+        Check(GeneralCombatEffects.Routes.Count == 21, "21 unique active skill/spell cards; overlapping cards resolve only once.");
+        Check(GeneralCombatEffects.Assets.Count == 31, "Original 31 independently decoded effect assets.");
+        Check(GeneralCombatEffects.Routes["GENERAL_CLEAR_STRAGGLERS"].Target == "enemies", "Shrapnel is an all-enemy attack.");
+        Check(GeneralCombatEffects.Routes["GENERAL_DRAGON_BREATH"].Target == "selected" && GeneralCombatEffects.Routes["GENERAL_ICE_LANCE"].Target == "selected", "Storm and winter spells use only their selected enemy.");
+        Check(GeneralCombatEffects.Routes["GENERAL_THUNDER_STRIKE"].Target == "resolved", "Random lightning waits for the native resolved target; no extra RNG.");
+        foreach (var excluded in new[] { "GENERAL_SHIELD_BASH", "GENERAL_SCOUT_REPORT", "GENERAL_ROYAL_ARSENAL", "GENERAL_TACTICAL_RETREAT", "GENERAL_REINFORCEMENTS" })
+            Check(!GeneralCombatEffects.Routes.ContainsKey(excluded) && GeneralCombatEffects.Excluded.ContainsKey(excluded), "User exclusion: " + excluded);
+        foreach (var (id, route) in GeneralCombatEffects.Routes)
+        {
+            Check(route.Effects.All(GeneralCombatEffects.Assets.ContainsKey), "All card routes load real embedded animation: " + id);
+            Check(route.Effects.Length is >0 and <=2 && route.Repeat is >=1 and <=5 && route.Gap is >=0 and <=.12f, "Bounded card sequence: " + id);
+        }
+        foreach (var (id, a) in GeneralCombatEffects.Assets)
+        {
+            Check(a.Game is >=1 and <=6 && a.Fps==30 && a.Frames.Length>0 && a.DisplayScale>0 && a.Origin.Length==2, "Restored original animation timing: " + id);
+            foreach (var p in a.Files)
+            {
+                var bytes=GeneralCombatEffects.ReadResource(p.File);
+                Check(Convert.ToHexString(SHA256.HashData(bytes)).Equals(p.Sha256,StringComparison.OrdinalIgnoreCase), "Real embedded effect hash: " + p.File);
+                Check(BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16,4))==p.Size[0] && BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(20,4))==p.Size[1]
+                    && p.Size.All(n=>n>0 && n<=4096), "PNG header and GPU page bounds: " + p.File);
+            }
+            foreach (var f in a.Frames)
+            {
+                var page=a.Files.Single(p=>p.File==f.File);var r=f.Rect;
+                Check(r is [>=0,>=0,>0,>0] && r[0]+r[2]<=page.Size[0] && r[1]+r[3]<=page.Size[1]
+                    && r[2]==a.Canvas[0] && r[3]==a.Canvas[1], "Stable frame bounds and no clipping: " + id);
+            }
+        }
+        // Verify the actual async state machines retain the runtime entry point;
+        // special cards cannot silently miss the shared GeneralActionCard hook.
+        foreach (var t in new[] { typeof(GeneralActionCard), typeof(GeneralSwordThrust), typeof(GeneralRainOfFire) })
+        {
+            var play=t.GetMethod("OnPlay",BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.DeclaredOnly)!;
+            var body=play.GetCustomAttribute<AsyncStateMachineAttribute>()!.StateMachineType.GetMethod("MoveNext",BindingFlags.Instance|BindingFlags.NonPublic)!;
+            var calls=PatchProcessor.GetCurrentInstructions(body).Select(i=>i.operand).OfType<MethodInfo>().ToArray();
+            Check(calls.Count(m=>m.DeclaringType==typeof(GeneralCombatEffects) && m.Name=="PlayCard")==1, "One shared awaited FX route in actual OnPlay: " + t.Name);
+        }
+        var attack=typeof(GeneralEventMonster).GetMethod("Attack",BindingFlags.Instance|BindingFlags.NonPublic)!;
+        var attackBody=attack.GetCustomAttribute<AsyncStateMachineAttribute>()!.StateMachineType.GetMethod("MoveNext",BindingFlags.Instance|BindingFlags.NonPublic)!;
+        Check(PatchProcessor.GetCurrentInstructions(attackBody).Any(i=>i.operand is MethodInfo m && m.DeclaringType==typeof(GeneralCombatEffects) && m.Name=="PlayOverseer"), "Boss attack uses shared original FX.");
+        // TestMode must return before any native Godot or Owner calls, even for
+        // ownerless compendium models. Existing combat regressions then exercise
+        // damage/status/cooldown with these same hooks installed.
+        await GeneralCombatEffects.PlayCard(ModelDb.Card<GeneralRainOfFire>(), null!);
+        Check(true,"No native API needed for TestMode animation bypass.");
+        return cases;
+    }
+}

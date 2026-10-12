@@ -44,6 +44,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
         GeneralSpellAudio.PlayCast(this, play);
         GeneralTowerSkillAudio.PlayUpgrade(this, play);
         GeneralHeroSkillAudio.PlayCast(this, play);
+        await GeneralCombatEffects.PlayCard(this, play);
         var target = play.Target;
         var troops = GeneralSoldierCmd.Active(Owner).ToArray();
         var hits = DesignId switch
@@ -155,7 +156,10 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
         {
             for (var i = 0; i < hits; i++)
                 if (GeneralTowerCmd.RandomEnemy(Owner.Creature) is { } enemy)
+                {
+                    await GeneralCombatEffects.PlayResolvedTarget(this, enemy);
                     await DamageCmd.Attack(amount).FromCard(this, play).Targeting(enemy).Execute(context);
+                }
         }
         else
         {

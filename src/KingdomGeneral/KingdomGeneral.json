@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（魔眼站位与音乐）",
+  "name": "王国保卫战：将军（技能与法术动画）",
   "author": "KingdomGeneral Mod Project",
-  "description": "魔眼事件：三敌人原作动画、居中放大魔眼与五代第16关Boss战音乐。",
-  "version": "0.13.25",
+  "description": "增强魔眼攻击特效，接入塔技能和法术原作动画；纯被动、兵营非攻击技能与呼叫援军不添加特效。",
+  "version": "0.13.26",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

@@ -22,6 +22,7 @@ public sealed class GeneralSwordThrust : GeneralCard
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         GeneralTowerSkillAudio.PlayUpgrade(this, cardPlay);
+        await GeneralCombatEffects.PlayCard(this, cardPlay);
         var target = cardPlay.Target;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay)
             .Targeting(target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);

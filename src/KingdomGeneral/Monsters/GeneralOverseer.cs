@@ -16,8 +16,8 @@ public sealed class GeneralOverseer : GeneralEventMonster
     protected override string LocalizationSection => "Overseer";
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
-        var gaze = new MoveState("GAZE", _ => Attack(16), new SingleAttackIntent(16));
-        var slam = new MoveState("TENTACLE_SLAM", _ => Attack(8, 2, "slam"), new MultiAttackIntent(8, 2));
+        var gaze = new MoveState("GAZE", targets => Attack(16, visualTargets: targets), new SingleAttackIntent(16));
+        var slam = new MoveState("TENTACLE_SLAM", targets => Attack(8, 2, "slam", targets), new MultiAttackIntent(8, 2));
         var summon = new MoveState("OTHERWORLDLY_SUMMON", Summon, new DebuffIntent(), new SummonIntent());
         gaze.FollowUpState = slam; slam.FollowUpState = summon; summon.FollowUpState = gaze;
         return new MonsterMoveStateMachine([gaze, slam, summon], gaze);
