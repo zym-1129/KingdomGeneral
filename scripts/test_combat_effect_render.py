@@ -20,6 +20,6 @@ def main():
     text=log.read_text('utf8');errors=[l for l in text.splitlines() if l.startswith('ERROR:') and not any(s in l for s in ["Can't create shader cache folder",'Failed to read the root certificate store'])]
     assert result.returncode==0 and 'SCRIPT ERROR' not in text and not errors,text
     line=next(l for l in text.splitlines() if l.startswith('COMBAT_SEQUENCE_PROBE ' if timeline else 'COMBAT_EFFECT_PROBE '))
-    assert ImageChops.difference(Image.open(output/('time-0.5.png' if timeline else 'start.png')).convert('RGB'),Image.open(output/('time-2.7.png' if timeline else 'impact.png')).convert('RGB')).getbbox()
+    assert ImageChops.difference(Image.open(output/('time-0.5.png' if timeline else 'start.png')).convert('RGB'),Image.open(output/('time-2.0.png' if timeline else 'impact.png')).convert('RGB')).getbbox()
     (output/'result.json').write_text(line.split(' ',1)[1]+'\n','utf8');print(line)
 if __name__=='__main__':main()

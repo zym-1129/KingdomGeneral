@@ -64,7 +64,7 @@ def cue(effect,at=0,duration=0,**kw):
  return dict(effect=effect,at=round(at,4),duration=duration,**kw)
 def flight(effect,at=0,time=.55,origin='owner',**kw):
  return cue(effect,at,time,travelTime=time,origin=origin,loop=True,**kw)
-def ground(effect,at=0,duration=0,**kw):return cue(effect,at,duration,ground=True,z=-2,**kw)
+def ground(effect,at=0,duration=0,**kw):return cue(effect,at,duration,ground=True,**dict(dict(z=-2),**kw))
 def trail(effect,at,time,origin='sky',count=12,**kw):
  # Deterministic sample positions along the same original projectile path.
  return [cue(effect,at+(i/count)*time,.32,origin=origin,pathFraction=i/count,opacity=.7,fade=.25,**kw) for i in range(1,count)]
@@ -81,32 +81,37 @@ def sequences():
  put('BRAVE_CHARGE',[cue('BladeHit')])
  put('ARTILLERY_COVER',[ground('LavaPulse',duration=.32,grow=2.4,fade=.32),ground('LavaSmoke',.05),ground('LavaGround',.1,3.6,fade=.6)],.35)
  fire=[]
- # Maxed KR1 visual variant: 3 + 2 primary fireballs and 5 cataclysm.
- # Deterministic spread replaces the original visual-only random scatter.
+ # KR1 all/templates.lua and all/scripts.lua: same source-pixel scale for
+ # every layer, paired 0.33s waves, accelerating vertical fall, 60Hz particles.
+ # Cosmetic scatter is deterministic; no gameplay random stream is consumed.
  for i in range(5):
   for broad in [False,True]:
-   at=i*.33;lane=([-0.45,.25,-.1,.45,0][i] if not broad else [-1,.8,-.65,1,.55][i]);kw=dict(lane=lane,y=(-9 if broad else 7))
-   fire += [ground('FireballShadow',at,.8,**kw),flight('Fireball',at,.8,'sky',ground=True,**kw)]
-   fire += trail('FireballTrail',at,.8,ground=True,**kw)
-   fire += [ground('FireballHit',at+.8,**kw),ground('FireballCrater',at+.8,2.5,fade=1.5,**kw),ground('ScorchedBase',at+.82,5,fade=.5,**kw),ground('ScorchedFire',at+.82,5,pulse=True,fade=.5,**kw)]
-   # Original earth has base + pulsing fire; vapor is a water-only variant.
-   # Keep the source identity explicit rather than invent an earth smoke asset.
+   at=i*.33
+   lane=([-.22,.13,-.05,.23,0][i] if not broad else [-.95,.7,-.6,.9,.35][i])
+   y=([-18,12,-5,19,-14][i] if not broad else [28,-24,18,-18,34][i])
+   kw=dict(lane=lane,y=y,sourceScale=2.2)
+   fire += [ground('FireballShadow',at,.8,z=-3,fade=0,**kw),flight('Fireball',at,.8,'verticalSky',ground=True,motion='kr1Fireball',fade=0,**kw)]
+   for j in range(1,48):
+    fire.append(cue('FireballTrail',at+j/60,.3,origin='verticalSky',pathFraction=j/48,motion='kr1Fireball',ground=True,
+      size=.4+((j*17+i*7)%51)/100,grow=2.5,opacity=1,fade=.3,**kw))
+   fire += [ground('FireballHit',at+.8,z=0,fade=0,**kw),ground('FireballCrater',at+.8,1,fade=.4,**kw),
+     ground('ScorchedBase',at+.8,.6,z=-4,fadeIn=10/30,fade=.4,**kw),ground('ScorchedFire',at+.8,.6,z=-3,pulse=True,fadeIn=10/30,fade=.4,**kw)]
  put('RAIN_OF_FIRE',fire,2.72)
  put('LIGHTNING_BOLT',[cue('FlashLightning',duration=10/30,y=-270)],.18)
- winter=[ground('WinterGroundIn'),cue('WinterTornadoIn'),ground('WinterGroundLoop',16/30,2.2,loop=True),cue('WinterTornadoLoop',.5,2.2,loop=True),cue('WinterTornadoOut',2.7),ground('WinterGroundOut',2.7)]
- for i,key in enumerate(['FrostSpikes','FrostSpikes2','FrostSpikes3']):winter += [ground(key,.35+i*.36,x=(i-1)*65),cue('WinterHit',.55+i*.36)]
- for i in range(25):winter.append(cue('WinterFlake',i*.1,.65,x=((i*37)%250)-125,y=-170,driftX=-65,driftY=150,fade=.35,spin=1))
- for i in range(4):winter.append(cue('WinterGust',.3+i*.6,.8,x=-130,y=-45,driftX=260,opacity=.3,fade=.3))
+ winter=[ground('WinterGroundIn'),cue('WinterTornadoIn'),ground('WinterGroundLoop',16/30,1,loop=True),cue('WinterTornadoLoop',.5,1,loop=True),cue('WinterTornadoOut',1.5),ground('WinterGroundOut',1.5)]
+ for i,key in enumerate(['FrostSpikes','FrostSpikes2','FrostSpikes3']):winter += [ground(key,i*.15,x=(i-1)*65),cue('WinterHit',.2+i*.15)]
+ for i in range(25):winter.append(cue('WinterFlake',i*.055,.65,x=((i*37)%250)-125,y=-170,driftX=-65,driftY=150,fade=.35,spin=1))
+ for i in range(4):winter.append(cue('WinterGust',.3+i*.3,.8,x=-130,y=-45,driftX=260,opacity=.3,fade=.3))
  put('ICE_LANCE',winter,1.5)
  soul=[]
  for i in range(3):
-  at=i*.8;kw=dict(lane=[-.7,0,.7][i]);soul += [cue('SoulFall',at,y=-100,**kw),ground('SoulHit',at+16/30,**kw),ground('SoulCrater',at+16/30+.6,2,fade=.5,**kw)]
+  at=i*.25;kw=dict(lane=[-.7,0,.7][i]);soul += [cue('SoulFall',at,y=-100,**kw),ground('SoulHit',at+16/30,**kw),ground('SoulCrater',at+16/30+.2,.7,fade=.3,**kw)]
   for j in range(2):
    soul += [flight('SoulSpirit',at+.8+j*.15,.6,'local',startX=(j*2-1)*85,startY=-90,arc=65,**kw),cue('SoulSpiritHit',at+1.4+j*.15,**kw)]
    soul += trail('SoulSpiritTrail',at+.8+j*.15,.6,'local',count=8,startX=(j*2-1)*85,startY=-90,arc=65,**kw)
- put('SOUL_IMPACT',soul,2.8)
- royal=[ground('RoyalAreaLoop',duration=7.8,loop=True),ground('RoyalRugIn'),cue('RoyalKingIn'),ground('RoyalRugLoop',34/30,1.2,loop=True),cue('RoyalKingLoop',34/30,1.2,loop=True),ground('RoyalRugOut',34/30+1.2),cue('RoyalKingOut',34/30+1.2),cue('RoyalEdict'),cue('RoyalBuffLoop',35/30,2.3,loop=True)]
- for i in range(10):royal.append(cue('RoyalConfettiRun',.5+i*.15,x=((i*67)%180)-90,y=-80))
+ put('SOUL_IMPACT',soul,31/30)
+ royal=[ground('RoyalAreaLoop',duration=34/30+1/3+161/30,loop=True),ground('RoyalRugIn'),cue('RoyalKingIn'),ground('RoyalRugLoop',34/30,1/3,loop=True),cue('RoyalKingLoop',34/30,1/3,loop=True),ground('RoyalRugOut',34/30+1/3),cue('RoyalKingOut',34/30+1/3),cue('RoyalEdict'),cue('RoyalBuffLoop',35/30,1,loop=True)]
+ for i in range(10):royal.append(cue('RoyalConfettiRun',.3+i*.04,x=((i*67)%180)-90,y=-80))
  put('RUNE_SHIELD',royal,1.2)
  teleport=[ground('TeleportSigilIn'),ground('TeleportSigilLoop',.7,121/30,loop=True),ground('TeleportSigilOut',.7+121/30),cue('TeleportParticlesIn'),cue('TeleportParticlesLoop',.7,121/30,loop=True),cue('TeleportParticlesOut',.7+121/30),cue('Teleport',.8),cue('Teleport',.7+121/30)]
  put('HOLY_AEGIS',teleport,1.0)
@@ -117,9 +122,9 @@ def sequences():
  column=[flight('FireColumnParticle',time=.6,arc=95),ground('FireColumn',.6)]
  for i in range(10):column.append(cue('FireColumnParticle',.6+i*.08,.7,y=-35,driftY=-170,driftX=((i*17)%60)-30,fade=.35,loop=True))
  put('HELLFIRE_PILLAR',column,1.1)
- storm=[cue('StormCloudTravel',y=-155),cue('StormCloud',32/30,4,loop=True,y=-155)]
- for i in range(5):storm += [cue('StormBolt',.6+i*.8,.633,beam='cloud'),cue('StormHit',.666+i*.8)]
- put('DRAGON_BREATH',storm,3.9)
+ storm=[cue('StormCloudTravel',y=-155),cue('StormCloud',32/30,1.4,loop=True,y=-155)]
+ for i in range(5):storm += [cue('StormBolt',32/30+i*.18,.633,beam='cloud'),cue('StormHit',32/30+2/30+i*.18)]
+ put('DRAGON_BREATH',storm,32/30+4*.18)
  final=[flight('FinalBolt',time=.65),cue('FinalHit',.65)]+trail('FinalTrail',0,.65,'owner',count=12)
  put('FINISHING_FIRE',final,.65)
  put('RAIN_OF_ARROWS',[flight('ArcherArrowFlight',time=.45,arc=50),cue('BulletHit',.45)],.45)

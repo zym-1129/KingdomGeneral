@@ -18,7 +18,14 @@ func require_ok(condition: bool, reason: String) -> void:
 func path_point(start: Vector2, end: Vector2, arc: float, t: float) -> Vector2:
 	return start.lerp(end,t)+Vector2(0,-4*arc*t*(1-t))
 
-func spawn(c: Dictionary, delay: float) -> void:
+func travel_fraction(c: Dictionary, t: float) -> float:
+	if c.get("motion","")!="kr1Fireball": return t
+	t=clamp(t,0,1)*24
+	var n: int = int(t)
+	var k: int = min(n,5)
+	return (10*k+k*(k+1)/2.0+15*max(0,n-5)+(t-n)*min(15,11+n))/350.0
+
+func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	var a = assets[c.effect]
 	var key: String = c.effect + (":loop" if c.get("loop",false) else ":once")
 	if not cache.has(key):
@@ -41,13 +48,16 @@ func spawn(c: Dictionary, delay: float) -> void:
 	var duration: float = c.get("duration",0)
 	if not c.get("loop",false):
 		duration=max(duration,float(a.frames.size() if a.frames.size()>1 else (0 if duration>0 else 10))/a.fps)
-	var point := Vector2(220+c.get("x",0)+c.get("lane",0)*120,260+c.get("y",0)+(60 if c.get("ground",false) else 0))
+	duration/=rate
+	var arc: float = c.get("arc",0)*scale
+	var point := Vector2(220+c.get("x",0)*scale+c.get("lane",0)*120,260+c.get("y",0)*scale+(60 if c.get("ground",false) else 0))
 	var start := point
 	match c.get("origin",""):
-		"sky": start=point+Vector2(-100,-450)
+		"sky": start=point+Vector2(-100,-450)*scale
+		"verticalSky": start=point+Vector2(0,-450)*scale
 		"owner": start=Vector2(-100,260)
-		"local": start=point+Vector2(c.get("startX",0),c.get("startY",0))
-		"split": start=Vector2(220,175)
+		"local": start=point+Vector2(c.get("startX",0),c.get("startY",0))*scale
+		"split": start=Vector2(220,260-85*scale)
 	var item := Node2D.new()
 	item.visible=false
 	item.z_index=10+c.get("z",0)
@@ -57,15 +67,17 @@ func spawn(c: Dictionary, delay: float) -> void:
 	item.add_child(sprite)
 	sprite.sprite_frames=cache[key]
 	sprite.centered=false
-	sprite.scale=Vector2.ONE*a.displayScale
-	sprite.position=-Vector2(a.origin[0],a.origin[1])*a.displayScale
-	item.position=path_point(start,point,c.get("arc",0),c.pathFraction) if c.get("pathFraction",0)>0 else (start if c.get("travelTime",0)>0 else point)
+	sprite.scale=Vector2.ONE*c.get("sourceScale",a.displayScale)*scale*c.get("size",1)
+	sprite.speed_scale=rate
+	sprite.position=-Vector2(a.origin[0],a.origin[1])*c.get("sourceScale",a.displayScale)*scale*c.get("size",1)
+	item.position=path_point(start,point,arc,travel_fraction(c,c.pathFraction)) if c.get("pathFraction",0)>0 else (start if c.get("travelTime",0)>0 else point)
+	if c.get("pathFraction",0)>0: item.rotation=(point-start).angle()
 	if c.get("beam","")!="":
-		var beam_start := Vector2(220,105) if c.beam=="cloud" else Vector2(-100,260)
+		var beam_start := Vector2(220,260-155*scale) if c.beam=="cloud" else Vector2(-100,260)
 		var delta := point-beam_start
 		var vertical: bool = a.canvas[1]>a.canvas[0]
 		item.position=(point+beam_start)/2
-		sprite.scale=Vector2(a.displayScale,delta.length()/a.canvas[1]) if vertical else Vector2(delta.length()/a.canvas[0],a.displayScale)
+		sprite.scale=Vector2(a.displayScale*scale,delta.length()/a.canvas[1]) if vertical else Vector2(delta.length()/a.canvas[0],a.displayScale*scale)
 		sprite.position=-Vector2(a.canvas[0],a.canvas[1])*sprite.scale/2
 		item.rotation=delta.angle()-(PI/2 if vertical else 0)
 	var initial := item.position
@@ -79,15 +91,17 @@ func spawn(c: Dictionary, delay: float) -> void:
 		emitted[c.effect]=emitted.get(c.effect,0)+1)
 	tween.tween_method(func(t: float):
 		if c.get("travelTime",0)>0:
-			var u: float = min(1,t*duration/c.travelTime)
-			item.position=path_point(start,point,c.get("arc",0),u)
-			item.rotation=(point-start+Vector2(0,-4*c.get("arc",0)*(1-2*u))).angle()
-		else: item.position=initial+Vector2(c.get("driftX",0),c.get("driftY",0))*t
+			var u: float = min(1,t*duration*rate/c.travelTime)
+			item.position=path_point(start,point,arc,travel_fraction(c,u))
+			item.rotation=(point-start+Vector2(0,-4*arc*(1-2*u))).angle()
+		else: item.position=initial+Vector2(c.get("driftX",0),c.get("driftY",0))*scale*t
 		item.scale=Vector2.ONE*lerpf(1,c.get("grow",1),t)
 		if c.get("spin",0)!=0: item.rotation=c.spin*t
 		var alpha: float = c.get("opacity",1)
-		if c.get("pulse",false): alpha*=.8+.2*sin(t*duration*12)
-		if c.get("fade",.1)>0 and t*duration>duration-c.get("fade",.1): alpha*=clamp((1-t)*duration/c.get("fade",.1),0,1)
+		if c.get("pulse",false): alpha*=1-abs(fmod(t*duration*rate,1)*2-1)
+		if c.get("fadeIn",0)>0: alpha*=min(1,t*duration*rate/c.fadeIn)
+		var fade: float = c.get("fade",.1)/rate
+		if fade>0 and t*duration>duration-fade: alpha*=clamp((1-t)*duration/fade,0,1)
 		item.modulate.a=alpha,0.0,1.0,duration)
 	tween.tween_callback(item.queue_free)
 
@@ -109,15 +123,18 @@ func run() -> void:
 		label.position=Vector2(-60,-65)
 		container.add_child(label)
 		for r in int(route.repeat):
-			for c in route.sequence: spawn(c,c.at+r*route.gap)
+			for c in route.sequence: spawn(c,(c.at+r*route.gap)/route.playbackRate,route.playbackRate,route.visualScale)
 	var previous := 0.0
-	for time in [.5,1.0,2.0,2.7,4.9,8.5]:
+	var times: Array = [.5,1.0,1.5,2.0,2.5,2.8,5.5,7.0]
+	for time in times:
 		await create_timer(time-previous).timeout
 		previous=time
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(config.output+"/time-"+str(time)+".png")
-		if time==2.7:
+		if time==1.5:
+			require_ok(emitted.get("SoulHit",0)==3,"Soul impacts finish early in the compact timeline")
+		if time==2.5:
 			require_ok(emitted.get("Fireball",0)==10 and emitted.get("FireballHit",0)==10,"Full rain barrage reached all ten landings")
 	require_ok(cleaned==count,"All timeline layers finish and free")
-	print("COMBAT_SEQUENCE_PROBE "+JSON.stringify({"routes":config.cards.size(),"nodes":count,"cleaned":cleaned,"rainMeteors":emitted.get("Fireball",0),"rainHits":emitted.get("FireballHit",0),"captures":6}))
+	print("COMBAT_SEQUENCE_PROBE "+JSON.stringify({"routes":config.cards.size(),"nodes":count,"cleaned":cleaned,"rainMeteors":emitted.get("Fireball",0),"rainHits":emitted.get("FireballHit",0),"captures":times.size()}))
 	quit()

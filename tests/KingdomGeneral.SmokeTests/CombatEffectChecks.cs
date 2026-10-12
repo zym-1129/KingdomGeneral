@@ -26,20 +26,43 @@ internal static class CombatEffectChecks
         foreach (var (id, route) in GeneralCombatEffects.Routes)
         {
             Check(route.Effects.All(GeneralCombatEffects.Assets.ContainsKey), "All card routes load real embedded animation: " + id);
-            Check(route.Sequence.Length is >0 and <=200 && route.Repeat is >=1 and <=5 && route.Gap is >=0 and <=.28f, "Bounded card sequence: " + id);
+            Check(route.Sequence.Length is >0 and <=600 && route.Repeat is >=1 and <=5 && route.Gap is >=0 and <=.28f, "Bounded card sequence: " + id);
         }
         var rain=GeneralCombatEffects.Routes["GENERAL_RAIN_OF_FIRE"];
         var rainPlan=GeneralCombatEffects.Plan(rain,1);
         Check(rain.Target=="enemyArea" && rainPlan.Count(e=>e.Cue.Effect=="Fireball")==10, "Rain emits a complete ten-meteor cast independent of enemy count.");
-        Check(rainPlan.Where(e=>e.Cue.Effect=="FireballHit").Max(e=>e.At)>=2 && rain.ImpactDelay>=2.7f,"Rain retains 2–3 second barrage before lethal gameplay resolution.");
+        Check(rainPlan.Where(e=>e.Cue.Effect=="FireballHit").Max(e=>e.At)>1 && GeneralCombatEffects.CardWait(rain,1)<3,"Rain speeds up but retains ten landings before lethal gameplay resolution.");
+        foreach(var cue in rain.Sequence.Where(c=>c.Effect is "Fireball" or "FireballTrail"))
+        {
+            var point=new Godot.Vector2(1530,780);
+            var start=GeneralCombatEffects.ProjectileStart(cue,point,point,null,rain.VisualScale);
+            Check(cue.Origin=="verticalSky" && start.X==point.X && start.Y<point.Y && cue.Arc==0,"Rain meteors and trails descend vertically to the shared landing point.");
+        }
+        Check(rain.Sequence.All(c=>c.SourceScale==2.2f),"All rain layers retain KR1 relative proportions.");
+        Check(rain.Sequence.Count(c=>c.Effect=="FireballTrail")==470,"Continuous 60Hz source particles.");
+        var falling=rain.Sequence.First(c=>c.Effect=="Fireball");
+        Check(GeneralCombatEffects.TravelFraction(falling,0)==0 && GeneralCombatEffects.TravelFraction(falling,1)==1,"Native flight normalized endpoints.");
+        Check(GeneralCombatEffects.TravelFraction(falling,.1f)<.1f,"Native acceleration replaces uniform fall.");
         foreach(var (id,route) in GeneralCombatEffects.Routes)
         {
             var plan=GeneralCombatEffects.Plan(route,2);
             Check(plan.Length==route.Sequence.Length*2,"Repeated cards retain all phases: "+id);
             foreach(var e in plan)
-                Check(e.At>=0 && GeneralCombatEffects.Lifetime(e.Cue)>0 && e.At+GeneralCombatEffects.Lifetime(e.Cue)<12,
+                Check(e.At>=0 && GeneralCombatEffects.Lifetime(e.Cue,e.Rate)>0 && (route.OriginalSpeed || e.At+GeneralCombatEffects.Lifetime(e.Cue,e.Rate)<=2.501f),
                     "All presentation phases are finite: "+id+"/"+e.Cue.Effect);
         }
+        foreach(var (id,route) in GeneralCombatEffects.Routes)
+        {
+            Check(route.VisualScale>=(id=="GENERAL_SOUL_IMPACT" ? 2 : 1.5f),"User requested larger card effects: "+id);
+            foreach(var repeats in new[]{1,4,6,9})
+            {
+                var plan=GeneralCombatEffects.Plan(route,repeats);
+                Check((route.OriginalSpeed ? plan.All(e=>e.Rate==1) : plan.All(e=>e.At+GeneralCombatEffects.Lifetime(e.Cue,e.Rate)<=2.501f)),"Complete dynamic volley capped at 2.5 seconds: "+id);
+                Check((route.OriginalSpeed || GeneralCombatEffects.CardWait(route,repeats)<=2.5f),"No overlong card wait: "+id);
+            }
+        }
+        var soul=GeneralCombatEffects.Routes["GENERAL_SOUL_IMPACT"];
+        Check(GeneralCombatEffects.Plan(soul,1).Where(e=>e.Cue.Effect=="SoulHit").Max(e=>e.At)<1.1f,"Soul impacts arrive rapidly without dropped frames.");
         foreach (var (id, a) in GeneralCombatEffects.Assets)
         {
             Check(a.Game is >=1 and <=6 && a.Fps==30 && a.Frames.Length>0 && a.DisplayScale>0 && a.Origin.Length==2, "Restored original animation timing: " + id);

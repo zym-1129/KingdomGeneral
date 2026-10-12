@@ -132,6 +132,10 @@ def main(common,fl_root,check):
             animation_cache[g]=a
         return animation_cache[g]
     def save(key,g,frames,maxsize,source,origin=None):
+        if key=='FireballHit':
+            # KR1 fx_fireball_explosion anchor=(.5,.15), original y-up.
+            origin=[frames[0][0].width*.5,frames[0][0].height*.85]
+            source['anchor']=[.5,.15]
         # All original frames retain one common origin, including sparse frames.
         w=max(im.width for im,meta in frames);h=max(im.height for im,meta in frames)
         assert all(im.size==(w,h) for im,meta in frames),(key,'unstable source canvas')
@@ -274,6 +278,15 @@ def main(common,fl_root,check):
         if r['cardId']=='GENERAL_DRAGON_BREATH':r['repeat']=1;r['gap']=0
         if r['cardId'] in ['GENERAL_RAIN_OF_ARROWS','GENERAL_REPEATING_CROSSBOW']:r['gap']=.16
         if r['cardId']=='GENERAL_ANTI_CAVALRY':r['gap']=.28
+    by_id={e['id']:e for e in entries}
+    for r in ROUTES:
+        def lifetime(c):
+            a=by_id[c['effect']];n=len(a['frames']);duration=c.get('duration',0)
+            return duration if c.get('loop') else max(duration,(n if n>1 else (0 if duration>0 else 10))/a['fps'])
+        end=max(c['at']+lifetime(c) for c in r['sequence'])+(r['repeat']-1)*r['gap']
+        r['visualScale']=2 if r['cardId']=='GENERAL_SOUL_IMPACT' else 1.5
+        r['originalSpeed']=r['cardId'] in ['GENERAL_RAIN_OF_FIRE','GENERAL_LIGHTNING_BOLT','GENERAL_ICE_LANCE','GENERAL_SOUL_IMPACT','GENERAL_RUNE_SHIELD','GENERAL_HOLY_AEGIS','GENERAL_THUNDER_STRIKE','GENERAL_HELLFIRE_PILLAR','GENERAL_DRAGON_BREATH']
+        r['playbackRate']=1 if r['originalSpeed'] else max(1,math.ceil(end/2*10)/10)
     # A family keeps one pixels-per-source-unit ratio across its in/loop/out.
     # Independent per-clip fit would cause obvious size jumps at transitions.
     for family in ['RoyalKing','RoyalRug','TeleportSigil','TeleportParticles','WinterTornado','WinterGround','SanctuaryShield']:
@@ -287,7 +300,7 @@ def main(common,fl_root,check):
     for path in ['all/scripts.lua','kr1/upgrades.lua']:
         read(1,path)
     manifest=dict(version=1,entries=entries,cards=ROUTES,excluded=EXCLUDED,templateEvidence=evidence,originalHashes=originals,
-        notes='Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and 5s scorched earth. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes.')
+        notes='Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Only inter-volley gaps and indefinite/static holds are shortened. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; native accelerating fall, 60Hz growing/fading particles and explosion ground anchor restored. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes.')
     outputs['sources.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf8')
     if check:
         assert {p.name for p in OUT.iterdir() if p.is_file()}==set(outputs)
