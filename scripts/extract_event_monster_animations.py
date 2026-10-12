@@ -146,7 +146,7 @@ def main(common,check):
                 draw(out,main_data,fr,(0,0));indices.append(len(frames));frames.append((out,dict(originalClip=original,originalFrame=i+1,backFrame=i%len(back_frames)+1)))
             clips[name]=dict(indices=indices,loop=name=='idle',original=original)
         idle_box=frames[0][0].getbbox();assert idle_box
-        save('Overseer',frames,clips,[(0-bound[0])*factor,idle_box[3]],round(280/(idle_box[3]-idle_box[1]),6),
+        save('Overseer',frames,clips,[(0-bound[0])*factor,idle_box[3]],round(392/(idle_box[3]-idle_box[1]),6),
             dict(entity='controller_stage_16_overseer',main=main_path,back=back_path,backOffset=[20,-620],sourceBounds=bound,rasterScale=factor,
                 hiddenSkins=['hurt1','hurt2'],affineReference='https://github.com/love2d/love/blob/11.5/src/common/Matrix.cpp',
                 adaptation='Original head and back layers; default hurt0 skin, alternate damage skins hidden as original controller. Original idle/mark/swap/death clips map to turn actions. Back fades during death. Full source FPS retained; no extra gameplay hits.'),40)

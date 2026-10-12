@@ -3,6 +3,7 @@ using KingdomGeneral.Monsters;
 using KingdomGeneral.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rooms;
+using KingdomGeneral.Mechanics;
 
 namespace KingdomGeneral.Encounters;
 
@@ -15,6 +16,7 @@ public sealed class GeneralOverseerEncounter : CustomEncounterModel, ILocalizati
     public GeneralOverseerEncounter() : base(RoomType.Monster) { }
     public override bool IsValidForAct(ActModel act) => false;
     public override bool ShouldGiveRewards => false;
+    public override string CustomBgm => GeneralOverseerPresentation.MusicId;
     public override string CustomScenePath => "res://scenes/encounters/exoskeletons_weak.tscn";
     public override bool HasScene => true;
     public override IReadOnlyList<string> Slots => ["first", "second", "third"];

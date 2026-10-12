@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-12（Asia/Shanghai）。v0.13.24接入五代魔眼/邪教仆从/仆从触手原作本体和动画，8张PNG、769帧、14段动作；834项动画、144项事件及全部既有回归通过，独立引擎11段非待机动作播放通过，完整游戏待复测。99张卡图和已验收8士兵保持；最近游戏验收v0.13.23（实现86fc505、验收6a54787）已核验清理。
+更新日期：2026-10-12（Asia/Shanghai）。v0.13.25将魔眼调整至敌方阵型中央、本体放大40%，并接入五代第16关Boss战BGM；17项站位/音乐专项、834项动画、144项事件及全部既有回归通过，独立引擎11段动作及音乐解码/循环/停止通过。三敌人8张PNG、769帧、14段动作不变；新增1个原始Ogg（2115095字节、96.350363秒）。测试包已临时部署、等待游戏反馈，最近验收仍为v0.13.23。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -101,13 +101,15 @@
 - GeneralSoldierAnimations通过BaseLib CreateCustomVisuals创建原生NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，不新增PCK或Spine依赖；按真实兵种选择图片，攻击非循环、结束回待机，死亡保持末帧并沿原生死亡等待/淡出。保留%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos唯一节点、原生血条/跳字/意图及固定阵型；AssetPaths剔除未存在的默认场景，仅保留原生意图资源，不再预加载铁甲场景。图片/帧数据仅缓存不可变资源，播放与普通攻击轮换存于各自节点；不占玩法随机流、不新增战斗存档资源。将军/原版奥斯蒂与事件敌人不走士兵动画入口。
 - extract_soldier_animations.py从现装原件只读提取9张图集、316帧、30段动作（PNG共895529字节）；一至三代静态核对动画表、render prefix字面量赋值和FPS=30，解析alias并还原trim；四代核对单位animations_file、anchor、action_time及plist帧，还原trim/rotation。统一未裁切透明画布保留脚底和挥刀偏移，显示等比缩放到可读兵种尺寸。源绑定、动作范围、各帧区域/偏移、源件及成品SHA256见Assets/SoldierAnimations/sources.json，--check逐字节复现，不执行Lua、不修改原作；咏剑士命中显示时点第6帧明确为本Mod适配，不冒称原作时序。
 
-### 事件敌人原作动画
+### 事件敌人原作动画、站位与音乐
 
 - 全视之魔眼、邪教仆从、仆从触手现使用五代原作本体和动画：魔眼使用overseerDef与overseer_backDef主体/背部触须两层，按原偏移(20,620)和部件旋转、缩放、透明度离线合成；仆从使用acolyte_enemy逐帧图，触手使用acolyte_tentacle逐帧图。3种本体、8张透明PNG图集、769帧、14段动作，共28211191字节；不再借用TwigSlimeS。
 - 魔眼待机idle2、凝视marktower2、连击marktower3、召唤swaptowers1、死亡death，是原作动作到Mod回合行动的展示映射，不新增攻击次数。仆从普通攻击后按原sacrifice献祭动作退场，再由触手播放raise钻出；触手两种原攻击按自身节点顺序轮换。动作结束返回待机，献祭/死亡保持末帧；死亡使用原生等待和淡出，背部触须在魔眼死亡期间渐隐。保留160/18/18生命、16/8×2/6/9伤害、2虚弱、召唤槽位/新怪下回合行动及全部事件奖励。
 - GeneralEventMonsterAnimations沿BaseLib CreateCustomVisuals创建NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，补齐唯一Owner的%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos；原生血条、意图和跳字保持，按三种本体分别设边界及地面基点。AssetPaths排除不存在的默认场景，死亡前缀仅处理GeneralEventMonster；将军/士兵/原版敌人不走此入口。攻击在源动作内等待展示命中点，再调用原DamageCmd；等待按有限时长执行，不依赖必须收到的动画完成信号，节点销毁/死亡及TestMode下安全退出。只缓存不可变帧资源，触手轮换在节点上，不占玩法随机流或新增存档资源；没有新增PCK或游戏本体改动。
 - extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.py仅接受单根纯字面量表的白名单指令，拒绝函数调用/全局/控制流，不执行Lua。核对templates_game实体、render.prefix与背层V(20,620)字节码；DDS按trim/alias还原，小怪地面基点适配独立战斗站位；魔眼按render_utils的部件pivot、ref_scale和仿射变换逐帧转换为最大4096边长PNG页，按原控制器隐藏hurt1/hurt2替代受伤皮肤、保留默认hurt0；按LÖVE R×Scale×Skew顺序还原不等比缩放和斜切，保留30 FPS、共同画布和原动作长度，避免逐帧重新居中。源绑定、动作索引、图集区域/偏移、原件/成品SHA256在Assets/EventMonsterAnimations/sources.json，--check可逐字节复现。
-- 本地及独立引擎验证通过，完整游戏待复测。
+- 魔眼居于敌方阵型中央，小怪分列两侧：逻辑first仍为魔眼，标记位置(1400,720)；second/third仍为召唤槽，位置(1040,760)/(1770,760)。仅对GeneralOverseerEncounter的原生CreateScene结果调整Marker2D，不改敌人列表顺序、目标排序或召唤判定。魔眼待机可见高度由280提高至392（放大40%），显示比例1.451852，边界560×400，意图/悬浮/伤害中心随之调整；PNG帧、原始轴心和两种小怪大小不变。
+- 进入魔眼事件战斗时播放五代第16关全视魔眼Boss战MusicBossFight_16（kr5_bgmusic_t3_boss2_v1.ogg），原始双声道44100Hz、96.350363秒、2115095字节，gain=0.4，无转码、循环播放。原level16_data.required_sounds→music_stage16→事件→文件绑定与SHA256见Assets/OverseerMusic/sources.json，extract_overseer_music.py --check只读复核；不是普通地形音乐。GeneralOverseerEncounter.CustomBgm通过原生战斗入口请求专属标识，GeneralOverseerPresentation只拦截该标识，以独立资源名读取DLL并走BaseLib Music，遵循音乐/主音量和实时设置；停止原FMOD音乐但保留当前章节曲目状态。音乐播放器归本战房间，弱附着控制器记录展示会话、防止重复启动；原生UpdateTrack判定战斗结束、房间退出或StopCustomMusic/StopMusic均停止并移除本曲，恢复原生章节/事件音乐流程，读档/重复进入重新开始。无玩法随机流、新增存档或本体/PCK改动。
+- 17项站位/音乐专项和既有回归、独立引擎动画/音乐验证通过；完整游戏站位、音乐音量和退出恢复待复测。
 
 
 ### 法术与持续状态
@@ -143,7 +145,7 @@
 
 ## 部署与下一步
 
-- v0.13.24魔眼事件敌人动画测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。event-monster-animation-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合不变；原before为.work/deployment/game-event-monster-animation-before.json。用户复测且游戏退出后，先python .work/event-monster-animation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照本轮原before。未验收、不创建v0.13.24标签。
+- v0.13.25魔眼居中放大与BGM测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。overseer-presentation-baseline.py before/after核验6本体/8其他Mod SHA256及完整文件集合不变；原before为.work/deployment/game-overseer-presentation-before.json。用户测试且游戏退出后，先python .work/overseer-presentation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照原before。上轮v0.13.24已按自身receipt核验清理、无验收标签；本轮v0.13.25未验收、不创建验收标签。
 
 - v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈通过（实现86fc505）。确认游戏退出后，soldier-animation-baseline.py after核验本轮两文件归属/哈希，再执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录，源码/artifacts保留；保存本地验收，不扩大为全部联机/读档专项。
 

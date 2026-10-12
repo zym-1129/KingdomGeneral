@@ -17,11 +17,13 @@ def main(game):
         'probe.gd':(ROOT/'tests/native/event_monster_animation_probe.gd').read_bytes(),
         'config.json':json.dumps(dict(entries=data['entries'],output=output.as_posix())).encode()}
     files.update({f['file']:(art/f['file']).read_bytes() for e in data['entries'] for f in e['files']})
+    music=ROOT/'src/KingdomGeneral/Assets/OverseerMusic/kr5_bgmusic_t3_boss2_v1.ogg'
+    files['overseer.ogg']=music.read_bytes()
     target=output/'probe.pck';target.write_bytes(pack(files));log=output/'probe.log'
     startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
     result=subprocess.run([str(game/'SlayTheSpire2.exe'),'--main-pack',str(target),'--script','res://probe.gd',
         '--rendering-method','gl_compatibility','--resolution','1140x720','--position','-2000,-2000',
-        '--disable-crash-handler','--log-file',str(log)],startupinfo=startup,timeout=50,capture_output=True)
+        '--audio-driver','Dummy','--disable-crash-handler','--log-file',str(log)],startupinfo=startup,timeout=50,capture_output=True)
     text=log.read_text(encoding='utf-8')
     errors=[l for l in text.splitlines() if l.startswith('ERROR:') and not any(s in l for s in
         ["Can't create shader cache folder",'Failed to read the root certificate store'])]

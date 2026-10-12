@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-12（Asia/Shanghai）。v0.13.24接入五代魔眼/邪教仆从/仆从触手原作本体和动画，8张PNG、769帧、14段动作；834项动画、144项事件及全部既有回归通过，独立引擎11段非待机动作播放通过，完整游戏待复测。99张卡图和已验收8士兵保持；最近游戏验收v0.13.23（实现86fc505、验收6a54787）已核验清理。
+更新日期：2026-10-12（Asia/Shanghai）。v0.13.25将魔眼调整至敌方阵型中央、本体放大40%，并接入五代第16关Boss战BGM；17项站位/音乐专项、834项动画、144项事件及全部既有回归通过，独立引擎11段动作及音乐解码/循环/停止通过。三敌人8张PNG、769帧、14段动作不变；新增1个原始Ogg（2115095字节、96.350363秒）。测试包已临时部署、等待游戏反馈，最近验收仍为v0.13.23。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -116,6 +116,10 @@ GeneralEventMonsterAnimations沿BaseLib CreateCustomVisuals创建NCreatureVisual
 
 extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.py仅接受单根纯字面量表的白名单指令，拒绝函数调用/全局/控制流，不执行Lua。核对templates_game实体、render.prefix与背层V(20,620)字节码；DDS按trim/alias还原，小怪地面基点适配独立战斗站位；魔眼按render_utils的部件pivot、ref_scale和仿射变换逐帧转换为最大4096边长PNG页，按原控制器隐藏hurt1/hurt2替代受伤皮肤、保留默认hurt0；按LÖVE R×Scale×Skew顺序还原不等比缩放和斜切，保留30 FPS、共同画布和原动作长度，避免逐帧重新居中。源绑定、动作索引、图集区域/偏移、原件/成品SHA256在Assets/EventMonsterAnimations/sources.json，--check可逐字节复现。仿射顺序另核对[LÖVE 11.5 Matrix.cpp](https://github.com/love2d/love/blob/11.5/src/common/Matrix.cpp)；初版斜切与不等比缩放次序、默认受伤皮肤遮罩在本地核对时已纠正并重新提取/验证，未部署初版。
 
+魔眼居于敌方阵型中央，小怪分列两侧：逻辑first仍为魔眼，标记位置(1400,720)；second/third仍为召唤槽，位置(1040,760)/(1770,760)。仅对GeneralOverseerEncounter的原生CreateScene结果调整Marker2D，不改敌人列表顺序、目标排序或召唤判定。魔眼待机可见高度由280提高至392（放大40%），显示比例1.451852，边界560×400，意图/悬浮/伤害中心随之调整；PNG帧、原始轴心和两种小怪大小不变。
+
+进入魔眼事件战斗时播放五代第16关全视魔眼Boss战MusicBossFight_16（kr5_bgmusic_t3_boss2_v1.ogg），原始双声道44100Hz、96.350363秒、2115095字节，gain=0.4，无转码、循环播放。原level16_data.required_sounds→music_stage16→事件→文件绑定与SHA256见Assets/OverseerMusic/sources.json，extract_overseer_music.py --check只读复核；不是普通地形音乐。GeneralOverseerEncounter.CustomBgm通过原生战斗入口请求专属标识，GeneralOverseerPresentation只拦截该标识，以独立资源名读取DLL并走BaseLib Music，遵循音乐/主音量和实时设置；停止原FMOD音乐但保留当前章节曲目状态。音乐播放器归本战房间，弱附着控制器记录展示会话、防止重复启动；原生UpdateTrack判定战斗结束、房间退出或StopCustomMusic/StopMusic均停止并移除本曲，恢复原生章节/事件音乐流程，读档/重复进入重新开始。无玩法随机流、新增存档或本体/PCK改动。
+
 两张先古牌分别经古老牙齿转化杰拉尔德、尘封魔典给予升级宿命牌，已接原版入口；宿命每战仅一次、不可叠加，与圣剑同击只用一项。五张多人牌为鼓舞/黑曜庇护/勇气旗帜/誓言守护者/建筑大师，100项专项及用户反馈通过，士兵容量、选择者、增伤归属按受益玩家隔离。
 
 ## 4. 已实现的关键结算与版本适配
@@ -214,6 +218,7 @@ python scripts/import_supplemental_portraits.py --check
 python scripts/extract_tower_build_audio.py --check
 python scripts/test_portrait_backdrop_render.py
 python scripts/extract_event_monster_animations.py --check
+python scripts/extract_overseer_music.py --check
 python scripts/test_event_monster_animation_render.py
 dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnableWorkloadResolver=false -p:NuGetAudit=false -- artifacts/KingdomGeneral/KingdomGeneral.dll "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64" "D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib"
 ```
@@ -222,7 +227,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-v0.13.24 Release零警告零错误；834项EventMonsterAnimationChecks覆盖3种原作本体、8页PNG的内嵌/尺寸/SHA256、769帧边界、14段动作、死亡时长及预加载过滤。144项事件检查包含真实TakeTurn下凝视/连击/召唤/普通攻击/献祭→钻出/触手攻击的动画请求，伤害、意图、转化和奖励保持；全部既有回归含448士兵动画、22持续伤害回合流程、89反伤和112蜂房通过。独立最小PCK引擎探针播放全部11段非待机动作，1598次帧推进、11次结束、返回待机/死亡献祭末帧保持和播放中销毁通过；待机、攻击、连击、召唤、献祭、钻出及死亡截图已查看。该探针不加载游戏工程/存档/Mod，不等于完整NCreature画面验收；51原生资源路径/两文件包、原作提取--check通过。
+v0.13.25 Release零警告零错误；17项OverseerPresentationChecks验证中央站位、两侧间距、40%缩放、原曲内嵌字节/哈希、实际ModSound构造到解码入口、Music分类及5个真实生命周期补丁注册。834项动画、144项事件与全部既有回归通过，99牌/198描述/99升级预览、448士兵动画等保持；51原生资源路径和两文件包检查通过。原作动画/音乐提取--check通过。独立最小PCK使用Dummy音频驱动验证96.350365秒Vorbis解码、播放推进、循环绕回及停止，3种本体11段非待机动作共1601次帧推进/11次结束通过，已查看居中放大待机截图。该探针不加载游戏工程/存档/Mod；真实BaseLib/FMOD切换、音乐音量设置、血条/意图排版和退出恢复仍待用户游戏验收。
 
 v0.13.23 Release零警告零错误，448项SoldierAnimationChecks覆盖8种实际召集/攻击、9份PNG及SHA256、316帧边界、30段动作、普通攻击轮换、原生预加载过滤和死亡时长；所有既有回归通过，包括89项反伤、112项蜂房、158项IV塔、37项士兵显示、100项多人、99模型/198描述/99升级。独立最小PCK引擎探针播放8种本体及神圣打击地面特效，验证帧推进、9次动画完成、返回待机、%Visuals唯一Owner路径以及播放中销毁；生成待机/攻击/圣击截图并人工核对。该探针不加载游戏工程/存档/Mod，不等于完整NCreature游戏显示验收。52原生资源路径/两文件包及原作逐字节提取检查通过。
 
@@ -278,7 +283,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-v0.13.24魔眼事件敌人动画测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。event-monster-animation-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合不变；原before为.work/deployment/game-event-monster-animation-before.json。用户复测且游戏退出后，先python .work/event-monster-animation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照本轮原before。未验收、不创建v0.13.24标签。
+v0.13.25魔眼居中放大与BGM测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。overseer-presentation-baseline.py before/after核验6本体/8其他Mod SHA256及完整文件集合不变；原before为.work/deployment/game-overseer-presentation-before.json。用户测试且游戏退出后，先python .work/overseer-presentation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照原before。上轮v0.13.24已按自身receipt核验清理、无验收标签；本轮v0.13.25未验收、不创建验收标签。
 
 v0.13.19已获用户“这些都没有问题”反馈，覆盖本批英雄技能释放音效与科技/英雄技能Buff图标，以及随包保留的法术/塔技能音画。确认游戏退出后已按hero-skill-media原before核验归属、Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256和完整集合一致。保存v0.13.19验收，不补造v0.13.17/18标签，不扩大为逐句语音、联机或读档全部通过。
 
@@ -339,7 +344,7 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 
 v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；v0.13.23士兵原作图片与动画已获用户游戏反馈通过，临时包已核验清理。
 
-- [x] 打击/防御原创插画已获用户反馈并清理；士兵原作动画v0.13.23已验收；魔眼事件敌人原作动画v0.13.24本地/独立引擎通过、待游戏复测，继续角色、遗物/药水/事件、其余7种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
+- [x] 打击/防御原创插画已获用户反馈并清理；士兵原作动画v0.13.23已验收；魔眼三敌人动画及v0.13.25居中放大/BGM已部署、待游戏复测，继续角色、遗物/药水/事件、其余7种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。

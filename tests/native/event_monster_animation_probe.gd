@@ -23,6 +23,23 @@ func run() -> void:
 	var config = JSON.parse_string(FileAccess.get_file_as_string("res://config.json"))
 	output = config.output
 	entries = config.entries
+	var music := AudioStreamOggVorbis.load_from_buffer(FileAccess.get_file_as_bytes("res://overseer.ogg"))
+	require_ok(music != null and music.get_length() > 96 and music.get_length() < 97, "Original 96-second music decodes")
+	music.loop = true
+	music.loop_offset = 0
+	var audio := AudioStreamPlayer.new()
+	audio.stream = music
+	audio.volume_db = linear_to_db(0.4)
+	root.add_child(audio)
+	audio.play()
+	await create_timer(0.15).timeout
+	require_ok(audio.playing and audio.get_playback_position() > 0, "Music player advances")
+	audio.seek(music.get_length() - 0.1)
+	await create_timer(0.4).timeout
+	require_ok(audio.playing and audio.get_playback_position() < 1, "Original BGM loops")
+	audio.stop()
+	require_ok(not audio.playing, "Stopping BGM releases playback")
+	audio.queue_free()
 	var background := ColorRect.new()
 	background.color = Color("2b2520")
 	background.size = Vector2(1140, 720)
@@ -31,7 +48,8 @@ func run() -> void:
 		var entry = entries[i]
 		var owner_node := Node2D.new()
 		root.add_child(owner_node)
-		owner_node.position = Vector2(160 + i * 350, 500)
+		var slot := Vector2(1400, 720) if entry.id == "Overseer" else (Vector2(1040, 760) if entry.id == "Acolyte" else Vector2(1770, 760))
+		owner_node.position = slot - Vector2(830, 150)
 		var textures := {}
 		for file in entry.files:
 			var image := Image.new()
@@ -101,5 +119,5 @@ func run() -> void:
 		sprite.play("attack")
 		sprite.get_parent().queue_free()
 	await process_frame
-	print("EVENT_MONSTER_ANIMATION_PROBE " + JSON.stringify({"bodies": 3, "nonIdleClips": played, "advances": advances, "finishes": finishes, "nativePlayback": true, "fullGameUi": false}))
+	print("EVENT_MONSTER_ANIMATION_PROBE " + JSON.stringify({"bodies": 3, "nonIdleClips": played, "advances": advances, "finishes": finishes, "nativePlayback": true, "musicDecodesLoopsStops": true, "musicSeconds": music.get_length(), "fullGameUi": false}))
 	quit(0)

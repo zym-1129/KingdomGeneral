@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（魔眼敌人动画）",
+  "name": "王国保卫战：将军（魔眼站位与音乐）",
   "author": "KingdomGeneral Mod Project",
-  "description": "接入五代全视之魔眼、邪教仆从和仆从触手的原作形象与动画；依赖BaseLib。",
-  "version": "0.13.24",
+  "description": "魔眼事件：三敌人原作动画、居中放大魔眼与五代第16关Boss战音乐。",
+  "version": "0.13.25",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

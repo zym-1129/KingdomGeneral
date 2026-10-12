@@ -1,0 +1,22 @@
+{
+  "game": 5,
+  "stage": 16,
+  "event": "MusicBossFight_16",
+  "source": "_assets/kr5-desktop/sounds/files/kr5_bgmusic_t3_boss2_v1.ogg",
+  "file": "kr5_bgmusic_t3_boss2_v1.ogg",
+  "gain": 0.4,
+  "loop": true,
+  "sha256": "a40ce9059d5bf7000541c7ce33b0552ea5bdf865f5d41157905eb07bf52e66ba",
+  "bytes": 2115095,
+  "media": {
+    "sample_rate": 44100,
+    "channels": 2,
+    "duration_seconds": 96.350363
+  },
+  "binding": "level16_data.required_sounds → music_stage16 → MusicBossFight_16",
+  "originalHashes": {
+    "_assets/kr5-desktop/sounds/sounds.lua": "2d70ecf92cb0b9278f4b6e61fc3dfab99314afaba08cffc00f5f4b4380232ad7",
+    "_assets/kr5-desktop/sounds/groups.lua": "db51adef2a3b8cb28a76763248972009bfa19413b495b96b86ac249866d331c4",
+    "kr5/data/levels/level16_data.lua": "4fd6364b0ae917822a684b0615323677b0ea1b1758705f033b7aa06f8ad76acd"
+  }
+}

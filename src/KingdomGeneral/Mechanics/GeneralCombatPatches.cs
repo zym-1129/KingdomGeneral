@@ -36,6 +36,7 @@ public static class GeneralCombatPatches
         GeneralSoldierPresentation.Register(harmony);
         GeneralSoldierAnimations.Register(harmony);
         GeneralEventMonsterAnimations.Register(harmony);
+        GeneralOverseerPresentation.Register(harmony);
     }
     [HarmonyPatch(typeof(PoisonPower), nameof(PoisonPower.CalculateTotalDamageNextTurn))]
     private static class AttributedPoisonPreview

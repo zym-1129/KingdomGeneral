@@ -51,7 +51,7 @@ def find(node, key):
     return None
 
 
-def vorbis_info(raw):
+def vorbis_info(raw, max_seconds=30):
     """Check Ogg page framing, continuous sequence and Vorbis identification/duration."""
     offset = sequence = 0
     serial = None
@@ -79,7 +79,7 @@ def vorbis_info(raw):
         if granule != 0xffffffffffffffff:
             last_granule = granule
         offset = end
-    assert flags & 4 and 0 < last_granule / rate < 30
+    assert flags & 4 and 0 < last_granule / rate < max_seconds
     return {"sample_rate": rate, "channels": channels,
             "duration_seconds": round(last_granule / rate, 6)}
 

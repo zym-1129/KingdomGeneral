@@ -94,8 +94,8 @@ public static class GeneralEventMonsterAnimations
             TextureFilter = CanvasItem.TextureFilterEnum.Linear
         };
         Add(root, sprite);
-        var height = boss ? 285 : key == "Acolyte" ? 130 : 150;
-        var width = boss ? 360 : 120;
+        var height = boss ? 400 : key == "Acolyte" ? 130 : 150;
+        var width = boss ? 560 : 120;
         Add(root, new Control { Name = "Bounds", Position = new Vector2(-width / 2f, -height), Size = new Vector2(width, height), MouseFilter = Control.MouseFilterEnum.Ignore });
         Add(root, new Marker2D { Name = "IntentPos", Position = new Vector2(0, -height - 22) });
         Add(root, new Marker2D { Name = "CenterPos", Position = new Vector2(0, -height / 2f) });
