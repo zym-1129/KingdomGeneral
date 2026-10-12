@@ -1,0 +1,160 @@
+[
+  {
+    "card_id": "GENERAL_AIR_FIRST",
+    "name": "王国防空战",
+    "kind": "encyclopedia_collage",
+    "file": "GENERAL_AIR_FIRST.png",
+    "size": [
+      2172,
+      724
+    ],
+    "sha256": "53d17126a385ae3e13cb8d2b873edfcbb9b813ee6de382cb02dd58204b64dde1",
+    "sources": [
+      {
+        "game": 5,
+        "entity": "enemy_small_stalker",
+        "name": "腐化云鹰",
+        "name_key": "ENEMY_SMALL_STALKER_NAME",
+        "list_index": 15,
+        "binding": "kr5-desktop/data/game_gui_data.lua",
+        "bindingSha256": "d1e62e4c5c300b27677bd10be8fd65e4c74c56dfdc668aa76a0f0532f5aa372f",
+        "route": "GD.notifications[template_name].image (not enemy list position or info.enc_icon)",
+        "ui": "sequels/kviews_screen_map_sequels.lua",
+        "uiSha256": "7000b0ec39acb48dd7136a808ea01c700c4cc5e6c106fb381d6261885376ff1f",
+        "localization": "_assets/kr5-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "5088a5a901fb2409feaa66cca57fcf52fcaa66bd7be166bfa13f68842b46a033",
+        "metadata": "_assets/kr5-desktop/images/ipadhd_bc3/encyclopedia.lua",
+        "metadataSha256": "db4050f0e62fc2ec45105c650bfee7be237cdb26192c66a6ebaba1b87512ca25",
+        "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/encyclopedia-24.dds",
+        "atlasSha256": "3373d72a04edbaa7b0562ae3204097592808f7e18108f6ca30e3bc87c2321e97",
+        "frame": "encyclopedia_creeps_0024",
+        "region": [
+          0,
+          0,
+          660,
+          660
+        ],
+        "size": [
+          660,
+          660
+        ],
+        "file": "SourceImages/enemy_small_stalker.png",
+        "sha256": "bdf1311ca2e98375828ef3e13fa8589fc6b8e539cbfcb417580cbfdbc43b2b2d"
+      },
+      {
+        "game": 1,
+        "entity": "enemy_rocketeer",
+        "name": "火箭骑兵",
+        "name_key": "ENEMY_ROCKETEER_NAME",
+        "list_index": 21,
+        "binding": "kr1/game_settings.lua",
+        "bindingSha256": "a93d4e6e9b84ca352de6a9930f51d60651864252cabd235ee15b603c909a2e4e",
+        "route": "GS.encyclopedia_enemies index with original encyclopedia_enemy_fmt",
+        "ui": "all-desktop/screen_map.lua",
+        "uiSha256": "831fa0063191d28e63889e341040f01d1d628ef78f206dddd07cf4e77f485935",
+        "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+        "metadata": "_assets/kr1-desktop/images/fullhd/encyclopedia.lua",
+        "metadataSha256": "93ccdb1983eac735662822e91cbd16a5a5e7556363596e64120ce036565d440b",
+        "atlas": "_assets/kr1-desktop/images/fullhd/encyclopedia-41.png",
+        "atlasSha256": "0a071f2b6a8dbbe4a18fc5b4908090b38e8837fe0cee0bc05e770a82ca6865c4",
+        "frame": "encyclopedia_creeps_0021",
+        "region": [
+          0,
+          0,
+          260,
+          247
+        ],
+        "size": [
+          260,
+          247
+        ],
+        "file": "SourceImages/enemy_rocketeer.png",
+        "sha256": "f1a752d16ff183c564b30b8d144fba3ba1cee07e7d4065929398ad4f0d1386e5"
+      },
+      {
+        "game": 5,
+        "entity": "enemy_dust_cryptid",
+        "name": "粉尘飞蛾",
+        "name_key": "ENEMY_DUST_CRYPTID_NAME",
+        "list_index": 42,
+        "binding": "kr5-desktop/data/game_gui_data.lua",
+        "bindingSha256": "d1e62e4c5c300b27677bd10be8fd65e4c74c56dfdc668aa76a0f0532f5aa372f",
+        "route": "GD.notifications[template_name].image (not enemy list position or info.enc_icon)",
+        "ui": "sequels/kviews_screen_map_sequels.lua",
+        "uiSha256": "7000b0ec39acb48dd7136a808ea01c700c4cc5e6c106fb381d6261885376ff1f",
+        "localization": "_assets/kr5-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "5088a5a901fb2409feaa66cca57fcf52fcaa66bd7be166bfa13f68842b46a033",
+        "metadata": "_assets/kr5-desktop/images/ipadhd_bc3/encyclopedia.lua",
+        "metadataSha256": "db4050f0e62fc2ec45105c650bfee7be237cdb26192c66a6ebaba1b87512ca25",
+        "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/encyclopedia-42.dds",
+        "atlasSha256": "217ec704cb079d8d94b6619f4ba2207a8089d39aca0da6473de29cc7c2ea3bec",
+        "frame": "encyclopedia_creeps_0042",
+        "region": [
+          0,
+          0,
+          660,
+          660
+        ],
+        "size": [
+          660,
+          660
+        ],
+        "file": "SourceImages/enemy_dust_cryptid.png",
+        "sha256": "32868304c90b51033cd15f5bf286f0a8a2f05438708fd0bea26ea4d100d755ed"
+      }
+    ],
+    "composition": "imagegen assembly: three complete encyclopedia scenes side by side, proportional, no added text; authored output retained, not byte-identical to source crops",
+    "reference_image_order": [
+      "enemy_small_stalker",
+      "enemy_rocketeer",
+      "enemy_dust_cryptid"
+    ],
+    "repeated_enemy": "火箭骑兵 appeared twice in request; use three distinct enemies"
+  },
+  {
+    "card_id": "GENERAL_EMERGENCY_BUILD",
+    "name": "天意宝石",
+    "kind": "user_desktop_image",
+    "file": "GENERAL_EMERGENCY_BUILD.png",
+    "size": [
+      960,
+      592
+    ],
+    "sha256": "34e2f4ebe85ef75c32d0dccb41f893f03a1005107fd222f34afdd283d44daa46",
+    "source_file": "天意宝石.jpg",
+    "sourceSha256": "13131ff5d202174b9a66a7304d06432ba1a7d8e0164f5ef787f0512836248cd8",
+    "archived_source": "SourceImages/天意宝石.jpg",
+    "import_method": "Original JPG decoded to lossless PNG; identical decoded RGB pixels, no crop or resize"
+  },
+  {
+    "card_id": "GENERAL_WE_CAN_HOLD",
+    "name": "你能走到这里很了不起",
+    "kind": "user_desktop_image",
+    "file": "GENERAL_WE_CAN_HOLD.png",
+    "size": [
+      457,
+      377
+    ],
+    "sha256": "5818cd2488590702eb6c5bf543a8b904d660ccad80e0c68c7134ee39853abe61",
+    "source_file": "你能走到这里很了不起！.png",
+    "sourceSha256": "5818cd2488590702eb6c5bf543a8b904d660ccad80e0c68c7134ee39853abe61",
+    "archived_source": "SourceImages/你能走到这里很了不起！.png",
+    "import_method": "Byte-for-byte original PNG, entire image and text preserved"
+  },
+  {
+    "card_id": "GENERAL_ROTATE_GUARDS",
+    "name": "我的！",
+    "kind": "user_desktop_image",
+    "file": "GENERAL_ROTATE_GUARDS.png",
+    "size": [
+      435,
+      284
+    ],
+    "sha256": "cd4443b08ab8c7e8ab933a7d7d47f65e3b8e47f101091603fdcd41c874204b9d",
+    "source_file": "我的！.png",
+    "sourceSha256": "cd4443b08ab8c7e8ab933a7d7d47f65e3b8e47f101091603fdcd41c874204b9d",
+    "archived_source": "SourceImages/我的！.png",
+    "import_method": "Byte-for-byte original PNG, entire image and text preserved"
+  }
+]

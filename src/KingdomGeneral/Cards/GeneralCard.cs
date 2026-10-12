@@ -48,7 +48,8 @@ public abstract class GeneralCard : CustomCardModel
         ?? GeneralTowerPortraits.GetPortrait(DesignId)
         ?? GeneralHeroSpellPortraits.GetPortrait(DesignId)
         ?? GeneralTowerSkillPortraits.GetPortrait(DesignId)
-        ?? GeneralTechnologyPortraits.GetPortrait(DesignId) ?? base.CustomPortrait;
+        ?? GeneralTechnologyPortraits.GetPortrait(DesignId)
+        ?? GeneralSupplementalPortraits.GetPortrait(DesignId) ?? base.CustomPortrait;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => ConstructionChoiceBranch == GeneralTowerBranch.None
         ? GeneralTowerHoverTips.ForCard(DesignId) : GeneralTowerHoverTips.ForTower(ConstructionChoiceBranch.Kind(), ConstructionChoiceBranch);
 

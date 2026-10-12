@@ -41,7 +41,7 @@ internal static class PortraitBackdropChecks
             var modelField = AccessTools.Field(typeof(NCard), "_model");
             var fit = AccessTools.Method(typeof(GeneralTechnologyPortraits), "FitPortrait");
             var cards = ModelDb.CardPool<GeneralCardPool>().AllCards.OfType<GeneralCard>().ToArray();
-            Check(cards.Count(GeneralTechnologyPortraits.NeedsBackdrop) == 85, "All 85 original-art cards get backing, including 18 hero cards");
+            Check(cards.Count(GeneralTechnologyPortraits.NeedsBackdrop) == 89, "All 89 supplied-art cards get backing, including 18 hero cards");
             foreach (var canonical in cards)
             foreach (var upgraded in new[] { false, true })
             {
@@ -49,7 +49,7 @@ internal static class PortraitBackdropChecks
                 if (upgraded) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
                 var expected = card is GeneralHeroCard || GeneralTechnologyPortraits.HasPortrait(card.DesignId)
                     || GeneralTowerSkillPortraits.HasPortrait(card.DesignId) || GeneralHeroSpellPortraits.HasPortrait(card.DesignId)
-                    || GeneralTowerPortraits.HasPortrait(card.DesignId) || GeneralBasicTowerPortraits.HasPortrait(card.DesignId);
+                    || GeneralTowerPortraits.HasPortrait(card.DesignId) || GeneralBasicTowerPortraits.HasPortrait(card.DesignId) || GeneralSupplementalPortraits.HasPortrait(card.DesignId);
                 modelField.SetValue(node, card);
                 Requests.Clear();
                 fit.Invoke(null, [node]);

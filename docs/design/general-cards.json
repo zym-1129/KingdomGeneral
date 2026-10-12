@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.19已获用户“这些都没有问题”反馈，覆盖本批英雄技能释放音效与科技/英雄技能Buff图标，以及随包保留的法术/塔技能音画。确认游戏退出后已按hero-skill-media原before核验归属、Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256和完整集合一致。保存v0.13.19验收，不补造v0.13.17/18标签，不扩大为逐句语音、联机或读档全部通过。",
+  "status": "v0.13.20新增王国防空战、天意宝石、你能走到这里很了不起、我的！四张卡图，基础/升级同源。当前89张已补图（85张既有原作图＋1张百科拼图＋3张用户提供图），余10张（8 Beta＋打击/防御2借图）；非英雄Power仍余7种缺图。最近游戏验收v0.13.19（实现9f87c8b，验收771e788及附注标签），已核验清理；新卡图等待游戏显示反馈。 v0.13.20补充卡图测试包已临时部署，仅DLL/清单，receipt=installed-awaiting-user-test。supplemental-portraits-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合一致；原before为.work/deployment/game-supplemental-portraits-before.json。用户测试结束且退出后，先python .work/supplemental-portraits-baseline.py after核验归属，再Deploy-General.ps1 -Mode Remove及cleanup对照本轮原before。未验收、不创建v0.13.20标签。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -479,7 +479,121 @@
       "card_text": "造成4点伤害。\n触发1次法师塔效果。",
       "upgraded_card_text": "造成6点伤害。\n触发1次法师塔效果。",
       "design_rules": "旧攻击意图条件和虚弱移除；法师塔须已建造，按当前等级/分支额外行动一次。正常第二张技能计数不因这张攻击牌增加或重置。 “触发N次塔效果”逐次执行已建塔当前等级/分支的基础行动及其附带效果；游侠每次4伤害和1中毒，魔法师每次8穿透、减1敏捷和1回合诅咒。每次实际行动推进火枪手/奥术弓手/死灵墓等行动计数，达到阈值正常触发附加效果；炙热宝石同目标射线连续增长照常生效。不是每次直接重复全套周期效果，不推进游侠每2回合等时间计数，不消耗或刷新法师每回合第2技能的自然触发。目标逐次从当前存活可命中敌人中选择；无塔或无目标不临时生成塔或虚增行动计数。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_AIR_FIRST",
+        "name": "王国防空战",
+        "kind": "encyclopedia_collage",
+        "file": "GENERAL_AIR_FIRST.png",
+        "size": [
+          2172,
+          724
+        ],
+        "sha256": "53d17126a385ae3e13cb8d2b873edfcbb9b813ee6de382cb02dd58204b64dde1",
+        "sources": [
+          {
+            "game": 5,
+            "entity": "enemy_small_stalker",
+            "name": "腐化云鹰",
+            "name_key": "ENEMY_SMALL_STALKER_NAME",
+            "list_index": 15,
+            "binding": "kr5-desktop/data/game_gui_data.lua",
+            "bindingSha256": "d1e62e4c5c300b27677bd10be8fd65e4c74c56dfdc668aa76a0f0532f5aa372f",
+            "route": "GD.notifications[template_name].image (not enemy list position or info.enc_icon)",
+            "ui": "sequels/kviews_screen_map_sequels.lua",
+            "uiSha256": "7000b0ec39acb48dd7136a808ea01c700c4cc5e6c106fb381d6261885376ff1f",
+            "localization": "_assets/kr5-desktop/strings/zh-Hans.lua",
+            "localizationSha256": "5088a5a901fb2409feaa66cca57fcf52fcaa66bd7be166bfa13f68842b46a033",
+            "metadata": "_assets/kr5-desktop/images/ipadhd_bc3/encyclopedia.lua",
+            "metadataSha256": "db4050f0e62fc2ec45105c650bfee7be237cdb26192c66a6ebaba1b87512ca25",
+            "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/encyclopedia-24.dds",
+            "atlasSha256": "3373d72a04edbaa7b0562ae3204097592808f7e18108f6ca30e3bc87c2321e97",
+            "frame": "encyclopedia_creeps_0024",
+            "region": [
+              0,
+              0,
+              660,
+              660
+            ],
+            "size": [
+              660,
+              660
+            ],
+            "file": "SourceImages/enemy_small_stalker.png",
+            "sha256": "bdf1311ca2e98375828ef3e13fa8589fc6b8e539cbfcb417580cbfdbc43b2b2d"
+          },
+          {
+            "game": 1,
+            "entity": "enemy_rocketeer",
+            "name": "火箭骑兵",
+            "name_key": "ENEMY_ROCKETEER_NAME",
+            "list_index": 21,
+            "binding": "kr1/game_settings.lua",
+            "bindingSha256": "a93d4e6e9b84ca352de6a9930f51d60651864252cabd235ee15b603c909a2e4e",
+            "route": "GS.encyclopedia_enemies index with original encyclopedia_enemy_fmt",
+            "ui": "all-desktop/screen_map.lua",
+            "uiSha256": "831fa0063191d28e63889e341040f01d1d628ef78f206dddd07cf4e77f485935",
+            "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+            "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+            "metadata": "_assets/kr1-desktop/images/fullhd/encyclopedia.lua",
+            "metadataSha256": "93ccdb1983eac735662822e91cbd16a5a5e7556363596e64120ce036565d440b",
+            "atlas": "_assets/kr1-desktop/images/fullhd/encyclopedia-41.png",
+            "atlasSha256": "0a071f2b6a8dbbe4a18fc5b4908090b38e8837fe0cee0bc05e770a82ca6865c4",
+            "frame": "encyclopedia_creeps_0021",
+            "region": [
+              0,
+              0,
+              260,
+              247
+            ],
+            "size": [
+              260,
+              247
+            ],
+            "file": "SourceImages/enemy_rocketeer.png",
+            "sha256": "f1a752d16ff183c564b30b8d144fba3ba1cee07e7d4065929398ad4f0d1386e5"
+          },
+          {
+            "game": 5,
+            "entity": "enemy_dust_cryptid",
+            "name": "粉尘飞蛾",
+            "name_key": "ENEMY_DUST_CRYPTID_NAME",
+            "list_index": 42,
+            "binding": "kr5-desktop/data/game_gui_data.lua",
+            "bindingSha256": "d1e62e4c5c300b27677bd10be8fd65e4c74c56dfdc668aa76a0f0532f5aa372f",
+            "route": "GD.notifications[template_name].image (not enemy list position or info.enc_icon)",
+            "ui": "sequels/kviews_screen_map_sequels.lua",
+            "uiSha256": "7000b0ec39acb48dd7136a808ea01c700c4cc5e6c106fb381d6261885376ff1f",
+            "localization": "_assets/kr5-desktop/strings/zh-Hans.lua",
+            "localizationSha256": "5088a5a901fb2409feaa66cca57fcf52fcaa66bd7be166bfa13f68842b46a033",
+            "metadata": "_assets/kr5-desktop/images/ipadhd_bc3/encyclopedia.lua",
+            "metadataSha256": "db4050f0e62fc2ec45105c650bfee7be237cdb26192c66a6ebaba1b87512ca25",
+            "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/encyclopedia-42.dds",
+            "atlasSha256": "217ec704cb079d8d94b6619f4ba2207a8089d39aca0da6473de29cc7c2ea3bec",
+            "frame": "encyclopedia_creeps_0042",
+            "region": [
+              0,
+              0,
+              660,
+              660
+            ],
+            "size": [
+              660,
+              660
+            ],
+            "file": "SourceImages/enemy_dust_cryptid.png",
+            "sha256": "32868304c90b51033cd15f5bf286f0a8a2f05438708fd0bea26ea4d100d755ed"
+          }
+        ],
+        "composition": "imagegen assembly: three complete encyclopedia scenes side by side, proportional, no added text; authored output retained, not byte-identical to source crops",
+        "reference_image_order": [
+          "enemy_small_stalker",
+          "enemy_rocketeer",
+          "enemy_dust_cryptid"
+        ],
+        "repeated_enemy": "火箭骑兵 appeared twice in request; use three distinct enemies"
+      },
+      "artwork_status": "v0.13.20接入指定补充图片，基础/升级共用、等比居中并保留防透蓝底层；219项新卡图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_FOREST_AMBUSH",
@@ -2523,7 +2637,23 @@
       "card_text": "你的所有士兵的最大生命值增加6。\n抽2张牌。",
       "upgraded_card_text": "你的所有士兵的最大生命值增加8。\n抽2张牌。",
       "design_rules": "只强化本人当前存活士兵，不自动强化之后召集的士兵；移除建设/升级塔和格挡及防御塔词条。生命强化限当前战斗实体。实现建议沿用原生GainMaxHp，原生会同步恢复实际增加的生命量；用户未单独指定恢复行为，不将这一建议标为确认。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_EMERGENCY_BUILD",
+        "name": "天意宝石",
+        "kind": "user_desktop_image",
+        "file": "GENERAL_EMERGENCY_BUILD.png",
+        "size": [
+          960,
+          592
+        ],
+        "sha256": "34e2f4ebe85ef75c32d0dccb41f893f03a1005107fd222f34afdd283d44daa46",
+        "source_file": "天意宝石.jpg",
+        "sourceSha256": "13131ff5d202174b9a66a7304d06432ba1a7d8e0164f5ef787f0512836248cd8",
+        "archived_source": "SourceImages/天意宝石.jpg",
+        "import_method": "Original JPG decoded to lossless PNG; identical decoded RGB pixels, no crop or resize"
+      },
+      "artwork_status": "v0.13.20接入指定补充图片，基础/升级共用、等比居中并保留防透蓝底层；219项新卡图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_ROTATE_GUARDS",
@@ -2547,7 +2677,23 @@
       "card_text": "选择弃牌堆中的最多1张牌，加入手牌。",
       "upgraded_card_text": "选择弃牌堆中的最多2张牌，加入手牌。",
       "design_rules": "选中的真实弃牌副本直接加入手牌，不复制牌，不再放抽牌堆顶；可选择少于上限。保留消耗。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_ROTATE_GUARDS",
+        "name": "我的！",
+        "kind": "user_desktop_image",
+        "file": "GENERAL_ROTATE_GUARDS.png",
+        "size": [
+          435,
+          284
+        ],
+        "sha256": "cd4443b08ab8c7e8ab933a7d7d47f65e3b8e47f101091603fdcd41c874204b9d",
+        "source_file": "我的！.png",
+        "sourceSha256": "cd4443b08ab8c7e8ab933a7d7d47f65e3b8e47f101091603fdcd41c874204b9d",
+        "archived_source": "SourceImages/我的！.png",
+        "import_method": "Byte-for-byte original PNG, entire image and text preserved"
+      },
+      "artwork_status": "v0.13.20接入指定补充图片，基础/升级共用、等比居中并保留防透蓝底层；219项新卡图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_SCOUT_REPORT",
@@ -4622,7 +4768,23 @@
       "reference_slot": "Voltaic",
       "card_text": "获得18点格挡。\n如果你的生命不高于最大生命的一半，格挡翻倍。",
       "upgraded_card_text": "获得24点格挡。\n如果你的生命不高于最大生命的一半，格挡翻倍。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_WE_CAN_HOLD",
+        "name": "你能走到这里很了不起",
+        "kind": "user_desktop_image",
+        "file": "GENERAL_WE_CAN_HOLD.png",
+        "size": [
+          457,
+          377
+        ],
+        "sha256": "5818cd2488590702eb6c5bf543a8b904d660ccad80e0c68c7134ee39853abe61",
+        "source_file": "你能走到这里很了不起！.png",
+        "sourceSha256": "5818cd2488590702eb6c5bf543a8b904d660ccad80e0c68c7134ee39853abe61",
+        "archived_source": "SourceImages/你能走到这里很了不起！.png",
+        "import_method": "Byte-for-byte original PNG, entire image and text preserved"
+      },
+      "artwork_status": "v0.13.20接入指定补充图片，基础/升级共用、等比居中并保留防透蓝底层；219项新卡图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_EMERGENCY_MOBILIZATION",
@@ -8205,5 +8367,19 @@
     "remaining_nonhero_icon_uses": 7,
     "rules": "13种新增Power图标复用现有科技或英雄技能PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power由20减至7种用途缺图。",
     "validation": "155项类型白名单、真实基础/升级出牌、小图/闪光/大图/HoverTip及队友图标检查通过；游戏显示待反馈。 v0.13.19用户已确认本批音画没有问题，临时包已核验清理；不扩大为全部联机/读档专项。"
+  },
+  "supplemental_portrait_rules": {
+    "version": "0.13.20",
+    "cards": 4,
+    "source_enemy_images": 3,
+    "user_images": 3,
+    "total_supplied_cards": 89,
+    "remaining_cards": 10,
+    "remaining_beta": 8,
+    "remaining_borrowed": 2,
+    "manifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+    "sources": "四张补充卡图：王国防空战使用腐化云鹰（五代enemy_small_stalker）、火箭骑兵（一代enemy_rocketeer）、粉尘飞蛾（五代enemy_dust_cryptid）的完整百科演示图横向拼接，重复写出的火箭骑兵按一种处理。五代严格沿EncyclopediaRoomView.show_detail→GD.notifications[template_name].image定位0024/0042，不用列表位置15/42或info.enc_icon38/47猜大图；一代按敌人列表21及原格式定位0021。三张原始裁图与名称/UI/绑定/图集哈希保存在SupplementalPortraits/SourceImages及sources.json；拼图由imagegen组合，保留三幅场景，属于加工成品，不冒称与原图逐字节一致。天意宝石使用桌面天意宝石.jpg，解码为PNG且RGB像素一致；你能走到这里很了不起、我的！分别原样复制桌面同名PNG，保留画面和文字。桌面原件与原作安装文件不修改。",
+    "display": "GeneralSupplementalPortraits按4个DesignId路由内嵌PNG并缓存不可变纹理，基础/升级共用；接入GeneralCard.CustomPortrait和既有GeneralTechnologyPortraits唯一FitPortrait/GeneralPortraitBackdrop，等比居中、防透蓝、复用节点恢复，不加新布局钩子、不改Power图标/声音或牌效。import_supplemental_portraits.py --check核对三张原作裁图、桌面原件/PNG像素和成品SHA256；拼图只验证保留成品哈希，不声称可确定性重建。SourceImages仅作开发来源归档，不内嵌进DLL。",
+    "validation": "v0.13.20 Release构建零警告零错误；SupplementalPortraitChecks 219项、PortraitBackdropChecks 423项及全部既有SmokeTests通过。99模型/198描述/99升级预览不变；4张资源签名/尺寸/SHA256、基础/升级CustomPortrait与BaseLib原生Portrait路由、其余95牌隔离及唯一布局钩子通过，底层覆盖89张卡图。import_supplemental_portraits.py --check核对3张原作绑定/裁图、3份桌面原件与PNG解码像素及成品哈希；55原生资源路径/两文件包、卡目录/对白一致性通过。无头测试nativeRenderingTested=false，四张新卡图的实际排版仍待用户复测。"
   }
 }

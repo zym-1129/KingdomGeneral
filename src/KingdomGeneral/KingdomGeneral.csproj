@@ -49,6 +49,8 @@
     <EmbeddedResource Include="Assets\TowerSkillPortraits\sources.json" />
     <EmbeddedResource Include="Assets\HeroSpellPortraits\*.png" />
     <EmbeddedResource Include="Assets\HeroSpellPortraits\sources.json" />
+    <EmbeddedResource Include="Assets\SupplementalPortraits\*.png" />
+    <EmbeddedResource Include="Assets\SupplementalPortraits\sources.json" />
     <EmbeddedResource Include="Assets\TowerPortraits\*.png" />
     <EmbeddedResource Include="Assets\TowerPortraits\sources.json" />
     <EmbeddedResource Include="Assets\BasicTowerPortraits\*.png" />

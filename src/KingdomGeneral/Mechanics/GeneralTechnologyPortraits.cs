@@ -28,7 +28,7 @@ public static class GeneralTechnologyPortraits
     public static bool NeedsBackdrop(MegaCrit.Sts2.Core.Models.CardModel? model) => model is GeneralCard card
         && (card is GeneralHeroCard || HasPortrait(card.DesignId) || GeneralTowerSkillPortraits.HasPortrait(card.DesignId)
             || GeneralHeroSpellPortraits.HasPortrait(card.DesignId) || GeneralTowerPortraits.HasPortrait(card.DesignId)
-            || GeneralBasicTowerPortraits.HasPortrait(card.DesignId));
+            || GeneralBasicTowerPortraits.HasPortrait(card.DesignId) || GeneralSupplementalPortraits.HasPortrait(card.DesignId));
 
     private const string BackdropName = "GeneralPortraitBackdrop";
     private static void SetBackdrop(TextureRect portrait, bool visible)
@@ -81,7 +81,7 @@ public static class GeneralTechnologyPortraits
         // when moving between technology, tower skills, hero skills/spells, tower illustrations and other artwork.
         if (__instance.Model is GeneralCard card && (HasPortrait(card.DesignId) || GeneralTowerSkillPortraits.HasPortrait(card.DesignId)
             || GeneralHeroSpellPortraits.HasPortrait(card.DesignId) || GeneralTowerPortraits.HasPortrait(card.DesignId)
-            || GeneralBasicTowerPortraits.HasPortrait(card.DesignId)))
+            || GeneralBasicTowerPortraits.HasPortrait(card.DesignId) || GeneralSupplementalPortraits.HasPortrait(card.DesignId)))
         {
             var portrait = __instance.GetNode<TextureRect>("%Portrait");
             Layouts.GetValue(__instance, _ => new Layout(portrait.StretchMode));

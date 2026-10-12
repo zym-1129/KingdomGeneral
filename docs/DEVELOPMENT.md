@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-12（Asia/Shanghai）。当前代码v0.13.19为6张英雄技能来源牌接入释放音效（8个原始Ogg、304635字节），13种科技/英雄技能相关Power复用原图标；科技牌不加音效。251项音效、155项图标专项及全部既有回归通过，已获用户反馈通过并核验清理。85张原作卡图、余14张不变，非英雄Power余7种显示用途缺图。最近游戏验收v0.13.19（实现9f87c8b），不补造旧版本标签。
+更新日期：2026-10-12（Asia/Shanghai）。v0.13.20新增王国防空战、天意宝石、你能走到这里很了不起、我的！四张卡图，基础/升级同源。当前89张已补图（85张既有原作图＋1张百科拼图＋3张用户提供图），余10张（8 Beta＋打击/防御2借图）；非英雄Power仍余7种缺图。最近游戏验收v0.13.19（实现9f87c8b，验收771e788及附注标签），已核验清理；新卡图等待游戏显示反馈。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -8,11 +8,11 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 先读根目录[AGENTS.md](../AGENTS.md)、本文第1—11节及[将军角色设计总览](将军角色设计总览.md)，再按用户最新任务阅读代码。总览记录当前设计，本文保存开发方法与执行证据，AGENTS提供接手约定。开工即把三文档同步纳入本轮完成条件；执行AGENTS开头的优先工作守则及本文第7.1节，不能做完代码后仅口头声称文档已更新。第12节是历史工作记录，其中“本轮”“待实现”“最近版本”仅描述当时，不能覆盖前文现状。
 
-当前99种牌效全部接入；18英雄牌、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科和4普通建造牌共85张使用原作图，14张待补（12 Beta＋2打击/防御借图）。18英雄Power及英雄17组67 Ogg/69轮换位置保持，另有IV塔12组28 Ogg/27轮换位置、基础塔四组13 Ogg，8张原作法术来源牌14 Ogg＋1 WAV，本轮18张塔技能来源牌新增18 Ogg及知识之卷Power技能图标；资源接入、本地验证、原生显示反馈分别统计。 当前新增6张英雄技能牌8 Ogg及13种科技/英雄技能Power图标，科技牌不加音效。
+当前99种牌效全部接入；18英雄牌、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科和4普通建造牌共85张使用原作图，另补1张百科拼图与3张用户图，合计89张；10张待补（8 Beta＋2打击/防御借图）。18英雄Power及英雄17组67 Ogg/69轮换位置保持，另有IV塔12组28 Ogg/27轮换位置、基础塔四组13 Ogg，8张原作法术来源牌14 Ogg＋1 WAV，本轮18张塔技能来源牌新增18 Ogg及知识之卷Power技能图标；资源接入、本地验证、原生显示反馈分别统计。 当前新增6张英雄技能牌8 Ogg及13种科技/英雄技能Power图标，科技牌不加音效。
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近验收v0.13.16覆盖塔Buff原作建造图标及切换刷新（实现d1379a9）；v0.13.15覆盖基础塔建造音效（实现fcc2908、验收133806e）；v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
+最近游戏验收v0.13.19覆盖本批英雄技能声音、科技/英雄技能Buff及随包法术/塔技能音画（实现9f87c8b、验收771e788、附注标签v0.13.19），临时包已清理；逐句语音、联机和读档专项未扩大认定。此前v0.13.16覆盖塔Buff原作建造图标及切换刷新（实现d1379a9）；v0.13.15覆盖基础塔建造音效（实现fcc2908、验收133806e）；v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
 
 ## 2. 已确认需求与角色身份
 
@@ -25,6 +25,10 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 ## 3. 当前玩法与实现范围
 
 ### 3.1 英雄
+
+四张补充卡图：王国防空战使用腐化云鹰（五代enemy_small_stalker）、火箭骑兵（一代enemy_rocketeer）、粉尘飞蛾（五代enemy_dust_cryptid）的完整百科演示图横向拼接，重复写出的火箭骑兵按一种处理。五代严格沿EncyclopediaRoomView.show_detail→GD.notifications[template_name].image定位0024/0042，不用列表位置15/42或info.enc_icon38/47猜大图；一代按敌人列表21及原格式定位0021。三张原始裁图与名称/UI/绑定/图集哈希保存在SupplementalPortraits/SourceImages及sources.json；拼图由imagegen组合，保留三幅场景，属于加工成品，不冒称与原图逐字节一致。天意宝石使用桌面天意宝石.jpg，解码为PNG且RGB像素一致；你能走到这里很了不起、我的！分别原样复制桌面同名PNG，保留画面和文字。桌面原件与原作安装文件不修改。
+
+GeneralSupplementalPortraits按4个DesignId路由内嵌PNG并缓存不可变纹理，基础/升级共用；接入GeneralCard.CustomPortrait和既有GeneralTechnologyPortraits唯一FitPortrait/GeneralPortraitBackdrop，等比居中、防透蓝、复用节点恢复，不加新布局钩子、不改Power图标/声音或牌效。import_supplemental_portraits.py --check核对三张原作裁图、桌面原件/PNG像素和成品SHA256；拼图只验证保留成品哈希，不声称可确定性重建。SourceImages仅作开发来源归档，不内嵌进DLL。
 
 6张英雄技能来源牌均找到原作释放音效：冰刺取四代艾斯酷特eiskalt_ice_peaks.sound_start；鼓舞取六代杰拉尔德inspire_courage的sound；勇气旗帜取四代banner_courage的旗帜命中与恢复启动两层声音；黑曜庇护取五代HeroSpaceElfBlackAegis施法声；誓言守护者取三代hero_elves_denas_ultimate的两句召集语音，按原sequence轮换；背负宿命之人取六代HeroGeraldFatedSurvivorCast。共8个原始Ogg、304635字节，无转码。19张科技来源牌不增加音效；后续技能若无可核实的释放声音，保持静默，不借用升级语音或其他技能音。
 
@@ -44,7 +48,7 @@ GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立Gener
 
 四张普通建造牌（修筑箭塔、征召步兵、设立法师塔、架设炮塔）基础/升级均固定使用一代I级百科演示图。建设选择牌通过ConstructionChoiceLevel显示目标I—III级，共12张演示图；IV选项按ConstructionChoiceBranch复用现有分支图。普通牌升级不换成II级图，选择等级仅为展示元数据，不改建造结算。原图由一代tower_data实体、icon/索引、encyclopedia_tower_fmt与百科UI绑定定位，完整裁出高清图集画面并保持比例；不使用建造按钮或技能图标。资源/来源清单为Assets/BasicTowerPortraits，extract_basic_tower_portraits.py --check逐字节复核。GeneralBasicTowerPortraits优先接入CustomPortrait，复用唯一FitPortrait及不透明底层；不另加布局钩子、不改Power或牌效。新增4张目录卡图与8张仅菜单使用的等级变体，不增加卡牌数量。
 
-共享卡图显示在GeneralTechnologyPortraits.FitPortrait中增加不透明底层：NeedsBackdrop识别85张已接入原作图的牌，分别在%Portrait和%AncientPortrait创建命名GeneralPortraitBackdrop的ColorRect子节点，#2B2520FF、FullRect、ShowBehindParent=true、MouseFilter.Ignore。底层遮住透明像素及等比缩放留白，卡图仍为原PNG、原比例，Power头像不变；不改原版Highlight/可用提示Shader，也不全局删光效。底层受父插画原生显隐和CanvasGroup遮罩约束，反复刷新复用同节点，切换到未补图牌/其他角色时隐藏，避免污染池化NCard。原有非英雄等比布局恢复及先古英雄布局钩子保持。
+共享卡图显示在GeneralTechnologyPortraits.FitPortrait中增加不透明底层：NeedsBackdrop识别89张已补图的牌，分别在%Portrait和%AncientPortrait创建命名GeneralPortraitBackdrop的ColorRect子节点，#2B2520FF、FullRect、ShowBehindParent=true、MouseFilter.Ignore。底层遮住透明像素及等比缩放留白，卡图仍为原PNG、原比例，Power头像不变；不改原版Highlight/可用提示Shader，也不全局删光效。底层受父插画原生显隐和CanvasGroup遮罩约束，反复刷新复用同节点，切换到未补图牌/其他角色时隐藏，避免污染池化NCard。原有非英雄等比布局恢复及先古英雄布局钩子保持。
 
 ### 3.2 塔
 
@@ -163,7 +167,7 @@ GeneralSpellAudio由GeneralActionCard和独立GeneralRainOfFire的OnPlay入口�
 - 核心机制与角色加载已完成，用户验证可选角、开局、进战斗。
 - 单人/多人/先古共99牌效和物品、事件、对白均已接入；对白用户反馈正常通关。当前任务已从扩充空效果转为美术补充、兼容修复与平衡验证。
 - 卡图已接入85张：18英雄、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科、4普通建造牌；余14张（12 Beta＋2借图）。新增12张I—III百科图覆盖四系建造菜单，沿用已验收透蓝修复；v0.13.14基础塔百科卡图游戏显示已获用户反馈通过。
-本批v0.13.19音画已获用户反馈通过并完成清理；下一步补充王国防空战、天意宝石、你能走到这里很了不起、我的！四张卡图。剩余专项分别核验。
+本批v0.13.19音画已获用户反馈通过并核验清理，验收提交771e788/附注标签v0.13.19；v0.13.20四张补充卡图已接入，本地验证通过、待游戏显示反馈。
 - 本轮涉及的三文档正文已实际保存并通过第7.1节回读、差异及一致性核验，才具备报告完成和保存版本的条件。
 
 ## 9. 验证与问题处理
@@ -186,6 +190,7 @@ python scripts/extract_basic_tower_audio.py --check
 python scripts/extract_spell_audio.py --check
 python scripts/extract_tower_skill_audio.py --check
 python scripts/extract_hero_skill_audio.py --check
+python scripts/import_supplemental_portraits.py --check
 python scripts/extract_tower_build_audio.py --check
 python scripts/test_portrait_backdrop_render.py
 dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnableWorkloadResolver=false -p:NuGetAudit=false -- artifacts/KingdomGeneral/KingdomGeneral.dll "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64" "D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib"
@@ -195,13 +200,17 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
+v0.13.20 Release构建零警告零错误；SupplementalPortraitChecks 219项、PortraitBackdropChecks 423项及全部既有SmokeTests通过。99模型/198描述/99升级预览不变；4张资源签名/尺寸/SHA256、基础/升级CustomPortrait与BaseLib原生Portrait路由、其余95牌隔离及唯一布局钩子通过，底层覆盖89张卡图。import_supplemental_portraits.py --check核对3张原作绑定/裁图、3份桌面原件与PNG解码像素及成品哈希；55原生资源路径/两文件包、卡目录/对白一致性通过。无头测试nativeRenderingTested=false，四张新卡图的实际排版仍待用户复测。 三文档对应正文已实际保存回读并核对差异；77个本地文档链接、正式数据仅4牌素材字段及新规则变化、257份既有PNG/Ogg/WAV哈希不变、99牌/9兵种CSV与总览导出幂等均通过。
+
 v0.13.19 Release零警告零错误；HeroSkillAudioChecks 251项、CardPowerIconChecks 155项通过，全部既有SmokeTests通过。真实6牌基础/升级、手动/自动OnPlay验证音效请求、原作两句轮换/两层同播、玩家隔离/新战斗重置、死亡静默、重复结算抑制和原牌效；19科技牌在英雄技能声音入口均静默。实际ModSound构造及独立资源读取验证8份SHA256、Ogg头与原音量到解码入口。13种Power逐一实际基础/升级出牌，核对与卡面共用纹理、小图/闪光/悬停/HoverTip及队友建筑大师图标；48种Power白名单排除原版状态、英雄/塔图及隐藏宿命标记，复用现有Reload调用点。无头替身截获音频解码/播放和纹理请求，nativeRenderingTested=false，真实听感/渲染与联机组合待反馈。原技能槽位animation/sound绑定及plist路径、8原件/304635字节--check通过，19科技/14英雄技能法术卡图裁切复现和55原资源路径/两文件包检查通过。99模型/198描述/99升级、251/155新增检查以及354法术音效、657塔技能音效、60知识之卷图标、1129英雄语音、747 IV塔音效、240基础塔音效、581塔图标、423布局等回归均保持。 三文档已实际保存、从磁盘回读并核对Git差异，75个本地链接通过；正式JSON新增6牌音效/13种Power图标出处与规则，并标记19科技牌静默。99牌玩法及其他正式数据与上版一致，249份既有PNG/Ogg/WAV哈希不变；99牌/9兵种CSV和生成段幂等，卡目录、对白及git diff --check通过。
 
 v0.13.19已获用户“这些都没有问题”反馈，覆盖本批英雄技能释放音效与科技/英雄技能Buff图标，以及随包保留的法术/塔技能音画。确认游戏退出后已按hero-skill-media原before核验归属、Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256和完整集合一致。保存v0.13.19验收，不补造v0.13.17/18标签，不扩大为逐句语音、联机或读档全部通过。
 
+v0.13.20补充卡图测试包已临时部署，仅DLL/清单，receipt=installed-awaiting-user-test。supplemental-portraits-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合一致；原before为.work/deployment/game-supplemental-portraits-before.json。用户测试结束且退出后，先python .work/supplemental-portraits-baseline.py after核验归属，再Deploy-General.ps1 -Mode Remove及cleanup对照本轮原before。未验收、不创建v0.13.20标签。
+
 v0.13.18 Release零警告零错误；新增TowerSkillAudioChecks 657项与TowerSkillIconChecks 60项通过。18张牌真实基础/升级、手动/自动OnPlay覆盖一次声音请求、重复结算抑制、按玩家隔离/新战斗重置、死亡静默，攻击/流血/士兵及能力效果保持；真实ModSound构造、独立AssetFile、内嵌资源SHA256/原音量验证至Ogg解码入口。知识之卷实际打出基础50%/升级100%、重复不叠加，小图/闪光/大图/HoverTip共用技能纹理，48种Power仅该来源匹配，沿用唯一Reload转译调用点。无头替身截获解码/播放和纹理请求，nativeRenderingTested=false，不视作真实解码、听感、渲染或联机验收。首次夹具缺IsAutoPlay与直接构造Power导致模型ID异常，已按原生CardPlay必填字段和ModelDb注册模型修复测试夹具，未放宽生产逻辑。完整SmokeTests通过，99模型/198描述/99升级、354法术音效、1129英雄语音、747 IV塔音效、240基础塔音效、581塔图标、423布局及全部既有回归保持。extract_tower_skill_audio.py --check逐字节复现18 Ogg/403968字节和原作绑定；技能卡图--check复核18图、55资源路径/两文件包检查通过。 三文档对应正文已实际保存、从磁盘回读并核对Git差异，71个本地链接通过；正式JSON仅新增18牌音效/知识之卷图标出处与规则、更新待验收状态，99牌玩法和其他数据与HEAD一致。231个既有PNG/Ogg/WAV对象哈希不变，99牌/9兵种导出与CSV幂等、生成牌表/兵种段不变；卡目录、21段57句对白及git diff --check通过。
 
-v0.13.18塔技能音画未收到验收反馈。确认游戏退出后，tower-skill-media-baseline.py after核验两文件归属，Remove仅删旧DLL/清单及空目录，cleanup核对6本体/8其他Mod的SHA256及完整集合与原before一致。旧包已清理，18张塔技能音效和知识之卷图标随v0.13.19保留待确认；不补造v0.13.18标签。v0.13.17法术音效同样仍未验收。
+v0.13.17/18旧临时包已分别核验清理；法术/塔技能音画随v0.13.19获本批用户反馈，不补造旧版本标签，逐句/联机/读档专项另行核验。
 
 v0.13.17 Release零警告零错误；新增SpellAudioChecks 354项通过，实际调用8张牌基础/升级、手动/自动OnPlay，验证一次声音请求、重复结算抑制、原作组轮换、每玩家隔离/新战斗重置、死亡静默及伤害/召集照常执行。真实ModSound构造、独立资源名和内嵌读取到Ogg/WAV解码入口验证15份SHA256、签名与原音量；无头替身截获解码器/播放请求，没有声称实际解码、播放或听感已通过。天降火雨冷却开始/归零插抽牌堆静默，再次施放重新播放；非原作法术来源牌不误播。首次新战斗夹具重置PlayerCombatState后仍使用旧牌堆的牌，生产guard正确拒绝播放；已改为创建并加入新战斗牌堆的实例，未放宽生产条件。完整SmokeTests通过：99模型/198描述/99升级预览、40法术机制、1129英雄语音、747 IV塔音效、240基础塔音效、581塔图标、423卡图布局及全部既有回归保持。extract_spell_audio.py --check重新读取Steam原包与FL指定WAV，8来源/15原件/707365字节逐字节复现；55资源路径/两文件包、99卡目录及21段57句对白检查通过。 三文档修改段已从磁盘回读并核对Git差异，68个本地文件链接通过；正式JSON仅新增8牌音效出处及全局音效规则/状态，99牌玩法和其他数据与HEAD一致，216个既有PNG/Ogg等媒体对象哈希不变。设计导出99牌/9兵种、生成牌表/兵种段及CSV一致，git diff --check通过。
 
@@ -239,7 +248,9 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 v0.13.19已获用户“这些都没有问题”反馈，覆盖本批英雄技能释放音效与科技/英雄技能Buff图标，以及随包保留的法术/塔技能音画。确认游戏退出后已按hero-skill-media原before核验归属、Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256和完整集合一致。保存v0.13.19验收，不补造v0.13.17/18标签，不扩大为逐句语音、联机或读档全部通过。
 
-v0.13.18塔技能音画未收到验收反馈。确认游戏退出后，tower-skill-media-baseline.py after核验两文件归属，Remove仅删旧DLL/清单及空目录，cleanup核对6本体/8其他Mod的SHA256及完整集合与原before一致。旧包已清理，18张塔技能音效和知识之卷图标随v0.13.19保留待确认；不补造v0.13.18标签。v0.13.17法术音效同样仍未验收。
+v0.13.20补充卡图测试包已临时部署，仅DLL/清单，receipt=installed-awaiting-user-test。supplemental-portraits-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合一致；原before为.work/deployment/game-supplemental-portraits-before.json。用户测试结束且退出后，先python .work/supplemental-portraits-baseline.py after核验归属，再Deploy-General.ps1 -Mode Remove及cleanup对照本轮原before。未验收、不创建v0.13.20标签。
+
+v0.13.17/18旧临时包已分别核验清理；法术/塔技能音画随v0.13.19获本批用户反馈，不补造旧版本标签，逐句/联机/读档专项另行核验。
 
 v0.13.17未收到游戏验收反馈，不创建验收标签。确认游戏退出后，spell-audio-baseline.py after核验归属，Remove仅删除旧DLL/清单及空目录，cleanup确认6本体/8其他Mod的SHA256和完整集合与原before一致；旧包已清理。8张法术音效内容保留在v0.13.18，可随新版试听，仍独立待确认。
 
@@ -286,15 +297,15 @@ v0.13.17未收到游戏验收反馈，不创建验收标签。确认游戏退出
 
 ### 真正待办
 
-本批v0.13.19音画已获用户反馈通过并完成清理；下一步补充王国防空战、天意宝石、你能走到这里很了不起、我的！四张卡图。剩余专项分别核验。
+本批v0.13.19音画已获用户反馈通过并核验清理，验收提交771e788/附注标签v0.13.19；v0.13.20四张补充卡图已接入，本地验证通过、待游戏显示反馈。
 
-- [ ] 补余14张卡图；继续角色、士兵、事件敌人、遗物/药水/事件及其余7种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
+- [ ] 补余10张卡图；继续角色、士兵、事件敌人、遗物/药水/事件及其余7种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。
 - [ ] 长期试玩评估75生命、99牌数值、兵营持续收益、穿透/多段/降费循环、事件奖励与知识倍率强度；候选兵种特性须用户另行确认才实现。
 
-本批v0.13.19音画已获用户反馈通过并完成清理；下一步补充王国防空战、天意宝石、你能走到这里很了不起、我的！四张卡图。剩余专项分别核验。
+本批v0.13.19音画已获用户反馈通过并核验清理，验收提交771e788/附注标签v0.13.19；v0.13.20四张补充卡图已接入，本地验证通过、待游戏显示反馈。
 
 ## 12. 工作记录
 

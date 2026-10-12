@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（科技与英雄技能音画）",
+  "name": "王国保卫战：将军（补充卡图）",
   "author": "KingdomGeneral Mod Project",
-  "description": "英雄技能来源牌接入原作释放音效，科技与英雄技能Buff使用对应图标，依赖BaseLib。",
-  "version": "0.13.19",
+  "description": "王国防空战使用原作敌人百科拼图，天意宝石、你能走到这里很了不起、我的！使用指定图片；依赖BaseLib。",
+  "version": "0.13.20",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,
