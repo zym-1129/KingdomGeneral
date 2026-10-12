@@ -1,4 +1,4 @@
-using Godot;
+using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,7 +13,6 @@ public sealed class GeneralAcolyte : GeneralEventMonster
     public override int MinInitialHp => 18;
     public override int MaxInitialHp => 18;
     protected override string LocalizationSection => "Acolyte";
-    protected override Color PlaceholderColor => new("AD88CCFF");
     public override async Task AfterAddedToRoom() =>
         await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), Creature, 1, Creature, null);
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
@@ -28,6 +27,8 @@ public sealed class GeneralAcolyte : GeneralEventMonster
         if (!Creature.IsAlive || !CombatState.Enemies.Any(c => c.IsAlive && c.Monster is GeneralOverseer)) return;
         var combat = CombatState;
         var slot = Creature.SlotName;
+        await GeneralEventMonsterAnimations.Begin(Creature, "sacrifice").Finish();
+        if (!Creature.IsAlive) return;
         await CreatureCmd.Escape(Creature);
         await CreatureCmd.Add<GeneralAcolyteTentacle>(combat, slot);
     }

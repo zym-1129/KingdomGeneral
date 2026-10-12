@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-12（Asia/Shanghai）。v0.13.23接入8种士兵的原作本体、待机/攻击/死亡动画及圣骑士神圣打击动作和冲击特效。9张透明PNG图集、316帧、30段动作，448项新增检查及既有回归通过；独立引擎播放及用户游戏反馈通过。99张卡图保持，最近游戏验收v0.13.23（实现86fc505）已核验清理。
+更新日期：2026-10-12（Asia/Shanghai）。v0.13.24接入五代魔眼/邪教仆从/仆从触手原作本体和动画，8张PNG、769帧、14段动作；834项动画、144项事件及全部既有回归通过，独立引擎11段非待机动作播放通过，完整游戏待复测。99张卡图和已验收8士兵保持；最近游戏验收v0.13.23（实现86fc505、验收6a54787）已核验清理。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -31,7 +31,7 @@
 - 已核对环境：游戏`D:/steam/steamapps/common/Slay the Spire 2`，v0.111.0/public-beta/Build24724944；BaseLib3.4.7位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`。这是已有核查结果，每次环境变化后重新核对实际程序集。
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
 - 优先原版生命周期、命令、选择、随机流与存档机制；补丁只填实际缺口。战斗状态按玩家和战斗隔离，不用静态可变字段保存塔、士兵或冷却。
-- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/基础及四级塔百科PNG、塔Buff建造图标与英雄/基础及四级塔建造/法术/塔技能升级/英雄技能释放Ogg及闪电WAV内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
+- 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/基础及四级塔百科PNG、8士兵/三事件敌人PNG动画图集和帧配置、塔Buff建造图标与英雄/基础及四级塔建造/法术/塔技能升级/英雄技能释放Ogg及闪电WAV内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
 - 六代原作参考档案固定在`C:/Users/Lenovo/Desktop/王国保卫战反编译文件/王国保卫战1`至`王国保卫战6`。主要交付图片、动画配置和原始音频：2948 PNG、1476 DDS、5621 Ogg/57 MP3，EXO3明文表934份及XML plist2256份；DDS另转PNG，动画保留图集与配置，尚未逐帧裁切或转GIF。先查根README及各代素材导航/媒体索引，再查提取清单与处理报告。Lua可读副本仅辅助查资源绑定，严格/不完整/失败分开，语法通过不等于语义完全还原；4代原生C++程序未恢复完整源码。批量脚本为scripts/export_kingdom_rush_reference.py，归档和外部工具放桌面/.work，不纳入Mod包或Git，不执行导出Lua、不反向覆盖安装文件；本轮已核对六代整个安装目录SHA256与文件集合一致，18773份原件及衍生文件哈希通过；浏览导航已生成；当前基础塔百科卡图另按原安装包精确提取并独立核验。
 
 ## 必须保持的机制规则
@@ -101,6 +101,15 @@
 - GeneralSoldierAnimations通过BaseLib CreateCustomVisuals创建原生NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，不新增PCK或Spine依赖；按真实兵种选择图片，攻击非循环、结束回待机，死亡保持末帧并沿原生死亡等待/淡出。保留%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos唯一节点、原生血条/跳字/意图及固定阵型；AssetPaths剔除未存在的默认场景，仅保留原生意图资源，不再预加载铁甲场景。图片/帧数据仅缓存不可变资源，播放与普通攻击轮换存于各自节点；不占玩法随机流、不新增战斗存档资源。将军/原版奥斯蒂与事件敌人不走士兵动画入口。
 - extract_soldier_animations.py从现装原件只读提取9张图集、316帧、30段动作（PNG共895529字节）；一至三代静态核对动画表、render prefix字面量赋值和FPS=30，解析alias并还原trim；四代核对单位animations_file、anchor、action_time及plist帧，还原trim/rotation。统一未裁切透明画布保留脚底和挥刀偏移，显示等比缩放到可读兵种尺寸。源绑定、动作范围、各帧区域/偏移、源件及成品SHA256见Assets/SoldierAnimations/sources.json，--check逐字节复现，不执行Lua、不修改原作；咏剑士命中显示时点第6帧明确为本Mod适配，不冒称原作时序。
 
+### 事件敌人原作动画
+
+- 全视之魔眼、邪教仆从、仆从触手现使用五代原作本体和动画：魔眼使用overseerDef与overseer_backDef主体/背部触须两层，按原偏移(20,620)和部件旋转、缩放、透明度离线合成；仆从使用acolyte_enemy逐帧图，触手使用acolyte_tentacle逐帧图。3种本体、8张透明PNG图集、769帧、14段动作，共28211191字节；不再借用TwigSlimeS。
+- 魔眼待机idle2、凝视marktower2、连击marktower3、召唤swaptowers1、死亡death，是原作动作到Mod回合行动的展示映射，不新增攻击次数。仆从普通攻击后按原sacrifice献祭动作退场，再由触手播放raise钻出；触手两种原攻击按自身节点顺序轮换。动作结束返回待机，献祭/死亡保持末帧；死亡使用原生等待和淡出，背部触须在魔眼死亡期间渐隐。保留160/18/18生命、16/8×2/6/9伤害、2虚弱、召唤槽位/新怪下回合行动及全部事件奖励。
+- GeneralEventMonsterAnimations沿BaseLib CreateCustomVisuals创建NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，补齐唯一Owner的%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos；原生血条、意图和跳字保持，按三种本体分别设边界及地面基点。AssetPaths排除不存在的默认场景，死亡前缀仅处理GeneralEventMonster；将军/士兵/原版敌人不走此入口。攻击在源动作内等待展示命中点，再调用原DamageCmd；等待按有限时长执行，不依赖必须收到的动画完成信号，节点销毁/死亡及TestMode下安全退出。只缓存不可变帧资源，触手轮换在节点上，不占玩法随机流或新增存档资源；没有新增PCK或游戏本体改动。
+- extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.py仅接受单根纯字面量表的白名单指令，拒绝函数调用/全局/控制流，不执行Lua。核对templates_game实体、render.prefix与背层V(20,620)字节码；DDS按trim/alias还原，小怪地面基点适配独立战斗站位；魔眼按render_utils的部件pivot、ref_scale和仿射变换逐帧转换为最大4096边长PNG页，按原控制器隐藏hurt1/hurt2替代受伤皮肤、保留默认hurt0；按LÖVE R×Scale×Skew顺序还原不等比缩放和斜切，保留30 FPS、共同画布和原动作长度，避免逐帧重新居中。源绑定、动作索引、图集区域/偏移、原件/成品SHA256在Assets/EventMonsterAnimations/sources.json，--check可逐字节复现。
+- 本地及独立引擎验证通过，完整游戏待复测。
+
+
 ### 法术与持续状态
 
 - 8张原作法术来源牌（天降火雨、闪电、呼叫援军、凛冬怒咏、灵魂冲击、皇家号令、传送符印、闪电箭打击）使用对应原作攻击/施法音效，共14 Ogg＋1 WAV、707365字节。火雨取FireballHit命中声；闪电取本机FL收录的一代PowerLightning原WAV；援军取ReinforcementTaunt；凛冬取基础施法声；灵魂冲击取爆炸组；皇家号令取一级皇家诏令施法；传送符印取传送进出声；闪电箭打击取CommonLightning。援军4、灵魂冲击3、闪电箭打击3变体按原表顺序轮换，其余单音；原组随机/无顺序时也使用列出顺序，不占玩法随机流。GeneralSpellAudio由GeneralActionCard和独立GeneralRainOfFire的OnPlay入口调用，仅CardPlay.IsFirstInSeries播放；基础/升级、手动/自动共用，重复结算、多段伤害、冷却进入/返回、描述预览和持续伤害不额外播放。进度弱附着PlayerCombatState，按玩家和DesignId隔离，同名副本共享本场顺序、回合不重置、新战斗重置。独立AssetFile读取DLL内嵌原件，Ogg走AudioStreamOggVorbis、WAV走AudioStreamWav，保留原音量、非循环及BaseLib SFX；播放异常不阻断牌效。烈焰火柱/完美风暴是塔技能来源、冰刺是英雄技能，本次不因法术词条扩大音效范围。来源Assets/SpellAudio/sources.json，extract_spell_audio.py --check复核原作绑定与音频字节；不执行Lua、不改原作文件、不新增PCK。354项本地专项及既有回归通过，随v0.13.19获本批听感反馈，不补造v0.13.17标签。
@@ -130,9 +139,11 @@
 - `generate_card_catalog.py`同步99张本地化并只创建缺失模型，不覆盖既有逻辑；Build-General.ps1先--check。对白改总览原段后运行`sync_dialogue_catalog.py`。
 - 三文档维护必须执行本文开头的优先工作守则，以及[开发文档第7.1节](docs/DEVELOPMENT.md#71-三份文档同步与完成核验)；保存、磁盘回读、差异核对和适用检查均为完成条件，不能只更新页首状态。
 - Git跟踪源码/脚本/测试/正式数据/文档，忽略.work、artifacts、bin/obj、依赖程序集、反编译材料及个人缓存。仅管理本地仓库；远程创建/推送需另有用户指示。
-- 游戏复测通过后：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，最近v0.13.22；仅文档维护另作提交、不升游戏版本。
+- 游戏复测通过后：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，最近v0.13.23；仅文档维护另作提交、不升游戏版本。
 
 ## 部署与下一步
+
+- v0.13.24魔眼事件敌人动画测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。event-monster-animation-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合不变；原before为.work/deployment/game-event-monster-animation-before.json。用户复测且游戏退出后，先python .work/event-monster-animation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照本轮原before。未验收、不创建v0.13.24标签。
 
 - v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈通过（实现86fc505）。确认游戏退出后，soldier-animation-baseline.py after核验本轮两文件归属/哈希，再执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录，源码/artifacts保留；保存本地验收，不扩大为全部联机/读档专项。
 
@@ -149,5 +160,5 @@
 - v0.13.14基础塔百科卡图已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-art-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交f4ed013，保存v0.13.14验收；此前未单项验收的音效、读档与联机专项不扩大认定。
 - v0.13.15基础塔建造音效已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-audio-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交fcc2908，保存v0.13.15验收；本次反馈不扩大为全部语音、读档或联机专项通过。
 - v0.13.16塔Buff图标已获用户“没有问题”反馈，实现提交d1379a9。确认游戏退出后，tower-power-icons-baseline.py after核验两文件归属/哈希，执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、mods/KingdomGeneral不存在。game-tower-power-icons-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致，仅删除本轮DLL/清单和空目录。源码/artifacts保留，保存v0.13.16验收，不补造旧标签或扩大本次反馈范围。
-- 当前99张已补卡图，无Beta或借图。本轮273项卡图及423项布局检查和既有回归通过；打击/防御定稿已获反馈通过并清理；士兵原作动画已获用户反馈通过并清理；角色、事件敌人、物品/事件图及其余7种非英雄Power图标仍待补。
+- 当前99张已补卡图，无Beta或借图。本轮273项卡图及423项布局检查和既有回归通过；打击/防御定稿已获反馈通过并清理；士兵原作动画已获用户反馈通过并清理；事件敌人原作动画已接入、待本轮游戏复测；角色、物品/事件图及其余7种非英雄Power图标仍待补。
 - 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.13反馈覆盖本次卡图透蓝修复，不扩大为上述专项全部通过。

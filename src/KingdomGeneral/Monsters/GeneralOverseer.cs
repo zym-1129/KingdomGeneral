@@ -1,4 +1,4 @@
-using Godot;
+using KingdomGeneral.Mechanics;
 using KingdomGeneral.Encounters;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -14,18 +14,18 @@ public sealed class GeneralOverseer : GeneralEventMonster
     public override int MinInitialHp => 160;
     public override int MaxInitialHp => 160;
     protected override string LocalizationSection => "Overseer";
-    protected override float PlaceholderScale => 1.5f;
-    protected override Color PlaceholderColor => new("C2A4FFFF");
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         var gaze = new MoveState("GAZE", _ => Attack(16), new SingleAttackIntent(16));
-        var slam = new MoveState("TENTACLE_SLAM", _ => Attack(8, 2), new MultiAttackIntent(8, 2));
+        var slam = new MoveState("TENTACLE_SLAM", _ => Attack(8, 2, "slam"), new MultiAttackIntent(8, 2));
         var summon = new MoveState("OTHERWORLDLY_SUMMON", Summon, new DebuffIntent(), new SummonIntent());
         gaze.FollowUpState = slam; slam.FollowUpState = summon; summon.FollowUpState = gaze;
         return new MonsterMoveStateMachine([gaze, slam, summon], gaze);
     }
     private async Task Summon(IReadOnlyList<Creature> targets)
     {
+        var animation = GeneralEventMonsterAnimations.Begin(Creature, "summon");
+        await animation.WaitForHit();
         foreach (var target in targets.Where(c => c.IsAlive))
             await PowerCmd.Apply<WeakPower>(new ThrowingPlayerChoiceContext(), target, 2, Creature, null);
         foreach (var slot in new[] { "second", "third" })
@@ -34,6 +34,7 @@ public sealed class GeneralOverseer : GeneralEventMonster
             await CreatureCmd.Add<GeneralAcolyte>(CombatState, slot);
             break;
         }
+        await animation.Finish();
     }
     public override Task AfterDeath(PlayerChoiceContext context, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
     {

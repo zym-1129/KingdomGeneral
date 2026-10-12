@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.23接入8种士兵的原作本体、待机/攻击/死亡动画及圣骑士神圣打击动作和冲击特效。9张透明PNG图集、316帧、30段动作，448项新增检查及既有回归通过；独立引擎播放及用户游戏反馈通过。99张卡图保持，最近游戏验收v0.13.23（实现86fc505）已核验清理。",
+  "status": "v0.13.24接入五代魔眼/邪教仆从/仆从触手原作本体和动画，8张PNG、769帧、14段动作；834项动画、144项事件及全部既有回归通过，独立引擎11段非待机动作播放通过，完整游戏待复测。99张卡图和已验收8士兵保持；最近游戏验收v0.13.23（实现86fc505、验收6a54787）已核验清理。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -9104,5 +9104,21 @@
     "game_feedback": "v0.13.23已获用户“可以，没有问题”游戏反馈；不扩大为全部联机/读档专项。",
     "asset_manifest": "src/KingdomGeneral/Assets/SoldierAnimations/sources.json",
     "deployment": "v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈通过（实现86fc505）。确认游戏退出后，soldier-animation-baseline.py after核验本轮两文件归属/哈希，再执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录，源码/artifacts保留；保存本地验收，不扩大为全部联机/读档专项。"
+  },
+  "event_monster_animation_rules": {
+    "version": "0.13.24",
+    "monsters": 3,
+    "png_sheets": 8,
+    "frames": 769,
+    "clips": 14,
+    "png_bytes": 28211191,
+    "visuals": "全视之魔眼、邪教仆从、仆从触手现使用五代原作本体和动画：魔眼使用overseerDef与overseer_backDef主体/背部触须两层，按原偏移(20,620)和部件旋转、缩放、透明度离线合成；仆从使用acolyte_enemy逐帧图，触手使用acolyte_tentacle逐帧图。3种本体、8张透明PNG图集、769帧、14段动作，共28211191字节；不再借用TwigSlimeS。",
+    "actions": "魔眼待机idle2、凝视marktower2、连击marktower3、召唤swaptowers1、死亡death，是原作动作到Mod回合行动的展示映射，不新增攻击次数。仆从普通攻击后按原sacrifice献祭动作退场，再由触手播放raise钻出；触手两种原攻击按自身节点顺序轮换。动作结束返回待机，献祭/死亡保持末帧；死亡使用原生等待和淡出，背部触须在魔眼死亡期间渐隐。保留160/18/18生命、16/8×2/6/9伤害、2虚弱、召唤槽位/新怪下回合行动及全部事件奖励。",
+    "implementation": "GeneralEventMonsterAnimations沿BaseLib CreateCustomVisuals创建NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，补齐唯一Owner的%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos；原生血条、意图和跳字保持，按三种本体分别设边界及地面基点。AssetPaths排除不存在的默认场景，死亡前缀仅处理GeneralEventMonster；将军/士兵/原版敌人不走此入口。攻击在源动作内等待展示命中点，再调用原DamageCmd；等待按有限时长执行，不依赖必须收到的动画完成信号，节点销毁/死亡及TestMode下安全退出。只缓存不可变帧资源，触手轮换在节点上，不占玩法随机流或新增存档资源；没有新增PCK或游戏本体改动。",
+    "source": "extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.py仅接受单根纯字面量表的白名单指令，拒绝函数调用/全局/控制流，不执行Lua。核对templates_game实体、render.prefix与背层V(20,620)字节码；DDS按trim/alias还原，小怪地面基点适配独立战斗站位；魔眼按render_utils的部件pivot、ref_scale和仿射变换逐帧转换为最大4096边长PNG页，按原控制器隐藏hurt1/hurt2替代受伤皮肤、保留默认hurt0；按LÖVE R×Scale×Skew顺序还原不等比缩放和斜切，保留30 FPS、共同画布和原动作长度，避免逐帧重新居中。源绑定、动作索引、图集区域/偏移、原件/成品SHA256在Assets/EventMonsterAnimations/sources.json，--check可逐字节复现。",
+    "validation": "v0.13.24 Release零警告零错误；834项EventMonsterAnimationChecks覆盖3种原作本体、8页PNG的内嵌/尺寸/SHA256、769帧边界、14段动作、死亡时长及预加载过滤。144项事件检查包含真实TakeTurn下凝视/连击/召唤/普通攻击/献祭→钻出/触手攻击的动画请求，伤害、意图、转化和奖励保持；全部既有回归含448士兵动画、22持续伤害回合流程、89反伤和112蜂房通过。独立最小PCK引擎探针播放全部11段非待机动作，1598次帧推进、11次结束、返回待机/死亡献祭末帧保持和播放中销毁通过；待机、攻击、连击、召唤、献祭、钻出及死亡截图已查看。该探针不加载游戏工程/存档/Mod，不等于完整NCreature画面验收；51原生资源路径/两文件包、原作提取--check通过。",
+    "game_feedback": "待完整游戏复测；独立引擎探针不替代游戏验收。",
+    "deployment": "v0.13.24魔眼事件敌人动画测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。event-monster-animation-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合不变；原before为.work/deployment/game-event-monster-animation-before.json。用户复测且游戏退出后，先python .work/event-monster-animation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照本轮原before。未验收、不创建v0.13.24标签。",
+    "asset_manifest": "src/KingdomGeneral/Assets/EventMonsterAnimations/sources.json"
   }
 }

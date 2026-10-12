@@ -51,6 +51,9 @@ internal static class GeneralEventChecks
         Check(events.All(e => CustomContentDictionary.SharedCustomEvents.Contains(e)), "Both events register in BaseLib's native shared candidate catalog.");
         var canonicalEncounter = ModelDb.Encounter<GeneralOverseerEncounter>();
         var assetRoutes = new HarmonyLib.Harmony("KingdomGeneral.HeadlessEventAssetRoutes");
+        AnimationRequests.Clear();
+        assetRoutes.Patch(typeof(KingdomGeneral.Mechanics.GeneralEventMonsterAnimations).GetMethod("Begin")!,
+            prefix: new HarmonyLib.HarmonyMethod(typeof(GeneralEventChecks), nameof(CaptureAnimation)));
         foreach (var name in new[] { "InitialPortraitPath", "VisualsPath" })
             assetRoutes.CreateClassProcessor(typeof(CustomEventModel).Assembly.GetType("BaseLib.Abstracts." + name, true)!).Patch();
         assetRoutes.CreateClassProcessor(typeof(CustomEncounterModel).GetNestedType("ScenePathPatch", BindingFlags.NonPublic)!).Patch();
@@ -61,8 +64,8 @@ internal static class GeneralEventChecks
             == canonicalEncounter.CustomScenePath,
             "Actual native encounter getter routes to the verified three-slot scene.");
         foreach (var m in models.OfType<GeneralEventMonster>())
-            Check((string)typeof(MonsterModel).GetProperty("VisualsPath", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(m)!
-                == m.CustomVisualPath, "Actual native monster getter routes to the placeholder visuals.");
+            Check(m.CustomVisualPath is null && !m.AssetPaths.Any(p => p.Contains("creature_visuals/")),
+                "Original raster event enemies omit nonexistent scene preloads.");
         Check(CustomContentDictionary.CustomEncounters.Contains(canonicalEncounter), "Event encounter registers for model discovery.");
         Check(!canonicalEncounter.IsValidForAct(ModelDb.Act<Overgrowth>()) && !canonicalEncounter.IsValidForAct(ModelDb.Act<Hive>())
             && !canonicalEncounter.IsValidForAct(ModelDb.Act<Glory>()), "Event enemies never enter ordinary monster/elite/Boss pools.");
@@ -212,6 +215,7 @@ internal static class GeneralEventChecks
         MegaCrit.Sts2.Core.Context.LocalContext.NetId = previousIntentNetId;
         await boss.TakeTurn();
         Check(playerCombat.Creature.CurrentHp == 59, "Actual gaze attack deals 16.");
+        Check(AnimationRequests.Last() == "GeneralOverseer:attack", "Real gaze requests its original mark animation once.");
         boss.Monster!.RollMove([playerCombat.Creature]);
         var slamIntent = boss.Monster.NextMove.Intents.OfType<MultiAttackIntent>().Single();
         Check(slamIntent.GetTotalDamage([playerCombat.Creature], boss) == 16 && slamIntent.Repeats == 2,
@@ -226,18 +230,23 @@ internal static class GeneralEventChecks
         MegaCrit.Sts2.Core.Context.LocalContext.NetId = previousIntentNetId;
         await boss.TakeTurn();
         Check(playerCombat.Creature.CurrentHp == 43, "Actual slam attacks twice for eight.");
+        Check(AnimationRequests.Last() == "GeneralOverseer:slam", "Two native damage hits share one distinct original boss clip.");
         boss.Monster!.RollMove([playerCombat.Creature]);
         await boss.TakeTurn();
         Check(playerCombat.Creature.GetPowerAmount<WeakPower>() == 2 && state.Enemies.Count == 3,
             "Full guard slots: summon applies two Weak without adding a guard.");
+        Check(AnimationRequests.Last() == "GeneralOverseer:summon", "Full slots still play original boss casting action.");
         Check(guards[0].Monster!.NextMove.Intents.OfType<SingleAttackIntent>().Single().GetTotalDamage([playerCombat.Creature], guards[0]) == 6,
             "Native acolyte intent displays the actual strengthened damage.");
         await guards[0].TakeTurn();
         Check(playerCombat.Creature.CurrentHp == 37, "Acolyte first move attacks for six.");
+        Check(AnimationRequests.Last() == "GeneralAcolyte:attack", "Real acolyte uses original attack clip.");
         guards[0].Monster!.RollMove([playerCombat.Creature]);
         state.CurrentSide = CombatSide.Enemy;
         await guards[0].TakeTurn();
         var tentacle = state.Enemies.Single(c => c.Monster is GeneralAcolyteTentacle);
+        Check(AnimationRequests.TakeLast(2).SequenceEqual(new[] { "GeneralAcolyte:sacrifice", "GeneralAcolyteTentacle:raise" }),
+            "Actual replacement plays sacrifice then emergence without an extra attack.");
         Check(!state.ContainsCreature(guards[0]) && tentacle.SlotName == "second" && tentacle.CurrentHp == 18
             && state.Enemies.Count == 3, "Sacrifice replaces acolyte in its own guard slot without increasing count.");
         await tentacle.TakeTurn();
@@ -248,6 +257,7 @@ internal static class GeneralEventChecks
             "Native tentacle intent displays the actual strengthened damage.");
         await tentacle.TakeTurn();
         Check(playerCombat.Creature.CurrentHp == 28, "Tentacle's next turn attacks for nine.");
+        Check(AnimationRequests.Last() == "GeneralAcolyteTentacle:attack", "Real tentacle attacks with its own original body.");
         await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), guards[1], 18, ValueProp.Unblockable | ValueProp.Unpowered, null, null);
         Check(state.Enemies.Count == 2 && state.Enemies.Count(c => c.Monster is GeneralAcolyteTentacle) == 1,
             "Killing an acolyte before sacrifice does not create a tentacle.");
@@ -333,6 +343,9 @@ internal static class GeneralEventChecks
     private static bool NoControllerAlternatives(ref IReadOnlyList<CardRewardAlternative> __result)
     { __result = []; return false; }
     private static int CombatHandoffs;
+    private static readonly List<string> AnimationRequests = [];
+    private static void CaptureAnimation(Creature creature, string clip) =>
+        AnimationRequests.Add(creature.Monster!.GetType().Name + ":" + clip);
     private static int RewardOffers;
     private static EncounterModel? CombatEncounter;
     private static bool ResumeAfterCombat;
