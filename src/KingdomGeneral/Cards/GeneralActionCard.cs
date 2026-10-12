@@ -42,6 +42,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
     {
         if (CombatState is null || !Owner.Creature.IsAlive) return;
         GeneralSpellAudio.PlayCast(this, play);
+        GeneralTowerSkillAudio.PlayUpgrade(this, play);
         var target = play.Target;
         var troops = GeneralSoldierCmd.Active(Owner).ToArray();
         var hits = DesignId switch

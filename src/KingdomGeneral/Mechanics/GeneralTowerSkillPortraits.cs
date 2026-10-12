@@ -1,4 +1,6 @@
 using Godot;
+using KingdomGeneral.Powers;
+using MegaCrit.Sts2.Core.Models;
 using System.Text.Json;
 
 namespace KingdomGeneral.Mechanics;
@@ -19,6 +21,16 @@ public static class GeneralTowerSkillPortraits
     }
 
     public static bool HasPortrait(string cardId) => CardIds.Contains(cardId);
+
+    public static string? PowerSource(PowerModel model) => model is GeneralPassivePower passive
+        && HasPortrait(passive.CardId) ? passive.CardId : null;
+
+    public static bool TryGetPowerIcon(PowerModel model, out Texture2D texture)
+    {
+        if (PowerSource(model) is not { } id) { texture = null!; return false; }
+        texture = GetPortrait(id)!;
+        return true;
+    }
 
     internal static Texture2D? GetPortrait(string cardId)
     {

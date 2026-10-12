@@ -55,6 +55,8 @@
     <EmbeddedResource Include="Assets\BasicTowerPortraits\sources.json" />
     <EmbeddedResource Include="Assets\BasicTowerAudio\*.ogg" />
     <EmbeddedResource Include="Assets\BasicTowerAudio\sources.json" />
+    <EmbeddedResource Include="Assets\TowerSkillAudio\*.ogg" />
+    <EmbeddedResource Include="Assets\TowerSkillAudio\sources.json" />
     <EmbeddedResource Include="Assets\SpellAudio\*.ogg" />
     <EmbeddedResource Include="Assets\SpellAudio\*.wav" />
     <EmbeddedResource Include="Assets\SpellAudio\sources.json" />

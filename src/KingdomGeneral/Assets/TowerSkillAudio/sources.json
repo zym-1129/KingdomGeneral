@@ -1,0 +1,525 @@
+[
+  {
+    "card_id": "GENERAL_SWORD_THRUST",
+    "name": "动脉打击",
+    "game": 2,
+    "settings": "kr2/data/tower_menus_data.lua",
+    "settings_sha256": "4bc63a5c0a1374caaf4c6c6d8a5e36970518ea4c6efa2587314278b492ab4276",
+    "binding_path": "/templar/1/3/sounds/1",
+    "skill": "blood",
+    "menu_image": "special_icons_0026",
+    "metadata": "_assets/kr2-desktop/sounds/sounds.lua",
+    "metadata_sha256": "f9351dd98b03de58160f1707f99dd4e16ea7d6b486256a40e7f7373d05af1bcf",
+    "sound_key": "TemplarTauntThree",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_SWORD_THRUST_01.ogg",
+          "sound_key": "TemplarTauntThree",
+          "source": "_assets/kr2-desktop/sounds/files/templar_taunt_2.ogg",
+          "sha256": "8dd989745ff1ac9317ac011f02a1a7549fe7f38a925689130c33bc52937df721",
+          "volume": 0.8,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 2.495238
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_SHIELD_BASH",
+    "name": "多重战斧",
+    "game": 1,
+    "settings": "kr1/data/tower_menus_data.lua",
+    "settings_sha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "binding_path": "/barbarian/1/1/sounds/1",
+    "skill": "dual",
+    "menu_image": "special_icons_0012",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "sound_key": "BarrackBarbarianDoubleAxesTaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_SHIELD_BASH_01.ogg",
+          "sound_key": "BarrackBarbarianDoubleAxesTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Barbarian_Move.ogg",
+          "sha256": "683fee6256c5567f3749e57a537be02bf95757bc8513c49cc9fb0c2f068bbcab",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.30127
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_FOCUS_FIRE",
+    "name": "揭示弱点",
+    "game": 6,
+    "settings": "kr6/data/tower_menus_data.lua",
+    "settings_sha256": "0ea51ccb04dd7de79c745576aa554222573085bbe09f6c6371af22fd60b9dac5",
+    "binding_path": "/archers/4/1/sounds/1",
+    "skill": "skill_c",
+    "menu_image": "quickmenu_special_icons_archers_0003",
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "sound_key": "TowerArcherGarrisonSkillATaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_FOCUS_FIRE_01.ogg",
+          "sound_key": "TowerArcherGarrisonSkillATaunt",
+          "source": "_assets/kr6-desktop/sounds/files/kr_voice_archergarrison_skill-a_c.ogg",
+          "sha256": "59a9dd9fc79d9a526971991a1f51584dd6b608b755bb268454063977aeebcf2d",
+          "volume": 0.7,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.81093
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_ANTI_CAVALRY",
+    "name": "远古橡木矛",
+    "game": 3,
+    "settings": "kr3/data/tower_menus_data.lua",
+    "settings_sha256": "5ee23af2c951590079ba5170de501ef9ae4aab096f25143f2e9dd99d00d572f8",
+    "binding_path": "/forest/1/3/sounds/1",
+    "skill": "oak",
+    "menu_image": "special_icons_0110",
+    "metadata": "_assets/kr3-desktop/sounds/sounds.lua",
+    "metadata_sha256": "dcedaddaf797024e0a0835d54ef7514e119478a4da4de4538a71c9e7166920a0",
+    "sound_key": "ElvesBarrackForestKeeperOakSpearTaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_ANTI_CAVALRY_01.ogg",
+          "sound_key": "ElvesBarrackForestKeeperOakSpearTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/ForestProtector_Ancient[2]-01c.ogg",
+          "sha256": "88e802c53ee018961bb0ae257c434fd858fe9f84d67d4d4703dfefda59052dab",
+          "volume": 0.6,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 2.132971
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_FOREST_AMBUSH",
+    "name": "偷袭",
+    "game": 2,
+    "settings": "kr2/data/tower_menus_data.lua",
+    "settings_sha256": "4bc63a5c0a1374caaf4c6c6d8a5e36970518ea4c6efa2587314278b492ab4276",
+    "binding_path": "/assassin/1/1/sounds/1",
+    "skill": "sneak",
+    "menu_image": "special_icons_0024",
+    "metadata": "_assets/kr2-desktop/sounds/sounds.lua",
+    "metadata_sha256": "f9351dd98b03de58160f1707f99dd4e16ea7d6b486256a40e7f7373d05af1bcf",
+    "sound_key": "AssassinTauntSneak",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_FOREST_AMBUSH_01.ogg",
+          "sound_key": "AssassinTauntSneak",
+          "source": "_assets/kr2-desktop/sounds/files/assassin_taunt_sneak.ogg",
+          "sha256": "f3be42c85add7bf4d106d997236ad7a44a3f0f4791243db2931605289b174bc2",
+          "volume": 1.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 2.084399
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_CLEAR_STRAGGLERS",
+    "name": "霰弹射击",
+    "game": 1,
+    "settings": "kr1/data/tower_menus_data.lua",
+    "settings_sha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "binding_path": "/musketeer/1/2/sounds/1",
+    "skill": "shrapnel",
+    "menu_image": "special_icons_0005",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "sound_key": "ArcherMusketeerShrapnelTaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_CLEAR_STRAGGLERS_01.ogg",
+          "sound_key": "ArcherMusketeerShrapnelTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/Muskateer_Event1.ogg",
+          "sha256": "604e47b5cb078377c5a8110fc9a1109e818b6c2e040d78b4a25378b01906e5f8",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.139002
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_REPEATING_CROSSBOW",
+    "name": "弹幕",
+    "game": 2,
+    "settings": "kr2/data/tower_menus_data.lua",
+    "settings_sha256": "4bc63a5c0a1374caaf4c6c6d8a5e36970518ea4c6efa2587314278b492ab4276",
+    "binding_path": "/crossbow/1/1/sounds/1",
+    "skill": "multishot",
+    "menu_image": "special_icons_0028",
+    "metadata": "_assets/kr2-desktop/sounds/sounds.lua",
+    "metadata_sha256": "f9351dd98b03de58160f1707f99dd4e16ea7d6b486256a40e7f7373d05af1bcf",
+    "sound_key": "CrossbowTauntMultishoot",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_REPEATING_CROSSBOW_01.ogg",
+          "sound_key": "CrossbowTauntMultishoot",
+          "source": "_assets/kr2-desktop/sounds/files/crossbow_taunt_multishot.ogg",
+          "sha256": "0d8403aaca89516e775636c23ab37a182727a8269f8a15e08ef077d963960fc5",
+          "volume": 0.8,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.797415
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_ARTILLERY_COVER",
+    "name": "熔炉爆裂",
+    "game": 2,
+    "settings": "kr2/data/tower_menus_data.lua",
+    "settings_sha256": "4bc63a5c0a1374caaf4c6c6d8a5e36970518ea4c6efa2587314278b492ab4276",
+    "binding_path": "/dwaarp/1/2/sounds/1",
+    "skill": "lava",
+    "menu_image": "special_icons_0037",
+    "metadata": "_assets/kr2-desktop/sounds/sounds.lua",
+    "metadata_sha256": "f9351dd98b03de58160f1707f99dd4e16ea7d6b486256a40e7f7373d05af1bcf",
+    "sound_key": "EarthquakeTauntScorched",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_ARTILLERY_COVER_01.ogg",
+          "sound_key": "EarthquakeTauntScorched",
+          "source": "_assets/kr2-desktop/sounds/files/earthquake_taunt_scorched.ogg",
+          "sha256": "5cf5fe731564a2b055f7137bcc4d0d8ff52c91f6d40e25259a574c660dc46bd6",
+          "volume": 0.8,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.639093
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_BRAVE_CHARGE",
+    "name": "剑刃乱舞",
+    "game": 3,
+    "settings": "kr3/data/tower_menus_data.lua",
+    "settings_sha256": "5ee23af2c951590079ba5170de501ef9ae4aab096f25143f2e9dd99d00d572f8",
+    "binding_path": "/blade/1/2/sounds/1",
+    "skill": "blade_dance",
+    "menu_image": "special_icons_0104",
+    "metadata": "_assets/kr3-desktop/sounds/sounds.lua",
+    "metadata_sha256": "dcedaddaf797024e0a0835d54ef7514e119478a4da4de4538a71c9e7166920a0",
+    "sound_key": "ElvesBarrackBladesingerBladeDanceTaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_BRAVE_CHARGE_01.ogg",
+          "sound_key": "ElvesBarrackBladesingerBladeDanceTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/Bladesinger_BladeDance[2]-01a.ogg",
+          "sha256": "f785f4e8e6ba98f247c206d60e424d4b4a5435345140b915159cb39dccf1be74",
+          "volume": 0.6,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.26644
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_SCOUT_REPORT",
+    "name": "驯鹰者",
+    "game": 2,
+    "settings": "kr2/data/tower_menus_data.lua",
+    "settings_sha256": "4bc63a5c0a1374caaf4c6c6d8a5e36970518ea4c6efa2587314278b492ab4276",
+    "binding_path": "/crossbow/1/2/sounds/1",
+    "skill": "eagle",
+    "menu_image": "special_icons_0029",
+    "metadata": "_assets/kr2-desktop/sounds/sounds.lua",
+    "metadata_sha256": "f9351dd98b03de58160f1707f99dd4e16ea7d6b486256a40e7f7373d05af1bcf",
+    "sound_key": "CrossbowTauntEagle",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_SCOUT_REPORT_01.ogg",
+          "sound_key": "CrossbowTauntEagle",
+          "source": "_assets/kr2-desktop/sounds/files/crossbow_taunt_eagle.ogg",
+          "sha256": "ce37f659025e0a1223d39f683061c2d538af6a0c093b538a643d76861c2a9b6b",
+          "volume": 0.8,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.937732
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_TACTICAL_RETREAT",
+    "name": "完美闪避",
+    "game": 3,
+    "settings": "kr3/data/tower_menus_data.lua",
+    "settings_sha256": "5ee23af2c951590079ba5170de501ef9ae4aab096f25143f2e9dd99d00d572f8",
+    "binding_path": "/blade/1/1/sounds/1",
+    "skill": "perfect_parry",
+    "menu_image": "special_icons_0105",
+    "metadata": "_assets/kr3-desktop/sounds/sounds.lua",
+    "metadata_sha256": "dcedaddaf797024e0a0835d54ef7514e119478a4da4de4538a71c9e7166920a0",
+    "sound_key": "ElvesBarrackBladesingerPerfectParryTaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_TACTICAL_RETREAT_01.ogg",
+          "sound_key": "ElvesBarrackBladesingerPerfectParryTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/Bladesinger_PerfectParry[2]-01d.ogg",
+          "sha256": "bd013752236d596973915def758f73d0ecfd27448bd6eaf6dc11ce382c78e070",
+          "volume": 0.6,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.999184
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_GARRISON",
+    "name": "守护圣域",
+    "game": 6,
+    "settings": "kr6/data/tower_menus_data.lua",
+    "settings_sha256": "0ea51ccb04dd7de79c745576aa554222573085bbe09f6c6371af22fd60b9dac5",
+    "binding_path": "/light_priestess/4/1/sounds/1",
+    "skill": "skill_a",
+    "menu_image": "quickmenu_special_icons_light_priestess_0001",
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "sound_key": "TowerLightPriestessSkillATaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_GARRISON_01.ogg",
+          "sound_key": "TowerLightPriestessSkillATaunt",
+          "source": "_assets/kr6-desktop/sounds/files/kr_lightpriestess_skill-a_b.ogg",
+          "sha256": "9de68fbfd90665ac14e08482e68abd05cd561007206198fd14c3339a714a0fd4",
+          "volume": 0.7,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.503605
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_HELLFIRE_PILLAR",
+    "name": "烈焰火柱",
+    "game": 5,
+    "settings": "kr5/data/tower_menus_data.lua",
+    "settings_sha256": "e2f044a89c7132be8219c7acebc19e5e5f1a3a49fb2149da2d2a36d2e259d338",
+    "binding_path": "/flamespitter/4/2/sounds/1",
+    "skill": "skill_columns",
+    "menu_image": "special_icons_0023",
+    "metadata": "_assets/kr5-desktop/sounds/sounds.lua",
+    "metadata_sha256": "2d70ecf92cb0b9278f4b6e61fc3dfab99314afaba08cffc00f5f4b4380232ad7",
+    "sound_key": "TowerFlamespitterSkillBTaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_HELLFIRE_PILLAR_01.ogg",
+          "sound_key": "TowerFlamespitterSkillBTaunt",
+          "source": "_assets/kr5-desktop/sounds/files/kr_voice_dwarvenflamespitter_skill-b_d.ogg",
+          "sha256": "ecf45704db5a398eac703c870e1a1c02b2e60b30285370d063e266cdd3740740",
+          "volume": 1.0,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.851315
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_DRAGON_BREATH",
+    "name": "完美风暴",
+    "game": 4,
+    "settings": "KR4/Settings/towers_settings.plist",
+    "settings_sha256": "104bb601e3b02497071fca1b475a14c2567f59a4fca897033c7087e701073f86",
+    "binding_path": "/deep_devils/deep_devils_reef_level4/skills/6/upgrade_sound",
+    "skill": "forward_deep_devils_reef_tower_shooter_cloud",
+    "menu_image": "special_icons_0058.png",
+    "metadata": "KR4_PC/Sounds/sounds.plist",
+    "metadata_sha256": "861a0f9be0565d09008c8ec6e7611085ee347a81e5b6b6f969a1b2e7542353c6",
+    "sound_key": "deep_devils_storm_upgrade",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_DRAGON_BREATH_01.ogg",
+          "sound_key": "deep_devils_storm_upgrade",
+          "source": "KR4_PC/Sounds/Fx/VoiceOver/Towers/kr4_deep_devils_storm_upg.ogg",
+          "sha256": "0c3c56077acc9a00ba9b5a993911d702ab03a56cc9fbd18957b75a3bdfc1ca26",
+          "volume": 1.0,
+          "sample_rate": 32000,
+          "channels": 1,
+          "duration_seconds": 1.825594
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_FINISHING_FIRE",
+    "name": "终结一钉",
+    "game": 5,
+    "settings": "kr5/data/tower_menus_data.lua",
+    "settings_sha256": "e2f044a89c7132be8219c7acebc19e5e5f1a3a49fb2149da2d2a36d2e259d338",
+    "binding_path": "/ballista/4/1/sounds/1",
+    "skill": "skill_final_shot",
+    "menu_image": "special_icons_0019",
+    "metadata": "_assets/kr5-desktop/sounds/sounds.lua",
+    "metadata_sha256": "2d70ecf92cb0b9278f4b6e61fc3dfab99314afaba08cffc00f5f4b4380232ad7",
+    "sound_key": "TowerBallistaSkillATaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_FINISHING_FIRE_01.ogg",
+          "sound_key": "TowerBallistaSkillATaunt",
+          "source": "_assets/kr5-desktop/sounds/files/kr_voice_ballistaoutpost_skill_a_b.ogg",
+          "sha256": "00d55a5c6316a2214e56a3088cb646cdb5c0d9622f4cc1f8d3a554a77fe2604c",
+          "volume": 0.8,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.520227
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_RAIN_OF_ARROWS",
+    "name": "狂袭箭矢",
+    "game": 6,
+    "settings": "kr6/kviews_screen_map_game.lua",
+    "settings_sha256": "c6aedc30dc957302c1fcdb155f716b391cfb43e58ca3082d826c25dbf7b4200b",
+    "prototype": 284,
+    "queue_instruction": 67,
+    "sound_key": "GUIBuyUpgrade",
+    "binding_path": "research upgrade purchase/queue",
+    "note": "狂袭箭矢为终极技能，无战斗菜单技能升级语音；使用原作研究解锁通用购买升级音效。",
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_RAIN_OF_ARROWS_01.ogg",
+          "sound_key": "GUIBuyUpgrade",
+          "source": "_assets/kr6-desktop/sounds/files/kr6_sfx_towerHeroSpellRoom_buyUpgrade_v1.ogg",
+          "sha256": "5703612bc911e1b1014b48d02d3d7a0498019fe1e06b45c5d641a9ebc91acbfd",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 0.999252
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_FOUR_FRONT_ASSAULT",
+    "name": "群簇轰炸",
+    "game": 1,
+    "settings": "kr1/data/tower_menus_data.lua",
+    "settings_sha256": "a09343c371965c736a1c3bc61c664b117f81db9969aca46468f1514c95bdbef1",
+    "binding_path": "/bfg/1/2/sounds/1",
+    "skill": "cluster",
+    "menu_image": "special_icons_0018",
+    "metadata": "_assets/kr1-desktop/sounds/sounds.lua",
+    "metadata_sha256": "3f3d1d711939cb5ac5bfb1bd862953c6bb7d87f7d4b578157b5816b4f507a992",
+    "sound_key": "EngineerBfgClusterTaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_FOUR_FRONT_ASSAULT_01.ogg",
+          "sound_key": "EngineerBfgClusterTaunt",
+          "source": "_assets/kr1-desktop/sounds/files/BFG_Taunt1.ogg",
+          "sha256": "8c6f6ea52f5ca5f452f4e54478afdd1919fbdcb1123088eedfea2e8fa44a6beb",
+          "volume": 0.6,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.768753
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_ROYAL_ARSENAL",
+    "name": "知识之卷",
+    "game": 6,
+    "settings": "kr6/data/tower_menus_data.lua",
+    "settings_sha256": "0ea51ccb04dd7de79c745576aa554222573085bbe09f6c6371af22fd60b9dac5",
+    "binding_path": "/wizard/4/2/sounds/1",
+    "skill": "skill_b",
+    "menu_image": "quickmenu_special_icons_wizard_0002",
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "sound_key": "TowerScholarMageSkillBTaunt",
+    "original_mode": "single",
+    "playback_order": "single",
+    "variants": [
+      [
+        {
+          "resource_file": "GENERAL_ROYAL_ARSENAL_01.ogg",
+          "sound_key": "TowerScholarMageSkillBTaunt",
+          "source": "_assets/kr6-desktop/sounds/files/kr_voice_scholarmage_skill-b_a.ogg",
+          "sha256": "df62b318055b0cf1d39ce58d5b7e82d1eea9b7b2e9c47e73bcd10999b2a0a482",
+          "volume": 0.7,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 1.402744
+        }
+      ]
+    ]
+  }
+]

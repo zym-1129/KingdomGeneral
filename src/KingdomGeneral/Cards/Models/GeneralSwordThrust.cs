@@ -1,4 +1,5 @@
 using KingdomGeneral.Powers;
+using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -20,6 +21,7 @@ public sealed class GeneralSwordThrust : GeneralCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
+        GeneralTowerSkillAudio.PlayUpgrade(this, cardPlay);
         var target = cardPlay.Target;
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay)
             .Targeting(target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
