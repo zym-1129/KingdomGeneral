@@ -1,0 +1,228 @@
+[
+  {
+    "card_id": "GENERAL_FROZEN_FRONT",
+    "name": "冰刺",
+    "game": 4,
+    "name_key": "HERO_EISKALT_SKILL_ICE_PEAKS_1_NAME",
+    "settings": "KR4/Settings/units_settings.plist",
+    "settings_sha256": "668f44e943684193cc0a82007d085bd6dbb430c0c271e93c919d006a2653c403",
+    "entity": "hero_eiskalt",
+    "skill": "eiskalt_ice_peaks",
+    "binding_paths": [
+      "/heroes/hero_eiskalt/skills/3/sound_start/id"
+    ],
+    "metadata": "KR4_PC/Sounds/sounds.plist",
+    "metadata_sha256": "861a0f9be0565d09008c8ec6e7611085ee347a81e5b6b6f969a1b2e7542353c6",
+    "original_mode": "single",
+    "playback_order": "single",
+    "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+    "variants": [
+      [
+        {
+          "sound_key": "hero_eiskalt_icepeaks",
+          "source": "KR4_PC/Sounds/Fx/Heroes/kr4_hero_eiskalt_icepeaks.ogg",
+          "resource_file": "GENERAL_FROZEN_FRONT_01.ogg",
+          "sha256": "7027bd8397d52d6bde2543d55ba3a132b2b2537e8127d06f7a2dbca4d5edb1f2",
+          "volume": 0.55,
+          "original_delay": 0,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 3.5
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_JOINT_CONSTRUCTION",
+    "name": "鼓舞",
+    "game": 6,
+    "name_key": "HERO_GERALD_SKILL_A_1_TITLE",
+    "settings": "kr6/templates_game.lua",
+    "settings_sha256": "372a9870be7049c2b046c8297a9b7ac37efbbc8332d123ae3bbd568666a9b715",
+    "entity": "hero_gerald",
+    "binding": "timed_attacks.list.1.sound",
+    "skill": "inspire_courage",
+    "assignment_instruction": 76094,
+    "skill_identity_instruction": 75990,
+    "bytecode_version": 2,
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "original_mode": "single",
+    "playback_order": "single",
+    "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+    "variants": [
+      [
+        {
+          "sound_key": "HeroGeraldInspireCourageCast",
+          "source": "_assets/kr6-desktop/sounds/files/kr6_sfx_heroes_gerald_inspireCourage_cast_v1.ogg",
+          "resource_file": "GENERAL_JOINT_CONSTRUCTION_01.ogg",
+          "sha256": "9a1775bb6b75fc5590cd6484cd520a0c0d16868682be5f43c66003b10d003ff9",
+          "volume": 0.4,
+          "original_delay": 0.0,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 2.243923
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_SHARED_SUPPLIES",
+    "name": "勇气旗帜",
+    "game": 4,
+    "name_key": "HERO_NAGA_SKILL_BANNER_ALLIES_1_NAME",
+    "settings": "KR4/Settings/units_settings.plist",
+    "settings_sha256": "668f44e943684193cc0a82007d085bd6dbb430c0c271e93c919d006a2653c403",
+    "entity": "hero_naga",
+    "skill": "banner_courage",
+    "binding_paths": [
+      "/heroes/hero_naga/skills/3/fx/1/init_sound/id",
+      "/heroes/hero_naga/skills/3/object/init_sound/id"
+    ],
+    "metadata": "KR4_PC/Sounds/sounds.plist",
+    "metadata_sha256": "861a0f9be0565d09008c8ec6e7611085ee347a81e5b6b6f969a1b2e7542353c6",
+    "original_mode": "simultaneous",
+    "playback_order": "simultaneous",
+    "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+    "variants": [
+      [
+        {
+          "sound_key": "hero_junpai_banner-impact",
+          "source": "KR4_PC/Sounds/Fx/Heroes/kr4_hero_junpai_banner-impact.ogg",
+          "resource_file": "GENERAL_SHARED_SUPPLIES_01.ogg",
+          "sha256": "7dbb8e78a202a40a15b8a6c6913aab466991825f3044b8b442e3863996d90a6a",
+          "volume": 1.0,
+          "original_delay": 0,
+          "sample_rate": 32000,
+          "channels": 1,
+          "duration_seconds": 2.0
+        },
+        {
+          "sound_key": "hero_junpai_banner_regeneration",
+          "source": "KR4_PC/Sounds/Fx/Heroes/kr4_hero_junpai_banner_regeneration.ogg",
+          "resource_file": "GENERAL_SHARED_SUPPLIES_02.ogg",
+          "sha256": "49c38aa5a3201ae5906aa43bb247e3be1898aa296a6154d7be4eeeffadc785f7",
+          "volume": 1.0,
+          "original_delay": 0,
+          "sample_rate": 32000,
+          "channels": 1,
+          "duration_seconds": 5.0
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_COVER_ROTATION",
+    "name": "黑曜庇护",
+    "game": 5,
+    "name_key": "HERO_SPACE_ELF_BLACK_AEGIS_TITLE",
+    "settings": "kr5/templates_game.lua",
+    "settings_sha256": "13493a3572516fb2cf6958633d2bed2fee595f4b34a43510cf3afcde4097d609",
+    "entity": "hero_space_elf",
+    "binding": "timed_attacks.list.2.sound",
+    "skill": "ability3",
+    "assignment_instruction": 115129,
+    "skill_identity_instruction": 115050,
+    "bytecode_version": 1,
+    "metadata": "_assets/kr5-desktop/sounds/sounds.lua",
+    "metadata_sha256": "2d70ecf92cb0b9278f4b6e61fc3dfab99314afaba08cffc00f5f4b4380232ad7",
+    "original_mode": "single",
+    "playback_order": "single",
+    "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+    "variants": [
+      [
+        {
+          "sound_key": "HeroSpaceElfBlackAegis",
+          "source": "_assets/kr5-desktop/sounds/files/kra_sfx_heroes_therien_blackAegis_cast_v1.ogg",
+          "resource_file": "GENERAL_COVER_ROTATION_01.ogg",
+          "sha256": "3424dbb41d3a5272fbc32468e1858b06916f475d2e90c32d4396e0913b307546",
+          "volume": 1.0,
+          "original_delay": 0.0,
+          "sample_rate": 44100,
+          "channels": 1,
+          "duration_seconds": 2.223515
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_BATTLEFIELD_COOPERATION",
+    "name": "誓言守护者",
+    "game": 3,
+    "name_key": "HERO_ELVES_DENAS_DEFENDER_TITLE",
+    "settings": "kr3/game_templates.lua",
+    "settings_sha256": "324276f9e73d5edf3ebf43afd5008f27819bb9ec71cfb303ccedf914c88c285c",
+    "entity": "hero_elves_denas_ultimate",
+    "binding": "sound_events.insert",
+    "definition_instruction": 23294,
+    "assignment_instruction": 23322,
+    "bytecode_version": 1,
+    "metadata": "_assets/kr3-desktop/sounds/sounds.lua",
+    "metadata_sha256": "dcedaddaf797024e0a0835d54ef7514e119478a4da4de4538a71c9e7166920a0",
+    "original_mode": "sequence",
+    "playback_order": "listed_order_loop",
+    "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+    "variants": [
+      [
+        {
+          "sound_key": "ElvesHeroDenasKingsguardTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/Kingsguard_01d.ogg",
+          "resource_file": "GENERAL_BATTLEFIELD_COOPERATION_01.ogg",
+          "sha256": "2309348c034e190733511bbc25c40c47c65c8192a8dff4f15da9047f2d8ef5a5",
+          "volume": 1.0,
+          "original_delay": 0.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.581769
+        }
+      ],
+      [
+        {
+          "sound_key": "ElvesHeroDenasKingsguardTaunt",
+          "source": "_assets/kr3-desktop/sounds/files/Kingsguard_02c.ogg",
+          "resource_file": "GENERAL_BATTLEFIELD_COOPERATION_02.ogg",
+          "sha256": "e1a52f38ff658aec44f872fe63ccfe98ffb25f30c07fca74cfc841efbedc2d4a",
+          "volume": 1.0,
+          "original_delay": 0.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "duration_seconds": 1.590204
+        }
+      ]
+    ]
+  },
+  {
+    "card_id": "GENERAL_GENERAL_EPIC",
+    "name": "背负宿命之人",
+    "game": 6,
+    "name_key": "HERO_GERALD_SKILL_C_1_TITLE",
+    "settings": "kr6/templates_game.lua",
+    "settings_sha256": "372a9870be7049c2b046c8297a9b7ac37efbbc8332d123ae3bbd568666a9b715",
+    "entity": "hero_gerald",
+    "binding": "timed_attacks.list.3.sound",
+    "skill": "fated_survivor",
+    "assignment_instruction": 76248,
+    "skill_identity_instruction": 76192,
+    "bytecode_version": 2,
+    "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+    "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+    "original_mode": "single",
+    "playback_order": "single",
+    "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+    "variants": [
+      [
+        {
+          "sound_key": "HeroGeraldFatedSurvivorCast",
+          "source": "_assets/kr6-desktop/sounds/files/kr6_sfx_heroes_gerald_fatedSurvivor_cast_v1.ogg",
+          "resource_file": "GENERAL_GENERAL_EPIC_01.ogg",
+          "sha256": "dfa7c8cab74a09ce29cfd3f090c8e10c335500307bff677f6d1694ad00398cff",
+          "volume": 0.4,
+          "original_delay": 1.2,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 3.949615
+        }
+      ]
+    ]
+  }
+]

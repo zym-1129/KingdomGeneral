@@ -47,6 +47,7 @@ public abstract class GeneralMultiplayerCard(string id) : GeneralCard(id)
         {
             var ally = Ally(play);
             if (ally is null) return;
+            GeneralHeroSkillAudio.PlayCast(this, play);
             switch (DesignId)
             {
                 case "GENERAL_JOINT_CONSTRUCTION":
@@ -70,6 +71,7 @@ public abstract class GeneralMultiplayerCard(string id) : GeneralCard(id)
             }
             return;
         }
+        GeneralHeroSkillAudio.PlayCast(this, play);
         // Use the native combat player order on every peer. CardSelectCmd routes
         // each choice through the recipient's NetId, as native Tutor does.
         foreach (var player in CombatState.Players.ToArray())

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "更新日期：2026-10-12（Asia/Shanghai）。当前代码v0.13.18为18张防御塔技能来源牌接入升级音效（18个原始Ogg、403968字节），并为知识之卷Power复用技能图标。657项音效、60项图标专项及全部既有回归通过，已临时部署等待游戏听感与显示反馈。最近游戏验收仍为v0.13.16（实现d1379a9、验收12f54f5）；85张原作卡图、余14张不变，其余非英雄Power图标余20种。v0.13.17法术音效未验收，旧测试包已清理，内容随新版保留。",
+  "status": "更新日期：2026-10-12（Asia/Shanghai）。当前代码v0.13.19为6张英雄技能来源牌接入释放音效（8个原始Ogg、304635字节），13种科技/英雄技能相关Power复用原图标；科技牌不加音效。251项音效、155项图标专项及全部既有回归通过，临时包已部署待游戏反馈。85张原作卡图、余14张不变，非英雄Power余7种显示用途缺图。最近游戏验收仍为v0.13.16（实现d1379a9、验收12f54f5）；v0.13.17/18未验收，旧包已核验清理，音画内容随新版保留。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -240,7 +240,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_ARROW_VOLLEY",
@@ -271,7 +271,8 @@
         "name_key": "UPGRADE_ARCHER_SV_TWIN_SHOT_NAME",
         "frame": "Upgrades_Icons_0005",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。"
     },
     {
       "id": "GENERAL_SHIELD_BASH",
@@ -333,7 +334,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_FOCUS_FIRE",
@@ -394,7 +395,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_ANTI_CAVALRY",
@@ -456,7 +457,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_AIR_FIRST",
@@ -540,7 +541,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_CLEAR_STRAGGLERS",
@@ -601,7 +602,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_ALLERIA",
@@ -1766,7 +1767,8 @@
         "name_key": "KR4_UPGRADE_TACTICIAN_WAR_RATIONS_TITLE",
         "frame": "upgrade_button_0007.png",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。"
     },
     {
       "id": "GENERAL_HOLD_THE_LINE",
@@ -1797,7 +1799,8 @@
         "name_key": "UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME",
         "frame": "Upgrades_Icons_0006",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。"
     },
     {
       "id": "GENERAL_REINFORCEMENTS",
@@ -1960,7 +1963,8 @@
         "name_key": "UPGRADE_BARRACK_SV_ESPRIT_DE_CORPS_NAME",
         "frame": "Upgrades_Icons_0008",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。"
     },
     {
       "id": "GENERAL_ERIDAN",
@@ -2089,7 +2093,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_ARTILLERY_COVER",
@@ -2151,7 +2155,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_BRAVE_CHARGE",
@@ -2213,7 +2217,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_ICE_LANCE",
@@ -2605,7 +2609,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_SUPPLY_LINE",
@@ -2635,7 +2639,38 @@
         "name_key": "UPGRADE_REINFORCEMENTLEVEL4_NAME",
         "frame": "Upgrades_Icons_0001",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_SUPPLY_LINE",
+        "name": "军团士兵",
+        "original_name": "军团士兵",
+        "game": 1,
+        "upgrade": "reinforcement_level_4",
+        "name_key": "UPGRADE_REINFORCEMENTLEVEL4_NAME",
+        "frame": "Upgrades_Icons_0001",
+        "file": "GENERAL_SUPPLY_LINE.png",
+        "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+        "region": [
+          496,
+          1374,
+          51,
+          50
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          50
+        ],
+        "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+        "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+        "sha256": "a3fc4a266a858751d046cf4633c7ed24665e17215e5380c8bfd565952098c524",
+        "identity_check": "Original upgrades.lua desktop ix first argument=1; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+        "binding": "kr1/upgrades.lua",
+        "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_TACTICAL_RETREAT",
@@ -2696,7 +2731,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_FOCUSED_MEDITATION",
@@ -2727,7 +2762,8 @@
         "name_key": "POWER_RAIN_OF_FIRE_L2A_NAME",
         "frame": "power_upgrade_icons_rain_of_fire_1",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。"
     },
     {
       "id": "GENERAL_QUICK_CAST",
@@ -2758,7 +2794,8 @@
         "name_key": "KR4_UPGRADE_TACTICIAN_MERCHANT_TITLE",
         "frame": "upgrade_button_0011.png",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。"
     },
     {
       "id": "GENERAL_RUNE_SHIELD",
@@ -2916,7 +2953,41 @@
         "identity_check": "Original settings entry binds the localized skill/spell name directly to its icon.",
         "note": "用户指定冰刺取材自四代艾斯酷特；本机名称为冰峰 I，原作按最大生命百分比伤害。",
         "source_variant": "Steam original"
-      }
+      },
+      "hero_skill_audio_source": {
+        "card_id": "GENERAL_FROZEN_FRONT",
+        "name": "冰刺",
+        "game": 4,
+        "name_key": "HERO_EISKALT_SKILL_ICE_PEAKS_1_NAME",
+        "settings": "KR4/Settings/units_settings.plist",
+        "settings_sha256": "668f44e943684193cc0a82007d085bd6dbb430c0c271e93c919d006a2653c403",
+        "entity": "hero_eiskalt",
+        "skill": "eiskalt_ice_peaks",
+        "binding_paths": [
+          "/heroes/hero_eiskalt/skills/3/sound_start/id"
+        ],
+        "metadata": "KR4_PC/Sounds/sounds.plist",
+        "metadata_sha256": "861a0f9be0565d09008c8ec6e7611085ee347a81e5b6b6f969a1b2e7542353c6",
+        "original_mode": "single",
+        "playback_order": "single",
+        "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+        "variants": [
+          [
+            {
+              "sound_key": "hero_eiskalt_icepeaks",
+              "source": "KR4_PC/Sounds/Fx/Heroes/kr4_hero_eiskalt_icepeaks.ogg",
+              "resource_file": "GENERAL_FROZEN_FRONT_01.ogg",
+              "sha256": "7027bd8397d52d6bde2543d55ba3a132b2b2537e8127d06f7a2dbca4d5edb1f2",
+              "volume": 0.55,
+              "original_delay": 0,
+              "sample_rate": 44100,
+              "channels": 2,
+              "duration_seconds": 3.5
+            }
+          ]
+        ]
+      },
+      "hero_skill_audio_status": "v0.13.19接入原作技能释放声音，首次结算播放，基础/升级/自动共用；251项专项通过，游戏听感待确认。"
     },
     {
       "id": "GENERAL_HOLY_AEGIS",
@@ -3118,7 +3189,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_HERO_ROTATION",
@@ -3631,7 +3702,38 @@
         "name_key": "UPGRADE_ENGINEERSUPFIELDLOGISTICS_NAME",
         "frame": "Upgrades_Icons_0025",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_ENGINEER_DRILLS",
+        "name": "战地后勤",
+        "original_name": "战地后勤",
+        "game": 1,
+        "upgrade": "engineer_field_logistics",
+        "name_key": "UPGRADE_ENGINEERSUPFIELDLOGISTICS_NAME",
+        "frame": "Upgrades_Icons_0025",
+        "file": "GENERAL_ENGINEER_DRILLS.png",
+        "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+        "region": [
+          1237,
+          534,
+          51,
+          50
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          50
+        ],
+        "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+        "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+        "sha256": "4f21590f7bc9449b270a0a7a4159ac205b3722b3b688054e115105e03aebaf2b",
+        "identity_check": "Original upgrades.lua desktop ix first argument=25; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+        "binding": "kr1/upgrades.lua",
+        "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_QUIVER_SUPPLIES",
@@ -3661,7 +3763,38 @@
         "name_key": "UPGRADE_ARCHER_EL_OBSIDIAN_HEADS_NAME",
         "frame": "Upgrades_Icons_0003",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_QUIVER_SUPPLIES",
+        "name": "黑曜石箭头",
+        "original_name": "黑曜石箭头",
+        "game": 3,
+        "upgrade": "archer_el_obsidian_heads",
+        "name_key": "UPGRADE_ARCHER_EL_OBSIDIAN_HEADS_NAME",
+        "frame": "Upgrades_Icons_0003",
+        "file": "GENERAL_QUIVER_SUPPLIES.png",
+        "metadata": "_assets/kr3-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr3-desktop/images/ipad/screen_map-3.png",
+        "region": [
+          1323,
+          124,
+          51,
+          51
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          51
+        ],
+        "metadataSha256": "91df8767449cbc784366e27de415772709497b1c7b2e2990e3db69da7abec063",
+        "atlasSha256": "96cdf7f33076ff043fd976058237b7a489494ce1b90ee97fd14e34c4b0af8f36",
+        "sha256": "8191bf9507252f691736cf738660080798f2c90f768eea5b699d6a898f5a57c5",
+        "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+        "binding": "kr3/upgrades.lua",
+        "bindingSha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_SHIELDWALL_DRILLS",
@@ -3692,7 +3825,38 @@
         "name_key": "UPGRADE_BARRACKSUPBETTERARMOR_NAME",
         "frame": "Upgrades_Icons_0009",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_SHIELDWALL_DRILLS",
+        "name": "精良护甲",
+        "original_name": "精良护甲",
+        "game": 1,
+        "upgrade": "barrack_better_armor",
+        "name_key": "UPGRADE_BARRACKSUPBETTERARMOR_NAME",
+        "frame": "Upgrades_Icons_0009",
+        "file": "GENERAL_SHIELDWALL_DRILLS.png",
+        "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+        "region": [
+          496,
+          1822,
+          51,
+          50
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          50
+        ],
+        "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+        "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+        "sha256": "c8b7cc5eb4f110a2f85ddf42677afd52128f90ff8a98a8714d02657efdc6c5e9",
+        "identity_check": "Original upgrades.lua desktop ix first argument=9; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+        "binding": "kr1/upgrades.lua",
+        "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_RUNE_RESONANCE",
@@ -3723,7 +3887,38 @@
         "name_key": "UPGRADE_MAGESUPEMPOWEREDMAGIC_NAME",
         "frame": "Upgrades_Icons_0021",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_RUNE_RESONANCE",
+        "name": "强化魔力",
+        "original_name": "强化魔力",
+        "game": 1,
+        "upgrade": "mage_empowered_magic",
+        "name_key": "UPGRADE_MAGESUPEMPOWEREDMAGIC_NAME",
+        "frame": "Upgrades_Icons_0021",
+        "file": "GENERAL_RUNE_RESONANCE.png",
+        "metadata": "_assets/kr1-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr1-desktop/images/ipad/screen_map-2.png",
+        "region": [
+          1009,
+          534,
+          51,
+          50
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          50
+        ],
+        "metadataSha256": "bd65b3533e760f097ddc3fc8655b235ce8143cd6f32fd854d0aace43d9d0e4f3",
+        "atlasSha256": "1a49ea32cc82f07254dca18b623f5a3750159a0bb505aa6e8d603fa1f572df60",
+        "sha256": "e442546c8713a8c79b54851d7aaecc3ccf4ed8a0689bc1a165ea2d41b47145ef",
+        "identity_check": "Original upgrades.lua desktop ix first argument=21; shared screen_map uses Upgrades_Icons_%04i. Desktop binding audited from literal instructions.",
+        "binding": "kr1/upgrades.lua",
+        "bindingSha256": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_ARTILLERY_SPOTTER",
@@ -3753,7 +3948,38 @@
         "name_key": "UPGRADE_ENGINEER_SV_SHOCK_AND_AWE_NAME",
         "frame": "Upgrades_Icons_0020",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_ARTILLERY_SPOTTER",
+        "name": "震骇效应",
+        "original_name": "震慑",
+        "game": 2,
+        "upgrade": "engineer_shock_and_awe",
+        "name_key": "UPGRADE_ENGINEER_SV_SHOCK_AND_AWE_NAME",
+        "frame": "Upgrades_Icons_0020",
+        "file": "GENERAL_ARTILLERY_SPOTTER.png",
+        "metadata": "_assets/kr2-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr2-desktop/images/ipad/screen_map-3.png",
+        "region": [
+          1089,
+          6,
+          51,
+          50
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          50
+        ],
+        "metadataSha256": "1085b59062239ededed73dc3180e8151c0c086f871b85cd2d40b3325017dcb2e",
+        "atlasSha256": "513518a133e233a9d223180f02b2911adfcc5ed06389268681e157a023f9335e",
+        "sha256": "a4af4074a1fe87cd864c8e4c7b1ba850e04543426e1729a2dd67902af28b9625",
+        "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+        "binding": "kr2/upgrades.lua",
+        "bindingSha256": "55b15728907443c87246794356494aedd7d6a0cd987199ca06712b1acdb02535"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_LEGION_DISCIPLINE",
@@ -3783,7 +4009,38 @@
         "name_key": "UPGRADE_BARRACK_EL_MOON_FORGED_BLADES_NAME",
         "frame": "Upgrades_Icons_0009",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_LEGION_DISCIPLINE",
+        "name": "月铸剑刃",
+        "original_name": "月铸剑刃",
+        "game": 3,
+        "upgrade": "barrack_el_moon_forged_blades",
+        "name_key": "UPGRADE_BARRACK_EL_MOON_FORGED_BLADES_NAME",
+        "frame": "Upgrades_Icons_0009",
+        "file": "GENERAL_LEGION_DISCIPLINE.png",
+        "metadata": "_assets/kr3-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr3-desktop/images/ipad/screen_map-3.png",
+        "region": [
+          1665,
+          124,
+          51,
+          51
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          51
+        ],
+        "metadataSha256": "91df8767449cbc784366e27de415772709497b1c7b2e2990e3db69da7abec063",
+        "atlasSha256": "96cdf7f33076ff043fd976058237b7a489494ce1b90ee97fd14e34c4b0af8f36",
+        "sha256": "efa5daf4ceceb7b260127eb6664f73c459a8ae950908798d498534cfb1bb35db",
+        "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+        "binding": "kr3/upgrades.lua",
+        "bindingSha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_THUNDER_STRIKE",
@@ -4034,7 +4291,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_DRAGON_BREATH",
@@ -4098,7 +4355,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_FINISHING_FIRE",
@@ -4160,7 +4417,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_RAIN_OF_ARROWS",
@@ -4223,7 +4480,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_FOUR_FRONT_ASSAULT",
@@ -4284,7 +4541,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。"
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。"
     },
     {
       "id": "GENERAL_NYRU",
@@ -4422,7 +4679,8 @@
         "name_key": "UPGRADE_ENGINEER_SV_GNOMISH_TINKERING_NAME",
         "frame": "Upgrades_Icons_0019",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。"
     },
     {
       "id": "GENERAL_REBUILD_LINE",
@@ -4479,7 +4737,8 @@
         "name_key": "UPGRADE_MAGESUPHERMETICSTUDY_NAME",
         "frame": "Upgrades_Icons_0020",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。"
     },
     {
       "id": "GENERAL_MUSKETEER_GARRISON",
@@ -4759,7 +5018,38 @@
         "name_key": "UPGRADE_ARCHER_EL_BLOODLETTING_SHOOT_NAME",
         "frame": "Upgrades_Icons_0005",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_BATTLEFIELD_ACADEMY",
+        "name": "放血射击",
+        "original_name": "放血射击",
+        "game": 3,
+        "upgrade": "archer_el_bloodletting_shoot",
+        "name_key": "UPGRADE_ARCHER_EL_BLOODLETTING_SHOOT_NAME",
+        "frame": "Upgrades_Icons_0005",
+        "file": "GENERAL_BATTLEFIELD_ACADEMY.png",
+        "metadata": "_assets/kr3-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr3-desktop/images/ipad/screen_map-3.png",
+        "region": [
+          1437,
+          124,
+          51,
+          51
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          51
+        ],
+        "metadataSha256": "91df8767449cbc784366e27de415772709497b1c7b2e2990e3db69da7abec063",
+        "atlasSha256": "96cdf7f33076ff043fd976058237b7a489494ce1b90ee97fd14e34c4b0af8f36",
+        "sha256": "d8abe8b4f6f6e05c70a6bdf35c7f23f017c7f938b513a77240a301c694913e9f",
+        "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+        "binding": "kr3/upgrades.lua",
+        "bindingSha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_KINGDOM_BANNER",
@@ -4790,7 +5080,38 @@
         "name_key": "UPGRADE_BARRACK_EL_ENCHANTED_ARMOR_NAME",
         "frame": "Upgrades_Icons_0008",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_KINGDOM_BANNER",
+        "name": "附魔护甲",
+        "original_name": "附魔护甲",
+        "game": 3,
+        "upgrade": "barrack_el_enchanted_armor",
+        "name_key": "UPGRADE_BARRACK_EL_ENCHANTED_ARMOR_NAME",
+        "frame": "Upgrades_Icons_0008",
+        "file": "GENERAL_KINGDOM_BANNER.png",
+        "metadata": "_assets/kr3-desktop/images/ipad/screen_map.lua",
+        "atlas": "_assets/kr3-desktop/images/ipad/screen_map-3.png",
+        "region": [
+          1608,
+          124,
+          51,
+          51
+        ],
+        "rotated": false,
+        "size": [
+          51,
+          51
+        ],
+        "metadataSha256": "91df8767449cbc784366e27de415772709497b1c7b2e2990e3db69da7abec063",
+        "atlasSha256": "96cdf7f33076ff043fd976058237b7a489494ce1b90ee97fd14e34c4b0af8f36",
+        "sha256": "5e8f5cb35bc2bb669a82bb59b3ba86763c023cb768135d5dcaebdce2fb90f35e",
+        "identity_check": "Original upgrades.lua definition binds upgrade ID to icon index; screen_map uses Upgrades_Icons_%04i.",
+        "binding": "kr3/upgrades.lua",
+        "bindingSha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_SPELL_COORDINATION",
@@ -4821,7 +5142,38 @@
         "name_key": "POWER_SOARING_SHOP_L2B_NAME",
         "frame": "power_upgrade_icons_soaring_shop_4",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_SPELL_COORDINATION",
+        "name": "高效补货",
+        "original_name": "高效补货",
+        "game": 6,
+        "upgrade": "power_soaring_shop_l2b",
+        "name_key": "POWER_SOARING_SHOP_L2B_NAME",
+        "frame": "power_upgrade_icons_soaring_shop_4",
+        "file": "GENERAL_SPELL_COORDINATION.png",
+        "metadata": "_assets/kr6-desktop/images/ipad/room_tower.lua",
+        "atlas": "_assets/kr6-desktop/images/ipad/room_tower-1.png",
+        "region": [
+          1534,
+          1729,
+          118,
+          102
+        ],
+        "rotated": false,
+        "size": [
+          118,
+          102
+        ],
+        "metadataSha256": "b1091ca57f6251a85faab803fb04fc2ce27e5c389255fa6fdfd1cdf4002ef569",
+        "atlasSha256": "b9a8d097fc276014cc21c12738f379b2fe46ccc9acd68c9a908040443ebe0530",
+        "sha256": "e4076f4e5bbe14d287e942670515be4a3247ae18490f9f1c21f69bb22c4e18f1",
+        "identity_check": "Original map_data.lua binds localized technology title directly to image frame.",
+        "binding": "kr6-desktop/data/map_data.lua",
+        "bindingSha256": "658177c44208dce734087c10140e425d0cc26f8033f887beb34345a9fd58be3d"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_UNITED_FRONT",
@@ -4905,7 +5257,7 @@
           ]
         ]
       },
-      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。",
+      "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 v0.13.18旧包已清理未验收，随v0.13.19保留。",
       "power_icon_source": {
         "card_id": "GENERAL_ROYAL_ARSENAL",
         "name": "知识之卷",
@@ -4999,7 +5351,42 @@
         "identity_check": "Original hero research table directly binds the localized skill title to img.",
         "note": "牌名取材一代杰拉尔德鼓舞；使用六代同英雄英勇鼓舞技能图标，一代未有独立升级技能图。",
         "source_variant": "Steam original"
-      }
+      },
+      "hero_skill_audio_source": {
+        "card_id": "GENERAL_JOINT_CONSTRUCTION",
+        "name": "鼓舞",
+        "game": 6,
+        "name_key": "HERO_GERALD_SKILL_A_1_TITLE",
+        "settings": "kr6/templates_game.lua",
+        "settings_sha256": "372a9870be7049c2b046c8297a9b7ac37efbbc8332d123ae3bbd568666a9b715",
+        "entity": "hero_gerald",
+        "binding": "timed_attacks.list.1.sound",
+        "skill": "inspire_courage",
+        "assignment_instruction": 76094,
+        "skill_identity_instruction": 75990,
+        "bytecode_version": 2,
+        "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+        "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+        "original_mode": "single",
+        "playback_order": "single",
+        "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+        "variants": [
+          [
+            {
+              "sound_key": "HeroGeraldInspireCourageCast",
+              "source": "_assets/kr6-desktop/sounds/files/kr6_sfx_heroes_gerald_inspireCourage_cast_v1.ogg",
+              "resource_file": "GENERAL_JOINT_CONSTRUCTION_01.ogg",
+              "sha256": "9a1775bb6b75fc5590cd6484cd520a0c0d16868682be5f43c66003b10d003ff9",
+              "volume": 0.4,
+              "original_delay": 0.0,
+              "sample_rate": 44100,
+              "channels": 2,
+              "duration_seconds": 2.243923
+            }
+          ]
+        ]
+      },
+      "hero_skill_audio_status": "v0.13.19接入原作技能释放声音，首次结算播放，基础/升级/自动共用；251项专项通过，游戏听感待确认。"
     },
     {
       "id": "GENERAL_SHARED_SUPPLIES",
@@ -5061,7 +5448,53 @@
         "identity_check": "Original settings entry binds the localized skill/spell name directly to its icon.",
         "note": "",
         "source_variant": "Steam original"
-      }
+      },
+      "hero_skill_audio_source": {
+        "card_id": "GENERAL_SHARED_SUPPLIES",
+        "name": "勇气旗帜",
+        "game": 4,
+        "name_key": "HERO_NAGA_SKILL_BANNER_ALLIES_1_NAME",
+        "settings": "KR4/Settings/units_settings.plist",
+        "settings_sha256": "668f44e943684193cc0a82007d085bd6dbb430c0c271e93c919d006a2653c403",
+        "entity": "hero_naga",
+        "skill": "banner_courage",
+        "binding_paths": [
+          "/heroes/hero_naga/skills/3/fx/1/init_sound/id",
+          "/heroes/hero_naga/skills/3/object/init_sound/id"
+        ],
+        "metadata": "KR4_PC/Sounds/sounds.plist",
+        "metadata_sha256": "861a0f9be0565d09008c8ec6e7611085ee347a81e5b6b6f969a1b2e7542353c6",
+        "original_mode": "simultaneous",
+        "playback_order": "simultaneous",
+        "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+        "variants": [
+          [
+            {
+              "sound_key": "hero_junpai_banner-impact",
+              "source": "KR4_PC/Sounds/Fx/Heroes/kr4_hero_junpai_banner-impact.ogg",
+              "resource_file": "GENERAL_SHARED_SUPPLIES_01.ogg",
+              "sha256": "7dbb8e78a202a40a15b8a6c6913aab466991825f3044b8b442e3863996d90a6a",
+              "volume": 1.0,
+              "original_delay": 0,
+              "sample_rate": 32000,
+              "channels": 1,
+              "duration_seconds": 2.0
+            },
+            {
+              "sound_key": "hero_junpai_banner_regeneration",
+              "source": "KR4_PC/Sounds/Fx/Heroes/kr4_hero_junpai_banner_regeneration.ogg",
+              "resource_file": "GENERAL_SHARED_SUPPLIES_02.ogg",
+              "sha256": "49c38aa5a3201ae5906aa43bb247e3be1898aa296a6154d7be4eeeffadc785f7",
+              "volume": 1.0,
+              "original_delay": 0,
+              "sample_rate": 32000,
+              "channels": 1,
+              "duration_seconds": 5.0
+            }
+          ]
+        ]
+      },
+      "hero_skill_audio_status": "v0.13.19接入原作技能释放声音，首次结算播放，基础/升级/自动共用；251项专项通过，游戏听感待确认。"
     },
     {
       "id": "GENERAL_COVER_ROTATION",
@@ -5132,7 +5565,90 @@
         "identity_check": "Validated original hero.skills assignment registers and localized key; skill field selects its hero-room icon.",
         "note": "",
         "source_variant": "Steam original"
-      }
+      },
+      "hero_skill_audio_source": {
+        "card_id": "GENERAL_COVER_ROTATION",
+        "name": "黑曜庇护",
+        "game": 5,
+        "name_key": "HERO_SPACE_ELF_BLACK_AEGIS_TITLE",
+        "settings": "kr5/templates_game.lua",
+        "settings_sha256": "13493a3572516fb2cf6958633d2bed2fee595f4b34a43510cf3afcde4097d609",
+        "entity": "hero_space_elf",
+        "binding": "timed_attacks.list.2.sound",
+        "skill": "ability3",
+        "assignment_instruction": 115129,
+        "skill_identity_instruction": 115050,
+        "bytecode_version": 1,
+        "metadata": "_assets/kr5-desktop/sounds/sounds.lua",
+        "metadata_sha256": "2d70ecf92cb0b9278f4b6e61fc3dfab99314afaba08cffc00f5f4b4380232ad7",
+        "original_mode": "single",
+        "playback_order": "single",
+        "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+        "variants": [
+          [
+            {
+              "sound_key": "HeroSpaceElfBlackAegis",
+              "source": "_assets/kr5-desktop/sounds/files/kra_sfx_heroes_therien_blackAegis_cast_v1.ogg",
+              "resource_file": "GENERAL_COVER_ROTATION_01.ogg",
+              "sha256": "3424dbb41d3a5272fbc32468e1858b06916f475d2e90c32d4396e0913b307546",
+              "volume": 1.0,
+              "original_delay": 0.0,
+              "sample_rate": 44100,
+              "channels": 1,
+              "duration_seconds": 2.223515
+            }
+          ]
+        ]
+      },
+      "hero_skill_audio_status": "v0.13.19接入原作技能释放声音，首次结算播放，基础/升级/自动共用；251项专项通过，游戏听感待确认。",
+      "power_icon_source": {
+        "card_id": "GENERAL_COVER_ROTATION",
+        "name": "黑曜庇护",
+        "original_name": "黑曜庇护",
+        "game": 5,
+        "kind": "hero_skill",
+        "skill": "black_aegis",
+        "name_key": "HERO_SPACE_ELF_BLACK_AEGIS_TITLE",
+        "binding": "kr5/templates_game.lua",
+        "binding_path": "prototype[39]/instruction[114057]/black_aegis/hr_order",
+        "bindingSha256": "13493a3572516fb2cf6958633d2bed2fee595f4b34a43510cf3afcde4097d609",
+        "evidence": [
+          {
+            "path": "prototype[39]/instruction[114087]/black_aegis/key",
+            "value": "BLACK_AEGIS"
+          },
+          {
+            "binding": "sequels/kviews_screen_map_sequels.lua",
+            "sha256": "7000b0ec39acb48dd7136a808ea01c700c4cc5e6c106fb381d6261885376ff1f",
+            "format": "hero_room_skill_icons_%s_%04i",
+            "field": "hr_order"
+          }
+        ],
+        "localization": "_assets/kr5-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "5088a5a901fb2409feaa66cca57fcf52fcaa66bd7be166bfa13f68842b46a033",
+        "metadata": "_assets/kr5-desktop/images/ipadhd_bc3/room_hero.lua",
+        "metadataSha256": "9c19180f2d52136d44b49139b590865546d14675d52db65b421e4ca68301c8ed",
+        "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/room_hero-1.dds",
+        "atlasSha256": "983d9f2fbbbf8a469e76cefaf046ec1b6460ae52ad0b9aa5751f2bc2e92b9289",
+        "frame": "hero_room_skill_icons_hero_space_elf_0002",
+        "region": [
+          3914,
+          3624,
+          168,
+          166
+        ],
+        "rotated": false,
+        "size": [
+          168,
+          166
+        ],
+        "file": "GENERAL_COVER_ROTATION.png",
+        "sha256": "426a6167e3b1f010dce5966b2820806f1d497883acb1076dccd8f52cd6b81385",
+        "identity_check": "Validated original hero.skills assignment registers and localized key; skill field selects its hero-room icon.",
+        "note": "",
+        "source_variant": "Steam original"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_BATTLEFIELD_COOPERATION",
@@ -5197,7 +5713,54 @@
         "identity_check": "Validated original hero.skills assignment registers and localized key; skill field selects its hero-room icon.",
         "note": "",
         "source_variant": "Steam original"
-      }
+      },
+      "hero_skill_audio_source": {
+        "card_id": "GENERAL_BATTLEFIELD_COOPERATION",
+        "name": "誓言守护者",
+        "game": 3,
+        "name_key": "HERO_ELVES_DENAS_DEFENDER_TITLE",
+        "settings": "kr3/game_templates.lua",
+        "settings_sha256": "324276f9e73d5edf3ebf43afd5008f27819bb9ec71cfb303ccedf914c88c285c",
+        "entity": "hero_elves_denas_ultimate",
+        "binding": "sound_events.insert",
+        "definition_instruction": 23294,
+        "assignment_instruction": 23322,
+        "bytecode_version": 1,
+        "metadata": "_assets/kr3-desktop/sounds/sounds.lua",
+        "metadata_sha256": "dcedaddaf797024e0a0835d54ef7514e119478a4da4de4538a71c9e7166920a0",
+        "original_mode": "sequence",
+        "playback_order": "listed_order_loop",
+        "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+        "variants": [
+          [
+            {
+              "sound_key": "ElvesHeroDenasKingsguardTaunt",
+              "source": "_assets/kr3-desktop/sounds/files/Kingsguard_01d.ogg",
+              "resource_file": "GENERAL_BATTLEFIELD_COOPERATION_01.ogg",
+              "sha256": "2309348c034e190733511bbc25c40c47c65c8192a8dff4f15da9047f2d8ef5a5",
+              "volume": 1.0,
+              "original_delay": 0.0,
+              "sample_rate": 22050,
+              "channels": 1,
+              "duration_seconds": 1.581769
+            }
+          ],
+          [
+            {
+              "sound_key": "ElvesHeroDenasKingsguardTaunt",
+              "source": "_assets/kr3-desktop/sounds/files/Kingsguard_02c.ogg",
+              "resource_file": "GENERAL_BATTLEFIELD_COOPERATION_02.ogg",
+              "sha256": "e1a52f38ff658aec44f872fe63ccfe98ffb25f30c07fca74cfc841efbedc2d4a",
+              "volume": 1.0,
+              "original_delay": 0.0,
+              "sample_rate": 22050,
+              "channels": 1,
+              "duration_seconds": 1.590204
+            }
+          ]
+        ]
+      },
+      "hero_skill_audio_status": "v0.13.19接入原作技能释放声音，首次结算播放，基础/升级/自动共用；251项专项通过，游戏听感待确认。"
     },
     {
       "id": "GENERAL_ALLIANCE_OATH",
@@ -5230,7 +5793,38 @@
         "name_key": "KR4_UPGRADE_TACTICIAN_SUPREME_ARCHITECTS_TITLE",
         "frame": "upgrade_button_0013.png",
         "provenance": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json"
-      }
+      },
+      "technology_audio_status": "按用户要求：科技来源牌不增加音效。",
+      "power_icon_source": {
+        "card_id": "GENERAL_ALLIANCE_OATH",
+        "name": "建筑大师",
+        "original_name": "建筑大师",
+        "game": 4,
+        "upgrade": "supreme_architects",
+        "name_key": "KR4_UPGRADE_TACTICIAN_SUPREME_ARCHITECTS_TITLE",
+        "frame": "upgrade_button_0013.png",
+        "file": "GENERAL_ALLIANCE_OATH.png",
+        "metadata": "KR4/Sprites/HD/Map/kr4_map_upgrades.plist",
+        "atlas": "KR4/Sprites/HD/Map/kr4_map_upgrades.png",
+        "region": [
+          1,
+          1629,
+          140,
+          136
+        ],
+        "rotated": true,
+        "size": [
+          140,
+          136
+        ],
+        "metadataSha256": "ede4e22d301a0f5da41f5f6051eda6a4f19408a984eb43f7e0bfbf8129336ad2",
+        "atlasSha256": "5f78d32c1edc1bbcad1cfa90aad112a2e64b6879426461951f99c49c82f419af",
+        "sha256": "cd7e46ed82b11c33389e953e7f56cb2827e94dd3d4d88be5c1ef9eee0e351a8a",
+        "identity_check": "Manual visual match: original food (7), savings (11), blueprints (13); original localized technology name/effect checked. Not a recovered UI binding.",
+        "binding": "KR4_PC/Localization/Localized_zh-cn",
+        "bindingSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_KINGDOM_ATLAS",
@@ -5323,7 +5917,79 @@
         "identity_check": "Original hero research table directly binds the localized skill title to img.",
         "note": "",
         "source_variant": "Steam original"
-      }
+      },
+      "hero_skill_audio_source": {
+        "card_id": "GENERAL_GENERAL_EPIC",
+        "name": "背负宿命之人",
+        "game": 6,
+        "name_key": "HERO_GERALD_SKILL_C_1_TITLE",
+        "settings": "kr6/templates_game.lua",
+        "settings_sha256": "372a9870be7049c2b046c8297a9b7ac37efbbc8332d123ae3bbd568666a9b715",
+        "entity": "hero_gerald",
+        "binding": "timed_attacks.list.3.sound",
+        "skill": "fated_survivor",
+        "assignment_instruction": 76248,
+        "skill_identity_instruction": 76192,
+        "bytecode_version": 2,
+        "metadata": "_assets/kr6-desktop/sounds/sounds.lua",
+        "metadata_sha256": "14b302d1767ff231beb50eff6b8a2a3a17dcd56c24fd6c701b8d7b859ed652e6",
+        "original_mode": "single",
+        "playback_order": "single",
+        "note": "出牌即播放原技能音频；保留原件/音量，不复制原作施法动画延时。",
+        "variants": [
+          [
+            {
+              "sound_key": "HeroGeraldFatedSurvivorCast",
+              "source": "_assets/kr6-desktop/sounds/files/kr6_sfx_heroes_gerald_fatedSurvivor_cast_v1.ogg",
+              "resource_file": "GENERAL_GENERAL_EPIC_01.ogg",
+              "sha256": "dfa7c8cab74a09ce29cfd3f090c8e10c335500307bff677f6d1694ad00398cff",
+              "volume": 0.4,
+              "original_delay": 1.2,
+              "sample_rate": 44100,
+              "channels": 2,
+              "duration_seconds": 3.949615
+            }
+          ]
+        ]
+      },
+      "hero_skill_audio_status": "v0.13.19接入原作技能释放声音，首次结算播放，基础/升级/自动共用；251项专项通过，游戏听感待确认。",
+      "power_icon_source": {
+        "card_id": "GENERAL_GENERAL_EPIC",
+        "name": "背负宿命之人",
+        "original_name": "背负宿命之人 1级",
+        "game": 6,
+        "kind": "hero_skill",
+        "skill": "gerald_fate",
+        "name_key": "HERO_GERALD_SKILL_C_1_TITLE",
+        "binding": "kr6-desktop/data/map_data.lua",
+        "binding_path": "hero research/title_key=HERO_GERALD_SKILL_C_1_TITLE",
+        "bindingSha256": "658177c44208dce734087c10140e425d0cc26f8033f887beb34345a9fd58be3d",
+        "evidence": [],
+        "localization": "_assets/kr6-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "fcc7fc1eff67e78d44aeea18f9f35547c40e4c78497ae8f3ffdddde02c375ba0",
+        "metadata": "_assets/kr6-desktop/images/ipadhd_bc3/room_tower.lua",
+        "metadataSha256": "f9afc0a9a4d41ded700d506b87c942a265df16a7d743f87b223e612127300d73",
+        "atlas": "_assets/kr6-desktop/images/ipadhd_bc3/room_tower-1.dds",
+        "atlasSha256": "e8055dd5dfc65486847e43f1afbecdbb44e35c186e72bde329257a81734aaeb5",
+        "frame": "hero_gerald_skill_icon_03",
+        "region": [
+          5900,
+          1770,
+          235,
+          203
+        ],
+        "rotated": false,
+        "size": [
+          235,
+          203
+        ],
+        "file": "GENERAL_GENERAL_EPIC.png",
+        "sha256": "a7a133e4a7bcfe0a12da3fb63cf47f896008dc655d37f052959a7afca7b42939",
+        "identity_check": "Original hero research table directly binds the localized skill title to img.",
+        "note": "",
+        "source_variant": "Steam original"
+      },
+      "power_icon_status": "v0.13.19复用对应科技/英雄技能原图标，覆盖小图/闪光/悬停大图；155项专项通过，游戏显示待确认。"
     },
     {
       "id": "GENERAL_VEZNAN",
@@ -7486,7 +8152,7 @@
     ],
     "manifest": "src/KingdomGeneral/Assets/TowerSkillAudio/sources.json",
     "rules": "18张防御塔技能来源牌按TowerSkillPortraits清单接入原作技能升级音效，共18个原始Ogg、403968字节，无转码。其中17张按原建造菜单的upgrade_power与技能名称/图片绑定核对；狂袭箭矢是六代研究终极技能，无战斗菜单升级语音，使用原研究购买的GUIBuyUpgrade通用升级声，来源清单明确区分。四代完美风暴核对deep_devils_storm_upgrade与技能upgrade_sound，不使用攻击声。GeneralTowerSkillAudio从GeneralActionCard及独立GeneralSwordThrust.OnPlay调用，仅CardPlay.IsFirstInSeries播放；基础/升级、手动/自动共用，同次重复结算、多段、塔行动和预览不额外播放。以独立AssetFile读取DLL内嵌原件，经BaseLib SFX保留原音量、非循环；声音异常不阻断牌效。展示进度弱附着PlayerCombatState，按玩家/DesignId隔离，本场保留、新战斗重置，不占玩法随机流或存档。本轮各组均为单音。extract_tower_skill_audio.py --check只静态解析原作菜单字面表、研究购买queue调用和plist，复核绑定/哈希，不执行Lua、不修改原作文件。",
-    "validation": "657项真实出牌/资源读取到解码入口检查及全部既有回归通过，18原件逐字节提取复核；无头替身不代表实际声音解码/听感或联机验收。临时部署待游戏反馈。"
+    "validation": "657项真实出牌/资源读取到解码入口检查及全部既有回归通过，18原件逐字节提取复核；无头替身不代表实际声音解码/听感或联机验收。临时部署待游戏反馈。 v0.13.18旧包已清理、未验收；内容随v0.13.19保留待游戏试听。"
   },
   "tower_skill_power_icon_rules": {
     "version": "0.13.18",
@@ -7496,6 +8162,48 @@
     "new_png_files": 0,
     "remaining_nonhero_icon_uses": 20,
     "rules": "这18张牌中只有知识之卷为能力牌：GeneralTowerSkillPortraits按GeneralPassivePower.CardId复用现有GENERAL_ROYAL_ARSENAL技能PNG及纹理缓存，不新增图片。血条下小图、闪光、悬停大图和HoverTip共用技能图标；接入既有GeneralHeroPortraits图标入口及唯一NPower.Reload调用点，不添加第二套Reload补丁。其他技能牌不新增Power；其余非英雄Power缺图由21减至20种。",
-    "validation": "60项无头图标路由、真实能力牌出牌/不可叠加及现有Reload调用点检查通过；游戏显示待反馈。"
+    "validation": "60项无头图标路由、真实能力牌出牌/不可叠加及现有Reload调用点检查通过；游戏显示待反馈。 内容随v0.13.19保留待显示反馈；当前缺图数量见card_power_icon_rules。"
+  },
+  "hero_skill_audio_rules": {
+    "version": "0.13.19",
+    "cards": 6,
+    "ogg_files": 8,
+    "original_bytes": 304635,
+    "transcoded": false,
+    "scope": [
+      "GENERAL_FROZEN_FRONT",
+      "GENERAL_JOINT_CONSTRUCTION",
+      "GENERAL_SHARED_SUPPLIES",
+      "GENERAL_COVER_ROTATION",
+      "GENERAL_BATTLEFIELD_COOPERATION",
+      "GENERAL_GENERAL_EPIC"
+    ],
+    "manifest": "src/KingdomGeneral/Assets/HeroSkillAudio/sources.json",
+    "rules": "6张英雄技能来源牌均找到原作释放音效：冰刺取四代艾斯酷特eiskalt_ice_peaks.sound_start；鼓舞取六代杰拉尔德inspire_courage的sound；勇气旗帜取四代banner_courage的旗帜命中与恢复启动两层声音；黑曜庇护取五代HeroSpaceElfBlackAegis施法声；誓言守护者取三代hero_elves_denas_ultimate的两句召集语音，按原sequence轮换；背负宿命之人取六代HeroGeraldFatedSurvivorCast。共8个原始Ogg、304635字节，无转码。19张科技来源牌不增加音效；后续技能若无可核实的释放声音，保持静默，不借用升级语音或其他技能音。GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立GeneralGeneralEpic.OnPlay调用，仅IsFirstInSeries播放；多人指定队友牌须先通过目标校验，播放归施法者一次，不按受益玩家人数重复。基础/升级、手动/自动共用；重复结算、多段、Buff自然触发和描述预览不重播。独立AssetFile定位DLL原件，BaseLib SFX、原音量、非循环，声音异常不阻断牌效。展示进度弱附着PlayerCombatState、按玩家/DesignId隔离，本场保留、新战斗重置，不消耗玩法随机流。勇气旗帜两层同时播放，誓言守护者两句循环；出牌即播放，不复制背负宿命之人原动画1.2秒延时。extract_hero_skill_audio.py --check静态核对原实体/技能槽位animation/sound寄存器关系及plist路径、音频字节和哈希，不执行Lua、不改原作文件。",
+    "validation": "251项资源读取至解码入口/真实出牌检查、完整既有回归与逐字节复现通过；无头测试不代表实际解码/听感或联机验收。临时部署待游戏反馈。"
+  },
+  "card_power_icon_rules": {
+    "version": "0.13.19",
+    "technology_power_cards": [
+      "GENERAL_SUPPLY_LINE",
+      "GENERAL_ENGINEER_DRILLS",
+      "GENERAL_SHIELDWALL_DRILLS",
+      "GENERAL_RUNE_RESONANCE",
+      "GENERAL_ARTILLERY_SPOTTER",
+      "GENERAL_QUIVER_SUPPLIES",
+      "GENERAL_LEGION_DISCIPLINE",
+      "GENERAL_BATTLEFIELD_ACADEMY",
+      "GENERAL_KINGDOM_BANNER",
+      "GENERAL_SPELL_COORDINATION",
+      "GENERAL_ALLIANCE_OATH"
+    ],
+    "hero_skill_power_cards": [
+      "GENERAL_COVER_ROTATION",
+      "GENERAL_GENERAL_EPIC"
+    ],
+    "new_png_files": 0,
+    "remaining_nonhero_icon_uses": 7,
+    "rules": "13种新增Power图标复用现有科技或英雄技能PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power由20减至7种用途缺图。",
+    "validation": "155项类型白名单、真实基础/升级出牌、小图/闪光/大图/HoverTip及队友图标检查通过；游戏显示待反馈。"
   }
 }

@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using KingdomGeneral.Characters;
+using KingdomGeneral.Mechanics;
 using KingdomGeneral.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -17,7 +18,9 @@ public sealed class GeneralGeneralEpic : GeneralCard, ITomeCard
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GeneralFatePower>()];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
-        if (!Owner.Creature.IsAlive || Owner.Creature.HasPower<GeneralFateSpentPower>()) return;
+        if (!Owner.Creature.IsAlive) return;
+        GeneralHeroSkillAudio.PlayCast(this, play);
+        if (Owner.Creature.HasPower<GeneralFateSpentPower>()) return;
         if (Owner.Creature.GetPower<GeneralFatePower>() is { } existing)
         {
             if (DynamicVars["HealPercent"].IntValue > existing.Amount)
