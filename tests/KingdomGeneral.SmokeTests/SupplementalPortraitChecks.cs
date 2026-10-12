@@ -19,13 +19,19 @@ internal static class SupplementalPortraitChecks
         using var manifest = assembly.GetManifestResourceStream("KingdomGeneral.Assets.SupplementalPortraits.sources.json")!;
         using var data = JsonDocument.Parse(manifest);
         var entries = data.RootElement.EnumerateArray().ToDictionary(e => e.GetProperty("card_id").GetString()!);
-        if (entries.Count != 4 || entries.Values.Count(e => e.GetProperty("kind").GetString() == "user_desktop_image") != 3)
+        if (entries.Count != 12 || entries.Values.Count(e => e.GetProperty("kind").GetString() == "user_desktop_image") != 3
+            || entries.Values.Count(e => e.GetProperty("kind").GetString() == "user_download_image") != 4
+            || entries.Values.Count(e => e.GetProperty("kind").GetString() == "user_download_collage") != 2
+            || entries.Values.Count(e => e.GetProperty("kind").GetString() == "basic_tower_collage") != 1
+            || entries.Values.Count(e => e.GetProperty("kind").GetString() == "original_shop_item") != 1)
             throw new InvalidOperationException("Supplemental artwork coverage changed without updating the source audit.");
         var cache = (Dictionary<string, Texture2D>)AccessTools.Field(typeof(GeneralSupplementalPortraits), "Textures").GetValue(null)!;
         var harmony = new Harmony("KingdomGeneral.HeadlessSupplementalPortraits");
         var getter = AccessTools.PropertyGetter(typeof(CardModel), nameof(CardModel.Portrait));
         harmony.CreateClassProcessor(typeof(CustomCardModel).Assembly.GetType("BaseLib.Abstracts.CustomCardPortrait", true)!).Patch();
         var checks = 0;
+        if (assembly.GetManifestResourceNames().Any(n => n.Contains("SupplementalPortraits.SourceImages")))
+            throw new InvalidOperationException("Source archives must remain outside the runtime DLL.");
         try
         {
             foreach (var (id, entry) in entries)

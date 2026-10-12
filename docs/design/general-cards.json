@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.20新增王国防空战、天意宝石、你能走到这里很了不起、我的！四张卡图，基础/升级同源。当前89张已补图（85张既有原作图＋1张百科拼图＋3张用户提供图），余10张（8 Beta＋打击/防御2借图）；非英雄Power仍余7种缺图。最近游戏验收v0.13.19（实现9f87c8b，验收771e788及附注标签），已核验清理；新卡图等待游戏显示反馈。 v0.13.20补充卡图测试包已临时部署，仅DLL/清单，receipt=installed-awaiting-user-test。supplemental-portraits-baseline.py before/after核验6本体/8其他Mod SHA256及完整集合一致；原before为.work/deployment/game-supplemental-portraits-before.json。用户测试结束且退出后，先python .work/supplemental-portraits-baseline.py after核验归属，再Deploy-General.ps1 -Mode Remove及cleanup对照本轮原before。未验收、不创建v0.13.20标签。",
+  "status": "v0.13.21补齐8张Beta卡图，目录99牌中97张已有指定素材（85既有原作图＋12补充图），Beta占位余0；打击/防御2张仍借用原版卡图，下载目录未找到对应文件，已向用户确认是否保留。其余7种非英雄Power图标未变。最近游戏验收v0.13.19（实现9f87c8b、验收771e788）；v0.13.20旧包已核验清理，4张卡图随新包保留，未补造验收标签。 v0.13.21补齐占位卡图测试包已临时部署，仅DLL/清单，receipt=installed-awaiting-user-test。remaining-card-art-baseline.py before/after确认6本体/8其他Mod SHA256与完整集合一致，原before为.work/deployment/game-remaining-card-art-before.json。测试结束且退出游戏后先python .work/remaining-card-art-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照原before；待游戏显示反馈，不创建v0.13.21验收标签。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -145,7 +145,190 @@
       "reference_slot": "Dualcast",
       "card_text": "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。",
       "upgraded_card_text": "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_ESTABLISH_LINE",
+        "name": "建设阵地",
+        "kind": "basic_tower_collage",
+        "file": "GENERAL_ESTABLISH_LINE.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "5fda4effe199cec086f71e0709ed66d114d1f34c49b6e007446606c65e294669",
+        "sources": [
+          {
+            "asset_path": "src/KingdomGeneral/Assets/BasicTowerPortraits/ARCHERS_1.png",
+            "source": {
+              "asset_id": "ARCHERS_1",
+              "card_id": "GENERAL_BUILD_ARCHERS",
+              "level": 1,
+              "game": 1,
+              "original_name": "弓兵塔",
+              "name_key": "TOWER_ARCHER_1_NAME",
+              "tower": "tower_archer_1",
+              "binding": "kr1-desktop/data/map_data.lua",
+              "binding_path": "tower_data/1",
+              "bindingSha256": "17bbf97c0c1b8b2602cbce2d0c1fd25e01c39a1dce08174d6ad19bef72367c2b",
+              "format_source": "kr1/game_settings.lua",
+              "formatSha256": "a93d4e6e9b84ca352de6a9930f51d60651864252cabd235ee15b603c909a2e4e",
+              "format": "encyclopedia_towers_00%02i",
+              "icon": 1,
+              "screen_source": "all-desktop/screen_map.lua",
+              "screenSha256": "831fa0063191d28e63889e341040f01d1d628ef78f206dddd07cf4e77f485935",
+              "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+              "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+              "metadata": "_assets/kr1-desktop/images/fullhd/encyclopedia.lua",
+              "metadataSha256": "93ccdb1983eac735662822e91cbd16a5a5e7556363596e64120ce036565d440b",
+              "atlas": "_assets/kr1-desktop/images/fullhd/encyclopedia-1.png",
+              "atlasSha256": "8070fd73bdf8d5cec10e1d93c2d923fdac883fe6a48aaf1a4161c12232c33116",
+              "frame": "encyclopedia_towers_0001",
+              "region": [
+                0,
+                0,
+                260,
+                252
+              ],
+              "rotated": false,
+              "size": [
+                260,
+                252
+              ],
+              "file": "ARCHERS_1.png",
+              "sha256": "d6697c9596b782b0f0a77640c9931636aa6148a54bdc5d9fb1d69c8f06be8e2d",
+              "identity_check": "KR1 tower_data entity -> encyclopedia format/icon -> fullhd illustration; complete frame, unchanged aspect ratio."
+            }
+          },
+          {
+            "asset_path": "src/KingdomGeneral/Assets/BasicTowerPortraits/BARRACKS_1.png",
+            "source": {
+              "asset_id": "BARRACKS_1",
+              "card_id": "GENERAL_BUILD_BARRACKS",
+              "level": 1,
+              "game": 1,
+              "original_name": "民兵兵营",
+              "name_key": "TOWER_BARRACK_1_NAME",
+              "tower": "tower_barrack_1",
+              "binding": "kr1-desktop/data/map_data.lua",
+              "binding_path": "tower_data/2",
+              "bindingSha256": "17bbf97c0c1b8b2602cbce2d0c1fd25e01c39a1dce08174d6ad19bef72367c2b",
+              "format_source": "kr1/game_settings.lua",
+              "formatSha256": "a93d4e6e9b84ca352de6a9930f51d60651864252cabd235ee15b603c909a2e4e",
+              "format": "encyclopedia_towers_00%02i",
+              "icon": 2,
+              "screen_source": "all-desktop/screen_map.lua",
+              "screenSha256": "831fa0063191d28e63889e341040f01d1d628ef78f206dddd07cf4e77f485935",
+              "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+              "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+              "metadata": "_assets/kr1-desktop/images/fullhd/encyclopedia.lua",
+              "metadataSha256": "93ccdb1983eac735662822e91cbd16a5a5e7556363596e64120ce036565d440b",
+              "atlas": "_assets/kr1-desktop/images/fullhd/encyclopedia-2.png",
+              "atlasSha256": "a257985cb8eaf9071fe820f3a6def9da31d645cbeb64df51dcaf1adc5b8783e4",
+              "frame": "encyclopedia_towers_0002",
+              "region": [
+                0,
+                0,
+                260,
+                252
+              ],
+              "rotated": false,
+              "size": [
+                260,
+                252
+              ],
+              "file": "BARRACKS_1.png",
+              "sha256": "060532471949c32e6acbf19022d6ba9d7fd384e95be45d81219ad643cafcd3c9",
+              "identity_check": "KR1 tower_data entity -> encyclopedia format/icon -> fullhd illustration; complete frame, unchanged aspect ratio."
+            }
+          },
+          {
+            "asset_path": "src/KingdomGeneral/Assets/BasicTowerPortraits/MAGES_1.png",
+            "source": {
+              "asset_id": "MAGES_1",
+              "card_id": "GENERAL_BUILD_MAGES",
+              "level": 1,
+              "game": 1,
+              "original_name": "法师塔",
+              "name_key": "TOWER_MAGE_1_NAME",
+              "tower": "tower_mage_1",
+              "binding": "kr1-desktop/data/map_data.lua",
+              "binding_path": "tower_data/3",
+              "bindingSha256": "17bbf97c0c1b8b2602cbce2d0c1fd25e01c39a1dce08174d6ad19bef72367c2b",
+              "format_source": "kr1/game_settings.lua",
+              "formatSha256": "a93d4e6e9b84ca352de6a9930f51d60651864252cabd235ee15b603c909a2e4e",
+              "format": "encyclopedia_towers_00%02i",
+              "icon": 3,
+              "screen_source": "all-desktop/screen_map.lua",
+              "screenSha256": "831fa0063191d28e63889e341040f01d1d628ef78f206dddd07cf4e77f485935",
+              "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+              "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+              "metadata": "_assets/kr1-desktop/images/fullhd/encyclopedia.lua",
+              "metadataSha256": "93ccdb1983eac735662822e91cbd16a5a5e7556363596e64120ce036565d440b",
+              "atlas": "_assets/kr1-desktop/images/fullhd/encyclopedia-3.png",
+              "atlasSha256": "fdae54a240da8397173c5ee8b6f7f17b0d03cf0d01590611a7157cff610a80bb",
+              "frame": "encyclopedia_towers_0003",
+              "region": [
+                0,
+                0,
+                260,
+                252
+              ],
+              "rotated": false,
+              "size": [
+                260,
+                252
+              ],
+              "file": "MAGES_1.png",
+              "sha256": "4e7fdf1e6d819033c848d783fffcb0886e7b9392d14fec10ed697680c465dac5",
+              "identity_check": "KR1 tower_data entity -> encyclopedia format/icon -> fullhd illustration; complete frame, unchanged aspect ratio."
+            }
+          },
+          {
+            "asset_path": "src/KingdomGeneral/Assets/BasicTowerPortraits/ARTILLERY_1.png",
+            "source": {
+              "asset_id": "ARTILLERY_1",
+              "card_id": "GENERAL_BUILD_ARTILLERY",
+              "level": 1,
+              "game": 1,
+              "original_name": "矮人炮塔",
+              "name_key": "TOWER_ENGINEER_1_NAME",
+              "tower": "tower_engineer_1",
+              "binding": "kr1-desktop/data/map_data.lua",
+              "binding_path": "tower_data/4",
+              "bindingSha256": "17bbf97c0c1b8b2602cbce2d0c1fd25e01c39a1dce08174d6ad19bef72367c2b",
+              "format_source": "kr1/game_settings.lua",
+              "formatSha256": "a93d4e6e9b84ca352de6a9930f51d60651864252cabd235ee15b603c909a2e4e",
+              "format": "encyclopedia_towers_00%02i",
+              "icon": 4,
+              "screen_source": "all-desktop/screen_map.lua",
+              "screenSha256": "831fa0063191d28e63889e341040f01d1d628ef78f206dddd07cf4e77f485935",
+              "localization": "_assets/kr1-desktop/strings/zh-Hans.lua",
+              "localizationSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+              "metadata": "_assets/kr1-desktop/images/fullhd/encyclopedia.lua",
+              "metadataSha256": "93ccdb1983eac735662822e91cbd16a5a5e7556363596e64120ce036565d440b",
+              "atlas": "_assets/kr1-desktop/images/fullhd/encyclopedia-4.png",
+              "atlasSha256": "5265cd7322d08008ab2a9b8aa6ba75f63a72b5c68a62318e5c36adb583682cc6",
+              "frame": "encyclopedia_towers_0004",
+              "region": [
+                0,
+                0,
+                260,
+                252
+              ],
+              "rotated": false,
+              "size": [
+                260,
+                252
+              ],
+              "file": "ARTILLERY_1.png",
+              "sha256": "457cddb70367256c976fe62f22aba96c2ee3a2955de306c98ec192588957100e",
+              "identity_check": "KR1 tower_data entity -> encyclopedia format/icon -> fullhd illustration; complete frame, unchanged aspect ratio."
+            }
+          }
+        ],
+        "composition": "Four complete KR1 level-I encyclopedia scenes in a 2x2 grid: archers/barracks top, mages/artillery bottom; imagegen authored assembly retained and hash checked, not deterministic byte-for-byte source reconstruction"
+      },
+      "artwork_status": "v0.13.21接入指定下载图片/拼图/前线金币袋；基础升级同源、等比防透蓝；259项补充图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_GERALD",
@@ -3249,7 +3432,38 @@
       "reference_slot": "Synchronize",
       "card_text": "失去2点生命。\n抽3张牌。",
       "upgraded_card_text": "失去2点生命。\n抽4张牌。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_STOP_CLICKING_SHEEP",
+        "name": "别再点羊了",
+        "kind": "user_download_collage",
+        "file": "GENERAL_STOP_CLICKING_SHEEP.png",
+        "size": [
+          1609,
+          977
+        ],
+        "sha256": "582c34902f8b968a67f3cb01dafb27fa9c83fbd6934e59e06abb4cb33987d92c",
+        "sources": [
+          {
+            "file": "SourceImages/别再点羊了1.png",
+            "sha256": "644a16629141afee0b1b67ff54fd2398569db3be59cd5b2e772f58cc4443015c",
+            "size": [
+              384,
+              117
+            ]
+          },
+          {
+            "file": "SourceImages/别再点羊了2.png",
+            "sha256": "80a65b9e6fb4623678bb4ed879be6271d5d4f2b3d68291fa0e863afc79aa9570",
+            "size": [
+              394,
+              108
+            ]
+          }
+        ],
+        "composition": "Two complete source screenshots in 1/2 order top/bottom, proportional, no added text; imagegen authored assembly retained and hash checked, not deterministic byte-for-byte source reconstruction"
+      },
+      "artwork_status": "v0.13.21接入指定下载图片/拼图/前线金币袋；基础升级同源、等比防透蓝；259项补充图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_ANOTHER_WAVE",
@@ -3271,7 +3485,23 @@
       "card_text": "获得2点能量。\n所有敌人获得1点力量。",
       "upgraded_card_text": "获得3点能量。\n所有敌人获得1点力量。",
       "design_rules": "无消耗，去掉旧抽2；每次使用均给予所有存活敌人1力量，升级能量2提高到3。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_ANOTHER_WAVE",
+        "name": "再来一波！",
+        "kind": "user_download_image",
+        "file": "GENERAL_ANOTHER_WAVE.png",
+        "size": [
+          460,
+          254
+        ],
+        "sha256": "af71e36389429d1c826ef94bfd34d679764aa55875b2c05e5e87eb50394581fc",
+        "source_file": "再来一波.png",
+        "sourceSha256": "af71e36389429d1c826ef94bfd34d679764aa55875b2c05e5e87eb50394581fc",
+        "archived_source": "SourceImages/再来一波.png",
+        "import_method": "Byte-for-byte original PNG, full image and text preserved"
+      },
+      "artwork_status": "v0.13.21接入指定下载图片/拼图/前线金币袋；基础升级同源、等比防透蓝；259项补充图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_GARRISON",
@@ -3357,7 +3587,23 @@
       "card_text": "你可以同时驻场两名不同的英雄。\n切换英雄时，优先替换最早驻场的英雄。",
       "upgraded_card_text": "你可以同时驻场两名不同的英雄。\n切换英雄时，优先替换最早驻场的英雄。",
       "design_rules": "施加不可叠加Power，上限固定2，不随重复使用继续增加。默认上限1；能力存在时第二名不同英雄加入，已有两名时新英雄替换最早获得的英雄Buff。同名不增加第二份，不重置驻场先后顺序/每回合次数/每次驻场限制为沿用现有规则的补充建议。基础1费、升级0费，驻场上限和替换规则不变，基础/升级正文相同。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_HERO_ROTATION",
+        "name": "双英雄模式",
+        "kind": "user_download_image",
+        "file": "GENERAL_HERO_ROTATION.png",
+        "size": [
+          303,
+          71
+        ],
+        "sha256": "a6fbc347bdc3c582486a8f118b9313dbfdce24443aff411da62d3136c8c6dae7",
+        "source_file": "双英雄模式.png",
+        "sourceSha256": "a6fbc347bdc3c582486a8f118b9313dbfdce24443aff411da62d3136c8c6dae7",
+        "archived_source": "SourceImages/双英雄模式.png",
+        "import_method": "Byte-for-byte original PNG, full image and text preserved"
+      },
+      "artwork_status": "v0.13.21接入指定下载图片/拼图/前线金币袋；基础升级同源、等比防透蓝；259项补充图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_RANGERS_HIDEOUT",
@@ -4745,7 +4991,23 @@
       "card_text": "获得20点格挡。\n本回合，所有塔行动造成的伤害增加6点。",
       "upgraded_card_text": "获得25点格挡。\n本回合，所有塔行动造成的伤害增加8点。",
       "design_rules": "保留技能牌及消耗。沿用旧稿本回合期限；移除旧抽2及塔格挡加成，改为将军20/25格挡与塔行动伤害6/8加成。覆盖箭塔/炮塔/法师塔I—IV所有行动，不增加士兵攻击。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_FOR_THE_KINGDOM",
+        "name": "为了王国！",
+        "kind": "user_download_image",
+        "file": "GENERAL_FOR_THE_KINGDOM.png",
+        "size": [
+          771,
+          495
+        ],
+        "sha256": "69ef1ceefe5a9a7d7282c6fb13c1cd02df634a28879cebcaf64cec6b617ff99e",
+        "source_file": "为了王国.png",
+        "sourceSha256": "69ef1ceefe5a9a7d7282c6fb13c1cd02df634a28879cebcaf64cec6b617ff99e",
+        "archived_source": "SourceImages/为了王国.png",
+        "import_method": "Byte-for-byte original PNG, full image and text preserved"
+      },
+      "artwork_status": "v0.13.21接入指定下载图片/拼图/前线金币袋；基础升级同源、等比防透蓝；259项补充图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_WE_CAN_HOLD",
@@ -4808,7 +5070,42 @@
       "card_text": "从抽牌堆中选择攻击、技能、能力牌各最多一张，加入手牌。",
       "upgraded_card_text": "从抽牌堆中选择攻击、技能、能力牌各最多一张，加入手牌。",
       "design_rules": "保留1/0费和消耗；从所属玩家抽牌堆选真实副本，攻击/技能/能力各至多一张，总计至多3张。移除英雄/塔/法术标签筛选，不复制。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_EMERGENCY_MOBILIZATION",
+        "name": "启动资金",
+        "kind": "original_shop_item",
+        "game": 2,
+        "original_name": "金币袋",
+        "binding": "kr2-desktop/data/iap_data.lua",
+        "binding_path": "shop_data/coins/item_idx",
+        "bindingSha256": "a5f3319c864428c45fbaecc110be3b199719e50c4347bdc85b4ec7234a435571",
+        "item_idx": 6,
+        "ui": "all/shop_views.lua",
+        "uiSha256": "380854662bf7f29df2ee9a3e2b3c2c95eaad3d1a19211776d74e96913d5a38cb",
+        "localization": "_assets/kr2-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "a4bd484eee4fdaa08e7653dbd015f7ac64b27c096187ce912e385d26f529f1b0",
+        "name_key": "INAPP_NAME_0006",
+        "metadata": "_assets/kr2-desktop/images/fullhd/gui_shop.lua",
+        "metadataSha256": "d40a333df5339814cae06f892cba2df4d66dd319d5783dfa888457f9bfcbb97e",
+        "atlas": "_assets/kr2-desktop/images/fullhd/gui_shop-1.png",
+        "atlasSha256": "03d4243d17369ac9c0784b29d193e80b982e08b144d3ee779aae42e67998d99d",
+        "frame": "inaps_Icons_0006",
+        "region": [
+          324,
+          651,
+          172,
+          155
+        ],
+        "size": [
+          172,
+          155
+        ],
+        "file": "GENERAL_EMERGENCY_MOBILIZATION.png",
+        "sha256": "082dfb48fbd1d569f18e056bdc1d6c1d2942e2289f63743a3b2212b829a1cbd9",
+        "identity_check": "Original shop coins item_idx=6 -> ShopItemView inaps_Icons_%04i; full colored shop icon, not blank board drawing or currency HUD"
+      },
+      "artwork_status": "v0.13.21接入指定下载图片/拼图/前线金币袋；基础升级同源、等比防透蓝；259项补充图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_TIME_DISPATCH",
@@ -4866,7 +5163,38 @@
       "card_text": "失去6金币。\n召集3名民兵。",
       "upgraded_card_text": "失去6金币。\n召集3名民兵。",
       "design_rules": "无消耗，移除旧防御塔词条、升级塔和格挡。用户选择金币不足仍可打出：失去min(6,当前金币)，金币不低于0，再顺序召集3名民兵；0金币也可召集。沿用三名士兵上限与满员自动替换最早者，替换不算死亡。基础与升级均0费和相同效果，未自行追加升级收益。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_REBUILD_LINE",
+        "name": "6元3士兵",
+        "kind": "user_download_collage",
+        "file": "GENERAL_REBUILD_LINE.png",
+        "size": [
+          1839,
+          855
+        ],
+        "sha256": "b894997d7c895eaf9369a49950c22121230ef0105d422f956c053b685c3cdc41",
+        "sources": [
+          {
+            "file": "SourceImages/6元3士兵1.png",
+            "sha256": "91dca5f616617c3de35360c49007dfe6555c119cc89e56e7911151047814d652",
+            "size": [
+              532,
+              476
+            ]
+          },
+          {
+            "file": "SourceImages/6元3士兵2.png",
+            "sha256": "5bb90c74ee9646ecf3bf2eb3f82e555110fea131c7d004e70f3e1373579529c0",
+            "size": [
+              384,
+              433
+            ]
+          }
+        ],
+        "composition": "Two complete source screenshots in 1/2 order left/right, proportional, no added text; imagegen authored assembly retained and hash checked, not deterministic byte-for-byte source reconstruction"
+      },
+      "artwork_status": "v0.13.21接入指定下载图片/拼图/前线金币袋；基础升级同源、等比防透蓝；259项补充图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_ROYAL_RESERVES",
@@ -5357,7 +5685,23 @@
       "card_text": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
       "upgraded_card_text": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
       "design_rules": "本人回合内四个不同塔系各有实际行动后触发一次，不是只建四塔就触发；自然/牌内额外塔行动都可计入，IV按所属基础塔系。炮塔为群体攻击贡献伤害算其行动，兵营实际自动/升级召集算其行动；独立士兵攻击与英雄/普通召集牌不冒充兵营行动。账户按本人/战斗/回合隔离，不因升级、切换分支或重复获得能力重置。",
-      "runtime_implemented": true
+      "runtime_implemented": true,
+      "artwork_source": {
+        "card_id": "GENERAL_UNITED_FRONT",
+        "name": "联合阵线",
+        "kind": "user_download_image",
+        "file": "GENERAL_UNITED_FRONT.png",
+        "size": [
+          1075,
+          525
+        ],
+        "sha256": "23aedab791fbd3878596c9e2ae9dc9da804c2e0c8d1ed74bc8d689079240b890",
+        "source_file": "联合阵线.png",
+        "sourceSha256": "23aedab791fbd3878596c9e2ae9dc9da804c2e0c8d1ed74bc8d689079240b890",
+        "archived_source": "SourceImages/联合阵线.png",
+        "import_method": "Byte-for-byte original PNG, full image and text preserved"
+      },
+      "artwork_status": "v0.13.21接入指定下载图片/拼图/前线金币袋；基础升级同源、等比防透蓝；259项补充图/423项布局及既有回归通过，临时部署待游戏显示反馈。"
     },
     {
       "id": "GENERAL_ROYAL_ARSENAL",
@@ -8369,17 +8713,21 @@
     "validation": "155项类型白名单、真实基础/升级出牌、小图/闪光/大图/HoverTip及队友图标检查通过；游戏显示待反馈。 v0.13.19用户已确认本批音画没有问题，临时包已核验清理；不扩大为全部联机/读档专项。"
   },
   "supplemental_portrait_rules": {
-    "version": "0.13.20",
-    "cards": 4,
+    "version": "0.13.21",
+    "cards": 12,
     "source_enemy_images": 3,
     "user_images": 3,
-    "total_supplied_cards": 89,
-    "remaining_cards": 10,
-    "remaining_beta": 8,
+    "total_supplied_cards": 97,
+    "remaining_cards": 2,
+    "remaining_beta": 0,
     "remaining_borrowed": 2,
     "manifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
     "sources": "四张补充卡图：王国防空战使用腐化云鹰（五代enemy_small_stalker）、火箭骑兵（一代enemy_rocketeer）、粉尘飞蛾（五代enemy_dust_cryptid）的完整百科演示图横向拼接，重复写出的火箭骑兵按一种处理。五代严格沿EncyclopediaRoomView.show_detail→GD.notifications[template_name].image定位0024/0042，不用列表位置15/42或info.enc_icon38/47猜大图；一代按敌人列表21及原格式定位0021。三张原始裁图与名称/UI/绑定/图集哈希保存在SupplementalPortraits/SourceImages及sources.json；拼图由imagegen组合，保留三幅场景，属于加工成品，不冒称与原图逐字节一致。天意宝石使用桌面天意宝石.jpg，解码为PNG且RGB像素一致；你能走到这里很了不起、我的！分别原样复制桌面同名PNG，保留画面和文字。桌面原件与原作安装文件不修改。",
     "display": "GeneralSupplementalPortraits按4个DesignId路由内嵌PNG并缓存不可变纹理，基础/升级共用；接入GeneralCard.CustomPortrait和既有GeneralTechnologyPortraits唯一FitPortrait/GeneralPortraitBackdrop，等比居中、防透蓝、复用节点恢复，不加新布局钩子、不改Power图标/声音或牌效。import_supplemental_portraits.py --check核对三张原作裁图、桌面原件/PNG像素和成品SHA256；拼图只验证保留成品哈希，不声称可确定性重建。SourceImages仅作开发来源归档，不内嵌进DLL。",
-    "validation": "v0.13.20 Release构建零警告零错误；SupplementalPortraitChecks 219项、PortraitBackdropChecks 423项及全部既有SmokeTests通过。99模型/198描述/99升级预览不变；4张资源签名/尺寸/SHA256、基础/升级CustomPortrait与BaseLib原生Portrait路由、其余95牌隔离及唯一布局钩子通过，底层覆盖89张卡图。import_supplemental_portraits.py --check核对3张原作绑定/裁图、3份桌面原件与PNG解码像素及成品哈希；55原生资源路径/两文件包、卡目录/对白一致性通过。无头测试nativeRenderingTested=false，四张新卡图的实际排版仍待用户复测。"
+    "validation": "v0.13.21 Release零警告零错误；SupplementalPortraitChecks扩展至259项，12张补充图的签名/尺寸/SHA256、基础/升级CustomPortrait→BaseLib原生Portrait路由与其他87牌隔离通过；SourceImages未内嵌DLL。PortraitBackdropChecks 423项覆盖99牌两版本/两节点、97张需底层及复用隐藏；全部既有SmokeTests、99模型/198描述/99升级检查通过。import_supplemental_portraits.py --check验证12成品、8下载原件、前线coins→item_idx6→inaps_Icons_0006绑定与原始裁图、三组成品哈希；四种I级塔来源另经extract_basic_tower_portraits.py --check逐字节核对。55原生资源路径/两文件包和卡目录/对白一致性通过。nativeRenderingTested=false，新增8图及上版4图的实际排版待用户反馈；打击/防御两借图未擅自选材。",
+    "new_cards": 8,
+    "download_input_images": 8,
+    "new_sources": "本轮补齐8张Beta卡图：再来一波！、双英雄模式、为了王国！、联合阵线分别原样复制下载目录再来一波.png、双英雄模式.png、为了王国.png、联合阵线.png；6元3士兵将同名1/2截图左右拼接，别再点羊了将同名1/2截图上下拼接；建设阵地使用一代弓兵/兵营/法师/炮塔四张I级完整百科演示图组成四宫格；启动资金使用二代《前线》商店金币袋彩色图标。金币袋严格按iap_data.shop_data.coins.item_idx=6→ShopItemView的inaps_Icons_%04i和本地INAPP_NAME_0006核对，裁切完整inaps_Icons_0006，不用空白boardDrawings或顶部金币计数图。三组成品由imagegen组合，归档原件与成品哈希，不冒称逐字节重建；4张下载直用PNG保持字节不变。",
+    "new_display": "本轮扩展既有SupplementalPortraits/sources.json至12牌，GeneralSupplementalPortraits按稳定DesignId自动路由，基础/升级共用，继续唯一FitPortrait/防透蓝底层；无新增布局补丁，不改牌效、Power图标或声音。建设阵地复用BasicTowerPortraits已核对的4张I级来源，import_supplemental_portraits.py --check复查下载原件/原作商店绑定与裁图、成品尺寸/哈希；SourceImages仅作开发归档，不内嵌DLL。已导入用户图片若原目录文件被移走，只可退回已入清单且SHA256一致的归档原件。"
   }
 }

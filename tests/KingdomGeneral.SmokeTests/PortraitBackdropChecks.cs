@@ -41,7 +41,7 @@ internal static class PortraitBackdropChecks
             var modelField = AccessTools.Field(typeof(NCard), "_model");
             var fit = AccessTools.Method(typeof(GeneralTechnologyPortraits), "FitPortrait");
             var cards = ModelDb.CardPool<GeneralCardPool>().AllCards.OfType<GeneralCard>().ToArray();
-            Check(cards.Count(GeneralTechnologyPortraits.NeedsBackdrop) == 89, "All 89 supplied-art cards get backing, including 18 hero cards");
+            Check(cards.Count(GeneralTechnologyPortraits.NeedsBackdrop) == 97, "All 97 supplied-art cards get backing, including 18 hero cards");
             foreach (var canonical in cards)
             foreach (var upgraded in new[] { false, true })
             {

@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（补充卡图）",
+  "name": "王国保卫战：将军（补齐占位卡图）",
   "author": "KingdomGeneral Mod Project",
-  "description": "王国防空战使用原作敌人百科拼图，天意宝石、你能走到这里很了不起、我的！使用指定图片；依赖BaseLib。",
-  "version": "0.13.20",
+  "description": "补充下载素材、士兵与绵羊拼图、建设阵地四塔百科拼图和前线金币袋卡图；依赖BaseLib。",
+  "version": "0.13.21",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

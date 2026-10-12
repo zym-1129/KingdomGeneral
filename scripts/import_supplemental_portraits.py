@@ -1,4 +1,4 @@
-"""Import four requested card images and verify exact encyclopedia source bindings.
+"""Import requested supplemental card images and verify exact encyclopedia source bindings.
 
 Read-only original inputs. The collage is an imagegen assembly of the three
 extracted illustrations, retained as an authored PNG; --check verifies its hash,
@@ -60,7 +60,19 @@ def write_or_check(path, raw, check):
     if check:assert path.read_bytes()==raw,str(path)
     else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
 
-def main(common, desktop, check):
+def source_bytes(directory, file):
+    original=directory/file
+    if original.exists():return original.read_bytes()
+    # User files may be moved after import. Reuse only the archived original
+    # whose digest is already recorded in this asset family's manifest.
+    archive=INPUTS/file;raw=archive.read_bytes()
+    entries=json.loads((OUT/'sources.json').read_text(encoding='utf-8'))
+    expected=[e['sourceSha256'] for e in entries if e.get('source_file')==file]
+    expected += [v['sha256'] for e in entries for v in e.get('sources',[]) if v.get('file')=='SourceImages/'+file]
+    assert expected and all(sha(raw)==digest for digest in expected),file
+    return raw
+
+def main(common, desktop, downloads, check):
     cards={c['id']:c['name'] for c in json.loads((ROOT/'docs/design/general-cards.json').read_text(encoding='utf-8'))['cards']}
     enemies=[]
     for game,entity,key,expected in ENEMIES:
@@ -101,7 +113,7 @@ def main(common, desktop, check):
         composition='imagegen assembly: three complete encyclopedia scenes side by side, proportional, no added text; authored output retained, not byte-identical to source crops',
         reference_image_order=[e['entity'] for e in enemies],repeated_enemy='火箭骑兵 appeared twice in request; use three distinct enemies')]
     for card_id,file in DESKTOP:
-        raw=(desktop/file).read_bytes();write_or_check(INPUTS/file,raw,check)
+        raw=source_bytes(desktop,file);write_or_check(INPUTS/file,raw,check)
         image=Image.open(io.BytesIO(raw));size=list(image.size)
         if file.endswith('.png'):png=raw;method='Byte-for-byte original PNG, entire image and text preserved'
         else:
@@ -111,12 +123,82 @@ def main(common, desktop, check):
         target=card_id+'.png';write_or_check(OUT/target,png,check)
         entries.append(dict(card_id=card_id,name=cards[card_id],kind='user_desktop_image',file=target,size=size,sha256=sha(png),
             source_file=file,sourceSha256=sha(raw),archived_source='SourceImages/'+file,import_method=method))
+    entries.extend(remaining_portraits(common, downloads, cards, check))
     manifest=json.dumps(entries,ensure_ascii=False,indent=2)+'\n'
     write_or_check(OUT/'sources.json',manifest.encode('utf-8'),check)
     assert {p.name for p in OUT.glob('*.png')}=={e['file'] for e in entries}
-    print(json.dumps(dict(cards=len(entries),encyclopediaSources=len(enemies),desktopImages=3,sourceCropsExact=True,authoredCollageHashVerified=True,check=check)))
+    print(json.dumps(dict(cards=len(entries),encyclopediaSources=len(enemies),desktopImages=3,downloadImages=8,sourceCropsExact=True,authoredCollageHashVerified=True,check=check)))
+
+
+DOWNLOAD_CARDS=[('GENERAL_ANOTHER_WAVE','再来一波.png'),('GENERAL_HERO_ROTATION','双英雄模式.png'),
+                ('GENERAL_FOR_THE_KINGDOM','为了王国.png'),('GENERAL_UNITED_FRONT','联合阵线.png')]
+DOWNLOAD_COLLAGES=[('GENERAL_REBUILD_LINE',['6元3士兵1.png','6元3士兵2.png'],'left/right'),
+                   ('GENERAL_STOP_CLICKING_SHEEP',['别再点羊了1.png','别再点羊了2.png'],'top/bottom')]
+
+def authored_entry(card_id, cards, kind, sources, composition):
+    raw=(OUT/(card_id+'.png')).read_bytes()
+    image=Image.open(io.BytesIO(raw));image.verify()
+    return dict(card_id=card_id,name=cards[card_id],kind=kind,file=card_id+'.png',
+                size=list(Image.open(io.BytesIO(raw)).size),sha256=sha(raw),sources=sources,
+                composition=composition+'; imagegen authored assembly retained and hash checked, not deterministic byte-for-byte source reconstruction')
+
+def remaining_portraits(common, downloads, cards, check):
+    entries=[]
+    for card_id,file in DOWNLOAD_CARDS:
+        raw=source_bytes(downloads,file);Image.open(io.BytesIO(raw)).verify()
+        write_or_check(INPUTS/file,raw,check);write_or_check(OUT/(card_id+'.png'),raw,check)
+        entries.append(dict(card_id=card_id,name=cards[card_id],kind='user_download_image',file=card_id+'.png',
+            size=list(Image.open(io.BytesIO(raw)).size),sha256=sha(raw),source_file=file,sourceSha256=sha(raw),
+            archived_source='SourceImages/'+file,import_method='Byte-for-byte original PNG, full image and text preserved'))
+    for card_id,files,layout in DOWNLOAD_COLLAGES:
+        sources=[]
+        for file in files:
+            raw=source_bytes(downloads,file);write_or_check(INPUTS/file,raw,check)
+            sources.append(dict(file='SourceImages/'+file,sha256=sha(raw),size=list(Image.open(io.BytesIO(raw)).size)))
+        entries.append(authored_entry(card_id,cards,'user_download_collage',sources,
+            'Two complete source screenshots in 1/2 order '+layout+', proportional, no added text'))
+    basic=ROOT/'src/KingdomGeneral/Assets/BasicTowerPortraits'
+    catalog=json.loads((basic/'sources.json').read_text(encoding='utf-8'));sources=[]
+    for kind in ['ARCHERS','BARRACKS','MAGES','ARTILLERY']:
+        source=next(e for e in catalog if e['asset_id']==kind+'_1')
+        assert sha((basic/source['file']).read_bytes())==source['sha256']
+        sources.append(dict(asset_path='src/KingdomGeneral/Assets/BasicTowerPortraits/'+source['file'],source=source))
+    entries.append(authored_entry('GENERAL_ESTABLISH_LINE',cards,'basic_tower_collage',sources,
+        'Four complete KR1 level-I encyclopedia scenes in a 2x2 grid: archers/barracks top, mages/artillery bottom'))
+    game=2
+    with zipfile.ZipFile(common/GAMES[game]/(GAMES[game]+'.exe')) as z:
+        binding='kr2-desktop/data/iap_data.lua';binding_raw=z.read(binding)
+        # The returned literal iap_data table is read as constants, not executed.
+        found=[v for p in prototypes(binding_raw) for v in p['gc'] if isinstance(v,dict) and 'item_idx' in v and v.get('item_idx')==6]
+        assert len(found)==1 and found[0]['price']==850
+        # Verify the literal table is assigned specifically to shop_data.coins.
+        matches=[]
+        for p in prototypes(binding_raw):
+            for i,(op,a,c,b) in enumerate(p['code']):
+                if op==58 and p['gc'][c]=='coins':
+                    prev=p['code'][i-1];assert prev[0]==51 and prev[1]==a
+                    matches.append(p['gc'][prev[2]+256*prev[3]])
+        assert matches==found
+        ui='all/shop_views.lua';ui_raw=z.read(ui)
+        assert any(all(s in p['gc'] for s in ('shop_data','item_idx','inaps_Icons_%04i')) for p in prototypes(ui_raw))
+        localization='_assets/kr2-desktop/strings/zh-Hans.lua';loc_raw=z.read(localization)
+        assert read_atlas(loc_raw)['INAPP_NAME_0006']=='金币袋'
+        metadata='_assets/kr2-desktop/images/fullhd/gui_shop.lua';meta_raw=z.read(metadata)
+        frame='inaps_Icons_0006';info=read_atlas(meta_raw)[frame]
+        atlas=metadata.rsplit('/',1)[0]+'/'+info['a_name'];atlas_raw=z.read(atlas)
+        source=Image.open(io.BytesIO(atlas_raw)).convert('RGBA');x,y,w,h=[info['f_quad'][i] for i in range(1,5)]
+        assert 0<=x<x+w<=source.width and 0<=y<y+h<=source.height
+        image=source.crop((x,y,x+w,y+h));buffer=io.BytesIO();image.save(buffer,format='PNG');raw=buffer.getvalue()
+        card_id='GENERAL_EMERGENCY_MOBILIZATION';file=card_id+'.png';write_or_check(OUT/file,raw,check)
+        entries.append(dict(card_id=card_id,name=cards[card_id],kind='original_shop_item',game=2,original_name='金币袋',
+            binding=binding,binding_path='shop_data/coins/item_idx',bindingSha256=sha(binding_raw),item_idx=6,
+            ui=ui,uiSha256=sha(ui_raw),localization=localization,localizationSha256=sha(loc_raw),name_key='INAPP_NAME_0006',
+            metadata=metadata,metadataSha256=sha(meta_raw),atlas=atlas,atlasSha256=sha(atlas_raw),frame=frame,
+            region=[x,y,w,h],size=[w,h],file=file,sha256=sha(raw),
+            identity_check='Original shop coins item_idx=6 -> ShopItemView inaps_Icons_%04i; full colored shop icon, not blank board drawing or currency HUD'))
+    return entries
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--steam-common',type=Path,default=Path('D:/steam/steamapps/common'))
-    parser.add_argument('--desktop',type=Path,default=Path('C:/Users/Lenovo/Desktop'));parser.add_argument('--check',action='store_true')
-    args=parser.parse_args();main(args.steam_common,args.desktop,args.check)
+    parser.add_argument('--desktop',type=Path,default=Path('C:/Users/Lenovo/Desktop'));parser.add_argument('--downloads',type=Path,default=Path('C:/Users/Lenovo/Downloads'));parser.add_argument('--check',action='store_true')
+    args=parser.parse_args();main(args.steam_common,args.desktop,args.downloads,args.check)
