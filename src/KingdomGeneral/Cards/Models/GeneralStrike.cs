@@ -11,7 +11,6 @@ public sealed class GeneralStrike : GeneralCard
     public GeneralStrike() : base("GENERAL_STRIKE") { }
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6m, ValueProp.Move)];
-    public override string CustomPortraitPath => "res://images/packed/card_portraits/ironclad/strike_ironclad.png";
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

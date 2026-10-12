@@ -124,16 +124,40 @@ def main(common, desktop, downloads, check):
         entries.append(dict(card_id=card_id,name=cards[card_id],kind='user_desktop_image',file=target,size=size,sha256=sha(png),
             source_file=file,sourceSha256=sha(raw),archived_source='SourceImages/'+file,import_method=method))
     entries.extend(remaining_portraits(common, downloads, cards, check))
+    entries.extend(generated_basic_portraits(common, cards, check))
     manifest=json.dumps(entries,ensure_ascii=False,indent=2)+'\n'
     write_or_check(OUT/'sources.json',manifest.encode('utf-8'),check)
     assert {p.name for p in OUT.glob('*.png')}=={e['file'] for e in entries}
-    print(json.dumps(dict(cards=len(entries),encyclopediaSources=len(enemies),desktopImages=3,downloadImages=8,sourceCropsExact=True,authoredCollageHashVerified=True,check=check)))
+    print(json.dumps(dict(cards=len(entries),encyclopediaSources=len(enemies),desktopImages=3,downloadImages=8,
+        generatedCards=2,sourceCropsExact=True,authoredOutputHashVerified=True,check=check)))
 
 
 DOWNLOAD_CARDS=[('GENERAL_ANOTHER_WAVE','再来一波.png'),('GENERAL_HERO_ROTATION','双英雄模式.png'),
                 ('GENERAL_FOR_THE_KINGDOM','为了王国.png'),('GENERAL_UNITED_FRONT','联合阵线.png')]
 DOWNLOAD_COLLAGES=[('GENERAL_REBUILD_LINE',['6元3士兵1.png','6元3士兵2.png'],'left/right'),
                    ('GENERAL_STOP_CLICKING_SHEEP',['别再点羊了1.png','别再点羊了2.png'],'top/bottom')]
+
+def generated_basic_portraits(common, cards, check):
+    from extract_basic_card_references import extract, extract_style
+    references = extract(common, check)
+    style_references = extract_style(common, check)
+    prompts = json.loads((INPUTS/'generated-basic-prompts.json').read_text(encoding='utf-8-sig'))
+    entries = []
+    for card_id, key in [('GENERAL_STRIKE','strike'),('GENERAL_DEFEND','defend')]:
+        raw = (OUT/(card_id+'.png')).read_bytes()
+        image = Image.open(io.BytesIO(raw)); image.verify()
+        image = Image.open(io.BytesIO(raw)).convert('RGBA')
+        assert image.width > image.height and image.getchannel('A').getextrema() == (255,255)
+        entries.append(dict(card_id=card_id,name=cards[card_id],kind='generated_basic_card',file=card_id+'.png',
+            size=list(image.size),sha256=sha(raw),sources=references,style_references=style_references,generator='built-in imagegen',
+            prompt=prompts.get(key+'_final_prompt',prompts['common']+'\n'+prompts[key]),
+            reference_order=prompts.get(key+'_reference_order',prompts.get('reference_order')),
+            refinement_prompt=prompts.get(key+'_refinement'),
+            pose_reference=prompts.get('pose_reference') if key == 'strike' else None,
+            approved_pair_reference_sha256=sha((OUT/'GENERAL_DEFEND.png').read_bytes()) if key == 'strike' else None,
+            selection_status='User selected final illustration; in-game display awaits verification',
+            composition='New authored Slay the Spire 2 style duel illustration using KR4/KR6 character references; not extracted official artwork, no KR1 reference; opaque landscape, basic/upgraded share image; hash verifies retained output, generation is not deterministic'))
+    return entries
 
 def authored_entry(card_id, cards, kind, sources, composition):
     raw=(OUT/(card_id+'.png')).read_bytes()

@@ -1,0 +1,55 @@
+[
+  {
+    "game": 6,
+    "entity": "enemy_dark_slayer",
+    "original_name": "黑暗屠夫",
+    "binding": "kr6-desktop/data/game_gui_data.lua",
+    "bindingSha256": "9b7eb7f52a17870e95ccb27d28a674e2097094babeb65bafe33b549fcb999ed4",
+    "frame": "enemy_polaroid_0054",
+    "metadata": "_assets/kr6-desktop/images/ipadhd_bc3/gui_notifications_bg.lua",
+    "metadataSha256": "70cae4af84f1174494087ffa28f7dbcbf53a7c159654bec3aa82cd60d2d949e9",
+    "atlas": "_assets/kr6-desktop/images/ipadhd_bc3/gui_notifications_bg_polaroid_enemies-1.dds",
+    "atlasSha256": "4c742aec80f5815331ec58df5454f33eadf8b115beaa8a624666680baa6c6859",
+    "region": [
+      3254,
+      3526,
+      806,
+      874
+    ],
+    "localization": "_assets/kr6-desktop/strings/zh-Hans.lua",
+    "localizationSha256": "fcc7fc1eff67e78d44aeea18f9f35547c40e4c78497ae8f3ffdddde02c375ba0",
+    "file": "SourceImages/KR6_DarkSlayer_reference.png",
+    "size": [
+      806,
+      874
+    ],
+    "sha256": "21ac612edba38b9db82bbfa015b936ec87564940c8f259c88b5d919997fee6d8"
+  },
+  {
+    "game": 4,
+    "entity": "paladin",
+    "original_name": "圣骑士",
+    "binding": "KR4/Settings/encyclopedia_settings.plist",
+    "bindingSha256": "39abd4c3ee3ded579372e244f135f852c799190abf2c1d1b949958656948953d",
+    "frame": "encyclopedia_enemies_0030.png",
+    "metadata": "KR4_PC/Sprites/HD/Encyclopedia/kr4_encyclopedia_enemies_pc.plist",
+    "metadataSha256": "73a8a0d3a23cc21ab8f9215b6ee00aac135e9b09c448d00d10229d45c58fb07b",
+    "atlas": "KR4_PC/Sprites/HD/Encyclopedia/kr4_encyclopedia_enemies_pc.png",
+    "atlasSha256": "b67bb1ace489818cf8814cc31d9a4c27c196ea135cbaf13d3b645874cd8ed0f0",
+    "region": [
+      1006,
+      343,
+      338,
+      331
+    ],
+    "rotated": false,
+    "localization": "KR4_PC/Localization/Localized_zh-cn",
+    "localizationSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953",
+    "file": "SourceImages/KR4_Paladin_reference.png",
+    "size": [
+      338,
+      331
+    ],
+    "sha256": "5e8cdeb9af9293876bb1a41a53a61a648909d8e47f5417c5906986e71ffcd1ef"
+  }
+]

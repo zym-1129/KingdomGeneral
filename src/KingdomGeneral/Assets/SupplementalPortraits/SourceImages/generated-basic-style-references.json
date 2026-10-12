@@ -1,0 +1,44 @@
+[
+  {
+    "game": "Slay the Spire 2",
+    "role": "style reference only",
+    "path": "images/packed/card_portraits/ironclad/strike_ironclad.png",
+    "metadataSha256": "f0218090c57a39880178571a39315ddb84835406bdc3af6a0367f97dd81f26d9",
+    "imported": ".godot/imported/strike_ironclad.png-5d9dc8b2d0b0ffc45abc6988c11ae7e0.ctex",
+    "importedSha256": "59371f7fa31f85cf6eff6afad85fd7d8a1ce80624eaab9363616abe5f5044fa3",
+    "file": "SourceImages/STS2_strike_ironclad_style.png",
+    "size": [
+      1000,
+      760
+    ],
+    "sha256": "e65cdf17f8aec671a0d7e1f5e15cbc5800f7d6497bb9a3ce6973dd4fe7857f6c"
+  },
+  {
+    "game": "Slay the Spire 2",
+    "role": "style reference only",
+    "path": "images/packed/card_portraits/ironclad/defend_ironclad.png",
+    "metadataSha256": "a08dc2e23d79d54ed76adbb9c4be20d84a6130901f2cdd65de37f0199ccf0428",
+    "imported": ".godot/imported/defend_ironclad.png-284eb0f5190335e9ff064ab8f8cda8c1.ctex",
+    "importedSha256": "3dd415403db10f9dbd239ad754f9135d31a757d0c5b7564d3c4a68a8fafc2b26",
+    "file": "SourceImages/STS2_defend_ironclad_style.png",
+    "size": [
+      1000,
+      760
+    ],
+    "sha256": "25ac95b69a94637bbb8484469c5b13b6976ad945b683f2ae0291b38529b79cd3"
+  },
+  {
+    "game": "Slay the Spire 2",
+    "role": "style reference only",
+    "path": "images/packed/card_portraits/ironclad/bludgeon.png",
+    "metadataSha256": "fc63b8d9ab502c38e2532ec53b3aee347dc0d3b2ee10681644a7a82cb75cbfdc",
+    "imported": ".godot/imported/bludgeon.png-46e9e5632a8dbd63cc2066c4317184cd.ctex",
+    "importedSha256": "541da3e41fc5b9049a6d1180037b8a1b6bb2300b896a50e154fd929bd87081eb",
+    "file": "SourceImages/STS2_bludgeon_style.png",
+    "size": [
+      1000,
+      760
+    ],
+    "sha256": "53a4fec2373ca83cdbeef3b92c49718c04e00589ebc2ff1514be0f402574d510"
+  }
+]

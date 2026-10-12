@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-12（Asia/Shanghai）。v0.13.21补齐8张Beta卡图，目录99牌中97张已有指定素材（85既有原作图＋12补充图），Beta占位余0；打击/防御2张仍借用原版卡图，下载目录未找到对应文件，已向用户确认是否保留。其余7种非英雄Power图标未变。最近游戏验收v0.13.19（实现9f87c8b、验收771e788）；v0.13.20旧包已核验清理，4张卡图随新包保留，未补造验收标签。
+更新日期：2026-10-12（Asia/Shanghai）。v0.13.22为打击/防御接入2张原创卡图；全部99牌已有指定图片（85张既有原作图＋12张补充图＋2张原创图），无Beta/借图。用户已明确选定打击与防御两张定稿；打击黑左白右、单手劈中盾牌；游戏内显示待复测。最近游戏验收仍为v0.13.19；v0.13.20/21未单独验收，不补造标签。其余7种非英雄Power图标未变。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -38,6 +38,10 @@
 
 ### 英雄、伤害归属与音画
 
+- 生成卡图时先查看原作人物及尖塔二卡图，区分人物参考与风格参考，不靠文字猜造型或强加持械方式。用户指定定稿后按清单SHA256锁定；基础/升级共用，不继续替换用户已确认的图。完整提示词与生成/提取来源分别归档。
+
+- 打击/防御新增2张imagegen原创卡图：人物以四代圣骑士及六代enemy_dark_slayer（本机译名黑暗屠夫）为参考，不用一代造型，也不将六代蓝金守卫骑士当圣骑士。风格直接参考现装尖塔二打击、防御、重锤的卡图，采用简洁色块、硬边明暗和动作轮廓；打击表现左侧黑暗屠杀者单手劈中右侧圣骑士盾牌，两人大小相近，防御表现银白圣骑士举盾接刀。用户已认可防御并附图确认打击定稿，逐像素核对打击与用户附图一致，保留两张定稿；基础/升级共用，不改变牌效。SupplementalPortraits现为14张（此前12张＋本轮2张原创图）；99张目录牌均有指定插画，Beta和打击/防御借图均为0。GeneralStrike/GeneralDefend移除铁甲战士CustomPortraitPath覆盖，复用GeneralCard→GeneralSupplementalPortraits及唯一FitPortrait/不透明底层。extract_basic_card_references.py --check只读核对四/六代人物图集和三张尖塔二PCK卡图；参考输入、完整提示词、成品尺寸/SHA256记入来源清单。SourceImages仅开发归档，不内嵌DLL；原创图只验证保留成品，不冒称原作提取图或可确定性重建。
+
 - 本轮补齐8张Beta卡图：再来一波！、双英雄模式、为了王国！、联合阵线分别原样复制下载目录再来一波.png、双英雄模式.png、为了王国.png、联合阵线.png；6元3士兵将同名1/2截图左右拼接，别再点羊了将同名1/2截图上下拼接；建设阵地使用一代弓兵/兵营/法师/炮塔四张I级完整百科演示图组成四宫格；启动资金使用二代《前线》商店金币袋彩色图标。金币袋严格按iap_data.shop_data.coins.item_idx=6→ShopItemView的inaps_Icons_%04i和本地INAPP_NAME_0006核对，裁切完整inaps_Icons_0006，不用空白boardDrawings或顶部金币计数图。三组成品由imagegen组合，归档原件与成品哈希，不冒称逐字节重建；4张下载直用PNG保持字节不变。本轮扩展既有SupplementalPortraits/sources.json至12牌，GeneralSupplementalPortraits按稳定DesignId自动路由，基础/升级共用，继续唯一FitPortrait/防透蓝底层；无新增布局补丁，不改牌效、Power图标或声音。建设阵地复用BasicTowerPortraits已核对的4张I级来源，import_supplemental_portraits.py --check复查下载原件/原作商店绑定与裁图、成品尺寸/哈希；SourceImages仅作开发归档，不内嵌DLL。259项补充图、423项布局及既有回归通过，新图显示待反馈。已导入用户图片若原目录文件被移走，只可退回已入清单且SHA256一致的归档原件。
 
 - 四张补充卡图：王国防空战使用腐化云鹰（五代enemy_small_stalker）、火箭骑兵（一代enemy_rocketeer）、粉尘飞蛾（五代enemy_dust_cryptid）的完整百科演示图横向拼接，重复写出的火箭骑兵按一种处理。五代严格沿EncyclopediaRoomView.show_detail→GD.notifications[template_name].image定位0024/0042，不用列表位置15/42或info.enc_icon38/47猜大图；一代按敌人列表21及原格式定位0021。三张原始裁图与名称/UI/绑定/图集哈希保存在SupplementalPortraits/SourceImages及sources.json；拼图由imagegen组合，保留三幅场景，属于加工成品，不冒称与原图逐字节一致。天意宝石使用桌面天意宝石.jpg，解码为PNG且RGB像素一致；你能走到这里很了不起、我的！分别原样复制桌面同名PNG，保留画面和文字。桌面原件与原作安装文件不修改。GeneralSupplementalPortraits按4个DesignId路由内嵌PNG并缓存不可变纹理，基础/升级共用；接入GeneralCard.CustomPortrait和既有GeneralTechnologyPortraits唯一FitPortrait/GeneralPortraitBackdrop，等比居中、防透蓝、复用节点恢复，不加新布局钩子、不改Power图标/声音或牌效。import_supplemental_portraits.py --check核对三张原作裁图、桌面原件/PNG像素和成品SHA256；拼图只验证保留成品哈希，不声称可确定性重建。SourceImages仅作开发来源归档，不内嵌进DLL。219项新卡图/423项布局及既有回归通过；原生显示待v0.13.20反馈。
@@ -53,7 +57,7 @@
 - 18张英雄牌与18种英雄Power共用17张原作头像，基础/升级同源，先古杰拉尔德复用Gerald；阿斯拉03、电云14、尼鲁第二图集03。小图/闪光及悬停大图均沿用已实现路由。
 - 英雄语音17组、67个Ogg/69轮换位置。实际获得Power由AfterApplied播放Select；同名驻场英雄牌仅IsFirstInSeries播放下一句，顺序循环。进度弱附着于原生PlayerCombatState，仅展示用途，不保存玩法资源/随机流；按玩家和具名英雄隔离，本场切换/回合不重置、新战斗重置，普通/先古杰拉尔德共用文件但分别计数。四代三名用taunt首句代Select，天十原随机5位置按原表顺序循环且保留重复。BaseLib SFX、原用途音量、非循环；来源/顺序/哈希在HeroSelectionAudio/sources.json。声音记录必须用独立AssetFile定位内嵌资源，不得复用继承的ModSound.File（含播放ID前缀）；新增测试覆盖真实构造/资源读取到解码入口，v0.13.6已获用户实际语音反馈通过，不代表逐句/全部联机专项覆盖。
 
-- 97张已补卡图的牌在NCard.%Portrait/%AncientPortrait下使用GeneralPortraitBackdrop不透明ColorRect（#2B2520FF，FullRect、ShowBehindParent、忽略鼠标），遮住透明像素和等比留白后方的原生青蓝可用提示层；保留插画比例、外沿提示光、原始PNG和英雄Power头像透明。沿用GeneralTechnologyPortraits唯一UpdatePortrait钩子，覆盖18英雄＋19科技＋18塔技能＋14英雄技能/法术＋12塔百科＋4基础塔建造牌及其等级选择图；复用时只创建一次，非适用卡牌隐藏，随原生插画显隐和CanvasGroup遮罩。不得全局关闭可用提示或给原始PNG永久填底。v0.13.13的399项真实钩子路由/复用检查和独立原生局部渲染探针通过，用户已确认透蓝修复无问题；v0.13.14扩展至423项并通过，新增卡图游戏显示已获本轮用户反馈通过；不扩大为全部先古/模糊遮罩或逐图专项通过。
+- 99张已补卡图的牌在NCard.%Portrait/%AncientPortrait下使用GeneralPortraitBackdrop不透明ColorRect（#2B2520FF，FullRect、ShowBehindParent、忽略鼠标），遮住透明像素和等比留白后方的原生青蓝可用提示层；保留插画比例、外沿提示光、原始PNG和英雄Power头像透明。沿用GeneralTechnologyPortraits唯一UpdatePortrait钩子，覆盖18英雄＋19科技＋18塔技能＋14英雄技能/法术＋12塔百科＋4基础塔建造牌及其等级选择图；复用时只创建一次，非适用卡牌隐藏，随原生插画显隐和CanvasGroup遮罩。不得全局关闭可用提示或给原始PNG永久填底。v0.13.13的399项真实钩子路由/复用检查和独立原生局部渲染探针通过，用户已确认透蓝修复无问题；v0.13.14扩展至423项并通过，新增卡图游戏显示已获本轮用户反馈通过；不扩大为全部先古/模糊遮罩或逐图专项通过。
 
 - 19张科技相关卡图使用原作科技图标，清单Assets/TechnologyPortraits/sources.json，脚本extract_technology_portraits.py --check复现。一/二/三/六代绑定核对，四代军粮7/商人行会11/建筑大师13为原图与效果人工匹配；不可冒称UI绑定。震骇效应对应二代Shock and Awe（本地“震慑”），卡名保留。GeneralTechnologyPortraits按DesignId路由、等比居中并恢复复用节点布局；对应11种Power现复用科技图标，19张科技牌不加音效。
 
@@ -110,7 +114,7 @@
 - 初始艾纳妮之泪开战选1塔系建I，腐化版由欧洛巴斯之触替换后选2不同塔系各建I；不进入普通遗物袋。其余4件普通/罕见/稀有/商店各一。仅远古战锤显示计数，每累计3张攻击牌全体6＋1虚弱，跨回合累计、每战清零。烈阳宝石每本人回合首次实际建造/升级获1能量，开战预建奖励等能量重置后发放。
 - GeneralRelicPool.GetUnlockedRelics保留全部6件供解锁/图鉴，普通袋Starter过滤另走原版。圣剑WasUsed整局持久保存；背负宿命之人本战仅一次、不可叠加，圣剑/宿命同击只触发一项。
 - 药水普通神奇药酒召集1步兵，罕见冰冻药水全体2虚弱＋8格挡，稀有腐化药剂建造/升级四塔各1级后本人失去2生命；不授予IV分支、不额外行动，自损不经士兵、不保底1生命。均CombatOnly。
-- 遗物小图/轮廓/大图统一missing_power.png，药水统一missing_potion.png；不再借用原版具体物品图。角色、士兵及打击/防御当前的借图是已有待替换资源，不扩大到新增物品。
+- 遗物小图/轮廓/大图统一missing_power.png，药水统一missing_potion.png；不再借用原版具体物品图。角色和士兵当前的借图是已有待替换资源，不扩大到新增物品。
 - 两事件已实现：安布拉封印仅单人将军第二幕以后，魔眼决战仅第一幕未知房间，每局各至多一次。魔眼胜利100金币＋2正常袋遗物＋原版Boss稀有牌三选一；不另发普通战斗奖励或地图Boss结算。显式控制台可绕过自然候选限制。
 - 魔眼基础意图16、8×2，召唤施加2虚弱，仆从6/触手9；原生意图会受力量/虚弱等修正。排查旧数值须核对实际加载DLL与原生意图，测试要设置LocalContext.NetId才能覆盖本地玩家预览修正；无虚弱显示旧数值尚未复现，不只凭源码或虚弱推断关闭问题。旧包Entry启动日志硬编码0.13.13；v0.13.16改为读取内嵌同源清单version，避免再误报旧版本。
 - 两张先古牌稳定ID保留，杰拉尔德经古老牙齿转化；背负宿命之人经达弗尘封魔典指定获得升级牌。不得让其自然混入常规奖励。
@@ -128,16 +132,18 @@
 
 ## 部署与下一步
 
+- v0.13.22打击/防御定稿测试包已临时部署，仅DLL/清单，receipt=installed-awaiting-user-test。basic-card-art-baseline.py before/after确认6本体/8其他Mod SHA256与完整集合一致，原before为.work/deployment/game-basic-card-art-before.json。测试结束且退出游戏后先python .work/basic-card-art-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove及cleanup对照原before；未创建v0.13.22验收标签。
+
 - v0.13.19已获用户“这些都没有问题”反馈，覆盖本批英雄技能释放音效与科技/英雄技能Buff图标，以及随包保留的法术/塔技能音画。确认游戏退出后已按hero-skill-media原before核验归属、Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256和完整集合一致。保存v0.13.19验收，不补造v0.13.17/18标签，不扩大为逐句语音、联机或读档全部通过。
 
 - v0.13.20四张补充卡图旧包尚未单独验收；确认无游戏进程，supplemental-portraits-baseline.py after核验归属后按receipt Remove及cleanup，临时目录已删除，6本体/8其他Mod SHA256和完整集合与原before一致。四张卡图随v0.13.21保留，不创建v0.13.20标签。
 
-- v0.13.21补齐占位卡图测试包已临时部署，仅DLL/清单，receipt=installed-awaiting-user-test。remaining-card-art-baseline.py before/after确认6本体/8其他Mod SHA256与完整集合一致，原before为.work/deployment/game-remaining-card-art-before.json。测试结束且退出游戏后先python .work/remaining-card-art-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照原before；待游戏显示反馈，不创建v0.13.21验收标签。
+- v0.13.21临时包已在确认无游戏进程后核验receipt，执行remaining-card-art-baseline.py after→Remove→cleanup，所属两文件和空目录已删除，6本体/8其他Mod的SHA256与完整集合对照原before一致；此前12张补图保留。未创建v0.13.21验收标签。
 
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
 - v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 - v0.13.14基础塔百科卡图已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-art-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交f4ed013，保存v0.13.14验收；此前未单项验收的音效、读档与联机专项不扩大认定。
 - v0.13.15基础塔建造音效已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-audio-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交fcc2908，保存v0.13.15验收；本次反馈不扩大为全部语音、读档或联机专项通过。
 - v0.13.16塔Buff图标已获用户“没有问题”反馈，实现提交d1379a9。确认游戏退出后，tower-power-icons-baseline.py after核验两文件归属/哈希，执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、mods/KingdomGeneral不存在。game-tower-power-icons-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致，仅删除本轮DLL/清单和空目录。源码/artifacts保留，保存v0.13.16验收，不补造旧标签或扩大本次反馈范围。
-- 当前97张已补卡图，余打击/防御2张借图，无Beta卡图占位。v0.13.21待新图显示反馈，v0.13.20旧包已清理，v0.13.19为最近验收；角色、士兵/敌人、遗物/药水/事件图及7种其余非英雄Power图标仍待补。
+- 当前99张已补卡图，无Beta或借图。本轮273项卡图及423项布局检查和既有回归通过；打击/防御定稿已部署待游戏显示复测；角色、士兵/敌人、物品/事件图及其余7种非英雄Power图标仍待补。
 - 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.13反馈覆盖本次卡图透蓝修复，不扩大为上述专项全部通过。

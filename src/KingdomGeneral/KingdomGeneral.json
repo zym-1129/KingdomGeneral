@@ -3,7 +3,7 @@
   "name": "王国保卫战：将军（补齐占位卡图）",
   "author": "KingdomGeneral Mod Project",
   "description": "补充下载素材、士兵与绵羊拼图、建设阵地四塔百科拼图和前线金币袋卡图；依赖BaseLib。",
-  "version": "0.13.21",
+  "version": "0.13.22",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

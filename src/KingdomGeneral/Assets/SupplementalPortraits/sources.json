@@ -492,5 +492,252 @@
     "file": "GENERAL_EMERGENCY_MOBILIZATION.png",
     "sha256": "082dfb48fbd1d569f18e056bdc1d6c1d2942e2289f63743a3b2212b829a1cbd9",
     "identity_check": "Original shop coins item_idx=6 -> ShopItemView inaps_Icons_%04i; full colored shop icon, not blank board drawing or currency HUD"
+  },
+  {
+    "card_id": "GENERAL_STRIKE",
+    "name": "打击",
+    "kind": "generated_basic_card",
+    "file": "GENERAL_STRIKE.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "503cec55d38175c15c081e1407ac0e746954502288e840dd0f25d80ee8189cf1",
+    "sources": [
+      {
+        "game": 6,
+        "entity": "enemy_dark_slayer",
+        "original_name": "黑暗屠夫",
+        "binding": "kr6-desktop/data/game_gui_data.lua",
+        "bindingSha256": "9b7eb7f52a17870e95ccb27d28a674e2097094babeb65bafe33b549fcb999ed4",
+        "frame": "enemy_polaroid_0054",
+        "metadata": "_assets/kr6-desktop/images/ipadhd_bc3/gui_notifications_bg.lua",
+        "metadataSha256": "70cae4af84f1174494087ffa28f7dbcbf53a7c159654bec3aa82cd60d2d949e9",
+        "atlas": "_assets/kr6-desktop/images/ipadhd_bc3/gui_notifications_bg_polaroid_enemies-1.dds",
+        "atlasSha256": "4c742aec80f5815331ec58df5454f33eadf8b115beaa8a624666680baa6c6859",
+        "region": [
+          3254,
+          3526,
+          806,
+          874
+        ],
+        "localization": "_assets/kr6-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "fcc7fc1eff67e78d44aeea18f9f35547c40e4c78497ae8f3ffdddde02c375ba0",
+        "file": "SourceImages/KR6_DarkSlayer_reference.png",
+        "size": [
+          806,
+          874
+        ],
+        "sha256": "21ac612edba38b9db82bbfa015b936ec87564940c8f259c88b5d919997fee6d8"
+      },
+      {
+        "game": 4,
+        "entity": "paladin",
+        "original_name": "圣骑士",
+        "binding": "KR4/Settings/encyclopedia_settings.plist",
+        "bindingSha256": "39abd4c3ee3ded579372e244f135f852c799190abf2c1d1b949958656948953d",
+        "frame": "encyclopedia_enemies_0030.png",
+        "metadata": "KR4_PC/Sprites/HD/Encyclopedia/kr4_encyclopedia_enemies_pc.plist",
+        "metadataSha256": "73a8a0d3a23cc21ab8f9215b6ee00aac135e9b09c448d00d10229d45c58fb07b",
+        "atlas": "KR4_PC/Sprites/HD/Encyclopedia/kr4_encyclopedia_enemies_pc.png",
+        "atlasSha256": "b67bb1ace489818cf8814cc31d9a4c27c196ea135cbaf13d3b645874cd8ed0f0",
+        "region": [
+          1006,
+          343,
+          338,
+          331
+        ],
+        "rotated": false,
+        "localization": "KR4_PC/Localization/Localized_zh-cn",
+        "localizationSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953",
+        "file": "SourceImages/KR4_Paladin_reference.png",
+        "size": [
+          338,
+          331
+        ],
+        "sha256": "5e8cdeb9af9293876bb1a41a53a61a648909d8e47f5417c5906986e71ffcd1ef"
+      }
+    ],
+    "style_references": [
+      {
+        "game": "Slay the Spire 2",
+        "role": "style reference only",
+        "path": "images/packed/card_portraits/ironclad/strike_ironclad.png",
+        "metadataSha256": "f0218090c57a39880178571a39315ddb84835406bdc3af6a0367f97dd81f26d9",
+        "imported": ".godot/imported/strike_ironclad.png-5d9dc8b2d0b0ffc45abc6988c11ae7e0.ctex",
+        "importedSha256": "59371f7fa31f85cf6eff6afad85fd7d8a1ce80624eaab9363616abe5f5044fa3",
+        "file": "SourceImages/STS2_strike_ironclad_style.png",
+        "size": [
+          1000,
+          760
+        ],
+        "sha256": "e65cdf17f8aec671a0d7e1f5e15cbc5800f7d6497bb9a3ce6973dd4fe7857f6c"
+      },
+      {
+        "game": "Slay the Spire 2",
+        "role": "style reference only",
+        "path": "images/packed/card_portraits/ironclad/defend_ironclad.png",
+        "metadataSha256": "a08dc2e23d79d54ed76adbb9c4be20d84a6130901f2cdd65de37f0199ccf0428",
+        "imported": ".godot/imported/defend_ironclad.png-284eb0f5190335e9ff064ab8f8cda8c1.ctex",
+        "importedSha256": "3dd415403db10f9dbd239ad754f9135d31a757d0c5b7564d3c4a68a8fafc2b26",
+        "file": "SourceImages/STS2_defend_ironclad_style.png",
+        "size": [
+          1000,
+          760
+        ],
+        "sha256": "25ac95b69a94637bbb8484469c5b13b6976ad945b683f2ae0291b38529b79cd3"
+      },
+      {
+        "game": "Slay the Spire 2",
+        "role": "style reference only",
+        "path": "images/packed/card_portraits/ironclad/bludgeon.png",
+        "metadataSha256": "fc63b8d9ab502c38e2532ec53b3aee347dc0d3b2ee10681644a7a82cb75cbfdc",
+        "imported": ".godot/imported/bludgeon.png-46e9e5632a8dbd63cc2066c4317184cd.ctex",
+        "importedSha256": "541da3e41fc5b9049a6d1180037b8a1b6bb2300b896a50e154fd929bd87081eb",
+        "file": "SourceImages/STS2_bludgeon_style.png",
+        "size": [
+          1000,
+          760
+        ],
+        "sha256": "53a4fec2373ca83cdbeef3b92c49718c04e00589ebc2ff1514be0f402574d510"
+      }
+    ],
+    "generator": "built-in imagegen",
+    "prompt": "Generate a BRAND NEW Slay the Spire 2 STRIKE card illustration from these references, not an edit of a previous generated strike. Reference 1: Kingdom Rush 6 original Dark Slayer. Use the LOWER duel in that reference as the ACTION guide: black horned armored warrior at LEFT uses his sword to slash the shielded knight at RIGHT. Copy that original action's natural ONE-HANDED weapon grip and readable forward cutting motion, NOT its small overhead game camera or gold soldier identity. Reference 2: the approved DEFEND card. Use its EXACT SILVER-WHITE PALADIN identity (silver closed visor, blue crest, blue cape, silver shield) instead of the blue/gold guard in reference 1. Reference 2 also controls matching armor design, close-up scale, composition density, flat graphic style. References 3 and 4: actual STS2 card art, style-only: crisp large color shapes, hard cel shading, simple graphic motion shapes and sparse background. Compose a close three-quarter side-view duel: BLACK DARK SLAYER occupies LEFT half, faces RIGHT. SILVER PALADIN occupies RIGHT half, faces LEFT. Both heads and upper bodies similar size, both close and prominent. Black knight brings his heavy single-edged sword DOWN AND FORWARD against TOP-LEFT RIM of paladin's raised shield, cutting edge touches metal at one clearly visible shared point, ONE small sharp impact star. One hand grasps ONE handle normally, wrist/forearm anatomically aligned, other arm natural. Full continuous sword silhouette: blade attached to guard attached to grip attached to pommel, all weapon sections aligned; no breaks, no floating pieces, no sword passing through hand or shield. Shield belongs clearly to paladin's left arm; no intersecting faces, no misplaced limbs. Keep distance between torsos so arm/sword/shield construction remains readable. Simple deep red abstract background and orange curved slash trail, no environmental scenery. Same clean flat cel-shaded style as approved defend and original STS2 references; no painterly texture, no realism/3D. No UI/text/frame/watermark. Opaque landscape 4:3. Prioritize clear natural original attack anatomy and clean blade-on-shield contact over spectacle.",
+    "reference_order": [
+      "KR6_DarkSlayer_reference.png",
+      "GENERAL_DEFEND.png (approved generated card, style/character reference)",
+      "STS2_strike_ironclad_style.png",
+      "STS2_bludgeon_style.png"
+    ],
+    "refinement_prompt": null,
+    "pose_reference": null,
+    "approved_pair_reference_sha256": "5c278f369568a6adde58fafd719d4337169ccedf6b76ab9076f08f859e8d7e62",
+    "selection_status": "User selected final illustration; in-game display awaits verification",
+    "composition": "New authored Slay the Spire 2 style duel illustration using KR4/KR6 character references; not extracted official artwork, no KR1 reference; opaque landscape, basic/upgraded share image; hash verifies retained output, generation is not deterministic"
+  },
+  {
+    "card_id": "GENERAL_DEFEND",
+    "name": "防御",
+    "kind": "generated_basic_card",
+    "file": "GENERAL_DEFEND.png",
+    "size": [
+      1438,
+      1093
+    ],
+    "sha256": "5c278f369568a6adde58fafd719d4337169ccedf6b76ab9076f08f859e8d7e62",
+    "sources": [
+      {
+        "game": 6,
+        "entity": "enemy_dark_slayer",
+        "original_name": "黑暗屠夫",
+        "binding": "kr6-desktop/data/game_gui_data.lua",
+        "bindingSha256": "9b7eb7f52a17870e95ccb27d28a674e2097094babeb65bafe33b549fcb999ed4",
+        "frame": "enemy_polaroid_0054",
+        "metadata": "_assets/kr6-desktop/images/ipadhd_bc3/gui_notifications_bg.lua",
+        "metadataSha256": "70cae4af84f1174494087ffa28f7dbcbf53a7c159654bec3aa82cd60d2d949e9",
+        "atlas": "_assets/kr6-desktop/images/ipadhd_bc3/gui_notifications_bg_polaroid_enemies-1.dds",
+        "atlasSha256": "4c742aec80f5815331ec58df5454f33eadf8b115beaa8a624666680baa6c6859",
+        "region": [
+          3254,
+          3526,
+          806,
+          874
+        ],
+        "localization": "_assets/kr6-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "fcc7fc1eff67e78d44aeea18f9f35547c40e4c78497ae8f3ffdddde02c375ba0",
+        "file": "SourceImages/KR6_DarkSlayer_reference.png",
+        "size": [
+          806,
+          874
+        ],
+        "sha256": "21ac612edba38b9db82bbfa015b936ec87564940c8f259c88b5d919997fee6d8"
+      },
+      {
+        "game": 4,
+        "entity": "paladin",
+        "original_name": "圣骑士",
+        "binding": "KR4/Settings/encyclopedia_settings.plist",
+        "bindingSha256": "39abd4c3ee3ded579372e244f135f852c799190abf2c1d1b949958656948953d",
+        "frame": "encyclopedia_enemies_0030.png",
+        "metadata": "KR4_PC/Sprites/HD/Encyclopedia/kr4_encyclopedia_enemies_pc.plist",
+        "metadataSha256": "73a8a0d3a23cc21ab8f9215b6ee00aac135e9b09c448d00d10229d45c58fb07b",
+        "atlas": "KR4_PC/Sprites/HD/Encyclopedia/kr4_encyclopedia_enemies_pc.png",
+        "atlasSha256": "b67bb1ace489818cf8814cc31d9a4c27c196ea135cbaf13d3b645874cd8ed0f0",
+        "region": [
+          1006,
+          343,
+          338,
+          331
+        ],
+        "rotated": false,
+        "localization": "KR4_PC/Localization/Localized_zh-cn",
+        "localizationSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953",
+        "file": "SourceImages/KR4_Paladin_reference.png",
+        "size": [
+          338,
+          331
+        ],
+        "sha256": "5e8cdeb9af9293876bb1a41a53a61a648909d8e47f5417c5906986e71ffcd1ef"
+      }
+    ],
+    "style_references": [
+      {
+        "game": "Slay the Spire 2",
+        "role": "style reference only",
+        "path": "images/packed/card_portraits/ironclad/strike_ironclad.png",
+        "metadataSha256": "f0218090c57a39880178571a39315ddb84835406bdc3af6a0367f97dd81f26d9",
+        "imported": ".godot/imported/strike_ironclad.png-5d9dc8b2d0b0ffc45abc6988c11ae7e0.ctex",
+        "importedSha256": "59371f7fa31f85cf6eff6afad85fd7d8a1ce80624eaab9363616abe5f5044fa3",
+        "file": "SourceImages/STS2_strike_ironclad_style.png",
+        "size": [
+          1000,
+          760
+        ],
+        "sha256": "e65cdf17f8aec671a0d7e1f5e15cbc5800f7d6497bb9a3ce6973dd4fe7857f6c"
+      },
+      {
+        "game": "Slay the Spire 2",
+        "role": "style reference only",
+        "path": "images/packed/card_portraits/ironclad/defend_ironclad.png",
+        "metadataSha256": "a08dc2e23d79d54ed76adbb9c4be20d84a6130901f2cdd65de37f0199ccf0428",
+        "imported": ".godot/imported/defend_ironclad.png-284eb0f5190335e9ff064ab8f8cda8c1.ctex",
+        "importedSha256": "3dd415403db10f9dbd239ad754f9135d31a757d0c5b7564d3c4a68a8fafc2b26",
+        "file": "SourceImages/STS2_defend_ironclad_style.png",
+        "size": [
+          1000,
+          760
+        ],
+        "sha256": "25ac95b69a94637bbb8484469c5b13b6976ad945b683f2ae0291b38529b79cd3"
+      },
+      {
+        "game": "Slay the Spire 2",
+        "role": "style reference only",
+        "path": "images/packed/card_portraits/ironclad/bludgeon.png",
+        "metadataSha256": "fc63b8d9ab502c38e2532ec53b3aee347dc0d3b2ee10681644a7a82cb75cbfdc",
+        "imported": ".godot/imported/bludgeon.png-46e9e5632a8dbd63cc2066c4317184cd.ctex",
+        "importedSha256": "541da3e41fc5b9049a6d1180037b8a1b6bb2300b896a50e154fd929bd87081eb",
+        "file": "SourceImages/STS2_bludgeon_style.png",
+        "size": [
+          1000,
+          760
+        ],
+        "sha256": "53a4fec2373ca83cdbeef3b92c49718c04e00589ebc2ff1514be0f402574d510"
+      }
+    ],
+    "generator": "built-in imagegen",
+    "prompt": "Create one finished landscape 1000x760-style CARD ILLUSTRATION. REFERENCE IMAGES 1,2,3 are actual SLAY THE SPIRE 2 card portraits and control the DRAWING STYLE: clean flat graphic 2D illustration, few large solid color shapes, crisp simplified edges, angular hard CEL SHADING with 2-3 tones per material, limited saturated palette, thin colored outer rim, bold oversized forms, simple abstract background and graphic motion/impact shapes. Match THESE REFERENCES CLOSELY. Absolutely NO textured painterly brushwork, NO cinematic concept art, NO realistic metal, NO intricate detail, NO dust/debris scenery, NO 3D, NO gradient-heavy glossy rendering. REFERENCE 4 is the ONLY PALADIN character design: Kingdom Rush 4 SILVER/WHITE paladin armor, flowing BLUE cape, SILVER closed helmet with small BLUE crest/plume, horizontal dark visor, white broad shoulder armor; NOT the KR6 guard knight. NO gold cross helmet, NO gold faceplate, NO gold-rimmed blue shield. Give him a plain SILVER shield with a small BLUE motif. REFERENCE 5 is ONLY the DARK SLAYER: dark black heavy armor, small curled horns, red eyes, spiked shoulders, broad curved single edged chopping sword with orange hilt. Ignore all blue/gold soldiers in reference 5. Preserve both Kingdom Rush character identities while simplifying them into the EXACT flat cel-shaded visual language of references 1-3. Only one of each character. No text, no card frame, no UI, no watermark, full opaque canvas. Characters fill the image, readable silhouette at tiny size, simple two-color abstract backdrop.\nDEFEND COMPOSITION: White/silver PALADIN large on LEFT/CENTER foreground, flowing blue cape and small blue helmet crest, bends knees and lifts SILVER SHIELD to stop the Dark Slayer's chopping sword. Clear shield/blade contact with ONE graphic pale-white star-shaped impact and 3 simple rays, like the STS2 reference art. Dark Slayer at right, black horned helmet red eyes. Simple deep blue backdrop, no detailed environment.",
+    "reference_order": [
+      "STS2_strike_ironclad_style.png",
+      "STS2_defend_ironclad_style.png",
+      "STS2_bludgeon_style.png",
+      "KR4_Paladin_reference.png",
+      "KR6_DarkSlayer_reference.png"
+    ],
+    "refinement_prompt": null,
+    "pose_reference": null,
+    "approved_pair_reference_sha256": null,
+    "selection_status": "User selected final illustration; in-game display awaits verification",
+    "composition": "New authored Slay the Spire 2 style duel illustration using KR4/KR6 character references; not extracted official artwork, no KR1 reference; opaque landscape, basic/upgraded share image; hash verifies retained output, generation is not deterministic"
   }
 ]

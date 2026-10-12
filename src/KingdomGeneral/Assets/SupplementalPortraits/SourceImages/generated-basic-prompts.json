@@ -1,0 +1,28 @@
+{
+  "common": "Create one finished landscape 1000x760-style CARD ILLUSTRATION. REFERENCE IMAGES 1,2,3 are actual SLAY THE SPIRE 2 card portraits and control the DRAWING STYLE: clean flat graphic 2D illustration, few large solid color shapes, crisp simplified edges, angular hard CEL SHADING with 2-3 tones per material, limited saturated palette, thin colored outer rim, bold oversized forms, simple abstract background and graphic motion/impact shapes. Match THESE REFERENCES CLOSELY. Absolutely NO textured painterly brushwork, NO cinematic concept art, NO realistic metal, NO intricate detail, NO dust/debris scenery, NO 3D, NO gradient-heavy glossy rendering. REFERENCE 4 is the ONLY PALADIN character design: Kingdom Rush 4 SILVER/WHITE paladin armor, flowing BLUE cape, SILVER closed helmet with small BLUE crest/plume, horizontal dark visor, white broad shoulder armor; NOT the KR6 guard knight. NO gold cross helmet, NO gold faceplate, NO gold-rimmed blue shield. Give him a plain SILVER shield with a small BLUE motif. REFERENCE 5 is ONLY the DARK SLAYER: dark black heavy armor, small curled horns, red eyes, spiked shoulders, broad curved single edged chopping sword with orange hilt. Ignore all blue/gold soldiers in reference 5. Preserve both Kingdom Rush character identities while simplifying them into the EXACT flat cel-shaded visual language of references 1-3. Only one of each character. No text, no card frame, no UI, no watermark, full opaque canvas. Characters fill the image, readable silhouette at tiny size, simple two-color abstract backdrop.",
+  "strike": "STRIKE COMPOSITION: Dark Slayer large on LEFT/CENTER, raises curved blade HIGH OVERHEAD with both hands, about to chop diagonally down toward the white/silver paladin on RIGHT. Weapon held above head clearly visible, threatening motion with one broad flat red/orange slash swoosh. Paladin smaller, white helmet with blue crest, blue cape, braced silver shield. Simple dark red backdrop, no detailed environment.",
+  "defend": "DEFEND COMPOSITION: White/silver PALADIN large on LEFT/CENTER foreground, flowing blue cape and small blue helmet crest, bends knees and lifts SILVER SHIELD to stop the Dark Slayer's chopping sword. Clear shield/blade contact with ONE graphic pale-white star-shaped impact and 3 simple rays, like the STS2 reference art. Dark Slayer at right, black horned helmet red eyes. Simple deep blue backdrop, no detailed environment.",
+  "strike_final_prompt": "Generate a BRAND NEW Slay the Spire 2 STRIKE card illustration from these references, not an edit of a previous generated strike. Reference 1: Kingdom Rush 6 original Dark Slayer. Use the LOWER duel in that reference as the ACTION guide: black horned armored warrior at LEFT uses his sword to slash the shielded knight at RIGHT. Copy that original action's natural ONE-HANDED weapon grip and readable forward cutting motion, NOT its small overhead game camera or gold soldier identity. Reference 2: the approved DEFEND card. Use its EXACT SILVER-WHITE PALADIN identity (silver closed visor, blue crest, blue cape, silver shield) instead of the blue/gold guard in reference 1. Reference 2 also controls matching armor design, close-up scale, composition density, flat graphic style. References 3 and 4: actual STS2 card art, style-only: crisp large color shapes, hard cel shading, simple graphic motion shapes and sparse background. Compose a close three-quarter side-view duel: BLACK DARK SLAYER occupies LEFT half, faces RIGHT. SILVER PALADIN occupies RIGHT half, faces LEFT. Both heads and upper bodies similar size, both close and prominent. Black knight brings his heavy single-edged sword DOWN AND FORWARD against TOP-LEFT RIM of paladin's raised shield, cutting edge touches metal at one clearly visible shared point, ONE small sharp impact star. One hand grasps ONE handle normally, wrist/forearm anatomically aligned, other arm natural. Full continuous sword silhouette: blade attached to guard attached to grip attached to pommel, all weapon sections aligned; no breaks, no floating pieces, no sword passing through hand or shield. Shield belongs clearly to paladin's left arm; no intersecting faces, no misplaced limbs. Keep distance between torsos so arm/sword/shield construction remains readable. Simple deep red abstract background and orange curved slash trail, no environmental scenery. Same clean flat cel-shaded style as approved defend and original STS2 references; no painterly texture, no realism/3D. No UI/text/frame/watermark. Opaque landscape 4:3. Prioritize clear natural original attack anatomy and clean blade-on-shield contact over spectacle.",
+  "strike_reference_order": [
+    "KR6_DarkSlayer_reference.png",
+    "GENERAL_DEFEND.png (approved generated card, style/character reference)",
+    "STS2_strike_ironclad_style.png",
+    "STS2_bludgeon_style.png"
+  ],
+  "reference_order": [
+    "STS2_strike_ironclad_style.png",
+    "STS2_defend_ironclad_style.png",
+    "STS2_bludgeon_style.png",
+    "KR4_Paladin_reference.png",
+    "KR6_DarkSlayer_reference.png"
+  ],
+  "defend_reference_order": [
+    "STS2_strike_ironclad_style.png",
+    "STS2_defend_ironclad_style.png",
+    "STS2_bludgeon_style.png",
+    "KR4_Paladin_reference.png",
+    "KR6_DarkSlayer_reference.png"
+  ],
+  "user_selection": "用户明确选择两张新图中的第一张，并再次附图确认。打击=exec-e7746e41-3c4d-4460-b87d-664d5297f835.png；防御=exec-e728d676-4686-4aa9-b675-0138ad13613b.png。保留两张用户定稿，不再重绘。",
+  "iteration_note": "废弃此前用户指出造型、握剑、断剑、错位和动作不符的版本。网上PoseMy.Art姿势资料仅用于中途调查，未作为最终定稿生成输入。最终打击参考原作黑暗屠杀者攻击及已定防御图，防御参考原作四代圣骑士；均用尖塔二原卡风格参考。"
+}

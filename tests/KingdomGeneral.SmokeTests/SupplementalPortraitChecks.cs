@@ -19,7 +19,8 @@ internal static class SupplementalPortraitChecks
         using var manifest = assembly.GetManifestResourceStream("KingdomGeneral.Assets.SupplementalPortraits.sources.json")!;
         using var data = JsonDocument.Parse(manifest);
         var entries = data.RootElement.EnumerateArray().ToDictionary(e => e.GetProperty("card_id").GetString()!);
-        if (entries.Count != 12 || entries.Values.Count(e => e.GetProperty("kind").GetString() == "user_desktop_image") != 3
+        if (entries.Count != 14 || entries.Values.Count(e => e.GetProperty("kind").GetString() == "user_desktop_image") != 3
+            || entries.Values.Count(e => e.GetProperty("kind").GetString() == "generated_basic_card") != 2
             || entries.Values.Count(e => e.GetProperty("kind").GetString() == "user_download_image") != 4
             || entries.Values.Count(e => e.GetProperty("kind").GetString() == "user_download_collage") != 2
             || entries.Values.Count(e => e.GetProperty("kind").GetString() == "basic_tower_collage") != 1
@@ -60,6 +61,12 @@ internal static class SupplementalPortraitChecks
                     if (upgraded) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
                     if (entries.ContainsKey(card.DesignId))
                     {
+                        if (card.DesignId is "GENERAL_STRIKE" or "GENERAL_DEFEND")
+                        {
+                            if (card.CustomPortraitPath != CardModel.MissingPortraitPath)
+                                throw new InvalidOperationException("Basic card retained a borrowed portrait path.");
+                            checks++;
+                        }
                         if (!ReferenceEquals(card.CustomPortrait, cache[card.DesignId])
                             || !ReferenceEquals(getter.Invoke(card,null),cache[card.DesignId]))
                             throw new InvalidOperationException("Native/BaseLib portrait did not reach supplemental image: " + card.DesignId);

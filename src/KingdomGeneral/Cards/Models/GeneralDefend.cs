@@ -11,7 +11,6 @@ public sealed class GeneralDefend : GeneralCard
     public GeneralDefend() : base("GENERAL_DEFEND") { }
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5m, ValueProp.Move)];
-    public override string CustomPortraitPath => "res://images/packed/card_portraits/ironclad/defend_ironclad.png";
 
     protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
         => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);

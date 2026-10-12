@@ -86,7 +86,9 @@ internal static class HeroPortraitChecks
                 || !ReferenceEquals(GeneralHeroPortraits.CombatFlashIcon(ModelDb.Power<WeakPower>()), _big))
                 throw new InvalidOperationException("Native non-hero small/big icons were changed.");
             var cards = ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().AllCards.OfType<GeneralHeroCard>().ToArray();
-            if (cards.Length != 18 || ModelDb.Card<KingdomGeneral.Cards.Models.GeneralStrike>().CustomPortrait != null)
+            // Strike now has its own supplemental art, audited in the dedicated
+            // checks. Do not invoke its native PNG loader in this hero fixture.
+            if (cards.Length != 18)
                 throw new InvalidOperationException("Only the 18 hero cards should receive hero portrait textures.");
             foreach (var canonical in cards)
             {
