@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.22为打击/防御接入2张原创卡图；全部99牌已有指定图片（85张既有原作图＋12张补充图＋2张原创图），无Beta/借图。用户已明确选定打击与防御两张定稿；打击黑左白右、单手劈中盾牌；游戏内显示待复测。最近游戏验收仍为v0.13.19；v0.13.20/21未单独验收，不补造标签。其余7种非英雄Power图标未变。",
+  "status": "v0.13.22打击/防御卡图已获用户“没有问题”反馈（实现ba80048）。确认无游戏进程后，basic-card-art-baseline.py after核验归属→Deploy-General.ps1 Remove→cleanup完成；receipt=removed、临时目录不存在，6本体/8其他Mod的SHA256及完整集合与原before一致。此前素材保留，不补造v0.13.20/21标签，不扩大为全部读档/联机专项通过。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -225,7 +225,7 @@
         "selection_status": "User selected final illustration; in-game display awaits verification",
         "composition": "New authored Slay the Spire 2 style duel illustration using KR4/KR6 character references; not extracted official artwork, no KR1 reference; opaque landscape, basic/upgraded share image; hash verifies retained output, generation is not deterministic"
       },
-      "artwork_status": "v0.13.22接入用户已确定的imagegen原创卡图；四/六代原作人物与尖塔二原卡风格，基础升级同源；游戏牌面显示待复测。"
+      "artwork_status": "用户确认定稿；v0.13.22游戏显示反馈通过，临时包已核验清理"
     },
     {
       "id": "GENERAL_DEFEND",
@@ -371,7 +371,7 @@
         "selection_status": "User selected final illustration; in-game display awaits verification",
         "composition": "New authored Slay the Spire 2 style duel illustration using KR4/KR6 character references; not extracted official artwork, no KR1 reference; opaque landscape, basic/upgraded share image; hash verifies retained output, generation is not deterministic"
       },
-      "artwork_status": "v0.13.22接入用户已确定的imagegen原创卡图；四/六代原作人物与尖塔二原卡风格，基础升级同源；游戏牌面显示待复测。"
+      "artwork_status": "用户确认定稿；v0.13.22游戏显示反馈通过，临时包已核验清理"
     },
     {
       "id": "GENERAL_ESTABLISH_LINE",
@@ -8978,6 +8978,7 @@
     "download_input_images": 8,
     "new_sources": "打击/防御新增2张imagegen原创卡图：人物以四代圣骑士及六代enemy_dark_slayer（本机译名黑暗屠夫）为参考，不用一代造型，也不将六代蓝金守卫骑士当圣骑士。风格直接参考现装尖塔二打击、防御、重锤的卡图，采用简洁色块、硬边明暗和动作轮廓；打击表现左侧黑暗屠杀者单手劈中右侧圣骑士盾牌，两人大小相近，防御表现银白圣骑士举盾接刀。用户已认可防御并附图确认打击定稿，逐像素核对打击与用户附图一致，保留两张定稿；基础/升级共用，不改变牌效。",
     "new_display": "SupplementalPortraits现为14张（此前12张＋本轮2张原创图）；99张目录牌均有指定插画，Beta和打击/防御借图均为0。GeneralStrike/GeneralDefend移除铁甲战士CustomPortraitPath覆盖，复用GeneralCard→GeneralSupplementalPortraits及唯一FitPortrait/不透明底层。extract_basic_card_references.py --check只读核对四/六代人物图集和三张尖塔二PCK卡图；参考输入、完整提示词、成品尺寸/SHA256记入来源清单。SourceImages仅开发归档，不内嵌DLL；原创图只验证保留成品，不冒称原作提取图或可确定性重建。",
-    "generated_cards": 2
+    "generated_cards": 2,
+    "game_feedback": "v0.13.22打击/防御卡图已获用户“没有问题”反馈（实现ba80048）。确认无游戏进程后，basic-card-art-baseline.py after核验归属→Deploy-General.ps1 Remove→cleanup完成；receipt=removed、临时目录不存在，6本体/8其他Mod的SHA256及完整集合与原before一致。此前素材保留，不补造v0.13.20/21标签，不扩大为全部读档/联机专项通过。"
   }
 }

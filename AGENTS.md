@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-12（Asia/Shanghai）。v0.13.22为打击/防御接入2张原创卡图；全部99牌已有指定图片（85张既有原作图＋12张补充图＋2张原创图），无Beta/借图。用户已明确选定打击与防御两张定稿；打击黑左白右、单手劈中盾牌；游戏内显示待复测。最近游戏验收仍为v0.13.19；v0.13.20/21未单独验收，不补造标签。其余7种非英雄Power图标未变。
+更新日期：2026-10-12（Asia/Shanghai）。v0.13.22为打击/防御接入2张原创卡图；全部99牌已有指定图片（85张既有原作图＋12张补充图＋2张原创图），无Beta/借图。用户已明确选定打击与防御两张定稿；打击黑左白右、单手劈中盾牌；游戏内显示已获用户反馈通过，临时包已清理。最近游戏验收为v0.13.22；v0.13.20/21未单独验收，不补造标签。其余7种非英雄Power图标未变。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -132,7 +132,7 @@
 
 ## 部署与下一步
 
-- v0.13.22打击/防御定稿测试包已临时部署，仅DLL/清单，receipt=installed-awaiting-user-test。basic-card-art-baseline.py before/after确认6本体/8其他Mod SHA256与完整集合一致，原before为.work/deployment/game-basic-card-art-before.json。测试结束且退出游戏后先python .work/basic-card-art-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove及cleanup对照原before；未创建v0.13.22验收标签。
+- v0.13.22打击/防御卡图已获用户“没有问题”反馈（实现ba80048）。确认无游戏进程后，basic-card-art-baseline.py after核验归属→Deploy-General.ps1 Remove→cleanup完成；receipt=removed、临时目录不存在，6本体/8其他Mod的SHA256及完整集合与原before一致。此前素材保留，不补造v0.13.20/21标签，不扩大为全部读档/联机专项通过。
 
 - v0.13.19已获用户“这些都没有问题”反馈，覆盖本批英雄技能释放音效与科技/英雄技能Buff图标，以及随包保留的法术/塔技能音画。确认游戏退出后已按hero-skill-media原before核验归属、Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256和完整集合一致。保存v0.13.19验收，不补造v0.13.17/18标签，不扩大为逐句语音、联机或读档全部通过。
 
@@ -145,5 +145,5 @@
 - v0.13.14基础塔百科卡图已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-art-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交f4ed013，保存v0.13.14验收；此前未单项验收的音效、读档与联机专项不扩大认定。
 - v0.13.15基础塔建造音效已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-audio-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交fcc2908，保存v0.13.15验收；本次反馈不扩大为全部语音、读档或联机专项通过。
 - v0.13.16塔Buff图标已获用户“没有问题”反馈，实现提交d1379a9。确认游戏退出后，tower-power-icons-baseline.py after核验两文件归属/哈希，执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、mods/KingdomGeneral不存在。game-tower-power-icons-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致，仅删除本轮DLL/清单和空目录。源码/artifacts保留，保存v0.13.16验收，不补造旧标签或扩大本次反馈范围。
-- 当前99张已补卡图，无Beta或借图。本轮273项卡图及423项布局检查和既有回归通过；打击/防御定稿已部署待游戏显示复测；角色、士兵/敌人、物品/事件图及其余7种非英雄Power图标仍待补。
+- 当前99张已补卡图，无Beta或借图。本轮273项卡图及423项布局检查和既有回归通过；打击/防御定稿已获反馈通过并清理；角色、士兵/敌人、物品/事件图及其余7种非英雄Power图标仍待补。
 - 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.13反馈覆盖本次卡图透蓝修复，不扩大为上述专项全部通过。
