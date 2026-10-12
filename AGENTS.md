@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-12（Asia/Shanghai）。v0.13.25将魔眼调整至敌方阵型中央、本体放大40%，并接入五代第16关Boss战BGM；17项站位/音乐专项、834项动画、144项事件及全部既有回归通过，独立引擎11段动作及音乐解码/循环/停止通过。三敌人8张PNG、769帧、14段动作不变；新增1个原始Ogg（2115095字节、96.350363秒）。测试包已临时部署、等待游戏反馈，最近验收仍为v0.13.23。
+更新日期：2026-10-12（Asia/Shanghai）。v0.13.25魔眼敌方居中、本体放大40%及五代第16关Boss BGM已获用户反馈通过（实现9009e16），按原部署记录清理完毕。17项站位/音乐、834项动画、144项事件和独立引擎11段动作/音乐循环验证保留；下一步增强魔眼攻击特效，并为18张塔技能来源牌及除呼叫援军外9张法术接入原作技能特效。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -109,7 +109,7 @@
 - extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.py仅接受单根纯字面量表的白名单指令，拒绝函数调用/全局/控制流，不执行Lua。核对templates_game实体、render.prefix与背层V(20,620)字节码；DDS按trim/alias还原，小怪地面基点适配独立战斗站位；魔眼按render_utils的部件pivot、ref_scale和仿射变换逐帧转换为最大4096边长PNG页，按原控制器隐藏hurt1/hurt2替代受伤皮肤、保留默认hurt0；按LÖVE R×Scale×Skew顺序还原不等比缩放和斜切，保留30 FPS、共同画布和原动作长度，避免逐帧重新居中。源绑定、动作索引、图集区域/偏移、原件/成品SHA256在Assets/EventMonsterAnimations/sources.json，--check可逐字节复现。
 - 魔眼居于敌方阵型中央，小怪分列两侧：逻辑first仍为魔眼，标记位置(1400,720)；second/third仍为召唤槽，位置(1040,760)/(1770,760)。仅对GeneralOverseerEncounter的原生CreateScene结果调整Marker2D，不改敌人列表顺序、目标排序或召唤判定。魔眼待机可见高度由280提高至392（放大40%），显示比例1.451852，边界560×400，意图/悬浮/伤害中心随之调整；PNG帧、原始轴心和两种小怪大小不变。
 - 进入魔眼事件战斗时播放五代第16关全视魔眼Boss战MusicBossFight_16（kr5_bgmusic_t3_boss2_v1.ogg），原始双声道44100Hz、96.350363秒、2115095字节，gain=0.4，无转码、循环播放。原level16_data.required_sounds→music_stage16→事件→文件绑定与SHA256见Assets/OverseerMusic/sources.json，extract_overseer_music.py --check只读复核；不是普通地形音乐。GeneralOverseerEncounter.CustomBgm通过原生战斗入口请求专属标识，GeneralOverseerPresentation只拦截该标识，以独立资源名读取DLL并走BaseLib Music，遵循音乐/主音量和实时设置；停止原FMOD音乐但保留当前章节曲目状态。音乐播放器归本战房间，弱附着控制器记录展示会话、防止重复启动；原生UpdateTrack判定战斗结束、房间退出或StopCustomMusic/StopMusic均停止并移除本曲，恢复原生章节/事件音乐流程，读档/重复进入重新开始。无玩法随机流、新增存档或本体/PCK改动。
-- 17项站位/音乐专项和既有回归、独立引擎动画/音乐验证通过；完整游戏站位、音乐音量和退出恢复待复测。
+- 17项站位/音乐专项和既有回归、独立引擎动画/音乐验证通过；v0.13.25已获用户游戏反馈通过，全部读档/联机专项仍保留。
 
 
 ### 法术与持续状态
@@ -145,7 +145,7 @@
 
 ## 部署与下一步
 
-- v0.13.25魔眼居中放大与BGM测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。overseer-presentation-baseline.py before/after核验6本体/8其他Mod SHA256及完整文件集合不变；原before为.work/deployment/game-overseer-presentation-before.json。用户测试且游戏退出后，先python .work/overseer-presentation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照原before。上轮v0.13.24已按自身receipt核验清理、无验收标签；本轮v0.13.25未验收、不创建验收标签。
+- v0.13.25魔眼居中放大及五代末关BGM已获用户“没有问题”反馈（实现9009e16），游戏已退出。overseer-presentation-baseline.py after核验两文件归属/哈希后执行Remove与cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录；保存v0.13.25验收，不补造v0.13.24标签，不扩大为全部读档/联机验证。
 
 - v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈通过（实现86fc505）。确认游戏退出后，soldier-animation-baseline.py after核验本轮两文件归属/哈希，再执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录，源码/artifacts保留；保存本地验收，不扩大为全部联机/读档专项。
 

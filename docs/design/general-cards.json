@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.25将魔眼调整至敌方阵型中央、本体放大40%，并接入五代第16关Boss战BGM；17项站位/音乐专项、834项动画、144项事件及全部既有回归通过，独立引擎11段动作及音乐解码/循环/停止通过。三敌人8张PNG、769帧、14段动作不变；新增1个原始Ogg（2115095字节、96.350363秒）。测试包已临时部署、等待游戏反馈，最近验收仍为v0.13.23。",
+  "status": "v0.13.25魔眼敌方居中、本体放大40%及五代第16关Boss BGM已获用户反馈通过（实现9009e16），按原部署记录清理完毕。17项站位/音乐、834项动画、144项事件和独立引擎11段动作/音乐循环验证保留；下一步增强魔眼攻击特效，并为18张塔技能来源牌及除呼叫援军外9张法术接入原作技能特效。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -9117,8 +9117,8 @@
     "implementation": "GeneralEventMonsterAnimations沿BaseLib CreateCustomVisuals创建NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，补齐唯一Owner的%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos；原生血条、意图和跳字保持，按三种本体分别设边界及地面基点。AssetPaths排除不存在的默认场景，死亡前缀仅处理GeneralEventMonster；将军/士兵/原版敌人不走此入口。攻击在源动作内等待展示命中点，再调用原DamageCmd；等待按有限时长执行，不依赖必须收到的动画完成信号，节点销毁/死亡及TestMode下安全退出。只缓存不可变帧资源，触手轮换在节点上，不占玩法随机流或新增存档资源；没有新增PCK或游戏本体改动。",
     "source": "extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.py仅接受单根纯字面量表的白名单指令，拒绝函数调用/全局/控制流，不执行Lua。核对templates_game实体、render.prefix与背层V(20,620)字节码；DDS按trim/alias还原，小怪地面基点适配独立战斗站位；魔眼按render_utils的部件pivot、ref_scale和仿射变换逐帧转换为最大4096边长PNG页，按原控制器隐藏hurt1/hurt2替代受伤皮肤、保留默认hurt0；按LÖVE R×Scale×Skew顺序还原不等比缩放和斜切，保留30 FPS、共同画布和原动作长度，避免逐帧重新居中。源绑定、动作索引、图集区域/偏移、原件/成品SHA256在Assets/EventMonsterAnimations/sources.json，--check可逐字节复现。",
     "validation": "v0.13.25 Release零警告零错误；17项OverseerPresentationChecks验证中央站位、两侧间距、40%缩放、原曲内嵌字节/哈希、实际ModSound构造到解码入口、Music分类及5个真实生命周期补丁注册。834项动画、144项事件与全部既有回归通过，99牌/198描述/99升级预览、448士兵动画等保持；51原生资源路径和两文件包检查通过。原作动画/音乐提取--check通过。独立最小PCK使用Dummy音频驱动验证96.350365秒Vorbis解码、播放推进、循环绕回及停止，3种本体11段非待机动作共1601次帧推进/11次结束通过，已查看居中放大待机截图。该探针不加载游戏工程/存档/Mod；真实BaseLib/FMOD切换、音乐音量设置、血条/意图排版和退出恢复仍待用户游戏验收。",
-    "game_feedback": "v0.13.25站位、40%放大、音乐设置与退出恢复待完整游戏验收；不为上轮v0.13.24补建验收标签。",
-    "deployment": "v0.13.25魔眼居中放大与BGM测试包已临时部署，仅本Mod DLL/清单，receipt=installed-awaiting-user-test。overseer-presentation-baseline.py before/after核验6本体/8其他Mod SHA256及完整文件集合不变；原before为.work/deployment/game-overseer-presentation-before.json。用户测试且游戏退出后，先python .work/overseer-presentation-baseline.py after核验两文件归属，再Deploy-General.ps1 -Mode Remove和cleanup对照原before。上轮v0.13.24已按自身receipt核验清理、无验收标签；本轮v0.13.25未验收、不创建验收标签。",
+    "game_feedback": "v0.13.25已获用户“没有问题”游戏反馈通过并清理；不扩大为全部读档/联机验证。",
+    "deployment": "v0.13.25魔眼居中放大及五代末关BGM已获用户“没有问题”反馈（实现9009e16），游戏已退出。overseer-presentation-baseline.py after核验两文件归属/哈希后执行Remove与cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录；保存v0.13.25验收，不补造v0.13.24标签，不扩大为全部读档/联机验证。",
     "asset_manifest": "src/KingdomGeneral/Assets/EventMonsterAnimations/sources.json",
     "layout": "魔眼居于敌方阵型中央，小怪分列两侧：逻辑first仍为魔眼，标记位置(1400,720)；second/third仍为召唤槽，位置(1040,760)/(1770,760)。仅对GeneralOverseerEncounter的原生CreateScene结果调整Marker2D，不改敌人列表顺序、目标排序或召唤判定。魔眼待机可见高度由280提高至392（放大40%），显示比例1.451852，边界560×400，意图/悬浮/伤害中心随之调整；PNG帧、原始轴心和两种小怪大小不变。",
     "music": {
