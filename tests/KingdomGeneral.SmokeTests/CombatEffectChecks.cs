@@ -17,7 +17,7 @@ internal static class CombatEffectChecks
         var cases = 0;
         void Check(bool condition, string why) { cases++; if (!condition) throw new InvalidOperationException(why); }
         Check(GeneralCombatEffects.Routes.Count == 21, "21 unique active skill/spell cards; overlapping cards resolve only once.");
-        Check(GeneralCombatEffects.Assets.Count == 31, "Original 31 independently decoded effect assets.");
+        Check(GeneralCombatEffects.Assets.Count == 86, "Original 86 independently decoded effect assets.");
         Check(GeneralCombatEffects.Routes["GENERAL_CLEAR_STRAGGLERS"].Target == "enemies", "Shrapnel is an all-enemy attack.");
         Check(GeneralCombatEffects.Routes["GENERAL_DRAGON_BREATH"].Target == "selected" && GeneralCombatEffects.Routes["GENERAL_ICE_LANCE"].Target == "selected", "Storm and winter spells use only their selected enemy.");
         Check(GeneralCombatEffects.Routes["GENERAL_THUNDER_STRIKE"].Target == "resolved", "Random lightning waits for the native resolved target; no extra RNG.");
@@ -26,7 +26,19 @@ internal static class CombatEffectChecks
         foreach (var (id, route) in GeneralCombatEffects.Routes)
         {
             Check(route.Effects.All(GeneralCombatEffects.Assets.ContainsKey), "All card routes load real embedded animation: " + id);
-            Check(route.Effects.Length is >0 and <=2 && route.Repeat is >=1 and <=5 && route.Gap is >=0 and <=.12f, "Bounded card sequence: " + id);
+            Check(route.Sequence.Length is >0 and <=200 && route.Repeat is >=1 and <=5 && route.Gap is >=0 and <=.28f, "Bounded card sequence: " + id);
+        }
+        var rain=GeneralCombatEffects.Routes["GENERAL_RAIN_OF_FIRE"];
+        var rainPlan=GeneralCombatEffects.Plan(rain,1);
+        Check(rain.Target=="enemyArea" && rainPlan.Count(e=>e.Cue.Effect=="Fireball")==10, "Rain emits a complete ten-meteor cast independent of enemy count.");
+        Check(rainPlan.Where(e=>e.Cue.Effect=="FireballHit").Max(e=>e.At)>=2 && rain.ImpactDelay>=2.7f,"Rain retains 2–3 second barrage before lethal gameplay resolution.");
+        foreach(var (id,route) in GeneralCombatEffects.Routes)
+        {
+            var plan=GeneralCombatEffects.Plan(route,2);
+            Check(plan.Length==route.Sequence.Length*2,"Repeated cards retain all phases: "+id);
+            foreach(var e in plan)
+                Check(e.At>=0 && GeneralCombatEffects.Lifetime(e.Cue)>0 && e.At+GeneralCombatEffects.Lifetime(e.Cue)<12,
+                    "All presentation phases are finite: "+id+"/"+e.Cue.Effect);
         }
         foreach (var (id, a) in GeneralCombatEffects.Assets)
         {

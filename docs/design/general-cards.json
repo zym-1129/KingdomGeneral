@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.26已接入21张主动技能/法术牌动画和魔眼强化攻击特效，31组原作特效、598帧。纯被动及兵营防御技能不加特效，兵营主动攻击只显示攻击特效。748项专项及既有回归、独立引擎播放/清理通过；临时测试包已部署，实际游戏显示待反馈。最近游戏验收v0.13.25已清理并保存标签。",
+  "status": "v0.13.27补齐21张主动技能/法术牌的分阶段特效，共86组原作素材、1874帧。火雨采用原作满科技10颗陨石、约2.7秒连续落雨，含尾焰/阴影/爆炸/焦土；画面次数不增加伤害。3024项特效专项及既有回归、86组播放清理和21路由完整时间线探针通过。v0.13.26魔眼特效获用户认可，卡牌缺阶段反馈已修复，旧包已清理；本轮待游戏复测，最近完整验收标签仍为v0.13.25。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -674,7 +674,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: ArterialBlood",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_ARROW_VOLLEY",
@@ -831,8 +831,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: RevealHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: ArrowLaser, RevealHit",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_ANTI_CAVALRY",
@@ -895,8 +895,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: OakSpearHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: OakSpear, OakSpearHit",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_AIR_FIRST",
@@ -1096,7 +1096,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: AssassinHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_CLEAR_STRAGGLERS",
@@ -1158,8 +1158,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: Shrapnel",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: ShrapnelBullet, Shrapnel, FireballCrater",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_ALLERIA",
@@ -1324,8 +1324,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: Fireball, FireballHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: FireballShadow, Fireball, FireballTrail, FireballHit, FireballCrater, ScorchedBase, ScorchedFire",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_LIGHTNING_BOLT",
@@ -1421,7 +1421,7 @@
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: FlashLightning",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_BUILD_ARCHERS",
@@ -2656,8 +2656,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: CrossbowBolt",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: CrossbowBolt, BulletHit",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_ARTILLERY_COVER",
@@ -2720,8 +2720,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: LavaGround, LavaSmoke",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: LavaPulse, LavaSmoke, LavaGround",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_BRAVE_CHARGE",
@@ -2785,7 +2785,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: BladeHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_ICE_LANCE",
@@ -2881,8 +2881,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: FrostSpikes",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: WinterGroundIn, WinterTornadoIn, WinterGroundLoop, WinterTornadoLoop, WinterTornadoOut, WinterGroundOut, FrostSpikes, WinterHit, FrostSpikes2, FrostSpikes3, WinterFlake, WinterGust",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_SOUL_IMPACT",
@@ -3004,8 +3004,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: SoulFall, SoulHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: SoulFall, SoulHit, SoulCrater, SoulSpirit, SoulSpiritHit, SoulSpiritTrail",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_ELORA",
@@ -3498,8 +3498,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: RoyalEdict",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: RoyalAreaLoop, RoyalRugIn, RoyalKingIn, RoyalRugLoop, RoyalKingLoop, RoyalRugOut, RoyalKingOut, RoyalEdict, RoyalBuffLoop, RoyalConfettiRun",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_FROZEN_FRONT",
@@ -3691,8 +3691,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: Teleport",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: TeleportSigilIn, TeleportSigilLoop, TeleportSigilOut, TeleportParticlesIn, TeleportParticlesLoop, TeleportParticlesOut, Teleport",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_STOP_CLICKING_SHEEP",
@@ -3847,8 +3847,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: SanctuaryShield, SanctuaryHeal",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: SanctuaryDecal, SanctuaryHit, SanctuaryShield, SanctuaryShieldHold, SanctuaryHeal, SanctuaryShieldOut",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_HERO_ROTATION",
@@ -4835,8 +4835,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: ThunderRay, ThunderHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: ThunderRay, ThunderRayAlt, ThunderHit, ThunderDecal, ThunderRainDrop, ThunderSplash",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_EISKALT",
@@ -4969,8 +4969,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: FireColumn",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: FireColumnParticle, FireColumn",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_DRAGON_BREATH",
@@ -5035,8 +5035,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: StormCloud, StormBolt",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: StormCloudTravel, StormCloud, StormBolt, StormHit",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_FINISHING_FIRE",
@@ -5099,8 +5099,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: FinalBolt, FinalHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: FinalBolt, FinalHit, FinalTrail",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_RAIN_OF_ARROWS",
@@ -5164,8 +5164,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: ArrowLaser",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: ArcherArrowFlight, BulletHit",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_FOUR_FRONT_ASSAULT",
@@ -5227,8 +5227,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: ClusterHit",
-      "combat_effect_status": "v0.13.26已接入原作主动特效，适配尖塔目标与尺寸；待游戏反馈。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: BombParent, BombSplit, BombFragment, ClusterHit, FireballCrater",
+      "combat_effect_status": "v0.13.27补齐原作分阶段动画与有限残留，适配尖塔目标和尺寸；待游戏复测。"
     },
     {
       "id": "GENERAL_NYRU",
@@ -9183,20 +9183,20 @@
     "attack_effects": "魔眼凝视增加五代毁灭射线及命中爆炸，连击增加两次地面冲击与爆炸；爆炸显示310像素、地面冲击390像素，射线沿魔眼至受击玩家方向延伸，厚度100像素。卡牌按目标使用约135—650像素的等比特效；火柱/熔岩/冰刺在脚下，投射物沿飞行方向旋转，灵魂冲击先落下再爆炸。单体/群体跟随牌面目标，闪电箭打击在原生随机选敌后逐段显示，绝不另抽随机目标。"
   },
   "combat_effect_rules": {
-    "version": "0.13.26",
+    "version": "0.13.27",
     "cards": 21,
-    "effects": 31,
-    "png_sheets": 31,
-    "frames": 598,
-    "png_bytes": 7599099,
+    "effects": 86,
+    "png_sheets": 86,
+    "frames": 1874,
+    "png_bytes": 17833100,
     "scope": "21张不同牌接入原作特效：动脉打击、揭示弱点、远古橡木矛、偷袭、霰弹射击、弹幕、熔炉爆裂、剑刃乱舞、守护圣域、烈焰火柱、完美风暴、终结一钉、狂袭箭矢、群簇轰炸、天降火雨、闪电、凛冬怒咏、灵魂冲击、皇家号令、传送符印、闪电箭打击。14张主动塔技能来源牌与9张法术有2张重合，按21张统计；呼叫援军除外。",
     "user_exclusions": "用户指定纯被动不加特效；兵营仅主动攻击技能显示血花/命中等攻击特效，不新增兵营或士兵本体。多重战斧、驯鹰者、知识之卷、完美闪避保持无新增特效；呼叫援军不加法术特效。圣骑士本人神圣打击继续既有原作动画与地面冲击，不受这次卡牌筛选影响。",
     "visuals": "魔眼凝视增加五代毁灭射线及命中爆炸，连击增加两次地面冲击与爆炸；爆炸显示310像素、地面冲击390像素，射线沿魔眼至受击玩家方向延伸，厚度100像素。卡牌按目标使用约135—650像素的等比特效；火柱/熔岩/冰刺在脚下，投射物沿飞行方向旋转，灵魂冲击先落下再爆炸。单体/群体跟随牌面目标，闪电箭打击在原生随机选敌后逐段显示，绝不另抽随机目标。",
-    "implementation": "GeneralCombatEffects将原作PNG/帧表内嵌DLL，使用原生AnimatedSprite2D/SpriteFrames，挂在本战CombatVfxContainer。原30 FPS、非循环；有限且绑定节点的Tween管理延迟、移动、淡出和释放，退出房间取消延迟，不等待必须到达的动画信号。仅缓存不可变纹理/帧资源，TestMode/NonInteractiveMode跳过原生节点；异常不阻断牌效。不改伤害、层数、出牌次数、冷却、存档或玩法随机流，不在预览/悬停/冷却返回时播放。技能动画可随真实重复结算重播，升级音效仍保持原有IsFirstInSeries规则。",
-    "source": "extract_combat_effects.py只读六代现装图集/动画表及本机FL版一代闪电；31张PNG图集、598帧、7599099字节。还原trim/alias/旋转，六代EXO3按原部件轴心与仿射层离线合成；kr_plain_literal.py仅接受封闭字面表，不执行Lua。三代闪电命中特效以原半幅在实际切边镜像拼成完整冲击；五代地面冲击动画表写33帧但现装图集仅32帧，使用32帧原件，不虚构缺帧。原件/帧区域/适配与SHA256见Assets/CombatEffects/sources.json，--check逐字节复现；不导入塔本体，不修改原作安装文件或游戏PCK。",
-    "validation": "v0.13.26 Release与SmokeTests构建零警告零错误；748项CombatEffectChecks覆盖21路由/5排除项、31图集内嵌SHA256及598帧边界、真实OnPlay/魔眼异步入口和TestMode退出。全部既有回归通过，包括99模型/198描述/99升级、144事件/834事件动画、448士兵动画、158 IV塔、100多人及全部状态/牌效。51原生资源路径/两文件包及原作提取--check通过。独立最小PCK引擎探针实际解码31组PNG并构建SpriteFrames，567次帧推进、31次播放结束/清理、退出场景取消延迟通过，截图已查看；不加载游戏工程、存档或其他Mod，不等同于完整C#战斗路由/游戏画面验收。实际大小、朝向、时序和重复结算显示待用户反馈。",
-    "deployment": "v0.13.26已临时部署到指定mods/KingdomGeneral，仅本轮DLL/清单，receipt=installed-awaiting-user-test。独立combat-effects-baseline.py before/after对照v0.13.25清理快照核验6本体/8其他Mod SHA256和完整集合一致。用户测试结束并退出后，先执行after核验归属，再Remove与cleanup对照game-combat-effects-before.json；未验收，不创建v0.13.26标签。",
-    "game_feedback": "待用户游戏反馈；不创建验收标签。",
+    "implementation": "GeneralCombatEffects按sources.json的sequence逐阶段播放原作素材：发射/飞行、命中、持续和收尾独立排程，保留30 FPS；循环段明确限定时长，非循环段不得短于完整帧数。Plan驱动实际卡牌路由；重复出牌的每轮保留整套阶段。按原生目标与脚下落点摆放，投射物/尾迹共用轨迹、部分弹道有弧度，地面层在飞行层下，分段素材共用原轴心和比例。每节点只有有限Tween负责延迟/位移/淡出/释放，退出房间自动取消；只缓存不可变帧和纹理。TestMode/NonInteractiveMode跳过展示，异常不阻断牌效，不增加伤害、状态、存档或玩法随机调用。火雨等待2.72秒主过程完成再结算，重复弹幕等待最后一发，焦土等残留仍有限且退出取消。升级语音的IsFirstInSeries规则不变。",
+    "source": "extract_combat_effects.py与combat_effect_sequences.py只读六代现装图集/动画表及本机FL版一代闪电；86张PNG图集、1874帧、17833100字节。还原trim/alias/旋转，六代EXO3按原部件轴心与仿射层合成，入场/循环/退场统一比例；仅解析封闭字面表，不执行Lua。三代闪电原半幅镜像拼合、魔眼32帧现装资源适配保持；魔眼三组帧配置及PNG与v0.13.26逐字节一致。火雨采用原作3基础＋2科技、5灾变的视觉配置，0.33秒间隔、10颗、5秒焦土；灵魂冲击3次落点含已研究技能的灵魂视觉，群簇6枚散片、弹道散布与无限环境循环时长为回合制展示适配，不产生额外伤害。传送保留121帧循环完整周期，皇家号令保留完整161帧退场。守护圣域的proj动画定义在现装图集中无对应帧，不虚构或借用其他弹体，保留命中/治疗/护盾完整阶段。原件、帧、改编与SHA256见Assets/CombatEffects/sources.json，--check逐字节复现；不导入塔本体，不改原作安装文件或尖塔PCK。",
+    "validation": "v0.13.27 Release/SmokeTests构建零警告零错误，3024项CombatEffectChecks及全部既有回归通过（99模型/198描述/99升级、144事件/834事件动画、448士兵动画、全部状态与牌效）。check_combat_effect_completeness.py在旧包上复现火雨只有每敌人一颗且无序列，修复后核验10颗、2秒后仍有落点、残留及12个多层路由通过，魔眼资源逐字节保持。原作提取--check通过。独立原生引擎解码86组、1788次帧推进、86次播放结束/清理；--timeline按21路由播放423个分层节点，10次陨石发射/命中、全部清理通过，6个时间点截图已查看。探针不加载游戏工程/存档/其他Mod，使用GDScript独立执行同源序列，不等同于C#战斗实际画面或全部联机/读档验收；原作程序化随机散布改为确定性展示。",
+    "deployment": "v0.13.26用户认可魔眼特效、反馈卡牌缺少阶段；游戏退出后已按combat-effects-baseline.py after→Remove→cleanup清理，6本体/8其他Mod与原before一致。本轮v0.13.27已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test。complete-effects-baseline.py before/after对照v0.13.26清理快照，6本体/8其他Mod SHA256及完整集合一致；独立原before为game-complete-effects-before.json。用户复测退出后先after核验两文件归属，再Remove与cleanup；源码和artifacts保留。未验收，不创建v0.13.26或v0.13.27验收标签。",
+    "game_feedback": "v0.13.26魔眼强化特效已获用户认可；卡牌反馈缺少飞行/爆炸/残留，火雨仅1—2颗且过短。v0.13.27本地修复与验证通过，等待游戏复测。",
     "asset_manifest": "src/KingdomGeneral/Assets/CombatEffects/sources.json"
   }
 }

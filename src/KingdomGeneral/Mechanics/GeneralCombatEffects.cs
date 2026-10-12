@@ -27,10 +27,42 @@ public static class GeneralCombatEffects
         public Sheet[] Files { get; set; } = [];
         public Frame[] Frames { get; set; } = [];
     }
+    public sealed class Cue
+    {
+        public string Effect { get; set; } = "";
+        public float At { get; set; }
+        public float Duration { get; set; }
+        public float TravelTime { get; set; }
+        public string Origin { get; set; } = "";
+        public bool Loop { get; set; }
+        public bool Ground { get; set; }
+        public int Z { get; set; }
+        public float X { get; set; }
+        public float Y { get; set; }
+        public float Lane { get; set; }
+        public float StartX { get; set; }
+        public float StartY { get; set; }
+        public float Arc { get; set; }
+        public float PathFraction { get; set; }
+        public float Opacity { get; set; } = 1;
+        public float Fade { get; set; } = .1f;
+        public float Grow { get; set; } = 1;
+        public bool Pulse { get; set; }
+        public float DriftX { get; set; }
+        public float DriftY { get; set; }
+        public float Spin { get; set; }
+        public string Beam { get; set; } = "";
+    }
+    public sealed record Scheduled(Cue Cue, float At);
+    public static Scheduled[] Plan(Route route, int repeats) => Enumerable.Range(0, Math.Max(0, repeats))
+        .SelectMany(i => route.Sequence.Select(c => new Scheduled(c, c.At + i * route.Gap))).ToArray();
+    public static float Lifetime(Cue cue) => cue.Loop ? Math.Max(.01f, cue.Duration) :
+        Math.Max(cue.Duration, (Assets[cue.Effect].Frames.Length == 1 ? (cue.Duration > 0 ? 0 : 10f) : Assets[cue.Effect].Frames.Length) / Assets[cue.Effect].Fps);
     public sealed class Route
     {
         public string CardId { get; set; } = "";
         public string[] Effects { get; set; } = [];
+        public Cue[] Sequence { get; set; } = [];
         public string Target { get; set; } = "selected";
         public int Repeat { get; set; } = 1;
         public float Gap { get; set; }
@@ -57,9 +89,10 @@ public static class GeneralCombatEffects
             ?? throw new InvalidDataException("Missing combat effect: " + file);
         using var buffer = new MemoryStream(); stream.CopyTo(buffer); return buffer.ToArray();
     }
-    private static SpriteFrames Frames(string key)
+    private static SpriteFrames Frames(string key, bool loop = false)
     {
-        if (FrameCache.TryGetValue(key, out var cached)) return cached;
+        var cacheKey = key + (loop ? ":loop" : ":once");
+        if (FrameCache.TryGetValue(cacheKey, out var cached)) return cached;
         var a = Assets[key]; var textures = new Dictionary<string, ImageTexture>();
         foreach (var page in a.Files)
         {
@@ -68,14 +101,14 @@ public static class GeneralCombatEffects
             textures.Add(page.File, ImageTexture.CreateFromImage(image));
         }
         var frames = new SpriteFrames(); frames.RemoveAnimation("default");
-        frames.AddAnimation("effect"); frames.SetAnimationLoop("effect", false); frames.SetAnimationSpeed("effect", a.Fps);
+        frames.AddAnimation("effect"); frames.SetAnimationLoop("effect", loop); frames.SetAnimationSpeed("effect", a.Fps);
         foreach (var f in a.Frames)
         {
             var r = f.Rect;
             var texture = new AtlasTexture { Atlas = textures[f.File], Region = new Rect2(r[0], r[1], r[2], r[3]) };
             frames.AddFrame("effect", texture, a.Frames.Length == 1 ? 10 : 1);
         }
-        FrameCache[key] = frames; return frames;
+        FrameCache[cacheKey] = frames; return frames;
     }
     private static bool Enabled => !TestMode.IsOn && !NonInteractiveMode.IsActive && NCombatRoom.Instance is not null;
     private static Vector2? Center(Creature c) => c.GetCreatureNode()?.VfxSpawnPosition;
@@ -135,6 +168,81 @@ public static class GeneralCombatEffects
             return false; // Art cannot interrupt a card or enemy turn.
         }
     }
+    // Card cues retain original phases. Every node owns one finite tween;
+    // particles are deterministic presentation samples, never gameplay events.
+    private static Vector2 PathPoint(Vector2 start, Vector2 end, float arc, float t) =>
+        start.Lerp(end, t) + new Vector2(0, -4 * arc * t * (1 - t));
+    private static bool SpawnCue(Scheduled scheduled, Vector2 center, Vector2 feet, Vector2? owner, float spread)
+    {
+        var room = NCombatRoom.Instance;
+        if (room is null || !GodotObject.IsInstanceValid(room)) return false;
+        Node2D? root = null;
+        var c = scheduled.Cue;
+        try
+        {
+            var a = Assets[c.Effect]; var duration = Lifetime(c);
+            var point = (c.Ground ? feet : center) + new Vector2(c.X + c.Lane * spread, c.Y);
+            var start = c.Origin switch
+            {
+                "sky" => point + new Vector2(-100, -450),
+                "owner" => owner ?? point,
+                "local" => point + new Vector2(c.StartX, c.StartY),
+                "split" => center + new Vector2(0, -85),
+                _ => point
+            };
+            root = new Node2D { Name = "GeneralEffect" + c.Effect, Visible = false, ZIndex = 10 + c.Z,
+                Modulate = new Color(1, 1, 1, c.Opacity) };
+            var sprite = new AnimatedSprite2D { SpriteFrames = Frames(c.Effect, c.Loop), Centered = false,
+                Position = -new Vector2(a.Origin[0], a.Origin[1]) * a.DisplayScale,
+                Scale = Vector2.One * a.DisplayScale, TextureFilter = CanvasItem.TextureFilterEnum.Linear };
+            root.AddChild(sprite); room.CombatVfxContainer.AddChild(root);
+            root.GlobalPosition = c.PathFraction > 0 ? PathPoint(start, point, c.Arc, c.PathFraction) : c.TravelTime > 0 ? start : point;
+            if (c.Beam != "")
+            {
+                var beamStart = c.Beam == "cloud" ? center + new Vector2(0,-155) : owner ?? point;
+                var delta = point - beamStart; var vertical = a.Canvas[1] > a.Canvas[0];
+                root.GlobalPosition = (point + beamStart)/2;
+                sprite.Scale = vertical ? new Vector2(a.DisplayScale, delta.Length()/a.Canvas[1]) : new Vector2(delta.Length()/a.Canvas[0], a.DisplayScale);
+                sprite.Position = -new Vector2(a.Canvas[0],a.Canvas[1])*sprite.Scale/2;
+                root.Rotation = delta.Angle() - (vertical ? MathF.PI/2 : 0);
+            }
+            var owned = root; var initial = root.GlobalPosition;
+            var tween = root.CreateTween();
+            if (scheduled.At > 0) tween.TweenInterval(scheduled.At);
+            tween.TweenCallback(Callable.From(() => { owned.Visible=true; sprite.Play("effect"); }));
+            tween.TweenMethod(Callable.From<float>(t =>
+            {
+                if (c.TravelTime > 0)
+                {
+                    var u = Math.Min(1, t * duration / c.TravelTime);
+                    owned.GlobalPosition = PathPoint(start, point, c.Arc, u);
+                    var tangent = point-start + new Vector2(0,-4*c.Arc*(1-2*u));
+                    owned.Rotation = tangent.Angle();
+                }
+                else if (c.DriftX != 0 || c.DriftY != 0) owned.GlobalPosition=initial+new Vector2(c.DriftX,c.DriftY)*t;
+                if (c.Grow != 1) owned.Scale=Vector2.One*Mathf.Lerp(1,c.Grow,t);
+                if (c.Spin != 0) owned.Rotation=c.Spin*t;
+                var alpha=c.Opacity;
+                if (c.Pulse) alpha*=.8f+.2f*MathF.Sin(t*duration*12);
+                if (c.Fade > 0 && t*duration > duration-c.Fade) alpha*=Math.Clamp((1-t)*duration/c.Fade,0,1);
+                owned.Modulate=new Color(1,1,1,alpha);
+            }),0f,1f,duration);
+            tween.TweenCallback(Callable.From(owned.QueueFree));
+            return true;
+        }
+        catch (Exception error)
+        {
+            if (root is not null && GodotObject.IsInstanceValid(root)) root.QueueFree();
+            GD.PushWarning($"[KingdomGeneral] Combat cue {c.Effect}: {error.Message}");
+            return false;
+        }
+    }
+    private static bool Sequence(Route route, Vector2 center, Vector2 feet, Vector2? source, int repeats, float spread=120)
+    {
+        var played=false;
+        foreach(var scheduled in Plan(route,repeats)) played |= SpawnCue(scheduled,center,feet,source,spread);
+        return played;
+    }
     public static int Repeats(GeneralCard card, Route route) => card.DesignId switch
     {
         "GENERAL_REPEATING_CROSSBOW" => card.IsUpgraded ? 6 : 5,
@@ -158,44 +266,27 @@ public static class GeneralCombatEffects
         if (route.Target == "enemyArea" && area.Length > 0)
         {
             var center = area.Aggregate(Vector2.Zero, (v, p) => v + p) / area.Length;
-            played |= Sequence(route, center, Center(card.Owner.Creature), repeats);
+            var footPoints=targets.Select(Feet).OfType<Vector2>().ToArray();
+            var feet=footPoints.Length>0 ? footPoints.Aggregate(Vector2.Zero,(v,p)=>v+p)/footPoints.Length : center;
+            var spread=Math.Max(120, (area.Max(p=>p.X)-area.Min(p=>p.X))/2);
+            played |= Sequence(route,center,feet,Center(card.Owner.Creature),repeats,spread);
         }
-        else foreach (var target in targets.Where(c => c.IsAlive))
+        else foreach(var target in targets.Where(c=>c.IsAlive))
+            if(Center(target) is {} center)
+                played |= Sequence(route,center,Feet(target) ?? center,Center(card.Owner.Creature),repeats);
+        if (played)
         {
-            if (Center(target) is not { } center) continue;
-            for (var i = 0; i < repeats; i++)
-                for (var j = 0; j < route.Effects.Length; j++)
-                {
-                    var key = route.Effects[j]; var point = Ground(key) ? Feet(target) ?? center : center;
-                    if (key == "StormCloud" && i > 0) continue;
-                    // Tall ray textures end at the target rather than bisecting it.
-                    if (key is "ThunderRay" or "FlashLightning") point += new Vector2(0, -270);
-                    if (key == "StormCloud") point += new Vector2(0, -155);
-                    if (key == "SoulFall") point += new Vector2(0, -100);
-                    var from = route.Travel && j == 0 ? key == "Fireball" ? point + new Vector2(-100, -320) : Center(card.Owner.Creature) : null;
-                    var hitDelay = route.Travel && j > 0 ? .22f : key == "SoulHit" ? .43f : key == "StormBolt" ? .1f : 0;
-                    played |= Spawn(key, point, i * route.Gap + hitDelay, from, key == "StormBolt" ? center + new Vector2(0, -155) : null);
-                }
+            var wait=route.ImpactDelay+Math.Max(0,repeats-1)*route.Gap;
+            await Cmd.CustomScaledWait(wait,wait);
         }
-        if (played) await Cmd.CustomScaledWait(route.ImpactDelay, route.ImpactDelay);
     }
     public static async Task PlayResolvedTarget(GeneralCard card, Creature target)
     {
         // The native attack has already chosen this target. Never make a second
         // random selection or imply that a random attack hits every enemy.
         if (!Enabled || !target.IsAlive || !Routes.TryGetValue(card.DesignId, out var route) || route.Target != "resolved" || Center(target) is not { } center) return;
-        var played = false;
-        foreach (var key in route.Effects)
-            played |= Spawn(key, key == "ThunderRay" ? center + new Vector2(0, -270) : Feet(target) ?? center);
+        var played=Sequence(route,center,Feet(target) ?? center,Center(card.Owner.Creature),1);
         if (played) await Cmd.CustomScaledWait(route.ImpactDelay, route.ImpactDelay);
-    }
-    private static bool Sequence(Route route, Vector2 point, Vector2? source, int repeats)
-    {
-        var played = false;
-        for (var i = 0; i < repeats; i++)
-            for (var j = 0; j < route.Effects.Length; j++)
-                played |= Spawn(route.Effects[j], point, i * route.Gap + (route.Travel && j > 0 ? .22f : 0), route.Travel && j == 0 ? source : null);
-        return played;
     }
     public static async Task PlayOverseer(Creature source, IEnumerable<Creature> targets, string clip)
     {

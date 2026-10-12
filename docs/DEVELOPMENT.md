@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-12（Asia/Shanghai）。v0.13.26已接入21张主动技能/法术牌动画和魔眼强化攻击特效，31组原作特效、598帧。纯被动及兵营防御技能不加特效，兵营主动攻击只显示攻击特效。748项专项及既有回归、独立引擎播放/清理通过；临时测试包已部署，实际游戏显示待反馈。最近游戏验收v0.13.25已清理并保存标签。
+更新日期：2026-10-13（Asia/Shanghai）。v0.13.27补齐21张主动技能/法术牌的分阶段特效，共86组原作素材、1874帧。火雨采用原作满科技10颗陨石、约2.7秒连续落雨，含尾焰/阴影/爆炸/焦土；画面次数不增加伤害。3024项特效专项及既有回归、86组播放清理和21路由完整时间线探针通过。v0.13.26魔眼特效获用户认可，卡牌缺阶段反馈已修复，旧包已清理；本轮待游戏复测，最近完整验收标签仍为v0.13.25。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -64,9 +64,9 @@ GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立Gener
 
 用户指定纯被动不加特效；兵营仅主动攻击技能显示血花/命中等攻击特效，不新增兵营或士兵本体。多重战斧、驯鹰者、知识之卷、完美闪避保持无新增特效；呼叫援军不加法术特效。圣骑士本人神圣打击继续既有原作动画与地面冲击，不受这次卡牌筛选影响。
 
-GeneralCombatEffects将原作PNG/帧表内嵌DLL，使用原生AnimatedSprite2D/SpriteFrames，挂在本战CombatVfxContainer。原30 FPS、非循环；有限且绑定节点的Tween管理延迟、移动、淡出和释放，退出房间取消延迟，不等待必须到达的动画信号。仅缓存不可变纹理/帧资源，TestMode/NonInteractiveMode跳过原生节点；异常不阻断牌效。不改伤害、层数、出牌次数、冷却、存档或玩法随机流，不在预览/悬停/冷却返回时播放。技能动画可随真实重复结算重播，升级音效仍保持原有IsFirstInSeries规则。
+GeneralCombatEffects按sources.json的sequence逐阶段播放原作素材：发射/飞行、命中、持续和收尾独立排程，保留30 FPS；循环段明确限定时长，非循环段不得短于完整帧数。Plan驱动实际卡牌路由；重复出牌的每轮保留整套阶段。按原生目标与脚下落点摆放，投射物/尾迹共用轨迹、部分弹道有弧度，地面层在飞行层下，分段素材共用原轴心和比例。每节点只有有限Tween负责延迟/位移/淡出/释放，退出房间自动取消；只缓存不可变帧和纹理。TestMode/NonInteractiveMode跳过展示，异常不阻断牌效，不增加伤害、状态、存档或玩法随机调用。火雨等待2.72秒主过程完成再结算，重复弹幕等待最后一发，焦土等残留仍有限且退出取消。升级语音的IsFirstInSeries规则不变。
 
-extract_combat_effects.py只读六代现装图集/动画表及本机FL版一代闪电；31张PNG图集、598帧、7599099字节。还原trim/alias/旋转，六代EXO3按原部件轴心与仿射层离线合成；kr_plain_literal.py仅接受封闭字面表，不执行Lua。三代闪电命中特效以原半幅在实际切边镜像拼成完整冲击；五代地面冲击动画表写33帧但现装图集仅32帧，使用32帧原件，不虚构缺帧。原件/帧区域/适配与SHA256见Assets/CombatEffects/sources.json，--check逐字节复现；不导入塔本体，不修改原作安装文件或游戏PCK。
+extract_combat_effects.py与combat_effect_sequences.py只读六代现装图集/动画表及本机FL版一代闪电；86张PNG图集、1874帧、17833100字节。还原trim/alias/旋转，六代EXO3按原部件轴心与仿射层合成，入场/循环/退场统一比例；仅解析封闭字面表，不执行Lua。三代闪电原半幅镜像拼合、魔眼32帧现装资源适配保持；魔眼三组帧配置及PNG与v0.13.26逐字节一致。火雨采用原作3基础＋2科技、5灾变的视觉配置，0.33秒间隔、10颗、5秒焦土；灵魂冲击3次落点含已研究技能的灵魂视觉，群簇6枚散片、弹道散布与无限环境循环时长为回合制展示适配，不产生额外伤害。传送保留121帧循环完整周期，皇家号令保留完整161帧退场。守护圣域的proj动画定义在现装图集中无对应帧，不虚构或借用其他弹体，保留命中/治疗/护盾完整阶段。原件、帧、改编与SHA256见Assets/CombatEffects/sources.json，--check逐字节复现；不导入塔本体，不改原作安装文件或尖塔PCK。
 
 18张防御塔技能来源牌按TowerSkillPortraits清单接入原作技能升级音效，共18个原始Ogg、403968字节，无转码。其中17张按原建造菜单的upgrade_power与技能名称/图片绑定核对；狂袭箭矢是六代研究终极技能，无战斗菜单升级语音，使用原研究购买的GUIBuyUpgrade通用升级声，来源清单明确区分。四代完美风暴核对deep_devils_storm_upgrade与技能upgrade_sound，不使用攻击声。
 
@@ -169,7 +169,7 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 
 ## 6. 代码组织与定位
 
-- `Mechanics/GeneralCombatEffects.cs`：21牌及魔眼原作攻击特效；共享GeneralActionCard及独立动脉打击/天降火雨入口，随机闪电在原生选敌后播放。`scripts/extract_combat_effects.py`＋`kr_plain_literal.py`负责只读提取，`test_combat_effect_render.py`＋`tests/native/combat_effect_probe.gd`负责独立引擎播放与清理核验。
+- `Mechanics/GeneralCombatEffects.cs`：21牌及魔眼原作攻击特效；共享GeneralActionCard及独立动脉打击/天降火雨入口，随机闪电在原生选敌后播放。`scripts/extract_combat_effects.py`＋`kr_plain_literal.py`负责只读提取，`combat_effect_sequences.py`维护阶段时间线，`check_combat_effect_completeness.py`锁定缺阶段回归；`test_combat_effect_render.py`及--timeline以两种独立原生探针验证单素材与组合序列、清理。
 
 - `Entry.cs`、`Characters/General.cs`与CardPools/RelicPools/PotionPools：注册、角色起始配置和独立内容池。
 - `Cards/Models`：99个卡牌模型；`GeneralCard`/`GeneralHeroCard`/`GeneralSpellCard`负责共享描述、头像、英雄语音及冷却入口；`GeneralTowerCard`/`GeneralTowerAudio`负责IV牌建造音效；`GeneralSpellAudio`从`GeneralActionCard`与独立`GeneralRainOfFire`入口播放原作法术音效；`GeneralTowerSkillAudio`从`GeneralActionCard`与独立`GeneralSwordThrust`播放技能升级声；`GeneralTowerSkillPortraits`复用知识之卷Power图标；`GeneralHeroSkillAudio`负责6种技能声音，`GeneralCardPowerIcons`复用13种科技/英雄技能Power图标。
@@ -239,7 +239,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-v0.13.26 Release与SmokeTests构建零警告零错误；748项CombatEffectChecks覆盖21路由/5排除项、31图集内嵌SHA256及598帧边界、真实OnPlay/魔眼异步入口和TestMode退出。全部既有回归通过，包括99模型/198描述/99升级、144事件/834事件动画、448士兵动画、158 IV塔、100多人及全部状态/牌效。51原生资源路径/两文件包及原作提取--check通过。独立最小PCK引擎探针实际解码31组PNG并构建SpriteFrames，567次帧推进、31次播放结束/清理、退出场景取消延迟通过，截图已查看；不加载游戏工程、存档或其他Mod，不等同于完整C#战斗路由/游戏画面验收。实际大小、朝向、时序和重复结算显示待用户反馈。
+v0.13.27 Release/SmokeTests构建零警告零错误，3024项CombatEffectChecks及全部既有回归通过（99模型/198描述/99升级、144事件/834事件动画、448士兵动画、全部状态与牌效）。check_combat_effect_completeness.py在旧包上复现火雨只有每敌人一颗且无序列，修复后核验10颗、2秒后仍有落点、残留及12个多层路由通过，魔眼资源逐字节保持。原作提取--check通过。独立原生引擎解码86组、1788次帧推进、86次播放结束/清理；--timeline按21路由播放423个分层节点，10次陨石发射/命中、全部清理通过，6个时间点截图已查看。探针不加载游戏工程/存档/其他Mod，使用GDScript独立执行同源序列，不等同于C#战斗实际画面或全部联机/读档验收；原作程序化随机散布改为确定性展示。
 
 v0.13.25 Release零警告零错误；17项OverseerPresentationChecks验证中央站位、两侧间距、40%缩放、原曲内嵌字节/哈希、实际ModSound构造到解码入口、Music分类及5个真实生命周期补丁注册。834项动画、144项事件与全部既有回归通过，99牌/198描述/99升级预览、448士兵动画等保持；51原生资源路径和两文件包检查通过。原作动画/音乐提取--check通过。独立最小PCK使用Dummy音频驱动验证96.350365秒Vorbis解码、播放推进、循环绕回及停止，3种本体11段非待机动作共1601次帧推进/11次结束通过，已查看居中放大待机截图。该探针不加载游戏工程/存档/Mod；真实游戏显示及音乐已获v0.13.25用户反馈通过并清理，完整读档/联机仍另行验证。
 
@@ -297,7 +297,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-v0.13.26已临时部署到指定mods/KingdomGeneral，仅本轮DLL/清单，receipt=installed-awaiting-user-test。独立combat-effects-baseline.py before/after对照v0.13.25清理快照核验6本体/8其他Mod SHA256和完整集合一致。用户测试结束并退出后，先执行after核验归属，再Remove与cleanup对照game-combat-effects-before.json；未验收，不创建v0.13.26标签。
+v0.13.26用户认可魔眼特效、反馈卡牌缺少阶段；游戏退出后已按combat-effects-baseline.py after→Remove→cleanup清理，6本体/8其他Mod与原before一致。本轮v0.13.27已临时部署到指定mods/KingdomGeneral，仅DLL/清单，receipt=installed-awaiting-user-test。complete-effects-baseline.py before/after对照v0.13.26清理快照，6本体/8其他Mod SHA256及完整集合一致；独立原before为game-complete-effects-before.json。用户复测退出后先after核验两文件归属，再Remove与cleanup；源码和artifacts保留。未验收，不创建v0.13.26或v0.13.27验收标签。
 
 v0.13.25魔眼居中放大及五代末关BGM已获用户“没有问题”反馈（实现9009e16），游戏已退出。overseer-presentation-baseline.py after核验两文件归属/哈希后执行Remove与cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录；保存v0.13.25验收，不补造v0.13.24标签，不扩大为全部读档/联机验证。
 
@@ -333,7 +333,7 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 
 ### 已完成
 
-- [x] v0.13.26接入21牌主动技能/法术与魔眼强化攻击特效，748项专项/既有回归和独立引擎31组播放/清理通过；纯被动、兵营防御技能及呼叫援军不加特效。
+- [x] v0.13.27补齐21牌阶段/图层，3024项专项及既有回归、86组播放清理和21路由423节点时间线通过；火雨约2.7秒10颗，仅展示。纯被动、兵营防御技能及呼叫援军仍排除。
 
 - [x] 99牌效果、双英雄、12 IV塔、8士兵、10法术及持续状态。
 - [x] 六件遗物、三瓶药水、两个专属事件/三敌人、21段57句对白与两先古取得入口。
@@ -360,7 +360,7 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 
 ### 真正待办
 
-- [ ] 用户复测v0.13.26：魔眼射线/连击冲击、21牌特效目标/大小/朝向、多段和冷却法术；退出后按本轮before/receipt清理，再依反馈保存验收标签。
+- [ ] 用户复测v0.13.27：火雨连续落雨/尾迹/落点/焦土，其他21牌缺失阶段、尺寸、时序与残留；魔眼已经认可不重复扩大验收。退出后按本轮独立before/receipt清理，再依反馈保存验收标签。
 
 v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；v0.13.23士兵原作图片与动画已获用户游戏反馈通过，临时包已核验清理。
 

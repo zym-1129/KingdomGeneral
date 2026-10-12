@@ -39,18 +39,18 @@ func run() -> void:
 			frames.add_frame("effect", atlas, 10.0 if a.frames.size() == 1 else 1.0)
 		var item := Node2D.new()
 		root.add_child(item)
-		item.position = Vector2((i % 5) * 300 + 150, (i / 5) * 250 + 130)
+		item.position = Vector2((i % 9) * 166 + 83, (i / 9) * 165 + 85)
 		var sprite := AnimatedSprite2D.new()
 		item.add_child(sprite)
 		sprite.sprite_frames = frames
 		sprite.centered = false
-		sprite.scale = Vector2.ONE * min(a.displayScale, 210.0 / max(a.canvas[0], a.canvas[1]))
+		sprite.scale = Vector2.ONE * min(a.displayScale, 140.0 / max(a.canvas[0], a.canvas[1]))
 		sprite.position = -Vector2(a.canvas[0], a.canvas[1]) * sprite.scale / 2
 		sprite.frame_changed.connect(func(): changes += 1)
 		sprite.animation_finished.connect(func(): finished += 1)
 		var label := Label.new()
 		label.text = a.id
-		label.position = Vector2(-140, -115)
+		label.position = Vector2(-80, -80)
 		item.add_child(label)
 		item.tree_exited.connect(func(): removed += 1)
 		items.append(item)
@@ -66,7 +66,7 @@ func run() -> void:
 	await create_timer(0.18).timeout
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(output + "/impact.png")
-	await create_timer(2.2).timeout
+	await create_timer(5.6).timeout
 	require_ok(changes > 500 and finished == config.entries.size() and removed == config.entries.size(), "Frames advance, finish and free")
 	# Room disposal cancels a delayed, bound tween and frees its effect children.
 	var room := Node2D.new()

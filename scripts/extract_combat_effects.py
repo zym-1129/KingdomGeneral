@@ -12,6 +12,7 @@ from extract_soldier_animations import literal_animations, numbers
 from kr_literal_tables import array
 from kr_plain_literal import read_literal
 from kr_luajit_constants import prototypes
+import combat_effect_sequences as complete
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'src/KingdomGeneral/Assets/CombatEffects'
@@ -140,6 +141,7 @@ def main(common,fl_root,check):
             if b:bbox=b if bbox is None else (min(bbox[0],b[0]),min(bbox[1],b[1]),max(bbox[2],b[2]),max(bbox[3],b[3]))
         assert bbox,key
         # Crop only the union, preserving motion; native scale is applied later.
+        if origin is None and key.startswith(('WinterTornado','WinterGround','SanctuaryShield')):origin=[w/2,h/2]
         x0,y0,x1,y1=bbox;frames=[(im.crop(bbox),meta) for im,meta in frames];w,h=x1-x0,y1-y0
         origin=([w/2,h] if key in ['FireColumn','FrostSpikes','SoulHit','ThunderHit'] else [w/2,h/2]) if origin is None else [origin[0]-x0,origin[1]-y0]
         columns=min(8,max(1,4096//w));capacity=columns*max(1,4096//h);files=[];records=[]
@@ -152,7 +154,7 @@ def main(common,fl_root,check):
             files.append(dict(file=file,sha256=sha(raw),size=list(sheet.size)))
         entries.append(dict(id=key,game=g,fps=30,canvas=[w,h],origin=origin,displayScale=round(maxsize/max(w,h),6),
             files=files,frames=records,source=source))
-    for key,g,anim,maxsize in SPRITES:
+    for key,g,anim,maxsize in SPRITES+complete.SPRITES:
         if anim.startswith('@'):names=[anim[1:]];source={'literalFrame':names[0]}
         else:
             a,path=animations(g)[anim];read(g,path)
@@ -196,11 +198,15 @@ def main(common,fl_root,check):
         assert crop.size==(pw,ph);l,t=round((sw-pw)/2+ox),round((sh-ph)/2-oy)
         full=Image.new('RGBA',(sw,sh));full.paste(crop,(l,t))
         return full,dict(name=name,metadata=path.relative_to(g4).as_posix(),atlas=tex.relative_to(g4).as_posix(),region=[x,y,w,h],rotated=info['textureRotated'])
-    for key,basename,anim,maxsize in PLISTS:
+    for key,basename,anim,maxsize in PLISTS+complete.PLISTS:
+        if basename.startswith('@'):
+            frames=[pcut(basename[1:])]
+            save(key,4,frames,maxsize,dict(literalFrame=basename[1:]))
+            continue
         path,=list((g4/'KR4/Animations').rglob(basename));raw=record('4:'+path.relative_to(g4).as_posix(),path.read_bytes());a=plistlib.loads(raw)['animations'][anim]
         frames=[pcut(a['prefix']+f'_{i:04}.png') for i in range(a['fromIndex'],a['toIndex']+1)]
         save(key,4,frames,maxsize,dict(animationTable=path.relative_to(g4).as_posix(),animation=anim))
-    for key,relative,clip,maxsize in EXOS:
+    for key,relative,clip,maxsize in EXOS+complete.EXOS:
         path='kr6/data/exoskeletons/'+relative;d=read_literal(read(6,path));assert d['version']==3 and d['fps']==30
         sourceframes=array(next(a for a in array(d['animations']) if a['name']==clip)['frames']);cache={}
         def parts(frame):
@@ -257,8 +263,31 @@ def main(common,fl_root,check):
         record('4:'+path,(g4/path).read_bytes())
     for r in ROUTES:
         r['impactDelay']=.4 if r['cardId']=='GENERAL_HELLFIRE_PILLAR' else .43 if r['cardId']=='GENERAL_SOUL_IMPACT' else .22 if r['travel'] else .07
+    recipes=complete.sequences()
+    for r in ROUTES:
+        recipe=recipes[r['cardId']]
+        r['sequence']=recipe['sequence']
+        r['effects']=list(dict.fromkeys(c['effect'] for c in r['sequence']))
+        if recipe['wait'] is not None:r['impactDelay']=recipe['wait']
+        if r['cardId'] in ['GENERAL_RAIN_OF_FIRE','GENERAL_SOUL_IMPACT','GENERAL_FOUR_FRONT_ASSAULT']:
+            r['target']='enemyArea';r['repeat']=1;r['gap']=0
+        if r['cardId']=='GENERAL_DRAGON_BREATH':r['repeat']=1;r['gap']=0
+        if r['cardId'] in ['GENERAL_RAIN_OF_ARROWS','GENERAL_REPEATING_CROSSBOW']:r['gap']=.16
+        if r['cardId']=='GENERAL_ANTI_CAVALRY':r['gap']=.28
+    # A family keeps one pixels-per-source-unit ratio across its in/loop/out.
+    # Independent per-clip fit would cause obvious size jumps at transitions.
+    for family in ['RoyalKing','RoyalRug','TeleportSigil','TeleportParticles','WinterTornado','WinterGround','SanctuaryShield']:
+        members=[e for e in entries if e['id'].startswith(family)]
+        scale=min(e['displayScale'] for e in members)
+        for e in members:e['displayScale']=scale
+    # Royal rug/king come from EXOs sharing the same world pivot and must also
+    # share one scale, not independently fit their differing visible bounds.
+    royal=[e for e in entries if e['id'].startswith(('RoyalKing','RoyalRug'))]
+    for e in royal:e['displayScale']=min(x['displayScale'] for x in royal)
+    for path in ['all/scripts.lua','kr1/upgrades.lua']:
+        read(1,path)
     manifest=dict(version=1,entries=entries,cards=ROUTES,excluded=EXCLUDED,templateEvidence=evidence,originalHashes=originals,
-        notes='Original effect sprites only; no tower bodies or added soldier actors. Barracks offensive cards use original blood/hit FX. Passive and defensive barracks cards excluded by user. One-shot playback; finite original loops shown once. Enlarged for StS2; no damage/status/RNG changes.')
+        notes='Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and 5s scorched earth. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes.')
     outputs['sources.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf8')
     if check:
         assert {p.name for p in OUT.iterdir() if p.is_file()}==set(outputs)
