@@ -1,0 +1,582 @@
+{
+  "version": 1,
+  "scope": "Twenty non-Soul card routes reviewed; fifteen controller-derived programs corrected. Original damage and source-game logic are not executed.",
+  "sources": {
+    "1:kr1/game_scripts.lua": {
+      "sha256": "a22e4ef0e226214a96dca143f87bf1357ad127643b4b24db57d07fad858638ba",
+      "functions": [
+        {
+          "firstLine": 173,
+          "lastLine": 333,
+          "offset": 5259,
+          "length": 3558,
+          "sha256": "22040a9c1476475337879261d2505360811b02beb77a4ed59cc86875af8359c4",
+          "instructions": 483
+        },
+        {
+          "firstLine": 643,
+          "lastLine": 742,
+          "offset": 15294,
+          "length": 2253,
+          "sha256": "164e890d62ada5f205c127bdd3ffded86457ec3950ed0e64109dad902bd2e8a5",
+          "instructions": 283
+        },
+        {
+          "firstLine": 6446,
+          "lastLine": 6459,
+          "offset": 144046,
+          "length": 531,
+          "sha256": "8b530761edd81ce2da97cc641b5ea613e03fae6d58889e74aa0945ebfb83454b",
+          "instructions": 61
+        },
+        {
+          "firstLine": 6461,
+          "lastLine": 6520,
+          "offset": 144579,
+          "length": 1971,
+          "sha256": "42a966e4db0f9a81451645584586d6f0db35e0199dcf7c4b8e3a6bbde49b45f2",
+          "instructions": 277
+        }
+      ]
+    },
+    "1:all/scripts.lua": {
+      "sha256": "0e75a0581ba31a2d02f8eeea1ec5d4b81f4c6d042e10a7198f41d5ce20dfb98e",
+      "functions": [
+        {
+          "firstLine": 2138,
+          "lastLine": 2155,
+          "offset": 43460,
+          "length": 468,
+          "sha256": "a772787cb7f1c9496239e31497ee3c67bcc276b7390f2e4fe3b2e2caf3a2d056",
+          "instructions": 52
+        },
+        {
+          "firstLine": 2157,
+          "lastLine": 2299,
+          "offset": 44266,
+          "length": 3549,
+          "sha256": "3f323fbeaced623af33f59f3fa8caa05ef5aab4dd20254a370f6026ad7e5a19e",
+          "instructions": 465
+        },
+        {
+          "firstLine": 3130,
+          "lastLine": 3144,
+          "offset": 68640,
+          "length": 514,
+          "sha256": "54da470052aa9df5d57668bd1851c00e880d4463ce68424f7b2e59988318fe2b",
+          "instructions": 70
+        },
+        {
+          "firstLine": 3146,
+          "lastLine": 3236,
+          "offset": 69156,
+          "length": 2709,
+          "sha256": "817fd1f69ceb908c779908e7911cd94beab4f3cf62938c701c37cf563a7dd30b",
+          "instructions": 387
+        }
+      ]
+    },
+    "1:kr1/game_templates.lua": {
+      "sha256": "715cdb42f38382070eeadea7b0160e86ac0a9e43234555d7944dcde5b807468e",
+      "functions": []
+    },
+    "1:all/components.lua": {
+      "sha256": "84ae7cf5a71dfe3002a4e912040c90dec74cc6cb28ac6e1a696c8644384c447f",
+      "functions": []
+    },
+    "2:kr2/game_scripts.lua": {
+      "sha256": "4f9bc3396afe002b1f4defd627ab17eba8dfa7fbffd608e62fcb5e9312522f2e",
+      "functions": [
+        {
+          "firstLine": 2457,
+          "lastLine": 2743,
+          "offset": 54917,
+          "length": 6409,
+          "sha256": "e5a1e648f680d18d93dc9dec534bd43ab1525543ba6aa4e3fc7f26cfc06b00f0",
+          "instructions": 791
+        },
+        {
+          "firstLine": 3201,
+          "lastLine": 3457,
+          "offset": 72068,
+          "length": 5692,
+          "sha256": "0c496715f275e1f08ff31a3f56b0571c63d94179d183bbdb07ff51e43c37c484",
+          "instructions": 715
+        }
+      ]
+    },
+    "2:kr2/game_templates.lua": {
+      "sha256": "7aa84f39eebf1c09793224c472203e303539f927579d84a8e31ce96d4d0f6fb5",
+      "functions": []
+    },
+    "2:all/scripts.lua": {
+      "sha256": "0e75a0581ba31a2d02f8eeea1ec5d4b81f4c6d042e10a7198f41d5ce20dfb98e",
+      "functions": [
+        {
+          "firstLine": 4568,
+          "lastLine": 4596,
+          "offset": 101971,
+          "length": 801,
+          "sha256": "ff6a8902dbbd4a318a83c1cd14412b7b0f755087db977f8431368b8a6e49870c",
+          "instructions": 91
+        },
+        {
+          "firstLine": 4598,
+          "lastLine": 4705,
+          "offset": 103106,
+          "length": 2051,
+          "sha256": "45f852f0879bf240838e52ad18dd39483eb757bb3258a9089847aef7dcb56cbe",
+          "instructions": 278
+        }
+      ]
+    },
+    "3:kr3/game_scripts.lua": {
+      "sha256": "40c4cc9989e9700874883fd88ae7dcd3bfb9d79168dd99c524218c11cefa7fe2",
+      "functions": [
+        {
+          "firstLine": 1709,
+          "lastLine": 1884,
+          "offset": 43453,
+          "length": 3595,
+          "sha256": "23c7bcc68a8977e983fb5129c00787a2d4438c6a26de4cc7f82f3503155f59a3",
+          "instructions": 472
+        },
+        {
+          "firstLine": 1901,
+          "lastLine": 2083,
+          "offset": 47461,
+          "length": 3671,
+          "sha256": "a95ebcae233f439732a35e5172b595d6fa323f8838912557f9e5e4c37d4734c2",
+          "instructions": 493
+        },
+        {
+          "firstLine": 16412,
+          "lastLine": 16609,
+          "offset": 402441,
+          "length": 3639,
+          "sha256": "a0ef2fbf0b35ecf4bd6dcfd90470d689f6533463808751e4ad445b39aada31b5",
+          "instructions": 486
+        }
+      ]
+    },
+    "3:kr3/game_templates.lua": {
+      "sha256": "324276f9e73d5edf3ebf43afd5008f27819bb9ec71cfb303ccedf914c88c285c",
+      "functions": []
+    },
+    "3:kr3/upgrades.lua": {
+      "sha256": "9bb127ff57d1c101f968ad76b48a8019e44500bd5681bd4520175003ea063b71",
+      "functions": []
+    },
+    "3:all/components.lua": {
+      "sha256": "84ae7cf5a71dfe3002a4e912040c90dec74cc6cb28ac6e1a696c8644384c447f",
+      "functions": []
+    },
+    "5:kr5/scripts_game.lua": {
+      "sha256": "4c252a518430eb260a410721d51cc2a6e66711dd5828acab4e6fcc5fb12459cf",
+      "functions": [
+        {
+          "firstLine": 48985,
+          "lastLine": 49121,
+          "offset": 1152945,
+          "length": 1340,
+          "sha256": "66acc7ad2e13036e41454b421cad5a174a8b4a9d1df9f66d661fbad5791a07fb",
+          "instructions": 178
+        },
+        {
+          "firstLine": 50079,
+          "lastLine": 50148,
+          "offset": 1176963,
+          "length": 1752,
+          "sha256": "944bb3215bc0cb70df3c975f28c3d0e4b6862eb066c0da0b29fcff6ea9de6779",
+          "instructions": 224
+        }
+      ]
+    },
+    "5:kr5/templates_game.lua": {
+      "sha256": "13493a3572516fb2cf6958633d2bed2fee595f4b34a43510cf3afcde4097d609",
+      "functions": []
+    },
+    "6:kr6/scripts_game.lua": {
+      "sha256": "63b0e3708ea1cb1f11e6fb3a7cd336b68010be6740238f6964bec6ada2bbf12c",
+      "functions": [
+        {
+          "firstLine": 18624,
+          "lastLine": 19148,
+          "offset": 458829,
+          "length": 8607,
+          "sha256": "83723e5b103b782be43512c32b5d219408de69c365dd71a8a9e6710d5bb6b9eb",
+          "instructions": 1096
+        },
+        {
+          "firstLine": 19313,
+          "lastLine": 19387,
+          "offset": 472008,
+          "length": 1710,
+          "sha256": "1654ea2c117bcf13d0d68b670ef649713ff2fa2256620957da6e184e12f7c49e",
+          "instructions": 211
+        },
+        {
+          "firstLine": 19389,
+          "lastLine": 19426,
+          "offset": 473720,
+          "length": 906,
+          "sha256": "5a55da5a816eba44e0ae4691fc5f73158caf5560b68dac66fb2e56e12e466c7e",
+          "instructions": 121
+        },
+        {
+          "firstLine": 24145,
+          "lastLine": 24180,
+          "offset": 593477,
+          "length": 1243,
+          "sha256": "d337e2076126c6767e972cf3e932eca804fa2b5e09bb81500a47fc331d71e8c7",
+          "instructions": 143
+        },
+        {
+          "firstLine": 24182,
+          "lastLine": 24228,
+          "offset": 594722,
+          "length": 1064,
+          "sha256": "c254fc9238ef5f7574bdbd2d355b987a60710fdac833d9872dec478b9d9e726f",
+          "instructions": 143
+        },
+        {
+          "firstLine": 24245,
+          "lastLine": 24260,
+          "offset": 596062,
+          "length": 436,
+          "sha256": "76fa76c4ae686882d7570755e08093db1bce2736f5fbd8f17bcca0a347a15814",
+          "instructions": 49
+        },
+        {
+          "firstLine": 30306,
+          "lastLine": 30311,
+          "offset": 752408,
+          "length": 230,
+          "sha256": "e85a364a90f18596bb0f03c466239517a8d10f71cdc4806fe7db172f0285e316",
+          "instructions": 24
+        },
+        {
+          "firstLine": 30329,
+          "lastLine": 30550,
+          "offset": 753041,
+          "length": 5628,
+          "sha256": "d3678c79b64b1a2d50f5ba4af00402bdf94044701072f95e320fa2f555d3b9d1",
+          "instructions": 841
+        },
+        {
+          "firstLine": 31735,
+          "lastLine": 31801,
+          "offset": 788069,
+          "length": 1480,
+          "sha256": "a350f6d56aed5cb82d402604fa9221aa22b059e60fd4eebd3d5b762e0ba31079",
+          "instructions": 185
+        },
+        {
+          "firstLine": 31805,
+          "lastLine": 31877,
+          "offset": 789743,
+          "length": 1296,
+          "sha256": "0740b0eca71626b6c33fa79a194660a5619800ed267bab18b9de8bfa39121644",
+          "instructions": 159
+        },
+        {
+          "firstLine": 31879,
+          "lastLine": 31962,
+          "offset": 791437,
+          "length": 1277,
+          "sha256": "41dd068cce848a0e53b88a93597fb8c8872693618f8cfc589427f93477874724",
+          "instructions": 173
+        },
+        {
+          "firstLine": 32338,
+          "lastLine": 32399,
+          "offset": 801391,
+          "length": 1546,
+          "sha256": "0e54db73fc8fd5af62adfca3167353cdf1f8fc341de023082d95559d59394d30",
+          "instructions": 199
+        },
+        {
+          "firstLine": 32403,
+          "lastLine": 32684,
+          "offset": 802939,
+          "length": 7472,
+          "sha256": "5162332037a464ff130267acb5bffc075609cbe63d54187f3c1fab56bc07e16b",
+          "instructions": 978
+        },
+        {
+          "firstLine": 32908,
+          "lastLine": 33084,
+          "offset": 817446,
+          "length": 3611,
+          "sha256": "70b90e90d7d9085f3636db055e81185ef055f300f835d2b8ba5687804a141957",
+          "instructions": 444
+        },
+        {
+          "firstLine": 33170,
+          "lastLine": 33188,
+          "offset": 823043,
+          "length": 358,
+          "sha256": "b823de90e57e8a10b783b2fd404ca405f50d594ea4f3ab986b8107f99c256961",
+          "instructions": 43
+        }
+      ]
+    },
+    "6:kr6/templates_game.lua": {
+      "sha256": "372a9870be7049c2b046c8297a9b7ac37efbbc8332d123ae3bbd568666a9b715",
+      "functions": []
+    },
+    "6:kr6/data/balance/balance.lua": {
+      "sha256": "1b4d211efd1d32d37c7616a3b2ac6156feb6a412b97e895bfad8a0b541031783",
+      "functions": []
+    }
+  },
+  "nativeCloud": {
+    "executableSha256": "2dfffbc2d3aa520c8cc02808096b89271e9adbfbc9ce74cb7c78b6fe53f15fdf",
+    "functions": [
+      {
+        "startRva": "0x1a33a0",
+        "endRva": "0x1a3b3d",
+        "sha256": "9c9ee2344d208cd19f7c8039faccdb811c8f4df29060bf8fee59e601be7b727a",
+        "meaning": "KRCOFollowTarget init: floor offset, cooldown/action_time, travel loop, 0.3s fade-in"
+      },
+      {
+        "startRva": "0x1a2e40",
+        "endRva": "0x1a3189",
+        "sha256": "67e9893d9ff175d7e9c5ed2fd4be687fc1b0ec0bd1bf96db46ef43a88cf58d96",
+        "meaning": "update: target position, cooldown immediately shoots; callback awaits shoot animation; 0.5s fade on expiry"
+      },
+      {
+        "startRva": "0x1a2be0",
+        "endRva": "0x1a2d17",
+        "sha256": "b1d43b2f292c8a104c86cc31bae71cf91023e8328ee1078fb100d6fdf7b1f34b",
+        "meaning": "bob animation +/-3 original units in each 0.5-second half cycle"
+      },
+      {
+        "startRva": "0x1a2d20",
+        "endRva": "0x1a2e3d",
+        "sha256": "537d66fdee08862f9d416c62f3f61f69d0339170eeb7ea455be576e7632dbd13",
+        "meaning": "shoot completion returns to travel loop"
+      },
+      {
+        "startRva": "0x1a3b40",
+        "endRva": "0x1a3d2c",
+        "sha256": "66a3467ea89d0252fd241f99e942f1c871b50b89cbb424e54b2b62c7710a6ea1",
+        "meaning": "action_time callback creates proyectile at cloud position_shoot"
+      },
+      {
+        "startRva": "0x1a3190",
+        "endRva": "0x1a339b",
+        "sha256": "b717d5435d4ea21974b787b023f52e3651b82e50b8b5691e5e77b457c367b772",
+        "meaning": "expiry callback removes cloud object"
+      }
+    ]
+  },
+  "cards": {
+    "GENERAL_SWORD_THRUST": {
+      "game": 2,
+      "entity": "soldier_templar/mod_templar_arterial",
+      "controller": "all/scripts.lua mod_dps",
+      "result": "Bleeding attack FX only; soldier body excluded"
+    },
+    "GENERAL_FOCUS_FIRE": {
+      "game": 6,
+      "entity": "tower_archers_lvl4 timed_attacks[2] / fx_archers_skill_c_eagle / mod_archers_skill_c_weak",
+      "controller": "scripts_game.lua:18624/19389",
+      "birdFrames": 58,
+      "markDelay": 0.9333333333333333,
+      "markFrames": [
+        19,
+        16,
+        17
+      ]
+    },
+    "GENERAL_ANTI_CAVALRY": {
+      "game": 3,
+      "entity": "spear_forest_oak",
+      "controller": "game_scripts.lua:1901 + generic arrow",
+      "flight": 0.4666666666666667,
+      "projectile": "forestKeeper_proySpecial_0001-f",
+      "gravity": 900
+    },
+    "GENERAL_FOREST_AMBUSH": {
+      "game": 2,
+      "entity": "soldier_assassin sneak_attack",
+      "controller": "generic soldier melee / blood FX",
+      "result": "Blood impact only; soldier body excluded"
+    },
+    "GENERAL_CLEAR_STRAGGLERS": {
+      "game": 1,
+      "entity": "tower_musketeer attacks[4] / bomb_musketeer",
+      "controller": "game_scripts.lua:173 + all/scripts.lua:2138/2157",
+      "bullets": 6,
+      "flightFrames": [
+        4,
+        8
+      ],
+      "gravity": 900
+    },
+    "GENERAL_REPEATING_CROSSBOW": {
+      "game": 2,
+      "entity": "tower_crossbow attacks[2] / multishot_crossbow",
+      "controller": "game_scripts.lua:2457 + shotgun.update",
+      "speed": 600,
+      "cycleFrames": 3,
+      "shootFrame": 1
+    },
+    "GENERAL_ARTILLERY_COVER": {
+      "game": 2,
+      "entity": "tower_dwaarp / decal_dwaarp_pulse/scorched/smoke",
+      "controller": "game_scripts.lua:3201",
+      "pulse": 0.32,
+      "grow": 2.4,
+      "lavaAlphaTimes": [
+        0,
+        0.1,
+        3,
+        3.6
+      ],
+      "adaptation": "Six deterministic land patches around StS2 target area; no terrain/water branching"
+    },
+    "GENERAL_BRAVE_CHARGE": {
+      "game": 3,
+      "entity": "soldier_blade blade_dance",
+      "controller": "game_scripts.lua:1709 + generic melee blood FX",
+      "result": "Attack FX only; no soldier body or defensive dodge FX"
+    },
+    "GENERAL_GARRISON": {
+      "game": 6,
+      "entity": "decal_light_priestess_skill_a / aura_light_priestess_skill_a / armor_inc/heal",
+      "controller": "scripts_game.lua:24245/24145/24182",
+      "auraFrame": 6,
+      "persistentCycles": 1
+    },
+    "GENERAL_HELLFIRE_PILLAR": {
+      "game": 5,
+      "entity": "controller_tower_flamespitter_column",
+      "controller": "scripts_game.lua:50079",
+      "segments": 6,
+      "stepFrames": 2,
+      "columnAtFrame": 12,
+      "damageWaitFrames": 12,
+      "originalColumnScale": 0.75
+    },
+    "GENERAL_DRAGON_BREATH": {
+      "game": 4,
+      "entity": "deep_devils_shooter_lvl4.skills[0].object follow_target",
+      "controller": "KRCOFollowTarget",
+      "nativeCppControllerVerified": true,
+      "fullCppSourceRecovered": false,
+      "cooldown": 0,
+      "actionTime": 0,
+      "floorOffset": 65,
+      "rayDuration": 0.633,
+      "hitDelay": 0.066,
+      "bob": 3,
+      "bobHalfPeriod": 0.5,
+      "fadeIn": 0.3,
+      "fadeOut": 0.5,
+      "persistentCycles": 1
+    },
+    "GENERAL_FINISHING_FIRE": {
+      "game": 5,
+      "entity": "bullet_tower_ballista_skill_final_shot",
+      "controller": "scripts_game.lua:48985",
+      "imageWidth": 162.5,
+      "hitTimeFrames": 2,
+      "rayDurationFrames": 11,
+      "hitDelayFrames": 3,
+      "hitAtFrame": 3,
+      "timerOrigin": "hit_time, hit_delay and ray_duration compare against the same sprite.ts; waits are not additive"
+    },
+    "GENERAL_RAIN_OF_ARROWS": {
+      "game": 6,
+      "entity": "bullet_archers_lvl4 / arrow_fixedheight",
+      "controller": "scripts_game.lua:18624/30306/30329",
+      "height": 35,
+      "gravity": 900,
+      "flightFormula": "2*sqrt(2*35/900)",
+      "attackInterval": 0.3,
+      "adaptation": "Existing StS2 card hit count; original tower actor/ultimate background belongs to excluded tower body"
+    },
+    "GENERAL_FOUR_FRONT_ASSAULT": {
+      "game": 1,
+      "entity": "bomb_bfg_cluster / bomb_bfg_fragment",
+      "controller": "game_scripts.lua:643/6446/6461",
+      "parentFrames": 29,
+      "fragmentBaseFrames": 10,
+      "fragmentCount": 7,
+      "fragmentFlightFormula": "10/30+i/30*random(1,2)",
+      "gravity": 900
+    },
+    "GENERAL_RAIN_OF_FIRE": {
+      "game": 1,
+      "entity": "power_fireball_control",
+      "controller": "all/scripts.lua",
+      "result": "Accepted v0.13.30/v0.13.33 program retained byte-for-byte",
+      "userFallDuration": 0.3
+    },
+    "GENERAL_LIGHTNING_BOLT": {
+      "game": 1,
+      "entity": "FL lightning_attack",
+      "controller": "Flash lightning release",
+      "result": "Original ten-frame animation retained; no invented additional layer"
+    },
+    "GENERAL_ICE_LANCE": {
+      "game": 6,
+      "entity": "decal_power_wintersongs_wrath_elora / tornado/ground/fume/spikes",
+      "controller": "scripts_game.lua:32908/33170",
+      "spikeRings": 6,
+      "spikes": 18,
+      "spikeDelay": 0.05,
+      "spikeInterval": 0.1,
+      "tornadoDelayFrames": 1,
+      "groundDelayFrames": 15,
+      "groundScale": 0.75,
+      "persistentCycles": 1,
+      "adaptation": "Static floor rings replace forward/back subpaths; ambient particles bounded; no freeze gameplay imported"
+    },
+    "GENERAL_RUNE_SHIELD": {
+      "game": 6,
+      "entity": "power_royal_edict / king/rug/area/towerbuff",
+      "controller": "scripts_game.lua:31735/31879",
+      "persistentCycles": 1,
+      "areaFade": 1,
+      "confettiExcludedByUser": true,
+      "adaptation": "User-confirmed feet pivot; field one-loop hold replaces original short balance duration"
+    },
+    "GENERAL_HOLY_AEGIS": {
+      "game": 6,
+      "entity": "aura_teleportation_sigil / sigil / portal_particles",
+      "controller": "scripts_game.lua:32338/32403",
+      "particlesStart": "idle",
+      "particlesOffsetY": -20,
+      "scale": 0.8,
+      "endOrder": [
+        "particle out",
+        "sigil out"
+      ],
+      "persistentCycles": 1,
+      "adaptation": "One loop then hold last frame while longest layer completes; teleport FX only, no actual enemy relocation",
+      "teleportFlashTimes": [
+        0,
+        0.44
+      ]
+    },
+    "GENERAL_THUNDER_STRIKE": {
+      "game": 3,
+      "entity": "power_thunder_control / fx_power_thunder_1/2 + explosion/decal/rain",
+      "controller": "game_scripts.lua:16412",
+      "rainDrops": 20,
+      "rainFlight": 0.2,
+      "rainCycle": 0.1,
+      "adaptation": "Each existing StS2 resolved damage command shows one ray. Cosmetic rain displays one emission cycle; no additional source research hits, path search or screen-wide flash imported"
+    }
+  },
+  "limitations": [
+    "Readable Lua is an aid; bytecode hashes bind inspected functions, not a proof of complete decompiler correctness.",
+    "Static StS2 enemies replace moving path nodes. Cosmetic deterministic spread replaces source random choices.",
+    "Infinite/long fields show one complete loop. Barracks actors/defensive FX, passive-only skills and reinforcement spell remain excluded.",
+    "Native cloud callbacks are inspected machine code, not recovered full C++ source."
+  ],
+  "workflow": "Source binding → controller callbacks → motion/anchor/layers → failing regression → visual-only port → native timeline/cleanup → build/gameplay regression → temporary user test → exit/cleanup → Git acceptance tag"
+}

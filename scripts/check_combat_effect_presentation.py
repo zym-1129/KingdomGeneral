@@ -27,7 +27,7 @@ def main():
             end=max(end,c['at']+life)
         total=(end+(r['repeat']-1)*r['gap'])/r.get('playbackRate',1)
         assert r.get('originalSpeed') or total<=2.5, f"OVERLONG {r['cardId']}: {total:.3f}s including exit and ground"
-    assert sum(r.get('originalSpeed',False) for r in routes.values())==9,'All nine animated spells retain original speed'
+    assert sum(r.get('originalSpeed',False) for r in routes.values())==21,'All inspected skill/spell routes retain source clock'
     assert all(r['playbackRate']==1 for r in routes.values() if r.get('originalSpeed')),'Do not speed up source spell animations'
     rain=routes['GENERAL_RAIN_OF_FIRE']
     assert all(c.get('origin')=='verticalSky' and c.get('arc',0)==0 for c in rain['sequence'] if c['effect'] in ['Fireball','FireballTrail']),'Rain must fall vertically, with matching trails'

@@ -26,10 +26,12 @@ func travel_fraction(c: Dictionary, t: float) -> float:
 	return (10*k+k*(k+1)/2.0+15*max(0,n-5)+(t-n)*min(15,11+n))/215.0
 
 func projectile_position(c: Dictionary, start: Vector2, end: Vector2, scale: float, t: float) -> Vector2:
-	return path_point(start,end,c.get("arc",0)*scale,travel_fraction(c,t))
+	var arc: float = c.get("gravity",0)*pow(c.get("travelTime",0),2)/8 if c.get("gravity",0)>0 else c.get("arc",0)
+	return path_point(start,end,arc*scale,travel_fraction(c,t))
 
 func projectile_direction(c: Dictionary, start: Vector2, end: Vector2, scale: float, t: float) -> Vector2:
-	return end-start+Vector2(0,-4*c.get("arc",0)*scale*(1-2*t))
+	var arc: float = c.get("gravity",0)*pow(c.get("travelTime",0),2)/8 if c.get("gravity",0)>0 else c.get("arc",0)
+	return end-start+Vector2(0,-4*arc*scale*(1-2*t))
 
 func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	var a = assets[c.effect]
@@ -52,11 +54,13 @@ func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 			frames.add_frame("effect",atlas,10 if a.frames.size()==1 else 1)
 		cache[key]=frames
 	var duration: float = c.get("duration",0)
-	if not c.get("loop",false):
+	if not c.get("loop",false) and not c.get("holdLastFrame",false) and not c.get("exactDuration",false):
 		duration=max(duration,float(a.frames.size() if a.frames.size()>1 else (0 if duration>0 else 10))/a.fps)
 	duration/=rate
 	var arc: float = c.get("arc",0)*scale
 	var point := Vector2(220+c.get("x",0)*scale+c.get("lane",0)*120,260+c.get("y",0)*scale+(60 if c.get("ground",false) else 0))
+	if c.get("origin","")=="ownerPoint": point=Vector2(-100,260)
+	if c.get("lineFraction",-1)>=0: point=Vector2(-100,320).lerp(point,c.lineFraction)
 	if c.get("targetIndex",-1)>=0: point=Vector2(220+(int(c.targetIndex)%2)*100,260)
 	var start := point
 	match c.get("origin",""):
@@ -65,7 +69,7 @@ func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 		"impact": start=Vector2(220+c.get("lane",0)*120,320)
 		"owner": start=Vector2(-100,260)
 		"local": start=point+Vector2(c.get("startX",0),c.get("startY",0))*scale
-		"split": start=Vector2(220,260-85*scale)
+		"split": start=Vector2(220,320-85*scale)
 	var item := Node2D.new()
 	item.visible=false
 	item.z_index=10+c.get("z",0)
@@ -79,13 +83,16 @@ func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	sprite.speed_scale=rate
 	sprite.position=-Vector2(a.origin[0],a.origin[1])*c.get("sourceScale",a.displayScale)*scale*c.get("size",1)
 	item.position=projectile_position(c,start,point,scale,c.pathFraction) if c.get("pathFraction",0)>0 else (start if c.get("travelTime",0)>0 else point)
+	item.rotation=c.get("rotation",0)
+	if c.get("face","")!="":
+		item.rotation=(Vector2(-100,260)-point if c.face=="source" else (Vector2(220,260) if c.get("origin","")=="ownerPoint" else point)-Vector2(-100,260)).angle()
 	if c.get("pathFraction",0)>0: item.rotation=projectile_direction(c,start,point,scale,c.pathFraction).angle()
 	if c.get("beam","")!="":
-		var beam_start := Vector2(220,320-155*scale) if c.beam=="cloud" else Vector2(-100,260)
+		var beam_start := Vector2(220,320-130*scale) if c.beam=="cloud" else Vector2(-100,260)
 		var delta := point-beam_start
 		var vertical: bool = a.canvas[1]>a.canvas[0]
 		item.position=(point+beam_start)/2
-		sprite.scale=Vector2(a.displayScale*scale,delta.length()/a.canvas[1]) if vertical else Vector2(delta.length()/a.canvas[0],a.displayScale*scale)
+		sprite.scale=Vector2(a.displayScale*scale,delta.length()/a.canvas[1]) if vertical else Vector2(delta.length()/c.get("beamWidth",a.canvas[0]),a.displayScale*scale)
 		sprite.position=-Vector2(a.canvas[0],a.canvas[1])*sprite.scale/2
 		item.rotation=delta.angle()-(PI/2 if vertical else 0)
 	var initial := item.position
@@ -101,10 +108,11 @@ func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 		if c.get("travelTime",0)>0:
 			var u: float = min(1,t*duration*rate/c.travelTime)
 			item.position=projectile_position(c,start,point,scale,u)
-			item.rotation=projectile_direction(c,start,point,scale,u).angle()
+			if not c.get("fixedRotation",false): item.rotation=projectile_direction(c,start,point,scale,u).angle()
 		else: item.position=initial+Vector2(c.get("driftX",0),c.get("driftY",0))*scale*t
 		item.scale=Vector2.ONE*lerpf(1,c.get("grow",1),t)
-		if c.get("spin",0)!=0: item.rotation=c.spin*t
+		if c.get("spin",0)!=0: item.rotation=c.spin*t*duration*rate
+		if c.get("bob",0)!=0: item.position=initial+Vector2(0,c.bob*scale*sin(t*duration*rate*TAU/c.get("bobPeriod",1)))
 		var alpha: float = c.get("opacity",1)
 		if c.get("pulse",false): alpha*=1-abs(fmod(t*duration*rate,1)*2-1)
 		if c.get("fadeIn",0)>0: alpha*=min(1,t*duration*rate/c.fadeIn)
@@ -137,10 +145,18 @@ func run() -> void:
 			ground_line.width=1
 			container.add_child(ground_line)
 			continue # Dedicated source-controller probe: soul_impact_probe.gd.
+		var seq: Array = route.sequence.duplicate(true)
+		for c in seq:
+			if c.get("speed",0)>0:
+				var old: float = c.travelTime
+				c.travelTime=320/(c.speed*route.visualScale)
+				c.duration=c.travelTime
+				for hit in seq:
+					if hit.get("afterFlight","")==c.effect: hit.at+=c.travelTime-old
 		for r in int(route.repeat):
-			for c in route.sequence: spawn(c,(c.at+r*route.gap)/route.playbackRate,route.playbackRate,route.visualScale)
+			for c in seq: spawn(c,(c.at+r*route.gap)/route.playbackRate,route.playbackRate,route.visualScale)
 	var previous := 0.0
-	var times: Array = [.5,1.0,1.5,2.0,2.5,2.8,5.5,7.2]
+	var times: Array = [.5,1.0,1.5,2.0,2.5,2.8,5.5,11.5]
 	for time in times:
 		await create_timer(time-previous).timeout
 		previous=time

@@ -20,14 +20,14 @@ def main():
       'SOUL_IMPACT':{'SoulRay','SoulFall','SoulHit','SoulCrater','SoulSpirit','SoulSpiritHit','SoulSpiritTrail'},
       'ICE_LANCE':{'FrostSpikes','FrostSpikes2','FrostSpikes3','WinterTornadoIn','WinterTornadoLoop','WinterTornadoOut','WinterGroundIn','WinterGroundLoop','WinterGroundOut','WinterFlake','WinterGust'},
       'RUNE_SHIELD':{'RoyalKingIn','RoyalKingLoop','RoyalKingOut','RoyalRugIn','RoyalRugLoop','RoyalRugOut','RoyalAreaLoop','RoyalEdict','RoyalBuffLoop'},
-      'HOLY_AEGIS':{'TeleportSigilIn','TeleportSigilLoop','TeleportSigilOut','TeleportParticlesIn','TeleportParticlesLoop','TeleportParticlesOut','Teleport'},
+      'HOLY_AEGIS':{'TeleportSigilIn','TeleportSigilLoop','TeleportSigilOut','TeleportParticlesLoop','TeleportParticlesOut','Teleport'},
       'DRAGON_BREATH':{'StormCloudTravel','StormCloud','StormBolt','StormHit'},
       'FOUR_FRONT_ASSAULT':{'BombParent','BombSplit','BombFragment','ClusterHit','FireballCrater'},
-      'THUNDER_STRIKE':{'ThunderRay','ThunderRayAlt','ThunderHit','ThunderDecal','ThunderRainDrop','ThunderSplash'},
+      'THUNDER_STRIKE':{'ThunderRay','ThunderHit','ThunderDecal','ThunderRainDrop','ThunderSplash'},
       'GARRISON':{'SanctuaryHit','SanctuaryDecal','SanctuaryShield','SanctuaryShieldHold','SanctuaryShieldOut','SanctuaryHeal'},
       'ARTILLERY_COVER':{'LavaPulse','LavaSmoke','LavaGround'},
-      'FINISHING_FIRE':{'FinalBolt','FinalTrail','FinalHit'},
-      'FOCUS_FIRE':{'ArrowLaser','RevealHit'},
+      'FINISHING_FIRE':{'FinalBolt','FinalHit'},
+      'FOCUS_FIRE':{'EagleMarkBird','EagleMarkIn','EagleMarkLoop','EagleMarkOut'},
     }
     routes={r['cardId']:r for r in data['cards']}
     for id,required in phases.items():

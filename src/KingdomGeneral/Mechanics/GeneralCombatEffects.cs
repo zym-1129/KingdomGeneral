@@ -57,6 +57,19 @@ public static class GeneralCombatEffects
         public float DriftY { get; set; }
         public float Spin { get; set; }
         public string Beam { get; set; } = "";
+        public float BeamWidth { get; set; }
+        public float Speed { get; set; }
+        public float Gravity { get; set; }
+        public string AfterFlight { get; set; } = "";
+        public string Face { get; set; } = "";
+        public float LineFraction { get; set; } = -1;
+        public bool ExactDuration { get; set; }
+        public bool HoldLastFrame { get; set; }
+        public float Bob { get; set; }
+        public float BobPeriod { get; set; } = 1;
+        public float Rotation { get; set; }
+        public bool FixedRotation { get; set; }
+        public Cue Copy() => (Cue)MemberwiseClone();
     }
     public sealed record Scheduled(Cue Cue, float At, float Rate, float VisualScale);
     // Include dynamically counted volleys in the cap, not just the first shot.
@@ -69,7 +82,7 @@ public static class GeneralCombatEffects
             .SelectMany(i=>route.Sequence.Select(c=>new Scheduled(c,(c.At+i*route.Gap)/rate,rate,route.VisualScale))).ToArray();
     }
     public static float CardWait(Route route,int repeats) => (route.ImpactDelay+Math.Max(0,repeats-1)*route.Gap)/Rate(route,repeats);
-    public static float Lifetime(Cue cue, float rate=1) => (cue.Loop ? Math.Max(.01f,cue.Duration) :
+    public static float Lifetime(Cue cue, float rate=1) => (cue.Loop || cue.ExactDuration || cue.HoldLastFrame ? Math.Max(.01f,cue.Duration) :
         Math.Max(cue.Duration,(Assets[cue.Effect].Frames.Length==1 ? (cue.Duration>0 ? 0 : 10f) : Assets[cue.Effect].Frames.Length)/Assets[cue.Effect].Fps))/rate;
     public sealed class Route
     {
@@ -207,22 +220,45 @@ public static class GeneralCombatEffects
         "sky" => point+new Vector2(-100,-450)*scale,
         "owner" => owner ?? point,
         "local" => point+new Vector2(cue.StartX,cue.StartY)*scale,
-        "split" => center+new Vector2(0,-85)*scale,
+        "split" => (feet ?? center)+new Vector2(0,-85)*scale,
         _ => point
     };
     public static Vector2 ProjectilePosition(Cue cue,Vector2 start,Vector2 end,float scale,float t)
     {
         t=Math.Clamp(t,0,1);
-        return PathPoint(start,end,cue.Arc*scale,TravelFraction(cue,t));
+        var arc=cue.Gravity>0 ? cue.Gravity*cue.TravelTime*cue.TravelTime/8 : cue.Arc;
+        return PathPoint(start,end,arc*scale,TravelFraction(cue,t));
     }
     private static Vector2 ProjectileDirection(Cue cue,Vector2 start,Vector2 end,float scale,float t)
     {
-        return end-start+new Vector2(0,-4*cue.Arc*scale*(1-2*t));
+        var arc=cue.Gravity>0 ? cue.Gravity*cue.TravelTime*cue.TravelTime/8 : cue.Arc;
+        return end-start+new Vector2(0,-4*arc*scale*(1-2*t));
     }
     public static Vector2 EffectPoint(Cue cue,Vector2 center,Vector2 feet,float scale,float spread,Vector2[] enemies) =>
         cue.TargetIndex>=0 && enemies.Length>0 ? enemies[cue.TargetIndex%enemies.Length] :
         (cue.Ground ? feet : center)+new Vector2(cue.X*scale+cue.Lane*spread,cue.Y*scale);
-    private static bool SpawnCue(Scheduled scheduled, Vector2 center, Vector2 feet, Vector2? owner, float spread,Vector2[] enemies)
+    // Resolve distance-dependent original shotgun speed once per existing target.
+    // Cues are copied: cached recipes remain immutable across casts/players.
+    public static Scheduled[] ResolvePlan(Route route,int repeats,Vector2 center,Vector2 feet,Vector2? owner,float spread,Vector2[] enemies)
+    {
+        var plan=Plan(route,repeats);
+        for(var i=0;i<plan.Length;i++)
+        {
+            var s=plan[i];var c=s.Cue;
+            if(c.Speed<=0)continue;
+            var copy=c.Copy();var end=EffectPoint(c,center,feet,s.VisualScale,spread,enemies);
+            var start=ProjectileStart(c,end,center,owner,s.VisualScale,feet,spread);
+            copy.TravelTime=Math.Max(1f/30,start.DistanceTo(end)/(c.Speed*s.VisualScale));
+            copy.Duration=copy.TravelTime;
+            plan[i]=s with { Cue=copy };
+            var groupStart=i/route.Sequence.Length*route.Sequence.Length;
+            for(var j=groupStart;j<groupStart+route.Sequence.Length;j++)
+                if(plan[j].Cue.AfterFlight==c.Effect)
+                    plan[j]=plan[j] with { At=plan[j].At+(copy.TravelTime-c.TravelTime)/s.Rate };
+        }
+        return plan;
+    }
+    private static bool SpawnCue(Scheduled scheduled, Vector2 center, Vector2 feet, Vector2? owner, float spread,Vector2[] enemies,Vector2? ownerFeet=null)
     {
         var room = NCombatRoom.Instance;
         if (room is null || !GodotObject.IsInstanceValid(room)) return false;
@@ -233,6 +269,8 @@ public static class GeneralCombatEffects
             var a = Assets[c.Effect]; var duration = Lifetime(c,scheduled.Rate);
             var scale=scheduled.VisualScale; var pixels=(c.SourceScale>0 ? c.SourceScale : a.DisplayScale)*scale*c.Size;
             var point=EffectPoint(c,center,feet,scale,spread,enemies);
+            if(c.Origin=="ownerPoint")point=owner ?? point;
+            if(c.LineFraction>=0)point=(ownerFeet ?? owner ?? point).Lerp(point,c.LineFraction);
             var start=ProjectileStart(c,point,center,owner,scale,feet,spread);
             root = new Node2D { Name = "GeneralEffect" + c.Effect, Visible = false, ZIndex = 10 + c.Z,
                 Modulate = new Color(1, 1, 1, c.Opacity) };
@@ -241,13 +279,16 @@ public static class GeneralCombatEffects
                 Scale = Vector2.One*pixels, SpeedScale=scheduled.Rate, TextureFilter = CanvasItem.TextureFilterEnum.Linear };
             root.AddChild(sprite); room.CombatVfxContainer.AddChild(root);
             root.GlobalPosition = c.PathFraction > 0 ? ProjectilePosition(c,start,point,scale,c.PathFraction) : c.TravelTime > 0 ? start : point;
+            root.Rotation=c.Rotation;
+            if(c.Face!="" && owner is {} facing)
+                root.Rotation=(c.Face=="source" ? facing-point : (c.Origin=="ownerPoint" ? center : point)-facing).Angle();
             if(c.PathFraction>0) root.Rotation=ProjectileDirection(c,start,point,scale,c.PathFraction).Angle();
             if (c.Beam != "")
             {
-                var beamStart = c.Beam == "cloud" ? feet + new Vector2(0,-155)*scale : owner ?? point;
+                var beamStart = c.Beam == "cloud" ? feet + new Vector2(0,-130)*scale : owner ?? point;
                 var delta = point - beamStart; var vertical = a.Canvas[1] > a.Canvas[0];
                 root.GlobalPosition = (point + beamStart)/2;
-                sprite.Scale = vertical ? new Vector2(pixels,delta.Length()/a.Canvas[1]) : new Vector2(delta.Length()/a.Canvas[0],pixels);
+                sprite.Scale = vertical ? new Vector2(pixels,delta.Length()/a.Canvas[1]) : new Vector2(delta.Length()/(c.BeamWidth>0 ? c.BeamWidth : a.Canvas[0]),pixels);
                 sprite.Position = -new Vector2(a.Canvas[0],a.Canvas[1])*sprite.Scale/2;
                 root.Rotation = delta.Angle() - (vertical ? MathF.PI/2 : 0);
             }
@@ -262,11 +303,12 @@ public static class GeneralCombatEffects
                     var u = Math.Min(1, t*duration*scheduled.Rate/c.TravelTime);
                     owned.GlobalPosition = ProjectilePosition(c,start,point,scale,u);
                     var tangent = ProjectileDirection(c,start,point,scale,u);
-                    owned.Rotation = tangent.Angle();
+                    if(!c.FixedRotation)owned.Rotation = tangent.Angle();
                 }
                 else if (c.DriftX != 0 || c.DriftY != 0) owned.GlobalPosition=initial+new Vector2(c.DriftX,c.DriftY)*scale*t;
                 if (c.Grow != 1) owned.Scale=Vector2.One*Mathf.Lerp(1,c.Grow,t);
-                if (c.Spin != 0) owned.Rotation=c.Spin*t;
+                if (c.Spin != 0) owned.Rotation=c.Spin*t*duration*scheduled.Rate;
+                if(c.Bob!=0)owned.GlobalPosition=initial+new Vector2(0,c.Bob*scale*MathF.Sin(t*duration*scheduled.Rate*MathF.Tau/c.BobPeriod));
                 var alpha=c.Opacity;
                 if (c.Pulse) alpha*=1-Math.Abs((t*duration*scheduled.Rate%1)*2-1);
                 if (c.FadeIn>0) alpha*=Math.Min(1,t*duration*scheduled.Rate/c.FadeIn);
@@ -284,10 +326,17 @@ public static class GeneralCombatEffects
             return false;
         }
     }
-    private static bool Sequence(Route route, Vector2 center, Vector2 feet, Vector2? source, int repeats, float spread=120,Vector2[]? enemies=null)
+    private static bool Sequence(Route route, Vector2 center, Vector2 feet, Vector2? source, int repeats, out float wait, float spread=120,Vector2[]? enemies=null,Vector2? sourceFeet=null)
     {
         var played=false;
-        foreach(var scheduled in Plan(route,repeats)) played |= SpawnCue(scheduled,center,feet,source,spread,enemies ?? []);
+        var plan=ResolvePlan(route,repeats,center,feet,source,spread,enemies ?? []);
+        wait=CardWait(route,repeats);
+        for(var i=0;i<plan.Length;i++)
+        {
+            var s=plan[i];
+            if(s.Cue.Speed>0)wait=Math.Max(wait,s.At+s.Cue.TravelTime/s.Rate);
+            played |= SpawnCue(s,center,feet,source,spread,enemies ?? [],sourceFeet);
+        }
         return played;
     }
     public static int Repeats(GeneralCard card, Route route) => card.DesignId switch
@@ -308,7 +357,7 @@ public static class GeneralCombatEffects
             "enemies" or "enemyArea" => GeneralTowerDamage.Enemies(card.Owner.Creature),
             _ => play.Target is { IsAlive: true } target ? new[] { target } : []
         };
-        var repeats = Repeats(card, route); var played = false;
+        var repeats = Repeats(card, route); var played = false;var wait=CardWait(route,repeats);
         var area = targets.Select(Center).OfType<Vector2>().ToArray();
         if (route.Controller == "kr4SoulImpact")
         {
@@ -323,14 +372,17 @@ public static class GeneralCombatEffects
             var footPoints=targets.Select(Feet).OfType<Vector2>().ToArray();
             var feet=footPoints.Length>0 ? footPoints.Aggregate(Vector2.Zero,(v,p)=>v+p)/footPoints.Length : center;
             var spread=Math.Max(card.DesignId=="GENERAL_RAIN_OF_FIRE" ? 220 : 120, (area.Max(p=>p.X)-area.Min(p=>p.X))/2);
-            played |= Sequence(route,center,feet,Center(card.Owner.Creature),repeats,spread,area);
+            played |= Sequence(route,center,feet,Center(card.Owner.Creature),repeats,out var areaWait,spread,area,Feet(card.Owner.Creature));
+            wait=Math.Max(wait,areaWait);
         }
         else foreach(var target in targets.Where(c=>c.IsAlive))
             if(Center(target) is {} center)
-                played |= Sequence(route,center,Feet(target) ?? center,Center(card.Owner.Creature),repeats);
+            {
+                played |= Sequence(route,center,Feet(target) ?? center,Center(card.Owner.Creature),repeats,out var targetWait,sourceFeet:Feet(card.Owner.Creature));
+                wait=Math.Max(wait,targetWait);
+            }
         if (played)
         {
-            var wait=CardWait(route,repeats);
             await Cmd.CustomScaledWait(wait,wait);
         }
     }
@@ -339,10 +391,9 @@ public static class GeneralCombatEffects
         // The native attack has already chosen this target. Never make a second
         // random selection or imply that a random attack hits every enemy.
         if (!Enabled || !target.IsAlive || !Routes.TryGetValue(card.DesignId, out var route) || route.Target != "resolved" || Center(target) is not { } center) return;
-        var played=Sequence(route,center,Feet(target) ?? center,Center(card.Owner.Creature),1);
+        var played=Sequence(route,center,Feet(target) ?? center,Center(card.Owner.Creature),1,out var wait,sourceFeet:Feet(card.Owner.Creature));
         if (played)
         {
-            var wait=CardWait(route,1);
             await Cmd.CustomScaledWait(wait,wait);
         }
     }

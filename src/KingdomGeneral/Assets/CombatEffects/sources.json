@@ -1204,8 +1204,8 @@
         65
       ],
       "origin": [
-        21.5,
-        32.5
+        21.0,
+        51.800000000000004
       ],
       "displayScale": 4.0,
       "files": [
@@ -1744,6 +1744,10 @@
           18,
           19,
           20
+        ],
+        "anchor": [
+          0.5,
+          0.2
         ]
       }
     },
@@ -13123,39 +13127,39 @@
       "game": 3,
       "fps": 30,
       "canvas": [
-        55,
-        16
+        68,
+        17
       ],
       "origin": [
-        27.5,
-        8.0
+        56.173913041999995,
+        8.5
       ],
-      "displayScale": 2.727273,
+      "displayScale": 2.205882,
       "files": [
         {
           "file": "OakSpear-1.png",
-          "sha256": "2351ba301aacbc35f2d5251439a351135a73d2d08092a56b0d357fff94b0ddf5",
+          "sha256": "a4a93e38036cfb366199dda4dfbbf304d453ca8c153b29ce0f7ae805deeb7f6d",
           "size": [
-            55,
-            16
+            68,
+            17
           ]
         }
       ],
       "frames": [
         {
-          "name": "forestKeeper_proySpecial_0002-f",
-          "canonical": "forestKeeper_proySpecial_0002-f",
+          "name": "forestKeeper_proySpecial_0001-f",
+          "canonical": "forestKeeper_proySpecial_0001-f",
           "metadata": "_assets/kr3-desktop/images/fullhd/go_towers.lua",
           "atlas": "_assets/kr3-desktop/images/fullhd/go_towers-1.png",
           "region": [
-            1970,
-            1404,
-            55,
-            16
+            1398,
+            529,
+            68,
+            17
           ],
           "trim": [
-            13,
-            1,
+            0,
+            0,
             0,
             0
           ],
@@ -13163,13 +13167,17 @@
           "rect": [
             0,
             0,
-            55,
-            16
+            68,
+            17
           ]
         }
       ],
       "source": {
-        "literalFrame": "forestKeeper_proySpecial_0002-f"
+        "literalFrame": "forestKeeper_proySpecial_0001-f",
+        "anchor": [
+          0.8260869565,
+          0.5
+        ]
       }
     },
     {
@@ -22346,6 +22354,486 @@
       }
     },
     {
+      "id": "ShrapnelSmoke",
+      "game": 1,
+      "fps": 30,
+      "canvas": [
+        61,
+        42
+      ],
+      "origin": [
+        30.5,
+        21.0
+      ],
+      "displayScale": 2.459016,
+      "files": [
+        {
+          "file": "ShrapnelSmoke-1.png",
+          "sha256": "d70ce3177f747194627f810c0fba4189aded45c46bba05403abbfab3c8e7856c",
+          "size": [
+            488,
+            84
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "name": "fx_rifle_smoke_0001",
+          "canonical": "fx_rifle_smoke_0001",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-1.png",
+          "region": [
+            1920,
+            2032,
+            18,
+            15
+          ],
+          "trim": [
+            2,
+            16,
+            42,
+            15
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            0,
+            0,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0002",
+          "canonical": "fx_rifle_smoke_0002",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-2.png",
+          "region": [
+            2001,
+            352,
+            37,
+            36
+          ],
+          "trim": [
+            0,
+            5,
+            25,
+            5
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            61,
+            0,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0003",
+          "canonical": "fx_rifle_smoke_0003",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-2.png",
+          "region": [
+            1693,
+            85,
+            57,
+            38
+          ],
+          "trim": [
+            1,
+            5,
+            4,
+            3
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            122,
+            0,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0004",
+          "canonical": "fx_rifle_smoke_0004",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-2.png",
+          "region": [
+            1178,
+            85,
+            59,
+            39
+          ],
+          "trim": [
+            1,
+            4,
+            2,
+            3
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            183,
+            0,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0005",
+          "canonical": "fx_rifle_smoke_0005",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-2.png",
+          "region": [
+            1243,
+            85,
+            59,
+            39
+          ],
+          "trim": [
+            1,
+            4,
+            2,
+            3
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            244,
+            0,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0006",
+          "canonical": "fx_rifle_smoke_0006",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-2.png",
+          "region": [
+            1046,
+            85,
+            60,
+            42
+          ],
+          "trim": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            305,
+            0,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0007",
+          "canonical": "fx_rifle_smoke_0006",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-2.png",
+          "region": [
+            1046,
+            85,
+            60,
+            42
+          ],
+          "trim": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            366,
+            0,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0008",
+          "canonical": "fx_rifle_smoke_0008",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-2.png",
+          "region": [
+            395,
+            219,
+            45,
+            27
+          ],
+          "trim": [
+            15,
+            10,
+            2,
+            9
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            427,
+            0,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0009",
+          "canonical": "fx_rifle_smoke_0008",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-2.png",
+          "region": [
+            395,
+            219,
+            45,
+            27
+          ],
+          "trim": [
+            15,
+            10,
+            2,
+            9
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            0,
+            42,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0010",
+          "canonical": "fx_rifle_smoke_0010",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-1.png",
+          "region": [
+            2005,
+            35,
+            43,
+            25
+          ],
+          "trim": [
+            18,
+            11,
+            1,
+            10
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            61,
+            42,
+            61,
+            42
+          ]
+        },
+        {
+          "name": "fx_rifle_smoke_0011",
+          "canonical": "fx_rifle_smoke_0010",
+          "metadata": "_assets/kr1-desktop/images/fullhd/go_towers.lua",
+          "atlas": "_assets/kr1-desktop/images/fullhd/go_towers-1.png",
+          "region": [
+            2005,
+            35,
+            43,
+            25
+          ],
+          "trim": [
+            18,
+            11,
+            1,
+            10
+          ],
+          "file": "ShrapnelSmoke-1.png",
+          "rect": [
+            122,
+            42,
+            61,
+            42
+          ]
+        }
+      ],
+      "source": {
+        "animationTable": "kr1/data/game_animations.lua",
+        "animation": "fx_rifle_smoke",
+        "range": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "id": "LavaGroundAlt",
+      "game": 2,
+      "fps": 30,
+      "canvas": [
+        121,
+        103
+      ],
+      "origin": [
+        60.5,
+        51.5
+      ],
+      "displayScale": 2.14876,
+      "files": [
+        {
+          "file": "LavaGroundAlt-1.png",
+          "sha256": "7de98abfbf01962112413b8a6e399690ebbeef08b4c5d70b46ce9503de5e1024",
+          "size": [
+            121,
+            103
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "name": "EarthquakeTower_Lava2",
+          "canonical": "EarthquakeTower_Lava2",
+          "metadata": "_assets/kr2-desktop/images/fullhd/go_decals.lua",
+          "atlas": "_assets/kr2-desktop/images/fullhd/go_decals-1.png",
+          "region": [
+            6,
+            370,
+            121,
+            103
+          ],
+          "trim": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "file": "LavaGroundAlt-1.png",
+          "rect": [
+            0,
+            0,
+            121,
+            103
+          ]
+        }
+      ],
+      "source": {
+        "literalFrame": "EarthquakeTower_Lava2"
+      }
+    },
+    {
+      "id": "LavaCrack1",
+      "game": 2,
+      "fps": 30,
+      "canvas": [
+        85,
+        64
+      ],
+      "origin": [
+        42.5,
+        32.0
+      ],
+      "displayScale": 2.705882,
+      "files": [
+        {
+          "file": "LavaCrack1-1.png",
+          "sha256": "cb3197f0f0dca03a931578638854ef05078a066311bc7d48362370ff74cbee59",
+          "size": [
+            85,
+            64
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "name": "EarthquakeTower_HitDecal1",
+          "canonical": "EarthquakeTower_HitDecal1",
+          "metadata": "_assets/kr2-desktop/images/fullhd/go_decals.lua",
+          "atlas": "_assets/kr2-desktop/images/fullhd/go_decals-1.png",
+          "region": [
+            254,
+            315,
+            85,
+            64
+          ],
+          "trim": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "file": "LavaCrack1-1.png",
+          "rect": [
+            0,
+            0,
+            85,
+            64
+          ]
+        }
+      ],
+      "source": {
+        "literalFrame": "EarthquakeTower_HitDecal1"
+      }
+    },
+    {
+      "id": "LavaCrack2",
+      "game": 2,
+      "fps": 30,
+      "canvas": [
+        85,
+        64
+      ],
+      "origin": [
+        42.5,
+        32.0
+      ],
+      "displayScale": 2.705882,
+      "files": [
+        {
+          "file": "LavaCrack2-1.png",
+          "sha256": "5f8144ab90cdf8075fc1571600c223529f7135195c9779a5073ef581ff15f5de",
+          "size": [
+            85,
+            64
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "name": "EarthquakeTower_HitDecal2",
+          "canonical": "EarthquakeTower_HitDecal2",
+          "metadata": "_assets/kr2-desktop/images/fullhd/go_decals.lua",
+          "atlas": "_assets/kr2-desktop/images/fullhd/go_decals-1.png",
+          "region": [
+            254,
+            385,
+            85,
+            64
+          ],
+          "trim": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "file": "LavaCrack2-1.png",
+          "rect": [
+            0,
+            0,
+            85,
+            64
+          ]
+        }
+      ],
+      "source": {
+        "literalFrame": "EarthquakeTower_HitDecal2"
+      }
+    },
+    {
       "id": "SoulFall",
       "game": 4,
       "fps": 30,
@@ -23464,8 +23952,8 @@
         66
       ],
       "origin": [
-        46.5,
-        33.0
+        43.0,
+        54.047999999999995
       ],
       "displayScale": 2.795699,
       "files": [
@@ -24090,7 +24578,11 @@
       ],
       "source": {
         "animationTable": "KR4/Animations/Races/DeepDevils/Towers/DeepDevilsReef/deep_devils_reef_tower_storm_cloud_animations.plist",
-        "animation": "deep_devils_reef_tower_storm_cloud_shoot"
+        "animation": "deep_devils_reef_tower_storm_cloud_shoot",
+        "anchor": [
+          0.5,
+          0.166
+        ]
       }
     },
     {
@@ -24493,8 +24985,8 @@
         59
       ],
       "origin": [
-        46.5,
-        29.5
+        43.0,
+        54.047999999999995
       ],
       "displayScale": 2.795699,
       "files": [
@@ -25119,7 +25611,11 @@
       ],
       "source": {
         "animationTable": "KR4/Animations/Races/DeepDevils/Towers/DeepDevilsReef/deep_devils_reef_tower_storm_cloud_animations.plist",
-        "animation": "deep_devils_reef_tower_storm_cloud_travel"
+        "animation": "deep_devils_reef_tower_storm_cloud_travel",
+        "anchor": [
+          0.5,
+          0.166
+        ]
       }
     },
     {
@@ -25131,8 +25627,8 @@
         93
       ],
       "origin": [
-        51.0,
-        46.5
+        53.0,
+        35.5
       ],
       "displayScale": 1.862745,
       "files": [
@@ -25415,7 +25911,11 @@
       ],
       "source": {
         "animationTable": "KR4/Animations/Races/DeepDevils/Towers/DeepDevilsReef/deep_devils_reef_tower_storm_bolt_hit_animations.plist",
-        "animation": "deep_devils_reef_tower_storm_bolt_hit_run"
+        "animation": "deep_devils_reef_tower_storm_bolt_hit_run",
+        "anchor": [
+          0.5,
+          0.625
+        ]
       }
     },
     {
@@ -36470,6 +36970,3613 @@
       }
     },
     {
+      "id": "EagleMarkBird",
+      "game": 6,
+      "fps": 30,
+      "canvas": [
+        134,
+        204
+      ],
+      "origin": [
+        48,
+        169
+      ],
+      "displayScale": 1.470588,
+      "files": [
+        {
+          "file": "EagleMarkBird-1.png",
+          "sha256": "2c5280d31375eca937e3027f57d37530d0b47c801b71ebaab2723b9f6ca44d60",
+          "size": [
+            1072,
+            1632
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "originalFrame": 1,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            0,
+            0,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 2,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            134,
+            0,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 3,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            268,
+            0,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 4,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            402,
+            0,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 5,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            536,
+            0,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 6,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            670,
+            0,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 7,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            804,
+            0,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 8,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            938,
+            0,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 9,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            0,
+            204,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 10,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            134,
+            204,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 11,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            268,
+            204,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 12,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            402,
+            204,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 13,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            536,
+            204,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 14,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            670,
+            204,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 15,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            804,
+            204,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 16,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            938,
+            204,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 17,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            0,
+            408,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 18,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            134,
+            408,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 19,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            268,
+            408,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 20,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            402,
+            408,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 21,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            536,
+            408,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 22,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            670,
+            408,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 23,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            804,
+            408,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 24,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            938,
+            408,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 25,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            0,
+            612,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 26,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            134,
+            612,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 27,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            268,
+            612,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 28,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            402,
+            612,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 29,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            536,
+            612,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 30,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            670,
+            612,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 31,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            804,
+            612,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 32,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            938,
+            612,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 33,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            0,
+            816,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 34,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            134,
+            816,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 35,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            268,
+            816,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 36,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            402,
+            816,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 37,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            536,
+            816,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 38,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            670,
+            816,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 39,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            804,
+            816,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 40,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            938,
+            816,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 41,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            0,
+            1020,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 42,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            134,
+            1020,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 43,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            268,
+            1020,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 44,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            402,
+            1020,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 45,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            536,
+            1020,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 46,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            670,
+            1020,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 47,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            804,
+            1020,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 48,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            938,
+            1020,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 49,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            0,
+            1224,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 50,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            134,
+            1224,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 51,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            268,
+            1224,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 52,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            402,
+            1224,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 53,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            536,
+            1224,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 54,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            670,
+            1224,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 55,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            804,
+            1224,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 56,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            938,
+            1224,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 57,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            0,
+            1428,
+            134,
+            204
+          ]
+        },
+        {
+          "originalFrame": 58,
+          "originalClip": "start",
+          "file": "EagleMarkBird-1.png",
+          "rect": [
+            134,
+            1428,
+            134,
+            204
+          ]
+        }
+      ],
+      "source": {
+        "exo": "kr6/data/exoskeletons/go_towers_archers/archer_markbirdDef.exo3",
+        "clip": "start",
+        "parts": [
+          "archer_markbird_asst_archer_birdscout1",
+          "archer_markbird_asst_archer_birdscout2",
+          "archer_markbird_asst_archer_birdscout3",
+          "archer_markbird_asst_archer_birdscout4",
+          "archer_markbird_asst_archer_ultiwings",
+          "archer_markbird_asst_markbird_body",
+          "archer_markbird_asst_markbird_head",
+          "archer_markbird_asst_markbird_neck",
+          "archer_markbird_asst_markbird_wing",
+          "archer_markbird_hit_effect_impact_1_asst",
+          "archer_markbird_hit_effect_impact_2_asst",
+          "archer_markbird_hit_effect_impact_3_asst"
+        ]
+      }
+    },
+    {
+      "id": "EagleMarkIn",
+      "game": 6,
+      "fps": 30,
+      "canvas": [
+        57,
+        41
+      ],
+      "origin": [
+        29,
+        21
+      ],
+      "displayScale": 2.615385,
+      "files": [
+        {
+          "file": "EagleMarkIn-1.png",
+          "sha256": "5bcc95b1c225ac6f3ec627cec0fd14e88549c6058b6c27817e9d4448dfbe1e74",
+          "size": [
+            456,
+            123
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "originalFrame": 1,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            0,
+            0,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 2,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            57,
+            0,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 3,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            114,
+            0,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 4,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            171,
+            0,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 5,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            228,
+            0,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 6,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            285,
+            0,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 7,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            342,
+            0,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 8,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            399,
+            0,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 9,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            0,
+            41,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 10,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            57,
+            41,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 11,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            114,
+            41,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 12,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            171,
+            41,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 13,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            228,
+            41,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 14,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            285,
+            41,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 15,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            342,
+            41,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 16,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            399,
+            41,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 17,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            0,
+            82,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 18,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            57,
+            82,
+            57,
+            41
+          ]
+        },
+        {
+          "originalFrame": 19,
+          "originalClip": "start",
+          "file": "EagleMarkIn-1.png",
+          "rect": [
+            114,
+            82,
+            57,
+            41
+          ]
+        }
+      ],
+      "source": {
+        "exo": "kr6/data/exoskeletons/go_towers_archers/archer_markDef.exo3",
+        "clip": "start",
+        "parts": [
+          "archer_mark_asst_archer_mark",
+          "archer_mark_asst_archer_mark_bg"
+        ]
+      }
+    },
+    {
+      "id": "EagleMarkLoop",
+      "game": 6,
+      "fps": 30,
+      "canvas": [
+        57,
+        36
+      ],
+      "origin": [
+        29,
+        19
+      ],
+      "displayScale": 2.615385,
+      "files": [
+        {
+          "file": "EagleMarkLoop-1.png",
+          "sha256": "6ca1a50f7006dc8462e0280ac6e1a92ec3a2ee11a6cbd4ceaf7e8880dd0d529c",
+          "size": [
+            456,
+            72
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "originalFrame": 1,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            0,
+            0,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 2,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            57,
+            0,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 3,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            114,
+            0,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 4,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            171,
+            0,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 5,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            228,
+            0,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 6,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            285,
+            0,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 7,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            342,
+            0,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 8,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            399,
+            0,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 9,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            0,
+            36,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 10,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            57,
+            36,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 11,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            114,
+            36,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 12,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            171,
+            36,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 13,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            228,
+            36,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 14,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            285,
+            36,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 15,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            342,
+            36,
+            57,
+            36
+          ]
+        },
+        {
+          "originalFrame": 16,
+          "originalClip": "idle",
+          "file": "EagleMarkLoop-1.png",
+          "rect": [
+            399,
+            36,
+            57,
+            36
+          ]
+        }
+      ],
+      "source": {
+        "exo": "kr6/data/exoskeletons/go_towers_archers/archer_markDef.exo3",
+        "clip": "idle",
+        "parts": [
+          "archer_mark_asst_archer_mark",
+          "archer_mark_asst_archer_mark_bg"
+        ]
+      }
+    },
+    {
+      "id": "EagleMarkOut",
+      "game": 6,
+      "fps": 30,
+      "canvas": [
+        65,
+        45
+      ],
+      "origin": [
+        33,
+        23
+      ],
+      "displayScale": 2.615385,
+      "files": [
+        {
+          "file": "EagleMarkOut-1.png",
+          "sha256": "cbe35e3cd868e12686ac95b8eab213270152b12ed70b067c929ba2a54aaf8bc8",
+          "size": [
+            520,
+            135
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "originalFrame": 1,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            0,
+            0,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 2,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            65,
+            0,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 3,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            130,
+            0,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 4,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            195,
+            0,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 5,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            260,
+            0,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 6,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            325,
+            0,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 7,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            390,
+            0,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 8,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            455,
+            0,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 9,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            0,
+            45,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 10,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            65,
+            45,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 11,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            130,
+            45,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 12,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            195,
+            45,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 13,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            260,
+            45,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 14,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            325,
+            45,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 15,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            390,
+            45,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 16,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            455,
+            45,
+            65,
+            45
+          ]
+        },
+        {
+          "originalFrame": 17,
+          "originalClip": "fade",
+          "file": "EagleMarkOut-1.png",
+          "rect": [
+            0,
+            90,
+            65,
+            45
+          ]
+        }
+      ],
+      "source": {
+        "exo": "kr6/data/exoskeletons/go_towers_archers/archer_markDef.exo3",
+        "clip": "fade",
+        "parts": [
+          "archer_mark_asst_archer_mark",
+          "archer_mark_asst_archer_mark_bg"
+        ]
+      }
+    },
+    {
+      "id": "WinterEloraIn",
+      "game": 6,
+      "fps": 30,
+      "canvas": [
+        95,
+        114
+      ],
+      "origin": [
+        53,
+        65
+      ],
+      "displayScale": 1.538462,
+      "files": [
+        {
+          "file": "WinterEloraIn-1.png",
+          "sha256": "4479b18a4b2a5b2f6be54442e599722574416e1910d009ccc77a3904f61cb3b8",
+          "size": [
+            760,
+            456
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "originalFrame": 1,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            0,
+            0,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 2,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            95,
+            0,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 3,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            190,
+            0,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 4,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            285,
+            0,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 5,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            380,
+            0,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 6,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            475,
+            0,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 7,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            570,
+            0,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 8,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            665,
+            0,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 9,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            0,
+            114,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 10,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            95,
+            114,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 11,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            190,
+            114,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 12,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            285,
+            114,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 13,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            380,
+            114,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 14,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            475,
+            114,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 15,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            570,
+            114,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 16,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            665,
+            114,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 17,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            0,
+            228,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 18,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            95,
+            228,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 19,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            190,
+            228,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 20,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            285,
+            228,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 21,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            380,
+            228,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 22,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            475,
+            228,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 23,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            570,
+            228,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 24,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            665,
+            228,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 25,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            0,
+            342,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 26,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            95,
+            342,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 27,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            190,
+            342,
+            95,
+            114
+          ]
+        },
+        {
+          "originalFrame": 28,
+          "originalClip": "in",
+          "file": "WinterEloraIn-1.png",
+          "rect": [
+            285,
+            342,
+            95,
+            114
+          ]
+        }
+      ],
+      "source": {
+        "exo": "kr6/data/exoskeletons/go_power_wintersongs_wrath/eloraDef.exo3",
+        "clip": "in",
+        "parts": [
+          "elora_asst_arm_l",
+          "elora_asst_arm_r",
+          "elora_asst_body",
+          "elora_asst_head_01",
+          "elora_asst_intro_boss_smokeboss_01",
+          "elora_asst_intro_boss_smokeboss_02",
+          "elora_asst_intro_boss_smokeboss_03",
+          "elora_asst_intro_boss_smokeboss_04",
+          "elora_asst_intro_boss_smokeboss_05",
+          "elora_asst_intro_boss_smokeboss_06",
+          "elora_asst_leg_l_01",
+          "elora_asst_leg_l_02",
+          "elora_asst_leg_r_01",
+          "elora_asst_leg_r_02",
+          "elora_asst_shadow",
+          "elora_asst_skirt_1",
+          "elora_asst_skirt_2",
+          "elora_asst_skirtback_2",
+          "elora_asst_snowCloud",
+          "elora_asst_snow_01",
+          "elora_asst_snow_02",
+          "elora_asst_snow_03",
+          "elora_asst_snow_04",
+          "elora_asst_snowfloor_01",
+          "elora_asst_snowfloor_02",
+          "elora_asst_snowfloor_03",
+          "elora_asst_snowfloor_04",
+          "elora_asst_weapon"
+        ]
+      }
+    },
+    {
+      "id": "WinterEloraLoop",
+      "game": 6,
+      "fps": 30,
+      "canvas": [
+        52,
+        63
+      ],
+      "origin": [
+        26,
+        64
+      ],
+      "displayScale": 1.538462,
+      "files": [
+        {
+          "file": "WinterEloraLoop-1.png",
+          "sha256": "e0a43903aac29179080b586c68e5669dd6d8087f0ca92d9c24aaaa97e0ca02a5",
+          "size": [
+            416,
+            504
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "originalFrame": 1,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            0,
+            0,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 2,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            52,
+            0,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 3,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            104,
+            0,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 4,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            156,
+            0,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 5,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            208,
+            0,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 6,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            260,
+            0,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 7,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            312,
+            0,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 8,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            364,
+            0,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 9,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            0,
+            63,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 10,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            52,
+            63,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 11,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            104,
+            63,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 12,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            156,
+            63,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 13,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            208,
+            63,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 14,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            260,
+            63,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 15,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            312,
+            63,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 16,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            364,
+            63,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 17,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            0,
+            126,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 18,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            52,
+            126,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 19,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            104,
+            126,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 20,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            156,
+            126,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 21,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            208,
+            126,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 22,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            260,
+            126,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 23,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            312,
+            126,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 24,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            364,
+            126,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 25,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            0,
+            189,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 26,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            52,
+            189,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 27,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            104,
+            189,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 28,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            156,
+            189,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 29,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            208,
+            189,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 30,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            260,
+            189,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 31,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            312,
+            189,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 32,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            364,
+            189,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 33,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            0,
+            252,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 34,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            52,
+            252,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 35,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            104,
+            252,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 36,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            156,
+            252,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 37,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            208,
+            252,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 38,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            260,
+            252,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 39,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            312,
+            252,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 40,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            364,
+            252,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 41,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            0,
+            315,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 42,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            52,
+            315,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 43,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            104,
+            315,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 44,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            156,
+            315,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 45,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            208,
+            315,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 46,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            260,
+            315,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 47,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            312,
+            315,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 48,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            364,
+            315,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 49,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            0,
+            378,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 50,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            52,
+            378,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 51,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            104,
+            378,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 52,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            156,
+            378,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 53,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            208,
+            378,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 54,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            260,
+            378,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 55,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            312,
+            378,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 56,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            364,
+            378,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 57,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            0,
+            441,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 58,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            52,
+            441,
+            52,
+            63
+          ]
+        },
+        {
+          "originalFrame": 59,
+          "originalClip": "loop",
+          "file": "WinterEloraLoop-1.png",
+          "rect": [
+            104,
+            441,
+            52,
+            63
+          ]
+        }
+      ],
+      "source": {
+        "exo": "kr6/data/exoskeletons/go_power_wintersongs_wrath/eloraDef.exo3",
+        "clip": "loop",
+        "parts": [
+          "elora_asst_arm_l",
+          "elora_asst_arm_r",
+          "elora_asst_body",
+          "elora_asst_head_01",
+          "elora_asst_head_02",
+          "elora_asst_leg_l_01",
+          "elora_asst_leg_r_01",
+          "elora_asst_skirt_1",
+          "elora_asst_skirtback_2",
+          "elora_asst_weapon"
+        ]
+      }
+    },
+    {
+      "id": "WinterEloraOut",
+      "game": 6,
+      "fps": 30,
+      "canvas": [
+        66,
+        143
+      ],
+      "origin": [
+        34,
+        140
+      ],
+      "displayScale": 1.538462,
+      "files": [
+        {
+          "file": "WinterEloraOut-1.png",
+          "sha256": "d0c0f5c16501b999c3780ed550d2aa30dd7ae0f6a7d213c3a5f18cee31ae6e4e",
+          "size": [
+            528,
+            715
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "originalFrame": 1,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            0,
+            0,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 2,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            66,
+            0,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 3,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            132,
+            0,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 4,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            198,
+            0,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 5,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            264,
+            0,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 6,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            330,
+            0,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 7,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            396,
+            0,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 8,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            462,
+            0,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 9,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            0,
+            143,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 10,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            66,
+            143,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 11,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            132,
+            143,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 12,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            198,
+            143,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 13,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            264,
+            143,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 14,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            330,
+            143,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 15,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            396,
+            143,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 16,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            462,
+            143,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 17,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            0,
+            286,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 18,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            66,
+            286,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 19,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            132,
+            286,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 20,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            198,
+            286,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 21,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            264,
+            286,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 22,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            330,
+            286,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 23,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            396,
+            286,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 24,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            462,
+            286,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 25,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            0,
+            429,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 26,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            66,
+            429,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 27,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            132,
+            429,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 28,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            198,
+            429,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 29,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            264,
+            429,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 30,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            330,
+            429,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 31,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            396,
+            429,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 32,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            462,
+            429,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 33,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            0,
+            572,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 34,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            66,
+            572,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 35,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            132,
+            572,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 36,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            198,
+            572,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 37,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            264,
+            572,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 38,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            330,
+            572,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 39,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            396,
+            572,
+            66,
+            143
+          ]
+        },
+        {
+          "originalFrame": 40,
+          "originalClip": "out",
+          "file": "WinterEloraOut-1.png",
+          "rect": [
+            462,
+            572,
+            66,
+            143
+          ]
+        }
+      ],
+      "source": {
+        "exo": "kr6/data/exoskeletons/go_power_wintersongs_wrath/eloraDef.exo3",
+        "clip": "out",
+        "parts": [
+          "elora_asst_arm_l",
+          "elora_asst_arm_r",
+          "elora_asst_body",
+          "elora_asst_cloth",
+          "elora_asst_head_01",
+          "elora_asst_head_03",
+          "elora_asst_leg_l_01",
+          "elora_asst_leg_r_01",
+          "elora_asst_light",
+          "elora_asst_skirt_1",
+          "elora_asst_skirtback_2",
+          "elora_asst_swipe_01",
+          "elora_asst_swipe_02",
+          "elora_asst_swipe_03",
+          "elora_asst_swipe_04",
+          "elora_asst_swipe_05",
+          "elora_asst_swipe_06",
+          "elora_asst_swipe_07",
+          "elora_asst_swipe_08",
+          "elora_asst_swipe_09",
+          "elora_asst_swipe_10",
+          "elora_asst_swipe_11",
+          "elora_asst_swipe_12",
+          "elora_asst_swipe_13",
+          "elora_asst_swipe_14",
+          "elora_asst_swipe_15",
+          "elora_asst_weapon"
+        ]
+      }
+    },
+    {
+      "id": "WinterFumeLoop",
+      "game": 6,
+      "fps": 30,
+      "canvas": [
+        102,
+        84
+      ],
+      "origin": [
+        55,
+        76
+      ],
+      "displayScale": 3.039216,
+      "files": [
+        {
+          "file": "WinterFumeLoop-1.png",
+          "sha256": "fffb1d8418f96620965ae5911dd99e97416362d5a4deadc4cd5cbe200cc6672d",
+          "size": [
+            816,
+            672
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "originalFrame": 1,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            0,
+            0,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 2,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            102,
+            0,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 3,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            204,
+            0,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 4,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            306,
+            0,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 5,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            408,
+            0,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 6,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            510,
+            0,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 7,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            612,
+            0,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 8,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            714,
+            0,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 9,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            0,
+            84,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 10,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            102,
+            84,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 11,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            204,
+            84,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 12,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            306,
+            84,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 13,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            408,
+            84,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 14,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            510,
+            84,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 15,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            612,
+            84,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 16,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            714,
+            84,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 17,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            0,
+            168,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 18,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            102,
+            168,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 19,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            204,
+            168,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 20,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            306,
+            168,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 21,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            408,
+            168,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 22,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            510,
+            168,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 23,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            612,
+            168,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 24,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            714,
+            168,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 25,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            0,
+            252,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 26,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            102,
+            252,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 27,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            204,
+            252,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 28,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            306,
+            252,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 29,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            408,
+            252,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 30,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            510,
+            252,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 31,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            612,
+            252,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 32,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            714,
+            252,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 33,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            0,
+            336,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 34,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            102,
+            336,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 35,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            204,
+            336,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 36,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            306,
+            336,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 37,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            408,
+            336,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 38,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            510,
+            336,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 39,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            612,
+            336,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 40,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            714,
+            336,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 41,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            0,
+            420,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 42,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            102,
+            420,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 43,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            204,
+            420,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 44,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            306,
+            420,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 45,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            408,
+            420,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 46,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            510,
+            420,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 47,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            612,
+            420,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 48,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            714,
+            420,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 49,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            0,
+            504,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 50,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            102,
+            504,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 51,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            204,
+            504,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 52,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            306,
+            504,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 53,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            408,
+            504,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 54,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            510,
+            504,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 55,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            612,
+            504,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 56,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            714,
+            504,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 57,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            0,
+            588,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 58,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            102,
+            588,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 59,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            204,
+            588,
+            102,
+            84
+          ]
+        },
+        {
+          "originalFrame": 60,
+          "originalClip": "loop",
+          "file": "WinterFumeLoop-1.png",
+          "rect": [
+            306,
+            588,
+            102,
+            84
+          ]
+        }
+      ],
+      "source": {
+        "exo": "kr6/data/exoskeletons/go_power_wintersongs_wrath/fumeDef.exo3",
+        "clip": "loop",
+        "parts": [
+          "fume_asst_fume"
+        ]
+      }
+    },
+    {
       "id": "FlashLightning",
       "game": 1,
       "fps": 30,
@@ -36690,36 +40797,80 @@
           "duration": 0
         }
       ],
+      "nativeTiming": {
+        "game": 2,
+        "entity": "soldier_templar/mod_templar_arterial",
+        "controller": "all/scripts.lua mod_dps",
+        "result": "Bleeding attack FX only; soldier body excluded",
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
+      "originalSpeed": true,
       "playbackRate": 1
     },
     {
       "cardId": "GENERAL_FOCUS_FIRE",
       "effects": [
-        "ArrowLaser",
-        "RevealHit"
+        "EagleMarkBird",
+        "EagleMarkIn",
+        "EagleMarkLoop",
+        "EagleMarkOut"
       ],
       "target": "selected",
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 0.1,
+      "impactDelay": 0.9333333333333333,
       "sequence": [
         {
-          "effect": "ArrowLaser",
+          "effect": "EagleMarkBird",
           "at": 0,
-          "duration": 0.7666666666666667,
-          "beam": "owner"
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0
         },
         {
-          "effect": "RevealHit",
-          "at": 0.0333,
-          "duration": 0
+          "effect": "EagleMarkIn",
+          "at": 0.9333,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0
+        },
+        {
+          "effect": "EagleMarkLoop",
+          "at": 1.5667,
+          "duration": 0.5333333333333333,
+          "ground": true,
+          "z": -2,
+          "loop": true,
+          "fade": 0
+        },
+        {
+          "effect": "EagleMarkOut",
+          "at": 2.1,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0
         }
       ],
+      "nativeTiming": {
+        "game": 6,
+        "entity": "tower_archers_lvl4 timed_attacks[2] / fx_archers_skill_c_eagle / mod_archers_skill_c_weak",
+        "controller": "scripts_game.lua:18624/19389",
+        "birdFrames": 58,
+        "markDelay": 0.9333333333333333,
+        "markFrames": [
+          19,
+          16,
+          17
+        ],
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
+      "originalSpeed": true,
       "playbackRate": 1
     },
     {
@@ -36732,24 +40883,36 @@
       "repeat": 2,
       "gap": 0.28,
       "travel": false,
-      "impactDelay": 0.5,
+      "impactDelay": 0.4666666666666667,
       "sequence": [
         {
           "effect": "OakSpear",
           "at": 0,
-          "duration": 0.5,
-          "travelTime": 0.5,
+          "duration": 0.4666666666666667,
+          "travelTime": 0.4666666666666667,
           "origin": "owner",
-          "loop": true
+          "loop": true,
+          "gravity": 900,
+          "fade": 0
         },
         {
           "effect": "OakSpearHit",
-          "at": 0.5,
-          "duration": 0
+          "at": 0.4667,
+          "duration": 0,
+          "fade": 0
         }
       ],
+      "nativeTiming": {
+        "game": 3,
+        "entity": "spear_forest_oak",
+        "controller": "game_scripts.lua:1901 + generic arrow",
+        "flight": 0.4666666666666667,
+        "projectile": "forestKeeper_proySpecial_0001-f",
+        "gravity": 900,
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
+      "originalSpeed": true,
       "playbackRate": 1
     },
     {
@@ -36769,49 +40932,186 @@
           "duration": 0
         }
       ],
+      "nativeTiming": {
+        "game": 2,
+        "entity": "soldier_assassin sneak_attack",
+        "controller": "generic soldier melee / blood FX",
+        "result": "Blood impact only; soldier body excluded",
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
+      "originalSpeed": true,
       "playbackRate": 1
     },
     {
       "cardId": "GENERAL_CLEAR_STRAGGLERS",
       "effects": [
+        "ShrapnelSmoke",
         "ShrapnelBullet",
-        "Shrapnel",
-        "FireballCrater"
+        "Shrapnel"
       ],
       "target": "enemies",
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 0.6,
+      "impactDelay": 0.26666666666666666,
       "sequence": [
+        {
+          "effect": "ShrapnelSmoke",
+          "at": 0,
+          "duration": 0,
+          "origin": "ownerPoint",
+          "face": "target",
+          "fade": 0
+        },
         {
           "effect": "ShrapnelBullet",
           "at": 0,
-          "duration": 0.6,
-          "travelTime": 0.6,
+          "duration": 0.13333333333333333,
+          "travelTime": 0.13333333333333333,
           "origin": "owner",
           "loop": true,
-          "arc": 110
+          "gravity": 900,
+          "fade": 0,
+          "x": 24.0,
+          "y": 0.0
         },
         {
           "effect": "Shrapnel",
-          "at": 0.6,
-          "duration": 0
-        },
-        {
-          "effect": "FireballCrater",
-          "at": 0.65,
-          "duration": 2.5,
+          "at": 0.1333,
+          "duration": 0,
           "ground": true,
           "z": -2,
-          "fade": 1.5
+          "fade": 0,
+          "x": 24.0,
+          "y": 0.0
+        },
+        {
+          "effect": "ShrapnelBullet",
+          "at": 0,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "owner",
+          "loop": true,
+          "gravity": 900,
+          "fade": 0,
+          "x": 12.000000000000004,
+          "y": 10.392304845413264
+        },
+        {
+          "effect": "Shrapnel",
+          "at": 0.2,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": 12.000000000000004,
+          "y": 10.392304845413264
+        },
+        {
+          "effect": "ShrapnelBullet",
+          "at": 0,
+          "duration": 0.26666666666666666,
+          "travelTime": 0.26666666666666666,
+          "origin": "owner",
+          "loop": true,
+          "gravity": 900,
+          "fade": 0,
+          "x": -11.999999999999995,
+          "y": 10.392304845413264
+        },
+        {
+          "effect": "Shrapnel",
+          "at": 0.2667,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": -11.999999999999995,
+          "y": 10.392304845413264
+        },
+        {
+          "effect": "ShrapnelBullet",
+          "at": 0,
+          "duration": 0.17777777777777776,
+          "travelTime": 0.17777777777777776,
+          "origin": "owner",
+          "loop": true,
+          "gravity": 900,
+          "fade": 0,
+          "x": -24.0,
+          "y": 1.4695761589768238e-15
+        },
+        {
+          "effect": "Shrapnel",
+          "at": 0.1778,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": -24.0,
+          "y": 1.4695761589768238e-15
+        },
+        {
+          "effect": "ShrapnelBullet",
+          "at": 0,
+          "duration": 0.24444444444444446,
+          "travelTime": 0.24444444444444446,
+          "origin": "owner",
+          "loop": true,
+          "gravity": 900,
+          "fade": 0,
+          "x": -12.00000000000001,
+          "y": -10.392304845413262
+        },
+        {
+          "effect": "Shrapnel",
+          "at": 0.2444,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": -12.00000000000001,
+          "y": -10.392304845413262
+        },
+        {
+          "effect": "ShrapnelBullet",
+          "at": 0,
+          "duration": 0.15555555555555556,
+          "travelTime": 0.15555555555555556,
+          "origin": "owner",
+          "loop": true,
+          "gravity": 900,
+          "fade": 0,
+          "x": 12.000000000000004,
+          "y": -10.392304845413264
+        },
+        {
+          "effect": "Shrapnel",
+          "at": 0.1556,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": 12.000000000000004,
+          "y": -10.392304845413264
         }
       ],
+      "nativeTiming": {
+        "game": 1,
+        "entity": "tower_musketeer attacks[4] / bomb_musketeer",
+        "controller": "game_scripts.lua:173 + all/scripts.lua:2138/2157",
+        "bullets": 6,
+        "flightFrames": [
+          4,
+          8
+        ],
+        "gravity": 900,
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
-      "playbackRate": 1.6
+      "originalSpeed": true,
+      "playbackRate": 1
     },
     {
       "cardId": "GENERAL_REPEATING_CROSSBOW",
@@ -36821,9 +41121,9 @@
       ],
       "target": "selected",
       "repeat": 5,
-      "gap": 0.16,
+      "gap": 0.1,
       "travel": true,
-      "impactDelay": 0.55,
+      "impactDelay": 0.5333333333333333,
       "sequence": [
         {
           "effect": "CrossbowBolt",
@@ -36831,30 +41131,47 @@
           "duration": 0.5333333333333333,
           "travelTime": 0.5333333333333333,
           "origin": "owner",
-          "loop": true
+          "loop": true,
+          "speed": 600,
+          "fade": 0
         },
         {
           "effect": "BulletHit",
           "at": 0.5333,
-          "duration": 0
+          "duration": 0,
+          "afterFlight": "CrossbowBolt",
+          "face": "target",
+          "fade": 0
         }
       ],
+      "nativeTiming": {
+        "game": 2,
+        "entity": "tower_crossbow attacks[2] / multishot_crossbow",
+        "controller": "game_scripts.lua:2457 + shotgun.update",
+        "speed": 600,
+        "cycleFrames": 3,
+        "shootFrame": 1,
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
+      "originalSpeed": true,
       "playbackRate": 1
     },
     {
       "cardId": "GENERAL_ARTILLERY_COVER",
       "effects": [
         "LavaPulse",
+        "LavaCrack1",
         "LavaSmoke",
-        "LavaGround"
+        "LavaGround",
+        "LavaCrack2",
+        "LavaGroundAlt"
       ],
       "target": "enemies",
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 0.35,
+      "impactDelay": 0.32,
       "sequence": [
         {
           "effect": "LavaPulse",
@@ -36866,24 +41183,216 @@
           "fade": 0.32
         },
         {
-          "effect": "LavaSmoke",
-          "at": 0.05,
-          "duration": 0,
-          "ground": true,
-          "z": -2
-        },
-        {
-          "effect": "LavaGround",
-          "at": 0.1,
+          "effect": "LavaCrack1",
+          "at": 0,
           "duration": 3.6,
           "ground": true,
           "z": -2,
-          "fade": 0.6
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": 85.0,
+          "y": 0.0
+        },
+        {
+          "effect": "LavaSmoke",
+          "at": 0.0,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": 85.0,
+          "y": 0.0
+        },
+        {
+          "effect": "LavaGround",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": 85.0,
+          "y": 0.0
+        },
+        {
+          "effect": "LavaCrack2",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": 42.50000000000001,
+          "y": 30.31088913245535
+        },
+        {
+          "effect": "LavaSmoke",
+          "at": 0.7,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": 42.50000000000001,
+          "y": 30.31088913245535
+        },
+        {
+          "effect": "LavaGroundAlt",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": 42.50000000000001,
+          "y": 30.31088913245535
+        },
+        {
+          "effect": "LavaCrack1",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": -42.49999999999998,
+          "y": 30.310889132455355
+        },
+        {
+          "effect": "LavaSmoke",
+          "at": 0.4,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": -42.49999999999998,
+          "y": 30.310889132455355
+        },
+        {
+          "effect": "LavaGround",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": -42.49999999999998,
+          "y": 30.310889132455355
+        },
+        {
+          "effect": "LavaCrack2",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": -85.0,
+          "y": 4.2862637970157365e-15
+        },
+        {
+          "effect": "LavaSmoke",
+          "at": 0.1,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": -85.0,
+          "y": 4.2862637970157365e-15
+        },
+        {
+          "effect": "LavaGroundAlt",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": -85.0,
+          "y": 4.2862637970157365e-15
+        },
+        {
+          "effect": "LavaCrack1",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": -42.500000000000036,
+          "y": -30.310889132455348
+        },
+        {
+          "effect": "LavaSmoke",
+          "at": 0.8,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": -42.500000000000036,
+          "y": -30.310889132455348
+        },
+        {
+          "effect": "LavaGround",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": -42.500000000000036,
+          "y": -30.310889132455348
+        },
+        {
+          "effect": "LavaCrack2",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": 42.50000000000001,
+          "y": -30.31088913245535
+        },
+        {
+          "effect": "LavaSmoke",
+          "at": 0.5,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
+          "x": 42.50000000000001,
+          "y": -30.31088913245535
+        },
+        {
+          "effect": "LavaGroundAlt",
+          "at": 0,
+          "duration": 3.6,
+          "ground": true,
+          "z": -2,
+          "fadeIn": 0.1,
+          "fade": 0.6,
+          "x": 42.50000000000001,
+          "y": -30.31088913245535
         }
       ],
+      "nativeTiming": {
+        "game": 2,
+        "entity": "tower_dwaarp / decal_dwaarp_pulse/scorched/smoke",
+        "controller": "game_scripts.lua:3201",
+        "pulse": 0.32,
+        "grow": 2.4,
+        "lavaAlphaTimes": [
+          0,
+          0.1,
+          3,
+          3.6
+        ],
+        "adaptation": "Six deterministic land patches around StS2 target area; no terrain/water branching",
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
-      "playbackRate": 1.9
+      "originalSpeed": true,
+      "playbackRate": 1
     },
     {
       "cardId": "GENERAL_BRAVE_CHARGE",
@@ -36902,63 +41411,95 @@
           "duration": 0
         }
       ],
+      "nativeTiming": {
+        "game": 3,
+        "entity": "soldier_blade blade_dance",
+        "controller": "game_scripts.lua:1709 + generic melee blood FX",
+        "result": "Attack FX only; no soldier body or defensive dodge FX",
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
+      "originalSpeed": true,
       "playbackRate": 1
     },
     {
       "cardId": "GENERAL_GARRISON",
       "effects": [
-        "SanctuaryDecal",
         "SanctuaryHit",
+        "SanctuaryDecal",
         "SanctuaryShield",
         "SanctuaryShieldHold",
-        "SanctuaryHeal",
-        "SanctuaryShieldOut"
+        "SanctuaryShieldOut",
+        "SanctuaryHeal"
       ],
       "target": "allies",
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 0.55,
+      "impactDelay": 0.2,
       "sequence": [
         {
-          "effect": "SanctuaryDecal",
-          "at": 0.55,
+          "effect": "SanctuaryHit",
+          "at": 0,
           "duration": 0,
           "ground": true,
-          "z": -2
+          "z": -2,
+          "fade": 0
         },
         {
-          "effect": "SanctuaryHit",
-          "at": 0.55,
-          "duration": 0
+          "effect": "SanctuaryDecal",
+          "at": 0.2,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0
         },
         {
           "effect": "SanctuaryShield",
-          "at": 0.55,
-          "duration": 0
+          "at": 0.2,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0
         },
         {
           "effect": "SanctuaryShieldHold",
-          "at": 1.15,
-          "duration": 1.5
-        },
-        {
-          "effect": "SanctuaryHeal",
-          "at": 0.55,
-          "duration": 2.1,
-          "loop": true
+          "at": 0.8,
+          "duration": 0.03333333333333333,
+          "ground": true,
+          "z": -2,
+          "loop": true,
+          "fade": 0
         },
         {
           "effect": "SanctuaryShieldOut",
-          "at": 2.65,
-          "duration": 0
+          "at": 0.8333,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0
+        },
+        {
+          "effect": "SanctuaryHeal",
+          "at": 0.2,
+          "duration": 1.0,
+          "ground": true,
+          "z": -2,
+          "loop": true,
+          "fade": 0
         }
       ],
+      "nativeTiming": {
+        "game": 6,
+        "entity": "decal_light_priestess_skill_a / aura_light_priestess_skill_a / armor_inc/heal",
+        "controller": "scripts_game.lua:24245/24145/24182",
+        "auraFrame": 6,
+        "persistentCycles": 1,
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
-      "playbackRate": 1.7
+      "originalSpeed": true,
+      "playbackRate": 1
     },
     {
       "cardId": "GENERAL_HELLFIRE_PILLAR",
@@ -36970,129 +41511,94 @@
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 1.1,
+      "impactDelay": 0.8,
       "sequence": [
         {
           "effect": "FireColumnParticle",
-          "at": 0,
-          "duration": 0.6,
-          "travelTime": 0.6,
-          "origin": "owner",
-          "loop": true,
-          "arc": 95
+          "at": 0.0,
+          "duration": 0.3333333333333333,
+          "ground": true,
+          "z": -2,
+          "origin": "ownerFeet",
+          "lineFraction": 0.16666666666666666,
+          "exactDuration": true,
+          "fade": 0
+        },
+        {
+          "effect": "FireColumnParticle",
+          "at": 0.0667,
+          "duration": 0.3333333333333333,
+          "ground": true,
+          "z": -2,
+          "origin": "ownerFeet",
+          "lineFraction": 0.3333333333333333,
+          "exactDuration": true,
+          "fade": 0
+        },
+        {
+          "effect": "FireColumnParticle",
+          "at": 0.1333,
+          "duration": 0.3333333333333333,
+          "ground": true,
+          "z": -2,
+          "origin": "ownerFeet",
+          "lineFraction": 0.5,
+          "exactDuration": true,
+          "fade": 0
+        },
+        {
+          "effect": "FireColumnParticle",
+          "at": 0.2,
+          "duration": 0.3333333333333333,
+          "ground": true,
+          "z": -2,
+          "origin": "ownerFeet",
+          "lineFraction": 0.6666666666666666,
+          "exactDuration": true,
+          "fade": 0
+        },
+        {
+          "effect": "FireColumnParticle",
+          "at": 0.2667,
+          "duration": 0.3333333333333333,
+          "ground": true,
+          "z": -2,
+          "origin": "ownerFeet",
+          "lineFraction": 0.8333333333333334,
+          "exactDuration": true,
+          "fade": 0
+        },
+        {
+          "effect": "FireColumnParticle",
+          "at": 0.3333,
+          "duration": 0.3333333333333333,
+          "ground": true,
+          "z": -2,
+          "origin": "ownerFeet",
+          "lineFraction": 1.0,
+          "exactDuration": true,
+          "fade": 0
         },
         {
           "effect": "FireColumn",
-          "at": 0.6,
+          "at": 0.4,
           "duration": 0,
           "ground": true,
-          "z": -2
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 0.6,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": -30,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 0.68,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": -13,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 0.76,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": 4,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 0.84,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": 21,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 0.92,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": -22,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 1.0,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": -5,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 1.08,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": 12,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 1.16,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": 29,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 1.24,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": -14,
-          "fade": 0.35,
-          "loop": true
-        },
-        {
-          "effect": "FireColumnParticle",
-          "at": 1.32,
-          "duration": 0.7,
-          "y": -35,
-          "driftY": -170,
-          "driftX": 3,
-          "fade": 0.35,
-          "loop": true
+          "z": -2,
+          "sourceScale": 0.75,
+          "fade": 0
         }
       ],
       "nativeTiming": {
-        "source": "kr5 scorching_torches animation tables",
-        "fps": 30,
-        "controllerOrderVerified": false
+        "game": 5,
+        "entity": "controller_tower_flamespitter_column",
+        "controller": "scripts_game.lua:50079",
+        "segments": 6,
+        "stepFrames": 2,
+        "columnAtFrame": 12,
+        "damageWaitFrames": 12,
+        "originalColumnScale": 0.75,
+        "evidence": "docs/reference/kr-effect-controllers.json"
       },
       "visualScale": 1.5,
       "originalSpeed": true,
@@ -37101,8 +41607,8 @@
     {
       "cardId": "GENERAL_DRAGON_BREATH",
       "effects": [
-        "StormCloudTravel",
         "StormCloud",
+        "StormCloudTravel",
         "StormBolt",
         "StormHit"
       ],
@@ -37110,43 +41616,70 @@
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 1.1326666666666667,
+      "impactDelay": 0.066,
       "sequence": [
         {
-          "effect": "StormCloudTravel",
-          "at": 0,
-          "duration": 0,
-          "ground": true,
-          "z": 0,
-          "y": -155
-        },
-        {
           "effect": "StormCloud",
-          "at": 1.0667,
+          "at": 0,
           "duration": 1.0666666666666667,
           "ground": true,
           "z": 0,
-          "loop": true,
-          "y": -155
+          "sourceScale": 2,
+          "y": -130,
+          "fadeIn": 0.3,
+          "fade": 0,
+          "bob": 6,
+          "bobPeriod": 1
+        },
+        {
+          "effect": "StormCloudTravel",
+          "at": 1.0667,
+          "duration": 1.5666666666666667,
+          "ground": true,
+          "z": 0,
+          "holdLastFrame": true,
+          "sourceScale": 2,
+          "y": -130,
+          "fade": 0.5,
+          "bob": 6,
+          "bobPeriod": 1
         },
         {
           "effect": "StormBolt",
-          "at": 1.0667,
+          "at": 0,
           "duration": 0.633,
-          "beam": "cloud"
+          "ground": true,
+          "z": -2,
+          "beam": "cloud",
+          "exactDuration": true,
+          "fade": 0
         },
         {
           "effect": "StormHit",
-          "at": 1.1327,
-          "duration": 0
+          "at": 0.066,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0
         }
       ],
       "nativeTiming": {
-        "source": "KR4/Settings/units_settings.plist deep_devils_shooter_lvl4.skills[0].object",
+        "game": 4,
+        "entity": "deep_devils_shooter_lvl4.skills[0].object follow_target",
+        "controller": "KRCOFollowTarget",
+        "nativeCppControllerVerified": true,
+        "fullCppSourceRecovered": false,
+        "cooldown": 0,
+        "actionTime": 0,
+        "floorOffset": 65,
         "rayDuration": 0.633,
         "hitDelay": 0.066,
+        "bob": 3,
+        "bobHalfPeriod": 0.5,
+        "fadeIn": 0.3,
+        "fadeOut": 0.5,
         "persistentCycles": 1,
-        "nativeCppControllerVerified": false
+        "evidence": "docs/reference/kr-effect-controllers.json"
       },
       "visualScale": 1.5,
       "originalSpeed": true,
@@ -37156,130 +41689,45 @@
       "cardId": "GENERAL_FINISHING_FIRE",
       "effects": [
         "FinalBolt",
-        "FinalHit",
-        "FinalTrail"
+        "FinalHit"
       ],
       "target": "enemyArea",
       "repeat": 1,
       "gap": 0,
       "travel": true,
-      "impactDelay": 0.65,
+      "impactDelay": 0.1,
       "sequence": [
         {
           "effect": "FinalBolt",
           "at": 0,
-          "duration": 0.65,
-          "travelTime": 0.65,
-          "origin": "owner",
-          "loop": true
+          "duration": 0.36666666666666664,
+          "beam": "owner",
+          "beamWidth": 162.5,
+          "exactDuration": true,
+          "fade": 0
         },
         {
           "effect": "FinalHit",
-          "at": 0.65,
-          "duration": 0
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.0542,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.08333333333333333,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.1083,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.16666666666666666,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.1625,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.25,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.2167,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.3333333333333333,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.2708,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.4166666666666667,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.325,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.5,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.3792,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.5833333333333334,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.4333,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.6666666666666666,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.4875,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.75,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.5417,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.8333333333333334,
-          "opacity": 0.7,
-          "fade": 0.25
-        },
-        {
-          "effect": "FinalTrail",
-          "at": 0.5958,
-          "duration": 0.32,
-          "origin": "owner",
-          "pathFraction": 0.9166666666666666,
-          "opacity": 0.7,
-          "fade": 0.25
+          "at": 0.1,
+          "duration": 0,
+          "face": "source",
+          "fade": 0
         }
       ],
+      "nativeTiming": {
+        "game": 5,
+        "entity": "bullet_tower_ballista_skill_final_shot",
+        "controller": "scripts_game.lua:48985",
+        "imageWidth": 162.5,
+        "hitTimeFrames": 2,
+        "rayDurationFrames": 11,
+        "hitDelayFrames": 3,
+        "hitAtFrame": 3,
+        "timerOrigin": "hit_time, hit_delay and ray_duration compare against the same sprite.ts; waits are not additive",
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
+      "originalSpeed": true,
       "playbackRate": 1
     },
     {
@@ -37290,27 +41738,41 @@
       ],
       "target": "selected",
       "repeat": 4,
-      "gap": 0.16,
+      "gap": 0.3,
       "travel": true,
-      "impactDelay": 0.45,
+      "impactDelay": 0.5577733510227171,
       "sequence": [
         {
           "effect": "ArcherArrowFlight",
           "at": 0,
-          "duration": 0.45,
-          "travelTime": 0.45,
+          "duration": 0.5577733510227171,
+          "travelTime": 0.5577733510227171,
           "origin": "owner",
           "loop": true,
-          "arc": 50
+          "gravity": 900,
+          "fade": 0
         },
         {
           "effect": "BulletHit",
-          "at": 0.45,
-          "duration": 0
+          "at": 0.5578,
+          "duration": 0,
+          "face": "target",
+          "fade": 0
         }
       ],
+      "nativeTiming": {
+        "game": 6,
+        "entity": "bullet_archers_lvl4 / arrow_fixedheight",
+        "controller": "scripts_game.lua:18624/30306/30329",
+        "height": 35,
+        "gravity": 900,
+        "flightFormula": "2*sqrt(2*35/900)",
+        "attackInterval": 0.3,
+        "adaptation": "Existing StS2 card hit count; original tower actor/ultimate background belongs to excluded tower body",
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
+      "originalSpeed": true,
       "playbackRate": 1
     },
     {
@@ -37326,7 +41788,7 @@
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 1.35,
+      "impactDelay": 1.9333333333333333,
       "sequence": [
         {
           "effect": "BombParent",
@@ -37335,187 +41797,260 @@
           "travelTime": 0.9666666666666667,
           "origin": "owner",
           "loop": true,
-          "arc": 150,
-          "y": -85
+          "gravity": 900,
+          "ground": true,
+          "y": -85,
+          "spin": 10.471975511965978,
+          "fade": 0
         },
         {
           "effect": "BombSplit",
           "at": 0.9667,
           "duration": 0,
-          "y": -85
+          "ground": true,
+          "z": -2,
+          "y": -85,
+          "fade": 0
         },
         {
           "effect": "BombFragment",
           "at": 0.9667,
-          "duration": 0.3333333333333333,
-          "travelTime": 0.3333333333333333,
+          "duration": 0.39999999999999997,
+          "travelTime": 0.39999999999999997,
           "origin": "split",
           "loop": true,
-          "lane": -1.0,
-          "arc": 35,
-          "ground": true
+          "gravity": 900,
+          "ground": true,
+          "rotation": 0.29670597283903605,
+          "fixedRotation": true,
+          "fade": 0,
+          "lane": -1.0
         },
         {
           "effect": "ClusterHit",
-          "at": 1.3,
+          "at": 1.3667,
           "duration": 0,
           "ground": true,
           "z": -2,
+          "fade": 0,
           "lane": -1.0
         },
         {
           "effect": "FireballCrater",
-          "at": 1.3,
+          "at": 1.3667,
           "duration": 2.5,
           "ground": true,
           "z": -2,
-          "lane": -1.0,
-          "fade": 1.5
+          "fade": 1.5,
+          "lane": -1.0
         },
         {
           "effect": "BombFragment",
           "at": 0.9667,
-          "duration": 0.3333333333333333,
-          "travelTime": 0.3333333333333333,
+          "duration": 0.39999999999999997,
+          "travelTime": 0.39999999999999997,
           "origin": "split",
           "loop": true,
-          "lane": -0.6,
-          "arc": 35,
-          "ground": true
+          "gravity": 900,
+          "ground": true,
+          "rotation": 0.5934119456780721,
+          "fixedRotation": true,
+          "fade": 0,
+          "lane": -0.6666666666666666
         },
         {
           "effect": "ClusterHit",
-          "at": 1.3,
+          "at": 1.3667,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "lane": -0.6
+          "fade": 0,
+          "lane": -0.6666666666666666
         },
         {
           "effect": "FireballCrater",
-          "at": 1.3,
+          "at": 1.3667,
           "duration": 2.5,
           "ground": true,
           "z": -2,
-          "lane": -0.6,
-          "fade": 1.5
+          "fade": 1.5,
+          "lane": -0.6666666666666666
         },
         {
           "effect": "BombFragment",
           "at": 0.9667,
-          "duration": 0.3333333333333333,
-          "travelTime": 0.3333333333333333,
+          "duration": 0.5333333333333333,
+          "travelTime": 0.5333333333333333,
           "origin": "split",
           "loop": true,
-          "lane": -0.2,
-          "arc": 35,
-          "ground": true
+          "gravity": 900,
+          "ground": true,
+          "rotation": 0.8901179185171081,
+          "fixedRotation": true,
+          "fade": 0,
+          "lane": -0.3333333333333333
         },
         {
           "effect": "ClusterHit",
-          "at": 1.3,
+          "at": 1.5,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "lane": -0.2
+          "fade": 0,
+          "lane": -0.3333333333333333
         },
         {
           "effect": "FireballCrater",
-          "at": 1.3,
+          "at": 1.5,
           "duration": 2.5,
           "ground": true,
           "z": -2,
-          "lane": -0.2,
-          "fade": 1.5
+          "fade": 1.5,
+          "lane": -0.3333333333333333
         },
         {
           "effect": "BombFragment",
           "at": 0.9667,
-          "duration": 0.3333333333333333,
-          "travelTime": 0.3333333333333333,
+          "duration": 0.4666666666666667,
+          "travelTime": 0.4666666666666667,
           "origin": "split",
           "loop": true,
-          "lane": 0.2,
-          "arc": 35,
-          "ground": true
+          "gravity": 900,
+          "ground": true,
+          "rotation": 1.1868238913561442,
+          "fixedRotation": true,
+          "fade": 0,
+          "lane": 0.0
         },
         {
           "effect": "ClusterHit",
-          "at": 1.3,
+          "at": 1.4333,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "lane": 0.2
+          "fade": 0,
+          "lane": 0.0
         },
         {
           "effect": "FireballCrater",
-          "at": 1.3,
+          "at": 1.4333,
           "duration": 2.5,
           "ground": true,
           "z": -2,
-          "lane": 0.2,
-          "fade": 1.5
+          "fade": 1.5,
+          "lane": 0.0
         },
         {
           "effect": "BombFragment",
           "at": 0.9667,
-          "duration": 0.3333333333333333,
-          "travelTime": 0.3333333333333333,
+          "duration": 0.6666666666666666,
+          "travelTime": 0.6666666666666666,
           "origin": "split",
           "loop": true,
-          "lane": 0.6,
-          "arc": 35,
-          "ground": true
+          "gravity": 900,
+          "ground": true,
+          "rotation": 1.4835298641951802,
+          "fixedRotation": true,
+          "fade": 0,
+          "lane": 0.3333333333333333
         },
         {
           "effect": "ClusterHit",
-          "at": 1.3,
+          "at": 1.6333,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "lane": 0.6
+          "fade": 0,
+          "lane": 0.3333333333333333
         },
         {
           "effect": "FireballCrater",
-          "at": 1.3,
+          "at": 1.6333,
           "duration": 2.5,
           "ground": true,
           "z": -2,
-          "lane": 0.6,
-          "fade": 1.5
+          "fade": 1.5,
+          "lane": 0.3333333333333333
         },
         {
           "effect": "BombFragment",
           "at": 0.9667,
-          "duration": 0.3333333333333333,
-          "travelTime": 0.3333333333333333,
+          "duration": 0.5333333333333333,
+          "travelTime": 0.5333333333333333,
           "origin": "split",
           "loop": true,
-          "lane": 1.0,
-          "arc": 35,
-          "ground": true
+          "gravity": 900,
+          "ground": true,
+          "rotation": 0.03490658503988659,
+          "fixedRotation": true,
+          "fade": 0,
+          "lane": 0.6666666666666666
         },
         {
           "effect": "ClusterHit",
-          "at": 1.3,
+          "at": 1.5,
           "duration": 0,
           "ground": true,
           "z": -2,
+          "fade": 0,
+          "lane": 0.6666666666666666
+        },
+        {
+          "effect": "FireballCrater",
+          "at": 1.5,
+          "duration": 2.5,
+          "ground": true,
+          "z": -2,
+          "fade": 1.5,
+          "lane": 0.6666666666666666
+        },
+        {
+          "effect": "BombFragment",
+          "at": 0.9667,
+          "duration": 0.8,
+          "travelTime": 0.8,
+          "origin": "split",
+          "loop": true,
+          "gravity": 900,
+          "ground": true,
+          "rotation": 0.33161255787892263,
+          "fixedRotation": true,
+          "fade": 0,
+          "lane": 1.0
+        },
+        {
+          "effect": "ClusterHit",
+          "at": 1.7667,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0,
           "lane": 1.0
         },
         {
           "effect": "FireballCrater",
-          "at": 1.3,
+          "at": 1.7667,
           "duration": 2.5,
           "ground": true,
           "z": -2,
-          "lane": 1.0,
-          "fade": 1.5
+          "fade": 1.5,
+          "lane": 1.0
         }
       ],
+      "nativeTiming": {
+        "game": 1,
+        "entity": "bomb_bfg_cluster / bomb_bfg_fragment",
+        "controller": "game_scripts.lua:643/6446/6461",
+        "parentFrames": 29,
+        "fragmentBaseFrames": 10,
+        "fragmentCount": 7,
+        "fragmentFlightFormula": "10/30+i/30*random(1,2)",
+        "gravity": 900,
+        "evidence": "docs/reference/kr-effect-controllers.json"
+      },
       "visualScale": 1.5,
-      "originalSpeed": false,
-      "playbackRate": 1.9
+      "originalSpeed": true,
+      "playbackRate": 1
     },
     {
       "cardId": "GENERAL_RAIN_OF_FIRE",
@@ -43206,15 +47741,12 @@
         }
       ],
       "nativeTiming": {
-        "source": "all/scripts.lua power_fireball/control + all/templates.lua",
-        "burstInterval": 0.33,
-        "initialSpeed": 300,
-        "maxSpeed": 450,
-        "accelerationFactor": 0.05,
-        "emissionRate": 60,
-        "viewportFlightSourceDistance": 215,
+        "game": 1,
+        "entity": "power_fireball_control",
+        "controller": "all/scripts.lua",
+        "result": "Accepted v0.13.30/v0.13.33 program retained byte-for-byte",
         "userFallDuration": 0.3,
-        "userMovementRate": 1.6666666666666667
+        "evidence": "docs/reference/kr-effect-controllers.json"
       },
       "visualScale": 1.5,
       "originalSpeed": true,
@@ -43240,8 +47772,11 @@
         }
       ],
       "nativeTiming": {
-        "source": "FL lightning_attack",
-        "fps": 30
+        "game": 1,
+        "entity": "FL lightning_attack",
+        "controller": "Flash lightning release",
+        "result": "Original ten-frame animation retained; no invented additional layer",
+        "evidence": "docs/reference/kr-effect-controllers.json"
       },
       "visualScale": 1.5,
       "originalSpeed": true,
@@ -43250,14 +47785,17 @@
     {
       "cardId": "GENERAL_ICE_LANCE",
       "effects": [
-        "WinterGroundIn",
+        "WinterEloraIn",
+        "WinterEloraLoop",
+        "WinterEloraOut",
         "WinterTornadoIn",
-        "WinterGroundLoop",
         "WinterTornadoLoop",
         "WinterTornadoOut",
+        "WinterGroundIn",
+        "WinterGroundLoop",
         "WinterGroundOut",
+        "WinterFumeLoop",
         "FrostSpikes",
-        "WinterHit",
         "FrostSpikes2",
         "FrostSpikes3",
         "WinterFlake",
@@ -43267,51 +47805,108 @@
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 1.5,
+      "impactDelay": 0.65,
       "sequence": [
         {
-          "effect": "WinterGroundIn",
-          "at": 0.5,
+          "effect": "WinterEloraIn",
+          "at": 0,
           "duration": 0,
           "ground": true,
-          "z": -2
+          "z": 0,
+          "fade": 0
+        },
+        {
+          "effect": "WinterEloraLoop",
+          "at": 0.9333,
+          "duration": 2.0,
+          "ground": true,
+          "z": 0,
+          "holdLastFrame": true,
+          "fade": 0
+        },
+        {
+          "effect": "WinterEloraOut",
+          "at": 2.9333,
+          "duration": 0,
+          "ground": true,
+          "z": 0,
+          "fade": 0
         },
         {
           "effect": "WinterTornadoIn",
           "at": 0.0333,
           "duration": 0,
           "ground": true,
-          "z": -2
-        },
-        {
-          "effect": "WinterGroundLoop",
-          "at": 1.0333,
-          "duration": 0.3333333333333333,
-          "ground": true,
-          "z": -2,
-          "loop": true
+          "z": 1,
+          "fade": 0,
+          "x": -6,
+          "y": 46
         },
         {
           "effect": "WinterTornadoLoop",
           "at": 0.5333,
-          "duration": 0.3333333333333333,
+          "duration": 2.4000000000000004,
           "ground": true,
-          "z": -2,
-          "loop": true
+          "z": 1,
+          "holdLastFrame": true,
+          "fade": 0,
+          "x": -6,
+          "y": 46
         },
         {
           "effect": "WinterTornadoOut",
-          "at": 0.8667,
+          "at": 2.9333,
           "duration": 0,
           "ground": true,
-          "z": -2
+          "z": 1,
+          "fade": 0,
+          "x": -6,
+          "y": 46
+        },
+        {
+          "effect": "WinterGroundIn",
+          "at": 0.5,
+          "duration": 0,
+          "ground": true,
+          "z": -3,
+          "fade": 0,
+          "x": -6,
+          "y": 56,
+          "size": 0.75
+        },
+        {
+          "effect": "WinterGroundLoop",
+          "at": 1.0333,
+          "duration": 1.9000000000000004,
+          "ground": true,
+          "z": -3,
+          "holdLastFrame": true,
+          "fade": 0,
+          "x": -6,
+          "y": 56,
+          "size": 0.75
         },
         {
           "effect": "WinterGroundOut",
-          "at": 1.3667,
+          "at": 2.9333,
           "duration": 0,
           "ground": true,
-          "z": -2
+          "z": -3,
+          "fade": 0,
+          "x": -6,
+          "y": 56,
+          "size": 0.75
+        },
+        {
+          "effect": "WinterFumeLoop",
+          "at": 0.9333,
+          "duration": 3.0,
+          "ground": true,
+          "z": -2,
+          "holdLastFrame": true,
+          "y": -20,
+          "fadeIn": 1,
+          "fade": 1
         },
         {
           "effect": "FrostSpikes",
@@ -43319,362 +47914,969 @@
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": -65
+          "x": -32,
+          "y": -22,
+          "fade": 0
         },
         {
-          "effect": "WinterHit",
-          "at": 0.25,
-          "duration": 0
+          "effect": "FrostSpikes",
+          "at": 0.05,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -32,
+          "y": 22,
+          "fade": 0
         },
         {
-          "effect": "FrostSpikes2",
+          "effect": "FrostSpikes",
+          "at": 0.05,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 32,
+          "y": -22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes",
+          "at": 0.05,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 32,
+          "y": 22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes",
           "at": 0.15,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": 0
+          "x": -64,
+          "y": 0,
+          "fade": 0
         },
         {
-          "effect": "WinterHit",
-          "at": 0.35,
-          "duration": 0
+          "effect": "FrostSpikes",
+          "at": 0.15,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 64,
+          "y": 0,
+          "fade": 0
         },
         {
-          "effect": "FrostSpikes3",
+          "effect": "FrostSpikes2",
           "at": 0.25,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": 65
+          "x": -96,
+          "y": -22,
+          "fade": 0
         },
         {
-          "effect": "WinterHit",
+          "effect": "FrostSpikes2",
+          "at": 0.25,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -96,
+          "y": 22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes2",
+          "at": 0.25,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 96,
+          "y": -22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes2",
+          "at": 0.25,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 96,
+          "y": 22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes2",
+          "at": 0.35,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -128,
+          "y": 0,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes2",
+          "at": 0.35,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 128,
+          "y": 0,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes3",
           "at": 0.45,
-          "duration": 0
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -160,
+          "y": -22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes3",
+          "at": 0.45,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -160,
+          "y": 22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes3",
+          "at": 0.45,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 160,
+          "y": -22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes3",
+          "at": 0.45,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 160,
+          "y": 22,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes3",
+          "at": 0.55,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -192,
+          "y": 0,
+          "fade": 0
+        },
+        {
+          "effect": "FrostSpikes3",
+          "at": 0.55,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 192,
+          "y": 0,
+          "fade": 0
         },
         {
           "effect": "WinterFlake",
           "at": 0.0,
-          "duration": 0.65,
-          "x": -125,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "duration": 3,
+          "x": -380,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.055,
-          "duration": 0.65,
-          "x": -88,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.05,
+          "duration": 4,
+          "x": -283,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.11,
-          "duration": 0.65,
-          "x": -51,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.1,
+          "duration": 5,
+          "x": -186,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.165,
-          "duration": 0.65,
-          "x": -14,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.15,
+          "duration": 3,
+          "x": -89,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.22,
-          "duration": 0.65,
-          "x": 23,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.2,
+          "duration": 4,
+          "x": 8,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.275,
-          "duration": 0.65,
-          "x": 60,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.25,
+          "duration": 5,
+          "x": 105,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.33,
-          "duration": 0.65,
-          "x": 97,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.3,
+          "duration": 3,
+          "x": 202,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.385,
-          "duration": 0.65,
-          "x": -116,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.35,
+          "duration": 4,
+          "x": 299,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.44,
-          "duration": 0.65,
-          "x": -79,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.4,
+          "duration": 5,
+          "x": -364,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.495,
-          "duration": 0.65,
-          "x": -42,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.45,
+          "duration": 3,
+          "x": -267,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 0.5,
+          "duration": 4,
+          "x": -170,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
           "at": 0.55,
-          "duration": 0.65,
-          "x": -5,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "duration": 5,
+          "x": -73,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.605,
-          "duration": 0.65,
-          "x": 32,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.6,
+          "duration": 3,
+          "x": 24,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.66,
-          "duration": 0.65,
-          "x": 69,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.65,
+          "duration": 4,
+          "x": 121,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.715,
-          "duration": 0.65,
-          "x": 106,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.7,
+          "duration": 5,
+          "x": 218,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.77,
-          "duration": 0.65,
-          "x": -107,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.75,
+          "duration": 3,
+          "x": 315,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.825,
-          "duration": 0.65,
-          "x": -70,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.8,
+          "duration": 4,
+          "x": -348,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.88,
-          "duration": 0.65,
-          "x": -33,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.85,
+          "duration": 5,
+          "x": -251,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.935,
-          "duration": 0.65,
-          "x": 4,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.9,
+          "duration": 3,
+          "x": -154,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 0.99,
-          "duration": 0.65,
-          "x": 41,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 0.95,
+          "duration": 4,
+          "x": -57,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 1.045,
-          "duration": 0.65,
-          "x": 78,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 1.0,
+          "duration": 5,
+          "x": 40,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.05,
+          "duration": 3,
+          "x": 137,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
           "at": 1.1,
-          "duration": 0.65,
-          "x": 115,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "duration": 4,
+          "x": 234,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 1.155,
-          "duration": 0.65,
-          "x": -98,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
+          "at": 1.15,
+          "duration": 5,
+          "x": 331,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
         },
         {
           "effect": "WinterFlake",
-          "at": 1.21,
-          "duration": 0.65,
-          "x": -61,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
-        },
-        {
-          "effect": "WinterFlake",
-          "at": 1.265,
-          "duration": 0.65,
-          "x": -24,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
-        },
-        {
-          "effect": "WinterFlake",
-          "at": 1.32,
-          "duration": 0.65,
-          "x": 13,
-          "y": -170,
-          "driftX": -65,
-          "driftY": 150,
-          "fade": 0.35,
-          "spin": 1
-        },
-        {
-          "effect": "WinterGust",
-          "at": 0.3,
-          "duration": 0.8,
-          "x": -130,
-          "y": -45,
-          "driftX": 260,
-          "opacity": 0.3,
-          "fade": 0.3
-        },
-        {
-          "effect": "WinterGust",
-          "at": 0.6,
-          "duration": 0.8,
-          "x": -130,
-          "y": -45,
-          "driftX": 260,
-          "opacity": 0.3,
-          "fade": 0.3
-        },
-        {
-          "effect": "WinterGust",
-          "at": 0.9,
-          "duration": 0.8,
-          "x": -130,
-          "y": -45,
-          "driftX": 260,
-          "opacity": 0.3,
-          "fade": 0.3
-        },
-        {
-          "effect": "WinterGust",
           "at": 1.2,
-          "duration": 0.8,
-          "x": -130,
-          "y": -45,
-          "driftX": 260,
+          "duration": 3,
+          "x": -332,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.25,
+          "duration": 4,
+          "x": -235,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.3,
+          "duration": 5,
+          "x": -138,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.35,
+          "duration": 3,
+          "x": -41,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.4,
+          "duration": 4,
+          "x": 56,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.45,
+          "duration": 5,
+          "x": 153,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.5,
+          "duration": 3,
+          "x": 250,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.55,
+          "duration": 4,
+          "x": 347,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.6,
+          "duration": 5,
+          "x": -316,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.65,
+          "duration": 3,
+          "x": -219,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.7,
+          "duration": 4,
+          "x": -122,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.75,
+          "duration": 5,
+          "x": -25,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.8,
+          "duration": 3,
+          "x": 72,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.85,
+          "duration": 4,
+          "x": 169,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.9,
+          "duration": 5,
+          "x": 266,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 1.95,
+          "duration": 3,
+          "x": 363,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.0,
+          "duration": 4,
+          "x": -300,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.05,
+          "duration": 5,
+          "x": -203,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.1,
+          "duration": 3,
+          "x": -106,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.15,
+          "duration": 4,
+          "x": -9,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.2,
+          "duration": 5,
+          "x": 88,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.25,
+          "duration": 3,
+          "x": 185,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.3,
+          "duration": 4,
+          "x": 282,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.35,
+          "duration": 5,
+          "x": 379,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.4,
+          "duration": 3,
+          "x": -284,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.45,
+          "duration": 4,
+          "x": -187,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.5,
+          "duration": 5,
+          "x": -90,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.55,
+          "duration": 3,
+          "x": 7,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.6,
+          "duration": 4,
+          "x": 104,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.65,
+          "duration": 5,
+          "x": 201,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.7,
+          "duration": 3,
+          "x": 298,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.75,
+          "duration": 4,
+          "x": -365,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.8,
+          "duration": 5,
+          "x": -268,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.85,
+          "duration": 3,
+          "x": -171,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterFlake",
+          "at": 2.9,
+          "duration": 4,
+          "x": -74,
+          "y": -300,
+          "driftX": -150,
+          "driftY": 260,
+          "fade": 0.5,
+          "spin": 1,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterGust",
+          "at": 0.0,
+          "duration": 1,
+          "x": -450,
+          "y": -180,
+          "driftX": 800,
           "opacity": 0.3,
-          "fade": 0.3
+          "fade": 0.2,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterGust",
+          "at": 0.5,
+          "duration": 1,
+          "x": -450,
+          "y": -103,
+          "driftX": 800,
+          "opacity": 0.3,
+          "fade": 0.2,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterGust",
+          "at": 1.0,
+          "duration": 1,
+          "x": -450,
+          "y": -26,
+          "driftX": 800,
+          "opacity": 0.3,
+          "fade": 0.2,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterGust",
+          "at": 1.5,
+          "duration": 1,
+          "x": -450,
+          "y": 51,
+          "driftX": 800,
+          "opacity": 0.3,
+          "fade": 0.2,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterGust",
+          "at": 2.0,
+          "duration": 1,
+          "x": -450,
+          "y": -112,
+          "driftX": 800,
+          "opacity": 0.3,
+          "fade": 0.2,
+          "exactDuration": true
+        },
+        {
+          "effect": "WinterGust",
+          "at": 2.5,
+          "duration": 1,
+          "x": -450,
+          "y": -35,
+          "driftX": 800,
+          "opacity": 0.3,
+          "fade": 0.2,
+          "exactDuration": true
         }
       ],
       "nativeTiming": {
-        "source": "kr6/templates_game.lua + data/balance/balance.lua",
-        "tornadoStartFrame": 1,
-        "groundStartFrame": 15,
+        "game": 6,
+        "entity": "decal_power_wintersongs_wrath_elora / tornado/ground/fume/spikes",
+        "controller": "scripts_game.lua:32908/33170",
+        "spikeRings": 6,
+        "spikes": 18,
         "spikeDelay": 0.05,
         "spikeInterval": 0.1,
-        "persistentCycles": 1
+        "tornadoDelayFrames": 1,
+        "groundDelayFrames": 15,
+        "groundScale": 0.75,
+        "persistentCycles": 1,
+        "adaptation": "Static floor rings replace forward/back subpaths; ambient particles bounded; no freeze gameplay imported",
+        "evidence": "docs/reference/kr-effect-controllers.json"
       },
       "visualScale": 1.5,
       "originalSpeed": true,
@@ -43991,10 +49193,10 @@
       "effects": [
         "RoyalAreaLoop",
         "RoyalRugIn",
-        "RoyalKingIn",
         "RoyalRugLoop",
-        "RoyalKingLoop",
         "RoyalRugOut",
+        "RoyalKingIn",
+        "RoyalKingLoop",
         "RoyalKingOut",
         "RoyalEdict",
         "RoyalBuffLoop"
@@ -44008,32 +49210,45 @@
         {
           "effect": "RoyalAreaLoop",
           "at": 0,
-          "duration": 1,
+          "duration": 3.0,
           "ground": true,
           "z": -2,
-          "loop": true
+          "holdLastFrame": true,
+          "fadeIn": 1,
+          "fade": 1
         },
         {
           "effect": "RoyalRugIn",
           "at": 0,
           "duration": 0,
           "ground": true,
-          "z": -2
+          "z": -2,
+          "fade": 0
+        },
+        {
+          "effect": "RoyalRugLoop",
+          "at": 1.1333,
+          "duration": 0.03333333333333333,
+          "ground": true,
+          "z": -2,
+          "loop": true,
+          "fade": 0
+        },
+        {
+          "effect": "RoyalRugOut",
+          "at": 1.6667,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "fade": 0
         },
         {
           "effect": "RoyalKingIn",
           "at": 0,
           "duration": 0,
           "ground": true,
-          "z": 0
-        },
-        {
-          "effect": "RoyalRugLoop",
-          "at": 1.1333,
-          "duration": 0.5333333333333333,
-          "ground": true,
-          "z": -2,
-          "loop": true
+          "z": 0,
+          "fade": 0
         },
         {
           "effect": "RoyalKingLoop",
@@ -44041,43 +49256,46 @@
           "duration": 0.5333333333333333,
           "ground": true,
           "z": 0,
-          "loop": true
-        },
-        {
-          "effect": "RoyalRugOut",
-          "at": 1.6667,
-          "duration": 0,
-          "ground": true,
-          "z": -2
+          "loop": true,
+          "fade": 0
         },
         {
           "effect": "RoyalKingOut",
           "at": 1.6667,
           "duration": 0,
           "ground": true,
-          "z": 0
+          "z": 0,
+          "fade": 0
         },
         {
           "effect": "RoyalEdict",
           "at": 0,
           "duration": 0,
           "ground": true,
-          "z": 0
+          "z": 0,
+          "size": 0.95,
+          "fade": 0
         },
         {
           "effect": "RoyalBuffLoop",
           "at": 1.1667,
-          "duration": 0.6333333333333333,
+          "duration": 1.6333333333333333,
           "ground": true,
           "z": 0,
-          "loop": true
+          "holdLastFrame": true,
+          "size": 0.95,
+          "fade": 1
         }
       ],
       "nativeTiming": {
-        "source": "kr6/templates_game.lua + scripts_game.lua:31735 + EXO3",
-        "confettiExcludedByUser": true,
+        "game": 6,
+        "entity": "power_royal_edict / king/rug/area/towerbuff",
+        "controller": "scripts_game.lua:31735/31879",
         "persistentCycles": 1,
-        "anchor": "ground"
+        "areaFade": 1,
+        "confettiExcludedByUser": true,
+        "adaptation": "User-confirmed feet pivot; field one-loop hold replaces original short balance duration",
+        "evidence": "docs/reference/kr-effect-controllers.json"
       },
       "visualScale": 1.5,
       "originalSpeed": true,
@@ -44088,24 +49306,25 @@
       "effects": [
         "TeleportSigilIn",
         "TeleportSigilLoop",
-        "TeleportSigilOut",
-        "TeleportParticlesIn",
         "TeleportParticlesLoop",
         "TeleportParticlesOut",
+        "TeleportSigilOut",
         "Teleport"
       ],
       "target": "enemies",
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 1.0,
+      "impactDelay": 1,
       "sequence": [
         {
           "effect": "TeleportSigilIn",
           "at": 0,
           "duration": 0,
           "ground": true,
-          "z": -2
+          "z": -2,
+          "sourceScale": 1.6,
+          "fade": 0
         },
         {
           "effect": "TeleportSigilLoop",
@@ -44113,55 +49332,75 @@
           "duration": 4.033333333333333,
           "ground": true,
           "z": -2,
-          "loop": true
-        },
-        {
-          "effect": "TeleportSigilOut",
-          "at": 4.7333,
-          "duration": 0,
-          "ground": true,
-          "z": -2
-        },
-        {
-          "effect": "TeleportParticlesIn",
-          "at": 0,
-          "duration": 0,
-          "ground": true,
-          "z": 0
+          "holdLastFrame": true,
+          "sourceScale": 1.6,
+          "fade": 0
         },
         {
           "effect": "TeleportParticlesLoop",
-          "at": 0.7,
-          "duration": 4.033333333333333,
+          "at": 0,
+          "duration": 4.733333333333333,
           "ground": true,
           "z": 0,
-          "loop": true
+          "holdLastFrame": true,
+          "y": 40,
+          "sourceScale": 1.6,
+          "fade": 0
         },
         {
           "effect": "TeleportParticlesOut",
           "at": 4.7333,
           "duration": 0,
           "ground": true,
-          "z": 0
+          "z": 0,
+          "y": 40,
+          "sourceScale": 1.6,
+          "fade": 0
+        },
+        {
+          "effect": "TeleportSigilOut",
+          "at": 5.4,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "sourceScale": 1.6,
+          "fade": 0
         },
         {
           "effect": "Teleport",
-          "at": 0.8,
+          "at": 0,
           "duration": 0,
           "ground": true,
-          "z": 0
+          "z": 0,
+          "fade": 0
         },
         {
           "effect": "Teleport",
-          "at": 4.7333,
+          "at": 0.44,
           "duration": 0,
           "ground": true,
-          "z": 0
+          "z": 0,
+          "fade": 0
         }
       ],
       "nativeTiming": {
-        "source": "kr6 EXO3 sigil/portal",
-        "persistentCycles": 1
+        "game": 6,
+        "entity": "aura_teleportation_sigil / sigil / portal_particles",
+        "controller": "scripts_game.lua:32338/32403",
+        "particlesStart": "idle",
+        "particlesOffsetY": -20,
+        "scale": 0.8,
+        "endOrder": [
+          "particle out",
+          "sigil out"
+        ],
+        "persistentCycles": 1,
+        "adaptation": "One loop then hold last frame while longest layer completes; teleport FX only, no actual enemy relocation",
+        "teleportFlashTimes": [
+          0,
+          0.44
+        ],
+        "evidence": "docs/reference/kr-effect-controllers.json"
       },
       "visualScale": 1.5,
       "originalSpeed": true,
@@ -44171,7 +49410,6 @@
       "cardId": "GENERAL_THUNDER_STRIKE",
       "effects": [
         "ThunderRay",
-        "ThunderRayAlt",
         "ThunderHit",
         "ThunderDecal",
         "ThunderRainDrop",
@@ -44181,45 +49419,197 @@
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 0.25,
+      "impactDelay": 0.3,
       "sequence": [
         {
           "effect": "ThunderRay",
           "at": 0,
-          "duration": 0.14,
+          "duration": 0.2,
           "ground": true,
-          "z": 0
-        },
-        {
-          "effect": "ThunderRayAlt",
-          "at": 0.14,
-          "duration": 0.16,
-          "ground": true,
-          "z": 0
+          "z": 0,
+          "exactDuration": true,
+          "fade": 0.1
         },
         {
           "effect": "ThunderHit",
-          "at": 0.04,
+          "at": 0,
           "duration": 0,
           "ground": true,
-          "z": -2
+          "z": -2,
+          "fade": 0
         },
         {
           "effect": "ThunderDecal",
-          "at": 0.06,
+          "at": 0,
           "duration": 0,
           "ground": true,
-          "z": -2
+          "z": -2,
+          "fade": 0
         },
         {
           "effect": "ThunderRainDrop",
           "at": 0.0,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
           "loop": true,
-          "x": -80,
-          "opacity": 0.6
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -150,
+          "y": -30,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.2,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -150,
+          "y": -30,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.17,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -83,
+          "y": 7,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.37,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -83,
+          "y": 7,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.14,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -16,
+          "y": -16,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.34,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -16,
+          "y": -16,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.11,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": 51,
+          "y": 21,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.31,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 51,
+          "y": 21,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.08,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": 118,
+          "y": -2,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.28,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 118,
+          "y": -2,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.05,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -115,
+          "y": -25,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.25,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -115,
+          "y": -25,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.02,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -48,
+          "y": 12,
+          "opacity": 0.8,
+          "fade": 0
         },
         {
           "effect": "ThunderSplash",
@@ -44227,71 +49617,49 @@
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": -80
+          "x": -48,
+          "y": 12,
+          "fade": 0
         },
         {
           "effect": "ThunderRainDrop",
-          "at": 0.035,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
+          "at": 0.19,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
           "loop": true,
-          "x": -57,
-          "opacity": 0.6
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": 19,
+          "y": -11,
+          "opacity": 0.8,
+          "fade": 0
         },
         {
           "effect": "ThunderSplash",
-          "at": 0.255,
+          "at": 0.39,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": -57
+          "x": 19,
+          "y": -11,
+          "fade": 0
         },
         {
           "effect": "ThunderRainDrop",
-          "at": 0.07,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
+          "at": 0.16,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
           "loop": true,
-          "x": -34,
-          "opacity": 0.6
-        },
-        {
-          "effect": "ThunderSplash",
-          "at": 0.29,
-          "duration": 0,
+          "startX": -150,
+          "startY": -470,
           "ground": true,
-          "z": -2,
-          "x": -34
-        },
-        {
-          "effect": "ThunderRainDrop",
-          "at": 0.105,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
-          "loop": true,
-          "x": -11,
-          "opacity": 0.6
-        },
-        {
-          "effect": "ThunderSplash",
-          "at": 0.325,
-          "duration": 0,
-          "ground": true,
-          "z": -2,
-          "x": -11
-        },
-        {
-          "effect": "ThunderRainDrop",
-          "at": 0.14,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
-          "loop": true,
-          "x": 12,
-          "opacity": 0.6
+          "x": 86,
+          "y": 26,
+          "opacity": 0.8,
+          "fade": 0
         },
         {
           "effect": "ThunderSplash",
@@ -44299,102 +49667,295 @@
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": 12
+          "x": 86,
+          "y": 26,
+          "fade": 0
         },
         {
           "effect": "ThunderRainDrop",
-          "at": 0.175,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
+          "at": 0.13,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
           "loop": true,
-          "x": 35,
-          "opacity": 0.6
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -147,
+          "y": 3,
+          "opacity": 0.8,
+          "fade": 0
         },
         {
           "effect": "ThunderSplash",
-          "at": 0.395,
+          "at": 0.33,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": 35
+          "x": -147,
+          "y": 3,
+          "fade": 0
         },
         {
           "effect": "ThunderRainDrop",
+          "at": 0.1,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -80,
+          "y": -20,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.3,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -80,
+          "y": -20,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.07,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -13,
+          "y": 17,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.27,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -13,
+          "y": 17,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.04,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": 54,
+          "y": -6,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.24,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 54,
+          "y": -6,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.01,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": 121,
+          "y": -29,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
           "at": 0.21,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
-          "loop": true,
-          "x": 58,
-          "opacity": 0.6
-        },
-        {
-          "effect": "ThunderSplash",
-          "at": 0.43,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": 58
+          "x": 121,
+          "y": -29,
+          "fade": 0
         },
         {
           "effect": "ThunderRainDrop",
-          "at": 0.245,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
+          "at": 0.18,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
           "loop": true,
-          "x": -79,
-          "opacity": 0.6
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -112,
+          "y": 8,
+          "opacity": 0.8,
+          "fade": 0
         },
         {
           "effect": "ThunderSplash",
-          "at": 0.465,
+          "at": 0.38,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": -79
+          "x": -112,
+          "y": 8,
+          "fade": 0
         },
         {
           "effect": "ThunderRainDrop",
-          "at": 0.28,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
+          "at": 0.15,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
           "loop": true,
-          "x": -56,
-          "opacity": 0.6
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -45,
+          "y": -15,
+          "opacity": 0.8,
+          "fade": 0
         },
         {
           "effect": "ThunderSplash",
-          "at": 0.5,
+          "at": 0.35,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": -56
+          "x": -45,
+          "y": -15,
+          "fade": 0
         },
         {
           "effect": "ThunderRainDrop",
-          "at": 0.315,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "sky",
+          "at": 0.12,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
           "loop": true,
-          "x": -33,
-          "opacity": 0.6
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": 22,
+          "y": 22,
+          "opacity": 0.8,
+          "fade": 0
         },
         {
           "effect": "ThunderSplash",
-          "at": 0.535,
+          "at": 0.32,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "x": -33
+          "x": 22,
+          "y": 22,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.09,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": 89,
+          "y": -1,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.29,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": 89,
+          "y": -1,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.06,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -144,
+          "y": -24,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.26,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -144,
+          "y": -24,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderRainDrop",
+          "at": 0.03,
+          "duration": 0.2,
+          "travelTime": 0.2,
+          "origin": "local",
+          "loop": true,
+          "startX": -150,
+          "startY": -470,
+          "ground": true,
+          "x": -77,
+          "y": 13,
+          "opacity": 0.8,
+          "fade": 0
+        },
+        {
+          "effect": "ThunderSplash",
+          "at": 0.23,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "x": -77,
+          "y": 13,
+          "fade": 0
         }
       ],
       "nativeTiming": {
-        "source": "kr3 animation tables",
-        "fps": 30
+        "game": 3,
+        "entity": "power_thunder_control / fx_power_thunder_1/2 + explosion/decal/rain",
+        "controller": "game_scripts.lua:16412",
+        "rainDrops": 20,
+        "rainFlight": 0.2,
+        "rainCycle": 0.1,
+        "adaptation": "Each existing StS2 resolved damage command shows one ray. Cosmetic rain displays one emission cycle; no additional source research hits, path search or screen-wide flash imported",
+        "evidence": "docs/reference/kr-effect-controllers.json"
       },
       "visualScale": 1.5,
       "originalSpeed": true,
@@ -44741,6 +50302,10 @@
     "6:kr6/data/exoskeletons/go_power_teleportation_sigil/sigil_lvl1Def.exo3": "895382f4dc898fd72e87b15935627b5a102b980df5b797511194d7597a0e4e51",
     "6:kr6/data/exoskeletons/go_power_teleportation_sigil/portal_particlesDef.exo3": "f09f286fd5bf989797b701b2a239fd6b0a4d329ae96b487ea1144259718de8bf",
     "6:kr6/data/exoskeletons/go_towers_archers/archerarrow2Def.exo3": "b0dc2e0f827f3f2305569de3c44e8a4daec6918791351243033b845eae2bb03c",
+    "6:kr6/data/exoskeletons/go_towers_archers/archer_markbirdDef.exo3": "cba157f8f7eea0d58ee97ff7bff7f91965a78223ab4a9e9ca13c8829d2b26d23",
+    "6:kr6/data/exoskeletons/go_towers_archers/archer_markDef.exo3": "39a1e2adaaf15d48fd564be876abcaa30d8846e23f2402c5a9f841d2d8a27b3b",
+    "6:kr6/data/exoskeletons/go_power_wintersongs_wrath/eloraDef.exo3": "c0332271bfdee4419eeb8c59cfb2935cd4d6afe649b3c8e2e591ed6b93c4163b",
+    "6:kr6/data/exoskeletons/go_power_wintersongs_wrath/fumeDef.exo3": "11c94ec5815e62b1636064973fec3b6770ad67c28c32c5e53e7993dfd824b534",
     "FL:kr3/data/game_animations-rebbborn.lua": "31c68d4755a43957a52de1aa0cfab96e1136bc05e36e20fd287c240775c7b9ea",
     "FL:kr3-desktop/assets/images/fullhd/gui_common_123mod.lua": "9bc8a1113e7a8647bd1d6a5cd04939c47e8c2071378b33c8fcbc372d529b0aa5",
     "FL:kr3-desktop/assets/images/fullhd/gui_common-6.png": "08cbe1747ca25f0f9acc96b1f07a1cbbce95bfe54edfe536d20520ba6b2c8310",
@@ -44754,5 +50319,5 @@
     "1:all/scripts.lua": "0e75a0581ba31a2d02f8eeea1ec5d4b81f4c6d042e10a7198f41d5ce20dfb98e",
     "1:kr1/upgrades.lua": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
   },
-  "notes": "Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Release/impact/end clips retain native 30FPS; persistent fields display one full loop per user request. Source-verified intervals are not compressed. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; 215-source-pixel accelerating path, .3s descent by user request (movement-only 5/3x adaptation; source curve retained), Original 60Hz trail samples are compressed with the user-requested descent (100Hz presentation); explosion ground anchor restored. Royal cannon confetti is excluded by user. Soul shockwave retains its native untrimmed center pivot. Inspected native max-level controller: four primary impacts plus two single-impact storm controllers; independent 25% echoes, original static ray plus seven particle tiles, .566s impact callbacks and force-integrated distinct-target spectres with .03s native static trails. StS2 target mapping, HD scale, fixed 60Hz visual stepping and local cosmetic random are explicit adaptations, not full C++ engine recovery. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes."
+  "notes": "Controller-first source review: twenty non-Soul routes inspected and fifteen visual programs corrected; source evidence in docs/reference/kr-effect-controllers.json. All 21 routes retain native 30FPS/clock, no automatic duration compression. Continuous fields show one complete cycle then hold the last frame until the shared finish callback; source exit clips play fully. Static StS2 centers/feet replace source moving paths; deterministic cosmetic spread and finite ambient emissions are explicit adaptations. Never execute original damage or modify gameplay RNG. Barracks attack FX only, no tower bodies, passive or defensive barracks FX, or reinforcement spell FX. Accepted KR1 rain stays unchanged: ten paired meteors, .33s waves, source acceleration and user-requested .3s descent. Accepted native KR4 Soul Impact controller and boss effects stay unchanged. Royal confetti remains excluded and royal layers remain at feet. Native cloud callback/position/fade/bob regions are hash-locked, not full C++ source recovery. Remaining unreferenced old assets are retained in the catalog for source audit, not played as filler."
 }

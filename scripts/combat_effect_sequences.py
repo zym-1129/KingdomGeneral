@@ -15,7 +15,7 @@ SPRITES=[
  ('BombFragment',1,'@bombs_0006',60),
  ('BombSplit',1,'explosion_air',180),
  ('ShrapnelBullet',1,'@bombs_0007',80),
- ('OakSpear',3,'@forestKeeper_proySpecial_0002-f',150),
+ ('OakSpear',3,'@forestKeeper_proySpecial_0001-f',150),
  ('BulletHit',2,'blood_splat_red',135),
  ('ThunderRayAlt',3,'@ray_0002',620),
  ('ThunderDecal',3,'decal_power_thunder_explosion',270),

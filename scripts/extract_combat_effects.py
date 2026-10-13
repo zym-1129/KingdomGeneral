@@ -13,6 +13,7 @@ from kr_literal_tables import array
 from kr_plain_literal import read_literal
 from kr_luajit_constants import prototypes
 import combat_effect_sequences as complete
+import combat_effect_controller_ports as controllers
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'src/KingdomGeneral/Assets/CombatEffects'
@@ -143,6 +144,11 @@ def main(common,fl_root,check):
             # KR1 fx_fireball_explosion anchor=(.5,.15), original y-up.
             origin=[frames[0][0].width*.5,frames[0][0].height*.85]
             source['anchor']=[.5,.15]
+        anchors={'OakSpear':[.8260869565,.5],'Shrapnel':[.5,.2],
+          'StormCloud':[.5,.166],'StormCloudTravel':[.5,.166],'StormHit':[.5,.625]}
+        if key in anchors:
+            ax,ay=anchors[key];origin=[frames[0][0].width*ax,frames[0][0].height*(1-ay)]
+            source['anchor']=[ax,ay]
         # All original frames retain one common origin, including sparse frames.
         w=max(im.width for im,meta in frames);h=max(im.height for im,meta in frames)
         assert all(im.size==(w,h) for im,meta in frames),(key,'unstable source canvas')
@@ -165,7 +171,7 @@ def main(common,fl_root,check):
             files.append(dict(file=file,sha256=sha(raw),size=list(sheet.size)))
         entries.append(dict(id=key,game=g,fps=30,canvas=[w,h],origin=origin,displayScale=round(maxsize/max(w,h),6),
             files=files,frames=records,source=source))
-    for key,g,anim,maxsize in SPRITES+complete.SPRITES:
+    for key,g,anim,maxsize in SPRITES+complete.SPRITES+controllers.SPRITES:
         if anim.startswith('@'):names=[anim[1:]];source={'literalFrame':names[0]}
         else:
             a,path=animations(g)[anim];read(g,path)
@@ -217,7 +223,7 @@ def main(common,fl_root,check):
         path,=list((g4/'KR4/Animations').rglob(basename));raw=record('4:'+path.relative_to(g4).as_posix(),path.read_bytes());a=plistlib.loads(raw)['animations'][anim]
         frames=[pcut(a['prefix']+f'_{i:04}.png') for i in range(a['fromIndex'],a['toIndex']+1)]
         save(key,4,frames,maxsize,dict(animationTable=path.relative_to(g4).as_posix(),animation=anim))
-    for key,relative,clip,maxsize in EXOS+complete.EXOS:
+    for key,relative,clip,maxsize in EXOS+complete.EXOS+controllers.EXOS:
         path='kr6/data/exoskeletons/'+relative;d=read_literal(read(6,path));assert d['version']==3 and d['fps']==30
         sourceframes=array(next(a for a in array(d['animations']) if a['name']==clip)['frames']);cache={}
         def parts(frame):
@@ -275,6 +281,7 @@ def main(common,fl_root,check):
     for r in ROUTES:
         r['impactDelay']=.4 if r['cardId']=='GENERAL_HELLFIRE_PILLAR' else .43 if r['cardId']=='GENERAL_SOUL_IMPACT' else .22 if r['travel'] else .07
     recipes=complete.sequences()
+    controllers.apply(recipes,entries)
     for r in ROUTES:
         recipe=recipes[r['cardId']]
         r['sequence']=recipe['sequence']
@@ -286,7 +293,8 @@ def main(common,fl_root,check):
         if r['cardId'] in ['GENERAL_RAIN_OF_FIRE','GENERAL_SOUL_IMPACT','GENERAL_FOUR_FRONT_ASSAULT']:
             r['target']='enemyArea';r['repeat']=1;r['gap']=0
         if r['cardId']=='GENERAL_DRAGON_BREATH':r['repeat']=1;r['gap']=0
-        if r['cardId'] in ['GENERAL_RAIN_OF_ARROWS','GENERAL_REPEATING_CROSSBOW']:r['gap']=.16
+        if r['cardId']=='GENERAL_RAIN_OF_ARROWS':r['gap']=.3
+        if r['cardId']=='GENERAL_REPEATING_CROSSBOW':r['gap']=3/30
         if r['cardId']=='GENERAL_ANTI_CAVALRY':r['gap']=.28
     # Read native controller fields, not just the animation clip FPS.
     power_cfg=plistlib.loads((g4/'KR4/Settings/power_settings.plist').read_bytes())
@@ -314,6 +322,10 @@ def main(common,fl_root,check):
     }
     for r in ROUTES:
         if r['cardId'] in reference_timing:r['nativeTiming']=reference_timing[r['cardId']]
+    controller_evidence=json.loads((ROOT/'docs/reference/kr-effect-controllers.json').read_text('utf8'))
+    for r in ROUTES:
+        if r['cardId'] in controller_evidence['cards']:
+            r['nativeTiming']=dict(controller_evidence['cards'][r['cardId']],evidence='docs/reference/kr-effect-controllers.json')
     by_id={e['id']:e for e in entries}
     for r in ROUTES:
         def lifetime(c):
@@ -321,11 +333,11 @@ def main(common,fl_root,check):
             return duration if c.get('loop') else max(duration,(n if n>1 else (0 if duration>0 else 10))/a['fps'])
         end=max(c['at']+lifetime(c) for c in r['sequence'])+(r['repeat']-1)*r['gap']
         r['visualScale']=2 if r['cardId']=='GENERAL_SOUL_IMPACT' else 1.5
-        r['originalSpeed']=r['cardId'] in ['GENERAL_RAIN_OF_FIRE','GENERAL_LIGHTNING_BOLT','GENERAL_ICE_LANCE','GENERAL_SOUL_IMPACT','GENERAL_RUNE_SHIELD','GENERAL_HOLY_AEGIS','GENERAL_THUNDER_STRIKE','GENERAL_HELLFIRE_PILLAR','GENERAL_DRAGON_BREATH']
-        r['playbackRate']=1 if r['originalSpeed'] else max(1,math.ceil(end/2*10)/10)
+        r['originalSpeed']=True
+        r['playbackRate']=1
     # A family keeps one pixels-per-source-unit ratio across its in/loop/out.
     # Independent per-clip fit would cause obvious size jumps at transitions.
-    for family in ['RoyalKing','RoyalRug','TeleportSigil','TeleportParticles','WinterTornado','WinterGround','SanctuaryShield']:
+    for family in ['RoyalKing','RoyalRug','TeleportSigil','TeleportParticles','WinterTornado','WinterGround','WinterElora','EagleMarkIn','EagleMarkLoop','EagleMarkOut','SanctuaryShield']:
         members=[e for e in entries if e['id'].startswith(family)]
         scale=min(e['displayScale'] for e in members)
         for e in members:e['displayScale']=scale
@@ -333,10 +345,14 @@ def main(common,fl_root,check):
     # share one scale, not independently fit their differing visible bounds.
     royal=[e for e in entries if e['id'].startswith(('RoyalKing','RoyalRug'))]
     for e in royal:e['displayScale']=min(x['displayScale'] for x in royal)
+    for group in [['EagleMarkIn','EagleMarkLoop','EagleMarkOut']]:
+        members=[e for e in entries if e['id'] in group]
+        for e in members:e['displayScale']=min(x['displayScale'] for x in members)
     for path in ['all/scripts.lua','kr1/upgrades.lua']:
         read(1,path)
     manifest=dict(version=1,entries=entries,cards=ROUTES,excluded=EXCLUDED,templateEvidence=evidence,originalHashes=originals,
         notes='Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Release/impact/end clips retain native 30FPS; persistent fields display one full loop per user request. Source-verified intervals are not compressed. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; 215-source-pixel accelerating path, .3s descent by user request (movement-only 5/3x adaptation; source curve retained), Original 60Hz trail samples are compressed with the user-requested descent (100Hz presentation); explosion ground anchor restored. Royal cannon confetti is excluded by user. Soul shockwave retains its native untrimmed center pivot. Inspected native max-level controller: four primary impacts plus two single-impact storm controllers; independent 25% echoes, original static ray plus seven particle tiles, .566s impact callbacks and force-integrated distinct-target spectres with .03s native static trails. StS2 target mapping, HD scale, fixed 60Hz visual stepping and local cosmetic random are explicit adaptations, not full C++ engine recovery. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes.')
+    manifest['notes']='Controller-first source review: twenty non-Soul routes inspected and fifteen visual programs corrected; source evidence in docs/reference/kr-effect-controllers.json. All 21 routes retain native 30FPS/clock, no automatic duration compression. Continuous fields show one complete cycle then hold the last frame until the shared finish callback; source exit clips play fully. Static StS2 centers/feet replace source moving paths; deterministic cosmetic spread and finite ambient emissions are explicit adaptations. Never execute original damage or modify gameplay RNG. Barracks attack FX only, no tower bodies, passive or defensive barracks FX, or reinforcement spell FX. Accepted KR1 rain stays unchanged: ten paired meteors, .33s waves, source acceleration and user-requested .3s descent. Accepted native KR4 Soul Impact controller and boss effects stay unchanged. Royal confetti remains excluded and royal layers remain at feet. Native cloud callback/position/fade/bob regions are hash-locked, not full C++ source recovery. Remaining unreferenced old assets are retained in the catalog for source audit, not played as filler.'
     outputs['sources.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf8')
     if check:
         assert {p.name for p in OUT.iterdir() if p.is_file()}==set(outputs)

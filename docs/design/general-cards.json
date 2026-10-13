@@ -674,7 +674,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: ArterialBlood",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_ARROW_VOLLEY",
@@ -831,8 +831,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: ArrowLaser, RevealHit",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: EagleMarkBird, EagleMarkIn, EagleMarkLoop, EagleMarkOut",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_ANTI_CAVALRY",
@@ -896,7 +896,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: OakSpear, OakSpearHit",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_AIR_FIRST",
@@ -1096,7 +1096,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: AssassinHit",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_CLEAR_STRAGGLERS",
@@ -1158,8 +1158,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: ShrapnelBullet, Shrapnel, FireballCrater",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: ShrapnelSmoke, ShrapnelBullet, Shrapnel",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_ALLERIA",
@@ -1325,7 +1325,7 @@
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: FireballShadow, Fireball, FireballTrail, FireballHit, FireballCrater, ScorchedBase, ScorchedFire",
-      "combat_effect_status": "v0.13.30皇家号令移除礼炮纸花；火雨飞行0.3秒，尾焰/命中同步，波次和贴图帧速保留；待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_LIGHTNING_BOLT",
@@ -1421,7 +1421,7 @@
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: FlashLightning",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_BUILD_ARCHERS",
@@ -2657,7 +2657,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: CrossbowBolt, BulletHit",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_ARTILLERY_COVER",
@@ -2720,8 +2720,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: LavaPulse, LavaSmoke, LavaGround",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: LavaPulse, LavaCrack1, LavaSmoke, LavaGround, LavaCrack2, LavaGroundAlt",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_BRAVE_CHARGE",
@@ -2785,7 +2785,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: BladeHit",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_ICE_LANCE",
@@ -2881,8 +2881,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: WinterGroundIn, WinterTornadoIn, WinterGroundLoop, WinterTornadoLoop, WinterTornadoOut, WinterGroundOut, FrostSpikes, WinterHit, FrostSpikes2, FrostSpikes3, WinterFlake, WinterGust",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: WinterEloraIn, WinterEloraLoop, WinterEloraOut, WinterTornadoIn, WinterTornadoLoop, WinterTornadoOut, WinterGroundIn, WinterGroundLoop, WinterGroundOut, WinterFumeLoop, FrostSpikes, FrostSpikes2, FrostSpikes3, WinterFlake, WinterGust",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_SOUL_IMPACT",
@@ -3005,7 +3005,7 @@
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: SoulRay, SoulFall, SoulHit, SoulCrater, SoulSpirit, SoulSpiritHit, SoulSpiritTrail",
-      "combat_effect_status": "v0.13.33四代满级控制器子集移植已获用户游戏反馈通过，临时包已清理；原地面轴心、射线/7段粒子、回响/风暴与力场追踪保持。"
+      "combat_effect_status": "v0.13.33灵魂冲击已获用户反馈通过，保持该专用控制器。"
     },
     {
       "id": "GENERAL_ELORA",
@@ -3498,8 +3498,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: RoyalAreaLoop, RoyalRugIn, RoyalKingIn, RoyalRugLoop, RoyalKingLoop, RoyalRugOut, RoyalKingOut, RoyalEdict, RoyalBuffLoop",
-      "combat_effect_status": "v0.13.30皇家号令移除礼炮纸花；火雨飞行0.3秒，尾焰/命中同步，波次和贴图帧速保留；待游戏复测。",
+      "combat_effect_source": "Assets/CombatEffects/sources.json: RoyalAreaLoop, RoyalRugIn, RoyalRugLoop, RoyalRugOut, RoyalKingIn, RoyalKingLoop, RoyalKingOut, RoyalEdict, RoyalBuffLoop",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。",
       "power_icon_source": {
         "card_id": "GENERAL_RUNE_SHIELD",
         "name": "皇家号令",
@@ -3728,8 +3728,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: TeleportSigilIn, TeleportSigilLoop, TeleportSigilOut, TeleportParticlesIn, TeleportParticlesLoop, TeleportParticlesOut, Teleport",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: TeleportSigilIn, TeleportSigilLoop, TeleportParticlesLoop, TeleportParticlesOut, TeleportSigilOut, Teleport",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_STOP_CLICKING_SHEEP",
@@ -3884,8 +3884,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: SanctuaryDecal, SanctuaryHit, SanctuaryShield, SanctuaryShieldHold, SanctuaryHeal, SanctuaryShieldOut",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: SanctuaryHit, SanctuaryDecal, SanctuaryShield, SanctuaryShieldHold, SanctuaryShieldOut, SanctuaryHeal",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_HERO_ROTATION",
@@ -4872,8 +4872,8 @@
         ]
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: ThunderRay, ThunderRayAlt, ThunderHit, ThunderDecal, ThunderRainDrop, ThunderSplash",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: ThunderRay, ThunderHit, ThunderDecal, ThunderRainDrop, ThunderSplash",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_EISKALT",
@@ -5007,7 +5007,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: FireColumnParticle, FireColumn",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_DRAGON_BREATH",
@@ -5072,8 +5072,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: StormCloudTravel, StormCloud, StormBolt, StormHit",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: StormCloud, StormCloudTravel, StormBolt, StormHit",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_FINISHING_FIRE",
@@ -5136,8 +5136,8 @@
         ]
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
-      "combat_effect_source": "Assets/CombatEffects/sources.json: FinalBolt, FinalHit, FinalTrail",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_source": "Assets/CombatEffects/sources.json: FinalBolt, FinalHit",
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_RAIN_OF_ARROWS",
@@ -5202,7 +5202,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: ArcherArrowFlight, BulletHit",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_FOUR_FRONT_ASSAULT",
@@ -5265,7 +5265,7 @@
       },
       "tower_skill_audio_status": "v0.13.18原作升级音效：基础/升级/自动打出共用，每次打出仅首次结算播放；657项专项与全部回归通过，实际听感待游戏反馈。狂袭箭矢使用原研究通用升级声，其余17张为专属技能升级语音。 随v0.13.19获本批用户反馈通过，不补造旧标签。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: BombParent, BombSplit, BombFragment, ClusterHit, FireballCrater",
-      "combat_effect_status": "v0.13.29修正落点/分裂与源运动；法术原速、持续场一个完整循环，原作控制器完整对照尚未完成，待游戏复测。"
+      "combat_effect_status": "v0.13.34按原作控制函数复核并接入；本地回归与独立引擎探针通过，用户游戏反馈通过，临时包已清理。"
     },
     {
       "id": "GENERAL_NYRU",
@@ -9223,20 +9223,20 @@
     "attack_effects": "魔眼凝视增加五代毁灭射线及命中爆炸，连击增加两次地面冲击与爆炸；爆炸显示310像素、地面冲击390像素，射线沿魔眼至受击玩家方向延伸，厚度100像素。卡牌按目标使用约135—650像素的等比特效；火柱/熔岩/冰刺在脚下，投射物沿飞行方向旋转，灵魂冲击先落下再爆炸。单体/群体跟随牌面目标，闪电箭打击在原生随机选敌后逐段显示，绝不另抽随机目标。"
   },
   "combat_effect_rules": {
-    "version": "0.13.33",
+    "version": "0.13.34",
     "cards": 21,
-    "effects": 87,
-    "png_sheets": 87,
-    "frames": 1866,
-    "png_bytes": 17824739,
+    "effects": 99,
+    "png_sheets": 99,
+    "frames": 2177,
+    "png_bytes": 19642770,
     "scope": "21张不同牌接入原作特效：动脉打击、揭示弱点、远古橡木矛、偷袭、霰弹射击、弹幕、熔炉爆裂、剑刃乱舞、守护圣域、烈焰火柱、完美风暴、终结一钉、狂袭箭矢、群簇轰炸、天降火雨、闪电、凛冬怒咏、灵魂冲击、皇家号令、传送符印、闪电箭打击。14张主动塔技能来源牌与9张法术有2张重合，按21张统计；呼叫援军除外。",
     "user_exclusions": "用户指定纯被动不加特效；兵营仅主动攻击技能显示血花/命中等攻击特效，不新增兵营或士兵本体。多重战斧、驯鹰者、知识之卷、完美闪避保持无新增特效；呼叫援军不加法术特效。圣骑士本人神圣打击继续既有原作动画与地面冲击，不受这次卡牌筛选影响。",
-    "visuals": "魔眼凝视增加五代毁灭射线及命中爆炸，连击增加两次地面冲击与爆炸；爆炸显示310像素、地面冲击390像素，射线沿魔眼至受击玩家方向延伸，厚度100像素。卡牌按目标使用约135—650像素的等比特效；火柱/熔岩/冰刺在脚下，投射物沿飞行方向旋转，灵魂冲击先落下再爆炸。单体/群体跟随牌面目标，闪电箭打击在原生随机选敌后逐段显示，绝不另抽随机目标。",
-    "implementation": "灵魂冲击使用独立GeneralSoulImpactEffects控制器，GeneralCombatEffects.PlayCard只进入一次该路由，不再用通用soulHoming路径。Plan按原作安排4主冲击（0/0.8/1.6/2.4秒）和2单次风暴（0.8/1.2秒），每次独立25%产生1秒后的同点回响；每条光束的射线本体与7段run粒子和原爆炸同时出现，0.566秒后向最多4名不同的已有敌人释放幽魂。原生0.5秒衰减冲量、45度向上分散、5速度上限、120力上限及10追踪倍率逐步积分，原单帧尾迹每0.03秒生成、0.25秒缩小淡出；不再固定0.22秒到达或0.04秒折线转向。HD贴图统一2倍/原生世界坐标4倍，运动固定60Hz子步、原图30FPS；沿用已确认的SoulHit原画布(.5,.5)轴心。每次施法可变状态附着唯一房间节点/补间，房间退出取消，全部层播放完提前清理，幽魂6秒异常寿命上限；玩法随机流、伤害、状态、冷却和存档不变。皇家无纸花/法术Buff图标和火雨0.3秒下落保持。",
-    "source": "本机四代EXE经MSVC RTTI、PE .pdata和RIP配置引用定位KRPowerControllerSoulImpact、KRCOSoulImpactRayController及KRBulletWithForce，已分析满级科技赋值、回响/风暴调度、光束层/命中回调及幽魂力场积分。docs/reference/kr4-soul-impact-native.json锁定EXE和12段原生代码的SHA256/RVA，check_kr4_soul_native.py只读复核配置与代码区域；完整解释见docs/reference/kr4-soul-impact-controller.md。新增SoulRay原图，SoulSpiritTrail改用原作实际single_frame；资源现87图集/1866帧/17824739字节，extract_combat_effects.py --check可重建。SoulHit原图与(.5,.5)轴心不变；其他85个原图集不变。未恢复完整C++引擎；尖塔静态目标替代路径、统一HD坐标、固定60Hz视觉步长和独立表现随机均明确为适配，其他法术控制器缺口不因本次核对视为完成。",
-    "validation": "v0.13.33 Release/SmokeTests零警告零错误，4668项特效专项及全部既有牌效回归通过。新增红色回归先确认缺失SoulRay，再验证原生控制器路由、4主＋2风暴、同点1秒回响及25%分布、原静态尾迹、正负方向/不同距离/扰动下力场积分和速度上限/目标碰撞。87图集1866帧提取--check与12段原生代码哈希复核通过。独立GDScript幽魂探针使用6次满级冲击＋1次固定回响、49粒子段、2目标14幽魂，444节点全部清理、8时点截图已检查；其他20路由独立原生时间线522节点全部清理，火雨10颗保持。独立探针不是实际C#游戏画面验收，需用户复测；未据此声明全部原生C++、联机或读档组合等价。 用户现已确认v0.13.33灵魂冲击动画无问题；独立探针、本地检查和实际反馈分别记录，不追认其他20路由为原作控制器验收。",
-    "deployment": "v0.13.33已获用户游戏测试通过；确认无游戏进程后native-soul-baseline.py after核验两文件归属，Deploy-General.ps1 -Mode Remove清理，cleanup复核原game-native-soul-before.json的6本体/8其他Mod SHA256及完整集合一致，receipt=removed，mods/KingdomGeneral不存在。源码与artifacts保留，下一轮部署使用独立基线。",
-    "game_feedback": "用户确认v0.13.33灵魂冲击没有问题；游戏已退出，临时包清理和原基线核验通过。本次反馈范围为重做后的灵魂冲击。",
+    "visuals": "魔眼强化特效保持已验收的五代毁灭射线、命中与地面冲击。卡牌原图整体放大1.5倍、灵魂冲击2倍，火柱/熔岩/冰刺落在脚下；原作重力900的抛物线按真实飞行时长计算，弹幕直线600单位/秒按距离计算；灵魂冲击原射线与爆炸同时出现。单体/群体跟随牌面目标，闪电箭打击在原生随机选敌后逐段显示，不另选目标。",
+    "implementation": "灵魂冲击使用独立GeneralSoulImpactEffects控制器，GeneralCombatEffects.PlayCard只进入一次该路由，不再用通用soulHoming路径。Plan按原作安排4主冲击（0/0.8/1.6/2.4秒）和2单次风暴（0.8/1.2秒），每次独立25%产生1秒后的同点回响；每条光束的射线本体与7段run粒子和原爆炸同时出现，0.566秒后向最多4名不同的已有敌人释放幽魂。原生0.5秒衰减冲量、45度向上分散、5速度上限、120力上限及10追踪倍率逐步积分，原单帧尾迹每0.03秒生成、0.25秒缩小淡出；不再固定0.22秒到达或0.04秒折线转向。HD贴图统一2倍/原生世界坐标4倍，运动固定60Hz子步、原图30FPS；沿用已确认的SoulHit原画布(.5,.5)轴心。每次施法可变状态附着唯一房间节点/补间，房间退出取消，全部层播放完提前清理，幽魂6秒异常寿命上限；玩法随机流、伤害、状态、冷却和存档不变。皇家无纸花/法术Buff图标和火雨0.3秒下落保持。 其他20条路由按原控制器复核，其中15套表现程序修正。揭示弱点换成58帧鹰＋第28帧后标记start/idle/fade；霰弹同时六发、飞行4—8帧；弹幕采用600单位/秒直线与3帧间隔；远古橡木矛使用真正飞行帧、14帧抛物线。烈焰火柱每2帧铺一段、六段后第12帧升柱；终结一钉改射线，hit_time/hit_delay/ray_duration共用同一ts，命中第3帧而非把等待相加；群簇七枚碎片各按10/30+i/30×整数1或2飞行。守护圣域第6帧插入地印/护盾/治疗；凛冬补艾罗拉和雾气、六轮18冰刺，按最长一循环共享退场时点；传送粒子直接idle，先完成粒子out再关符印，传送两闪间隔0.44秒。四代风暴云原生cooldown/action_time均为0，立即shoot/发射，再回travel，恢复65地面高度、±3晃动及0.3/0.5秒渐显隐。狂袭箭矢按fixed_height=35计算飞行与0.3秒间隔；闪电每次已选目标只显示一道原作射线和一轮20滴雨。静态路径映射、确定性散布、持续场一循环后保持末帧及有限环境粒子为明确适配；不导入原作伤害、不改变99牌效果。",
+    "source": "本轮逐条追踪20张非灵魂冲击主动牌的模板、控制函数和图集，docs/reference/kr-effect-controllers.json记录16份原始文件、32段Lua函数及6段KRCOFollowTarget原生RVA/SHA256；check_effect_controller_sources.py从现装原作ZIP/EXE只读核对，不执行Lua。可读反编译只作辅助，复杂函数按原始字节码追踪。灵魂冲击既有12段原生代码证据与专用控制器保持；未恢复完整C++引擎、不把局部哈希锁定视为完整程序语义证明。当前99图集/2177帧/19642770字节；新增鹰标记、艾罗拉/雾气、霰弹烟气与熔岩变体，远古橡木矛改用真正飞行图，其余旧原图保留供来源审计，未引用的旧片段不再填充播放。",
+    "validation": "v0.13.34 Release/SmokeTests零警告零错误，5196项特效专项及全部99牌既有回归通过。check_effect_controller_ports.py先因揭示弱点误用激光失败，修正后通过六发霰弹、地面六段火迹、射线命中同一时钟、七片不同飞行时间、鹰标记、凛冬18冰刺/艾罗拉/雾气、粒子先退场和云立即发射检查。16源文件/32 Lua函数/6云代码区域及既有12段灵魂代码哈希复核通过；99图集2177帧提取--check通过。独立原生引擎20路由607节点全部清理，8时点截图检查，火雨10颗/10命中保持。独立探针与测试模式不是实际C#游戏显示验收；v0.13.33灵魂冲击已获用户确认，用户本轮确认v0.13.34法术和塔技能动画没有问题，联机/读档和全部原生引擎等价未扩大认定。",
+    "deployment": "用户确认v0.13.34测试无问题；确认无游戏进程后controller-baseline.py after核验两部署文件归属/哈希，Deploy-General.ps1 -Mode Remove删除，再以cleanup复核game-controller-before.json的6本体/8其他Mod SHA256及完整集合一致，receipt=removed、mods/KingdomGeneral不存在。源码与artifacts保留，本轮反馈可创建v0.13.34游戏验收标签；不改已有标签，不扩大为完整原生引擎、联机或读档等价。",
+    "game_feedback": "用户确认v0.13.34没有问题；已退出、清理临时包并核验原基线。本次反馈覆盖15套控制器表现修正及随包法术/塔技能动画。",
     "asset_manifest": "src/KingdomGeneral/Assets/CombatEffects/sources.json",
     "visual_scale": {
       "default": 1.5,
@@ -9244,13 +9244,18 @@
     },
     "target_duration_seconds": 2,
     "duration_cap_seconds": 2.5,
-    "duration_cap_scope": "仅非原速法术路由；有动画法术原作速度优先",
+    "duration_cap_scope": "全部21条主动表现路由以原作帧速/回调时间优先，不再自动压到2.5秒；持续场一循环、长环境粒子有限展示",
     "original_speed_spell_routes": 9,
     "duration_exceptions_seconds": {
+      "GENERAL_FOCUS_FIRE": 2.6667,
+      "GENERAL_ARTILLERY_COVER": 3.6,
+      "GENERAL_DRAGON_BREATH": 2.6334,
+      "GENERAL_FOUR_FRONT_ASSAULT": 4.2667,
       "GENERAL_RAIN_OF_FIRE": 2.62,
-      "GENERAL_SOUL_IMPACT": 3.4333,
+      "GENERAL_ICE_LANCE": 7.8,
+      "GENERAL_SOUL_IMPACT": 5.0,
       "GENERAL_RUNE_SHIELD": 7.0334,
-      "GENERAL_HOLY_AEGIS": 5.4
+      "GENERAL_HOLY_AEGIS": 5.9
     },
     "persistent_field_cycles": 1,
     "full_native_controller_alignment_verified": false,
@@ -9264,6 +9269,12 @@
         "confetti": false
       }
     },
-    "native_soul_controller": "docs/reference/kr4-soul-impact-controller.md"
+    "native_soul_controller": "docs/reference/kr4-soul-impact-controller.md",
+    "original_speed_routes": 21,
+    "controller_evidence": "docs/reference/kr-effect-controllers.json",
+    "reviewed_other_routes": 20,
+    "corrected_controller_programs": 15,
+    "duration_exceptions_scope": "静态表现排程估计；灵魂冲击实际专用控制器另含可选回响和力场追踪安全上限，不作为玩法等待时长。",
+    "acceptance_tag": "v0.13.34"
   }
 }

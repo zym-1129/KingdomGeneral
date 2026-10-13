@@ -17,7 +17,7 @@ internal static class CombatEffectChecks
         var cases = 0;
         void Check(bool condition, string why) { cases++; if (!condition) throw new InvalidOperationException(why); }
         Check(GeneralCombatEffects.Routes.Count == 21, "21 unique active skill/spell cards; overlapping cards resolve only once.");
-        Check(GeneralCombatEffects.Assets.Count == 87, "87 independently decoded effects including the native Soul ray.");
+        Check(GeneralCombatEffects.Assets.Count == 99, "99 decoded effect assets including source-correct eagle, Elora and DWAARP layers.");
         Check(GeneralCombatEffects.Routes["GENERAL_CLEAR_STRAGGLERS"].Target == "enemies", "Shrapnel is an all-enemy attack.");
         Check(GeneralCombatEffects.Routes["GENERAL_DRAGON_BREATH"].Target == "selected" && GeneralCombatEffects.Routes["GENERAL_ICE_LANCE"].Target == "selected", "Storm and winter spells use only their selected enemy.");
         Check(GeneralCombatEffects.Routes["GENERAL_THUNDER_STRIKE"].Target == "resolved", "Random lightning waits for the native resolved target; no extra RNG.");
@@ -26,7 +26,7 @@ internal static class CombatEffectChecks
         foreach (var (id, route) in GeneralCombatEffects.Routes)
         {
             Check(route.Effects.All(GeneralCombatEffects.Assets.ContainsKey), "All card routes load real embedded animation: " + id);
-            Check(route.Sequence.Length is >0 and <=600 && route.Repeat is >=1 and <=5 && route.Gap is >=0 and <=.28f, "Bounded card sequence: " + id);
+            Check(route.Sequence.Length is >0 and <=600 && route.Repeat is >=1 and <=5 && route.Gap is >=0 and <=.3f, "Bounded card sequence: " + id);
         }
         var rain=GeneralCombatEffects.Routes["GENERAL_RAIN_OF_FIRE"];
         var rainPlan=GeneralCombatEffects.Plan(rain,1);
@@ -75,6 +75,20 @@ internal static class CombatEffectChecks
         }
         Check(!GeneralCombatEffects.Routes["GENERAL_RUNE_SHIELD"].Sequence.Any(c=>c.Effect=="RoyalConfettiRun"),"No royal cannon confetti after user request.");
         Check(falling.TravelTime==.3f && rain.PlaybackRate==1,"Only meteor travel is faster; spell clips and wave clock remain original rate.");
+        var crossbow=GeneralCombatEffects.Routes["GENERAL_REPEATING_CROSSBOW"];
+        foreach(var distance in new[]{180f,600f,1200f})
+        {
+            var end=new Godot.Vector2(distance,0);
+            var plan=GeneralCombatEffects.ResolvePlan(crossbow,2,end,end,Godot.Vector2.Zero,120,[]);
+            var bolt=plan.First(s=>s.Cue.Effect=="CrossbowBolt");
+            var hit=plan.First(s=>s.Cue.Effect=="BulletHit");
+            Check(Math.Abs(bolt.Cue.TravelTime-distance/(600*crossbow.VisualScale))<.0001f,"Original crossbow speed, not fixed arbitrary flight duration.");
+            Check(Math.Abs(hit.At-bolt.Cue.TravelTime)<.0001f,"Hit callback follows actual arrival.");
+            Check(crossbow.Sequence[0].TravelTime==16f/30,"Resolving cast geometry cannot mutate shared route.");
+        }
+        var column=GeneralCombatEffects.Routes["GENERAL_HELLFIRE_PILLAR"];
+        Check(column.Sequence.Count(c=>c.LineFraction>=0)==6 && column.Sequence.Where(c=>c.LineFraction>=0).All(c=>c.TravelTime==0 && c.Ground),"Six stationary ground torches, no invented flying particle.");
+        Check(GeneralCombatEffects.Routes.Values.All(r=>r.OriginalSpeed && r.PlaybackRate==1),"Source clocks remain uncompressed across all active routes.");
         Check(Math.Abs(GeneralSoulImpactEffects.BeamWidth(.2f)-.5f)<.001f && Math.Abs(GeneralSoulImpactEffects.BeamWidth(.4f)-1.6f)<.001f,"Native beam width keyframes retain .2-second source action speed.");
         foreach(var (id,route) in GeneralCombatEffects.Routes)
         {
