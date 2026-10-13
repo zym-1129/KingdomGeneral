@@ -47,6 +47,7 @@ public static class GeneralCombatEffects
         public float Size { get; set; } = 1;
         public float FadeIn { get; set; }
         public string Motion { get; set; } = "";
+        public int TargetIndex { get; set; } = -1;
         public float PathFraction { get; set; }
         public float Opacity { get; set; } = 1;
         public float Fade { get; set; } = .1f;
@@ -188,25 +189,30 @@ public static class GeneralCombatEffects
     private static Vector2 PathPoint(Vector2 start, Vector2 end, float arc, float t) =>
         start.Lerp(end, t) + new Vector2(0, -4 * arc * t * (1 - t));
     // KR1 power_fireball: 300 initial speed, +30 per source tick, cap450.
-    // Normalize its 24-tick flight so presentation size does not alter timing.
+    // A 215-source-pixel fall takes 15 ticks; display scale applies to distance
+    // as well as speed. Do not stretch the native movement to an arbitrary .8s.
     public static float TravelFraction(Cue cue,float t)
     {
         if(cue.Motion!="kr1Fireball") return t;
-        t=Math.Clamp(t,0,1)*24;
+        t=Math.Clamp(t,0,1)*15;
         var n=(int)t; var k=Math.Min(n,5);
         var distance=10*k+k*(k+1)/2f+15*Math.Max(0,n-5);
-        return (distance+(t-n)*Math.Min(15,11+n))/350;
+        return (distance+(t-n)*Math.Min(15,11+n))/215;
     }
-    public static Vector2 ProjectileStart(Cue cue, Vector2 point, Vector2 center, Vector2? owner, float scale) => cue.Origin switch
+    public static Vector2 ProjectileStart(Cue cue, Vector2 point, Vector2 center, Vector2? owner, float scale, Vector2? feet=null, float spread=120) => cue.Origin switch
     {
-        "verticalSky" => point+new Vector2(0,-450)*scale,
+        "verticalSky" => point+new Vector2(0,cue.StartY!=0 ? cue.StartY*cue.SourceScale : -450)*scale,
+        "impact" => (feet ?? center)+new Vector2(cue.Lane*spread,0),
         "sky" => point+new Vector2(-100,-450)*scale,
         "owner" => owner ?? point,
         "local" => point+new Vector2(cue.StartX,cue.StartY)*scale,
         "split" => center+new Vector2(0,-85)*scale,
         _ => point
     };
-    private static bool SpawnCue(Scheduled scheduled, Vector2 center, Vector2 feet, Vector2? owner, float spread)
+    public static Vector2 EffectPoint(Cue cue,Vector2 center,Vector2 feet,float scale,float spread,Vector2[] enemies) =>
+        cue.TargetIndex>=0 && enemies.Length>0 ? enemies[cue.TargetIndex%enemies.Length] :
+        (cue.Ground ? feet : center)+new Vector2(cue.X*scale+cue.Lane*spread,cue.Y*scale);
+    private static bool SpawnCue(Scheduled scheduled, Vector2 center, Vector2 feet, Vector2? owner, float spread,Vector2[] enemies)
     {
         var room = NCombatRoom.Instance;
         if (room is null || !GodotObject.IsInstanceValid(room)) return false;
@@ -216,8 +222,8 @@ public static class GeneralCombatEffects
         {
             var a = Assets[c.Effect]; var duration = Lifetime(c,scheduled.Rate);
             var scale=scheduled.VisualScale; var pixels=(c.SourceScale>0 ? c.SourceScale : a.DisplayScale)*scale*c.Size; var arc=c.Arc*scale;
-            var point = (c.Ground ? feet : center) + new Vector2(c.X*scale + c.Lane*spread, c.Y*scale);
-            var start=ProjectileStart(c,point,center,owner,scale);
+            var point=EffectPoint(c,center,feet,scale,spread,enemies);
+            var start=ProjectileStart(c,point,center,owner,scale,feet,spread);
             root = new Node2D { Name = "GeneralEffect" + c.Effect, Visible = false, ZIndex = 10 + c.Z,
                 Modulate = new Color(1, 1, 1, c.Opacity) };
             var sprite = new AnimatedSprite2D { SpriteFrames = Frames(c.Effect, c.Loop), Centered = false,
@@ -228,7 +234,7 @@ public static class GeneralCombatEffects
             if(c.PathFraction>0) root.Rotation=(point-start).Angle();
             if (c.Beam != "")
             {
-                var beamStart = c.Beam == "cloud" ? center + new Vector2(0,-155)*scale : owner ?? point;
+                var beamStart = c.Beam == "cloud" ? feet + new Vector2(0,-155)*scale : owner ?? point;
                 var delta = point - beamStart; var vertical = a.Canvas[1] > a.Canvas[0];
                 root.GlobalPosition = (point + beamStart)/2;
                 sprite.Scale = vertical ? new Vector2(pixels,delta.Length()/a.Canvas[1]) : new Vector2(delta.Length()/a.Canvas[0],pixels);
@@ -268,10 +274,10 @@ public static class GeneralCombatEffects
             return false;
         }
     }
-    private static bool Sequence(Route route, Vector2 center, Vector2 feet, Vector2? source, int repeats, float spread=120)
+    private static bool Sequence(Route route, Vector2 center, Vector2 feet, Vector2? source, int repeats, float spread=120,Vector2[]? enemies=null)
     {
         var played=false;
-        foreach(var scheduled in Plan(route,repeats)) played |= SpawnCue(scheduled,center,feet,source,spread);
+        foreach(var scheduled in Plan(route,repeats)) played |= SpawnCue(scheduled,center,feet,source,spread,enemies ?? []);
         return played;
     }
     public static int Repeats(GeneralCard card, Route route) => card.DesignId switch
@@ -300,7 +306,7 @@ public static class GeneralCombatEffects
             var footPoints=targets.Select(Feet).OfType<Vector2>().ToArray();
             var feet=footPoints.Length>0 ? footPoints.Aggregate(Vector2.Zero,(v,p)=>v+p)/footPoints.Length : center;
             var spread=Math.Max(card.DesignId=="GENERAL_RAIN_OF_FIRE" ? 220 : 120, (area.Max(p=>p.X)-area.Min(p=>p.X))/2);
-            played |= Sequence(route,center,feet,Center(card.Owner.Creature),repeats,spread);
+            played |= Sequence(route,center,feet,Center(card.Owner.Creature),repeats,spread,area);
         }
         else foreach(var target in targets.Where(c=>c.IsAlive))
             if(Center(target) is {} center)

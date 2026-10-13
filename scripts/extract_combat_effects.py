@@ -132,6 +132,9 @@ def main(common,fl_root,check):
             animation_cache[g]=a
         return animation_cache[g]
     def save(key,g,frames,maxsize,source,origin=None):
+        if key in ['SoulFall','FlashLightning','ThunderRay','ThunderRayAlt']:
+            origin=[frames[0][0].width*.5,frames[0][0].height]
+            source['presentationAnchor']='bottom-center beam/lightning endpoint on StS2 ground'
         if key=='FireballHit':
             # KR1 fx_fireball_explosion anchor=(.5,.15), original y-up.
             origin=[frames[0][0].width*.5,frames[0][0].height*.85]
@@ -278,6 +281,26 @@ def main(common,fl_root,check):
         if r['cardId']=='GENERAL_DRAGON_BREATH':r['repeat']=1;r['gap']=0
         if r['cardId'] in ['GENERAL_RAIN_OF_ARROWS','GENERAL_REPEATING_CROSSBOW']:r['gap']=.16
         if r['cardId']=='GENERAL_ANTI_CAVALRY':r['gap']=.28
+    # Read native controller fields, not just the animation clip FPS.
+    power_cfg=plistlib.loads((g4/'KR4/Settings/power_settings.plist').read_bytes())
+    units_cfg=plistlib.loads((g4/'KR4/Settings/units_settings.plist').read_bytes())
+    soul=power_cfg['power_soul_impact']['object']
+    cloud=units_cfg['deep_devils']['deep_devils_shooter_lvl4']['skills'][0]['object']
+    assert soul['object']['delay']==.8 and soul['call_damned']['proyectile']['impulse']['duration']==.5
+    assert cloud['proyectile']['duration']==.633 and cloud['proyectile']['hit_time']==.066
+    reference_timing={
+      'GENERAL_RAIN_OF_FIRE':dict(source='all/scripts.lua power_fireball/control + all/templates.lua',burstInterval=.33,initialSpeed=300,maxSpeed=450,accelerationFactor=.05,emissionRate=60,viewportFlightSourceDistance=215),
+      'GENERAL_SOUL_IMPACT':dict(source='KR4/Settings/power_settings.plist power_soul_impact',rainInterval=.8,spiritImpulseDuration=.5,splitOrigin='ground impact',nativeCppTriggerVerified=False),
+      'GENERAL_DRAGON_BREATH':dict(source='KR4/Settings/units_settings.plist deep_devils_shooter_lvl4.skills[0].object',rayDuration=.633,hitDelay=.066,persistentCycles=1,nativeCppControllerVerified=False),
+      'GENERAL_RUNE_SHIELD':dict(source='kr6/templates_game.lua + scripts_game.lua:31735 + EXO3',confettiFrame=40,persistentCycles=1,anchor='ground'),
+      'GENERAL_ICE_LANCE':dict(source='kr6/templates_game.lua + data/balance/balance.lua',tornadoStartFrame=1,groundStartFrame=15,spikeDelay=.05,spikeInterval=.1,persistentCycles=1),
+      'GENERAL_HOLY_AEGIS':dict(source='kr6 EXO3 sigil/portal',persistentCycles=1),
+      'GENERAL_LIGHTNING_BOLT':dict(source='FL lightning_attack',fps=30),
+      'GENERAL_THUNDER_STRIKE':dict(source='kr3 animation tables',fps=30),
+      'GENERAL_HELLFIRE_PILLAR':dict(source='kr5 scorching_torches animation tables',fps=30,controllerOrderVerified=False),
+    }
+    for r in ROUTES:
+        if r['cardId'] in reference_timing:r['nativeTiming']=reference_timing[r['cardId']]
     by_id={e['id']:e for e in entries}
     for r in ROUTES:
         def lifetime(c):
@@ -300,7 +323,7 @@ def main(common,fl_root,check):
     for path in ['all/scripts.lua','kr1/upgrades.lua']:
         read(1,path)
     manifest=dict(version=1,entries=entries,cards=ROUTES,excluded=EXCLUDED,templateEvidence=evidence,originalHashes=originals,
-        notes='Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Only inter-volley gaps and indefinite/static holds are shortened. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; native accelerating fall, 60Hz growing/fading particles and explosion ground anchor restored. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes.')
+        notes='Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Release/impact/end clips retain native 30FPS; persistent fields display one full loop per user request. Source-verified intervals are not compressed. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; native 215-source-pixel, 15-tick accelerating fall (viewport adaptation), 60Hz growing/fading particles and explosion ground anchor restored. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes.')
     outputs['sources.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf8')
     if check:
         assert {p.name for p in OUT.iterdir() if p.is_file()}==set(outputs)

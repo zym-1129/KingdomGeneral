@@ -39,10 +39,23 @@ internal static class CombatEffectChecks
             Check(cue.Origin=="verticalSky" && start.X==point.X && start.Y<point.Y && cue.Arc==0,"Rain meteors and trails descend vertically to the shared landing point.");
         }
         Check(rain.Sequence.All(c=>c.SourceScale==2.2f),"All rain layers retain KR1 relative proportions.");
-        Check(rain.Sequence.Count(c=>c.Effect=="FireballTrail")==470,"Continuous 60Hz source particles.");
+        Check(rain.Sequence.Count(c=>c.Effect=="FireballTrail")==290,"Continuous 60Hz source particles.");
         var falling=rain.Sequence.First(c=>c.Effect=="Fireball");
         Check(GeneralCombatEffects.TravelFraction(falling,0)==0 && GeneralCombatEffects.TravelFraction(falling,1)==1,"Native flight normalized endpoints.");
         Check(GeneralCombatEffects.TravelFraction(falling,.1f)<.1f,"Native acceleration replaces uniform fall.");
+        var firstStep=GeneralCombatEffects.TravelFraction(falling,1f/15)*215;
+        Check(Math.Abs(firstStep-11)<.001f,"Rain must travel 11 source pixels in its first 30Hz step; no arbitrary normalized 0.8s path.");
+        var center=new Godot.Vector2(1500,600);var feet=new Godot.Vector2(1500,850);
+        foreach(var c in GeneralCombatEffects.Routes["GENERAL_RUNE_SHIELD"].Sequence.Where(c=>c.Effect!="RoyalConfettiRun"))
+            Check(GeneralCombatEffects.EffectPoint(c,center,feet,1.5f,120,[]).Y==feet.Y,"King, rug and buff share the actual foot point.");
+        var soulRoute=GeneralCombatEffects.Routes["GENERAL_SOUL_IMPACT"];
+        foreach(var c in soulRoute.Sequence.Where(c=>c.Effect=="SoulFall"))
+            Check(GeneralCombatEffects.EffectPoint(c,center,feet,2,120,[]).Y==feet.Y,"Soul beam endpoint is ground, not creature center.");
+        var spirit=soulRoute.Sequence.First(c=>c.Effect=="SoulSpirit");
+        var enemy=new Godot.Vector2(1750,650);
+        Check(GeneralCombatEffects.EffectPoint(spirit,center,feet,2,120,[enemy])==enemy,"Spectres fly to an existing enemy, without extra target RNG.");
+        Check(GeneralCombatEffects.ProjectileStart(spirit,enemy,center,null,2,feet,120).Y==feet.Y,"Spectres emerge from the impact floor.");
+        Check(spirit.At<.6f && spirit.TravelTime==.5f,"Both spectres emerge at beam landing and use original 0.5s impulse.");
         foreach(var (id,route) in GeneralCombatEffects.Routes)
         {
             var plan=GeneralCombatEffects.Plan(route,2);
@@ -62,7 +75,7 @@ internal static class CombatEffectChecks
             }
         }
         var soul=GeneralCombatEffects.Routes["GENERAL_SOUL_IMPACT"];
-        Check(GeneralCombatEffects.Plan(soul,1).Where(e=>e.Cue.Effect=="SoulHit").Max(e=>e.At)<1.1f,"Soul impacts arrive rapidly without dropped frames.");
+        Check(GeneralCombatEffects.Plan(soul,1).Where(e=>e.Cue.Effect=="SoulHit").Max(e=>e.At)<2.2f,"Soul keeps source 0.8-second rain intervals without dropped frames.");
         foreach (var (id, a) in GeneralCombatEffects.Assets)
         {
             Check(a.Game is >=1 and <=6 && a.Fps==30 && a.Frames.Length>0 && a.DisplayScale>0 && a.Origin.Length==2, "Restored original animation timing: " + id);

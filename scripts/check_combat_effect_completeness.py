@@ -14,7 +14,7 @@ def main():
     assert len(meteors)>=native_count, f'INCOMPLETE: original fire rain emits {native_count}+ meteors per cast; current sequence has {len(meteors)} explicit meteors, old route repeats only once per enemy.'
     required={'Fireball','FireballTrail','FireballShadow','FireballHit','FireballCrater','ScorchedBase','ScorchedFire'}
     assert required<={s['effect'] for s in sequence},'Fire rain missing original projectile, particles, shadow, impact or scorched ground layers'
-    assert max(s['at']+s.get('travelTime',0) for s in meteors)>=2,'Barrage ends before 2 seconds'
+    assert max(s['at']+s.get('travelTime',0) for s in meteors)>=1.8,'Barrage ends before 2 seconds'
     assert all(s.get('duration',0)>=.6 for s in sequence if s['effect'] in ['ScorchedBase','ScorchedFire']),'No finite original scorched-ground hold'
     phases={
       'SOUL_IMPACT':{'SoulFall','SoulHit','SoulCrater','SoulSpirit','SoulSpiritHit','SoulSpiritTrail'},

@@ -20,10 +20,10 @@ func path_point(start: Vector2, end: Vector2, arc: float, t: float) -> Vector2:
 
 func travel_fraction(c: Dictionary, t: float) -> float:
 	if c.get("motion","")!="kr1Fireball": return t
-	t=clamp(t,0,1)*24
+	t=clamp(t,0,1)*15
 	var n: int = int(t)
 	var k: int = min(n,5)
-	return (10*k+k*(k+1)/2.0+15*max(0,n-5)+(t-n)*min(15,11+n))/350.0
+	return (10*k+k*(k+1)/2.0+15*max(0,n-5)+(t-n)*min(15,11+n))/215.0
 
 func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	var a = assets[c.effect]
@@ -51,10 +51,12 @@ func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	duration/=rate
 	var arc: float = c.get("arc",0)*scale
 	var point := Vector2(220+c.get("x",0)*scale+c.get("lane",0)*120,260+c.get("y",0)*scale+(60 if c.get("ground",false) else 0))
+	if c.get("targetIndex",-1)>=0: point=Vector2(220+(int(c.targetIndex)%2)*100,260)
 	var start := point
 	match c.get("origin",""):
 		"sky": start=point+Vector2(-100,-450)*scale
-		"verticalSky": start=point+Vector2(0,-450)*scale
+		"verticalSky": start=point+Vector2(0,c.get("startY",0)*c.get("sourceScale",1) if c.get("startY",0)!=0 else -450)*scale
+		"impact": start=Vector2(220+c.get("lane",0)*120,320)
 		"owner": start=Vector2(-100,260)
 		"local": start=point+Vector2(c.get("startX",0),c.get("startY",0))*scale
 		"split": start=Vector2(220,260-85*scale)
@@ -73,7 +75,7 @@ func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	item.position=path_point(start,point,arc,travel_fraction(c,c.pathFraction)) if c.get("pathFraction",0)>0 else (start if c.get("travelTime",0)>0 else point)
 	if c.get("pathFraction",0)>0: item.rotation=(point-start).angle()
 	if c.get("beam","")!="":
-		var beam_start := Vector2(220,260-155*scale) if c.beam=="cloud" else Vector2(-100,260)
+		var beam_start := Vector2(220,320-155*scale) if c.beam=="cloud" else Vector2(-100,260)
 		var delta := point-beam_start
 		var vertical: bool = a.canvas[1]>a.canvas[0]
 		item.position=(point+beam_start)/2
@@ -125,14 +127,14 @@ func run() -> void:
 		for r in int(route.repeat):
 			for c in route.sequence: spawn(c,(c.at+r*route.gap)/route.playbackRate,route.playbackRate,route.visualScale)
 	var previous := 0.0
-	var times: Array = [.5,1.0,1.5,2.0,2.5,2.8,5.5,7.0]
+	var times: Array = [.5,1.0,1.5,2.0,2.5,2.8,5.5,7.2]
 	for time in times:
 		await create_timer(time-previous).timeout
 		previous=time
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(config.output+"/time-"+str(time)+".png")
-		if time==1.5:
-			require_ok(emitted.get("SoulHit",0)==3,"Soul impacts finish early in the compact timeline")
+		if time==2.5:
+			require_ok(emitted.get("SoulHit",0)==3,"Soul completes all three original-spaced impacts")
 		if time==2.5:
 			require_ok(emitted.get("Fireball",0)==10 and emitted.get("FireballHit",0)==10,"Full rain barrage reached all ten landings")
 	require_ok(cleaned==count,"All timeline layers finish and free")
