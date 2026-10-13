@@ -209,6 +209,26 @@ public static class GeneralCombatEffects
         "split" => center+new Vector2(0,-85)*scale,
         _ => point
     };
+    public static Vector2 ProjectilePosition(Cue cue,Vector2 start,Vector2 end,float scale,float t)
+    {
+        t=Math.Clamp(t,0,1);
+        if(cue.Motion=="soulHoming")
+        {
+            const float turn=2f/11; // .04 seconds of a .22-second flight.
+            var split=start+new Vector2(cue.StartX,cue.StartY)*scale;
+            return t<turn ? start.Lerp(split,t/turn) : split.Lerp(end,(t-turn)/(1-turn));
+        }
+        return PathPoint(start,end,cue.Arc*scale,TravelFraction(cue,t));
+    }
+    private static Vector2 ProjectileDirection(Cue cue,Vector2 start,Vector2 end,float scale,float t)
+    {
+        if(cue.Motion=="soulHoming")
+        {
+            var split=start+new Vector2(cue.StartX,cue.StartY)*scale;
+            return t<2f/11 ? split-start : end-split;
+        }
+        return end-start+new Vector2(0,-4*cue.Arc*scale*(1-2*t));
+    }
     public static Vector2 EffectPoint(Cue cue,Vector2 center,Vector2 feet,float scale,float spread,Vector2[] enemies) =>
         cue.TargetIndex>=0 && enemies.Length>0 ? enemies[cue.TargetIndex%enemies.Length] :
         (cue.Ground ? feet : center)+new Vector2(cue.X*scale+cue.Lane*spread,cue.Y*scale);
@@ -221,7 +241,7 @@ public static class GeneralCombatEffects
         try
         {
             var a = Assets[c.Effect]; var duration = Lifetime(c,scheduled.Rate);
-            var scale=scheduled.VisualScale; var pixels=(c.SourceScale>0 ? c.SourceScale : a.DisplayScale)*scale*c.Size; var arc=c.Arc*scale;
+            var scale=scheduled.VisualScale; var pixels=(c.SourceScale>0 ? c.SourceScale : a.DisplayScale)*scale*c.Size;
             var point=EffectPoint(c,center,feet,scale,spread,enemies);
             var start=ProjectileStart(c,point,center,owner,scale,feet,spread);
             root = new Node2D { Name = "GeneralEffect" + c.Effect, Visible = false, ZIndex = 10 + c.Z,
@@ -230,8 +250,8 @@ public static class GeneralCombatEffects
                 Position = -new Vector2(a.Origin[0],a.Origin[1])*pixels,
                 Scale = Vector2.One*pixels, SpeedScale=scheduled.Rate, TextureFilter = CanvasItem.TextureFilterEnum.Linear };
             root.AddChild(sprite); room.CombatVfxContainer.AddChild(root);
-            root.GlobalPosition = c.PathFraction > 0 ? PathPoint(start,point,arc,TravelFraction(c,c.PathFraction)) : c.TravelTime > 0 ? start : point;
-            if(c.PathFraction>0) root.Rotation=(point-start).Angle();
+            root.GlobalPosition = c.PathFraction > 0 ? ProjectilePosition(c,start,point,scale,c.PathFraction) : c.TravelTime > 0 ? start : point;
+            if(c.PathFraction>0) root.Rotation=ProjectileDirection(c,start,point,scale,c.PathFraction).Angle();
             if (c.Beam != "")
             {
                 var beamStart = c.Beam == "cloud" ? feet + new Vector2(0,-155)*scale : owner ?? point;
@@ -250,8 +270,8 @@ public static class GeneralCombatEffects
                 if (c.TravelTime > 0)
                 {
                     var u = Math.Min(1, t*duration*scheduled.Rate/c.TravelTime);
-                    owned.GlobalPosition = PathPoint(start,point,arc,TravelFraction(c,u));
-                    var tangent = point-start + new Vector2(0,-4*arc*(1-2*u));
+                    owned.GlobalPosition = ProjectilePosition(c,start,point,scale,u);
+                    var tangent = ProjectileDirection(c,start,point,scale,u);
                     owned.Rotation = tangent.Angle();
                 }
                 else if (c.DriftX != 0 || c.DriftY != 0) owned.GlobalPosition=initial+new Vector2(c.DriftX,c.DriftY)*scale*t;

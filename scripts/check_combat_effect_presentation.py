@@ -43,12 +43,13 @@ def main():
     assert all(c.get('ground') for c in royal['sequence']),'Royal king and buff layers must all use the foot anchor'
     assert all(c.get('ground') and c.get('y',0)==0 for c in soul['sequence'] if c['effect']=='SoulFall'),'Soul beam must end on the ground, not the body center'
     balls=[c for c in soul['sequence'] if c['effect']=='SoulSpirit']
-    assert all(c['travelTime']==.5 for c in balls),'Soul spirits must use original half-second impulse'
+    assert all(c['travelTime']==.22 for c in balls),'Soul spirits must use user-requested .22-second flight'
     assert [round(c['at'],3) for c in soul['sequence'] if c['effect']=='SoulFall']==[0,.8,1.6],'Native soul rain delay must not be compressed'
     assert all(c.get('origin')=='impact' and c.get('targetIndex',-1)>=0 for c in balls),'Spectres must split from the impact and seek an enemy'
     assert all(c.get('ground') for c in routes['GENERAL_HOLY_AEGIS']['sequence']),'Portal layers must share the floor pivot'
     assert not any(c['effect']=='RoyalConfettiRun' for c in royal['sequence']),'User requested no royal cannon confetti'
     assert all(c['travelTime']<=.3 for c in rain['sequence'] if c['effect']=='Fireball'),'Meteor descent is still slower than the requested .3-second pass'
+    assert assets['SoulHit']['source'].get('anchor')==[.5,.5],'Soul shockwave still uses the cropped bottom instead of original ground pivot'
     print(json.dumps(dict(routes=len(routes),soulImpactPixels=round(size),soulLastLanding=round(max(landings),3),soulCardWait=soul['impactDelay']/rate)))
 
 if __name__=='__main__':main()

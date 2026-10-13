@@ -55,9 +55,15 @@ internal static class CombatEffectChecks
         var enemy=new Godot.Vector2(1750,650);
         Check(GeneralCombatEffects.EffectPoint(spirit,center,feet,2,120,[enemy])==enemy,"Spectres fly to an existing enemy, without extra target RNG.");
         Check(GeneralCombatEffects.ProjectileStart(spirit,enemy,center,null,2,feet,120).Y==feet.Y,"Spectres emerge from the impact floor.");
-        Check(spirit.At<.6f && spirit.TravelTime==.5f,"Both spectres emerge at beam landing and use original 0.5s impulse.");
+        Check(spirit.At<.6f && spirit.TravelTime==.22f,"Both spectres emerge at beam landing and use requested .22s fast flight.");
         Check(!GeneralCombatEffects.Routes["GENERAL_RUNE_SHIELD"].Sequence.Any(c=>c.Effect=="RoyalConfettiRun"),"No royal cannon confetti after user request.");
         Check(falling.TravelTime==.3f && rain.PlaybackRate==1,"Only meteor travel is faster; spell clips and wave clock remain original rate.");
+        var splitStart=new Godot.Vector2(1500,850);
+        var split=splitStart+new Godot.Vector2(spirit.StartX,spirit.StartY)*2;
+        Check(GeneralCombatEffects.ProjectilePosition(spirit,splitStart,enemy,2,2f/11).DistanceTo(split)<.001f,"Spectre completes its outward split and turn after .04 seconds.");
+        var half=GeneralCombatEffects.ProjectilePosition(spirit,splitStart,enemy,2,(2f/11+1)/2);
+        Check(half.DistanceTo(split.Lerp(enemy,.5f))<.001f,"After the turn, spectre goes straight to the enemy without a slow arc.");
+        Check(GeneralCombatEffects.ProjectilePosition(spirit,splitStart,enemy,2,1)==enemy,"Spectre lands on the real enemy at .22 seconds.");
         foreach(var (id,route) in GeneralCombatEffects.Routes)
         {
             var plan=GeneralCombatEffects.Plan(route,2);

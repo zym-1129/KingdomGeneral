@@ -111,9 +111,9 @@ def sequences():
   at=i*.8;kw=dict(lane=[-.7,0,.7][i]);soul += [ground('SoulFall',at,z=0,**kw),ground('SoulHit',at+16/30,**kw),ground('SoulCrater',at+16/30+.6,.7,fade=.3,**kw)]
   for j in range(2):
    # Both spectres emerge from the impact, rather than converge from space.
-   emit=at+16/30;target=dict(targetIndex=(i+j),**kw)
-   soul += [flight('SoulSpirit',emit,.5,'impact',arc=65,**target),cue('SoulSpiritHit',emit+.5,**target)]
-   soul += trail('SoulSpiritTrail',emit,.5,'impact',count=8,arc=65,**target)
+   emit=at+16/30;target=dict(targetIndex=(i+j),motion='soulHoming',startX=(j*2-1)*18,startY=-18,**kw)
+   soul += [flight('SoulSpirit',emit,.22,'impact',**target),cue('SoulSpiritHit',emit+.22,**target)]
+   soul += trail('SoulSpiritTrail',emit,.22,'impact',count=8,**target)
  put('SOUL_IMPACT',soul,2*.8+16/30)
  royal=[ground('RoyalAreaLoop',duration=1,loop=True),ground('RoyalRugIn'),ground('RoyalKingIn',z=0),
    ground('RoyalRugLoop',34/30,16/30,loop=True),ground('RoyalKingLoop',34/30,16/30,loop=True,z=0),

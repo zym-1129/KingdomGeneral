@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-13（Asia/Shanghai）。v0.13.31皇家号令Buff复用同名六代法术图标，覆盖血条下小图、闪光、悬停大图；为了王国！共用此Power，图标同步。复用现有PNG与唯一图标钩子，不新增素材、不改牌效；163项图标专项及既有回归通过，待游戏显示反馈。非英雄Power图标已补35种用途、余6种。保留v0.13.30无纸花/火雨0.3秒飞行，未据此认定全部原作控制器还原；最近完整验收标签仍v0.13.25。
+更新日期：2026-10-13（Asia/Shanghai）。v0.13.32修正灵魂冲击冲击波悬空：使用原作未裁切画布anchor=(0.5,0.5)，光球改为0.04秒向两侧快速分裂/转向、总飞行0.22秒直达敌人，尾迹同路径。3863项特效专项及既有回归、585节点原生探针通过，待游戏复测；保留皇家法术Buff图标、无纸花和火雨0.3秒飞行。本次显示未验收，不扩大为全部原作控制器还原，最近完整验收标签仍v0.13.25。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -64,9 +64,9 @@ GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立Gener
 
 用户指定纯被动不加特效；兵营仅主动攻击技能显示血花/命中等攻击特效，不新增兵营或士兵本体。多重战斧、驯鹰者、知识之卷、完美闪避保持无新增特效；呼叫援军不加法术特效。圣骑士本人神圣打击继续既有原作动画与地面冲击，不受这次卡牌筛选影响。
 
-GeneralCombatEffects继续区分脚底Feet与身体中心Center，实际SpawnCue调用可测试的EffectPoint/ProjectileStart。皇家号令国王、地毯及增益共用脚底，按用户要求不再创建RoyalConfettiRun纸花节点；灵魂冲击SoulFall以底部轴心锚到敌区地面，取消原身体中心与-100偏移。SoulSpirit及尾迹Origin=impact，从同一落点出发，TargetIndex确定性映射到已存敌人Center，不重新抽随机目标；两颗同时出现，飞行运动阶段用原配置0.5秒，不再从身体两侧聚拢。源C++的精确小光球创建触发点及追踪力场尚未独立还原，当前在落束完成时创建，弧线仍为尖塔展示适配，不能冒称逐帧相同。火雨按SourceScale=2.2及整体1.5倍同时缩放源距离/速度，215源像素路径使用原300初速、每30Hz源帧加30、450上限，保留15源步归一化加速曲线，按用户最新要求由0.5秒压缩为0.3秒，飞行运动倍率5/3，贴图SpeedScale仍为1；原0.8秒任意归一化会使大部分路程近似匀速，已取消。首五源帧位移11/12/13/14/15，之后保持原速度上限；原60Hz的每颗29个尾焰位置样本沿同一路径同步压缩，显示发射密度为100Hz；阴影0.3秒命中时撤掉，爆炸/弹坑/焦土同步提前0.2秒。九张法术OriginalSpeed=true，30 FPS完整释放/命中/收尾，持续场只取一个完整循环；皇家国王/地毯循环共用16帧，传送121帧，凛冬龙卷10帧。恢复灵魂冲击0.8秒波次，完美风暴按原ray .633秒、命中.066秒及一次云团shoot循环显示，云团/射线起点共同对齐脚底高度。闪电/闪电箭及传送各层补齐地面锚点。非原速的12路由仍以实际多段兜底2.5秒，魔眼独立Spawn和所有牌效/语音/随机流/存档不变。 火雨0.33秒波次和总10颗不变，最后命中1.62秒、完整命中动画/牌效等待2.22秒、含残留2.62秒；不整体倍速整个法术。其余牌效、法术片段和节点行为保持v0.13.29。
+GeneralCombatEffects继续区分脚底Feet与身体中心Center，实际SpawnCue调用可测试的EffectPoint/ProjectileStart。皇家号令国王、地毯及增益共用脚底，按用户要求不再创建RoyalConfettiRun纸花节点；灵魂冲击SoulFall以底部轴心锚到敌区地面，取消原身体中心与-100偏移。SoulSpirit及尾迹Origin=impact，从同一落点出发，TargetIndex确定性映射到已存敌人Center，不重新抽随机目标；两颗同时出现，飞行运动阶段按用户最新反馈缩为0.22秒，不再从身体两侧聚拢。源C++的精确小光球创建触发点及追踪力场尚未独立还原，当前在落束完成时创建；新soulHoming展示路径先0.04秒向左右各18源单位/上18单位快速分裂，随后0.18秒直达敌人，方向在分段处立即转向，不能冒称逐帧相同。火雨按SourceScale=2.2及整体1.5倍同时缩放源距离/速度，215源像素路径使用原300初速、每30Hz源帧加30、450上限，保留15源步归一化加速曲线，按用户最新要求由0.5秒压缩为0.3秒，飞行运动倍率5/3，贴图SpeedScale仍为1；原0.8秒任意归一化会使大部分路程近似匀速，已取消。首五源帧位移11/12/13/14/15，之后保持原速度上限；原60Hz的每颗29个尾焰位置样本沿同一路径同步压缩，显示发射密度为100Hz；阴影0.3秒命中时撤掉，爆炸/弹坑/焦土同步提前0.2秒。九张法术OriginalSpeed=true，30 FPS完整释放/命中/收尾，持续场只取一个完整循环；皇家国王/地毯循环共用16帧，传送121帧，凛冬龙卷10帧。恢复灵魂冲击0.8秒波次，完美风暴按原ray .633秒、命中.066秒及一次云团shoot循环显示，云团/射线起点共同对齐脚底高度。闪电/闪电箭及传送各层补齐地面锚点。非原速的12路由仍以实际多段兜底2.5秒，魔眼独立Spawn和所有牌效/语音/随机流/存档不变。 火雨0.33秒波次和总10颗不变，最后命中1.62秒、完整命中动画/牌效等待2.22秒、含残留2.62秒；不整体倍速整个法术。其余牌效、法术片段和节点行为保持v0.13.29。 v0.13.32另修正SoulHit贴图轴心：原先虽Root在Feet，但错误以裁切图底边[176.5,366]定位，使冲击波可见中心被抬高；现按四代power_settings.plist explosion.anchor=(.5,.5)在原516×644画布确定[258,322]后减union trim，得到[179,205]。中心保留在地面，不把发光图像的最低像素当落点。ProjectilePosition/ProjectileDirection统一用于实际SpawnCue运动与尾迹位置/朝向，光球命中时点同步提前；其余原速片段、0.8秒波次、状态和伤害均不变。
 
-extract_combat_effects.py与combat_effect_sequences.py仅只读原件，86 PNG/1874帧/17833100字节与v0.13.29一致；只改元数据轴心、展示路由及nativeTiming证据。火雨引用一代all/templates.lua与all/scripts.lua可核对段；215源像素起点高度为尖塔视口适配，非原作固定高度。四代power_settings.plist确认灵魂冲击rain_controller.delay=0.8、call_damned.proyectile.impulse.duration=0.5；units_settings.plist确认完美风暴ray.duration=.633、hit_time=.066，提取脚本直接读取断言这些值。六代templates_game.lua、balance及scripts_game字节码反汇编核对国王/地毯in→loop→out、纸屑原第40帧（本轮按用户要求禁用排程）、凛冬龙卷第1帧/地面第15帧、冰刺.05延迟/.1间隔；传送原持续场40秒、凛冬8秒按用户最新回答只展示一个完整循环，动画帧速不变。nativeTiming逐路区分配置已核对与控制器未验证：四代原生C++精确创建/力场路径未恢复，烈焰火柱控制器顺序尚未逐项核实，三代闪电箭只确认原始动画序列及30 FPS。不得仅凭解码、30 FPS或单个探针声称所有法术完全还原。来源及--check可复现，不执行Lua、不导入塔本体、不改PCK/原作文件。 v0.13.30新增原作展示例外：皇家纸花不显示，火雨仅空间飞行时间0.3秒、尾迹同步；nativeTiming记录userFallDuration=.3/userMovementRate=5/3及confettiExcludedByUser=true。纸花原图集仍保留开发归档资源，不再列为皇家号令实际路由效果。
+extract_combat_effects.py与combat_effect_sequences.py仅只读原件，86 PNG/1874帧/17833100字节与v0.13.29一致；只改元数据轴心、展示路由及nativeTiming证据。火雨引用一代all/templates.lua与all/scripts.lua可核对段；215源像素起点高度为尖塔视口适配，非原作固定高度。四代power_settings.plist确认灵魂冲击rain_controller.delay=0.8、call_damned.proyectile.impulse.duration=0.5；units_settings.plist确认完美风暴ray.duration=.633、hit_time=.066，提取脚本直接读取断言这些值。六代templates_game.lua、balance及scripts_game字节码反汇编核对国王/地毯in→loop→out、纸屑原第40帧（本轮按用户要求禁用排程）、凛冬龙卷第1帧/地面第15帧、冰刺.05延迟/.1间隔；传送原持续场40秒、凛冬8秒按用户最新回答只展示一个完整循环，动画帧速不变。nativeTiming逐路区分配置已核对与控制器未验证：四代原生C++精确创建/力场路径未恢复，烈焰火柱控制器顺序尚未逐项核实，三代闪电箭只确认原始动画序列及30 FPS。不得仅凭解码、30 FPS或单个探针声称所有法术完全还原。来源及--check可复现，不执行Lua、不导入塔本体、不改PCK/原作文件。 v0.13.30新增原作展示例外：皇家纸花不显示，火雨仅空间飞行时间0.3秒、尾迹同步；nativeTiming记录userFallDuration=.3/userMovementRate=5/3及confettiExcludedByUser=true。纸花原图集仍保留开发归档资源，不再列为皇家号令实际路由效果。 v0.13.32静态确认四代power_soul_impact.object.object.effect.explosion.anchor为(.5,.5)，保存SoulHit原生轴心并还原trim偏移。0.22秒飞行/0.04秒快转向是用户反馈后的显示适配，nativeTiming同时保留原impulse.duration=.5及userSpiritTravelDuration=.22/userTurnDuration=.04，不冒称原C++力场路径。PNG原件与86组图集/1874帧完全不变。
 
 18张防御塔技能来源牌按TowerSkillPortraits清单接入原作技能升级音效，共18个原始Ogg、403968字节，无转码。其中17张按原建造菜单的upgrade_power与技能名称/图片绑定核对；狂袭箭矢是六代研究终极技能，无战斗菜单升级语音，使用原研究购买的GUIBuyUpgrade通用升级声，来源清单明确区分。四代完美风暴核对deep_devils_storm_upgrade与技能upgrade_sound，不使用攻击声。
 
@@ -239,7 +239,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-v0.13.30 Release/SmokeTests零警告零错误；3860项特效专项及全部既有回归通过。新增回归修复前因RoyalConfettiRun仍存在而失败，修复后皇家无纸花、火球TravelTime=.3且整张法术PlaybackRate=1通过；火雨末次落地/爆炸随飞行同步，10颗及源0.33波次保留。提取--check与完整阶段检查通过，皇家完整性白名单明确排除用户删除的纸花。独立原生时间线播放21路由585节点，全部10颗火雨发射/命中、7.2秒前节点全部清理，8时点截图生成。86 PNG/1874帧/17833100字节与上一版一致；该探针不等同完整C#游戏观感或原作控制器逐帧验收，飞行速度及无纸花待用户复测。此前C++控制器/力场和火柱顺序核查缺口继续保留，不扩大认定。
+v0.13.32 Release/SmokeTests零警告零错误，3863项特效专项及全部既有回归通过。修复前回归因SoulHit仍用裁切底边、缺原anchor而失败；修复后(.5,.5)源轴心、原画布到trim的偏移与提取--check通过。实际C# ProjectilePosition检查0.04秒到达左右分裂点，随后走直线、0.22秒到达已有敌人；尾迹和运动共用同一函数，未增随机选择。独立GDScript原生探针播放21路由585节点，增加地面参照线，8时点截图已生成并检查1秒冲击波落地画面；全部节点7.2秒前清理。素材PNG、帧数及其他原版控制器验证缺口保持；独立探针不等同完整C#游戏画面或用户验收，需复测地面冲击波及光球转向/速度。
 
 v0.13.25 Release零警告零错误；17项OverseerPresentationChecks验证中央站位、两侧间距、40%缩放、原曲内嵌字节/哈希、实际ModSound构造到解码入口、Music分类及5个真实生命周期补丁注册。834项动画、144项事件与全部既有回归通过，99牌/198描述/99升级预览、448士兵动画等保持；51原生资源路径和两文件包检查通过。原作动画/音乐提取--check通过。独立最小PCK使用Dummy音频驱动验证96.350365秒Vorbis解码、播放推进、循环绕回及停止，3种本体11段非待机动作共1601次帧推进/11次结束通过，已查看居中放大待机截图。该探针不加载游戏工程/存档/Mod；真实游戏显示及音乐已获v0.13.25用户反馈通过并清理，完整读档/联机仍另行验证。
 
@@ -297,7 +297,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-v0.13.30临时包已确认无游戏进程并按rain-confetti-baseline.py after→Remove→cleanup清理，原game-rain-confetti-before.json的6本体/8其他Mod哈希及完整集合不变；无新增v0.13.30游戏验收结论。v0.13.31已临时部署，receipt=installed-awaiting-user-test，仅指定mods/KingdomGeneral内DLL/清单；royal-power-icon-baseline.py after核对独立game-royal-power-icon-before.json，6本体/8其他Mod哈希与完整集合不变，两文件归属/哈希通过。测试并退出后royal-power-icon-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup；显示未反馈，不创建验收标签。
+v0.13.31未获显示验收，用户反馈灵魂冲击冲击波悬空、光球分裂/转向慢；已确认无游戏进程，royal-power-icon-baseline.py after核验两文件归属后Remove/cleanup完成，6本体/8其他Mod与原game-royal-power-icon-before.json哈希及完整集合一致。v0.13.32已临时部署，receipt=installed-awaiting-user-test，仅指定mods/KingdomGeneral内DLL/清单；soul-pivot-baseline.py after核对独立game-soul-pivot-before.json，6本体/8其他Mod哈希及完整集合不变，两文件归属/哈希通过。测试并退出后soul-pivot-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup；未验收不创建标签，不补造v0.13.31验收标签。
 
 v0.13.25魔眼居中放大及五代末关BGM已获用户“没有问题”反馈（实现9009e16），游戏已退出。overseer-presentation-baseline.py after核验两文件归属/哈希后执行Remove与cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录；保存v0.13.25验收，不补造v0.13.24标签，不扩大为全部读档/联机验证。
 
@@ -360,7 +360,7 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 
 ### 真正待办
 
-- [ ] 用户复测v0.13.31皇家Buff图标及随包皇家无纸花/火雨提速。退出后按royal-power-icon原before/receipt清理；原作控制器/力场及火柱顺序核查缺口继续保留，不能扩大为全部法术完全还原。
+- [ ] 用户复测v0.13.32灵魂冲击地面波纹及光球快速分裂/转向；皇家Buff图标、无纸花与火雨提速随包保留未扩大验收。退出后按soul-pivot原before/receipt清理；原作控制器/力场及火柱顺序核查缺口继续保留，不能扩大为全部法术完全还原。
 
 v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；v0.13.23士兵原作图片与动画已获用户游戏反馈通过，临时包已核验清理。
 

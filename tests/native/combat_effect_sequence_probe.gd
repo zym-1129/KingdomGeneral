@@ -25,6 +25,19 @@ func travel_fraction(c: Dictionary, t: float) -> float:
 	var k: int = min(n,5)
 	return (10*k+k*(k+1)/2.0+15*max(0,n-5)+(t-n)*min(15,11+n))/215.0
 
+func projectile_position(c: Dictionary, start: Vector2, end: Vector2, scale: float, t: float) -> Vector2:
+	if c.get("motion","")=="soulHoming":
+		var split := start+Vector2(c.startX,c.startY)*scale
+		var turn := 2.0/11.0
+		return start.lerp(split,t/turn) if t<turn else split.lerp(end,(t-turn)/(1-turn))
+	return path_point(start,end,c.get("arc",0)*scale,travel_fraction(c,t))
+
+func projectile_direction(c: Dictionary, start: Vector2, end: Vector2, scale: float, t: float) -> Vector2:
+	if c.get("motion","")=="soulHoming":
+		var split := start+Vector2(c.startX,c.startY)*scale
+		return split-start if t<2.0/11.0 else end-split
+	return end-start+Vector2(0,-4*c.get("arc",0)*scale*(1-2*t))
+
 func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	var a = assets[c.effect]
 	var key: String = c.effect + (":loop" if c.get("loop",false) else ":once")
@@ -72,8 +85,8 @@ func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	sprite.scale=Vector2.ONE*c.get("sourceScale",a.displayScale)*scale*c.get("size",1)
 	sprite.speed_scale=rate
 	sprite.position=-Vector2(a.origin[0],a.origin[1])*c.get("sourceScale",a.displayScale)*scale*c.get("size",1)
-	item.position=path_point(start,point,arc,travel_fraction(c,c.pathFraction)) if c.get("pathFraction",0)>0 else (start if c.get("travelTime",0)>0 else point)
-	if c.get("pathFraction",0)>0: item.rotation=(point-start).angle()
+	item.position=projectile_position(c,start,point,scale,c.pathFraction) if c.get("pathFraction",0)>0 else (start if c.get("travelTime",0)>0 else point)
+	if c.get("pathFraction",0)>0: item.rotation=projectile_direction(c,start,point,scale,c.pathFraction).angle()
 	if c.get("beam","")!="":
 		var beam_start := Vector2(220,320-155*scale) if c.beam=="cloud" else Vector2(-100,260)
 		var delta := point-beam_start
@@ -94,8 +107,8 @@ func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
 	tween.tween_method(func(t: float):
 		if c.get("travelTime",0)>0:
 			var u: float = min(1,t*duration*rate/c.travelTime)
-			item.position=path_point(start,point,arc,travel_fraction(c,u))
-			item.rotation=(point-start+Vector2(0,-4*arc*(1-2*u))).angle()
+			item.position=projectile_position(c,start,point,scale,u)
+			item.rotation=projectile_direction(c,start,point,scale,u).angle()
 		else: item.position=initial+Vector2(c.get("driftX",0),c.get("driftY",0))*scale*t
 		item.scale=Vector2.ONE*lerpf(1,c.get("grow",1),t)
 		if c.get("spin",0)!=0: item.rotation=c.spin*t
@@ -124,6 +137,12 @@ func run() -> void:
 		label.text=route.cardId.trim_prefix("GENERAL_")
 		label.position=Vector2(-60,-65)
 		container.add_child(label)
+		if route.cardId=="GENERAL_SOUL_IMPACT":
+			var ground_line := Line2D.new()
+			ground_line.points=PackedVector2Array([Vector2(-20,320),Vector2(450,320)])
+			ground_line.default_color=Color("b7ab81")
+			ground_line.width=1
+			container.add_child(ground_line)
 		for r in int(route.repeat):
 			for c in route.sequence: spawn(c,(c.at+r*route.gap)/route.playbackRate,route.playbackRate,route.visualScale)
 	var previous := 0.0
