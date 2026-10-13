@@ -25,7 +25,7 @@ internal static class CardPowerIconChecks
             [typeof(GeneralBloodlettingPower)]="GENERAL_BATTLEFIELD_ACADEMY",[typeof(GeneralEnchantedArmorPower)]="GENERAL_KINGDOM_BANNER",
             [typeof(GeneralRestockPower)]="GENERAL_SPELL_COORDINATION",[typeof(GeneralArchitectPower)]="GENERAL_ALLIANCE_OATH",
             [typeof(GeneralNextTurnBlockPower)]="GENERAL_SUPPLY_LINE",[typeof(GeneralBlackAegisPower)]="GENERAL_COVER_ROTATION",
-            [typeof(GeneralFatePower)]="GENERAL_GENERAL_EPIC"
+            [typeof(GeneralFatePower)]="GENERAL_GENERAL_EPIC",[typeof(GeneralTurnTowerDamagePower)]="GENERAL_RUNE_SHIELD"
         };
         foreach(var (type,id) in expected)
         {
@@ -49,6 +49,10 @@ internal static class CardPowerIconChecks
             if(id=="GENERAL_ALLIANCE_OATH")
                 foreach(var p in state.Players)
                 foreach(var kind in Enum.GetValues<GeneralTowerKind>())await GeneralTowerCmd.Build(new ThrowingPlayerChoiceContext(),p,kind,null);
+            // Royal Order also draws two cards; supply a real draw pile so this
+            // icon fixture does not enter the native empty-deck thought bubble.
+            if(id=="GENERAL_RUNE_SHIELD")
+                for(var i=0;i<2;i++) player.PlayerCombatState!.DrawPile.AddInternal(state.CreateCard(ModelDb.Card<KingdomGeneral.Cards.Models.GeneralStrike>(),player));
             var model=ModelDb.CardPool<GeneralCardPool>().AllCards.OfType<GeneralCard>().Single(c=>c.DesignId==id);
             var card=(GeneralCard)state.CreateCard(model,player);player.PlayerCombatState!.PlayPile.AddInternal(card);
             if(upgraded){card.UpgradeInternal();card.FinalizeUpgradeInternal();}

@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-13（Asia/Shanghai）。v0.13.30按用户反馈移除皇家号令全部礼炮纸花，火雨每颗陨石下落由0.5秒改为0.3秒（约快67%），尾焰/阴影/命中同步。仅飞行运动提速，0.33秒波次、10颗陨石、加速曲线和30 FPS贴图播放保留。3860项特效专项及既有回归、585节点原生时间线通过，待游戏复测；v0.13.29其他表现获用户认可、旧包已清理。本轮不扩大为全部原作C++控制器还原验收，最近完整验收标签仍v0.13.25。
+更新日期：2026-10-13（Asia/Shanghai）。v0.13.31皇家号令Buff复用同名六代法术图标，覆盖血条下小图、闪光、悬停大图；为了王国！共用此Power，图标同步。复用现有PNG与唯一图标钩子，不新增素材、不改牌效；163项图标专项及既有回归通过，待游戏显示反馈。非英雄Power图标已补35种用途、余6种。保留v0.13.30无纸花/火雨0.3秒飞行，未据此认定全部原作控制器还原；最近完整验收标签仍v0.13.25。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -8,7 +8,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 先读根目录[AGENTS.md](../AGENTS.md)、本文第1—11节及[将军角色设计总览](将军角色设计总览.md)，再按用户最新任务阅读代码。总览记录当前设计，本文保存开发方法与执行证据，AGENTS提供接手约定。开工即把三文档同步纳入本轮完成条件；执行AGENTS开头的优先工作守则及本文第7.1节，不能做完代码后仅口头声称文档已更新。第12节是历史工作记录，其中“本轮”“待实现”“最近版本”仅描述当时，不能覆盖前文现状。
 
-当前99种牌效全部接入；18英雄牌、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科和4普通建造牌共85张使用原作图，另有12张补充图＋2张原创图，合计99张；Beta和借图均为0。18英雄Power及英雄17组67 Ogg/69轮换位置保持，另有IV塔12组28 Ogg/27轮换位置、基础塔四组13 Ogg，8张原作法术来源牌14 Ogg＋1 WAV，本轮18张塔技能来源牌新增18 Ogg及知识之卷Power技能图标；资源接入、本地验证、原生显示反馈分别统计。 当前新增6张英雄技能牌8 Ogg及13种科技/英雄技能Power图标，科技牌不加音效。
+当前99种牌效全部接入；18英雄牌、19科技、18四级塔技能、14英雄技能/法术、12四级塔百科和4普通建造牌共85张使用原作图，另有12张补充图＋2张原创图，合计99张；Beta和借图均为0。18英雄Power及英雄17组67 Ogg/69轮换位置保持，另有IV塔12组28 Ogg/27轮换位置、基础塔四组13 Ogg，8张原作法术来源牌14 Ogg＋1 WAV，本轮18张塔技能来源牌新增18 Ogg及知识之卷Power技能图标；资源接入、本地验证、原生显示反馈分别统计。 当前新增6张英雄技能牌8 Ogg及14种科技/英雄技能/法术Power图标，科技牌不加音效。
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
@@ -42,7 +42,7 @@ GeneralSupplementalPortraits按4个DesignId路由内嵌PNG并缓存不可变纹�
 
 GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立GeneralGeneralEpic.OnPlay调用，仅IsFirstInSeries播放；多人指定队友牌须先通过目标校验，播放归施法者一次，不按受益玩家人数重复。基础/升级、手动/自动共用；重复结算、多段、Buff自然触发和描述预览不重播。独立AssetFile定位DLL原件，BaseLib SFX、原音量、非循环，声音异常不阻断牌效。展示进度弱附着PlayerCombatState、按玩家/DesignId隔离，本场保留、新战斗重置，不消耗玩法随机流。勇气旗帜两层同时播放，誓言守护者两句循环；出牌即播放，不复制背负宿命之人原动画1.2秒延时。extract_hero_skill_audio.py --check静态核对原实体/技能槽位animation/sound寄存器关系及plist路径、音频字节和哈希，不执行Lua、不改原作文件。
 
-13种新增Power图标复用现有科技或英雄技能PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power由20减至7种用途缺图。
+14种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power余6种用途缺图。 163项图标专项及既有回归通过：真实基础/升级皇家号令出牌生成GeneralTurnTowerDamagePower，与该牌CustomPortrait为同一纹理；Icon/BigIcon、血条小图/闪光及HoverTip均路由同源图标，保持唯一Reload调用点。新增皇家测试夹具提供两张实际可抽牌，避免空牌库调用未载入的combat_messages思考气泡；不改游戏代码处理抽牌。v0.13.19原13种图标已有游戏反馈，本轮皇家图标待游戏复测；不扩大为联机/读档全部通过。
 
 17名常规英雄＋杰拉尔德先古变体，共18种Power。先结算卡牌即时效果再驻场；默认一名，双英雄模式允许两名不同英雄，满额替换最早者，同名重打不叠加或刷新顺序。每回合计数切走切回不刷新。迪纳斯首次召集新兵+4最大/当前生命和原版2点力量，不再修改基础攻击；力量正常叠加并用于士兵伤害和预览，已授予的力量不随英雄离场移除。电云首次直接攻击得7金币，波恩哈特只认将军直接攻击加毒，二者排除塔/士兵/持续伤害/自伤；完整数值见正式牌表。
 
@@ -172,7 +172,7 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 - `Mechanics/GeneralCombatEffects.cs`：21牌及魔眼原作攻击特效；共享GeneralActionCard及独立动脉打击/天降火雨入口，随机闪电在原生选敌后播放。`scripts/extract_combat_effects.py`＋`kr_plain_literal.py`负责只读提取，`combat_effect_sequences.py`维护阶段时间线，`check_combat_effect_completeness.py`锁定缺阶段回归，`check_combat_effect_presentation.py`锁定尺寸/时长反馈；`test_combat_effect_render.py`及--timeline以两种独立原生探针验证单素材与组合序列、清理。
 
 - `Entry.cs`、`Characters/General.cs`与CardPools/RelicPools/PotionPools：注册、角色起始配置和独立内容池。
-- `Cards/Models`：99个卡牌模型；`GeneralCard`/`GeneralHeroCard`/`GeneralSpellCard`负责共享描述、头像、英雄语音及冷却入口；`GeneralTowerCard`/`GeneralTowerAudio`负责IV牌建造音效；`GeneralSpellAudio`从`GeneralActionCard`与独立`GeneralRainOfFire`入口播放原作法术音效；`GeneralTowerSkillAudio`从`GeneralActionCard`与独立`GeneralSwordThrust`播放技能升级声；`GeneralTowerSkillPortraits`复用知识之卷Power图标；`GeneralHeroSkillAudio`负责6种技能声音，`GeneralCardPowerIcons`复用13种科技/英雄技能Power图标。
+- `Cards/Models`：99个卡牌模型；`GeneralCard`/`GeneralHeroCard`/`GeneralSpellCard`负责共享描述、头像、英雄语音及冷却入口；`GeneralTowerCard`/`GeneralTowerAudio`负责IV牌建造音效；`GeneralSpellAudio`从`GeneralActionCard`与独立`GeneralRainOfFire`入口播放原作法术音效；`GeneralTowerSkillAudio`从`GeneralActionCard`与独立`GeneralSwordThrust`播放技能升级声；`GeneralTowerSkillPortraits`复用知识之卷Power图标；`GeneralHeroSkillAudio`负责6种技能声音，`GeneralCardPowerIcons`复用14种科技/英雄技能/法术Power图标。
 - `Powers`：英雄、塔、解锁、状态、科技、多人增伤/庇护与宿命；隐藏已用标记不要求美术。
 - `Mechanics/GeneralTowerCmd.cs`、`GeneralTowerDamage.cs`、`GeneralHeroCmd.cs`、`GeneralSoldierCmd.cs`、`GeneralCooldownPile.cs`：共享机制。
 - `Mechanics/GeneralCombatPatches.cs`、`GeneralSoldierDamagePatches.cs`、`GeneralSoldierPresentation.cs`、`GeneralDialoguePatches.cs`：实际版本适配，不向UI转移唯一机制状态。
@@ -297,7 +297,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-v0.13.29其他表现获用户“没有问题”反馈，本轮继续移除皇家纸花并加快火雨；已确认无游戏进程，spell-grounding-baseline.py after核验两文件归属后Remove/cleanup完成，6本体/8其他Mod与game-spell-grounding-before.json哈希及完整集合一致。v0.13.30已临时部署，receipt=installed-awaiting-user-test，仅指定mods/KingdomGeneral内DLL/清单；rain-confetti-baseline.py after核对独立game-rain-confetti-before.json，6本体/8其他Mod哈希及完整集合不变，两文件归属/哈希通过。测试并退出后rain-confetti-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup；本轮未验收不创建版本标签，不补造v0.13.29完整验收标签。
+v0.13.30临时包已确认无游戏进程并按rain-confetti-baseline.py after→Remove→cleanup清理，原game-rain-confetti-before.json的6本体/8其他Mod哈希及完整集合不变；无新增v0.13.30游戏验收结论。v0.13.31已临时部署，receipt=installed-awaiting-user-test，仅指定mods/KingdomGeneral内DLL/清单；royal-power-icon-baseline.py after核对独立game-royal-power-icon-before.json，6本体/8其他Mod哈希与完整集合不变，两文件归属/哈希通过。测试并退出后royal-power-icon-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup；显示未反馈，不创建验收标签。
 
 v0.13.25魔眼居中放大及五代末关BGM已获用户“没有问题”反馈（实现9009e16），游戏已退出。overseer-presentation-baseline.py after核验两文件归属/哈希后执行Remove与cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录；保存v0.13.25验收，不补造v0.13.24标签，不扩大为全部读档/联机验证。
 
@@ -360,11 +360,11 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 
 ### 真正待办
 
-- [ ] 用户复测v0.13.30皇家无纸花及火雨提速。退出后按rain-confetti原before/receipt清理；原作控制器/力场及火柱顺序核查缺口继续保留，不能扩大为全部法术完全还原。
+- [ ] 用户复测v0.13.31皇家Buff图标及随包皇家无纸花/火雨提速。退出后按royal-power-icon原before/receipt清理；原作控制器/力场及火柱顺序核查缺口继续保留，不能扩大为全部法术完全还原。
 
 v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；v0.13.23士兵原作图片与动画已获用户游戏反馈通过，临时包已核验清理。
 
-- [x] 打击/防御原创插画已获用户反馈并清理；士兵原作动画v0.13.23已验收；魔眼三敌人动画及v0.13.25居中放大/BGM已获用户反馈通过并清理，继续角色、遗物/药水/事件、其余7种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
+- [x] 打击/防御原创插画已获用户反馈并清理；士兵原作动画v0.13.23已验收；魔眼三敌人动画及v0.13.25居中放大/BGM已获用户反馈通过并清理，继续角色、遗物/药水/事件、其余6种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。

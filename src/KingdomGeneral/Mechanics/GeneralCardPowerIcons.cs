@@ -11,6 +11,7 @@ public static class GeneralCardPowerIcons
     {
         GeneralPassivePower passive when GeneralTechnologyPortraits.HasPortrait(passive.CardId) => passive.CardId,
         GeneralArchitectPower => "GENERAL_ALLIANCE_OATH",
+        GeneralTurnTowerDamagePower => "GENERAL_RUNE_SHIELD",
         GeneralNextTurnBlockPower => "GENERAL_SUPPLY_LINE",
         GeneralBlackAegisPower => "GENERAL_COVER_ROTATION",
         GeneralFatePower => "GENERAL_GENERAL_EPIC",

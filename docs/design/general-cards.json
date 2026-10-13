@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.30按用户反馈移除皇家号令全部礼炮纸花，火雨每颗陨石下落由0.5秒改为0.3秒（约快67%），尾焰/阴影/命中同步。仅飞行运动提速，0.33秒波次、10颗陨石、加速曲线和30 FPS贴图播放保留。3860项特效专项及既有回归、585节点原生时间线通过，待游戏复测；v0.13.29其他表现获用户认可、旧包已清理。本轮不扩大为全部原作C++控制器还原验收，最近完整验收标签仍v0.13.25。",
+  "status": "v0.13.31皇家号令Buff复用同名六代法术图标，覆盖血条下小图、闪光、悬停大图；为了王国！共用此Power，图标同步。复用现有PNG与唯一图标钩子，不新增素材、不改牌效；163项图标专项及既有回归通过，待游戏显示反馈。非英雄Power图标已补35种用途、余6种。保留v0.13.30无纸花/火雨0.3秒飞行，未据此认定全部原作控制器还原；最近完整验收标签仍v0.13.25。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -3499,7 +3499,44 @@
       },
       "spell_audio_status": "v0.13.17：每次打出首次结算播放一次原作攻击/施法音效；基础/升级/自动打出共用，重复结算和冷却返回不重播。原音量、非循环、无转码；354专项及全部既有回归通过，实际听感待用户反馈。 v0.13.17旧临时包已清理，未验收；内容随v0.13.18保留待试听。",
       "combat_effect_source": "Assets/CombatEffects/sources.json: RoyalAreaLoop, RoyalRugIn, RoyalKingIn, RoyalRugLoop, RoyalKingLoop, RoyalRugOut, RoyalKingOut, RoyalEdict, RoyalBuffLoop",
-      "combat_effect_status": "v0.13.30皇家号令移除礼炮纸花；火雨飞行0.3秒，尾焰/命中同步，波次和贴图帧速保留；待游戏复测。"
+      "combat_effect_status": "v0.13.30皇家号令移除礼炮纸花；火雨飞行0.3秒，尾焰/命中同步，波次和贴图帧速保留；待游戏复测。",
+      "power_icon_source": {
+        "card_id": "GENERAL_RUNE_SHIELD",
+        "name": "皇家号令",
+        "original_name": "皇家号令",
+        "game": 6,
+        "kind": "spell",
+        "skill": "royal_edict",
+        "name_key": "POWER_ROYAL_EDICT_NAME",
+        "binding": "sequels/game_gui.lua",
+        "binding_path": "prototype[384]/power_id=royal_edict",
+        "bindingSha256": "9d9e1834eca9172b66546d4eb8747635510fa8a5286348629c1fa5080a8957e1",
+        "evidence": [],
+        "localization": "_assets/kr6-desktop/strings/zh-Hans.lua",
+        "localizationSha256": "fcc7fc1eff67e78d44aeea18f9f35547c40e4c78497ae8f3ffdddde02c375ba0",
+        "metadata": "_assets/kr6-desktop/images/ipadhd_bc3/gui_common.lua",
+        "metadataSha256": "a4aec36d0ff0fef82287ef70e6c20495ad87d390a6ea4e7fe8291584bdc015d0",
+        "atlas": "_assets/kr6-desktop/images/ipadhd_bc3/gui_common-1.dds",
+        "atlasSha256": "4a3409e52ebc82ce597b617a31e977bd2f12bf48713ad762ea0d0d49b6c195c9",
+        "frame": "in_game_icon_power_royal_edict",
+        "region": [
+          994,
+          3441,
+          149,
+          148
+        ],
+        "rotated": false,
+        "size": [
+          149,
+          148
+        ],
+        "file": "GENERAL_RUNE_SHIELD.png",
+        "sha256": "73d26c8a1e86e988c0a8d43bacf8ed427e6f76ee45f92f7fb9de4c1fefc4f61d",
+        "identity_check": "Original HUD constructs in_game_icon_power_ + power_id; localized POWER_<ID> name uses the same ID.",
+        "note": "",
+        "source_variant": "Steam original"
+      },
+      "power_icon_status": "v0.13.31皇家号令Power复用该法术原作图标，覆盖小图/闪光/悬停大图；163项本地检查通过，待游戏显示反馈。"
     },
     {
       "id": "GENERAL_FROZEN_FRONT",
@@ -9094,7 +9131,7 @@
     "validation": "251项资源读取至解码入口/真实出牌检查、完整既有回归与逐字节复现通过；无头测试不代表实际解码/听感或联机验收。临时部署待游戏反馈。 v0.13.19用户已确认本批音画没有问题，临时包已核验清理；不扩大为全部联机/读档专项。"
   },
   "card_power_icon_rules": {
-    "version": "0.13.19",
+    "version": "0.13.31",
     "technology_power_cards": [
       "GENERAL_SUPPLY_LINE",
       "GENERAL_ENGINEER_DRILLS",
@@ -9113,9 +9150,12 @@
       "GENERAL_GENERAL_EPIC"
     ],
     "new_png_files": 0,
-    "remaining_nonhero_icon_uses": 7,
-    "rules": "13种新增Power图标复用现有科技或英雄技能PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power由20减至7种用途缺图。",
-    "validation": "155项类型白名单、真实基础/升级出牌、小图/闪光/大图/HoverTip及队友图标检查通过；游戏显示待反馈。 v0.13.19用户已确认本批音画没有问题，临时包已核验清理；不扩大为全部联机/读档专项。"
+    "remaining_nonhero_icon_uses": 6,
+    "rules": "14种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power余6种用途缺图。",
+    "validation": "163项图标专项及既有回归通过：真实基础/升级皇家号令出牌生成GeneralTurnTowerDamagePower，与该牌CustomPortrait为同一纹理；Icon/BigIcon、血条小图/闪光及HoverTip均路由同源图标，保持唯一Reload调用点。新增皇家测试夹具提供两张实际可抽牌，避免空牌库调用未载入的combat_messages思考气泡；不改游戏代码处理抽牌。v0.13.19原13种图标已有游戏反馈，本轮皇家图标待游戏复测；不扩大为联机/读档全部通过。",
+    "spell_power_cards": [
+      "GENERAL_RUNE_SHIELD"
+    ]
   },
   "supplemental_portrait_rules": {
     "version": "0.13.22",
@@ -9195,7 +9235,7 @@
     "implementation": "GeneralCombatEffects继续区分脚底Feet与身体中心Center，实际SpawnCue调用可测试的EffectPoint/ProjectileStart。皇家号令国王、地毯及增益共用脚底，按用户要求不再创建RoyalConfettiRun纸花节点；灵魂冲击SoulFall以底部轴心锚到敌区地面，取消原身体中心与-100偏移。SoulSpirit及尾迹Origin=impact，从同一落点出发，TargetIndex确定性映射到已存敌人Center，不重新抽随机目标；两颗同时出现，飞行运动阶段用原配置0.5秒，不再从身体两侧聚拢。源C++的精确小光球创建触发点及追踪力场尚未独立还原，当前在落束完成时创建，弧线仍为尖塔展示适配，不能冒称逐帧相同。火雨按SourceScale=2.2及整体1.5倍同时缩放源距离/速度，215源像素路径使用原300初速、每30Hz源帧加30、450上限，保留15源步归一化加速曲线，按用户最新要求由0.5秒压缩为0.3秒，飞行运动倍率5/3，贴图SpeedScale仍为1；原0.8秒任意归一化会使大部分路程近似匀速，已取消。首五源帧位移11/12/13/14/15，之后保持原速度上限；原60Hz的每颗29个尾焰位置样本沿同一路径同步压缩，显示发射密度为100Hz；阴影0.3秒命中时撤掉，爆炸/弹坑/焦土同步提前0.2秒。九张法术OriginalSpeed=true，30 FPS完整释放/命中/收尾，持续场只取一个完整循环；皇家国王/地毯循环共用16帧，传送121帧，凛冬龙卷10帧。恢复灵魂冲击0.8秒波次，完美风暴按原ray .633秒、命中.066秒及一次云团shoot循环显示，云团/射线起点共同对齐脚底高度。闪电/闪电箭及传送各层补齐地面锚点。非原速的12路由仍以实际多段兜底2.5秒，魔眼独立Spawn和所有牌效/语音/随机流/存档不变。 火雨0.33秒波次和总10颗不变，最后命中1.62秒、完整命中动画/牌效等待2.22秒、含残留2.62秒；不整体倍速整个法术。其余牌效、法术片段和节点行为保持v0.13.29。",
     "source": "extract_combat_effects.py与combat_effect_sequences.py仅只读原件，86 PNG/1874帧/17833100字节与v0.13.29一致；只改元数据轴心、展示路由及nativeTiming证据。火雨引用一代all/templates.lua与all/scripts.lua可核对段；215源像素起点高度为尖塔视口适配，非原作固定高度。四代power_settings.plist确认灵魂冲击rain_controller.delay=0.8、call_damned.proyectile.impulse.duration=0.5；units_settings.plist确认完美风暴ray.duration=.633、hit_time=.066，提取脚本直接读取断言这些值。六代templates_game.lua、balance及scripts_game字节码反汇编核对国王/地毯in→loop→out、纸屑原第40帧（本轮按用户要求禁用排程）、凛冬龙卷第1帧/地面第15帧、冰刺.05延迟/.1间隔；传送原持续场40秒、凛冬8秒按用户最新回答只展示一个完整循环，动画帧速不变。nativeTiming逐路区分配置已核对与控制器未验证：四代原生C++精确创建/力场路径未恢复，烈焰火柱控制器顺序尚未逐项核实，三代闪电箭只确认原始动画序列及30 FPS。不得仅凭解码、30 FPS或单个探针声称所有法术完全还原。来源及--check可复现，不执行Lua、不导入塔本体、不改PCK/原作文件。 v0.13.30新增原作展示例外：皇家纸花不显示，火雨仅空间飞行时间0.3秒、尾迹同步；nativeTiming记录userFallDuration=.3/userMovementRate=5/3及confettiExcludedByUser=true。纸花原图集仍保留开发归档资源，不再列为皇家号令实际路由效果。",
     "validation": "v0.13.30 Release/SmokeTests零警告零错误；3860项特效专项及全部既有回归通过。新增回归修复前因RoyalConfettiRun仍存在而失败，修复后皇家无纸花、火球TravelTime=.3且整张法术PlaybackRate=1通过；火雨末次落地/爆炸随飞行同步，10颗及源0.33波次保留。提取--check与完整阶段检查通过，皇家完整性白名单明确排除用户删除的纸花。独立原生时间线播放21路由585节点，全部10颗火雨发射/命中、7.2秒前节点全部清理，8时点截图生成。86 PNG/1874帧/17833100字节与上一版一致；该探针不等同完整C#游戏观感或原作控制器逐帧验收，飞行速度及无纸花待用户复测。此前C++控制器/力场和火柱顺序核查缺口继续保留，不扩大认定。",
-    "deployment": "v0.13.29其他表现获用户“没有问题”反馈，本轮继续移除皇家纸花并加快火雨；已确认无游戏进程，spell-grounding-baseline.py after核验两文件归属后Remove/cleanup完成，6本体/8其他Mod与game-spell-grounding-before.json哈希及完整集合一致。v0.13.30已临时部署，receipt=installed-awaiting-user-test，仅指定mods/KingdomGeneral内DLL/清单；rain-confetti-baseline.py after核对独立game-rain-confetti-before.json，6本体/8其他Mod哈希及完整集合不变，两文件归属/哈希通过。测试并退出后rain-confetti-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup；本轮未验收不创建版本标签，不补造v0.13.29完整验收标签。",
+    "deployment": "v0.13.30临时包已确认无游戏进程并按rain-confetti-baseline.py after→Remove→cleanup清理，原game-rain-confetti-before.json的6本体/8其他Mod哈希及完整集合不变；无新增v0.13.30游戏验收结论。v0.13.31已临时部署，receipt=installed-awaiting-user-test，仅指定mods/KingdomGeneral内DLL/清单；royal-power-icon-baseline.py after核对独立game-royal-power-icon-before.json，6本体/8其他Mod哈希与完整集合不变，两文件归属/哈希通过。测试并退出后royal-power-icon-baseline.py after→Deploy-General.ps1 -Mode Remove→cleanup；显示未反馈，不创建验收标签。",
     "game_feedback": "用户认可v0.13.29其他表现，但要求皇家礼炮纸花全部去掉、火雨陨石下落再加快；本轮0.3秒飞行、纸花禁用待复测。",
     "asset_manifest": "src/KingdomGeneral/Assets/CombatEffects/sources.json",
     "visual_scale": {
