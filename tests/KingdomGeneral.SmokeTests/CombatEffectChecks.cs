@@ -56,6 +56,8 @@ internal static class CombatEffectChecks
         Check(GeneralCombatEffects.EffectPoint(spirit,center,feet,2,120,[enemy])==enemy,"Spectres fly to an existing enemy, without extra target RNG.");
         Check(GeneralCombatEffects.ProjectileStart(spirit,enemy,center,null,2,feet,120).Y==feet.Y,"Spectres emerge from the impact floor.");
         Check(spirit.At<.6f && spirit.TravelTime==.5f,"Both spectres emerge at beam landing and use original 0.5s impulse.");
+        Check(!GeneralCombatEffects.Routes["GENERAL_RUNE_SHIELD"].Sequence.Any(c=>c.Effect=="RoyalConfettiRun"),"No royal cannon confetti after user request.");
+        Check(falling.TravelTime==.3f && rain.PlaybackRate==1,"Only meteor travel is faster; spell clips and wave clock remain original rate.");
         foreach(var (id,route) in GeneralCombatEffects.Routes)
         {
             var plan=GeneralCombatEffects.Plan(route,2);

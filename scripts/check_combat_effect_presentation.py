@@ -47,6 +47,8 @@ def main():
     assert [round(c['at'],3) for c in soul['sequence'] if c['effect']=='SoulFall']==[0,.8,1.6],'Native soul rain delay must not be compressed'
     assert all(c.get('origin')=='impact' and c.get('targetIndex',-1)>=0 for c in balls),'Spectres must split from the impact and seek an enemy'
     assert all(c.get('ground') for c in routes['GENERAL_HOLY_AEGIS']['sequence']),'Portal layers must share the floor pivot'
+    assert not any(c['effect']=='RoyalConfettiRun' for c in royal['sequence']),'User requested no royal cannon confetti'
+    assert all(c['travelTime']<=.3 for c in rain['sequence'] if c['effect']=='Fireball'),'Meteor descent is still slower than the requested .3-second pass'
     print(json.dumps(dict(routes=len(routes),soulImpactPixels=round(size),soulLastLanding=round(max(landings),3),soulCardWait=soul['impactDelay']/rate)))
 
 if __name__=='__main__':main()

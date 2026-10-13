@@ -81,6 +81,7 @@ def sequences():
  put('BRAVE_CHARGE',[cue('BladeHit')])
  put('ARTILLERY_COVER',[ground('LavaPulse',duration=.32,grow=2.4,fade=.32),ground('LavaSmoke',.05),ground('LavaGround',.1,3.6,fade=.6)],.35)
  fire=[]
+ fall=.3 # User-requested faster descent; waves and original clip FPS stay unchanged.
  # KR1 all/templates.lua and all/scripts.lua: same source-pixel scale for
  # every layer, paired 0.33s waves, accelerating vertical fall, 60Hz particles.
  # Cosmetic scatter is deterministic; no gameplay random stream is consumed.
@@ -90,13 +91,13 @@ def sequences():
    lane=([-.22,.13,-.05,.23,0][i] if not broad else [-.95,.7,-.6,.9,.35][i])
    y=([-18,12,-5,19,-14][i] if not broad else [28,-24,18,-18,34][i])
    kw=dict(lane=lane,y=y,sourceScale=2.2)
-   fire += [ground('FireballShadow',at,.5,z=-3,fade=0,loop=True,**kw),flight('Fireball',at,.5,'verticalSky',ground=True,motion='kr1Fireball',startY=-215,fade=0,**kw)]
+   fire += [ground('FireballShadow',at,fall,z=-3,fade=0,loop=True,**kw),flight('Fireball',at,fall,'verticalSky',ground=True,motion='kr1Fireball',startY=-215,fade=0,**kw)]
    for j in range(1,30):
-    fire.append(cue('FireballTrail',at+j/60,.3,origin='verticalSky',pathFraction=j/30,motion='kr1Fireball',startY=-215,ground=True,
+    fire.append(cue('FireballTrail',at+j/30*fall,.3,origin='verticalSky',pathFraction=j/30,motion='kr1Fireball',startY=-215,ground=True,
       size=.4+((j*17+i*7)%51)/100,grow=2.5,opacity=1,fade=.3,**kw))
-   fire += [ground('FireballHit',at+.5,z=0,fade=0,**kw),ground('FireballCrater',at+.5,1,fade=.4,**kw),
-     ground('ScorchedBase',at+.5,1,z=-4,fadeIn=10/30,fade=.4,**kw),ground('ScorchedFire',at+.5,1,z=-3,pulse=True,fadeIn=10/30,fade=.4,**kw)]
- put('RAIN_OF_FIRE',fire,2.42)
+   fire += [ground('FireballHit',at+fall,z=0,fade=0,**kw),ground('FireballCrater',at+fall,1,fade=.4,**kw),
+     ground('ScorchedBase',at+fall,1,z=-4,fadeIn=10/30,fade=.4,**kw),ground('ScorchedFire',at+fall,1,z=-3,pulse=True,fadeIn=10/30,fade=.4,**kw)]
+ put('RAIN_OF_FIRE',fire,1.32+fall+.6)
  put('LIGHTNING_BOLT',[ground('FlashLightning',duration=10/30,z=0)],.18)
  # Native one-loop presentation: no source frames are sped up or skipped.
  winter=[ground('WinterGroundIn',.5),ground('WinterTornadoIn',1/30),ground('WinterGroundLoop',.5+16/30,10/30,loop=True),
@@ -117,7 +118,6 @@ def sequences():
  royal=[ground('RoyalAreaLoop',duration=1,loop=True),ground('RoyalRugIn'),ground('RoyalKingIn',z=0),
    ground('RoyalRugLoop',34/30,16/30,loop=True),ground('RoyalKingLoop',34/30,16/30,loop=True,z=0),
    ground('RoyalRugOut',50/30),ground('RoyalKingOut',50/30,z=0),ground('RoyalEdict',z=0),ground('RoyalBuffLoop',35/30,19/30,loop=True,z=0)]
- for i in range(10):royal.append(ground('RoyalConfettiRun',40/30,x=((i*67)%180)-90,y=-80,z=1))
  put('RUNE_SHIELD',royal,1.2)
  teleport=[ground('TeleportSigilIn'),ground('TeleportSigilLoop',.7,121/30,loop=True),ground('TeleportSigilOut',.7+121/30),ground('TeleportParticlesIn',z=0),ground('TeleportParticlesLoop',.7,121/30,loop=True,z=0),ground('TeleportParticlesOut',.7+121/30,z=0),ground('Teleport',.8,z=0),ground('Teleport',.7+121/30,z=0)]
  put('HOLY_AEGIS',teleport,1.0)
