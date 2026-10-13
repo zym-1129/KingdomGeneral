@@ -1,0 +1,12 @@
+{
+  "status": "用户明确认可v03用作角色选择海报；锁定成品，不再自行重绘。源码已接入，游戏显示待测试。",
+  "file": "GeneralSelectionPoster.png",
+  "approved_source": "docs/art/general/general-selection-poster-v03.png",
+  "sha256": "d87a060bc2fbec74827d1749612f47a9d086bf50231495bb8f2b006036ff48ba",
+  "width": 1672,
+  "height": 941,
+  "generation_provenance": "docs/art/general/poster-sources.json",
+  "full_prompts": "docs/art/general/poster-iterations.json",
+  "runtime": "内嵌PNG，原生选角背景容器内等比居中覆盖；仅将军背景，普通/随机/联机读档共用。",
+  "other_character_visuals": "16项仍用占位资源，游戏内单位与动画尚未制作。"
+}

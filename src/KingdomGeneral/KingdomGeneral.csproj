@@ -28,6 +28,8 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="KingdomGeneral.json" />
+    <EmbeddedResource Include="Assets\CharacterArt\GeneralSelectionPoster.png" />
+    <EmbeddedResource Include="Assets\CharacterArt\sources.json" />
     <EmbeddedResource Include="Assets\CombatEffects\*.png" />
     <EmbeddedResource Include="Assets\CombatEffects\sources.json" />
     <EmbeddedResource Include="Assets\EventMonsterAnimations\*.png" />

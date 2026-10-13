@@ -13,7 +13,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace KingdomGeneral.Characters;
 
-/// <summary>Playable General with dedicated cards/relics and temporary Ironclad visual assets.</summary>
+/// <summary>Playable General with dedicated pools and selection art; other character visuals remain temporary.</summary>
 public sealed class General : PlaceholderCharacterModel
 {
     // Keep the model identity separate from the character whose assets we reuse.
@@ -60,6 +60,8 @@ public sealed class General : PlaceholderCharacterModel
     public override string CustomArmRockTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_rock.png";
     public override string CustomArmPaperTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_paper.png";
     public override string CustomArmScissorsTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_scissors.png";
+    // Keep a valid native preload/failure fallback. GeneralSelectionPoster replaces the instantiated
+    // background after native selection (including random selection and multiplayer loading).
     public override string CustomCharacterSelectBg => "res://scenes/screens/char_select/char_select_bg_ironclad.tscn";
     public override string CustomCharacterSelectTransitionPath => "res://materials/transitions/ironclad_transition_mat.tres";
     public override string CustomCharacterSelectIconPath => "res://images/packed/character_select/char_select_ironclad.png";

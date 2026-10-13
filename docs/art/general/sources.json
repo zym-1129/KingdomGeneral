@@ -1,0 +1,46 @@
+{
+  "status": "用户认可露面资深统帅v01人物形象，指出其为剧情画风；此图保留作人物/海报参考，游戏内单位素材另做，未接入。",
+  "tool": "built-in image_gen",
+  "use_case": "stylized-concept",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-1a812489-b780-408e-ae26-cc2a391378d4.png",
+  "output": "general-concept-v01.png",
+  "transparent_background": false,
+  "prompt": "Use case: stylized-concept.\nAsset type: first character concept illustration for a Kingdom Rush General mod, a SINGLE full-body character on a plain warm ivory background.\nInput images are STYLE-ONLY references from actual Kingdom Rush 4, 5 and 6 comics. Transfer their drawing vocabulary to a NEW original commander: bold dark ink outlines, angular chunky simplified silhouettes, expressive slightly oversized head, substantial hands and boots, broad readable armor forms, saturated but controlled colors, mostly flat fills with two or three hard-edged shadow tones. Do not redraw any comic panels, existing heroes or kings, speech bubbles, text boxes or layout. Image1 contains rotated atlas panels; do not rotate the output.\nSubject: the player General imagined as a seasoned human male battlefield commander in his mid-forties. Uncovered face, short swept-back dark brown hair greying at the temples, strong eyebrows, broad slightly weathered face, compact neatly trimmed dark moustache and short beard. Intelligent calm eyes, composed confident expression with a subtle reassuring half-smile. He feels competent, approachable and used to commanding varied armies.\nClothing: practical silver-grey segmented plate armor over a dark navy padded tunic, modest gold edging and small uncluttered clasps, broad shoulder plates without huge spikes, sturdy leather belt, leather gloves, substantial armored boots. A deep-blue commander's cape fastened over his shoulders drapes behind him. Show the armor construction clearly; use simple large shapes, sparse meaningful details and flat cel shading. No crown, no magical glowing eyes, no enormous sacred shield, no long golden hero hair, no elaborate heraldry.\nPose: full body, feet planted, three-quarter view facing slightly right; his left gloved hand holds ONE rolled parchment battle map by his hip, his right arm gestures forward at chest height with an open confident commanding hand. A modest sword remains sheathed on his belt, hilt naturally visible at the side. Clear separation of hands and props, anatomically coherent fingers, uncluttered silhouette. Entire head, cape and boots visible, generous margin around character.\nStyle priority: match the lively, hand-inked cartoon fantasy aesthetic of the Kingdom Rush Vengeance/Alliance/Genesis references. Approximately five-head-tall sturdy stylized proportions; expressive human face, not realistic heroic anatomy, not tiny in-game sprite proportions. No photorealism, no 3D, no painterly rendering or texture, no anime, no Slay the Spire card style. One polished flat-color concept, portrait-oriented canvas, minimal plain ivory backdrop with only a small soft ground shadow. No other characters, scenery, labels, card frame, UI, lettering or watermark. This is a first design draft, not a multi-view sheet.",
+  "references": [
+    {
+      "file": "References/kr4-comic5-atlas.png",
+      "role": "style-only",
+      "source": "C:/Users/Lenovo/Desktop/王国保卫战反编译文件/王国保卫战4/原始解包/KR4/Sprites/HD/Gameplay/Comics/kr4_comic5.png",
+      "method": "原图集逐字节复制，含旋转的打包画面。参考画风，不复制人物身份。",
+      "sha256": "88f810bc6f9cb605c07cd9d1bf1361b95ce822766a18a2e118ac5039d11ac6c6"
+    },
+    {
+      "file": "References/kr5-comic01-static.png",
+      "role": "style-only",
+      "source_csv": "kr5/data/comics/01.csv",
+      "original_archive": "D:/steam/steamapps/common/Kingdom Rush Alliance/Kingdom Rush Alliance.exe",
+      "method": "上轮从原作图集、CSV构建的静态研究合成图；文本分开阅读，非完整原生布局/播放复原。",
+      "sha256": "961ccf2102b77b7807091f97d4cf3b3c792137dfffa4d85bdc4be96c7ef1cf0f"
+    },
+    {
+      "file": "References/kr6-comic02-static.png",
+      "role": "style-only",
+      "source_csv": "kr6/data/comics/02.csv",
+      "original_archive": "D:/steam/steamapps/common/Kingdom Rush Genesis/Kingdom Rush Genesis.exe",
+      "method": "上轮从原作图集、CSV构建的静态研究合成图；文本分开阅读，非完整原生布局/播放复原。",
+      "sha256": "9e8acf3e2f429e12b41cd3dd9bd7ca8353a7d3237f7c13c2fa021eab1f315e4a"
+    }
+  ],
+  "review": {
+    "visual_inspection": "生成结果已查看：单人全身、露脸、银灰甲蓝披风、卷轴与指挥手势、佩剑入鞘、无文字UI；人物风格接近粗线色块漫画，最终相似度及细节由用户审阅。",
+    "originalArtwork": true,
+    "deterministicRebuild": false,
+    "gameIntegrated": false,
+    "gameVersionChanged": false
+  },
+  "width": 1024,
+  "height": 1536,
+  "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588",
+  "mode": "RGB",
+  "userFeedback": "这个是剧情画风，不是游戏里面的像素画风，但是形象不错"
+}

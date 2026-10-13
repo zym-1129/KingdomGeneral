@@ -1,5 +1,5 @@
 {
-  "status": "剧情取材已完成；性格与造型为讨论稿，未获用户定稿，未生成或接入将军人物美术。",
+  "status": "剧情取材完成；人物v01形象获认可，选角海报v03已定稿并接入v0.13.35源码，实际游戏显示待测；游戏内单位另做。",
   "scope": {
     "introductionEntries": 175,
     "comicLocaleEntries": 462,
@@ -1229,7 +1229,10 @@
       "较年轻、轻装而机敏的战术统帅。",
       "遮面或佩盔的神秘玩家化身，降低年龄与性别暗示。"
     ],
-    "style": "参照王国保卫战4/5/6原作人物与漫画：清晰粗轮廓、简化大形、鲜明色块和有限明暗。先讨论再生成，不继承打击/防御卡的尖塔画风要求。"
+    "style": "参照王国保卫战4/5/6原作人物与漫画：清晰粗轮廓、简化大形、鲜明色块和有限明暗。先讨论再生成，不继承打击/防御卡的尖塔画风要求。",
+    "status": "剧情取材完成；人物v01形象获认可，选角海报v03已定稿并接入v0.13.35源码，实际游戏显示待测；游戏内单位另做。",
+    "draft": "../art/general/general-concept-v01.png",
+    "selectionPoster": "../art/general/general-selection-poster-v03.png"
   },
   "officialContext": [
     "https://www.ironhidegames.com/Games/kingdom-rush-alliance",

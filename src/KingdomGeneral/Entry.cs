@@ -15,6 +15,7 @@ public static class Entry
         GeneralCombatPatches.Register();
         GeneralDialoguePatches.Register();
         GeneralPotionCatalogPatches.Register();
+        GeneralSelectionPoster.Register();
         using var manifest = typeof(Entry).Assembly.GetManifestResourceStream("KingdomGeneral.KingdomGeneral.json")!;
         using var metadata = JsonDocument.Parse(manifest);
         GD.Print($"[KingdomGeneral] {metadata.RootElement.GetProperty("version").GetString()} loaded: original tower construction icons enabled; BaseLib required.");

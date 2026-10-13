@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（特效尺寸与节奏修复）",
+  "name": "王国保卫战：将军（选角海报）",
   "author": "KingdomGeneral Mod Project",
-  "description": "补齐火雨连发和技能法术的飞行、命中、持续及收尾图层；纯被动、兵营非攻击技能与呼叫援军不添加特效。",
-  "version": "0.13.34",
+  "description": "将军选角背景使用已确认的联盟迎战全视之魔眼海报；保持原生选角与开局流程。",
+  "version": "0.13.35",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

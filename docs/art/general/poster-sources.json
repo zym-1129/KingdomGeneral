@@ -1,0 +1,60 @@
+{
+  "status": "v03已获用户明确认可，锁定为角色选择海报；已接入源码，实际游戏显示待测试。",
+  "tool": "built-in image_gen",
+  "output": "general-selection-poster-v01.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-a8d000b0-6257-43b0-9e48-e03ff3afffd2.png",
+  "transparent_background": false,
+  "prompt": "Use case: stylized-concept / illustration-story. Asset: a dramatic CHARACTER SELECTION POSTER for the General, landscape 16:9, one continuous illustrated battlefield scene, no text or UI.\nREFERENCE ROLES: Image1 is the USER-APPROVED GENERAL IDENTITY: preserve his uncovered middle-aged face, short dark swept hair with white temples, thick brows, compact dark moustache/beard, silver-grey plate with gold trim and royal-blue cape. Image2 is the ACTUAL KINGDOM RUSH ALLIANCE LOADING POSTER and controls STYLE, atmosphere and layered battlefield staging. Image3 is the exact OVERSEER monster anatomy. Image4 is an actual Alliance comic: use KING DENAS and VEZ'NAN designs in the lower panels and corrupted environment, but no panels, text or speech bubbles. Image5 is an approved existing mod card: use ONLY the designs of its silver-white blue-plumed PALADIN and black horned DARK SLAYER with red eyes and curved blade; do NOT copy the card's drawing style, red background, close crop or duel. In THIS poster paladins and Dark Slayers are ALLIES and fight the Overseer together. The whole image's STYLE must follow Image2, not the card. SIR GERALD has his classic silver-white enclosed knight helmet, blue crest/cape, golden cross emblem, broadsword and shield; keep him visibly separate from the uncovered General.\nMain composition: the General is the largest, clearest heroic figure at FRONT CENTER-LEFT, firmly placed a full step IN FRONT of three recognizable heroes. His torso and face are very readable, three-quarter face toward the battle at right, right hand commanding the united attack, left hand holding the rolled map near his waist; blue cape sweeps behind him. His face and armor match Image1. Do not replace him with a king or named hero.\nImmediately BEHIND him stand EXACTLY these three named commanders, each with a separate visible silhouette and readable head, none obscured by the General's face or body: SIR GERALD to the rear-left, silver-white enclosed helmet with blue crest and gold cross emblem, blue cloak, broadsword and shield; KING DENAS to the rear-middle, stout sturdy orange-bearded human king, gold crown, blue cape, steel/greenish scale armor and gold shoulder pieces, weapon in hand; VEZ'NAN to the rear-right, tall lean purple-robed dark wizard with high collar and golden pointed crown, black shadow face with two glowing GREEN eyes, raising a staff or a hand channeling purple magic. He is an allied commander here. Keep these three BEHIND the General rather than lined up in front. There is only ONE General, ONE Gerald, ONE Denas and ONE Vez'nan.\nBehind and around these four, a UNITED army advances toward the right: ranks of silver-white paladins with blue capes and silver shields, black horned Dark Slayers with red eye slits and chopping swords, and green-skinned tusked orc warriors with rough axes and leather/iron gear. Make all THREE troop types visibly recognizable, several of each. They do NOT fight one another. Form a clear diagonal procession from rear-left depth toward the General and forward-right battlefield, with overlapping ranks kept secondary to the four leaders.\nIn the UPPER RIGHT / FAR RIGHT background looms the enormous ALL-SEEING OVERSEER from Image3, a teal-green fleshy tentacled eldritch eye monster on a jagged floating dark rock mass, with one HUGE luminous yellow-orange central eye and vertical RED pupil, smaller yellow eyes embedded around the body and curling tentacles. Emphasize its terrifying immense size compared with the army; do not give it a human face, mechanical armor, dragon body or turn its giant eye into a mouth. Purple corruption radiates into the sky, tentacles reach toward the united army. Ground forces and magic visibly confront THIS creature. Use a few clear battle effects and flying dust, but keep the commanders' faces and silhouettes unobscured.\nEnvironment: ruined battlefield on the edge of the Overseer's corrupted realm, cracked stone ground, distant jagged ruins and floating rock silhouettes, purple/magenta storm sky. Warm golden light on the army and General contrasts with cool teal and purple monster light. Heroic resolve and a grand united last stand.\nART DIRECTION: stay close to the actual Kingdom Rush 5 LOADING POSTER in Image2, with the established General character from Image1: clean confident dark outlines, lively cartoon fantasy anatomy, large simplified armor shapes, controlled cel shading with gently blended atmospheric light in the environment, vivid complementary colors, readable cinematic hierarchy and substantial scene depth. Rich finished illustrated game key art, not realistic painting, not 3D, not anime, not pixel art, not Slay the Spire card art. No collage/comic panels, speech bubbles, labels, logo, typography, UI, watermark or border. Landscape widescreen composition with the whole four-leader grouping and monster visible; no cropped heads or confusing merged weapons/arms. Prioritize correct four identities, General's foreground leadership, distinct allied troops, and authentic Overseer anatomy.",
+  "references": [
+    {
+      "path": "docs/art/general/general-concept-v01.png",
+      "role": "identity-preserve:用户认可的将军脸/发型/服装/配色",
+      "source": "本项目image_gen原创人物v01，非原作将军形象",
+      "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588"
+    },
+    {
+      "path": "docs/art/general/References/kr5-loading00.png",
+      "role": "composition/style/lighting:用户指定五代过场加载海报",
+      "source_archive": "D:/steam/steamapps/common/Kingdom Rush Alliance/Kingdom Rush Alliance.exe",
+      "source_entry": "_assets/kr5-desktop/images/ipad/loading_images_desktop-1.png",
+      "atlas_entry": "_assets/kr5-desktop/images/ipad/loading_images_desktop.lua",
+      "method": "原安装ZIP的PNG逐字节复制；加载界面screen_loading通过loading_bg.set_image加载loading_images_desktop图集中的画面，未修改原文件。",
+      "sha256": "64508c52c220011424666b07e7a8f376a1494cecc5634bfc34d548b5b5674767",
+      "atlas_sha256": "a78c1ba77cf8242abf74037e4e8bfed8325ad03b9ac361ae6b770a31b636d6bc"
+    },
+    {
+      "path": "docs/art/general/References/kr5-overseer-preview.png",
+      "role": "creature identity:全视之魔眼本体/触手/眼睛",
+      "source": "既有事件敌人动画移植流程的原作主体/背部触手离线预览合成，不是原创怪物设计。",
+      "sha256": "f0458b2af0f01520c97db1e5588cbefde8c511e94fce2daabf1f355c00cc4018"
+    },
+    {
+      "path": "docs/art/general/References/kr5-comic05-static.png",
+      "role": "character/environment:迪纳斯/维兹南及腐化战场",
+      "source_csv": "kr5/data/comics/05.csv",
+      "method": "原作图集与CSV的静态研究合成；非精确运行时布局/漫画播放。",
+      "sha256": "919a51ff616735af5bbd985b5306ef709bd3846d9a32833f0ed93dfa878ab9a5"
+    },
+    {
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_STRIKE.png",
+      "role": "soldier identity only:已确认圣骑士/黑暗屠杀者外形，不复制尖塔卡图画风或双方对战关系",
+      "method": "用户此前已定稿的原创打击卡图；本海报两类兵种为盟军。",
+      "sha256": "503cec55d38175c15c081e1407ac0e746954502288e840dd0f25d80ee8189cf1"
+    }
+  ],
+  "review": {
+    "visual_inspection": "已目视查看v03全画面，五指、双绿眼、长剑与凝重神情清晰；原构图/四位统帅/三类军队/魔眼整体保留。生成式编辑不能宣称其他像素逐字节不变。",
+    "userApprovedPoster": true,
+    "gameIntegrated": true,
+    "aspectAdaptationPending": true
+  },
+  "notes": [
+    "原人物v01文件保留，不因海报生成而覆盖。用户认可人物形象，不等于游戏内动作/像素素材已完成。",
+    "初次提交8个参考路径被工具数量校验拒绝（最多5）；没有生成图片。正式生成按此清单压缩为5项并调整完整提示词。",
+    "海报原创图仅保存成品与SHA256，不冒称可确定性重建；未修改游戏版本、本体、Mod代码或部署。"
+  ],
+  "active_output": "general-selection-poster-v03.png",
+  "iterations": "poster-iterations.json",
+  "gameIntegrated": true,
+  "gameRenderingTested": false
+}
