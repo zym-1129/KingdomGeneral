@@ -15,8 +15,8 @@ def main():
     size=max(hit['canvas'])*hit['displayScale']*scale
     landings=[c['at']/rate for c in soul['sequence'] if c['effect']=='SoulHit']
     assert size>=600, f'UNDERSIZED Soul Impact: peak diameter {size:.1f}px; expected at least 600px after user feedback'
-    assert max(landings)<=2.2, f'SLOW Soul Impact: last main impact {max(landings):.3f}s; expected <=2.2s at source 0.8s intervals'
-    assert soul['impactDelay']/rate<=2.2,'Soul spell still blocks the card queue for too long'
+    assert max(landings)==2.4,'Max-level fourth ray must retain its original .8-second interval'
+    assert soul['impactDelay']/rate<=4,'Latest possible original echo callback is at 3.966 seconds'
     for r in data['cards']:
         assert r.get('visualScale',1)>=1.5,'Undersized card route: '+r['cardId']
         assert 1<=r.get('playbackRate',1)<=4,'Invalid playback rate'
@@ -42,10 +42,8 @@ def main():
     royal=routes['GENERAL_RUNE_SHIELD']
     assert all(c.get('ground') for c in royal['sequence']),'Royal king and buff layers must all use the foot anchor'
     assert all(c.get('ground') and c.get('y',0)==0 for c in soul['sequence'] if c['effect']=='SoulFall'),'Soul beam must end on the ground, not the body center'
-    balls=[c for c in soul['sequence'] if c['effect']=='SoulSpirit']
-    assert all(c['travelTime']==.22 for c in balls),'Soul spirits must use user-requested .22-second flight'
-    assert [round(c['at'],3) for c in soul['sequence'] if c['effect']=='SoulFall']==[0,.8,1.6],'Native soul rain delay must not be compressed'
-    assert all(c.get('origin')=='impact' and c.get('targetIndex',-1)>=0 for c in balls),'Spectres must split from the impact and seek an enemy'
+    assert soul['controller']=='kr4SoulImpact','Spectres must use the original force controller'
+    assert [round(c['at'],3) for c in soul['sequence'] if c['effect']=='SoulFall']==[0,.8,1.6,2.4,.8,1.2],'Max-level native rain and storm times'
     assert all(c.get('ground') for c in routes['GENERAL_HOLY_AEGIS']['sequence']),'Portal layers must share the floor pivot'
     assert not any(c['effect']=='RoyalConfettiRun' for c in royal['sequence']),'User requested no royal cannon confetti'
     assert all(c['travelTime']<=.3 for c in rain['sequence'] if c['effect']=='Fireball'),'Meteor descent is still slower than the requested .3-second pass'

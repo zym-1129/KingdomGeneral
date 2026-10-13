@@ -17,7 +17,7 @@ internal static class CombatEffectChecks
         var cases = 0;
         void Check(bool condition, string why) { cases++; if (!condition) throw new InvalidOperationException(why); }
         Check(GeneralCombatEffects.Routes.Count == 21, "21 unique active skill/spell cards; overlapping cards resolve only once.");
-        Check(GeneralCombatEffects.Assets.Count == 86, "Original 86 independently decoded effect assets.");
+        Check(GeneralCombatEffects.Assets.Count == 87, "87 independently decoded effects including the native Soul ray.");
         Check(GeneralCombatEffects.Routes["GENERAL_CLEAR_STRAGGLERS"].Target == "enemies", "Shrapnel is an all-enemy attack.");
         Check(GeneralCombatEffects.Routes["GENERAL_DRAGON_BREATH"].Target == "selected" && GeneralCombatEffects.Routes["GENERAL_ICE_LANCE"].Target == "selected", "Storm and winter spells use only their selected enemy.");
         Check(GeneralCombatEffects.Routes["GENERAL_THUNDER_STRIKE"].Target == "resolved", "Random lightning waits for the native resolved target; no extra RNG.");
@@ -51,19 +51,31 @@ internal static class CombatEffectChecks
         var soulRoute=GeneralCombatEffects.Routes["GENERAL_SOUL_IMPACT"];
         foreach(var c in soulRoute.Sequence.Where(c=>c.Effect=="SoulFall"))
             Check(GeneralCombatEffects.EffectPoint(c,center,feet,2,120,[]).Y==feet.Y,"Soul beam endpoint is ground, not creature center.");
-        var spirit=soulRoute.Sequence.First(c=>c.Effect=="SoulSpirit");
-        var enemy=new Godot.Vector2(1750,650);
-        Check(GeneralCombatEffects.EffectPoint(spirit,center,feet,2,120,[enemy])==enemy,"Spectres fly to an existing enemy, without extra target RNG.");
-        Check(GeneralCombatEffects.ProjectileStart(spirit,enemy,center,null,2,feet,120).Y==feet.Y,"Spectres emerge from the impact floor.");
-        Check(spirit.At<.6f && spirit.TravelTime==.22f,"Both spectres emerge at beam landing and use requested .22s fast flight.");
+        Check(soulRoute.Controller=="kr4SoulImpact","Actual runtime uses the inspected native-controller port.");
+        var soulPlan=GeneralSoulImpactEffects.Plan(17);
+        Check(soulPlan.Where(s=>!s.Echo).Select(s=>s.At).OrderBy(x=>x).SequenceEqual(new[]{0f,.8f,.8f,1.2f,1.6f,2.4f}),"Four original main rays and two single-ray storms.");
+        foreach(var echo in soulPlan.Where(s=>s.Echo))
+            Check(Math.Abs(echo.At-soulPlan.Single(s=>!s.Echo && s.PositionKey==echo.PositionKey).At-1)<.0001f,"Echo repeats the same position one second later, without recursive echo.");
+        Check(soulPlan.SequenceEqual(GeneralSoulImpactEffects.Plan(17)),"Cosmetic schedule is reproducible without gameplay RNG.");
+        var echoCount=Enumerable.Range(0,256).Sum(seed=>GeneralSoulImpactEffects.Plan(seed).Count(s=>s.Echo));
+        Check(echoCount is >300 and <470,"Native independent 25% echo chance, not a guaranteed additional barrage.");
+        Check(GeneralCombatEffects.Assets["SoulSpiritTrail"].Frames.Length==1,"Native static bolt particle, not an unrelated animated particle.");
+        foreach(var sign in new[]{-1,1})
+        foreach(var jitter in new[]{-100f,0f,100f})
+        foreach(var target in new[]{new Godot.Vector2(20,-20),new Godot.Vector2(150,-60),new Godot.Vector2(-150,-60)})
+        {
+            var motion=new GeneralSoulImpactEffects.Motion(Godot.Vector2.Zero,target,sign,jitter);
+            Check(motion.Impulse.Y<=0,"Native always_up survives Cocos/Godot coordinate conversion.");
+            for(var tick=0;tick<360 && !motion.Arrived;tick++)
+            {
+                motion.Step();
+                Check(motion.Velocity.Length()<=5.0001f && float.IsFinite(motion.Position.X) && float.IsFinite(motion.Position.Y),"Force integration remains finite and respects original speed cap.");
+            }
+            Check(motion.Arrived && motion.Position==target,"Native steering reaches the existing target without a fixed .22s path.");
+        }
         Check(!GeneralCombatEffects.Routes["GENERAL_RUNE_SHIELD"].Sequence.Any(c=>c.Effect=="RoyalConfettiRun"),"No royal cannon confetti after user request.");
         Check(falling.TravelTime==.3f && rain.PlaybackRate==1,"Only meteor travel is faster; spell clips and wave clock remain original rate.");
-        var splitStart=new Godot.Vector2(1500,850);
-        var split=splitStart+new Godot.Vector2(spirit.StartX,spirit.StartY)*2;
-        Check(GeneralCombatEffects.ProjectilePosition(spirit,splitStart,enemy,2,2f/11).DistanceTo(split)<.001f,"Spectre completes its outward split and turn after .04 seconds.");
-        var half=GeneralCombatEffects.ProjectilePosition(spirit,splitStart,enemy,2,(2f/11+1)/2);
-        Check(half.DistanceTo(split.Lerp(enemy,.5f))<.001f,"After the turn, spectre goes straight to the enemy without a slow arc.");
-        Check(GeneralCombatEffects.ProjectilePosition(spirit,splitStart,enemy,2,1)==enemy,"Spectre lands on the real enemy at .22 seconds.");
+        Check(Math.Abs(GeneralSoulImpactEffects.BeamWidth(.2f)-.5f)<.001f && Math.Abs(GeneralSoulImpactEffects.BeamWidth(.4f)-1.6f)<.001f,"Native beam width keyframes retain .2-second source action speed.");
         foreach(var (id,route) in GeneralCombatEffects.Routes)
         {
             var plan=GeneralCombatEffects.Plan(route,2);
@@ -83,7 +95,7 @@ internal static class CombatEffectChecks
             }
         }
         var soul=GeneralCombatEffects.Routes["GENERAL_SOUL_IMPACT"];
-        Check(GeneralCombatEffects.Plan(soul,1).Where(e=>e.Cue.Effect=="SoulHit").Max(e=>e.At)<2.2f,"Soul keeps source 0.8-second rain intervals without dropped frames.");
+        Check(GeneralCombatEffects.Plan(soul,1).Where(e=>e.Cue.Effect=="SoulHit").Max(e=>e.At)==2.4f,"Max-level main rays keep .8-second intervals; storms do not extend the main interval.");
         foreach (var (id, a) in GeneralCombatEffects.Assets)
         {
             Check(a.Game is >=1 and <=6 && a.Fps==30 && a.Frames.Length>0 && a.DisplayScale>0 && a.Origin.Length==2, "Restored original animation timing: " + id);

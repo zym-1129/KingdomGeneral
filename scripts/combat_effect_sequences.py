@@ -45,7 +45,8 @@ PLISTS=[
  ('SoulCrater','@power_soul_impact_explosion_decal.png','',300),
  ('SoulSpirit','power_soul_impact_proyectile_animations.plist','power_soul_impact_bolt_travel',80),
  ('SoulSpiritHit','power_soul_impact_proyectile_animations.plist','power_soul_impact_bolt_hit',130),
- ('SoulSpiritTrail','power_soul_impact_proyectile_particle_animations.plist','power_soul_impact_bolt_particle_1',60),
+ ('SoulSpiritTrail','@power_soul_impact_bolt_particle.png','',44),
+ ('SoulRay','@power_soul_impact_ray.png','',48),
 ]
 EXOS=[]
 for key,path,clips,size in [
@@ -106,15 +107,15 @@ def sequences():
  for i in range(25):winter.append(cue('WinterFlake',i*.055,.65,x=((i*37)%250)-125,y=-170,driftX=-65,driftY=150,fade=.35,spin=1))
  for i in range(4):winter.append(cue('WinterGust',.3+i*.3,.8,x=-130,y=-45,driftX=260,opacity=.3,fade=.3))
  put('ICE_LANCE',winter,1.5)
+ # Descriptive no-echo schedule; the native controller runtime adds independent
+ # 25% echoes, actual distinct-target spectres and force-integrated trails.
+ # Ray + explosion begin together, not after the 16-frame particle clip.
  soul=[]
- for i in range(3):
-  at=i*.8;kw=dict(lane=[-.7,0,.7][i]);soul += [ground('SoulFall',at,z=0,**kw),ground('SoulHit',at+16/30,**kw),ground('SoulCrater',at+16/30+.6,.7,fade=.3,**kw)]
-  for j in range(2):
-   # Both spectres emerge from the impact, rather than converge from space.
-   emit=at+16/30;target=dict(targetIndex=(i+j),motion='soulHoming',startX=(j*2-1)*18,startY=-18,**kw)
-   soul += [flight('SoulSpirit',emit,.22,'impact',**target),cue('SoulSpiritHit',emit+.22,**target)]
-   soul += trail('SoulSpiritTrail',emit,.22,'impact',count=8,**target)
- put('SOUL_IMPACT',soul,2*.8+16/30)
+ for i,at in enumerate([0,.8,1.6,2.4,.8,1.2]):
+  kw=dict(lane=[-.7,0,.7,-.3,.3,-.5][i],sourceScale=1,fade=0)
+  soul += [ground('SoulRay',at,1.366,z=0,**kw),ground('SoulFall',at,1.366,z=0,loop=True,**kw),
+    ground('SoulHit',at,**kw),ground('SoulCrater',at+.6,2,fade=.3,lane=kw['lane'],sourceScale=1)]
+ put('SOUL_IMPACT',soul,3.4+.566)
  royal=[ground('RoyalAreaLoop',duration=1,loop=True),ground('RoyalRugIn'),ground('RoyalKingIn',z=0),
    ground('RoyalRugLoop',34/30,16/30,loop=True),ground('RoyalKingLoop',34/30,16/30,loop=True,z=0),
    ground('RoyalRugOut',50/30),ground('RoyalKingOut',50/30,z=0),ground('RoyalEdict',z=0),ground('RoyalBuffLoop',35/30,19/30,loop=True,z=0)]

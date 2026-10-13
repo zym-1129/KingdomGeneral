@@ -26,16 +26,9 @@ func travel_fraction(c: Dictionary, t: float) -> float:
 	return (10*k+k*(k+1)/2.0+15*max(0,n-5)+(t-n)*min(15,11+n))/215.0
 
 func projectile_position(c: Dictionary, start: Vector2, end: Vector2, scale: float, t: float) -> Vector2:
-	if c.get("motion","")=="soulHoming":
-		var split := start+Vector2(c.startX,c.startY)*scale
-		var turn := 2.0/11.0
-		return start.lerp(split,t/turn) if t<turn else split.lerp(end,(t-turn)/(1-turn))
 	return path_point(start,end,c.get("arc",0)*scale,travel_fraction(c,t))
 
 func projectile_direction(c: Dictionary, start: Vector2, end: Vector2, scale: float, t: float) -> Vector2:
-	if c.get("motion","")=="soulHoming":
-		var split := start+Vector2(c.startX,c.startY)*scale
-		return split-start if t<2.0/11.0 else end-split
 	return end-start+Vector2(0,-4*c.get("arc",0)*scale*(1-2*t))
 
 func spawn(c: Dictionary, delay: float, rate: float, scale: float) -> void:
@@ -143,6 +136,7 @@ func run() -> void:
 			ground_line.default_color=Color("b7ab81")
 			ground_line.width=1
 			container.add_child(ground_line)
+			continue # Dedicated source-controller probe: soul_impact_probe.gd.
 		for r in int(route.repeat):
 			for c in route.sequence: spawn(c,(c.at+r*route.gap)/route.playbackRate,route.playbackRate,route.visualScale)
 	var previous := 0.0
@@ -153,9 +147,7 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(config.output+"/time-"+str(time)+".png")
 		if time==2.5:
-			require_ok(emitted.get("SoulHit",0)==3,"Soul completes all three original-spaced impacts")
-		if time==2.5:
 			require_ok(emitted.get("Fireball",0)==10 and emitted.get("FireballHit",0)==10,"Full rain barrage reached all ten landings")
 	require_ok(cleaned==count,"All timeline layers finish and free")
-	print("COMBAT_SEQUENCE_PROBE "+JSON.stringify({"routes":config.cards.size(),"nodes":count,"cleaned":cleaned,"rainMeteors":emitted.get("Fireball",0),"rainHits":emitted.get("FireballHit",0),"captures":times.size()}))
+	print("COMBAT_SEQUENCE_PROBE "+JSON.stringify({"routes":config.cards.size()-1,"soulDelegatedToDedicatedProbe":true,"nodes":count,"cleaned":cleaned,"rainMeteors":emitted.get("Fireball",0),"rainHits":emitted.get("FireballHit",0),"captures":times.size()}))
 	quit()

@@ -17,7 +17,7 @@ def main():
     assert max(s['at']+s.get('travelTime',0) for s in meteors)>=1.6,'Barrage ends before 2 seconds'
     assert all(s.get('duration',0)>=.6 for s in sequence if s['effect'] in ['ScorchedBase','ScorchedFire']),'No finite original scorched-ground hold'
     phases={
-      'SOUL_IMPACT':{'SoulFall','SoulHit','SoulCrater','SoulSpirit','SoulSpiritHit','SoulSpiritTrail'},
+      'SOUL_IMPACT':{'SoulRay','SoulFall','SoulHit','SoulCrater','SoulSpirit','SoulSpiritHit','SoulSpiritTrail'},
       'ICE_LANCE':{'FrostSpikes','FrostSpikes2','FrostSpikes3','WinterTornadoIn','WinterTornadoLoop','WinterTornadoOut','WinterGroundIn','WinterGroundLoop','WinterGroundOut','WinterFlake','WinterGust'},
       'RUNE_SHIELD':{'RoyalKingIn','RoyalKingLoop','RoyalKingOut','RoyalRugIn','RoyalRugLoop','RoyalRugOut','RoyalAreaLoop','RoyalEdict','RoyalBuffLoop'},
       'HOLY_AEGIS':{'TeleportSigilIn','TeleportSigilLoop','TeleportSigilOut','TeleportParticlesIn','TeleportParticlesLoop','TeleportParticlesOut','Teleport'},
@@ -31,7 +31,7 @@ def main():
     }
     routes={r['cardId']:r for r in data['cards']}
     for id,required in phases.items():
-        assert required <= {c['effect'] for c in routes['GENERAL_'+id].get('sequence',[])},id+' is missing original phases'
+        assert required <= set(routes['GENERAL_'+id]['effects']),id+' is missing original phases'
     teleport=routes['GENERAL_HOLY_AEGIS']['sequence']
     assert all(c['duration']>=121/30 for c in teleport if c['effect'] in ['TeleportSigilLoop','TeleportParticlesLoop']),'Teleport loop truncated before its full original frame cycle'
     assert routes['GENERAL_RAIN_OF_ARROWS']['effects']==['ArcherArrowFlight','BulletHit'],'Ultimate arrow must not reuse armor-breaker laser'

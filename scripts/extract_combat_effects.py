@@ -132,7 +132,7 @@ def main(common,fl_root,check):
             animation_cache[g]=a
         return animation_cache[g]
     def save(key,g,frames,maxsize,source,origin=None):
-        if key in ['SoulFall','FlashLightning','ThunderRay','ThunderRayAlt']:
+        if key in ['SoulFall','SoulRay','FlashLightning','ThunderRay','ThunderRayAlt']:
             origin=[frames[0][0].width*.5,frames[0][0].height]
             source['presentationAnchor']='bottom-center beam/lightning endpoint on StS2 ground'
         if key=='SoulHit':
@@ -279,6 +279,9 @@ def main(common,fl_root,check):
         recipe=recipes[r['cardId']]
         r['sequence']=recipe['sequence']
         r['effects']=list(dict.fromkeys(c['effect'] for c in r['sequence']))
+        if r['cardId']=='GENERAL_SOUL_IMPACT':
+            r['controller']='kr4SoulImpact'
+            r['effects']+=['SoulSpirit','SoulSpiritHit','SoulSpiritTrail']
         if recipe['wait'] is not None:r['impactDelay']=recipe['wait']
         if r['cardId'] in ['GENERAL_RAIN_OF_FIRE','GENERAL_SOUL_IMPACT','GENERAL_FOUR_FRONT_ASSAULT']:
             r['target']='enemyArea';r['repeat']=1;r['gap']=0
@@ -294,7 +297,13 @@ def main(common,fl_root,check):
     assert cloud['proyectile']['duration']==.633 and cloud['proyectile']['hit_time']==.066
     reference_timing={
       'GENERAL_RAIN_OF_FIRE':dict(source='all/scripts.lua power_fireball/control + all/templates.lua',burstInterval=.33,initialSpeed=300,maxSpeed=450,accelerationFactor=.05,emissionRate=60,viewportFlightSourceDistance=215,userFallDuration=.3,userMovementRate=5/3),
-      'GENERAL_SOUL_IMPACT':dict(source='KR4/Settings/power_settings.plist power_soul_impact',rainInterval=.8,spiritImpulseDuration=.5,userSpiritTravelDuration=.22,userTurnDuration=.04,splitOrigin='ground impact',nativeCppTriggerVerified=False),
+      'GENERAL_SOUL_IMPACT':dict(source='KR4/Settings/power_settings.plist + native KRPowerControllerSoulImpact / KRCOSoulImpactRayController / KRBulletWithForce',
+        evidence='docs/reference/kr4-soul-impact-native.json',rainInterval=.8,mainImpacts=4,stormExtraImpacts=2,stormInitialDelay=.8,stormInterval=.4,
+        maxDistinctSpectres=4,impactCallback=.566,spiritImpulseDuration=.5,maxSpeed=5,maxForce=120,forceMultiplier=10,
+        particleInterval=.03,echoChance=.25,echoDelay=1,rayWidthCycle=[.5,1.6,1],rayWidthStep=.2,rayHeightScale=400,rayTiles=7,rayTileSpacing=306,
+        splitOrigin='ground impact',nativeCppTriggerVerified=True,fullCppSourceRecovered=False,fixedVisualTick=1/60,
+        adaptations=['StS2 static enemy centers/feet replace original unit paths','HD source pixels and original world coordinates share one scale',
+          'Local seeded cosmetic random only; no original damage/stun/slow/cooldown effects imported','Finite six-second projectile safety lifetime']),
       'GENERAL_DRAGON_BREATH':dict(source='KR4/Settings/units_settings.plist deep_devils_shooter_lvl4.skills[0].object',rayDuration=.633,hitDelay=.066,persistentCycles=1,nativeCppControllerVerified=False),
       'GENERAL_RUNE_SHIELD':dict(source='kr6/templates_game.lua + scripts_game.lua:31735 + EXO3',confettiExcludedByUser=True,persistentCycles=1,anchor='ground'),
       'GENERAL_ICE_LANCE':dict(source='kr6/templates_game.lua + data/balance/balance.lua',tornadoStartFrame=1,groundStartFrame=15,spikeDelay=.05,spikeInterval=.1,persistentCycles=1),
@@ -327,7 +336,7 @@ def main(common,fl_root,check):
     for path in ['all/scripts.lua','kr1/upgrades.lua']:
         read(1,path)
     manifest=dict(version=1,entries=entries,cards=ROUTES,excluded=EXCLUDED,templateEvidence=evidence,originalHashes=originals,
-        notes='Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Release/impact/end clips retain native 30FPS; persistent fields display one full loop per user request. Source-verified intervals are not compressed. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; 215-source-pixel accelerating path, .3s descent by user request (movement-only 5/3x adaptation; source curve retained), Original 60Hz trail samples are compressed with the user-requested descent (100Hz presentation); explosion ground anchor restored. Royal cannon confetti is excluded by user. Soul shockwave retains its native untrimmed center pivot; user-requested spectres split/turn in .04s and reach enemies in .22s total. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes.')
+        notes='Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Release/impact/end clips retain native 30FPS; persistent fields display one full loop per user request. Source-verified intervals are not compressed. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; 215-source-pixel accelerating path, .3s descent by user request (movement-only 5/3x adaptation; source curve retained), Original 60Hz trail samples are compressed with the user-requested descent (100Hz presentation); explosion ground anchor restored. Royal cannon confetti is excluded by user. Soul shockwave retains its native untrimmed center pivot. Inspected native max-level controller: four primary impacts plus two single-impact storm controllers; independent 25% echoes, original static ray plus seven particle tiles, .566s impact callbacks and force-integrated distinct-target spectres with .03s native static trails. StS2 target mapping, HD scale, fixed 60Hz visual stepping and local cosmetic random are explicit adaptations, not full C++ engine recovery. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes.')
     outputs['sources.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf8')
     if check:
         assert {p.name for p in OUT.iterdir() if p.is_file()}==set(outputs)

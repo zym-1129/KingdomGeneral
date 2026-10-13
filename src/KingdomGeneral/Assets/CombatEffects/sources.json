@@ -25778,219 +25778,96 @@
       "game": 4,
       "fps": 30,
       "canvas": [
-        40,
-        30
+        29,
+        23
       ],
       "origin": [
-        20.0,
-        15.0
+        14.5,
+        11.5
       ],
-      "displayScale": 1.5,
+      "displayScale": 1.517241,
       "files": [
         {
           "file": "SoulSpiritTrail-1.png",
-          "sha256": "bb943f40a8a20513d8b5778c728dab09f837f5528f231e335c5f70d057dd37d3",
+          "sha256": "e364dddf44c3a889420e8b6169c535c349de31da6076030477171f5352d67903",
           "size": [
-            320,
-            60
+            29,
+            23
           ]
         }
       ],
       "frames": [
         {
-          "name": "power_soul_impact_bolt_particle1_0001.png",
+          "name": "power_soul_impact_bolt_particle.png",
           "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
           "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
           "region": [
-            471,
-            987,
-            40,
-            32
-          ],
-          "rotated": false,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            0,
-            0,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0002.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            515,
-            987,
-            40,
-            32
-          ],
-          "rotated": false,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            40,
-            0,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0003.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            897,
-            971,
-            38,
-            30
-          ],
-          "rotated": true,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            80,
-            0,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0004.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            931,
-            971,
-            38,
-            30
-          ],
-          "rotated": true,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            120,
-            0,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0005.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            523,
+            607,
             703,
-            38,
-            22
-          ],
-          "rotated": false,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            160,
-            0,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0006.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            565,
-            703,
-            38,
-            22
-          ],
-          "rotated": false,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            200,
-            0,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0007.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            643,
-            703,
-            36,
-            22
-          ],
-          "rotated": false,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            240,
-            0,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0008.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            683,
-            703,
-            36,
-            22
-          ],
-          "rotated": false,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            280,
-            0,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0009.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            1,
-            1003,
-            28,
-            20
+            32,
+            26
           ],
           "rotated": false,
           "file": "SoulSpiritTrail-1.png",
           "rect": [
             0,
-            30,
-            40,
-            30
-          ]
-        },
-        {
-          "name": "power_soul_impact_bolt_particle1_0010.png",
-          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
-          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
-          "region": [
-            67,
-            1011,
-            3,
-            3
-          ],
-          "rotated": false,
-          "file": "SoulSpiritTrail-1.png",
-          "rect": [
-            40,
-            30,
-            40,
-            30
+            0,
+            29,
+            23
           ]
         }
       ],
       "source": {
-        "animationTable": "KR4/Animations/Powers/power_soul_impact_proyectile_particle_animations.plist",
-        "animation": "power_soul_impact_bolt_particle_1"
+        "literalFrame": "power_soul_impact_bolt_particle.png"
+      }
+    },
+    {
+      "id": "SoulRay",
+      "game": 4,
+      "fps": 30,
+      "canvas": [
+        45,
+        4
+      ],
+      "origin": [
+        23.0,
+        4
+      ],
+      "displayScale": 1.066667,
+      "files": [
+        {
+          "file": "SoulRay-1.png",
+          "sha256": "f66248770ebdd19926ce4dab12f22e0a45b207a359a67411383170d5c6c47acb",
+          "size": [
+            45,
+            4
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "name": "power_soul_impact_ray.png",
+          "metadata": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.plist",
+          "atlas": "KR4/Sprites/HD/Gameplay/Powers/kr4_power_soul_impact.png",
+          "region": [
+            67,
+            1003,
+            48,
+            4
+          ],
+          "rotated": false,
+          "file": "SoulRay-1.png",
+          "rect": [
+            0,
+            0,
+            45,
+            4
+          ]
+        }
+      ],
+      "source": {
+        "literalFrame": "power_soul_impact_ray.png",
+        "presentationAnchor": "bottom-center beam/lightning endpoint on StS2 ground"
       }
     },
     {
@@ -43806,6 +43683,7 @@
     {
       "cardId": "GENERAL_SOUL_IMPACT",
       "effects": [
+        "SoulRay",
         "SoulFall",
         "SoulHit",
         "SoulCrater",
@@ -43817,818 +43695,292 @@
       "repeat": 1,
       "gap": 0,
       "travel": false,
-      "impactDelay": 2.1333333333333333,
+      "impactDelay": 3.9659999999999997,
       "sequence": [
         {
-          "effect": "SoulFall",
-          "at": 0.0,
-          "duration": 0,
+          "effect": "SoulRay",
+          "at": 0,
+          "duration": 1.366,
           "ground": true,
           "z": 0,
-          "lane": -0.7
+          "lane": -0.7,
+          "sourceScale": 1,
+          "fade": 0
+        },
+        {
+          "effect": "SoulFall",
+          "at": 0,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
+          "loop": true,
+          "lane": -0.7,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
           "effect": "SoulHit",
-          "at": 0.5333,
+          "at": 0,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "lane": -0.7
+          "lane": -0.7,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
           "effect": "SoulCrater",
-          "at": 1.1333,
-          "duration": 0.7,
+          "at": 0.6,
+          "duration": 2,
           "ground": true,
           "z": -2,
           "fade": 0.3,
-          "lane": -0.7
+          "lane": -0.7,
+          "sourceScale": 1
         },
         {
-          "effect": "SoulSpirit",
-          "at": 0.5333,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "impact",
-          "loop": true,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritHit",
-          "at": 0.7533,
-          "duration": 0,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.5608,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.125,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.5883,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.25,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.6158,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.375,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.6433,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.5,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.6708,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.625,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.6983,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.75,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.7258,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.875,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 0,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpirit",
-          "at": 0.5333,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "impact",
-          "loop": true,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritHit",
-          "at": 0.7533,
-          "duration": 0,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.5608,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.125,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.5883,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.25,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.6158,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.375,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.6433,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.5,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.6708,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.625,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.6983,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.75,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 0.7258,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.875,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": -0.7
+          "effect": "SoulRay",
+          "at": 0.8,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
+          "lane": 0,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
           "effect": "SoulFall",
           "at": 0.8,
-          "duration": 0,
+          "duration": 1.366,
           "ground": true,
           "z": 0,
-          "lane": 0
+          "loop": true,
+          "lane": 0,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
           "effect": "SoulHit",
-          "at": 1.3333,
+          "at": 0.8,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "lane": 0
+          "lane": 0,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
           "effect": "SoulCrater",
-          "at": 1.9333,
-          "duration": 0.7,
+          "at": 1.4,
+          "duration": 2,
           "ground": true,
           "z": -2,
           "fade": 0.3,
-          "lane": 0
+          "lane": 0,
+          "sourceScale": 1
         },
         {
-          "effect": "SoulSpirit",
-          "at": 1.3333,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "impact",
-          "loop": true,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritHit",
-          "at": 1.5533,
-          "duration": 0,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.3608,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.125,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.3883,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.25,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.4158,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.375,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.4433,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.5,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.4708,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.625,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.4983,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.75,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.5258,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.875,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 1,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpirit",
-          "at": 1.3333,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "impact",
-          "loop": true,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritHit",
-          "at": 1.5533,
-          "duration": 0,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.3608,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.125,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.3883,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.25,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.4158,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.375,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.4433,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.5,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.4708,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.625,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.4983,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.75,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 1.5258,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.875,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0
+          "effect": "SoulRay",
+          "at": 1.6,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
+          "lane": 0.7,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
           "effect": "SoulFall",
           "at": 1.6,
-          "duration": 0,
+          "duration": 1.366,
           "ground": true,
           "z": 0,
-          "lane": 0.7
+          "loop": true,
+          "lane": 0.7,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
           "effect": "SoulHit",
-          "at": 2.1333,
+          "at": 1.6,
           "duration": 0,
           "ground": true,
           "z": -2,
-          "lane": 0.7
+          "lane": 0.7,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
           "effect": "SoulCrater",
-          "at": 2.7333,
-          "duration": 0.7,
+          "at": 2.2,
+          "duration": 2,
           "ground": true,
           "z": -2,
           "fade": 0.3,
-          "lane": 0.7
+          "lane": 0.7,
+          "sourceScale": 1
         },
         {
-          "effect": "SoulSpirit",
-          "at": 2.1333,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "impact",
+          "effect": "SoulRay",
+          "at": 2.4,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
+          "lane": -0.3,
+          "sourceScale": 1,
+          "fade": 0
+        },
+        {
+          "effect": "SoulFall",
+          "at": 2.4,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
           "loop": true,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
+          "lane": -0.3,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
-          "effect": "SoulSpiritHit",
-          "at": 2.3533,
+          "effect": "SoulHit",
+          "at": 2.4,
           "duration": 0,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
+          "ground": true,
+          "z": -2,
+          "lane": -0.3,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
-          "effect": "SoulSpiritTrail",
-          "at": 2.1608,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.125,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
+          "effect": "SoulCrater",
+          "at": 3.0,
+          "duration": 2,
+          "ground": true,
+          "z": -2,
+          "fade": 0.3,
+          "lane": -0.3,
+          "sourceScale": 1
         },
         {
-          "effect": "SoulSpiritTrail",
-          "at": 2.1883,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.25,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
+          "effect": "SoulRay",
+          "at": 0.8,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
+          "lane": 0.3,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
-          "effect": "SoulSpiritTrail",
-          "at": 2.2158,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.375,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 2.2433,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.5,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 2.2708,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.625,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 2.2983,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.75,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 2.3258,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.875,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 2,
-          "motion": "soulHoming",
-          "startX": -18,
-          "startY": -18,
-          "lane": 0.7
-        },
-        {
-          "effect": "SoulSpirit",
-          "at": 2.1333,
-          "duration": 0.22,
-          "travelTime": 0.22,
-          "origin": "impact",
+          "effect": "SoulFall",
+          "at": 0.8,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
           "loop": true,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
+          "lane": 0.3,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
-          "effect": "SoulSpiritHit",
-          "at": 2.3533,
+          "effect": "SoulHit",
+          "at": 0.8,
           "duration": 0,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
+          "ground": true,
+          "z": -2,
+          "lane": 0.3,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
-          "effect": "SoulSpiritTrail",
-          "at": 2.1608,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.125,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
+          "effect": "SoulCrater",
+          "at": 1.4,
+          "duration": 2,
+          "ground": true,
+          "z": -2,
+          "fade": 0.3,
+          "lane": 0.3,
+          "sourceScale": 1
         },
         {
-          "effect": "SoulSpiritTrail",
-          "at": 2.1883,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.25,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
+          "effect": "SoulRay",
+          "at": 1.2,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
+          "lane": -0.5,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
-          "effect": "SoulSpiritTrail",
-          "at": 2.2158,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.375,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
+          "effect": "SoulFall",
+          "at": 1.2,
+          "duration": 1.366,
+          "ground": true,
+          "z": 0,
+          "loop": true,
+          "lane": -0.5,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
-          "effect": "SoulSpiritTrail",
-          "at": 2.2433,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.5,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
+          "effect": "SoulHit",
+          "at": 1.2,
+          "duration": 0,
+          "ground": true,
+          "z": -2,
+          "lane": -0.5,
+          "sourceScale": 1,
+          "fade": 0
         },
         {
-          "effect": "SoulSpiritTrail",
-          "at": 2.2708,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.625,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 2.2983,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.75,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
-        },
-        {
-          "effect": "SoulSpiritTrail",
-          "at": 2.3258,
-          "duration": 0.32,
-          "origin": "impact",
-          "pathFraction": 0.875,
-          "opacity": 0.7,
-          "fade": 0.25,
-          "targetIndex": 3,
-          "motion": "soulHoming",
-          "startX": 18,
-          "startY": -18,
-          "lane": 0.7
+          "effect": "SoulCrater",
+          "at": 1.8,
+          "duration": 2,
+          "ground": true,
+          "z": -2,
+          "fade": 0.3,
+          "lane": -0.5,
+          "sourceScale": 1
         }
       ],
+      "controller": "kr4SoulImpact",
       "nativeTiming": {
-        "source": "KR4/Settings/power_settings.plist power_soul_impact",
+        "source": "KR4/Settings/power_settings.plist + native KRPowerControllerSoulImpact / KRCOSoulImpactRayController / KRBulletWithForce",
+        "evidence": "docs/reference/kr4-soul-impact-native.json",
         "rainInterval": 0.8,
+        "mainImpacts": 4,
+        "stormExtraImpacts": 2,
+        "stormInitialDelay": 0.8,
+        "stormInterval": 0.4,
+        "maxDistinctSpectres": 4,
+        "impactCallback": 0.566,
         "spiritImpulseDuration": 0.5,
-        "userSpiritTravelDuration": 0.22,
-        "userTurnDuration": 0.04,
+        "maxSpeed": 5,
+        "maxForce": 120,
+        "forceMultiplier": 10,
+        "particleInterval": 0.03,
+        "echoChance": 0.25,
+        "echoDelay": 1,
+        "rayWidthCycle": [
+          0.5,
+          1.6,
+          1
+        ],
+        "rayWidthStep": 0.2,
+        "rayHeightScale": 400,
+        "rayTiles": 7,
+        "rayTileSpacing": 306,
         "splitOrigin": "ground impact",
-        "nativeCppTriggerVerified": false
+        "nativeCppTriggerVerified": true,
+        "fullCppSourceRecovered": false,
+        "fixedVisualTick": 0.016666666666666666,
+        "adaptations": [
+          "StS2 static enemy centers/feet replace original unit paths",
+          "HD source pixels and original world coordinates share one scale",
+          "Local seeded cosmetic random only; no original damage/stun/slow/cooldown effects imported",
+          "Finite six-second projectile safety lifetime"
+        ]
       },
       "visualScale": 2,
       "originalSpeed": true,
@@ -45375,7 +44727,6 @@
     "4:KR4/Animations/Races/DeepDevils/Towers/DeepDevilsReef/deep_devils_reef_tower_storm_bolt_animations.plist": "abd19a9ff223edbac6a591537168bacdfa9c5cbb2b8c5e4b5f8a86f1c010e8b9",
     "4:KR4/Animations/Races/DeepDevils/Towers/DeepDevilsReef/deep_devils_reef_tower_storm_bolt_hit_animations.plist": "15cfa5bc4ebf47e817bad62249049b7d438ad95baa3266e622dd23f60368768e",
     "4:KR4/Animations/Powers/power_soul_impact_proyectile_animations.plist": "798f3bdc4c74b0f244adf4b4039919371169d70eba0a4bbf0963ef25f3576864",
-    "4:KR4/Animations/Powers/power_soul_impact_proyectile_particle_animations.plist": "9c26d5b1cf5df9b9687d2b4afdd797059a4f4abc424f5188aa7c44b76cb485d1",
     "6:kr6/data/exoskeletons/go_towers_archers/archerarrow3_hitDef.exo3": "6986b9f1f4a9c51c4ccb9b853d566eef2cfa720a183a8be27c1a66d51e10d51c",
     "6:kr6/data/exoskeletons/go_power_royal_edict/royal_edict_towerbuffDef.exo3": "387b41c79822152fc5f61ee3512d2823c9e311fb48e7f21c5187f525a07681ca",
     "6:_assets/kr6-desktop/images/fullhd_bc3/go_power_royal_edict.lua": "b4479cb7a6f39639c5b6039c66d766e51dd4807cfb48e86e9e97ac1539c43ae3",
@@ -45403,5 +44754,5 @@
     "1:all/scripts.lua": "0e75a0581ba31a2d02f8eeea1ec5d4b81f4c6d042e10a7198f41d5ce20dfb98e",
     "1:kr1/upgrades.lua": "8b83a6542da02bf1ea8e0271006fc456bf0ff6b8f74d10e24308a380421baeb5"
   },
-  "notes": "Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Release/impact/end clips retain native 30FPS; persistent fields display one full loop per user request. Source-verified intervals are not compressed. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; 215-source-pixel accelerating path, .3s descent by user request (movement-only 5/3x adaptation; source curve retained), Original 60Hz trail samples are compressed with the user-requested descent (100Hz presentation); explosion ground anchor restored. Royal cannon confetti is excluded by user. Soul shockwave retains its native untrimmed center pivot; user-requested spectres split/turn in .04s and reach enemies in .22s total. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes."
+  "notes": "Original effect sprites and complete finite presentation sequences; no tower bodies or added soldier actors. Barracks offensive cards use original attack FX. Passive and defensive barracks cards excluded by user. KR1 fire rain uses fully researched 5 primary + 5 cataclysm meteors at native 0.33s burst interval, deterministic cosmetic spread, trails/shadows/impacts and finite scorched earth. Card effects are 1.5x larger (Soul Impact 2x); non-spell timelines speed up towards 2s, never over 2.5s including repeats. User prioritizes native animation speed for all nine animated spells, including tower-skill-origin spells; these keep 30FPS and may exceed 2.5s. Release/impact/end clips retain native 30FPS; persistent fields display one full loop per user request. Source-verified intervals are not compressed. Fire rain uses native 0.33s waves with shortened static ground hold, all ten original meteors retained, vertically falling from directly above each shared shadow/impact point, paired primary/cataclysm waves retain their original simultaneous emission. All rain layers share source-pixel scale 2.2 before overall enlargement; 215-source-pixel accelerating path, .3s descent by user request (movement-only 5/3x adaptation; source curve retained), Original 60Hz trail samples are compressed with the user-requested descent (100Hz presentation); explosion ground anchor restored. Royal cannon confetti is excluded by user. Soul shockwave retains its native untrimmed center pivot. Inspected native max-level controller: four primary impacts plus two single-impact storm controllers; independent 25% echoes, original static ray plus seven particle tiles, .566s impact callbacks and force-integrated distinct-target spectres with .03s native static trails. StS2 target mapping, HD scale, fixed 60Hz visual stepping and local cosmetic random are explicit adaptations, not full C++ engine recovery. Cosmetic event counts never change damage. Soul optional researched spirits included visually, no extra damage. Ambient indefinite loops are bounded for StS2. Royale in/loop/out preserves original full clips. No gameplay RNG changes."
 }

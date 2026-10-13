@@ -1,0 +1,84 @@
+{
+  "executable": "Kingdom Rush Vengeance.exe",
+  "executableSha256": "2dfffbc2d3aa520c8cc02808096b89271e9adbfbc9ce74cb7c78b6fe53f15fdf",
+  "locator": "MSVC RTTI classes KRPowerControllerSoulImpact / KRCOSoulImpactRayController / KRBulletWithForce; PE .pdata and RIP-relative string references",
+  "functions": [
+    {
+      "startRva": "24f770",
+      "endRva": "251004",
+      "meaning": "Tech application: max_effects and max_spectres are replaced, not added; storm clone max_effects=1; echo copied to rain",
+      "sha256": "59ca3b875944dbea41fa6070083b5bad24cdd009c83eb9664b6043511c611880"
+    },
+    {
+      "startRva": "251010",
+      "endRva": "251331",
+      "meaning": "Storm: pick enemy/path point, create one rain, decrement extra_effects and reschedule after delay",
+      "sha256": "65017be5c9e4a70d7b2dd03f2e0bf43eccbe54da8561577edc313f7b6e45bc16"
+    },
+    {
+      "startRva": "1c1e40",
+      "endRva": "1c237b",
+      "meaning": "Rain: schedule each main ray at i*delay; independent chance_repeat and extra callback after chance_repeat_delay",
+      "sha256": "3e7f38bd24bc5a237ac4c29fb5c1936907853b6770521111c132ec9bed38658a"
+    },
+    {
+      "startRva": "252ac0",
+      "endRva": "253139",
+      "meaning": "Ray init: explosion starts immediately, action callback after explosion.action_time",
+      "sha256": "9ce90fc75c259530a7bc2dab67452ff77fc31139eb7379419571f485a81872a4"
+    },
+    {
+      "startRva": "2523f0",
+      "endRva": "252600",
+      "meaning": "Impact callback: area damage then spectres; ray layers shrink for .766, controller removed after .8",
+      "sha256": "192580c4a8813c7a28f0d8d877bc4a9708617d497fc2da479b2e0015aa3c659a"
+    },
+    {
+      "startRva": "251850",
+      "endRva": "251f2b",
+      "meaning": "Ray visuals: ray frame anchor .5/0; scaleY400; width .5/1.6/1 at .2s intervals; opacity200/255 at .3s; 7 run tiles spaced306",
+      "sha256": "8c672e37592a6852779462841d456e1a0eb403a0997c9cc24c4208f62cd9cb49"
+    },
+    {
+      "startRva": "2532b0",
+      "endRva": "25357b",
+      "meaning": "Select up to max_spectres distinct enemies, spawn all projectiles in same callback",
+      "sha256": "60d0ddd2680134226743ed68b849c43b21084dc733e868e67f052002a4d8e844"
+    },
+    {
+      "startRva": "251530",
+      "endRva": "2516e3",
+      "meaning": "Projectile spawned at ray position toward selected enemy",
+      "sha256": "03e3795b661a9ff1c0c3cc66d9064bff1335d083912b96ae0ed4ffd4da34a097"
+    },
+    {
+      "startRva": "1917e0",
+      "endRva": "1925e0",
+      "meaning": "Initial rotated +/-45 upward impulse, shared random +/-100, .5s decay",
+      "sha256": "173b6c537511aa0d723b39a6f0b2d5af5ee47930918f610194a1723ae70391bf"
+    },
+    {
+      "startRva": "193440",
+      "endRva": "1934c0",
+      "meaning": "Linear remaining-time impulse added to accumulated force",
+      "sha256": "07a0e3ff51d8928208d09ec922bffb6165b7fe5e4e893fa7012b3154a7d4adca"
+    },
+    {
+      "startRva": "193740",
+      "endRva": "1938e2",
+      "meaning": "Steering desired velocity minus velocity, multiplier, clamp max_force, accumulate",
+      "sha256": "3912e15f422b76e1fc72973297d119e5d5d2ff1dc4106ab92b0188a017584c5d"
+    },
+    {
+      "startRva": "1934e0",
+      "endRva": "193671",
+      "meaning": "Euler velocity += force*dt; clamp max_speed; native position += velocity; reset force",
+      "sha256": "4b9a4fe647a3fa916f8ed2ddb14cbb889a53ab017cdaa048057b53a73722f657"
+    }
+  ],
+  "limits": [
+    "Interpreted controller subset, not complete original C++ source recovery",
+    "StS2 coordinate scale, static target positions and fixed 60Hz visual integration are explicit adaptations",
+    "Original gameplay damage, stun, slow and cooldown effects are not imported"
+  ]
+}

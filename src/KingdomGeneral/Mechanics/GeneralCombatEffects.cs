@@ -84,6 +84,7 @@ public static class GeneralCombatEffects
         public float VisualScale { get; set; } = 1;
         public float PlaybackRate { get; set; } = 1;
         public bool OriginalSpeed { get; set; }
+        public string Controller { get; set; } = "";
     }
     private sealed class Catalog
     {
@@ -105,7 +106,7 @@ public static class GeneralCombatEffects
             ?? throw new InvalidDataException("Missing combat effect: " + file);
         using var buffer = new MemoryStream(); stream.CopyTo(buffer); return buffer.ToArray();
     }
-    private static SpriteFrames Frames(string key, bool loop = false)
+    internal static SpriteFrames Frames(string key, bool loop = false)
     {
         var cacheKey = key + (loop ? ":loop" : ":once");
         if (FrameCache.TryGetValue(cacheKey, out var cached)) return cached;
@@ -212,21 +213,10 @@ public static class GeneralCombatEffects
     public static Vector2 ProjectilePosition(Cue cue,Vector2 start,Vector2 end,float scale,float t)
     {
         t=Math.Clamp(t,0,1);
-        if(cue.Motion=="soulHoming")
-        {
-            const float turn=2f/11; // .04 seconds of a .22-second flight.
-            var split=start+new Vector2(cue.StartX,cue.StartY)*scale;
-            return t<turn ? start.Lerp(split,t/turn) : split.Lerp(end,(t-turn)/(1-turn));
-        }
         return PathPoint(start,end,cue.Arc*scale,TravelFraction(cue,t));
     }
     private static Vector2 ProjectileDirection(Cue cue,Vector2 start,Vector2 end,float scale,float t)
     {
-        if(cue.Motion=="soulHoming")
-        {
-            var split=start+new Vector2(cue.StartX,cue.StartY)*scale;
-            return t<2f/11 ? split-start : end-split;
-        }
         return end-start+new Vector2(0,-4*cue.Arc*scale*(1-2*t));
     }
     public static Vector2 EffectPoint(Cue cue,Vector2 center,Vector2 feet,float scale,float spread,Vector2[] enemies) =>
@@ -320,7 +310,14 @@ public static class GeneralCombatEffects
         };
         var repeats = Repeats(card, route); var played = false;
         var area = targets.Select(Center).OfType<Vector2>().ToArray();
-        if (route.Target == "enemyArea" && area.Length > 0)
+        if (route.Controller == "kr4SoulImpact")
+        {
+            var pairs = targets.Where(c => c.IsAlive).Select(c => (Center: Center(c), Feet: Feet(c)))
+                .Where(p => p.Center is not null && p.Feet is not null).ToArray();
+            played = GeneralSoulImpactEffects.Play(pairs.Select(p => p.Center!.Value).ToArray(),
+                pairs.Select(p => p.Feet!.Value).ToArray(), route.VisualScale, unchecked((int)Time.GetTicksUsec()));
+        }
+        else if (route.Target == "enemyArea" && area.Length > 0)
         {
             var center = area.Aggregate(Vector2.Zero, (v, p) => v + p) / area.Length;
             var footPoints=targets.Select(Feet).OfType<Vector2>().ToArray();
