@@ -11,6 +11,8 @@ public static class Entry
     public static void Initialize()
     {
         GeneralUIAssets.Register();
+        GeneralNonCombatAnimations.Register();
+        GeneralNonCombatAnimations.PrepareScenes();
         GeneralCooldownPile.Register();
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();

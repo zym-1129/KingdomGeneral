@@ -24,7 +24,7 @@
       "targetPower": "GeneralCooldownPower",
       "userApproved": true,
       "runtimeIntegrated": true,
-      "status": "User approved final master; v0.13.38 code integrated; game feedback pending",
+      "status": "User-approved final artwork; v0.13.38 package feedback passed; original master preserved",
       "runtimeAsset": "Cooldown.png",
       "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
     },
@@ -76,7 +76,7 @@
       "userApproved": true,
       "runtimeIntegrated": true,
       "active": true,
-      "status": "User approved final master; v0.13.38 code integrated; game feedback pending",
+      "status": "User-approved final artwork; v0.13.38 package feedback passed; original master preserved",
       "completePrompt": "generation-dual-hero-v02.json",
       "referenceInputs": [
         {
@@ -122,7 +122,7 @@
     }
   ],
   "completePrompts": "generation-v01.json",
-  "status": "Two approved masters integrated in0.13.38; actual in-game feedback pending",
+  "status": "User-approved final masters integrated; v0.13.38 user package feedback passed; temporary package cleaned and baseline verified",
   "activeMasterCount": 2,
   "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
 }

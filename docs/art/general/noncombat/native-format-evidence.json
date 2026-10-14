@@ -1,0 +1,109 @@
+{
+  "installedGameDllSha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9",
+  "types": [
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Screens.Shops.NMerchantCharacter",
+      "decompiledSha256": "b0ac2e2e1d1d5fccb1027e2c1bbeeec1d372a6bfa2bd47386d92bf1e5b64c20e",
+      "entry": "_Ready -> PlayAnimation(\"relaxed_loop\", true)",
+      "root": "Node2D; first child SpineSprite; native shop visual scale0.47; not the merchant NPC"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.RestSite.NRestSiteCharacter",
+      "decompiledSha256": "7abb947413521e5dab939c63c660dfba3f752c259e2a27d4c0d2f95f6d8112ff",
+      "entry": "_Ready selects overgrowth_loop/hive_loop/glory_loop by CurrentActIndex",
+      "nodes": [
+        "ControlRoot",
+        "Hitbox",
+        "SelectionReticle",
+        "ThoughtBubbleLeft",
+        "ThoughtBubbleRight"
+      ],
+      "behavior": [
+        "FlipX",
+        "HideFlameGlow _tracks/light_off",
+        "focus reticle and thought bubble",
+        "per-character Fire visual; gameplay choices handled separately"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "path": "scenes/merchant/characters/ironclad_merchant.tscn",
+      "sha256": "a3fd09eb443b3228ed5b602cb75bb1802dae7c269d14bfb9ef798cf5840f9c4f",
+      "role": "Native scene structure, anchors and scale only; not art style"
+    },
+    {
+      "path": "scenes/rest_site/characters/ironclad_rest_site.tscn",
+      "sha256": "c41030018535c228d1aab547524b70105f6bb8696315e3550b704cf7b114512a",
+      "role": "Native scene structure, anchors and scale only; not art style"
+    },
+    {
+      "path": "scenes/merchant/characters/silent_merchant.tscn",
+      "sha256": "a0d8802dee80a8383d001b2a0c357abb21cc9de8db5f197bd12d477ffd1a6ff9",
+      "role": "Native scene structure, anchors and scale only; not art style"
+    },
+    {
+      "path": "scenes/rest_site/characters/silent_rest_site.tscn",
+      "sha256": "8db7fca021ff1d87567d6fb5adc1e37d086fa2cbcfc75e549e78f76dbd6347b3",
+      "role": "Native scene structure, anchors and scale only; not art style"
+    }
+  ],
+  "scope": "Read installed API and4native scenes only; actual Spine frame timelines/poses not rendered or reconstructed. New General action draft not STS2 original animation copy.",
+  "plannedMapping": {
+    "merchant": "merchant draft -> relaxed_loop",
+    "restsite": "campfire draft -> all3act loop names; room supplies flame, character lighting optional later"
+  },
+  "apiCorrection": "Merchant namespace is Nodes.Screens.Shops; initial Nodes.Merchant lookup failed and was discarded",
+  "integrationResearch": {
+    "SceneConversionPatch.cs": "30adef7d49894770bc5479b5916fc016023264923bfabe8679cbbed8a879fe2b",
+    "NodeFactory.cs": "ad3e0b5e85392bff4ee9c7121b1ab4e21e1848c43bee6d86f733681d38a05a7d",
+    "NRestSiteCharacterFactory.cs": "e189c5cb74ed5142d4ec199c6b09fdbcbdd11ac163b8bba059e1ee99357ea92d",
+    "MegaSprite.cs": "76c5a44002fc7b4b9d920031d80707605d229de9042abfa120a468208b55f9b0"
+  },
+  "nativeSpineProbe": {
+    "scope": "One original overgrowth_loop rendered in isolated engine;14slots enumerated, no fire slots; not all native timelines reconstructed",
+    "slots": [
+      "shadow 2",
+      "shadow 1",
+      "hips",
+      "belt armor",
+      "l leg",
+      "r leg",
+      "bottom arm",
+      "chest",
+      "arm top",
+      "neck",
+      "head",
+      "cast chadow",
+      "highlight",
+      "hair"
+    ]
+  },
+  "directResourceCompatibility": {
+    "officialModDependency": "BaseLib only",
+    "coexistingRuntime": "STS2-RitsuLib.Runtime.dll",
+    "runtimeSha256": "7a77583af80792213c8dcd7572040a342e7ea0dbed7bbbc8ed8e20776445dccf",
+    "sourceSha256": {
+      "CharacterRestSiteAnimPathPatch.cs": "5217f94e55f3f4bf22ad6921c44ec26a3fe480ab3dc90b4362b85bf0bef83eb4",
+      "NRestSiteCharacterCreateProceduralPatch.cs": "b1ba5ab22ede30ad8c66b11c9a877979e1f3987451cdb25596130984aa57ca35",
+      "CharacterWorldScenePathFactoryHelper.cs": "eff9e6947360e50a4041edd2ef5a564245489b6ad3e93aa094f0ecccbea1d4ba",
+      "GodotResourcePath.cs": "31bf7dd94c2eaacb0f36cd6eecede07e79cf97366a38232fdff4770da8706c99"
+    },
+    "originalSymptom": "CustomRestSiteAnimPath failed PackedScene/Texture2D gate, fallback ironclad confirmed in user game log",
+    "fix": "PrepareScenes during initializer, before direct ResourceLoader.Exists/Load validation",
+    "nativeRegressionBefore": {
+      "acceptedPackedScene": false,
+      "exists": false,
+      "fallbackToIronclad": true,
+      "generalBody": false,
+      "startupPrepared": false
+    },
+    "nativeRegressionAfter": {
+      "acceptedPackedScene": true,
+      "exists": true,
+      "fallbackToIronclad": false,
+      "generalBody": true,
+      "startupPrepared": true
+    }
+  }
+}

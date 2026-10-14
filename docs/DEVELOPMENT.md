@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-14（Asia/Shanghai）。v0.13.38获用户游戏反馈“没有问题”，包含两枚机制Buff图标及此前五项头像/能量UI。已确认游戏无进程，按回执after→Remove→cleanup清理临时DLL/清单；mods/KingdomGeneral不存在，6本体/8其他Mod SHA256及完整集合与before一致。保留65项机制图标、27项UI、既有回归及独立引擎渲染证据；非英雄Power用途37已补/余4，角色视觉接口余9。下一步生成将军商店与火堆动画，候选与接入分别记状态；联机/读档/全部窗口比例不据本轮反馈扩大验收，不补造v0.13.37标签。
+更新日期：2026-10-14（Asia/Shanghai）。v0.13.40火堆修复已获用户游戏反馈“没有问题”，商店与火堆两套24帧接入通过；正式前置仍只有BaseLib。游戏已退出，按after→Remove→cleanup清理临时DLL/清单，6本体/8其他Mod SHA256及完整文件集合与部署前一致。44项非战斗专项、既有回归及原生直接ResourceLoader门槛红绿证据保留，角色余7接口；联机/读档和全部比例不扩大验收。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -12,7 +12,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近游戏验收为v0.13.38，用户对机制图标与五项UI所在包反馈“没有问题”，本轮临时包已核验清理；七套84帧角色动画保留v0.13.36验收；按当前源码/素材和本轮证据保存验收版本。此前v0.13.34提交be8fe43及附注标签保留。此前v0.13.25覆盖魔眼三敌人原作动画、居中放大与末关BGM，验收e047fda并已清理；v0.13.22覆盖打击/防御定稿，已清理临时包；v0.13.19覆盖本批英雄技能声音、科技/英雄技能Buff及随包法术/塔技能音画（实现9f87c8b、验收771e788、附注标签v0.13.19），临时包已清理；逐句语音、联机和读档专项未扩大认定。此前v0.13.16覆盖塔Buff原作建造图标及切换刷新（实现d1379a9）；v0.13.15覆盖基础塔建造音效（实现fcc2908、验收133806e）；v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
+最近游戏验收为v0.13.40，用户确认火堆修复“没有问题”；商店与火堆两套24帧接入通过，本轮临时包已核验清理；机制图标与五项UI保留v0.13.38反馈；七套84帧角色动画保留v0.13.36验收；按当前源码/素材和本轮证据保存验收版本。此前v0.13.34提交be8fe43及附注标签保留。此前v0.13.25覆盖魔眼三敌人原作动画、居中放大与末关BGM，验收e047fda并已清理；v0.13.22覆盖打击/防御定稿，已清理临时包；v0.13.19覆盖本批英雄技能声音、科技/英雄技能Buff及随包法术/塔技能音画（实现9f87c8b、验收771e788、附注标签v0.13.19），临时包已清理；逐句语音、联机和读档专项未扩大认定。此前v0.13.16覆盖塔Buff原作建造图标及切换刷新（实现d1379a9）；v0.13.15覆盖基础塔建造音效（实现fcc2908、验收133806e）；v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
 
 ## 2. 已确认需求与角色身份
 
@@ -50,6 +50,17 @@ v0.13.38实现：GeneralMechanismPowerIcons只有GeneralCooldownPower→Cooldown
 
 验证：Release零警告零错误；MechanismPowerIconChecks65项核对2PNG签名/尺寸/内嵌SHA256、全部具体Power白名单隔离、原生Icon/BigIcon/血条/闪光/HoverTip及mutable同缓存、唯一Reload调用；99模型、198描述、99升级预览与全部既有回归通过，五项UI27项和136遗物检查保持通过。test_mechanism_power_icons_render.py使用现装引擎独立最小PCK，在深底绘制2图×32/64/128三规格、RGBA实际解码及截图，preview.png已目视检查；不运行游戏项目/存档，不冒称实际游戏验收。仅DLL＋清单包/49原生资源路径、介绍/事件文案检查通过。检测游戏已退出后，以general-ui-baseline.py after→Remove→cleanup核验清理v0.13.37，6本体/8其他Mod及完整集合与before一致；旧五项UI未获反馈，不补验收标签，全部保留于v0.13.38。新包采用独立mechanism-power-icons-baseline.py基线，用户现反馈“没有问题”，确认无游戏进程后按本轮after→Remove→cleanup清理，两文件归属/哈希与6本体/8其他Mod及完整集合均核对通过；保存v0.13.38验收，v0.13.37无独立验收标签。
 
+商店/火堆动画：用户已认可两套12帧并明确要求接入及部署。已核对现装NMerchantCharacter._Ready→relaxed_loop与PlayAnimation、NRestSiteCharacter._Ready三幕overgrowth/hive/glory_loop、FlipX/HideFlameGlow及原生Hitbox/气泡；BaseLib3.4.7的SceneConversionPatch/NodeFactory.TryAutoConvert检测目标已是NMerchantCharacter/NRestSiteCharacter即保留原节点。此前原生4场景/hash证据保留；本轮另以独立最小PCK加载现装Spine扩展DLL和只读原PCK，不启动游戏项目/存档，实际播放铁甲火堆overgrowth_loop并记录14个槽位与bounds；槽位均人物/影子/高光，无火焰本体。不是完整还原全部原版Spine时间线；将军6FPS/2秒来自用户认可的原创序列。
+
+v0.13.40实现（两套动画始于v0.13.39）：GeneralNonCombatAnimations从内嵌2图集/配置创建不可变SpriteFrames与三幕别名。通过专属res://KingdomGeneral/noncombat/merchant/rest路径克隆原生场景，仅移除人物SpineSprite，新增AnimatedSprite2D并保留原生根C#类型/脚本、Owner与UniqueName、ControlRoot/Hitbox/SelectionReticle/左右ThoughtBubble及环境。火堆按所有24帧中对应12帧边界和统一缩放计算交互框/气泡；人物Scale1.4、脚底(60,240)，保留根0.760006缩放；商店Scale0.9、脚底0。这些是当前显示适配值，实际房间尺寸/位置已获本轮用户反馈通过。Native Ready原逻辑继续执行，只在火堆Ready后缀启动当前幕别名；FlipX保留原UI镜像并后缀镜像人物。商店原Ready/Play只对带标记的将军根接管，其他角色原逻辑不变；原生游戏结束PlayAnimation(die)复用已验收战斗死亡12帧，停末帧。静态仅不可变资源，播放分别附着节点，无新随机流/存档字段。
+
+资源生命周期与火堆修复：用户实测v0.13.39商店正常、火堆未替换。现装日志明确出现RitsuLib的CustomRestSiteAnimPath未解析为PackedScene/Texture2D及fallback ironclad；并非静态图无法播放动画，原版火堆本身使用三幕Spine循环。只读核对当前环境STS2-RitsuLib.Runtime.dll的CharacterRestSiteAnimPathPatch、NRestSiteCharacterCreateProceduralPatch、CharacterWorldScenePathFactoryHelper及GodotResourcePath：全局Create前缀直接调用ResourceLoader.Exists→Load并尝试回退，不走我们的AssetCache首次读取入口。原.39仅在GetAsset时懒构建Scene，路径验证发生时尚无内存资源，因此落回原生铁甲场景。这是与共存工厂的初始化顺序遗漏，正式Mod依赖仍仅BaseLib3.4.7，不修改或要求新增RitsuLib。
+
+v0.13.40的Entry.Initialize在注册自身补丁后调用PrepareScenes，先Scene(RestPath)/Scene(MerchantPath)，强引用缓存两PackedScene并TakeOverPath发布。之后直接Godot校验也能识别，既有AssetCache绕开Dispose/线程预加载仍保留；不全局拦截ResourceLoader，不改其他Mod、不替换已认可贴图或商店行为。Godot资源Exists确认缓存优先，不需要新增PCK或磁盘场景文件。BaseLib对目标类型正确的实例不重建，场景元数据/交互节点保持。用户已确认实际火堆修复通过；按独立回执after→Remove→cleanup完成清理，本体及其他Mod文件哈希与完整集合一致，保存v0.13.40验收。
+
+验证：Release零警告零错误；NonCombatAnimationChecks44项检查内嵌哈希/12帧矩形/6FPS/三幕别名、2角色路径及专属缓存归属、4实际Harmony目标、编译后Initialize确实调用PrepareScenes、两路径提前发布及既有死亡序列；99模型/198描述/99升级预览及全部既有回归通过。test_general_noncombat_render.py在独立现装引擎检查24帧实际顺序及2秒首尾循环、3幕别名、PackedScene元数据/8Unique交互节点、双次镜像恢复和节点清理；这部分用Node2D搭建生命周期夹具，未在独立项目运行完整原生C#房间，不能冒称实际房间/联机验收。商店已获用户本轮反馈正常；火堆v0.13.40已获用户反馈通过。test_rest_site_resource_resolution.py对照现装直接Exists→Load→实例化标记动画门槛，旧入口已运行失败（exists=false/generalBody=false/fallback=true），修复后成功（true/true/false）；伴随C#真实入口IL调用断言，避免只测图集或只看自定义路径值。该引擎夹具不运行完整第三方C#工厂，真实回退证据来自用户游戏日志，不能扩大成全量联机验收。47原生路径、介绍/事件正文、两文件包检查通过；新general-noncombat-baseline.py以v0.13.38清理后6本体/8其他Mod和完整集合作before，已临时部署且after核验6本体/8其他Mod及完整集合未改，用户已反馈通过并退出；rest-site-resolution-baseline.py after→Remove→cleanup核验清理，6本体/8其他Mod及完整集合一致，保存v0.13.40验收。
+
+
 关卡内单位与动作准备：只读核对现装sts2.dll的CharacterModel、五角色AnimationStates、CreatureAnimator/AnimState及BaseLib3.4.7的SetupAnimationState。七种公共表现为普通待机、生命不高于25%的低血量待机、攻击、施法、受击、死亡、放松循环；PowerUp默认使用cast，并非第八种独立造型。攻击延迟0.15秒，施法通常0.25秒、死灵法师0.4秒，均不等于片段总时长。旧提供源码仅六种，BaseLib辅助方法亦无低血量分支/PowerUp别名，当前接入已显式映射；不将revive/stun常量当作所有角色必需片段。类型/程序集SHA256、状态及特殊触发见[动画证据](reference/general-character-animation-evidence.json)。控制器检查未逐条播放Spine二进制；原创逐帧素材及下述v0.13.36运行时已实现；不宣称原版Spine逐段实播验证。
 
 原作画风参考由[scripts/extract_general_unit_references.py](../scripts/extract_general_unit_references.py)只读提取：四代Asra的plist图集与动画表、五代Raelyn的原DDS/图集表、六代Gerald的原明文EXO3部件/枢轴与UHD图集。共三张参考板、十二个姿势采样与两张独立待机图；原始输入哈希见[References-v03来源](art/general/game-unit/References-v03/sources.json)。四代早期旋转图集裁切尺寸错误已修正（先交换旋转纹理矩形宽高再旋转，核对spriteSize）；历史References/References-v02只保留作实际生成输入溯源，不继续使用其错误裁图。六代静态部件矩阵合成仅供造型参考，不冒称原生着色器/控制器完整播放。脚本不执行原作Lua、不修改安装文件。
@@ -82,7 +93,7 @@ GeneralCharacterAnimationState是节点专属表现状态：Idle按当前生命�
 
 三份文档原条目与正式总状态同步，回读磁盘及git diff核验；4张原创成品与工具原件SHA256一致，5项海报参考和加载图集来源核验，99牌与兵种逐项不变，CSV导出无内容差异、部署目录不存在。人物v01保留开发参考；海报v03于v0.13.35接入、随v0.13.36获包级反馈；所有宽高比等专项不扩大认定，最新验收版本v0.13.36。
 
-选角定稿接入：用户明确“这版可以当选择角色时的海报”，锁定v03原PNG（1672×941，SHA256 d87a060bc2fbec74827d1749612f47a9d086bf50231495bb8f2b006036ff48ba），复制到Assets/CharacterArt/GeneralSelectionPoster.png并内嵌DLL；仅该定稿及sources.json入包，人物/参考/中间版本留docs/art/general。使用DOTNET_ROLL_FORWARD=Major运行已有ilspycmd只读核对现装sts2.dll，确认SelectCharacter、OnLocalCharacterChangedForRandom、AfterMultiplayerStarted都在AnimatedBg下按真实角色Id.Entry命名背景，且_bgContainer为Control。BaseLib现有CustomCharacterSelectBg只提供场景路径，因此保留原生可预加载场景作后备，新增GeneralSelectionPoster后缀只替换当前将军背景，不复制原生UI/大厅逻辑、不改本体或PCK。TextureRect为FullRect、IgnoreSize、KeepAspectCovered、MouseFilter.Ignore；保持比例居中铺满，非原图比例窗口允许裁边，不拉伸。战斗角色现另由v0.13.36接入，其余9角色视觉接口继续占位。
+选角定稿接入：用户明确“这版可以当选择角色时的海报”，锁定v03原PNG（1672×941，SHA256 d87a060bc2fbec74827d1749612f47a9d086bf50231495bb8f2b006036ff48ba），复制到Assets/CharacterArt/GeneralSelectionPoster.png并内嵌DLL；仅该定稿及sources.json入包，人物/参考/中间版本留docs/art/general。使用DOTNET_ROLL_FORWARD=Major运行已有ilspycmd只读核对现装sts2.dll，确认SelectCharacter、OnLocalCharacterChangedForRandom、AfterMultiplayerStarted都在AnimatedBg下按真实角色Id.Entry命名背景，且_bgContainer为Control。BaseLib现有CustomCharacterSelectBg只提供场景路径，因此保留原生可预加载场景作后备，新增GeneralSelectionPoster后缀只替换当前将军背景，不复制原生UI/大厅逻辑、不改本体或PCK。TextureRect为FullRect、IgnoreSize、KeepAspectCovered、MouseFilter.Ignore；保持比例居中铺满，非原图比例窗口允许裁边，不拉伸。战斗角色现另由v0.13.36接入，其余7角色视觉接口继续占位。
 
 验证：Build-General.ps1及SmokeTests Release零警告零错误；新增7项检查从真实DLL读取PNG核对定稿SHA256/签名/尺寸/内嵌来源清单，并实际安装三个Harmony后缀，验证现装私有字段参数绑定，随后仅撤销测试补丁。99模型、198描述、卡牌/对白目录及既有全部回归通过，含5196特效检查；没有把无Godot的模型/补丁检查称为真实画面测试。初次构建缺Helpers命名空间、测试清理误用当前Harmony没有的UnpatchSelf及旧测试版本断言均已修正，最终重跑通过。verify_character_assets.py核对51资源路径、介绍/事件正文及仅DLL/清单包通过；三文档回读、4原创图/参考哈希、99牌与兵种不变及git diff --check通过。海报实现版本为0.13.35，现随0.13.36包获用户整体游戏反馈并已清理；仅DLL/清单，未改存档或本体，不补造v0.13.35游戏验收标签。宽高比/重复切换等专项仍可继续，用户定稿PNG不得自行重画。
 
@@ -440,13 +451,16 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 - [x] v0.13.36包获用户游戏反馈通过并完成临时包清理；角色大小/脚底及当前动作保持。
 - [ ] 继续选角海报重复/随机切换、不同宽高比及联机读档专项；包级反馈不代替全部专项。
 - [x] 认可人物基准/攻击v02后，将7套84帧透明动作接入v0.13.36，构建、162项专项与原生84帧播放通过。
-- [ ] 继续低血量/复活/死亡全部组合、完整读档与联机专项；其他9角色视觉接口待接入；5项头像/能量美术已接入v0.13.37，待显示反馈。
+- [ ] 继续低血量/复活/死亡全部组合、完整读档与联机专项；其他7角色视觉接口待接入；5项头像/能量美术已随v0.13.38获包级反馈。
 - [x] 仅参考原版头像格式生成两张将军头像v01，用户确认定稿；原图/提示词/格式来源/哈希归档。
 - [x] 用户明确确认五项；已统一接入头像、能量槽、正文符号及费用角标，6牌/烈阳宝石正文改为原版能量图标格式。
 - [x] 头像按132×195/88×88、能量按256×256/24×24/74×74导出；锁定灰度图与白轮廓同源派生，Release构建和27项UI专项/136遗物检查及全部既有回归通过。
 - [x] v0.13.37未获用户反馈，按after→Remove→cleanup核验清理；五项UI继续保留于v0.13.38，不创建v0.13.37验收标签。
 - [x] v0.13.38获用户反馈“没有问题”，临时包已核验清理；按本轮独立基线保存验收版本。
-- [ ] 生成将军商店与火堆循环：先核对现装NMerchantCharacter.relaxed_loop、火堆按幕overgrowth/hive/glory_loop及原生锚点，保持认可人物和真实逐帧动作，草稿先供用户查看。
+- [x] 商店/火堆原生接口与4场景核对；按用户选择生成2套24帧、透明图集与GIF/APNG，来源及导出--check通过。
+- [x] 用户认可两套动画并授权接入；v0.13.39已实现两个非战斗接口，角色余7接口。
+- [x] v0.13.39商店获反馈正常，火堆回退定位为直接资源验证早于懒注册；旧包已核验清理，无整包验收标签。
+- [ ] v0.13.40提前发布场景已通过44专项/直接资源红绿回归；部署后实际检查火堆显示、三幕、点击和气泡，用户退出后按rest-site-resolution基线清理。
 
 v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；v0.13.23士兵原作图片与动画已获用户游戏反馈通过，临时包已核验清理。
 

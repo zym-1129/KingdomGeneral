@@ -1,6 +1,6 @@
 {
   "tool": "built-in image_gen",
-  "status": "All masters explicitly user approved; native exports and v0.13.37 runtime code integrated; in-game feedback pending",
+  "status": "User-approved final masters integrated; v0.13.38 user package feedback passed; temporary package cleaned and baseline verified",
   "entries": [
     {
       "id": "combat-counter",
@@ -40,7 +40,8 @@
       "userApproved": true,
       "gameIntegrated": true,
       "userFeedback": "可以，接下来你可以把将军角色卡牌上面的能量显示上面的方块能量也生成一版吗，这个也生成后再接入",
-      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged",
+      "status": "User-approved final artwork; v0.13.38 package feedback passed; original master preserved"
     },
     {
       "id": "inline-symbol",
@@ -76,7 +77,8 @@
       "userApproved": true,
       "gameIntegrated": true,
       "userFeedback": "可以，接下来你可以把将军角色卡牌上面的能量显示上面的方块能量也生成一版吗，这个也生成后再接入",
-      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged",
+      "status": "User-approved final artwork; v0.13.38 package feedback passed; original master preserved"
     },
     {
       "id": "card-cost",
@@ -106,7 +108,8 @@
       "userApproved": true,
       "gameIntegrated": true,
       "completePrompt": "generation-card-cost-v01.json",
-      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged",
+      "status": "User-approved final artwork; v0.13.38 package feedback passed; original master preserved"
     }
   ],
   "referenceManifest": "References/sources.json",
@@ -140,7 +143,7 @@
     "baselib": "CustomCharacterModel.CustomEnergyCounter; CustomCardPoolModel.BigEnergyIconPath/TextEnergyIconPath and unique EnergyColorName. BigEnergyIconPath is card-cost icon, NOT HUD counter.",
     "cardCost": "Separate74x74 card-cost emblem, center reserved for native number/X; no number baked into PNG"
   },
-  "implementationGate": "User explicitly approved integration of all5 masters; implemented in0.13.37, awaiting game display test.",
+  "implementationGate": "All5 masters explicitly approved, integrated and accepted in v0.13.38; temporary package cleaned. Detailed interaction/ratio combinations remain separate checks.",
   "runtimeChanged": true,
   "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
 }

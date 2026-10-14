@@ -1,0 +1,696 @@
+{
+  "master": "../animations/Reference/general-unit-approved.png",
+  "masterSha256": "ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee",
+  "totalFrames": 24,
+  "clips": [
+    {
+      "id": "merchant",
+      "fps": 6,
+      "durationSeconds": 2.0,
+      "loop": true,
+      "frameCount": 12,
+      "uniqueFrames": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "atlas": "Atlases/merchant.png",
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            17,
+            6,
+            354,
+            338
+          ],
+          "offset": [
+            122,
+            136
+          ],
+          "bounds": [
+            124,
+            138,
+            457,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/000.png",
+          "sha256": "24d5bbf13c869adaf91d5c9319a8c3dd1d75a9681bc0b23404b7ecd543dd934a",
+          "pixelSha256": "8ebc292a44f2e0b74de062064288c8328f491526be9448cbe803d58f2a610554"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            415,
+            6,
+            738,
+            338
+          ],
+          "offset": [
+            136,
+            136
+          ],
+          "bounds": [
+            138,
+            138,
+            457,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/001.png",
+          "sha256": "077b8631ae21d56b02be4aef1cc9d798818080f7a94d91afb5c42d8818bf9245",
+          "pixelSha256": "24016b878529a51f44b96c675279aa6421298f22aa42d9ed76be5c2f44fe1af5"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            793,
+            6,
+            1117,
+            338
+          ],
+          "offset": [
+            133,
+            136
+          ],
+          "bounds": [
+            135,
+            138,
+            455,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/002.png",
+          "sha256": "c9dac9a479f21b4d4968dae1ad1b419624aa74451098fd36f9d1ec50f58dcc16",
+          "pixelSha256": "635927f801a7f76d775086bfda70b8c817ddbd9653b9d8aeb9564d3e061fe490"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1180,
+            12,
+            1508,
+            338
+          ],
+          "offset": [
+            138,
+            142
+          ],
+          "bounds": [
+            140,
+            144,
+            464,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/003.png",
+          "sha256": "90faf97bcb12df0602cca77cee1450297954d2466ce7b5eb5dafccb48b66cbe0",
+          "pixelSha256": "343a75897643f3a80a78dd0777f110835ea45defb8264f6ae91e9f7c1b5b82b7"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            21,
+            343,
+            359,
+            678
+          ],
+          "offset": [
+            132,
+            133
+          ],
+          "bounds": [
+            134,
+            135,
+            468,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/004.png",
+          "sha256": "6beab2b1225b23dd67d2df90149f96e92bcde40bbaaeefca19be26d0e667aa8e",
+          "pixelSha256": "9a16e5a442872898570831df78378a0c5905a42f0d5559ebbb1a3a86c422ade1"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            408,
+            354,
+            747,
+            678
+          ],
+          "offset": [
+            130,
+            144
+          ],
+          "bounds": [
+            132,
+            146,
+            467,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/005.png",
+          "sha256": "74aae64ebe3acc7b411e119fc30822e1fdf9f6c269205c7fdff205c7c0d18f38",
+          "pixelSha256": "c9d71b5348589d67ccdb0d922fee1345ed5387e7448371ea74fc448ae3fec267"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            794,
+            351,
+            1135,
+            678
+          ],
+          "offset": [
+            130,
+            141
+          ],
+          "bounds": [
+            132,
+            143,
+            469,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/006.png",
+          "sha256": "09625f846020c3daef88ad3621e0caf4b02ebbbe2b4ed8736bc6c06073cff89b",
+          "pixelSha256": "8f70f4a57b733176660a29d29918537da9cc1a00273d74a037e911677eb09b84"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1179,
+            341,
+            1520,
+            678
+          ],
+          "offset": [
+            134,
+            131
+          ],
+          "bounds": [
+            136,
+            133,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/007.png",
+          "sha256": "bd054dd22050dcb2f03b7013aaf56b9e4d033dbd8077738be1a69d7963b3898d",
+          "pixelSha256": "c4a76e8ceb3ee4eaec7c11c430a5bb10c8ad3d9cded12864f946f46e60de296d"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            21,
+            677,
+            340,
+            1017
+          ],
+          "offset": [
+            131,
+            128
+          ],
+          "bounds": [
+            133,
+            130,
+            448,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/008.png",
+          "sha256": "4dd8ca27d5a9589e3b0f1bfad6f310e22e13ed25427c35342050350fd673a4bc",
+          "pixelSha256": "ff84c674c642a2aca15a1a45e9ef6854c63e1a387aa509f83f68c4ade72c909c"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            409,
+            678,
+            725,
+            1017
+          ],
+          "offset": [
+            130,
+            129
+          ],
+          "bounds": [
+            132,
+            131,
+            444,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/009.png",
+          "sha256": "93d84ac49d3fb2e584ba2b494ffc15bc5d3f9b0613aa74169059b84989ed6cec",
+          "pixelSha256": "079d7bbc54e53bbbce1f671b023b9e3b66dfc2b231b9208f155255708fb3e5c9"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            790,
+            678,
+            1122,
+            1017
+          ],
+          "offset": [
+            126,
+            129
+          ],
+          "bounds": [
+            128,
+            131,
+            456,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/010.png",
+          "sha256": "f8794faad046a3221ba2a36dc5e3a54136911c9ec615ba0441f596f47922bfee",
+          "pixelSha256": "908cd4eeed03df897f3b416814180040c861489256701078093a62df1c6b7595"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1174,
+            677,
+            1509,
+            1017
+          ],
+          "offset": [
+            127,
+            128
+          ],
+          "bounds": [
+            129,
+            130,
+            460,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/merchant/011.png",
+          "sha256": "d7246031214e4b18047ff2b84bfdcea719b0c6c7aa24c7bfd36050ea347292d6",
+          "pixelSha256": "d14ce31c8af46542ee3dbeecacea8cc3fbacbdb246b466db0c0a5ad19e1cf686"
+        }
+      ]
+    },
+    {
+      "id": "campfire",
+      "fps": 6,
+      "durationSeconds": 2.0,
+      "loop": true,
+      "frameCount": 12,
+      "uniqueFrames": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "atlas": "Atlases/campfire.png",
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            9,
+            25,
+            375,
+            345
+          ],
+          "offset": [
+            65,
+            148
+          ],
+          "bounds": [
+            67,
+            150,
+            429,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/000.png",
+          "sha256": "73ed121ab3a5626a9be693c8d7bf96da7c2648dbc524cf9bf484121672ad014f",
+          "pixelSha256": "caf14b2c4ccf04d61379499de057b54209aea570d35e83a9c0334d0b0f36bc73"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            390,
+            33,
+            756,
+            345
+          ],
+          "offset": [
+            61,
+            156
+          ],
+          "bounds": [
+            63,
+            158,
+            425,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/001.png",
+          "sha256": "32d54e378e3f4257041076b6497de53cd44008744f8cc039c114d88b8a636042",
+          "pixelSha256": "a893d6a2e297fbde2179633e499e15376f537fc1c2ee4fa88a2dcc2d544c3512"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            762,
+            31,
+            1136,
+            345
+          ],
+          "offset": [
+            56,
+            154
+          ],
+          "bounds": [
+            58,
+            156,
+            428,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/002.png",
+          "sha256": "1b1dddf141ab9cba2759d76bf579d610a17131a484a0e37df686c115c3ba14b3",
+          "pixelSha256": "293cfb13888ae3ebe56e311b6c57bd98f28e6f75b304a99264817b1202beb206"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1139,
+            23,
+            1522,
+            345
+          ],
+          "offset": [
+            52,
+            146
+          ],
+          "bounds": [
+            54,
+            148,
+            433,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/003.png",
+          "sha256": "c0ffa3cee549370a0b9919c21b949ba984409c9c8f30c59d80abfced477d82fe",
+          "pixelSha256": "04cb07305fac7b201e8622f0e46114b5973b3cfe37e81a0d9d0d4702fd0f3bb9"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            4,
+            364,
+            391,
+            674
+          ],
+          "offset": [
+            62,
+            158
+          ],
+          "bounds": [
+            64,
+            160,
+            447,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/004.png",
+          "sha256": "34fe40b094aca950c74c4b8710b9911f29ac3a9f5c49c96814096edb4da8b1bc",
+          "pixelSha256": "56544d2478b65d5633e932b3485ad5a23ee5fd51685ce626683af7b18d4ca107"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            382,
+            369,
+            796,
+            674
+          ],
+          "offset": [
+            60,
+            163
+          ],
+          "bounds": [
+            62,
+            165,
+            472,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/005.png",
+          "sha256": "ed62918a4839e7d524066e826d0cb9f7628fe978fe7b7dc7bcbadeec3df3275f",
+          "pixelSha256": "a08248c0477295e289324d547466c6c98fe72087b689811f686de8ff6cf0a4c4"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            762,
+            366,
+            1172,
+            674
+          ],
+          "offset": [
+            60,
+            160
+          ],
+          "bounds": [
+            62,
+            162,
+            468,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/006.png",
+          "sha256": "828ab79b75de11d92ad25d6de9123b7d15c1cac5c0e5dd8cce8f6c38ba2830f6",
+          "pixelSha256": "3b97556c5c6f7debe4be821c28a06f824ce7f4abc1a4ee3a06ceb44113fa75e9"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1142,
+            363,
+            1518,
+            674
+          ],
+          "offset": [
+            102,
+            157
+          ],
+          "bounds": [
+            104,
+            159,
+            476,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/007.png",
+          "sha256": "60106ea66dc1c3caf4758370fdb718e3a654b74aa7a8674c985f5abb7b37166e",
+          "pixelSha256": "12f49c3fc29bcff820a3ce4f46aba21e76c1fefb8702eaab8f8e9dfb89155971"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            5,
+            692,
+            373,
+            1004
+          ],
+          "offset": [
+            60,
+            156
+          ],
+          "bounds": [
+            62,
+            158,
+            426,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/008.png",
+          "sha256": "bdcf7646b9494876cfb542eda51a510e35d7bd6a990da95715d15effb911c9a0",
+          "pixelSha256": "dbb0d2ceaf91def02dac3dc4830d280ae4f0dce67f33eccdf953b2aef70e86fc"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            385,
+            684,
+            762,
+            1005
+          ],
+          "offset": [
+            50,
+            147
+          ],
+          "bounds": [
+            52,
+            149,
+            425,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/009.png",
+          "sha256": "5304da5a2fbecba74d8c6f9e22251d7ea4aa4f1d7abe3259b4f744a839cefe05",
+          "pixelSha256": "3a39c49aa296ec82f9e1451fda2ac5f79c62bdc85fa5d005192236f2ee49f33a"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            764,
+            683,
+            1143,
+            1006
+          ],
+          "offset": [
+            52,
+            145
+          ],
+          "bounds": [
+            54,
+            147,
+            429,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/010.png",
+          "sha256": "4c2d326cf91e884d19a7375eefa929fa863ee784f4a72a36f02382f6db95e39e",
+          "pixelSha256": "e0dc49afbf98e8b0a7c18571c820346164b6e709406b5c73248d9a663b71980c"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1150,
+            696,
+            1519,
+            1006
+          ],
+          "offset": [
+            104,
+            158
+          ],
+          "bounds": [
+            106,
+            160,
+            471,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/campfire/011.png",
+          "sha256": "d9776b50a947ff0674f0a82c5aed64a76e767534ae978866f38394bb68649c80",
+          "pixelSha256": "31ff71971cd40823813908554b78cd187fa9d96422c08847a53311fc1c8f8de7"
+        }
+      ]
+    }
+  ],
+  "status": "User-approved24frame sequences; v0.13.40 merchant and rest-site game feedback accepted; temporary package cleaned and baseline verified",
+  "registration": "Connected opaque silhouettes preserve full geometry, existing contour antialias/matte cleanup; common boot-ground anchor; no deformation or per-frame rescale",
+  "alpha": "Normalize generated alpha254 to255; clear RGB under alpha0; masters unchanged"
+}

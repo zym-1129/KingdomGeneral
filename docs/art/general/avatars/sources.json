@@ -1,6 +1,6 @@
 {
   "tool": "built-in image_gen",
-  "status": "All masters explicitly user approved; native exports and v0.13.37 runtime code integrated; in-game feedback pending",
+  "status": "User-approved final masters integrated; v0.13.38 user package feedback passed; temporary package cleaned and baseline verified",
   "master": {
     "file": "docs/art/general/animations/Reference/general-unit-approved.png",
     "sha256": "ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee",
@@ -41,7 +41,8 @@
       "userApproved": true,
       "userFeedback": "这两个可以",
       "gameIntegrated": true,
-      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged",
+      "status": "User-approved final artwork; v0.13.38 package feedback passed; original master preserved"
     },
     {
       "id": "compendium-small",
@@ -75,7 +76,8 @@
       "userApproved": true,
       "userFeedback": "这两个可以",
       "gameIntegrated": true,
-      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged",
+      "status": "User-approved final artwork; v0.13.38 package feedback passed; original master preserved"
     }
   ],
   "scope": "Art only; no source PNG repaint/resize, no character code/build/deployment/version change. Native format is framing/mask/alpha and eventual output sizes, not STS2 painting style.",

@@ -1,0 +1,49 @@
+{
+  "tool": "built-in image_gen",
+  "master": "../animations/Reference/general-unit-approved.png",
+  "masterSha256": "ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee",
+  "completePrompts": "generation-v01.json",
+  "entries": [
+    {
+      "id": "merchant",
+      "file": "Sheets/merchant-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-a1b04d26-2e37-4105-84ff-3f1d0d11ee5f.png",
+      "sha256": "51d05d4c79c2ac1969ede55fa4233636161787a7dc15cfd24bd9e17539a2b20c",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "frames": 12,
+      "userApproved": true,
+      "runtimeIntegrated": true
+    },
+    {
+      "id": "campfire",
+      "file": "Sheets/campfire-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-21ca249c-76bb-426a-996f-c80df7cedd08.png",
+      "sha256": "a49dad2a19c29cb2e5f277d5941410f97bbc37cb157ea91c1056fdba2c8b8b1d",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "frames": 12,
+      "userApproved": true,
+      "runtimeIntegrated": true
+    }
+  ],
+  "status": "User-approved24frame sequences; v0.13.39 code integrated; actual game feedback pending",
+  "exportStatus": "User-approved24frame sequences; v0.13.40 merchant and rest-site game feedback accepted; temporary package cleaned and baseline verified",
+  "runtimeIntegration": {
+    "codeIntegrated": true,
+    "version": "0.13.39",
+    "gameFeedback": "pending"
+  }
+}

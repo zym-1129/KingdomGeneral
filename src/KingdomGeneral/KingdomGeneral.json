@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（机制图标）",
+  "name": "王国保卫战：将军（火堆加载修复）",
   "author": "KingdomGeneral Mod Project",
-  "description": "法术冷却沙漏与双英雄模式专属Buff图标；包含五项头像/能量UI美术。",
-  "version": "0.13.38",
+  "description": "提前注册商店与火堆场景，兼容直接资源检查，修复火堆回退至铁甲战士。",
+  "version": "0.13.40",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

@@ -65,8 +65,8 @@ public sealed class General : PlaceholderCharacterModel
     public override string CustomIconTexturePath => GeneralUIAssets.SmallPath;
     public override string CustomIconOutlineTexturePath => GeneralUIAssets.SmallOutlinePath;
     public override string CustomEnergyCounterPath => "res://scenes/combat/energy_counters/ironclad_energy_counter.tscn";
-    public override string CustomRestSiteAnimPath => "res://scenes/rest_site/characters/ironclad_rest_site.tscn";
-    public override string CustomMerchantAnimPath => "res://scenes/merchant/characters/ironclad_merchant.tscn";
+    public override string CustomRestSiteAnimPath => GeneralNonCombatAnimations.RestPath;
+    public override string CustomMerchantAnimPath => GeneralNonCombatAnimations.MerchantPath;
     public override string CustomArmPointingTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_point.png";
     public override string CustomArmRockTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_rock.png";
     public override string CustomArmPaperTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_paper.png";
