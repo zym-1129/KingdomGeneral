@@ -45,6 +45,7 @@ public abstract class GeneralPassivePower : CustomPowerModel
         get
         {
             var text = base.Description;
+            text.Add("energyPrefix", ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().EnergyColorName);
             text.Add("Amount", IsMutable ? Amount : 1);
             var factor = CardId switch { "GENERAL_QUIVER_SUPPLIES" or "GENERAL_BATTLEFIELD_ACADEMY" => 3,
                 "GENERAL_RUNE_RESONANCE" => 6, _ => 2 };

@@ -10,6 +10,7 @@ public static class Entry
 {
     public static void Initialize()
     {
+        GeneralUIAssets.Register();
         GeneralCooldownPile.Register();
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();

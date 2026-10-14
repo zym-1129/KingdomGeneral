@@ -44,6 +44,10 @@ public sealed class General : PlaceholderCharacterModel
     public override float AttackAnimDelay => 0.30f;
     public override float CastAnimDelay => 0.25f;
     public override float DeathAnimTime => 1.20f;
+    public override Control CustomIcon => GeneralUIAssets.CreateSmallIcon();
+    public override CustomEnergyCounter? CustomEnergyCounter => new CustomEnergyCounter(
+        layer => layer == 1 ? GeneralUIAssets.CounterPath : GeneralUIAssets.BlankPath,
+        new Color("806A20"), new Color("448CFF"));
 
     public override Color EnergyLabelOutlineColor => new("806A20");
     public override Color DialogueColor => new("806A20");
@@ -58,8 +62,8 @@ public sealed class General : PlaceholderCharacterModel
     public override string CustomTrailPath => "res://scenes/vfx/card_trail_ironclad.tscn";
     public override string CustomMapMarkerPath => "res://images/packed/map/icons/map_marker_ironclad.png";
     public override string CustomIconPath => "res://scenes/ui/character_icons/ironclad_icon.tscn";
-    public override string CustomIconTexturePath => "res://images/ui/top_panel/character_icon_ironclad.png";
-    public override string CustomIconOutlineTexturePath => "res://images/ui/top_panel/character_icon_ironclad_outline.png";
+    public override string CustomIconTexturePath => GeneralUIAssets.SmallPath;
+    public override string CustomIconOutlineTexturePath => GeneralUIAssets.SmallOutlinePath;
     public override string CustomEnergyCounterPath => "res://scenes/combat/energy_counters/ironclad_energy_counter.tscn";
     public override string CustomRestSiteAnimPath => "res://scenes/rest_site/characters/ironclad_rest_site.tscn";
     public override string CustomMerchantAnimPath => "res://scenes/merchant/characters/ironclad_merchant.tscn";

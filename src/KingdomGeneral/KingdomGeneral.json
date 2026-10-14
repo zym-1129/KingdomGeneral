@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（角色动画）",
+  "name": "王国保卫战：将军（机制图标）",
   "author": "KingdomGeneral Mod Project",
-  "description": "将军七套84帧角色动画：待机、低血量、攻击、施法、受击、死亡与放松；保留已确认选角海报。",
-  "version": "0.13.36",
+  "description": "法术冷却沙漏与双英雄模式专属Buff图标；包含五项头像/能量UI美术。",
+  "version": "0.13.38",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

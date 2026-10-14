@@ -330,9 +330,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n每有一名士兵，获得1点能量。",
-    "baseText": "获得6点[gold]格挡[/gold]。\n每有一名士兵，获得1点能量。",
-    "upgradedText": "获得9点[gold]格挡[/gold]。\n每有一名士兵，获得1点能量。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n每有一名士兵，获得{energyPrefix:energyIcons(1)}。",
+    "baseText": "获得6点[gold]格挡[/gold]。\n每有一名士兵，获得{energyPrefix:energyIcons(1)}。",
+    "upgradedText": "获得9点[gold]格挡[/gold]。\n每有一名士兵，获得{energyPrefix:energyIcons(1)}。",
     "implemented": true
   },
   {
@@ -636,9 +636,9 @@
     "cost": 0,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。{IfUpgraded:show:\n抽1张牌。|}",
-    "baseText": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
-    "upgradedText": "每有一种已建[gold]防御塔[/gold]，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。\n抽1张牌。",
+    "description": "每有一种已建[gold]防御塔[/gold]，获得{energyPrefix:energyIcons(1)}并抽1张牌，最多获得{energyPrefix:energyIcons(2)}并抽2张牌。{IfUpgraded:show:\n抽1张牌。|}",
+    "baseText": "每有一种已建[gold]防御塔[/gold]，获得{energyPrefix:energyIcons(1)}并抽1张牌，最多获得{energyPrefix:energyIcons(2)}并抽2张牌。",
+    "upgradedText": "每有一种已建[gold]防御塔[/gold]，获得{energyPrefix:energyIcons(1)}并抽1张牌，最多获得{energyPrefix:energyIcons(2)}并抽2张牌。\n抽1张牌。",
     "implemented": true
   },
   {
@@ -718,9 +718,9 @@
     "cost": 0,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "获得{IfUpgraded:show:3|2}点能量。\n所有敌人获得1点[gold]力量[/gold]。",
-    "baseText": "获得2点能量。\n所有敌人获得1点[gold]力量[/gold]。",
-    "upgradedText": "获得3点能量。\n所有敌人获得1点[gold]力量[/gold]。",
+    "description": "获得{energyPrefix:energyIcons(2)}{IfUpgraded:show:{energyPrefix:energyIcons(1)}|}。\n所有敌人获得1点[gold]力量[/gold]。",
+    "baseText": "获得{energyPrefix:energyIcons(2)}。\n所有敌人获得1点[gold]力量[/gold]。",
+    "upgradedText": "获得{energyPrefix:energyIcons(3)}。\n所有敌人获得1点[gold]力量[/gold]。",
     "implemented": true
   },
   {
@@ -944,9 +944,9 @@
     "cost": 2,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "对所有敌人造成{Damage:diff()}点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费4点能量后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。",
-    "baseText": "对所有敌人造成16点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费4点能量后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。",
-    "upgradedText": "对所有敌人造成16点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费4点能量后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。",
+    "description": "对所有敌人造成{Damage:diff()}点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费{energyPrefix:energyIcons(4)}后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。",
+    "baseText": "对所有敌人造成16点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费{energyPrefix:energyIcons(4)}后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。",
+    "upgradedText": "对所有敌人造成16点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费{energyPrefix:energyIcons(4)}后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。",
     "implemented": true
   },
   {
@@ -1258,9 +1258,9 @@
     "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
-    "baseText": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
-    "upgradedText": "每回合，四种塔都行动过后，获得2点能量并抽2张牌。\n每回合仅触发一次。",
+    "description": "每回合，四种塔都行动过后，获得{energyPrefix:energyIcons(2)}并抽2张牌。\n每回合仅触发一次。",
+    "baseText": "每回合，四种塔都行动过后，获得{energyPrefix:energyIcons(2)}并抽2张牌。\n每回合仅触发一次。",
+    "upgradedText": "每回合，四种塔都行动过后，获得{energyPrefix:energyIcons(2)}并抽2张牌。\n每回合仅触发一次。",
     "implemented": true
   },
   {
@@ -1404,9 +1404,9 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "对所有敌人造成{Damage:diff()}点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得1点能量。",
-    "baseText": "对所有敌人造成20点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得1点能量。",
-    "upgradedText": "对所有敌人造成24点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得1点能量。",
+    "description": "对所有敌人造成{Damage:diff()}点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
+    "baseText": "对所有敌人造成20点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
+    "upgradedText": "对所有敌人造成24点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
     "implemented": true
   },
   {

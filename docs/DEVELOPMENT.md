@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-14（Asia/Shanghai）。v0.13.36将军七套84帧战斗动画已获用户游戏反馈“没有问题”；游戏已退出，临时DLL/清单已按回执清理，6本体/8其他Mod SHA256及完整文件集合与部署前一致。保留162项专项、既有回归及独立原生引擎84帧播放证据；选角海报v03保持，余15个角色视觉接口待补。联机/断线重连、完整读档和所有窗口比例仍单列待测，不扩大本轮验收范围。 两张头像v01已获用户“这两个可以”确认：选角竖幅头像与百科透明小头像原图已归档并锁定SHA256；仅完成美术，原生尺寸导出与游戏接入尚未进行，角色仍15个视觉接口待替换。
+更新日期：2026-10-14（Asia/Shanghai）。v0.13.38获用户游戏反馈“没有问题”，包含两枚机制Buff图标及此前五项头像/能量UI。已确认游戏无进程，按回执after→Remove→cleanup清理临时DLL/清单；mods/KingdomGeneral不存在，6本体/8其他Mod SHA256及完整集合与before一致。保留65项机制图标、27项UI、既有回归及独立引擎渲染证据；非英雄Power用途37已补/余4，角色视觉接口余9。下一步生成将军商店与火堆动画，候选与接入分别记状态；联机/读档/全部窗口比例不据本轮反馈扩大验收，不补造v0.13.37标签。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -12,7 +12,7 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近游戏验收为v0.13.36，用户确认七套84帧角色动画测试无问题，本轮临时包已核验清理；按当前源码/素材和本轮证据保存验收版本。此前v0.13.34提交be8fe43及附注标签保留。此前v0.13.25覆盖魔眼三敌人原作动画、居中放大与末关BGM，验收e047fda并已清理；v0.13.22覆盖打击/防御定稿，已清理临时包；v0.13.19覆盖本批英雄技能声音、科技/英雄技能Buff及随包法术/塔技能音画（实现9f87c8b、验收771e788、附注标签v0.13.19），临时包已清理；逐句语音、联机和读档专项未扩大认定。此前v0.13.16覆盖塔Buff原作建造图标及切换刷新（实现d1379a9）；v0.13.15覆盖基础塔建造音效（实现fcc2908、验收133806e）；v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
+最近游戏验收为v0.13.38，用户对机制图标与五项UI所在包反馈“没有问题”，本轮临时包已核验清理；七套84帧角色动画保留v0.13.36验收；按当前源码/素材和本轮证据保存验收版本。此前v0.13.34提交be8fe43及附注标签保留。此前v0.13.25覆盖魔眼三敌人原作动画、居中放大与末关BGM，验收e047fda并已清理；v0.13.22覆盖打击/防御定稿，已清理临时包；v0.13.19覆盖本批英雄技能声音、科技/英雄技能Buff及随包法术/塔技能音画（实现9f87c8b、验收771e788、附注标签v0.13.19），临时包已清理；逐句语音、联机和读档专项未扩大认定。此前v0.13.16覆盖塔Buff原作建造图标及切换刷新（实现d1379a9）；v0.13.15覆盖基础塔建造音效（实现fcc2908、验收133806e）；v0.13.14覆盖四普通建造牌与I—III百科卡图（实现f4ed013，验收90b2dba）；v0.13.13覆盖卡图透蓝修复（实现5e6b7dd）；v0.13.10覆盖14张英雄技能/法术卡图，v0.13.9覆盖18张四级塔技能卡图；v0.13.8覆盖迪纳斯原版力量修正反馈；19科技卡图保留，逐图专项不扩大认定。v0.13.6为英雄语音修复与轮换反馈；v0.13.4为人体蜂房修复反馈；v0.13.0有五张多人牌用户反馈，v0.12.0有两张先古牌反馈，0.8.2对白已获正常通关反馈。不得将这些反馈合并成全部组合、每个读档点、全部联机组合或逐英雄逐句/全部卡图专项均已验收。
 
 ## 2. 已确认需求与角色身份
 
@@ -32,11 +32,23 @@ v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，
 
 用户选择露面的资深统帅并要求先画初稿。已使用内置image_gen生成v01全身人物：约四十多岁的男性形象、短发两鬓微白、短胡须、银灰铠甲/深蓝披风/少量金边，手持卷轴、另一手指挥、佩剑入鞘；这些细节是首稿创作，不是逐项获用户确认的设定。已查看四代kr4_comic5原图集和五代comic01/六代comic02静态漫画研究图作为画风参考，后两者不冒称精确原生页面。
 
-成品保存为[general-concept-v01.png](art/general/general-concept-v01.png)，完整提示词、内置工具记录、参考归档/角色与画风用途、尺寸/哈希见[sources.json](art/general/sources.json)。保存PNG为1024×1536，与工具生成原件SHA256一致；已目视查看全身/面容/双手道具/入鞘武器，无新增UI文字。用户认可人物形象，并明确其是剧情画风；保留作立绘/海报人物参考，游戏内单位画风另做。游戏内单位现以用户重新附图为基准生成七套84帧，攻击v02获认可后接入v0.13.36；选角背景保持定稿海报，其他15角色接口仍借用铁甲资源。角色玩法数据未改，v0.13.36已获用户游戏反馈通过。
+成品保存为[general-concept-v01.png](art/general/general-concept-v01.png)，完整提示词、内置工具记录、参考归档/角色与画风用途、尺寸/哈希见[sources.json](art/general/sources.json)。保存PNG为1024×1536，与工具生成原件SHA256一致；已目视查看全身/面容/双手道具/入鞘武器，无新增UI文字。用户认可人物形象，并明确其是剧情画风；保留作立绘/海报人物参考，游戏内单位画风另做。游戏内单位现以用户重新附图为基准生成七套84帧，攻击v02获认可后接入v0.13.36；选角背景保持定稿海报，其他9角色接口仍借用铁甲资源。角色玩法数据未改，v0.13.36已获用户游戏反馈通过。
 
 将军头像定稿：用户要求只参考尖塔二头像格式、保留当前将军画风。已从现装PCK只读提取铁甲/静默/储君的选角与小头像共6图；选角源纹理132×195，char_select_button内显示88×130（按钮100×148、Mask裁切），近景头肩；百科card_library.tscn的IroncladPool/Image及Shadow共用top_panel/character_icon_ironclad.png，源纹理88×88透明底，滤镜图像56×56、控件64×64、0.9缩放。用现装引擎独立项目解码CTEX，未启动游戏项目/Mod/存档。尺寸/绑定/源件与解码PNG SHA256见[格式来源](art/general/avatars/References/sources.json)。初次PCK目录偏移误读32，已改24后提取通过；百科类型名从场景核实为NCardLibrary而非NCardLibraryScreen，未使用失败输出作证据。
 
-内置image_gen分两次生成：选角版1032×1524、深蓝底细金边、头肩近景；小头像1254×1254、RGBA透明底、头部和少量蓝领。将军主参考为已认可人物基准，原版三角色只作构图/尺寸/透明格式参考；保持微白两鬓、短须、银甲蓝披风和两条简眉、省略眼睛，不套用尖塔画风。第二张额外参考第一张保持脸型。用户明确“这两个可以”，两图作为v01定稿原样归档，均与工具生成原件字节一致；小图Alpha范围0—255，选角全不透明。高分辨率原图尚未导出原生132×195/88×88，不冒称尺寸已可直接替换。图像/完整提示词/输入角色/尺寸/SHA256见[头像清单](art/general/avatars/sources.json)及[generation-v01.json](art/general/avatars/generation-v01.json)。当前不改C#、包版本或部署，不替换已有海报/单位/84帧/卡图；15个运行时视觉接口仍待替换，其中选角头像与百科小头像的美术已定。后续接入可派生原生尺寸与必要轮廓，保留已认可原图。
+内置image_gen生成的两张头像v01和三张能量美术均已获用户明确确认。5个母版、完整提示词、参考用途与SHA256保留在art/general/avatars及energy；import_general_ui_art.py整图等比导出选角132×195、小头像88×88、大槽256×256、正文24×24、费用74×74，不重画或改原稿。另派生灰度锁定头像、白色小头像轮廓、透明层，共8张PNG内嵌DLL，来源见Assets/GeneralUI/sources.json。用户确认素材与游戏显示验收分别记录。
+
+运行时v0.13.37：GeneralUIAssets读取内嵌PNG为ImageTexture，通过TakeOverPath注册8个res://KingdomGeneral/ui专属路径；静态只缓存不可变纹理，不保存玩家状态。AssetCache.GetAsset精确匹配非泛型私有方法并仅拦截8路径，CreateSession排除这些路径，防止原生菜单边界Dispose和线程预加载释放/重载虚拟资源；其他路径完全保留。原版选角getter返回CompressedTexture2D，不能直接返回ImageTexture；仅适配NCharacterSelectButton的Init/LockForAnimation/DebugUnlock/UnlockIfPossible/AnimateUnlock.MoveNext共6处TextureRect调用。General.CustomIcon及两个纹理入口共用Small/SmallOutline；CustomEnergyCounter在第1层放大槽、其他层透明，沿用BaseLib真实能量Label/VFX与更新。CardPool使用BaseLib自有EnergyColorName，BigEnergyIconPath为费用74×74、TextEnergyIconPath为正文24×24，RelicPool共用前缀；不得混成HUD图片。
+
+能量描述写法：正式JSON的card_text维持可读的“获得N点能量”，generate_card_catalog.py在表示层输出{energyPrefix:energyIcons(N)}，由原版CardModel/RelicModel提供energyPrefix，BaseLib将路径指向将军Inline.png。1—3枚重复符号，0及≥4数字加一枚图标；能量支付/累计同样只改显示，费用降减、金币、冷却和伤害不替换。SmartFormat能量表达式必须按完整token比较；再来一波2→3保留前2枚，仅新增1枚进入IfUpgraded绿色分支。军粮、商人行会、再来一波、艾斯酷特、联合阵线、维兹南共6牌与烈阳宝石正文转换，99牌数值、费用、关键词不变。GeneralPassivePower为可能复用牌面文本提供专属前缀；其动态Bonus正文保持现有描述。
+
+验证与边界：Release零警告零错误；GeneralUIChecks共27项，实际安装BaseLib能量格式和将军补丁，核对5方法6调用、8内嵌导出哈希、自有/其他角色费用路径、2→3符号及仅新增符号绿色；99模型、198基础/升级描述、99预览及全部既有SmokeTests通过。首次Harmony遇GetAsset泛型重载歧义，已改显式非泛型匹配后重跑通过。import_general_ui_art.py --check、6头像/7能量原生参考哈希核验通过。独立现装引擎test_general_ui_render.py在最小PCK验证8虚拟资源、RichTextLabel内嵌图标、3个HUD文字状态及节点清理后缓存保留，并保存preview.png/result.json；不运行游戏项目/Mod/存档，不冒称实际选角或战斗验收。探针首次将PNG解码副作用写在release构建被移除的assert中，已改为实际调用和显式失败退出后通过。五项UI随v0.13.38获用户包级反馈；菜单往返全部组合、卡牌费用/X及联机/读档仍单列专项；不得据独立探针扩大验收。角色17接口已接8项、余9项，正文及卡牌费用图标另计2入口。临时部署/退出清理遵守第7节，用户反馈前不创建验收标签。
+
+自创Power图标：用户先确认法术冷却蓝沙漏v01，再建议双英雄改为圣骑士＋黑暗屠杀者，并认可新v02。绘制前查看已提取四代圣骑士与六代enemy_dark_slayer百科图、原作呼叫援军/灵魂冲击/月铸剑刃技能及科技按钮；不把六代守卫骑士当圣骑士。两张定稿为1254×1254 RGBA、Alpha0—255，SHA256分别9188a35253df2e98843c549f046ab394b36c0fe17a40c12c48139e142ae99d00/b399c3a1d54d18f8cf21d1477a52a93a3e7a2a898468d8d940db49dbd411d7d6。原PNG、完整提示词/输入角色与原件哈希位于art/general/power-icons；旧骑士＋法师v01仅留历史，不入包。import_mechanism_power_icons.py整图LANCZOS导出256×256，保留Alpha，无抠裁/填底/重画，--check逐字节及像素哈希可复现。
+
+v0.13.38实现：GeneralMechanismPowerIcons只有GeneralCooldownPower→Cooldown、GeneralDualHeroPower→DualHero两项白名单，读取Assets/MechanismPowerIcons内嵌PNG与不可变纹理缓存；GeneralHeroPortraits的既有Icon/BigIcon前缀及CombatIcon/CombatFlashIcon共用TryGet，覆盖原生血条、闪光、大图和HoverTip。保持唯一NPower.Reload转译入口，无新增Harmony补丁/Power模型/玩法状态。卡图不替换，冷却显示数量及明细、双英雄不可叠加与替换顺序、音效不改。非英雄用途从35/41增至37/41，剩流血、灼伤、诅咒、联合阵线4种；这只是图标数量，不改变卡牌数或角色9待补接口。
+
+验证：Release零警告零错误；MechanismPowerIconChecks65项核对2PNG签名/尺寸/内嵌SHA256、全部具体Power白名单隔离、原生Icon/BigIcon/血条/闪光/HoverTip及mutable同缓存、唯一Reload调用；99模型、198描述、99升级预览与全部既有回归通过，五项UI27项和136遗物检查保持通过。test_mechanism_power_icons_render.py使用现装引擎独立最小PCK，在深底绘制2图×32/64/128三规格、RGBA实际解码及截图，preview.png已目视检查；不运行游戏项目/存档，不冒称实际游戏验收。仅DLL＋清单包/49原生资源路径、介绍/事件文案检查通过。检测游戏已退出后，以general-ui-baseline.py after→Remove→cleanup核验清理v0.13.37，6本体/8其他Mod及完整集合与before一致；旧五项UI未获反馈，不补验收标签，全部保留于v0.13.38。新包采用独立mechanism-power-icons-baseline.py基线，用户现反馈“没有问题”，确认无游戏进程后按本轮after→Remove→cleanup清理，两文件归属/哈希与6本体/8其他Mod及完整集合均核对通过；保存v0.13.38验收，v0.13.37无独立验收标签。
 
 关卡内单位与动作准备：只读核对现装sts2.dll的CharacterModel、五角色AnimationStates、CreatureAnimator/AnimState及BaseLib3.4.7的SetupAnimationState。七种公共表现为普通待机、生命不高于25%的低血量待机、攻击、施法、受击、死亡、放松循环；PowerUp默认使用cast，并非第八种独立造型。攻击延迟0.15秒，施法通常0.25秒、死灵法师0.4秒，均不等于片段总时长。旧提供源码仅六种，BaseLib辅助方法亦无低血量分支/PowerUp别名，当前接入已显式映射；不将revive/stun常量当作所有角色必需片段。类型/程序集SHA256、状态及特殊触发见[动画证据](reference/general-character-animation-evidence.json)。控制器检查未逐条播放Spine二进制；原创逐帧素材及下述v0.13.36运行时已实现；不宣称原版Spine逐段实播验证。
 
@@ -70,7 +82,7 @@ GeneralCharacterAnimationState是节点专属表现状态：Idle按当前生命�
 
 三份文档原条目与正式总状态同步，回读磁盘及git diff核验；4张原创成品与工具原件SHA256一致，5项海报参考和加载图集来源核验，99牌与兵种逐项不变，CSV导出无内容差异、部署目录不存在。人物v01保留开发参考；海报v03于v0.13.35接入、随v0.13.36获包级反馈；所有宽高比等专项不扩大认定，最新验收版本v0.13.36。
 
-选角定稿接入：用户明确“这版可以当选择角色时的海报”，锁定v03原PNG（1672×941，SHA256 d87a060bc2fbec74827d1749612f47a9d086bf50231495bb8f2b006036ff48ba），复制到Assets/CharacterArt/GeneralSelectionPoster.png并内嵌DLL；仅该定稿及sources.json入包，人物/参考/中间版本留docs/art/general。使用DOTNET_ROLL_FORWARD=Major运行已有ilspycmd只读核对现装sts2.dll，确认SelectCharacter、OnLocalCharacterChangedForRandom、AfterMultiplayerStarted都在AnimatedBg下按真实角色Id.Entry命名背景，且_bgContainer为Control。BaseLib现有CustomCharacterSelectBg只提供场景路径，因此保留原生可预加载场景作后备，新增GeneralSelectionPoster后缀只替换当前将军背景，不复制原生UI/大厅逻辑、不改本体或PCK。TextureRect为FullRect、IgnoreSize、KeepAspectCovered、MouseFilter.Ignore；保持比例居中铺满，非原图比例窗口允许裁边，不拉伸。战斗角色现另由v0.13.36接入，其余15角色视觉接口继续占位。
+选角定稿接入：用户明确“这版可以当选择角色时的海报”，锁定v03原PNG（1672×941，SHA256 d87a060bc2fbec74827d1749612f47a9d086bf50231495bb8f2b006036ff48ba），复制到Assets/CharacterArt/GeneralSelectionPoster.png并内嵌DLL；仅该定稿及sources.json入包，人物/参考/中间版本留docs/art/general。使用DOTNET_ROLL_FORWARD=Major运行已有ilspycmd只读核对现装sts2.dll，确认SelectCharacter、OnLocalCharacterChangedForRandom、AfterMultiplayerStarted都在AnimatedBg下按真实角色Id.Entry命名背景，且_bgContainer为Control。BaseLib现有CustomCharacterSelectBg只提供场景路径，因此保留原生可预加载场景作后备，新增GeneralSelectionPoster后缀只替换当前将军背景，不复制原生UI/大厅逻辑、不改本体或PCK。TextureRect为FullRect、IgnoreSize、KeepAspectCovered、MouseFilter.Ignore；保持比例居中铺满，非原图比例窗口允许裁边，不拉伸。战斗角色现另由v0.13.36接入，其余9角色视觉接口继续占位。
 
 验证：Build-General.ps1及SmokeTests Release零警告零错误；新增7项检查从真实DLL读取PNG核对定稿SHA256/签名/尺寸/内嵌来源清单，并实际安装三个Harmony后缀，验证现装私有字段参数绑定，随后仅撤销测试补丁。99模型、198描述、卡牌/对白目录及既有全部回归通过，含5196特效检查；没有把无Godot的模型/补丁检查称为真实画面测试。初次构建缺Helpers命名空间、测试清理误用当前Harmony没有的UnpatchSelf及旧测试版本断言均已修正，最终重跑通过。verify_character_assets.py核对51资源路径、介绍/事件正文及仅DLL/清单包通过；三文档回读、4原创图/参考哈希、99牌与兵种不变及git diff --check通过。海报实现版本为0.13.35，现随0.13.36包获用户整体游戏反馈并已清理；仅DLL/清单，未改存档或本体，不补造v0.13.35游戏验收标签。宽高比/重复切换等专项仍可继续，用户定稿PNG不得自行重画。
 
@@ -96,7 +108,7 @@ GeneralSupplementalPortraits按4个DesignId路由内嵌PNG并缓存不可变纹�
 
 GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立GeneralGeneralEpic.OnPlay调用，仅IsFirstInSeries播放；多人指定队友牌须先通过目标校验，播放归施法者一次，不按受益玩家人数重复。基础/升级、手动/自动共用；重复结算、多段、Buff自然触发和描述预览不重播。独立AssetFile定位DLL原件，BaseLib SFX、原音量、非循环，声音异常不阻断牌效。展示进度弱附着PlayerCombatState、按玩家/DesignId隔离，本场保留、新战斗重置，不消耗玩法随机流。勇气旗帜两层同时播放，誓言守护者两句循环；出牌即播放，不复制背负宿命之人原动画1.2秒延时。extract_hero_skill_audio.py --check静态核对原实体/技能槽位animation/sound寄存器关系及plist路径、音频字节和哈希，不执行Lua、不改原作文件。
 
-14种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power余6种用途缺图。 163项图标专项及既有回归通过：真实基础/升级皇家号令出牌生成GeneralTurnTowerDamagePower，与该牌CustomPortrait为同一纹理；Icon/BigIcon、血条小图/闪光及HoverTip均路由同源图标，保持唯一Reload调用点。新增皇家测试夹具提供两张实际可抽牌，避免空牌库调用未载入的combat_messages思考气泡；不改游戏代码处理抽牌。v0.13.19原13种图标已有游戏反馈，本轮皇家图标待游戏复测；不扩大为联机/读档全部通过。
+14种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power余4种用途缺图（本轮另补冷却/双英雄）。 163项图标专项及既有回归通过：真实基础/升级皇家号令出牌生成GeneralTurnTowerDamagePower，与该牌CustomPortrait为同一纹理；Icon/BigIcon、血条小图/闪光及HoverTip均路由同源图标，保持唯一Reload调用点。新增皇家测试夹具提供两张实际可抽牌，避免空牌库调用未载入的combat_messages思考气泡；不改游戏代码处理抽牌。v0.13.19原13种图标已有游戏反馈，本轮皇家图标待游戏复测；不扩大为联机/读档全部通过。
 
 17名常规英雄＋杰拉尔德先古变体，共18种Power。先结算卡牌即时效果再驻场；默认一名，双英雄模式允许两名不同英雄，满额替换最早者，同名重打不叠加或刷新顺序。每回合计数切走切回不刷新。迪纳斯首次召集新兵+4最大/当前生命和原版2点力量，不再修改基础攻击；力量正常叠加并用于士兵伤害和预览，已授予的力量不随英雄离场移除。电云首次直接攻击得7金币，波恩哈特只认将军直接攻击加毒，二者排除塔/士兵/持续伤害/自伤；完整数值见正式牌表。
 
@@ -428,13 +440,17 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 - [x] v0.13.36包获用户游戏反馈通过并完成临时包清理；角色大小/脚底及当前动作保持。
 - [ ] 继续选角海报重复/随机切换、不同宽高比及联机读档专项；包级反馈不代替全部专项。
 - [x] 认可人物基准/攻击v02后，将7套84帧透明动作接入v0.13.36，构建、162项专项与原生84帧播放通过。
-- [ ] 继续低血量/复活/死亡全部组合、完整读档与联机专项；其他15角色视觉接口待接入，其中选角/百科小头像v01已定稿、美术不再待制作。
+- [ ] 继续低血量/复活/死亡全部组合、完整读档与联机专项；其他9角色视觉接口待接入；5项头像/能量美术已接入v0.13.37，待显示反馈。
 - [x] 仅参考原版头像格式生成两张将军头像v01，用户确认定稿；原图/提示词/格式来源/哈希归档。
-- [ ] 将头像按原生132×195/88×88导出并接入相应角色接口，锁定头像与轮廓另行制作；本轮没有构建或部署。
+- [x] 用户明确确认五项；已统一接入头像、能量槽、正文符号及费用角标，6牌/烈阳宝石正文改为原版能量图标格式。
+- [x] 头像按132×195/88×88、能量按256×256/24×24/74×74导出；锁定灰度图与白轮廓同源派生，Release构建和27项UI专项/136遗物检查及全部既有回归通过。
+- [x] v0.13.37未获用户反馈，按after→Remove→cleanup核验清理；五项UI继续保留于v0.13.38，不创建v0.13.37验收标签。
+- [x] v0.13.38获用户反馈“没有问题”，临时包已核验清理；按本轮独立基线保存验收版本。
+- [ ] 生成将军商店与火堆循环：先核对现装NMerchantCharacter.relaxed_loop、火堆按幕overgrowth/hive/glory_loop及原生锚点，保持认可人物和真实逐帧动作，草稿先供用户查看。
 
 v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；v0.13.23士兵原作图片与动画已获用户游戏反馈通过，临时包已核验清理。
 
-- [x] 打击/防御原创插画已获用户反馈并清理；士兵原作动画v0.13.23已验收；魔眼三敌人动画及v0.13.25居中放大/BGM已获用户反馈通过并清理，继续角色、遗物/药水/事件、其余6种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
+- [x] 打击/防御原创插画已获用户反馈并清理；士兵原作动画v0.13.23已验收；魔眼三敌人动画及v0.13.25居中放大/BGM已获用户反馈通过并清理，继续角色、遗物/药水/事件、其余4种非英雄Power图标。12塔建造音效、百科卡图逐图与全部先古/模糊遮罩显示专项继续保留，本次透蓝反馈不代替这些专项。
 - [ ] 继续逐英雄逐句/联机语音与英雄卡图原生显示专项；本轮反馈不替代全部组合。
 - [ ] 检查完整战斗继续存档、状态恢复与各事件读档节点；现有本地用例不替代游戏内恢复测试。
 - [ ] 扩展不同角色队伍、多个将军、宠物共存、全部联机组合与断线重连的实测。

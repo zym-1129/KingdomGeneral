@@ -1,0 +1,128 @@
+{
+  "tool": "built-in image_gen",
+  "masterCount": 3,
+  "entries": [
+    {
+      "id": "spell-cooldown",
+      "file": "general-spell-cooldown-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-122f4756-dee1-4a71-b47b-9159bc487496.png",
+      "sha256": "9188a35253df2e98843c549f046ab394b36c0fe17a40c12c48139e142ae99d00",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        57,
+        67,
+        1226,
+        1224
+      ],
+      "targetPower": "GeneralCooldownPower",
+      "userApproved": true,
+      "runtimeIntegrated": true,
+      "status": "User approved final master; v0.13.38 code integrated; game feedback pending",
+      "runtimeAsset": "Cooldown.png",
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+    },
+    {
+      "id": "dual-hero",
+      "file": "general-dual-hero-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-b658bf60-005f-407c-acfd-b8e44d498935.png",
+      "sha256": "57a06137db9e9278ccf2a6efc576d02db24772f24ac8e5f018ea740703177929",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        40,
+        41,
+        1221,
+        1172
+      ],
+      "targetPower": "GeneralDualHeroPower",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "status": "Superseded composition: knight + mage; user requested paladin + dark slayer instead",
+      "active": false
+    },
+    {
+      "id": "dual-hero-v02",
+      "file": "general-dual-hero-v02.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-fc2ce61b-d94a-47c3-8115-3f22c3c5d931.png",
+      "sha256": "b399c3a1d54d18f8cf21d1477a52a93a3e7a2a898468d8d940db49dbd411d7d6",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        53,
+        1254,
+        1228
+      ],
+      "targetPower": "GeneralDualHeroPower",
+      "userApproved": true,
+      "runtimeIntegrated": true,
+      "active": true,
+      "status": "User approved final master; v0.13.38 code integrated; game feedback pending",
+      "completePrompt": "generation-dual-hero-v02.json",
+      "referenceInputs": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/SupplementalPortraits/SourceImages/KR4_Paladin_reference.png",
+          "sha256": "5e8cdeb9af9293876bb1a41a53a61a648909d8e47f5417c5906986e71ffcd1ef",
+          "role": "KR4 original paladin identity; not KR6 guard knight"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/SupplementalPortraits/SourceImages/KR6_DarkSlayer_reference.png",
+          "sha256": "21ac612edba38b9db82bbfa015b936ec87564940c8f259c88b5d919997fee6d8",
+          "role": "KR6 original enemy_dark_slayer identity; ignore opposing guard knight"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_REINFORCEMENTS.png",
+          "sha256": "91a4d9aa2fd389cae6a5b9881b082c307bc574b733426847ef58f1eb88332554",
+          "role": "Original Kingdom Rush skill/technology icon drawing style"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_LEGION_DISCIPLINE.png",
+          "sha256": "efa5daf4ceceb7b260127eb6664f73c459a8ae950908798d498534cfb1bb35db",
+          "role": "Original Kingdom Rush skill/technology icon drawing style"
+        }
+      ],
+      "runtimeAsset": "DualHero.png",
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+    }
+  ],
+  "referenceInputs": [
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_REINFORCEMENTS.png",
+      "sha256": "91a4d9aa2fd389cae6a5b9881b082c307bc574b733426847ef58f1eb88332554",
+      "role": "Original Kingdom Rush in-game skill/technology icon drawing style; not an edit target"
+    },
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_SOUL_IMPACT.png",
+      "sha256": "27e7158cb2fe79af381d95a7f60c7fc4a846c544c8988672d5e40c3ca28f64dd",
+      "role": "Original Kingdom Rush in-game skill/technology icon drawing style; not an edit target"
+    },
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_LEGION_DISCIPLINE.png",
+      "sha256": "efa5daf4ceceb7b260127eb6664f73c459a8ae950908798d498534cfb1bb35db",
+      "role": "Original Kingdom Rush in-game skill/technology icon drawing style; not an edit target"
+    }
+  ],
+  "completePrompts": "generation-v01.json",
+  "status": "Two approved masters integrated in0.13.38; actual in-game feedback pending",
+  "activeMasterCount": 2,
+  "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+}

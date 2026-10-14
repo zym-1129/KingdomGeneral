@@ -1,0 +1,28 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "referenceRoles": [
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_REINFORCEMENTS.png",
+      "role": "Original Kingdom Rush in-game skill/technology icon drawing style; not an edit target"
+    },
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_SOUL_IMPACT.png",
+      "role": "Original Kingdom Rush in-game skill/technology icon drawing style; not an edit target"
+    },
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_LEGION_DISCIPLINE.png",
+      "role": "Original Kingdom Rush in-game skill/technology icon drawing style; not an edit target"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "spell-cooldown",
+      "prompt": "Create one square game status/buff icon: SPELL COOLDOWN. The supplied images are visual style references from Kingdom Rush original skill/technology icons, not objects to copy. Match their hand drawn cartoon game UI aesthetic: bold very dark brown outlines, chunky deliberately simplified shapes, flat saturated color fills, a few hard edged highlight/shadow facets, crisp silhouette and readable at 32 pixels. Main subject one upright magical hourglass: warm brown-and-gold chunky top and bottom supports, two short side posts, pinched pale cyan glass chambers, bright blue sand collected below with a short stream falling from the upper chamber. Strong symmetric recognizable hourglass silhouette. The two sand chambers and central constriction must remain plainly visible. Nearly front view, slight hand-drawn asymmetry, generous simple proportions. A very small blue magical accent integrated into the glass is fine; no floating tiny decoration. Single isolated icon centered, fills about 85 percent of square, entire object visible. TRUE transparent RGBA background, no scene, no opaque square or button frame, no cast ground shadow, no background glow. No text, no letters, no numerals, no clock hands, no arrows. This is original artwork in the Kingdom Rush in-game skill icon drawing style, not a realistic render, not portrait comic art, not pixel art, not glossy 3D, not an ornate mobile RPG item."
+    },
+    {
+      "id": "dual-hero",
+      "prompt": "Create one square game status/buff icon: DUAL HERO MODE, two different heroes simultaneously on the battlefield. Supplied images are visual style references from Kingdom Rush original skill/technology icons, not objects to copy. Match Kingdom Rush in-game skill icon drawing: thick dark brown near-black outlines, chunky simplified shapes, flat saturated colors, two or three hard edge shaded facets, bold silhouette readable at 32 pixels. Show exactly TWO adjacent heroic head-and-shoulder bust emblems, at equal scale and height, both facing mostly forward with a slight outward turn. Left hero a simple silver armored knight with cobalt blue helmet crest and blue collar; right hero a simple deep purple hooded battle mage with warm tan face, simplified brow mark and violet collar. These are generic hero archetypes, not copies of particular named characters. Keep faces extremely schematic, not realistic. Both heads clearly separate; a small overlap only at their inner shoulders joins them into one compact wide emblem. Approximately equal area for each hero, no third head, no hands or weapons. Clear pair instantly recognizable. Both heroes fully visible, centered filling about 85 percent of square. TRUE transparent RGBA background, no rectangular button frame or scenery, no background glow or cast shadow. No text, no numbers, no plus sign, no lettering. Original cartoon game UI artwork; no photorealism, no 3D, no detailed faces, no comic cover style, no pixel art."
+    }
+  ]
+}

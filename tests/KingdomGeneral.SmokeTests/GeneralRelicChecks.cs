@@ -47,6 +47,8 @@ internal static class GeneralRelicChecks
         {
             Check(!string.IsNullOrWhiteSpace(relic.Title.GetFormattedText()), "Native relic title: " + relic.DesignId);
             Check(!relic.DynamicDescription.GetFormattedText().Contains("???"), "Native relic description: " + relic.DesignId);
+            if (relic is GeneralSunGem)
+                Check(relic.DynamicDescription.GetFormattedText().Contains("[img]res://KingdomGeneral/ui/Inline.png[/img]"), "Sun gem uses General inline energy symbol");
             Check(!relic.Flavor.GetFormattedText().Contains("???"), "Native relic flavor: " + relic.DesignId);
         }
         new Harmony("KingdomGeneral.HeadlessOrobasUpgrade").CreateClassProcessor(typeof(CustomRelicModel).Assembly

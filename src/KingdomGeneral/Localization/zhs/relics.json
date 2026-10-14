@@ -28,7 +28,7 @@
   },
   "GENERAL_RELIC_SUN_GEM": {
     "title": "烈阳宝石",
-    "description": "每回合首次建造或升级防御塔时，获得[blue]1[/blue]点能量。",
+    "description": "每回合首次建造或升级防御塔时，获得{energyPrefix:energyIcons(1)}。",
     "flavor": "日光穿透云层，也穿透敌人的防线。"
   }
 }

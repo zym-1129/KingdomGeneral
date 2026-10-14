@@ -1,0 +1,39 @@
+{
+  "masterCount": 2,
+  "entries": [
+    {
+      "key": "Cooldown",
+      "file": "Cooldown.png",
+      "source": "docs/art/general/power-icons/general-spell-cooldown-v01.png",
+      "sourceSha256": "9188a35253df2e98843c549f046ab394b36c0fe17a40c12c48139e142ae99d00",
+      "sha256": "9bf7a593d61a89752301f15be1e0c1e28176557038a491242dafd99ede87400d",
+      "pixelSha256": "7c6aa7a77907df6a6e10eab78d318550a9848fb9d2e9c612f6767a01e19fc839",
+      "size": [
+        256,
+        256
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "method": "Whole approved master resized using Pillow premultiplied-alpha LANCZOS; no crop, repaint or background fill"
+    },
+    {
+      "key": "DualHero",
+      "file": "DualHero.png",
+      "source": "docs/art/general/power-icons/general-dual-hero-v02.png",
+      "sourceSha256": "b399c3a1d54d18f8cf21d1477a52a93a3e7a2a898468d8d940db49dbd411d7d6",
+      "sha256": "04e15d1a26bed54d27e32d5b9e5e06cc11b0191e8fabe0669dd335813e938f63",
+      "pixelSha256": "309ff322b8aa4377ffe4531074754009b139df8bed57624292e486bf7e8c282e",
+      "size": [
+        256,
+        256
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "method": "Whole approved master resized using Pillow premultiplied-alpha LANCZOS; no crop, repaint or background fill"
+    }
+  ]
+}

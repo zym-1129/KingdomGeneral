@@ -57,6 +57,7 @@ def upgrade_effect(card):
 
 def format_card_text(text, card):
     """Format authored presentation text without reinterpreting its rules."""
+    text = re.sub(r"(\d+)点能量", lambda m: "{energyPrefix:energyIcons(" + m[1] + ")}", text)
     # Placeholder custom keywords keep their established display-only path.
     if not card["id"] in IMPLEMENTED:
         if "防御塔" in card["keywords"]:
@@ -98,7 +99,7 @@ def upgrade_description(base, upgraded):
     # show colors its entire upgraded branch in an upgrade preview. Keep shared
     # text outside it. Treat whole numbers and gold spans as indivisible tokens
     # so e.g. 10 -> 12 highlights 12, and color tags never cross a branch boundary.
-    tokens = r"\[gold\].*?\[/gold\]|\d+|."
+    tokens = r"\{energyPrefix:energyIcons\(\d+\)\}|\[gold\].*?\[/gold\]|\d+|."
     before = re.findall(tokens, base, flags=re.DOTALL)
     after = re.findall(tokens, upgraded, flags=re.DOTALL)
     parts = []
@@ -107,6 +108,11 @@ def upgrade_description(base, upgraded):
     ).get_opcodes():
         old = "".join(before[start:end])
         new = "".join(after[new_start:new_end])
+        a = re.fullmatch(r"\{energyPrefix:energyIcons\((\d+)\)\}", old)
+        b = re.fullmatch(r"\{energyPrefix:energyIcons\((\d+)\)\}", new)
+        if operation != "equal" and a and b and 0 < int(a[1]) < int(b[1]) <= 3:
+            parts.append(old + "{IfUpgraded:show:{energyPrefix:energyIcons(" + str(int(b[1])-int(a[1])) + ")}|}")
+            continue
         parts.append(old if operation == "equal" else "{IfUpgraded:show:" + new + "|" + old + "}")
     return "".join(parts)
 

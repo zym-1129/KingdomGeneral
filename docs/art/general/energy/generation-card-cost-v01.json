@@ -1,0 +1,23 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: stylized-concept. Asset type: General's CARD TOP-LEFT ENERGY COST EMBLEM, separate artwork from the large HUD counter and24px inline energy symbol, draft v01.\nReference roles: Image1 approved General large energy counter, palette/design family only. Image2 approved inline energy square, matching palette/square motif only. Image3 native STS2 card energy cost emblem, FORMAT/small-corner-badge readability only, not its red/orange color. Image4 approved General unit, Kingdom Rush gameplay flat-color style only, do not depict character.\nCreate exactly ONE centered front-facing compact mostly-square emblem with short chamfered corners on actual TRANSPARENT square background. Native eventual icon is74x74pixels, drawn at high resolution. Four sides upright, NOT a diamond, NOT a circular orb. Match rich royal/sapphire-blue core, warm gold border, dark-brown silhouette of approved General energy assets. NEW smaller card-cost version: a single clean CONTINUOUS GOLD RIM of uniform modest thickness, neatly beveled four corners, only one broad highlight at upper-left and one dark gold shadow at bottom-right. REMOVE oversized separate gold corner stones, chunky corner protrusions, pillars, flourish and many fine facets of the large counter. The rim should be sturdy and readable at card-corner size without overwhelming the blue core.\nAn opaque solid dark sapphire BLUE CENTER occupies about65%of total emblem width and height, calm and uninterrupted, reserved for the game's separately rendered WHITE COST NUMBER or X. Do NOT draw any digit, letter, X, fraction, energy glyph, crest, inner outline, symbol or text anywhere in the actual art. Add just a slim brighter blue edge facet near the rim, keep the entire middle flat dark blue and uncluttered. Emblem fills about85%canvas, centered, all edges safely within transparent padding. Crisp Kingdom Rush4/5/6 gameplay UI illustration, simple flat planes, clean dark contour, no photographic/3Drender gloss, no painterly blur. No background, tile, shadow, glow, aura, rays, sparkle, weapon, scroll, crown, character, watermark, comparison board or extra object. Only one clean empty card-cost badge; alpha0outside, opaque colored interior.",
+  "output": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e as C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-c620c7b4-033a-464d-98d6-c2f6ebc670e1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "references": [
+    {
+      "path": "docs/art/general/energy/general-energy-counter-v01.png",
+      "role": "approved General large counter palette and design family"
+    },
+    {
+      "path": "docs/art/general/energy/general-energy-icon-v01.png",
+      "role": "approved inline icon family"
+    },
+    {
+      "path": "docs/art/general/energy/References/card-cost-icon.png",
+      "role": "native card-cost format only"
+    },
+    {
+      "path": "docs/art/general/animations/Reference/general-unit-approved.png",
+      "role": "General gameplay style/palette only"
+    }
+  ]
+}

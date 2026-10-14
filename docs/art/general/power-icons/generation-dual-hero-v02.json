@@ -1,0 +1,23 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Create a new transparent square DUAL HERO MODE status icon for a Kingdom Rush character mod. Exactly TWO head-and-shoulder busts beside each other, equally prominent: Kingdom Rush 4 PALADIN on LEFT, Kingdom Rush 6 DARK SLAYER on RIGHT. Reference image1 is the ACTUAL PALADIN design: use the silver-white knight with tiny blue plume, simple closed silver helmet and horizontal black visor, silver-white shoulder armor and royal-blue cape/collar. This is not a gold-armored guard knight. Keep no face visible, no gold faceplate, no gold cross, no oversized Roman blue mohawk, no T-shaped helmet face opening. Reference image2 is ONLY for the BLACK DARK SLAYER (the dark warrior in upper/middle-left of that encyclopedia picture), NOT the blue/gold soldiers he fights: heavy charcoal-black layered armor, distinctive short curved horns on helmet, TWO small red glowing eye slits, pointed shoulder armor. Preserve the silhouette of both original Kingdom Rush units. References3 and4 control GAME SKILL ICON STYLE only: thick dark brown/black outlines, chunky simple hand drawn forms, flat saturated colors, sparse hard-edge cel-shading, slightly irregular cartoon contours. Do not use the realistic style or detailed portrait/comic art. Show only heads and a small amount of upper shoulders/collars, not full bodies; no hands, no weapons, no shields. Left and right busts same size, almost front-facing with slight outward turn, shoulders touch/overlap a little at center, one compact wide double-hero emblem. No third head. Maximize small-icon recognition: large helmets, broad color masses, simplified armor, no tiny engravings. Light silver and cobalt blue left versus near-black/grey and red accents right. Entire emblem centered with all horn tips and shoulders inside canvas, fills85percent of square. TRUE TRANSPARENT RGBA background. No scene, no opaque button plate, no framing border, no caption, no text, no numbers, no plus symbol, no ground shadow, no background glow. The original units should remain recognizable in Kingdom Rush in-game icon artwork.",
+  "referenceRoles": [
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/SupplementalPortraits/SourceImages/KR4_Paladin_reference.png",
+      "role": "KR4 original paladin identity; not KR6 guard knight"
+    },
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/SupplementalPortraits/SourceImages/KR6_DarkSlayer_reference.png",
+      "role": "KR6 original enemy_dark_slayer identity; ignore opposing guard knight"
+    },
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_REINFORCEMENTS.png",
+      "role": "Original Kingdom Rush skill/technology icon drawing style"
+    },
+    {
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_LEGION_DISCIPLINE.png",
+      "role": "Original Kingdom Rush skill/technology icon drawing style"
+    }
+  ]
+}

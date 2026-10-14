@@ -1,0 +1,39 @@
+{
+  "tool": "built-in image_gen",
+  "large": {
+    "prompt": "Use case: stylized-concept. Asset type: General's LARGE COMBAT ENERGY COUNTER BASE ART for a Slay the Spire2 character mod, draft v01.\nInput1 is the approved General unit: use ONLY its Kingdom Rush4/5/6 gameplay illustration style and blue/gold/silver palette, no person. Input2 is original STS2 energy cost icon: FORMAT/silhouette/readability reference only, not its red/orange colors. Input3 is original STS2 counter layer: reference for centered transparent framing only.\nCreate ONE centered UI emblem on a genuinely transparent square canvas, roughly1024x1024 high-res master, eventual source256x256 displayed128x128. Front-facing flat orthographic icon, no perspective or rendered-object mockup. Shape is a sturdy SQUARE ENERGY GEM/COMMAND SEAL with subtly chamfered four corners (short corner cuts, still visibly square), thick warm golden armor-like beveled frame with a dark brown contour and broad simple light/shadow planes. Blue central gem/inset matches the General's vivid blue cape, richer dark sapphire in the middle. Outer dimensions about86%canvas, fully within bounds with generous transparent padding. Use clean readable Kingdom Rush game UI shapes, limited flat colors, crisp thick contours, restrained hard-edged facet highlights, no painterly realism or soft glossy3D.\nCRITICAL: the middle60%width and40%height is a calm, uninterrupted dark sapphire surface, low detail, reserved for the game's separately rendered white3/3 energy digits. Do NOT draw any digits, letters, fraction, symbol, crest, crown, sword, scroll, portrait or inner mark in this area. No text anywhere. Make it a handsome blank numerical counter base with a matching blue-and-gold border. At most tiny silver edge accents, no elaborate flourishes, chains, wings or spikes. No circular orb; no surrounding frame/tile/background; no glow, rays, bloom, ground shadow or black/white matte. Outside emblem alpha0, emblem interior opaque. Exactly one standalone energy-counter illustration.",
+    "output": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e as C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-78b9365e-fdfc-41fb-9150-62ab2e478323.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "references": [
+      {
+        "path": "docs/art/general/animations/Reference/general-unit-approved.png",
+        "role": "General palette and Kingdom Rush gameplay UI style"
+      },
+      {
+        "path": "docs/art/general/energy/References/card-cost-icon.png",
+        "role": "native silhouette/readability format only"
+      },
+      {
+        "path": "docs/art/general/energy/References/large-layer-1.png",
+        "role": "native centered framing only"
+      }
+    ]
+  },
+  "small": {
+    "prompt": "Use case: stylized-concept. Asset type: General SMALL ENERGY SQUARE ICON for inline card/relic descriptions and card cost markers, draft v01.\nInput1: just-generated General large energy counter, AUTHORITATIVE design/palette reference. Input2: approved General unit, Kingdom Rush gameplay line/color STYLE only, do not include person. Input3: native STS2 small inline energy icon, readability/transparent framing FORMAT ONLY, not red colors.\nCreate ONE small, very simple front-facing BLUE SQUARE GEM in a GOLD BEVELED RIM on a genuinely fully transparent SQUARE canvas. High-resolution master, eventual tiny24x24 inline icon and74x74 cost emblem. Keep matching sapphire/cobalt blue and warm golden yellow of the large counter but dramatically simplify for tiny display. Compact mostly-square silhouette with four short chamfered corners, not a diamond and not a circle. One continuous sturdy gold frame, just two broad gold highlight/shadow planes, dark-brown outer contour, blue gem interior with only3or4 broad facets. The shape fills about84%canvas, centered, all edges inside transparent margins. The blue face is an uninterrupted clean flat-color core; NO symbol, numbers, letters, fraction, text or crest. Do not leave a giant blank numerical panel: this is the inline symbol version, a compact blue energy jewel with thin gold rim. Match the native game's readability at24px, use Kingdom Rush simple clean flat UI illustration style from the General.\nNo fancy protruding corner ornaments, rosettes, tiny bevels, multiple nested rings, sparkles, glow, rays, bloom, shadows, gradients into background, blur, perspective, 3D rendering or photoreal material. No background square/tile behind icon, no UI mockup, no comparison board, no multiple icons. Opaque colored icon interior, alpha0outside.",
+    "output": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e as C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-00a50f64-7729-48e2-b3d2-e3eccf89062e.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "references": [
+      {
+        "path": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-78b9365e-fdfc-41fb-9150-62ab2e478323.png",
+        "role": "new large counter matching design"
+      },
+      {
+        "path": "docs/art/general/animations/Reference/general-unit-approved.png",
+        "role": "General palette and Kingdom Rush gameplay UI style"
+      },
+      {
+        "path": "docs/art/general/energy/References/inline-icon.png",
+        "role": "native tiny icon readability format only"
+      }
+    ]
+  }
+}

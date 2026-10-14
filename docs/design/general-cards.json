@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.36将军七套84帧战斗动画已获用户游戏反馈“没有问题”；游戏已退出，临时DLL/清单已按回执清理，6本体/8其他Mod SHA256及完整文件集合与部署前一致。保留162项专项、既有回归及独立原生引擎84帧播放证据；选角海报v03保持，余15个角色视觉接口待补。联机/断线重连、完整读档和所有窗口比例仍单列待测，不扩大本轮验收范围。99牌玩法与兵种不变。 两张头像v01已获用户“这两个可以”确认：选角竖幅头像与百科透明小头像原图已归档并锁定SHA256；仅完成美术，原生尺寸导出与游戏接入尚未进行，角色仍15个视觉接口待替换。",
+  "status": "v0.13.38获用户游戏反馈“没有问题”，包含两枚机制Buff图标及此前五项头像/能量UI。已确认游戏无进程，按回执after→Remove→cleanup清理临时DLL/清单；mods/KingdomGeneral不存在，6本体/8其他Mod SHA256及完整集合与before一致。保留65项机制图标、27项UI、既有回归及独立引擎渲染证据；非英雄Power用途37已补/余4，角色视觉接口余9。下一步生成将军商店与火堆动画，候选与接入分别记状态；联机/读档/全部窗口比例不据本轮反馈扩大验收，不补造v0.13.37标签。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -9276,5 +9276,20 @@
     "corrected_controller_programs": 15,
     "duration_exceptions_scope": "静态表现排程估计；灵魂冲击实际专用控制器另含可选回响和力场追踪安全上限，不作为玩法等待时长。",
     "acceptance_tag": "v0.13.34"
+  },
+  "energy_display": {
+    "format": "Native energyIcons through BaseLib General pool prefix",
+    "catalog_conversion": "card_text N点能量 -> {energyPrefix:energyIcons(N)}; formal readable values unchanged",
+    "card_ids": [
+      "GENERAL_FIELD_SUPPLIES",
+      "GENERAL_QUICK_CAST",
+      "GENERAL_ANOTHER_WAVE",
+      "GENERAL_EISKALT",
+      "GENERAL_UNITED_FRONT",
+      "GENERAL_VEZNAN"
+    ],
+    "relic": "GeneralSunGem",
+    "version": "0.13.37",
+    "game_feedback": "v0.13.38 user package feedback passed; detailed combinations pending"
   }
 }

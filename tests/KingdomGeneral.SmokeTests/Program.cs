@@ -115,6 +115,8 @@ foreach (var card in cards)
 }
 InitializeTestLocalization(translations);
 SpellCombatChecks.Setup();
+var generalUICases = GeneralUIChecks.Setup(baseLib);
+MechanismPowerIconChecks.Setup();
 var towerIconCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("TowerIconChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var pileType = game.GetType("MegaCrit.Sts2.Core.Entities.Cards.PileType", throwOnError: true)!;
@@ -192,7 +194,7 @@ var selectionPosterCases = (int)Assembly.GetExecutingAssembly().GetType("Selecti
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("CharacterAnimationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
-Console.WriteLine(JsonSerializer.Serialize(new { characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
+Console.WriteLine(JsonSerializer.Serialize(new { mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
     selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
@@ -244,7 +246,7 @@ void CheckUpgradeHighlight()
         cardModel.GetMethod("UpgradeInternal")!.Invoke(preview, null);
         var rendered = (string)cardModel.GetMethod("GetDescriptionForUpgradePreview")!.Invoke(preview, null)!;
         var greenParts = Regex.Matches(rendered, @"\[green\](.*?)\[/green\]", RegexOptions.Singleline)
-            .Cast<Match>().Select(match => StripTags(match.Groups[1].Value)).ToArray();
+            .Cast<Match>().Select(match => StripTags(match.Groups[1].Value)).Where(value => value.Length > 0).ToArray();
         // Independent oracle: numeric changes plus explicit newly added upgrade text.
         var before = Regex.Matches(StripTags(definition.GetProperty("baseText").GetString()!), @"\d+")
             .Cast<Match>().Select(match => match.Value).ToArray();
@@ -363,7 +365,12 @@ Dictionary<string, string> ReadPckTranslations(string path)
     throw new InvalidOperationException("Missing PCK localization fixture: " + path);
 }
 
-static string StripTags(string text) => Regex.Replace(text, "\\[.*?\\]", "");
+static string StripTags(string text)
+{
+    text = Regex.Replace(text, @"\{energyPrefix:energyIcons\((\d+)\)\}", m => int.Parse(m.Groups[1].Value) >= 4 ? m.Groups[1].Value : "");
+    text = Regex.Replace(text, @"\[img[^\]]*\].*?\[/img\]", "");
+    return Regex.Replace(text, "\\[.*?\\]", "");
+}
 static object Read(object instance, string name) => instance.GetType().GetProperty(name)!.GetValue(instance)!;
 
 object Get(string name) => character.GetProperty(name)!.GetValue(model)!;

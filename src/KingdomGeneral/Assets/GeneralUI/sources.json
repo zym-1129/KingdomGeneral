@@ -1,0 +1,125 @@
+{
+  "entries": [
+    {
+      "key": "Selection",
+      "source": "docs/art/general/avatars/general-selection-avatar-v01.png",
+      "sourceSha256": "ffc0ba11a1541a717be59b99d2e378b5a8fe98c530c9819b0b9245bc966ae15b",
+      "sourceSize": [
+        1032,
+        1524
+      ],
+      "size": [
+        132,
+        195
+      ],
+      "method": "Whole master resized with Pillow premultiplied-alpha LANCZOS; no crop, repaint or edge erosion",
+      "file": "Selection.png",
+      "sha256": "44d3d1ec684a0bdb69aeb4422fb8abead356aa30dc02e12b18ef58c72ed09062",
+      "pixelSha256": "e5812bc3a8b6b21c21145fb3682d6802d4f0c5af93c3a732caba29dd567e6b0c"
+    },
+    {
+      "key": "Small",
+      "source": "docs/art/general/avatars/general-small-avatar-v01.png",
+      "sourceSha256": "8d6417ef91fa2b72f3b1ebe66550a3d32dbb1d52ae2412504902f4f274a3693e",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        88,
+        88
+      ],
+      "method": "Whole master resized with Pillow premultiplied-alpha LANCZOS; no crop, repaint or edge erosion",
+      "file": "Small.png",
+      "sha256": "14e786eadc73d313daa8660641a6620b8323332050114ef7fdb4318edbe41e12",
+      "pixelSha256": "fdd61d35c7fbdd4df4046f1bba5c4473325322e6d183c5a6d52254b42a44fa25"
+    },
+    {
+      "key": "Counter",
+      "source": "docs/art/general/energy/general-energy-counter-v01.png",
+      "sourceSha256": "525e4525e67332ce51641f8685fda8d096a171ab4ea199effb34f069607884ed",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "method": "Whole master resized with Pillow premultiplied-alpha LANCZOS; no crop, repaint or edge erosion",
+      "file": "Counter.png",
+      "sha256": "92af0efe2bc10e123e3f783b5384ef16e7ddffbcab61cc8bb7d115404919f15d",
+      "pixelSha256": "af22fab32a4efdc6ff4abb8eaf9152a6813042ad1c6b2fa9336390dad3151982"
+    },
+    {
+      "key": "Inline",
+      "source": "docs/art/general/energy/general-energy-icon-v01.png",
+      "sourceSha256": "39f1a79a7720a494be88135b34c2026abc895ae5b04667fa8124fcb49dd6c220",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        24,
+        24
+      ],
+      "method": "Whole master resized with Pillow premultiplied-alpha LANCZOS; no crop, repaint or edge erosion",
+      "file": "Inline.png",
+      "sha256": "05f2f5b5c45de00518da94b249f72f1984c119484256da55bcce7a749eafa0f0",
+      "pixelSha256": "c3a170457bac840fc40f78eb50a92b0f5bdba22d433a46c48ba5a18e84f9164e"
+    },
+    {
+      "key": "Cost",
+      "source": "docs/art/general/energy/general-card-energy-cost-v01.png",
+      "sourceSha256": "89e8d9bef3c908b528b92b548bfc964474453d228a07b7e7c73734f6ff8fc1f4",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        74,
+        74
+      ],
+      "method": "Whole master resized with Pillow premultiplied-alpha LANCZOS; no crop, repaint or edge erosion",
+      "file": "Cost.png",
+      "sha256": "99d601b0a79e6626c30ef7e05d1d773f5d16d2047ed651081e8aab8ee886c4b4",
+      "pixelSha256": "2a01a58f5d3ba77ec48e3dd8f8547a6d522358925ab9921e8c09611feead56b9"
+    },
+    {
+      "key": "SelectionLocked",
+      "size": [
+        132,
+        195
+      ],
+      "method": "Grayscale derivative of approved selection image; alpha preserved",
+      "file": "SelectionLocked.png",
+      "sha256": "4469374aac1e37c0689af0f4a62f24f6a6e7290dea7bb3e51b42cf23059ae750",
+      "pixelSha256": "6f407ca4585d9a01ee6cd3e28076b282a11fb4b293c7ee93b26abbb9141c5239"
+    },
+    {
+      "key": "SmallOutline",
+      "size": [
+        88,
+        88
+      ],
+      "method": "White alpha dilation1px from approved small icon, native hover outline",
+      "file": "SmallOutline.png",
+      "sha256": "895a376686462e6699b51a4174f71e2c5c7a8d70e9169179cd3d579e3467889f",
+      "pixelSha256": "2ae8f532ca9304579272657bb3e04793c9f7a60869cde96363b934ccc82723f3"
+    },
+    {
+      "key": "Blank",
+      "size": [
+        256,
+        256
+      ],
+      "method": "Transparent technical layer; not new artwork",
+      "file": "Blank.png",
+      "sha256": "aebc86755d7beb8b01bcd992ab44e1133afcb473511b7832eb82228be275473f",
+      "pixelSha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+    }
+  ],
+  "masterCount": 5,
+  "version": "0.13.37",
+  "runtimePathPrefix": "res://KingdomGeneral/ui/"
+}

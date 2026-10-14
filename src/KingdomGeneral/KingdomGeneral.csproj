@@ -30,6 +30,10 @@
     <EmbeddedResource Include="KingdomGeneral.json" />
     <EmbeddedResource Include="Assets\CharacterArt\GeneralSelectionPoster.png" />
     <EmbeddedResource Include="Assets\CharacterArt\sources.json" />
+    <EmbeddedResource Include="Assets\MechanismPowerIcons\*.png" />
+    <EmbeddedResource Include="Assets\MechanismPowerIcons\sources.json" />
+    <EmbeddedResource Include="Assets\GeneralUI\*.png" />
+    <EmbeddedResource Include="Assets\GeneralUI\sources.json" />
     <EmbeddedResource Include="Assets\CharacterAnimations\*.png" />
     <EmbeddedResource Include="Assets\CharacterAnimations\sources.json" />
     <EmbeddedResource Include="Assets\CombatEffects\*.png" />

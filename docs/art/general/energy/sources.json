@@ -1,0 +1,146 @@
+{
+  "tool": "built-in image_gen",
+  "status": "All masters explicitly user approved; native exports and v0.13.37 runtime code integrated; in-game feedback pending",
+  "entries": [
+    {
+      "id": "combat-counter",
+      "file": "general-energy-counter-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-78b9365e-fdfc-41fb-9150-62ab2e478323.png",
+      "sha256": "525e4525e67332ce51641f8685fda8d096a171ab4ea199effb34f069607884ed",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        25,
+        1224,
+        1254
+      ],
+      "opaqueCoreBounds": [
+        98,
+        137,
+        1154,
+        1117
+      ],
+      "nativeTargets": [
+        [
+          256,
+          256
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "userApproved": true,
+      "gameIntegrated": true,
+      "userFeedback": "可以，接下来你可以把将军角色卡牌上面的能量显示上面的方块能量也生成一版吗，这个也生成后再接入",
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+    },
+    {
+      "id": "inline-symbol",
+      "file": "general-energy-icon-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-00a50f64-7729-48e2-b3d2-e3eccf89062e.png",
+      "sha256": "39f1a79a7720a494be88135b34c2026abc895ae5b04667fa8124fcb49dd6c220",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        71,
+        73,
+        1194,
+        1218
+      ],
+      "opaqueCoreBounds": [
+        157,
+        198,
+        1097,
+        1087
+      ],
+      "nativeTargets": [
+        [
+          24,
+          24
+        ]
+      ],
+      "userApproved": true,
+      "gameIntegrated": true,
+      "userFeedback": "可以，接下来你可以把将军角色卡牌上面的能量显示上面的方块能量也生成一版吗，这个也生成后再接入",
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+    },
+    {
+      "id": "card-cost",
+      "file": "general-card-energy-cost-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-c620c7b4-033a-464d-98d6-c2f6ebc670e1.png",
+      "sha256": "89e8d9bef3c908b528b92b548bfc964474453d228a07b7e7c73734f6ff8fc1f4",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "opaqueCoreBounds": [
+        158,
+        193,
+        1096,
+        1086
+      ],
+      "nativeTargets": [
+        [
+          74,
+          74
+        ]
+      ],
+      "userApproved": true,
+      "gameIntegrated": true,
+      "completePrompt": "generation-card-cost-v01.json",
+      "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+    }
+  ],
+  "referenceManifest": "References/sources.json",
+  "completePrompts": "generation-v01.json",
+  "installedSourceEvidence": [
+    {
+      "type": "BaseLib.Abstracts.CustomEnergyCounter",
+      "sha256": "32e66f6bc37537954559a73b9ecfe2f14d9dba465d21a3d19566aadcc0a28b38"
+    },
+    {
+      "type": "BaseLib.Patches.UI.CustomEnergyIconPatches",
+      "sha256": "e2ec65fc8ab266e60124f872e862be5957aa9b3fbce71432f198602f4f13ebb1"
+    },
+    {
+      "type": "CustomCardPoolModel",
+      "sha256": "7e1835b9426f8abd6975ca11d19fbf387edc66845ef296e2375469ce382a77cc"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Helpers.EnergyIconHelper",
+      "sha256": "d1fcc1bc3ccaf9739f82de7852703842d602ee6021fcd99f19c15abc9b52875f"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Localization.Formatters.EnergyIconsFormatter",
+      "sha256": "6034221a3c5806b50bed1c57ef9cc9d2aaa040aced498d64d201e5a1919ea07b"
+    }
+  ],
+  "nativeDesign": {
+    "large": "5 layers of256x256 PNG in128x128 native counter, independent3/3 Label",
+    "small": "Inline24x24 icon uses approved small master; card-cost74x74 has a newly requested separate master",
+    "format": "EnergyIconsFormatter energyIcons: counts1-3 repeat icons, zero and >=4 show number+icon; dynamic formatting follows native rules",
+    "baselib": "CustomCharacterModel.CustomEnergyCounter; CustomCardPoolModel.BigEnergyIconPath/TextEnergyIconPath and unique EnergyColorName. BigEnergyIconPath is card-cost icon, NOT HUD counter.",
+    "cardCost": "Separate74x74 card-cost emblem, center reserved for native number/X; no number baked into PNG"
+  },
+  "implementationGate": "User explicitly approved integration of all5 masters; implemented in0.13.37, awaiting game display test.",
+  "runtimeChanged": true,
+  "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+}
