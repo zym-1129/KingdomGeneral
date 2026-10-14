@@ -1,0 +1,42 @@
+{
+  "selection": {
+    "prompt": "Use case: stylized-concept. Asset type: ORIGINAL GENERAL character-selection portrait for Slay the Spire 2 mod, draft v01.\nINPUT ROLES: image1 is the APPROVED GENERAL MASTER and is the ONLY character-design and drawing-style reference. Image2 and image3 are original Slay the Spire 2 selection portraits: FORMAT/FRAMING references ONLY, NOT drawing style, NOT character content.\nGenerate ONE portrait, NOT a contact sheet, NOT a UI mockup. Tall narrow rectangular image with EXACT aspect132:195 (native eventual asset132x195; draw high resolution at the same ratio). Match original selection icons' tight head-and-upper-shoulder crop: dominant head fills roughly75%height, shoulders/blue collar at the bottom, a little hair may approach top edge, three-quarter face looking right. Keep a simple thin muted warm-gold rectangular edge and solid subdued dark navy-blue background INSIDE the tile; no fancy badge, circular frame, shadows outside tile or text.\nReproduce the approved General identity and native Kingdom Rush4/5/6 GAMEPLAY UNIT drawing style: chunky simple silhouette, clean dark brown outer contour, broad flat color planes, minimal hard-edged shading, compact stylized head, short swept light brown hair with silver-white temples, short grey-brown beard, warm skin, TWO short simple brown eyebrow strokes. Eyes are OMITTED, as in the master. Do not draw one visible eye, detailed eyeballs, nose rendering, eyelashes or a photoreal face. Preserve silver shoulder armor with limited gold trim, blue neckwrap/cape and round gold clasp where the tight crop allows. Calm concentrated expression. No helmet, crown, sword, scroll, hands, full body, other characters, words, watermark, vignette, blur, glow or photorealism. Use ONLY the master's Kingdom Rush gameplay art style, do not imitate STS2's brushwork. Single finished clean tile.",
+    "output": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e as C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-91f0652c-efaa-4574-9836-790ee04b7ab2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "references": [
+      {
+        "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/animations/Reference/general-unit-approved.png",
+        "role": "approved character identity and Kingdom Rush gameplay drawing style"
+      },
+      {
+        "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/avatars/References/selection-ironclad.png",
+        "role": "format only"
+      },
+      {
+        "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/avatars/References/selection-regent.png",
+        "role": "format only"
+      }
+    ]
+  },
+  "small": {
+    "prompt": "Use case: stylized-concept. Asset type: ORIGINAL GENERAL small compendium/player character head icon, draft v01.\nInput roles: Image1 is approved General unit MASTER, authoritative identity/drawing style. Image2 is the freshly generated General selection portrait, preserve same face/hair/beard/colors. Image3 and Image4 are STS2 ORIGINAL SMALL ICONS, FORMAT/framing/silhouette references ONLY, do NOT borrow their character or painterly style.\nGenerate ONE isolated HEAD ICON on an ACTUAL FULLY TRANSPARENT background, square canvas. No tiles, board, frame, circle, badge, backdrop, halo, shadow, text or comparison layout. Intended native use is88x88px, so large simple compact shapes and strong clear silhouette. Draw at high resolution square with5-8%transparent margin, head/hair fills75-85%ofcanvas, complete hair and chin within bounds. Three-quarter view facing right, same angle as General master and portrait. Show head, beard and at most a tiny blue neckwrap/collar at bottom; NO chest, armor shoulders, cape body, arms, hands, sword, scroll or full body. Native small-icon examples are free-form heads on transparency, use that format.\nIdentity: swept light brown hair, silver-white temples, short grey-brown beard framing warm simply colored face, visible rounded ear, TWO short simple brown eyebrow strokes and NO EYES (as approved master; never a single drawn eye). Calm focused expression. NO portrait-level facial details, no realistically modeled nose, eyeballs, eyelashes, wrinkles. Kingdom Rush4/5/6 IN-GAME UNIT style: simple chunky silhouette, dark brown contour, broad flat color blocks and restrained hard-edged shading. Match the General master's style rather than STS2 style. Keep opaque solid-colored face/hair interiors and antialiased contour; alpha outside exactly0. No blurry background or glow. Exactly one head icon.",
+    "output": "Generated images are saved to C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e as C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-37ede03d-e6bc-4b6c-ada3-71e30afc1c78.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "references": [
+      {
+        "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/animations/Reference/general-unit-approved.png",
+        "role": "approved character identity and Kingdom Rush gameplay drawing style"
+      },
+      {
+        "path": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-91f0652c-efaa-4574-9836-790ee04b7ab2.png",
+        "role": "maintain generated selection avatar identity"
+      },
+      {
+        "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/avatars/References/small-ironclad.png",
+        "role": "format only"
+      },
+      {
+        "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/avatars/References/small-regent.png",
+        "role": "format only"
+      }
+    ]
+  }
+}

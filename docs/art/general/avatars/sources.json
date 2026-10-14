@@ -1,0 +1,81 @@
+{
+  "tool": "built-in image_gen",
+  "status": "Both v01 avatars explicitly user approved; original high-resolution PNG locked, native-size exports/runtime integration pending",
+  "master": {
+    "file": "docs/art/general/animations/Reference/general-unit-approved.png",
+    "sha256": "ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee",
+    "role": "identity and Kingdom Rush gameplay drawing style"
+  },
+  "formatReferences": "References/sources.json",
+  "completePrompts": "generation-v01.json",
+  "entries": [
+    {
+      "id": "selection",
+      "file": "general-selection-avatar-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-91f0652c-efaa-4574-9836-790ee04b7ab2.png",
+      "sha256": "ffc0ba11a1541a717be59b99d2e378b5a8fe98c530c9819b0b9245bc966ae15b",
+      "size": [
+        1032,
+        1524
+      ],
+      "nativeTargetSize": [
+        132,
+        195
+      ],
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        1032,
+        1524
+      ],
+      "opaqueCoreBounds": [
+        0,
+        0,
+        1032,
+        1524
+      ],
+      "userApproved": true,
+      "userFeedback": "这两个可以",
+      "gameIntegrated": false
+    },
+    {
+      "id": "compendium-small",
+      "file": "general-small-avatar-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-37ede03d-e6bc-4b6c-ada3-71e30afc1c78.png",
+      "sha256": "8d6417ef91fa2b72f3b1ebe66550a3d32dbb1d52ae2412504902f4f274a3693e",
+      "size": [
+        1254,
+        1254
+      ],
+      "nativeTargetSize": [
+        88,
+        88
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        57,
+        1,
+        1204,
+        1254
+      ],
+      "opaqueCoreBounds": [
+        166,
+        42,
+        1200,
+        1209
+      ],
+      "userApproved": true,
+      "userFeedback": "这两个可以",
+      "gameIntegrated": false
+    }
+  ],
+  "scope": "Art only; no source PNG repaint/resize, no character code/build/deployment/version change. Native format is framing/mask/alpha and eventual output sizes, not STS2 painting style.",
+  "safety": "Approved selection poster, approved character master, 84 animation frames, 99 card records and runtime assets unchanged"
+}

@@ -1,0 +1,132 @@
+{
+  "entries": [
+    {
+      "id": "selection-ironclad",
+      "role": "FORMAT ONLY: framing, alpha, dimensions; not drawing style",
+      "path": "images/packed/character_select/char_select_ironclad.png",
+      "metadataSha256": "28b15346783d097745a925ded978e2c89d4eafb21f186d7a3e82586327f3b869",
+      "imported": ".godot/imported/char_select_ironclad.png-6a60464bc609de472b194c81a0841360.ctex",
+      "importedSha256": "ee54640368c61980355aed7d1544775111c931e4dd9d01594d2904d99d76a997",
+      "file": "selection-ironclad.png",
+      "size": [
+        132,
+        195
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        132,
+        195
+      ],
+      "sha256": "27980341f7574e0cd8abdcf9f89bd88a9eb92650c0669ac060c44f40abe66d0b"
+    },
+    {
+      "id": "small-ironclad",
+      "role": "FORMAT ONLY: framing, alpha, dimensions; not drawing style",
+      "path": "images/ui/top_panel/character_icon_ironclad.png",
+      "metadataSha256": "76aa5108a62e0a986d2a00c984ab1ea7e0d7bb3deba8fe16dc50bf32420aa815",
+      "imported": ".godot/imported/character_icon_ironclad.png-888c73542b4736a8c0e0e16fcbd6db6e.bptc.ctex",
+      "importedSha256": "73379331d97532002432675146c0fcf9adb48d1e67b0504732827eb91f0485b9",
+      "file": "small-ironclad.png",
+      "size": [
+        88,
+        88
+      ],
+      "alphaBounds": [
+        4,
+        9,
+        81,
+        76
+      ],
+      "sha256": "59dd47b4f8ddd0976c9c260c9f16f0d8b16ce69b573aa29ced6130bccd0a6c23"
+    },
+    {
+      "id": "selection-silent",
+      "role": "FORMAT ONLY: framing, alpha, dimensions; not drawing style",
+      "path": "images/packed/character_select/char_select_silent.png",
+      "metadataSha256": "82ced1619ba9c5989d7fbc0791f97ded1c8eaee09c9d63d0378aed94c5fe4264",
+      "imported": ".godot/imported/char_select_silent.png-aa584b8f0a98b68f16fe08914b07273d.ctex",
+      "importedSha256": "bab25f1bf08d522437de0e9889a841e217213b07087d60a94e8fb3f5e32346dd",
+      "file": "selection-silent.png",
+      "size": [
+        132,
+        195
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        132,
+        195
+      ],
+      "sha256": "4464e2b87aeca9aef08936e5f78aab33df38417300b6d10cc825ae918132c8ff"
+    },
+    {
+      "id": "small-silent",
+      "role": "FORMAT ONLY: framing, alpha, dimensions; not drawing style",
+      "path": "images/ui/top_panel/character_icon_silent.png",
+      "metadataSha256": "e95143fc241adc54c0856c488cfd1de3f8d2f67c7d8c19bc9c8ac77aa41f9d8c",
+      "imported": ".godot/imported/character_icon_silent.png-34a7dedfd5a4bb404abe4e70273d9f42.bptc.ctex",
+      "importedSha256": "47f44cba1249158031ba1e799986f4789c62caa553c5dbe6d3d03e60487a5b55",
+      "file": "small-silent.png",
+      "size": [
+        88,
+        88
+      ],
+      "alphaBounds": [
+        3,
+        10,
+        84,
+        73
+      ],
+      "sha256": "5383bdfb9c9d68c1d42ced7aa7cb50e87f54ee7003ac7d639cfe0561f77a2f26"
+    },
+    {
+      "id": "selection-regent",
+      "role": "FORMAT ONLY: framing, alpha, dimensions; not drawing style",
+      "path": "images/packed/character_select/char_select_regent.png",
+      "metadataSha256": "5b825c0514e53d8acb2fce4c5d21fdeabbe516e8ebe2fcc55f9d99e32f9f15c8",
+      "imported": ".godot/imported/char_select_regent.png-76fe3440499e294a36f663ff4cc83733.ctex",
+      "importedSha256": "ccb23346169fa38171de53b8a08cb5f54dfd3b3b325d7fe7976046c24f6dc11d",
+      "file": "selection-regent.png",
+      "size": [
+        132,
+        195
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        132,
+        195
+      ],
+      "sha256": "658d034211f9037999b6a4ee73691c9371a0f8957dc329d0ca6ca5e566ae78db"
+    },
+    {
+      "id": "small-regent",
+      "role": "FORMAT ONLY: framing, alpha, dimensions; not drawing style",
+      "path": "images/ui/top_panel/character_icon_regent.png",
+      "metadataSha256": "cf594895270899a39b820808d091d131dd35a4102d36516dec5bb0dc466b9581",
+      "imported": ".godot/imported/character_icon_regent.png-8d6d8217cfa17ab5d1d955141395ae1c.bptc.ctex",
+      "importedSha256": "6f7285d8efd717628a859fe2500295f279135b7442291a20e98aa4a5001481c8",
+      "file": "small-regent.png",
+      "size": [
+        88,
+        88
+      ],
+      "alphaBounds": [
+        4,
+        3,
+        80,
+        84
+      ],
+      "sha256": "ef386fa3d134f6be31a01453aca95b8f9308dd36e89521ff72ef027de5681aeb"
+    }
+  ],
+  "scenes": {
+    "scenes/screens/char_select/char_select_button.tscn": "424ba88ea38e43e887fb79130defd7daa65ee92cc3ba379f016dc94fe795d6fb",
+    "scenes/screens/card_library/library_pool_toggle.tscn": "142345a5137dd09e26df4ccd8cfef939313df1da7eb1296352607b38ce99944f",
+    "scenes/ui/character_icons/ironclad_icon.tscn": "9ed388cb4526004cd502af57796582172acfbfb54f7f0ba49fc131d971984545",
+    "scenes/screens/card_library/card_library.tscn": "b7ad3049f4edced0e61b5277b86315e3516a2abd5c510cf0da0e75dc3c1e4610"
+  },
+  "note": "Installed native engine decodes CTEX from an isolated read-only pack, no game project/saves/Mods loaded; format reference extraction only.",
+  "binding": "card_library.tscn IroncladPool/Image and Shadow use character_icon_ironclad.png; native library filter image56x56, control64x64, scale0.9. Source texture88x88. Selection source132x195, icon display88x130 in100x148 button."
+}
