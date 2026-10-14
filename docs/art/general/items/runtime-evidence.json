@@ -1,0 +1,59 @@
+{
+  "version": "0.13.42",
+  "gameAssemblySha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9",
+  "baseLibAssemblySha256": "55863ca6adc30a61a7544874e157a519ffe148ccf2b18025947609c4bff813ce",
+  "nativeSmallSizes": {
+    "relic": [
+      85,
+      85
+    ],
+    "potion": [
+      80,
+      80
+    ]
+  },
+  "nativeLargeSizes": [
+    256,
+    256
+  ],
+  "nativeLargeHeaderEvidence": [
+    {
+      "path": "images/relics/lizard_tail.png",
+      "import": ".godot/imported/lizard_tail.png-c922d87d09a54dca45fcc363ffb64e64.bptc.ctex",
+      "header": [
+        1,
+        256,
+        256,
+        218103808,
+        4294967295,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "images/potions/large/fire_potion.png",
+      "import": ".godot/imported/fire_potion.png-64d071288a24dff2e28adf001510b414.ctex",
+      "header": [
+        1,
+        256,
+        256,
+        218103808,
+        4294967295,
+        0,
+        0
+      ]
+    }
+  ],
+  "nativeProbe": {
+    "directExistsLoad": true,
+    "items": 9,
+    "largeDisplay": 128,
+    "renders": 27,
+    "sameCachedResource": true,
+    "smallDisplay": 42,
+    "textures": 27
+  },
+  "smokeChecks": 140,
+  "scope": "Real compiled model/embedded path checks and independent native cache/render fixture. Not full native C# inventory/game UI acceptance; real game feedback pending.",
+  "previewSha256": "fa176422e3be0fde1b17f50e6fc504d4387283d16cee2469d31f7bc491faaa35"
+}

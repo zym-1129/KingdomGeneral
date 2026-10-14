@@ -1,7 +1,7 @@
 {
   "tool": "built-in image_gen",
   "transparent_background": true,
-  "status": "Generated candidates pending user review; not integrated",
+  "status": "Full historical imagegen prompts/ordered inputs preserved; all9images now user-approved and integrated in v0.13.42; current state in sources.json",
   "entries": [
     {
       "id": "tear",
@@ -10,8 +10,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr3-tear-comic.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. Reference1 is original KR3 comic, the uncorrupted Tear raised by the statue: draw ONLY that large ice-blue faceted diamond-shaped bipyramidal crystal, broad angular middle, upper and lower pointed tips, cyan/white triangular faces. Upright, slight3/4 turn. No socket, jewelry mount, sculpture or staff; no literal water droplet. This is the holy blue version.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     },
     {
       "id": "corrupted-tear",
@@ -22,8 +22,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr3-tear-comic.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. References1/2 show the same Tear after corruption in KR3, RED not purple; Reference3 fixes the matching blue crystal geometry. Draw ONLY the upright angular bipyramidal red crystal, identical basic silhouette to the blue Tear, crimson shaded facets, red-orange luminous internal facets and one crisp white highlight. No characters, hands, detached particles, flame, socket or scenery. Preserve the red corruption actually shown by the comic.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     },
     {
       "id": "elynie-sword",
@@ -33,8 +33,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-gerald-unit.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. Reference1 is the exact KR6 Gerald sword sprite, Reference2 is Gerald holding it. Draw ONLY his short broad pale silver-blue single-point sword, with the asymmetric angular blade silhouette, cyan rune/mark near the base, gold curved crossguard with its actual blocky relief, dark steel grip and silver pommel. Enlarge the source faithfully into an inventory icon, tilted diagonal blade upper-right, pommel lower-left. ONE blade, intact continuous weapon. No invented clock, winged hilt, extra gemstones or decorative shrine.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     },
     {
       "id": "ancient-hammer",
@@ -44,8 +44,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr4-malik-unit.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. References show KR4 King Malik holding the Hammer of Ages (explicitly confirmed by his encyclopedia description). Draw ONLY THAT hammer, not Malik/chair: very large chunky golden rectangular hammerhead with bevelled corner plating and pale ivory/gold edges, characteristic bright TURQUOISE DIAMOND gemstone set in the visible broad side, thick brown shaft with gold collars, small gold end cap. Tilt the handle down-left and hammer head up-right so its side and upper surface show. Match the original ornamental gold geometry in the reference, no stone S rune from the KR1 weapon, no lightning or foreign Norse designs.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     },
     {
       "id": "anurian-crystal",
@@ -54,8 +54,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr4-anurian-comic.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. Reference is original KR4 Anurian chapter comic atlas. Use ONLY the luminous GREEN pointed CRYSTAL CLUSTER in the lower-left underwater panel, NOT the blue ice giant or colored jewels worn by the frog king. Draw a compact cluster with one tall slender lime-green faceted center crystal and two smaller angular green points growing outward from a very small dark teal rocky base. Bright mint internal faces, dark forest-green shaded facets. This handheld inventory arrangement adapts the original submerged crystal cluster; no invented golden frog crown, eyes, hourglass, blue ice or jewelry setting.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     },
     {
       "id": "sun-gem",
@@ -66,8 +66,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-rhodes-unit.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. References1/2 are the actual bright amber chest gemstone parts, Reference3 shows KR6 Rhodes. Draw ONLY the small SUN GEM from his chest, as a chunky upright orange-gold polygonal crystal with pointed top, broad beveled angular shoulders and a tapered pointed lower end. Near-white yellow inner facet, amber-orange thick outer facets matching original sprite. Subtle asymmetry like source,3/4view. No metallic mounting, sun face, necklace, rays, rock golem or invented blue crystal.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     },
     {
       "id": "magic-brew",
@@ -78,8 +78,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr5-magic-brew.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. References show the KR5 brewing tower and its magically empowered Haldan warrior. The game text confirms the magical strength brew, but does NOT establish a canonical standalone potion bottle; the following bottle is a Mod interpretation. Draw ONE squat amber glass potion flask shaped with the chunky curved sides of the source brewer's barrel, short neck and a brown wooden stopper. Honey-gold beer inside, a small ivory foam line at the liquid surface, two simple dark iron bands around the bottle recalling the original barrel. Small simple gold buckle/medallion on one band, no letter. Match warm brown/golden materials and restrained silhouette of original brewery. No character, drinking mug handle, big horns, skulls or labels.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     },
     {
       "id": "frozotov",
@@ -88,8 +88,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr1-frozotov.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. Reference is the ORIGINAL KR1 Frozotov shop icon. Reproduce ONLY the flask: dark blue round-bellied glass bottle tapering to a long slender neck, distinctive tall pointed dark indigo ice/crystal stopper, white frost binding at the neck, icy cyan swirls and a few bubbles visible in deep blue liquid. Preserve the original side lug and cool-blue palette. Remove the shop's tan price tag and all digits. Keep ONE complete bottle isolated with crisp outlines. No exploding ice shards, environment, price label or extra stopper.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     },
     {
       "id": "corrupted-potion",
@@ -100,8 +100,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-blackburn-unit.png"
       ],
       "prompt": "Create ONE isolated Kingdom Rush game inventory ITEM ICON. True transparent RGBA background. Centered full object with comfortable margins, square canvas. Closely follow ORIGINAL KINGDOM RUSH 4/5/6 in-game item/sprite rendering: chunky silhouette, thick dark-brown outline, sparse hard-edged flat color facets, a few crisp highlights, strong readable contrast at32px. No photorealism, 3D, painterly textures, elaborate filigree, lettering, labels, digits, frame, scenery, characters, hands, ground shadow, diffuse glow, smoke or background. Opaque colored object interiors, transparency only outside. Draw the item's actual original shape/colors from references, not the characters holding it. Reference1 is KR6 witch/Blackburn story comic, Reference2 the witch's actual game sprite/cauldron, Reference3 Blackburn's game appearance. The level text confirms her corrupted potion but not a canonical standalone inventory bottle. Design ONE squat round purple glass flask as a Mod interpretation based on the witch's small purple bottle on the cauldron shelf and her violet magic: plump low belly, short thick neck, simple dark brown cork, luminous lime-green potion with two bright mint curved swirls and3round bubbles, matching the witch's ACTUAL GREEN cauldron brew, one simple gold neck ring echoing her costume. Deep aubergine glass outline/shadows with lavender hard facets; green liquid clearly visible inside. No skull-face, eyes, spikes, ornate fantasy perfume bottle, green sludge spilling out, character, cauldron or background.",
-      "userApproved": false,
-      "runtimeIntegrated": false
+      "userApproved": true,
+      "runtimeIntegrated": true
     }
   ]
 }

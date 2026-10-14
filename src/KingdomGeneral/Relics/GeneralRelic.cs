@@ -2,6 +2,7 @@ using BaseLib.Abstracts;
 using BaseLib.Utils;
 using KingdomGeneral.RelicPools;
 using KingdomGeneral.Localization;
+using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Models;
 
 namespace KingdomGeneral.Relics;
@@ -11,10 +12,9 @@ public abstract class GeneralRelic(string designId) : CustomRelicModel
 {
     public string DesignId => designId;
     public override List<(string, string)> Localization => GeneralLocalization.Load("relics", designId);
-    // Use the explicit missing-art texture, never another item's artwork.
-    public override string PackedIconPath => "res://images/powers/missing_power.png";
-    protected override string PackedIconOutlinePath => PackedIconPath;
-    protected override string BigIconPath => PackedIconPath;
+    public override string PackedIconPath => GeneralItemArt.PathFor(DesignId, "small");
+    protected override string PackedIconOutlinePath => GeneralItemArt.PathFor(DesignId, "outline");
+    protected override string BigIconPath => GeneralItemArt.PathFor(DesignId, "large");
     protected bool InCombat => IsMutable && Owner is { } owner && owner.Creature.IsAlive
         && owner.Creature.CombatState is not null && owner.Relics.Contains(this);
 }

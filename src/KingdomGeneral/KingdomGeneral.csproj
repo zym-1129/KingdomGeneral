@@ -36,6 +36,8 @@
     <EmbeddedResource Include="Assets\NonCombatAnimations\sources.json" />
     <EmbeddedResource Include="Assets\GeneralUI\*.png" />
     <EmbeddedResource Include="Assets\GeneralUI\sources.json" />
+    <EmbeddedResource Include="Assets\ItemArt\*.png" />
+    <EmbeddedResource Include="Assets\ItemArt\sources.json" />
     <EmbeddedResource Include="Assets\CharacterAnimations\*.png" />
     <EmbeddedResource Include="Assets\CharacterAnimations\sources.json" />
     <EmbeddedResource Include="Assets\CombatEffects\*.png" />

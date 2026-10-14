@@ -1,0 +1,385 @@
+{
+  "masterCount": 9,
+  "runtimePathPrefix": "res://KingdomGeneral/items/",
+  "method": "Whole approved canvas resized with premultiplied-alpha LANCZOS, no crop/repaint; export-only alpha<32 cleared and transparent RGB zeroed. Outline is white alpha silhouette dilated1px. Relic85x85/potion80x80/large256x256 verified against installed native resources.",
+  "entries": [
+    {
+      "id": "tear",
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES",
+      "variant": "small",
+      "file": "tear-small.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "36cb56e73fbe0d9e5ae7c2646ffd7e3a6eb90f5e6092f667acb7d648221eb730",
+      "pixelSha256": "8f6d0ca3369b046bd90d44739fc0add5f5d6c5f5026a37ee3ae53d283535782c",
+      "source": "Candidates/tear-v01.png",
+      "sourceSha256": "df8bc777c43652ade7ab08916864d78a4d53df2b34f6b5af69ec18ad392aba33"
+    },
+    {
+      "id": "tear",
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES",
+      "variant": "outline",
+      "file": "tear-outline.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "07d435d975f70f67d53b2385255f8824368d4ee12fc0775fb45c6c527b70b515",
+      "pixelSha256": "b0265bd1e4b4b09ccb1e8440c14cfc7a788a24486fd475906cd090bf9f34a122",
+      "source": "Candidates/tear-v01.png",
+      "sourceSha256": "df8bc777c43652ade7ab08916864d78a4d53df2b34f6b5af69ec18ad392aba33"
+    },
+    {
+      "id": "tear",
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES",
+      "variant": "large",
+      "file": "tear-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "283634f7e2efdc7eab0482cadbfb16e86a9afd82fb9fb19b69d50b6a848c6400",
+      "pixelSha256": "0145d716ec402298b78af087c9f8ff05c4c9fc4c06944095827828fc338e416e",
+      "source": "Candidates/tear-v01.png",
+      "sourceSha256": "df8bc777c43652ade7ab08916864d78a4d53df2b34f6b5af69ec18ad392aba33"
+    },
+    {
+      "id": "corrupted-tear",
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED",
+      "variant": "small",
+      "file": "corrupted-tear-small.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "cffc598942f288ffac66f28140027f15c72e9ce4171d7bf9f66c033db42f1da9",
+      "pixelSha256": "4ba53efeb29175d2116bc86561d617ad7062f0e4820fcc2a77d232cd63dad994",
+      "source": "Candidates/corrupted-tear-v01.png",
+      "sourceSha256": "e7fa856dcbfa35871f4cd4743f3fa6d663f29b3d5d86f509e719d82cb4a5e9bc"
+    },
+    {
+      "id": "corrupted-tear",
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED",
+      "variant": "outline",
+      "file": "corrupted-tear-outline.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "a75aeccac68db4430bfec06f5c4a4eb4e66846965e1fc3c171f7ebe642cf778c",
+      "pixelSha256": "44cf2e3f0babe19d15bcfc25041a81f3bde2410665eb18781f5c050ea8f8e3b3",
+      "source": "Candidates/corrupted-tear-v01.png",
+      "sourceSha256": "e7fa856dcbfa35871f4cd4743f3fa6d663f29b3d5d86f509e719d82cb4a5e9bc"
+    },
+    {
+      "id": "corrupted-tear",
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED",
+      "variant": "large",
+      "file": "corrupted-tear-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "bea3a8e261a177577fc0073eb1983b2074d8b8c0e5be597e77b52e3f25b4aa85",
+      "pixelSha256": "b737b46d660de54da5e8bd1f55648fb223faa5f7f284abd5e0d706ba809d9786",
+      "source": "Candidates/corrupted-tear-v01.png",
+      "sourceSha256": "e7fa856dcbfa35871f4cd4743f3fa6d663f29b3d5d86f509e719d82cb4a5e9bc"
+    },
+    {
+      "id": "elynie-sword",
+      "designId": "GENERAL_RELIC_MJOLNIR",
+      "variant": "small",
+      "file": "elynie-sword-small.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "8c20bf5ab0e1d3ba87187a1059369a335675f5f175669a5b4de92c00f9940150",
+      "pixelSha256": "c6dd46b2ab01b13de3e184d0d1dbdcec28b729c15e95b50ac8ddac5e01aa5785",
+      "source": "Candidates/elynie-sword-v01.png",
+      "sourceSha256": "4845623b3db12c12b654cdda8d2298ef0056df6b15cfc1f786d1117ef3f59833"
+    },
+    {
+      "id": "elynie-sword",
+      "designId": "GENERAL_RELIC_MJOLNIR",
+      "variant": "outline",
+      "file": "elynie-sword-outline.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "c02fa135ef22145a3cd0b5ba891f1e8ab397d00693c65324a4c1ff873568dc00",
+      "pixelSha256": "cb019a6400d886f37d4eab72ed1c87c9d3cdaff0a53b7aaf76e7b705ff4489de",
+      "source": "Candidates/elynie-sword-v01.png",
+      "sourceSha256": "4845623b3db12c12b654cdda8d2298ef0056df6b15cfc1f786d1117ef3f59833"
+    },
+    {
+      "id": "elynie-sword",
+      "designId": "GENERAL_RELIC_MJOLNIR",
+      "variant": "large",
+      "file": "elynie-sword-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "637afdd8713ae740909e6f42c0150cac1be02345c9922388931c1c77d10d7f36",
+      "pixelSha256": "084f10c5d175933279889d1f3a5796ec2695c034c07a127f732947deca2b13d8",
+      "source": "Candidates/elynie-sword-v01.png",
+      "sourceSha256": "4845623b3db12c12b654cdda8d2298ef0056df6b15cfc1f786d1117ef3f59833"
+    },
+    {
+      "id": "ancient-hammer",
+      "designId": "GENERAL_RELIC_TEAR_OF_ELYNIE",
+      "variant": "small",
+      "file": "ancient-hammer-small.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "a2f79753a073c057bde56b7f099cc8f620c5ed27530bb0e8f07a50044bb75ddc",
+      "pixelSha256": "10b6be87dcc2a5b7dc1a15b91e196111ac3250220b690ba3e1ca4584715f9c73",
+      "source": "Candidates/ancient-hammer-v01.png",
+      "sourceSha256": "8f4ffe892913b048b48f77faac5a463a6b15244c07dc4e699114fe00f28029b8"
+    },
+    {
+      "id": "ancient-hammer",
+      "designId": "GENERAL_RELIC_TEAR_OF_ELYNIE",
+      "variant": "outline",
+      "file": "ancient-hammer-outline.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "89a7471143ccbf8af154f3f496424f799d01ce8d6f61bf26b1c286886fd26e67",
+      "pixelSha256": "a155db13a1019c6ef1cfea9e35df55e15e4c6f476b089130ac4b3fab5f182fb8",
+      "source": "Candidates/ancient-hammer-v01.png",
+      "sourceSha256": "8f4ffe892913b048b48f77faac5a463a6b15244c07dc4e699114fe00f28029b8"
+    },
+    {
+      "id": "ancient-hammer",
+      "designId": "GENERAL_RELIC_TEAR_OF_ELYNIE",
+      "variant": "large",
+      "file": "ancient-hammer-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "eaa9ec61ff93426520792622dcd2fc6262ee649d833da2748e5baddad3a49fb2",
+      "pixelSha256": "d7c36d1f66a3ea749da5a4cdfd9b086b386e1d4057a193beee02edfa282e1e3c",
+      "source": "Candidates/ancient-hammer-v01.png",
+      "sourceSha256": "8f4ffe892913b048b48f77faac5a463a6b15244c07dc4e699114fe00f28029b8"
+    },
+    {
+      "id": "anurian-crystal",
+      "designId": "GENERAL_RELIC_ANURIAN_CRYSTAL",
+      "variant": "small",
+      "file": "anurian-crystal-small.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "a419c16069e13f7bc91b97d29c508975b4b7b8ccd31813184c935f8eeb2165a1",
+      "pixelSha256": "114bcc09952c99164cf19545e5c0e7f9220aa7b375f171fac471be43cc6538fc",
+      "source": "Candidates/anurian-crystal-v01.png",
+      "sourceSha256": "8a91c2a7b4245d60d0307464700f204473e695f78a7419a41338055e688bb0c5"
+    },
+    {
+      "id": "anurian-crystal",
+      "designId": "GENERAL_RELIC_ANURIAN_CRYSTAL",
+      "variant": "outline",
+      "file": "anurian-crystal-outline.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "e1b3d72c72e359fa2c7b364888893843241598312290f5e6e7b3ec63e4e2464c",
+      "pixelSha256": "08a75940bcd72c3e0ca25a2402dcc0c8d8907df427566d46d13f63db42b1f524",
+      "source": "Candidates/anurian-crystal-v01.png",
+      "sourceSha256": "8a91c2a7b4245d60d0307464700f204473e695f78a7419a41338055e688bb0c5"
+    },
+    {
+      "id": "anurian-crystal",
+      "designId": "GENERAL_RELIC_ANURIAN_CRYSTAL",
+      "variant": "large",
+      "file": "anurian-crystal-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "f7fa19670cd1801bea1e9ff7154dfefa0828415301e1ee038813e2fcedf0da35",
+      "pixelSha256": "27cca4432afe786f69279d0f22feb07e16d2e0098e9043fbc3ef0c147d674a45",
+      "source": "Candidates/anurian-crystal-v01.png",
+      "sourceSha256": "8a91c2a7b4245d60d0307464700f204473e695f78a7419a41338055e688bb0c5"
+    },
+    {
+      "id": "sun-gem",
+      "designId": "GENERAL_RELIC_SUN_GEM",
+      "variant": "small",
+      "file": "sun-gem-small.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "85ebcb26aaa054d306bb08362ab7fdcc02c9fadfe17e3268474c488b36d9f200",
+      "pixelSha256": "99d4ff8fef27e97744d344f7a476d612f9d0a2eba267f2503bbbb312cbdeacfa",
+      "source": "Candidates/sun-gem-v01.png",
+      "sourceSha256": "ef3c786d4714d59c0b68d37e01165b3e5736317ba0dbdf4eafcb404bad05ea61"
+    },
+    {
+      "id": "sun-gem",
+      "designId": "GENERAL_RELIC_SUN_GEM",
+      "variant": "outline",
+      "file": "sun-gem-outline.png",
+      "size": [
+        85,
+        85
+      ],
+      "sha256": "1396bdf43ec9d65a3ed3fbff0ecaafda4bbd427be8591fb26d13ce8564380295",
+      "pixelSha256": "751b141c3ed3894f81a73b93c057347be26e2b246841140dbacf6cd7f6d53a25",
+      "source": "Candidates/sun-gem-v01.png",
+      "sourceSha256": "ef3c786d4714d59c0b68d37e01165b3e5736317ba0dbdf4eafcb404bad05ea61"
+    },
+    {
+      "id": "sun-gem",
+      "designId": "GENERAL_RELIC_SUN_GEM",
+      "variant": "large",
+      "file": "sun-gem-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "8f2da4c21f2b8b04fbcc9aee5694269e228f18ee585c45d8a22571f1127b0076",
+      "pixelSha256": "a67c3093a959100009b829fe843ffc2e2e010589c4164d38f2f5267e19760771",
+      "source": "Candidates/sun-gem-v01.png",
+      "sourceSha256": "ef3c786d4714d59c0b68d37e01165b3e5736317ba0dbdf4eafcb404bad05ea61"
+    },
+    {
+      "id": "magic-brew",
+      "designId": "GENERAL_POTION_ELIXIR_OF_MIGHT",
+      "variant": "small",
+      "file": "magic-brew-small.png",
+      "size": [
+        80,
+        80
+      ],
+      "sha256": "f257adde27094338eb31eb04c5b947d8011924b43e7575a045868c57b0fbae58",
+      "pixelSha256": "fcb0dc2c391b768c3a756826ffc2d6f2141330503223c06563d6350274edbcda",
+      "source": "Candidates/magic-brew-v01.png",
+      "sourceSha256": "f14bd8cda6acc898a36fb4e550e5ffb66715192e7fbb1bc3f9780c454bd2eb89"
+    },
+    {
+      "id": "magic-brew",
+      "designId": "GENERAL_POTION_ELIXIR_OF_MIGHT",
+      "variant": "outline",
+      "file": "magic-brew-outline.png",
+      "size": [
+        80,
+        80
+      ],
+      "sha256": "556882306e2a2da73e49f8f67d1fb419f1c6fde7facf507d5c83866ea41fcd4f",
+      "pixelSha256": "97e88898ef1aedb6e5b7a73af7311e4ae31ff83514f6e01d244e16e545df89e9",
+      "source": "Candidates/magic-brew-v01.png",
+      "sourceSha256": "f14bd8cda6acc898a36fb4e550e5ffb66715192e7fbb1bc3f9780c454bd2eb89"
+    },
+    {
+      "id": "magic-brew",
+      "designId": "GENERAL_POTION_ELIXIR_OF_MIGHT",
+      "variant": "large",
+      "file": "magic-brew-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "4c8db34102b6377a18e9f65b0e0c28d3ccf18c36cf347df3c43eca496e0e6e66",
+      "pixelSha256": "ab573c1a86e2f5964bd45f7ca1afb3f88a49fdc3842e45de6c00486d5cb2d32b",
+      "source": "Candidates/magic-brew-v01.png",
+      "sourceSha256": "f14bd8cda6acc898a36fb4e550e5ffb66715192e7fbb1bc3f9780c454bd2eb89"
+    },
+    {
+      "id": "frozotov",
+      "designId": "GENERAL_POTION_FROZOTOV",
+      "variant": "small",
+      "file": "frozotov-small.png",
+      "size": [
+        80,
+        80
+      ],
+      "sha256": "fb567b5e228258f9b26a041649d92fe8c1ff705af41e4794a0616a8929fbfecd",
+      "pixelSha256": "56308963824ec91e6e9c44027aa06021a17418a3ede74690aa4fa98af025604e",
+      "source": "Candidates/frozotov-v01.png",
+      "sourceSha256": "faca31f98374cb3daee177da27fb08cfebc4e520f2d92f8266da8d8a561cfb10"
+    },
+    {
+      "id": "frozotov",
+      "designId": "GENERAL_POTION_FROZOTOV",
+      "variant": "outline",
+      "file": "frozotov-outline.png",
+      "size": [
+        80,
+        80
+      ],
+      "sha256": "b1b75f5119c2efa2351dfab32f412b2fe0b33c1c1e3cb22bc0ad57972b96b0df",
+      "pixelSha256": "90aef32950442e4f22b04bb40b7e879c9011a38965830159b23f6719f171c9f3",
+      "source": "Candidates/frozotov-v01.png",
+      "sourceSha256": "faca31f98374cb3daee177da27fb08cfebc4e520f2d92f8266da8d8a561cfb10"
+    },
+    {
+      "id": "frozotov",
+      "designId": "GENERAL_POTION_FROZOTOV",
+      "variant": "large",
+      "file": "frozotov-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "8723590156857a24e3b8353670652e24575edc86f969bb6879be9baf5edea9d8",
+      "pixelSha256": "3e298484b3b3a34ecbb30fc6d5d9db36631f683c12760d455b661d601eea9dd9",
+      "source": "Candidates/frozotov-v01.png",
+      "sourceSha256": "faca31f98374cb3daee177da27fb08cfebc4e520f2d92f8266da8d8a561cfb10"
+    },
+    {
+      "id": "corrupted-potion",
+      "designId": "GENERAL_POTION_CORRUPTED_POTION",
+      "variant": "small",
+      "file": "corrupted-potion-small.png",
+      "size": [
+        80,
+        80
+      ],
+      "sha256": "405492cd3e36d6d02f4f18c4d1c7de2609d940daeaa8e604f495647b98873014",
+      "pixelSha256": "67b4d60b65f2294c4cbdccedcbc8ce9eeaadf849e27b2de940138668bc1c5710",
+      "source": "Candidates/corrupted-potion-v01.png",
+      "sourceSha256": "ec67e1db558d16a1c70e7dcb44b9a5351fb5d275c5d0337330f88cac098eefc0"
+    },
+    {
+      "id": "corrupted-potion",
+      "designId": "GENERAL_POTION_CORRUPTED_POTION",
+      "variant": "outline",
+      "file": "corrupted-potion-outline.png",
+      "size": [
+        80,
+        80
+      ],
+      "sha256": "3e605659b4c43f2c9ff5285289346b22fd1ee698266f0e39bf1a17a9bac3d9e1",
+      "pixelSha256": "908855fc3402d2c863b4d03235a0ae771977dac1d3bb35ff8796cc6d26f5761e",
+      "source": "Candidates/corrupted-potion-v01.png",
+      "sourceSha256": "ec67e1db558d16a1c70e7dcb44b9a5351fb5d275c5d0337330f88cac098eefc0"
+    },
+    {
+      "id": "corrupted-potion",
+      "designId": "GENERAL_POTION_CORRUPTED_POTION",
+      "variant": "large",
+      "file": "corrupted-potion-large.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "b0e51bb122c757ba30b9c96230d3cc3841cfedee8dc2153c011b08193f9e333e",
+      "pixelSha256": "2350026d27652c2158ad7e517f6c2bc48e42de7cbefdc89618d768464542b968",
+      "source": "Candidates/corrupted-potion-v01.png",
+      "sourceSha256": "ec67e1db558d16a1c70e7dcb44b9a5351fb5d275c5d0337330f88cac098eefc0"
+    }
+  ]
+}

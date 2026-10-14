@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（火堆五秒循环）",
+  "name": "王国保卫战：将军（遗物药水美术）",
   "author": "KingdomGeneral Mod Project",
-  "description": "将军火堆动画调整为五秒循环，商店保持两秒循环。",
-  "version": "0.13.41",
+  "description": "接入六件专属遗物与三瓶专属药水图标、轮廓及图鉴大图；保留火堆五秒循环。",
+  "version": "0.13.42",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

@@ -1,5 +1,5 @@
 {
-  "status": "9 generated candidates, pending user approval; runtime placeholders remain",
+  "status": "All9images approved by user and integrated as27native exports in v0.13.42; actual game display pending user test",
   "tool": "built-in image_gen",
   "completePrompts": "generation-v01.json",
   "references": "References/sources.json",
@@ -9,8 +9,8 @@
       "name": "艾纳妮之泪",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-dd557c77-d912-43aa-b450-89d42a0f5ac8.png",
       "file": "Candidates/tear-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "df8bc777c43652ade7ab08916864d78a4d53df2b34f6b5af69ec18ad392aba33",
       "size": [
         1254,
@@ -42,15 +42,17 @@
         }
       ],
       "designId": "GENERAL_RELIC_HAMMER_OF_AGES",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     },
     {
       "id": "corrupted-tear",
       "name": "被腐化的艾纳妮之泪",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-70f59d08-6dfb-4e87-8386-2fd3545af6f4.png",
       "file": "Candidates/corrupted-tear-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "e7fa856dcbfa35871f4cd4743f3fa6d663f29b3d5d86f509e719d82cb4a5e9bc",
       "size": [
         1254,
@@ -90,15 +92,17 @@
         }
       ],
       "designId": "GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     },
     {
       "id": "elynie-sword",
       "name": "艾纳妮圣剑",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-9686ce45-4f43-4c2e-96a8-2c2462cc9626.png",
       "file": "Candidates/elynie-sword-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "4845623b3db12c12b654cdda8d2298ef0056df6b15cfc1f786d1117ef3f59833",
       "size": [
         1254,
@@ -134,15 +138,17 @@
         }
       ],
       "designId": "GENERAL_RELIC_MJOLNIR",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     },
     {
       "id": "ancient-hammer",
       "name": "远古战锤",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-84d801a2-b692-4bb9-9b92-5e9ed9be70d2.png",
       "file": "Candidates/ancient-hammer-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "8f4ffe892913b048b48f77faac5a463a6b15244c07dc4e699114fe00f28029b8",
       "size": [
         1254,
@@ -178,15 +184,17 @@
         }
       ],
       "designId": "GENERAL_RELIC_TEAR_OF_ELYNIE",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     },
     {
       "id": "anurian-crystal",
       "name": "阿努瑞水晶",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-53c417e2-56d0-46d8-96e7-8beafea53426.png",
       "file": "Candidates/anurian-crystal-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "8a91c2a7b4245d60d0307464700f204473e695f78a7419a41338055e688bb0c5",
       "size": [
         1254,
@@ -218,15 +226,17 @@
         }
       ],
       "designId": "GENERAL_RELIC_ANURIAN_CRYSTAL",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     },
     {
       "id": "sun-gem",
       "name": "烈阳宝石",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-4e27054d-7b6e-4322-b378-fb101d311bd6.png",
       "file": "Candidates/sun-gem-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "ef3c786d4714d59c0b68d37e01165b3e5736317ba0dbdf4eafcb404bad05ea61",
       "size": [
         1254,
@@ -266,15 +276,17 @@
         }
       ],
       "designId": "GENERAL_RELIC_SUN_GEM",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     },
     {
       "id": "magic-brew",
       "name": "神奇药酒",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-99b4b9d7-b56c-44fa-bddc-cd6ad2305cf1.png",
       "file": "Candidates/magic-brew-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "f14bd8cda6acc898a36fb4e550e5ffb66715192e7fbb1bc3f9780c454bd2eb89",
       "size": [
         1254,
@@ -314,15 +326,17 @@
         }
       ],
       "designId": "GENERAL_POTION_ELIXIR_OF_MIGHT",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     },
     {
       "id": "frozotov",
       "name": "冰冻药水",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-3e6488a7-a33f-45e3-9320-fe73f75b8d0c.png",
       "file": "Candidates/frozotov-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "faca31f98374cb3daee177da27fb08cfebc4e520f2d92f8266da8d8a561cfb10",
       "size": [
         1254,
@@ -354,15 +368,17 @@
         }
       ],
       "designId": "GENERAL_POTION_FROZOTOV",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     },
     {
       "id": "corrupted-potion",
       "name": "腐化药剂",
       "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-3071416e-52e2-4866-8812-753bcc8f23c9.png",
       "file": "Candidates/corrupted-potion-v01.png",
-      "userApproved": false,
-      "runtimeIntegrated": false,
+      "userApproved": true,
+      "runtimeIntegrated": true,
       "sha256": "ec67e1db558d16a1c70e7dcb44b9a5351fb5d275c5d0337330f88cac098eefc0",
       "size": [
         1254,
@@ -402,7 +418,9 @@
         }
       ],
       "designId": "GENERAL_POTION_CORRUPTED_POTION",
-      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing.",
+      "approval": "User: 可以将这些图片接入游戏了 /2026-10-15",
+      "integrationVersion": "0.13.42"
     }
   ]
 }

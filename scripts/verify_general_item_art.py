@@ -1,4 +1,4 @@
-"""Read-only provenance/alpha checks for item-art candidates; never invokes Lua.
+"""Read-only provenance/alpha checks for approved item art; never invokes Lua.
 
 Generated masters and static EXO/comic reference assemblies are verified against
 retained hashes, not claimed to be deterministically generatable artwork.
@@ -51,13 +51,13 @@ def main():
     plan=json.loads((ART/'generation-v01.json').read_text('utf8'));sources=json.loads((ART/'sources.json').read_text('utf8'))
     assert len(sources['entries'])==len(plan['entries'])==len(evidence['items'])==9
     for e,spec,lore in zip(sources['entries'],plan['entries'],evidence['items']):
-        assert e['id']==spec['id']==lore['id'] and e['designId']==lore['designId'];assert not e['userApproved'] and not e['runtimeIntegrated'];checks+=2
+        assert e['id']==spec['id']==lore['id'] and e['designId']==lore['designId'];assert e['userApproved'] and e['runtimeIntegrated'];checks+=2
         raw=(ART/e['file']).read_bytes();assert sha(raw)==e['sha256'];assert raw==Path(e['generatedSource']).read_bytes();checks+=2
         im=Image.open(io.BytesIO(raw));assert im.mode=='RGBA' and list(im.size)==e['size'];a=im.getchannel('A');assert list(a.getextrema())==e['alphaExtrema']==[0,255];checks+=2
         bounds=a.point(lambda n:255 if n>=32 else 0).getbbox();assert list(bounds)==e['visibleBounds'];assert bounds[0]>0 and bounds[1]>0 and bounds[2]<im.width and bounds[3]<im.height;checks+=1
         assert [r['path'] for r in e['references']]==spec['referenced_image_paths']
         for r in e['references']:assert sha(Path(r['path']).read_bytes())==r['sha256'];checks+=1
     for z in archives.values():z.close()
-    print(json.dumps(dict(checks=checks,generatedCandidates=9,originalReferences=len(refs['entries']),actualAlpha=True,userApproved=False,runtimeIntegrated=False,originalInputsUnchanged=True)))
+    print(json.dumps(dict(checks=checks,approvedMasters=9,originalReferences=len(refs['entries']),actualAlpha=True,userApproved=True,runtimeIntegrated=True,originalInputsUnchanged=True)))
 
 if __name__=='__main__':main()
