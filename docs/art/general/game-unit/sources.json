@@ -1,0 +1,595 @@
+{
+  "status": "用户否决v15/v16抠图，重新附图指定人物基准；原样归档于../animations/Reference/general-unit-approved.png。以新基准生成7套84帧动画初稿，见../animations/animations.json，未接入。",
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "planned_states": [
+    "idle_loop",
+    "low_health_loop",
+    "attack",
+    "cast",
+    "hurt",
+    "die",
+    "relaxed_loop"
+  ],
+  "current_review": "../animations/Reference/general-unit-approved.png",
+  "versions": [
+    {
+      "file": "general-idle-v01.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-523011af-7840-4395-b6cc-4eddc8446820.png",
+      "prompt": "Use case: stylized-concept / game sprite. Create ONE original in-game BATTLE UNIT SPRITE of the General for a 2D game, in IDLE / combat-ready pose, genuinely TRANSPARENT background. This is NOT a portrait, comic, poster or character concept painting.\nREFERENCE PRIORITY: Images1,2,3 show ACTUAL KINGDOM RUSH 4/5/6 IN-LEVEL HERO SPRITES enlarged from game files. They are the absolute STYLE, CAMERA and BODY PROPORTION target: compact chunky big-headed game units, short limbs, big boots and hands, sparse thick dark outlines, coarse low-resolution hand-drawn raster detail, a few flat shaded color shapes per material. Study those little gameplay units, particularly the sixth game's armored Gerald. Their heads are large relative to the whole body, their armor is chunky and simplified, and they are read from a slightly elevated three-quarter game camera. Image4 is ONLY the NEW GENERAL'S IDENTITY/COSTUME guide. Do NOT copy Image4's tall six-head body, poster-quality smoothness, detailed armor, rendering or pose. Compress that same identity into the actual in-level unit style of Images1-3. Aim roughly 2.7 heads tall, visually as squat and compact as the game heroes, not a normal-proportioned man shrunk down.\nIdentity: uncovered middle-aged human male, dark brown short swept hair, broad white-grey patches at both temples, thick eyebrows, short dark moustache and compact beard. Serious attentive calm expression; NO smirk or smile. Silver-grey plate with modest warm gold trim, dark navy undersuit, royal-blue cape and small blue front tabard, brown belt and brown gloves. Greatly simplify all armor into a few thick clean plates matching the gameplay sprites; retain this color design and recognizable head. No helmet, no crown, no shield, no new ornament.\nPose / readability: SINGLE full-body unit facing RIGHT in slightly elevated three-quarter side view. Feet planted in a compact ready stance, same ground baseline. RIGHT hand holds a simple straight steel longsword with a gold crossguard and brown grip, low and forward toward the right, blade fully attached and readable. LEFT hand holds one small rolled parchment map close to the hip. Short cape behind body. Small head turn right with enough cheek/beard visible to recognize the General. FIVE fingers on any clearly open hand; gripping hands anatomically coherent. Exactly two arms/two legs, one sword, one map. Entire hair, boots, sword tip and cape fit inside the square canvas with generous transparent padding for future animation.\nRendering: authentic Kingdom Rush gameplay raster-sprite look, not glossy vector key art, not cinematic rendering, not Slay the Spire art, not 3D/anime, not 16-bit retro pixel-art dithering. Keep the native game's low-detail raster feel and compact exaggerated silhouette; do not add realistic anatomy, elaborate textures, tiny filigree, long legs or tiny head. The original references are blown-up sprites; match their SHAPES and SIMPLICITY, not the grey reference-board background or labels. One isolated unit, no grid, no duplicate poses, no text, no scenery, no UI, no pedestal, no ground oval shadow, no light aura. REAL ALPHA TRANSPARENCY, no white background or checkerboard painted into the image.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References/kr4-Asra-unit-reference.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References/kr5-Raelyn-unit-reference.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References/kr6-Gerald-unit-reference.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/general-concept-v01.png"
+      ],
+      "userFeedback": "画风不像王国保卫战的",
+      "status": "用户否决，不可接入",
+      "sha256": "ff0d83627cb31411f475664908b97c2939b728a1b16c7cc1b654282d4bd46e6d",
+      "width": 1402,
+      "height": 1122,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References/kr4-Asra-unit-reference.png",
+          "sha256": "23ca4acc0467d291721c5717170b43d39caa3cdde803a8544c8f313221c4b7ac"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References/kr5-Raelyn-unit-reference.png",
+          "sha256": "ef7bc66c077c27ec5db320b7ae9e5790010516215f19095481b6c1e4d307697d"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References/kr6-Gerald-unit-reference.png",
+          "sha256": "aa85dbf819d44eef3dcf2e38f864f10e656633a46b195cb0096898b242b38817"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/general-concept-v01.png",
+          "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588"
+        }
+      ],
+      "userApproved": false
+    },
+    {
+      "file": "general-idle-v02.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-83179d13-2848-49fd-b9ba-9ed7c365aa36.png",
+      "prompt": "Use case: style-transfer / game unit sprite design. Transform the small original KINGDOM RUSH gameplay unit in IMAGE1 into a new General character. EXACTLY match IMAGE1's in-game hero drawing language, three-quarter camera angle, compact body construction, simplified forms, head-to-body proportion and low amount of detail. IMAGE1 is the structural/style master; Image2 and Image3 are additional actual KR5 and KR4 gameplay sprite references. Image4 supplies ONLY our General's identity and costume colors, not its tall proportions, polished illustration style or anatomy.\nThis replaces a rejected attempt that looked like generic enlarged pixel art. DO NOT draw that pixel-art look. The source is a hand-drawn cartoon GAME SPRITE: thin irregular dark brown/charcoal contours, a few broad muted solid fills and hard shadow patches, simple round/cutout-shaped armor pieces, understated highlights. NO stepped pixel-art outline, NO stippling/dithering, NO visible painterly texture, NO glossy metal gradients, NO thick uniform black sticker border, NO detailed high-resolution character illustration. It should look like another actual unit extracted from the same Kingdom Rush game as Image1.\nCharacter changes to Image1: make this the exposed-face seasoned GENERAL. Short dark brown hair with a simple grey patch at the visible temple, one or two dark eyebrow shapes, tiny simplified eyes and nose, a short dark moustache/beard represented by just a few flat shapes. A serious calm attentive face, not smiling, not enormous expressive portrait eyes. No helmet, no crown. Keep Image1's compact squat warrior proportions (about 3 heads tall), short arms/legs and stocky boots, but no overinflated head/shoulders.\nArmor/colors: silver-grey shoulder plates, simple steel chest plate and short bracers, limited muted gold edging, a deep-blue cape and small blue tabard, dark undersuit and brown belt/gloves. Greatly simplify our poster armor to native gameplay shapes: no rivet rows, no ornate knee circles or many overlapping bevels. Keep a few large recognizable shapes. No shield. ONE plain straight silver sword with small gold crossguard in his right hand, low and forward toward the RIGHT. Left hand holds ONE small rolled parchment near his side, not a huge prop. Natural grip, sword blade/guard/handle form one continuous aligned weapon.\nPose: idle-ready, same slightly elevated RIGHT-facing three-quarter perspective as the original unit, feet planted, cape behind him, entire body/sword/cape visible. Single isolated character centered on a truly TRANSPARENT canvas with clear empty margins, no grey board, no text, no shadows on a ground plane, no outline aura, no second pose or duplicated figure. Preserve the subtle hand-drawn edges of the native unit rather than generating a generic chibi mascot, comic hero, sticker or fantasy illustration. Native Kingdom Rush in-level hero fidelity is the highest priority.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v02/kr6-gerald-idle.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v02/kr5-Raelyn-unit-reference.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v02/kr4-asra-idle.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/general-concept-v01.png"
+      ],
+      "userFeedback": "还不像，继续修正画风",
+      "status": "用户否决，不可接入",
+      "sha256": "46a3f978fe480366a39f17ec04f68d21a53c890ec2ca984370c219cbee740dc6",
+      "width": 1406,
+      "height": 1119,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v02/kr6-gerald-idle.png",
+          "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v02/kr5-Raelyn-unit-reference.png",
+          "sha256": "65f0f44d2e373d60b28ba5265b2d1bcc6426cc99cb5fc5b2a09100bd5e6cf205"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v02/kr4-asra-idle.png",
+          "sha256": "d4d386a4b040dff9af366da08bbd536d061dbb0085c7d67a7f9fa1d71bab5d4b"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/general-concept-v01.png",
+          "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588"
+        }
+      ],
+      "userApproved": false
+    },
+    {
+      "file": "general-idle-v03.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-e6336593-60ad-40bf-857e-579b7591304e.png",
+      "prompt": "EDIT THIS EXACT SMALL KINGDOM RUSH 6 GAMEPLAY SPRITE. Treat the input as an EDIT TARGET, not as loose inspiration. Keep the original native game's drawing, body proportions, camera, small face size, stance, silhouette, simple shapes, thin charcoal outline, color-flat shading, sword position, short legs and compact overall unit size as close to the input as possible. Do NOT make a new illustration, do NOT make a bigger-headed chibi, do NOT upscale and invent detail, do NOT give it the style of an illustrated poster or generic vector/pixel art mascot.\nMake ONLY these identity/equipment substitutions to turn this original knight into our General:\n- Change the exposed golden/blond hair to short DARK BROWN hair with a small GREY patch at the temple. Keep the existing head size/position, original small simple face, original eyebrow/eye/nose design and stern expression. Add a compact dark moustache and short beard using just two or three tiny native-style flat shapes; do NOT enlarge the jaw or head.\n- Keep the original silver armor, sparse muted-gold trim, blue cape, brown undersuit and boots. Do not add pauldrons, knee badges, belt ornaments, extra plates, bevels or detailed highlights. Keep the source unit's armor rendering almost unchanged.\n- Replace the large shield on the RIGHT SIDE OF THE IMAGE with ONE small rolled cream parchment held in that same hand close to the hip. Retain the original arm location and anatomy; no shield remaining, no new props. The left side of the image keeps the sword-bearing hand and the original sword, still attached to its gold crossguard/handle. Do NOT swap hands or mirror the body.\n- Keep the natural slightly elevated right-facing three-quarter gameplay perspective.\nOutput one native-looking compact in-game hero sprite with genuine transparent background. The result should look like this SAME actual Kingdom Rush unit after a small skin/equipment change, NOT a different art style. No scene, UI, lettering, reference board, duplicates, shadow oval, sticker outline, or new effects. Preserve the source's sparse linework and small-unit detail density above all else.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png"
+      ],
+      "inputRole": "原作关卡内单位编辑底稿，保留原作身体结构与笔法，仅调整头发/短须/卷轴",
+      "status": "用户否决，不可接入",
+      "userApproved": false,
+      "userFeedback": "这tm不就是把杰拉尔德换脸了吗",
+      "sha256": "d3f721cb064234ece0cea4e1767c0da43ae5c411828388ea93e01893b4d02aaf",
+      "width": 1406,
+      "height": 1119,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+          "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+        }
+      ]
+    },
+    {
+      "file": "general-idle-v04.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-63a0094f-3607-4a74-a39a-4b6c4b9f5eab.png",
+      "prompt": "Create a NEW independent KINGDOM RUSH in-level hero sprite of OUR GENERAL. This is NOT an edit/skin swap of Gerald. One single full-body combat-idle unit on genuine transparency.\nIMAGE ROLES MUST REMAIN SEPARATE. Image1 is the ONLY character DESIGN and CLOTHING reference, the approved ORIGINAL GENERAL. Images2,3,4 are ONLY the native Kingdom Rush 4/5/6 GAMEPLAY DRAWING STYLE references: their small-unit detail density, fine charcoal ink contours, hand-drawn flat colored shapes, simple restrained hard shadows, compact limbs, slightly elevated three-quarter view. NEVER borrow any named hero's body, stance, shield, chest symbol, armor sculpting, weapon silhouette or equipment. Especially do NOT reuse Gerald's unit body from Image4. Design a fresh silhouette from Image1, translated into the in-level game aesthetic.\nCharacter design locked to Image1: uncovered middle-aged face, short dark brown swept hair and grey temples, thick brows, neatly SHORT dark moustache/beard, serious focused eyes. His face is SMALL AND SIMPLIFIED in the gameplay drawing, not an oversized portrait. Body approximately 3.2 head-heights tall with head at most one third of overall height; stocky human but NOT huge-headed baby/chibi/dwarf proportions. Compact arms and legs and readable boots, like the actual gameplay references. Avoid exaggerated jaw/beard mass.\nGeneral-specific costume: simple silver-grey chest plate with a slightly pointed lower edge, TWO SMALL round gold cape clasps on the LEFT AND RIGHT near the collar, navy cloth neck wrap, plain curved silver shoulder plates with narrow gold edging, brown gloves and brown belt with SQUARE gold buckle, single short blue front tabard with gold border, simple articulated grey greaves, dark leather soles. Royal-blue cape folds behind him. Keep this ORIGINAL GENERAL'S armor layout and silhouette, simplified to the native game. NO central large circular chest medallion, NO engraved curling designs on shoulders, NO shield, NO crown/helmet, NO Gerald heraldry, NO copied hero armor anatomy. No ornate rivets, intricate knee badges, chains, tiny decorative bevels or polished realistic metal lighting.\nNew IDLE stance for this unit: face RIGHT, slightly elevated three-quarter side view. Upright alert torso with feet planted at staggered depths, elbows low. On the RIGHT SIDE OF THE IMAGE, his front/right hand grips a PLAIN STRAIGHT STEEL LONGSWORD with a SMALL STRAIGHT GOLD CROSSGUARD and simple brown grip, held low diagonally forward/down toward the RIGHT. The sword is continuous from pommel/grip/guard to blade tip; NOT Gerald's broad wavy/curved magic sword, no bright blue runes. On the LEFT SIDE OF THE IMAGE his other hand holds a SMALL rolled cream parchment beside the belt. Do not mirror the pose into Gerald's raised-sword stance. The raised sword and shield silhouette in Image4 must NOT appear. Sword and scroll fit fully inside the canvas; exactly two arms, one sword and one scroll.\nDrawing: authentic Kingdom Rush gameplay unit aesthetic, understated fine dark-brown contour lines and a few large flat color patches with minimal cel shading. Render a light, hand-inked small game unit, not a sticker/vector logo, not a comic/poster illustration, not a photorealistic/3D figure and NOT generic enlarged retro pixel art. Do NOT add deliberately blocky stair-step pixels, grain, brush-texture noise, glossy bevels or heavy black outlines. Preserve the General's character design while matching only the native games' UNIT STYLE. One isolated character, generous transparent margins, no floor oval, backdrop, labels, text, UI, reference-grid, duplicates or aura.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/general-concept-v01.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png"
+      ],
+      "inputRoles": [
+        "已认可将军剧情立绘仅管身份/自有装备",
+        "4代原始关卡英雄仅管画风",
+        "5代原始关卡英雄仅管画风",
+        "6代原始关卡英雄仅管画风，禁止沿用杰拉尔德身体和装备"
+      ],
+      "rejectedDraftsUsedAsInput": false,
+      "status": "用户否决，不可接入",
+      "userApproved": false,
+      "userFeedback": "这一版不如第二次生成的图片，画风请完全参考王国保卫战原作",
+      "sha256": "55e205f0841dc9dcdc807e6fa881f75af2527708bbaeed321900ad87d082c9f7",
+      "width": 1407,
+      "height": 1118,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/general-concept-v01.png",
+          "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+          "sha256": "4c3a28a834b04f060525d2331ff7e713af90a60c50ccf9e96e23bcaddadff0e6"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+          "sha256": "65f0f44d2e373d60b28ba5265b2d1bcc6426cc99cb5fc5b2a09100bd5e6cf205"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+          "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+        }
+      ]
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v05.png",
+      "prompt": "Create one NEW original General gameplay unit sprite that visually belongs in the actual Kingdom Rush 4/5/6 in-level game, matching the DRAWING STYLE of images 1–3 with maximum fidelity. These are original game sprites, NOT portraits. Image 4 is the rejected General draft: use ONLY its character identity, blue/silver/gold costume and equipment; replace its oversized head, thick sticker contours and smooth mascot illustration style with the actual native game art of images 1–3.\n\nStudy the sparse thin charcoal ink, tiny simplified faces, irregular curved forms, squat but NOT bobblehead proportions, restrained flat color regions and one simple shadow shape on original gameplay units. The face should have the same VERY LOW detail as the original exposed hero face in image 3. No expressive portrait eyes, sculpted cheek shading, elaborate beard strands, geometric metallic bevels, polished highlights or thick uniform outlines. Hand-drawn compact 2D raster animation asset, not pixel art, not a comic illustration, not a vector icon or mascot. Match the originals' slightly elevated three-quarter view and native asset simplicity, rather than enlarging details.\n\nDesign a distinct commander, not a reskinned Gerald. Keep the General's swept short brown hair, white-grey temple patches, small short beard, serious attentive face, exposed head, silver-grey breastplate and modest shoulder plates with limited dull gold edging, TWO small cape clasps, brown belt with square buckle, dark blue neckwrap, short royal-blue cape and blue front tabard. NO Gerald chest medallion, NO Gerald shield/armor engravings, NO magical curved sword. Give him his own silhouette and natural compact ready stance, facing right. Right hand holds a short plain straight steel sword LOW, left hand carries a small rolled parchment near hip. Both feet on same baseline. Entire body, cape, sword and parchment fully visible.\n\nOne isolated full-body idle sprite, genuine transparent alpha background, generous clear padding. No text, grid, labels, scenery, base, ground shadow or extra characters. PRIORITY is indistinguishable original Kingdom Rush in-level drawing language, not adding resolution/detail or beautifying the art.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v02.png"
+      ],
+      "transparent_background": true,
+      "status": "助手目视检查仍偏第二稿粗描边，暂不采用，未经用户确认",
+      "userApproved": false,
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-079f50de-309a-4de1-a9e3-13ab6fb67cc1.png",
+      "sha256": "8a4d59a9afcb2cf9b277c1ed8ecb8ac5d263a4679c806b98021e4bee3ea31aa6",
+      "width": 1406,
+      "height": 1119,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+          "sha256": "65f0f44d2e373d60b28ba5265b2d1bcc6426cc99cb5fc5b2a09100bd5e6cf205"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+          "sha256": "4c3a28a834b04f060525d2331ff7e713af90a60c50ccf9e96e23bcaddadff0e6"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+          "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v02.png",
+          "sha256": "46a3f978fe480366a39f17ec04f68d21a53c890ec2ca984370c219cbee740dc6"
+        }
+      ]
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v06.png",
+      "prompt": "Draw a NEW original in-level Kingdom Rush hero sprite using EXACTLY the same art style as these three original game assets. The new character must look like a native gameplay unit drawn by the same game artists, with the same tiny-face drawing, ink weight, simple curved shapes, short proportions, limited flat shading and slightly top-down three-quarter camera. Match the actual source sprites, not an HD portrait, sticker, vector mascot or pixel art. Keep the face SMALL, as in the references; extremely simple black brow/eye/nose marks, no portrait facial rendering. Narrow irregular dark contours relative to the body, not a heavy black sticker outline. Only a few simple armor color shapes, no decorative metallic planes. Native low-detail game asset.\n\nCharacter: a grizzled human General with short brown hair grey at the temples and a short beard, uncovered head. Silver-grey armor, modest gold shoulder edging, a blue cape fastened at both shoulders, brown belt and gloves, small blue tabard. A small rolled parchment in one hand, a plain straight sword in the other. No shield. Distinct armor silhouette with two shoulder clasps and a plain breastplate, no Gerald medallion or engraved shield. This is an ORIGINAL commander, not any existing hero with a swapped face.\n\nOne compact full-body idle unit facing right, feet planted, sword held low, parchment close to body. Draw as if it is the next unit in the original games' spritesheets. The same restrained amount of detail as the supplied extracted original sprites is essential. Entire unit visible, generous empty transparent padding, genuine alpha transparency. No words, UI, frame, background, reference board, multiple poses, ground shadow or special effects.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png"
+      ],
+      "transparent_background": true,
+      "status": "画风获用户认可；用户要求露出两只眼睛，不能当作完整人物定稿",
+      "userApproved": false,
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-87a23e2d-2064-429a-87f3-ab812632e1bf.png",
+      "styleApproved": true,
+      "userFeedback": "画风可以了，但是怎么只有一只眼睛",
+      "sha256": "e7c6cf370d639a9a6f34e2534e975d7d603c5c962ffba99994d5a30b892da42c",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+          "sha256": "65f0f44d2e373d60b28ba5265b2d1bcc6426cc99cb5fc5b2a09100bd5e6cf205"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+          "sha256": "4c3a28a834b04f060525d2331ff7e713af90a60c50ccf9e96e23bcaddadff0e6"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+          "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+        }
+      ]
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v07.png",
+      "prompt": "EDIT this exact General sprite. The user APPROVES its Kingdom Rush gameplay DRAWING STYLE. Preserve that style, body, armor, cape, colors, sword, scroll, proportions, posture, scale, framing and transparent background.\nChange ONLY the face orientation and tiny facial marks: turn the head a little toward the viewer into a shallow three-quarter RIGHT-facing angle, so BOTH eyes are clearly visible, including the farther eye. Two small dark simple Kingdom Rush-style eyes, one on each side of the nose, with two eyebrows. Keep the same serious seasoned commander expression, short beard, grey temples, head size and sparse native-game facial rendering. Do not enlarge the eyes, make him smile or draw a realistic portrait. It must still face right overall, but must not be a profile or one-eyed face. The far eye should not disappear into the nose/eyebrow/outline. Exactly two eyes total. Avoid changing anything else. Genuine transparent alpha background.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v06.png"
+      ],
+      "transparent_background": true,
+      "status": "v06画风获用户认可后，仅请求调整面朝向以露出两眼；v07局部编辑待审阅，未接入",
+      "userApproved": false,
+      "styleApprovalSource": "general-idle-v06.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-ec7349d5-733f-4d63-ab61-69d02ecfcf1c.png",
+      "sha256": "bd822306a685d675485829a45322ba3377a83f295f7f2a17d240e3fe3cdee60e",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v06.png",
+          "sha256": "e7c6cf370d639a9a6f34e2534e975d7d603c5c962ffba99994d5a30b892da42c"
+        }
+      ]
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v08.png",
+      "prompt": "Make a very small FACE-ONLY edit to this approved-style Kingdom Rush gameplay General sprite. Keep the existing full-body unit, scale, head size, camera, armor, cape, sword, parchment, colors and posture.\nSimplify the facial rendering to the casually drawn, sparse marks used on original Kingdom Rush 4/5/6 in-level hero units. The face is NOT the focal point. Two tiny short charcoal eye marks partly tucked under simple brows; make the eyes much smaller and less conspicuous than the current long dark vertical eyes. No detailed irises, eye whites, cheek anatomy, nose ridge highlight, facial gradients or portrait-style expression. Nose is a very small simple shape, beard and moustache are one or two plain flat brown-grey shapes. Maintain the visible two-eye shallow three-quarter right-facing head and serious calm expression without enlarging the facial area. Preserve the grey temple hair and short hair silhouette. Readability should come from the whole unit silhouette, blue cape, silver armor, sword and scroll.\nChange only facial marks/shading. Do not redesign or beautify anything, add facial detail, change proportions, create a new pose or style. Preserve genuine alpha transparency.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v07.png"
+      ],
+      "transparent_background": true,
+      "status": "按用户要求简化面部笔画的局部编辑试稿，待审阅、未定稿未接入",
+      "userApproved": false,
+      "styleApprovalSource": "general-idle-v06.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-1be21626-960c-441c-8168-4a843422b8a5.png",
+      "notes": [
+        "编辑要求只改面部，但生成结果同时改变了人物占画幅比例；不得宣称身体和构图逐像素未变。",
+        "用户强调关卡内单位脸部应疏略，不为双眼可见增加肖像细节。"
+      ],
+      "sha256": "fd10bfa4354ae8d1c5daf4732eafb9e4f61d22439fc8c1bc9f5e7cbf1cbb1c9b",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v07.png",
+          "sha256": "bd822306a685d675485829a45322ba3377a83f295f7f2a17d240e3fe3cdee60e"
+        }
+      ]
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v09.png",
+      "prompt": "Edit this exact Kingdom Rush gameplay General sprite. Preserve the approved drawing style, full-body pose, profile head angle, head size, armor, blue cape, sword, scroll, colors, framing and scale.\nOnly simplify the tiny face: REMOVE the visible eye mark entirely. No visible eyes are needed. Use only one sparse brow line, a simple nose silhouette, a flat skin color and the existing simple beard shape, like loosely drawn small in-game Kingdom Rush heroes. Do not turn his face toward the viewer or emphasize facial features. No irises, eye whites, cheek highlights or portrait detail. Keep grey temples and serious quiet expression. Do not enlarge the face or character. Genuine transparent background.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v06.png"
+      ],
+      "transparent_background": true,
+      "status": "用户指出仍像一只眼，不采用",
+      "userApproved": false,
+      "styleApprovalSource": "general-idle-v06.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-d0497c99-a8ef-4f79-8bf3-4c3c114ba397.png",
+      "userRequest": "双眼可以不画",
+      "notes": [
+        "保留v06作为已认可画风基准，不再强制双眼可见或转脸。",
+        "局部编辑结果不宣称身体/比例逐像素不变；透明柔光边缘仍待运行时素材验收。"
+      ],
+      "sha256": "0074abfebdc3ac70a2a85d39aea70af7c9d4308e705c04071e22f0a7da53ff70",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v06.png",
+          "sha256": "e7c6cf370d639a9a6f34e2534e975d7d603c5c962ffba99994d5a30b892da42c"
+        }
+      ],
+      "userFeedback": "怎么又是一只眼"
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v10.png",
+      "prompt": "Precise local edit: REMOVE the thick dark curved horizontal stripe on this man's upper face. That stripe looks like a single closed eye. Remove ALL eyes AND ALL eyebrows, including that entire black stripe. Replace it with uninterrupted flat warm skin color. The whole face area between the hairline and beard must contain NO black/brown lines or dots at all. Keep only the outer nose silhouette and beard boundary. No visible eye, eyelid, eyebrow, eye socket, mask or visor. Sparse featureless in-game cartoon face.\nPreserve the Kingdom Rush gameplay sprite style and all other parts: hair, beard, head angle/size, armor, sword, scroll, cape, body, proportions, position and framing. No new face details or expression lines. Genuine alpha transparency.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v09.png"
+      ],
+      "transparent_background": true,
+      "status": "去除眼部及粗眉线试稿，待审阅、未接入",
+      "userApproved": false,
+      "styleApprovalSource": "general-idle-v06.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-00722282-9d53-4d95-ae11-9d39517e0cf5.png",
+      "notes": [
+        "v09虽请求去掉眼睛，保留的粗眉线仍被用户指出像一只眼；v10明确去除眼睛和所有眉线，目视上脸部无眼眉笔画。",
+        "保留稀疏面部方向，未宣称编辑外逐像素相同；透明柔光边缘仍待运行时资产验收。"
+      ],
+      "sha256": "80e7e8e5b1c0801adba1837d05fcdcd6fb0edaf92cedfcfdddb9cf935fc8dd9c",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v09.png",
+          "sha256": "0074abfebdc3ac70a2a85d39aea70af7c9d4308e705c04071e22f0a7da53ff70"
+        }
+      ]
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v11.png",
+      "prompt": "Precise local edit to IMAGE 1, our original General unit. Add ONLY one SMALL, SHORT, THIN muted dark-brown eyebrow stroke high on the visible face, just below the hairline, following the sparse eyebrow treatment on the original Kingdom Rush 6 Gerald gameplay sprite in IMAGE 2. One short slightly slanted hand-drawn dash, about one fifth of visible face width, much thinner than the hair/beard outline. It must read as a subtle brow indicating resolve, NOT a thick curved closed eyelid or a black band across the face.\nKeep all eyes OMITTED: no eyeball, pupil, eye white, eyelid, eye socket or other facial marks. Preserve the simple skin field, nose silhouette and beard of IMAGE 1. Do not borrow Gerald's face, blond hair, body, armor, pose, medallion, shield or sword. IMAGE 2 is ONLY a reference for the one sparse eyebrow stroke.\nKeep IMAGE 1's drawing style, silhouette, head angle/size, facial simplicity, body, armor, cape, sword, scroll, colors, scale, position, framing and transparent background. Do not redesign, re-pose or enlarge anything.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v10.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png"
+      ],
+      "transparent_background": true,
+      "status": "按用户建议参考六代杰拉尔德补一条短细棕色眉线，仍省略眼睛，待审阅、未接入",
+      "userApproved": false,
+      "styleApprovalSource": "general-idle-v06.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-5e46aa36-2bb4-499e-b257-4cc5fff67930.png",
+      "notes": [
+        "六代杰拉尔德仅用于眉线画法参考，不沿用身体、装备或脸型。",
+        "局部编辑不宣称编辑外逐像素相同。"
+      ],
+      "sha256": "56e11cbcd27a83e6257d3558351d3b57db24252d0240aa5dc7a68eb48b440d5a",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        7,
+        252
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v10.png",
+          "sha256": "80e7e8e5b1c0801adba1837d05fcdcd6fb0edaf92cedfcfdddb9cf935fc8dd9c"
+        },
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+          "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+        }
+      ]
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v12.png",
+      "prompt": "Edit this exact Kingdom Rush General gameplay sprite. The requested change is TWO EYEBROWS instead of one. Draw exactly TWO separate short, thin muted-brown eyebrow dashes on the upper face: one near-side brow and a slightly shorter far-side brow, with clear skin-colored space between them. Each represents a different eyebrow, not two parallel lines on one side. Let the face turn only a tiny amount toward the viewer if needed to show the far brow; keep the head size and overall right-facing direction.\nKeep ALL EYES OMITTED. No pupils, eyes, eyelids, eye whites, eye sockets or extra facial detail. Two sparse eyebrow strokes, simple skin field, nose silhouette and beard only. This is a loosely drawn small Kingdom Rush 4/5/6 in-level unit, not a portrait. No thick black arcs or band across the face.\nPreserve the existing unit drawing style, hairstyle, grey temples, beard, head/body proportions, armor, cape, sword, scroll, body pose, colors, framing and transparent background. Change only the small facial eyebrow treatment; do not redesign or enlarge the character.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v11.png"
+      ],
+      "transparent_background": true,
+      "status": "人物造型和两条眉线获认可；背景/柔光不采用，须保留原图人物去背景",
+      "userApproved": false,
+      "styleApprovalSource": "general-idle-v06.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-519e2186-1d8f-4afd-a920-b8658e040d2d.png",
+      "notes": [
+        "近侧眉稍长，远侧眉稍短，目视可见两条独立棕色短眉，眼睛省略。",
+        "仅请求局部修改，不宣称编辑外像素完全不变。"
+      ],
+      "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        31,
+        252
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v11.png",
+          "sha256": "56e11cbcd27a83e6257d3558351d3b57db24252d0240aa5dc7a68eb48b440d5a"
+        }
+      ],
+      "characterApproved": true,
+      "userFeedback": "可以，但是为什么背景是模糊的？不需要背景只需要人物模型就可以了"
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v13.png",
+      "prompt": "BACKGROUND REMOVAL / CLEAN CUTOUT ONLY. Preserve this exact approved General character: full body, two thin brown eyebrow dashes, no visible eyes, hairstyle, beard, armor, cape, sword, parchment, colors, scale and pose.\nRemove ALL surrounding background and ALL diffuse blurred glow, bloom, haze, colored fringe, drop shadow and ambient halo around the character. The brown/blue/grey blurry light surrounding his hair, cape, boots, sword and scroll is NOT part of the character and must be deleted. Exterior and gaps between body parts must be genuinely fully transparent (alpha zero), not filled black/white or checkerboard. The character's painted interior should be solid and opaque; only the narrow antialiased contour may have partial alpha. Clean tight silhouette, no fading aura outside the outlines, no floor shadow, no platform.\nDo not redraw the character, change facial marks, add eyes, alter clothing or beautify/re-light it. Output ONLY the existing isolated character on a truly transparent canvas.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v12.png"
+      ],
+      "transparent_background": true,
+      "status": "去背景失败：仍有柔光且改变人物占画幅比例，不采用",
+      "userApproved": false,
+      "approvedCharacterSource": "general-idle-v12.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-bd5da7e4-1b53-4739-9e83-7dd1884a3f34.png",
+      "sha256": "12bdd686377a13eadb3e5d833d77853db4d4e01430aa3b96d619491d4c1b76b4",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v12.png",
+          "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a"
+        }
+      ]
+    },
+    {
+      "tool": "built-in image_gen",
+      "file": "general-idle-v14.png",
+      "prompt": "Remove the background from this image. Extract ONLY the existing cartoon character as a clean transparent PNG cutout.\nDelete the diffuse blurry blue/brown aura outside his solid black silhouette. No background, no glow, no cast shadow, no haze. All empty space must have alpha 0. Make the character solid opaque and keep only a narrow antialiased contour.\nKeep the character EXACTLY as shown, including the two eyebrow dashes, sword, parchment and cape. Keep original scale, position and pose. Do not redraw or enlarge him. This is only a background-removal task, not image generation or relighting.",
+      "references": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v12.png"
+      ],
+      "transparent_background": true,
+      "status": "去背景失败：仍有柔光且改变人物占画幅比例，不采用",
+      "userApproved": false,
+      "approvedCharacterSource": "general-idle-v12.png",
+      "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-2c6c98d5-125d-4b3c-a48d-6b785d69db66.png",
+      "sha256": "f448e5a5bfbdb6d2cd0a73fcb9ac7c8d0ba085d19cc23f8aa4aaaf95157a557b",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "referenceHashes": [
+        {
+          "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v12.png",
+          "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "前两轮参考图保留生成时实际输入的像素/哈希；References-v03修正四代旋转图集裁切并改用六代UHD部件按高分辨率合成，原件不改。",
+    "Kingdom Rush原关卡英雄是手绘栅格单位；参考图放大后的像素颗粒不能自动当作新像素画风。",
+    "当前图是动作关键姿势/造型试稿，不是完整逐帧动画；不得标记7套动画已完成或修改已确认海报。",
+    "v03错误沿用杰拉尔德身体，已被用户否决；后续禁止将具名英雄换脸充当将军。",
+    "v04从头投入原作和已认可将军立绘，仍被否决。v05重新使用第二稿身份参考仍未纠正粗描边，被助手暂弃。v06输入仅三张原作单位参考，画风获得用户认可。",
+    "v07为脸朝向与双眼的局部编辑请求；目视可见双眼，不宣称其余像素完全不变。生成图周围仍有柔光，未作为干净运行时单位素材验收。",
+    "v08根据用户要求降低脸部刻画，生成同时改变人物占画幅比例；不宣称编辑外像素不变。后续以整体轮廓/装备识别将军，脸部只留少量五官笔画。",
+    "用户最新要求允许双眼不画；双眼可见不再是必需验收条件。v09回到已认可画风的v06只请求简化面部。",
+    "v12原PNG Alpha为31..252，无完全透明背景；不能把工具transparent_background=true当作实际透明验收。",
+    "v13/v14仍有光晕并改变人物比例，不采用。用户明确授权“改用本地抠图，保留原图人物”后用PIL编辑v12的Alpha，全部RGB像素、尺寸和位置不变。",
+    "v15为本地派生资产，不称为新生成稿；细节见local-cutout-v15.json及可只读复核脚本。",
+    "新附图SHA256 ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee为唯一当前人物基准；旧抠图仅历史留存，不再使用。"
+  ],
+  "gameIntegrated": false,
+  "style_baseline": "general-idle-v06.png",
+  "character_baseline": "../animations/Reference/general-unit-approved.png",
+  "derived_assets": [
+    {
+      "file": "general-idle-v15.png",
+      "sha256": "947eeccdeab0e696cc6504bb6bfcafe751694f1471308c186de425fccc91e4a9",
+      "mask": "general-idle-v15-mask.png",
+      "maskSha256": "4e829781c8f613a693540d8f968e83f2081b92464322262f64c0c5fcc37ee751",
+      "script": "scripts/cutout_general_unit.py",
+      "scriptSha256": "48704c44becadac7e01d878915f6253c81d351236fde83a963e4537908044583",
+      "tool": "User-authorized local PIL alpha-mask edit",
+      "authorization": "改用本地抠图，保留原图人物",
+      "source": {
+        "file": "general-idle-v12.png",
+        "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a"
+      },
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        305,
+        163,
+        1174,
+        886
+      ],
+      "transparentPixels": 1200970,
+      "opaquePixels": 361215,
+      "partialAlphaPixels": 10679,
+      "rgbPixelsUnchanged": true,
+      "scaled": false,
+      "translated": false,
+      "redrawn": false,
+      "algorithm": "Alpha>=249 seeds; MedianFilter7; MaxFilter5; outer flood-fill; fill internal alpha noise; MinFilter9; GaussianBlur0.6 narrow antialias",
+      "sourceAlphaExtrema": [
+        31,
+        252
+      ],
+      "review": "Light #eee9dd and dark #26313a composites visually checked; only transparent character delivered",
+      "status": "用户否决抠图，不再用作当前人物或动画基准",
+      "userApproved": false,
+      "gameIntegrated": false,
+      "userFeedback": "抠的不好，用这版，接下来照着这一版来逐帧生成我们需要的动画"
+    },
+    {
+      "file": "general-idle-v16.png",
+      "sha256": "f7b3ff8b301b6e75851bd60125f3bd8aee0c7d96d91f2eb526db26ddd015345d",
+      "source": {
+        "file": "general-idle-v12.png",
+        "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a"
+      },
+      "intermediate": {
+        "file": "general-idle-v15.png",
+        "sha256": "947eeccdeab0e696cc6504bb6bfcafe751694f1471308c186de425fccc91e4a9"
+      },
+      "script": "scripts/clean_general_cutout_rgb.py",
+      "scriptSha256": "e331251d66372351fb84bfada69b731475a167456a1d4eda45b6a25545f57785",
+      "authorization": "改用本地抠图，保留原图人物",
+      "method": "Reuse v15 alpha mask; clear RGB only where alpha==0",
+      "width": 1536,
+      "height": 1024,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        305,
+        163,
+        1174,
+        886
+      ],
+      "visibleCharacterRgbUnchanged": true,
+      "alphaUnchangedFromV15": true,
+      "invisibleBackgroundRgbCleared": true,
+      "scaled": false,
+      "translated": false,
+      "redrawn": false,
+      "userApproved": false,
+      "gameIntegrated": false,
+      "status": "用户否决抠图，不再用作当前人物或动画基准",
+      "userFeedback": "抠的不好，用这版，接下来照着这一版来逐帧生成我们需要的动画"
+    }
+  ]
+}

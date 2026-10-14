@@ -1,0 +1,201 @@
+{
+  "date": "2026-10-14",
+  "method": "现装DLL经已有ilspycmd只读定向反编译；DOTNET_ROLL_FORWARD=Major使用已有.NET9，未安装工具或修改本体",
+  "assemblies": [
+    {
+      "file": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\data_sts2_windows_x86_64\\sts2.dll",
+      "sha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9"
+    },
+    {
+      "file": "D:\\steam\\steamapps\\workshop\\content\\2868840\\3737335127\\BaseLib\\BaseLib.dll",
+      "sha256": "55863ca6adc30a61a7544874e157a519ffe148ccf2b18025947609c4bff813ce"
+    }
+  ],
+  "decompiledSources": [
+    {
+      "file": "Models.CharacterModel.cs",
+      "sha256": "9cc183647986affe1b4e454ae9ce39869f17882fa6ee264865a7ea305b32c63f"
+    },
+    {
+      "file": "Models.Characters.Ironclad.cs",
+      "sha256": "4678aab3712a5c40757937148c4d8e050dfa77da577f8dbf6ae0298b6da6f8d9"
+    },
+    {
+      "file": "Models.Characters.Silent.cs",
+      "sha256": "bf78e114fa8f381a31b641e09eecf2e0619e911189b5b29bcf1f75a992d7d178"
+    },
+    {
+      "file": "Models.Characters.Defect.cs",
+      "sha256": "ffdb70513b09e3dc62b3a453732d1acc27070568478a9c11cd61598aad3cf370"
+    },
+    {
+      "file": "Models.Characters.Regent.cs",
+      "sha256": "7e0450446c0d64c6843c8137c6fb1206e38702a03f25272bd4c159c7a25eeab9"
+    },
+    {
+      "file": "Models.Characters.Necrobinder.cs",
+      "sha256": "98ffec47ba56299e7cbe88aac3675e3390da9f838b83c08ec047d107ebb911c9"
+    },
+    {
+      "file": "Animation.CreatureAnimator.cs",
+      "sha256": "383dd0bb8c4e12a609dee5516279ff0f3e774428728005815ec2511054c4f705"
+    },
+    {
+      "file": "Animation.AnimState.cs",
+      "sha256": "464c44254853699b8a01231c047103cbb3f90d6556fc7b1e33a89d0165b1d31f"
+    },
+    {
+      "file": "Commands.CreatureCmd.cs",
+      "sha256": "0c0c13433393f583f8730d4d0bdc82c1296b5bf5dafc5f4b2661196eb1550eac"
+    },
+    {
+      "file": "Nodes.Combat.NCreatureVisuals.cs",
+      "sha256": "99024392cd56df104704ba6ec7606b831fc2e4a5d9baae8f4cc5848904565f47"
+    },
+    {
+      "file": "BaseLib.CustomCharacterModel.cs",
+      "sha256": "38da9c44877aa654aeadee779f4032a6510c58e04bf4f79152c693a51cf8ac70"
+    },
+    {
+      "file": "NCreature.cs",
+      "sha256": "809db2bad6a9cae7b4544a64cb36a0b94d3a2a85d60014579f6066a0ff99f98e"
+    },
+    {
+      "file": "Creature.cs",
+      "sha256": "3fe8cb8ec99ddf63a17ddfa058333a4868c19fb2a3871d0b0425d1f644885f45"
+    },
+    {
+      "file": "Placeholder.cs",
+      "sha256": "8b35d37384792c7e7715546622be4ba0a08a6bf7f845f1b9e3ca804241bae523"
+    },
+    {
+      "file": "MegaSprite.cs",
+      "sha256": "76c5a44002fc7b4b9d920031d80707605d229de9042abfa120a468208b55f9b0"
+    },
+    {
+      "file": "BaseLib.Utils.CustomAnimation.cs",
+      "sha256": "1022a4519add950b466654dc6886731b4477b03c2533fa18ea7d228ea464ae70"
+    },
+    {
+      "file": "BaseLib.Patches.UI.CustomAnimationPatch.cs",
+      "sha256": "d782ac7dc9967a0e8b266ee1ea8f46a3415b924759ad475ebc6d038c9a9c8c21"
+    },
+    {
+      "file": "BaseLib.Abstracts.CustomCharacterVisuals.cs",
+      "sha256": "bd3190cc5866e44f6ab11659780c4732c4266f3a7b728c21bc5bb9a6b2478209"
+    },
+    {
+      "file": "MegaCrit.Sts2.Core.Commands.Builders.AttackCommand.cs",
+      "sha256": "58723470c8950c8b29b0f48f592e074ab382a10a024f141290a93ccfe1175244"
+    },
+    {
+      "file": "MegaCrit.Sts2.Core.Models.Cards.DefendIronclad.cs",
+      "sha256": "7591fa97a542f279e0e2b2ea243ff7a2bbeca83f928d62ed8296ec9f590387b2"
+    },
+    {
+      "file": "MegaCrit.Sts2.Core.GameActions.PlayCardAction.cs",
+      "sha256": "7adc315b063428a8d084956e34c48b9c4fe4f1063f88176cfc23130deae40b2e"
+    },
+    {
+      "file": "Cmd.cs",
+      "sha256": "2596f37fe5cbbd29e4280140a5053c5d26093daad828247966580ace791d7c32"
+    }
+  ],
+  "states": [
+    {
+      "clip": "idle_loop",
+      "trigger": "Idle",
+      "loop": true,
+      "condition": "HP > 25%"
+    },
+    {
+      "clip": "low_health_loop",
+      "trigger": "Idle",
+      "loop": true,
+      "condition": "HP <= 25%"
+    },
+    {
+      "clip": "attack",
+      "trigger": "Attack",
+      "loop": false,
+      "condition": null
+    },
+    {
+      "clip": "cast",
+      "trigger": "Cast / PowerUp",
+      "loop": false,
+      "condition": null
+    },
+    {
+      "clip": "hurt",
+      "trigger": "Hit",
+      "loop": false,
+      "condition": null
+    },
+    {
+      "clip": "die",
+      "trigger": "Dead",
+      "loop": false,
+      "condition": null
+    },
+    {
+      "clip": "relaxed_loop",
+      "trigger": "Relaxed",
+      "loop": true,
+      "condition": null
+    }
+  ],
+  "transitions": "攻击/施法/受击/PowerUp结束后按25%生命阈值选择普通或低血量待机；死亡不自动返回待机",
+  "baseLibHelperGap": "SetupAnimationState仅Idle/Dead/Hit/Attack/Cast/Relaxed，不提供低血量条件分支和PowerUp别名；正式接入时需显式补充",
+  "specificStates": {
+    "Ironclad": "attack_heavy / heavyAttack",
+    "Silent": "shiv / Shiv",
+    "Regent": "attack_sovereign / sovereignBladeTrigger",
+    "Defect": "process / PowerUp",
+    "Necrobinder": "cast_mighty / Cast及PowerUp；cast / summonTrigger"
+  },
+  "delays": {
+    "attackSeconds": 0.15,
+    "castSeconds": 0.25,
+    "necrobinderCastSeconds": 0.4,
+    "meaning": "动作命中/结算延迟参数，不是总动画时长"
+  },
+  "sourceLimits": [
+    "用户提供旧反编译没有本次实际程序集的低血量待机，不能沿用六状态结论",
+    "仅核对控制器状态映射，未逐条播放原版Spine二进制",
+    "Relaxed的具体所有调用场景未全面追踪；不宣称所有胜利/事件路径已验证",
+    "七套84帧为依据认可人物新生成的原创动画，非原作已有将军动画；游戏战斗排版/联机/读档仍待验收"
+  ],
+  "spineBinaryPlaybackInspected": false,
+  "runtimeChanged": true,
+  "generatedOtherPoses": 84,
+  "referenceManifest": "docs/art/general/animations/provenance.json",
+  "integration": {
+    "version": "0.13.36",
+    "factory": "BaseLib CustomCharacterModel.CreateCustomVisuals -> NCreatureVisuals + AnimatedSprite2D",
+    "triggers": {
+      "Idle": "idle_loop or low_health_loop at HP<=25%",
+      "Attack": "attack",
+      "Cast": "cast",
+      "PowerUp": "cast",
+      "Hit": "hurt",
+      "Dead": "die",
+      "Relaxed": "relaxed_loop"
+    },
+    "delays": {
+      "normalAttack": 0.3,
+      "normalCast": 0.25,
+      "fastAttack": 0.15,
+      "fastCast": 0.125,
+      "death": 1.2
+    },
+    "death": "BaseLib real AnimDie async adapter waits DeathAnimTime, native UI/cancellation/removal retained",
+    "revive": "Scoped AnimTempRevive prefix at Priority.First: native0.2s fade-out/idle/0.2s fade-in. BaseLib PlayCustomAnimation returns HasValue even for missing clip, so generic fallback would swallow revive.",
+    "skillPower": "After original Hook.BeforeCardPlayed awaits, only first Skill/Power in a series casts; attacks use native AttackCommand.FromCard; status/curse never force attack/cast",
+    "nodeOwnership": "Unique Visuals/Bounds/CenterPos/IntentPos/OrbPos/TalkPos/FormVfx, constant0.9 scale and ground pivot320,464",
+    "gameplay": "No damage/card/stat/target/RNG/save changes; attack/cast waits are presentation adaptation",
+    "gameTested": true,
+    "temporaryDeploymentRemoved": true,
+    "userAcceptance": "v0.13.36 package-level animation feedback; no blanket multiplayer/save/revival verification"
+  }
+}

@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（选角海报）",
+  "name": "王国保卫战：将军（角色动画）",
   "author": "KingdomGeneral Mod Project",
-  "description": "将军选角背景使用已确认的联盟迎战全视之魔眼海报；保持原生选角与开局流程。",
-  "version": "0.13.35",
+  "description": "将军七套84帧角色动画：待机、低血量、攻击、施法、受击、死亡与放松；保留已确认选角海报。",
+  "version": "0.13.36",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

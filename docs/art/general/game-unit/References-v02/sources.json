@@ -1,0 +1,119 @@
+{
+  "references": [
+    {
+      "file": "docs/art/general/game-unit/References-v02/kr4-Asra-unit-reference.png",
+      "sha256": "0f18a52ca3614fa9e4bc851f6c579ad975ae5cd799bb5150c37e933e2e5255d4",
+      "width": 1000,
+      "height": 620
+    },
+    {
+      "file": "docs/art/general/game-unit/References-v02/kr5-Raelyn-unit-reference.png",
+      "sha256": "65f0f44d2e373d60b28ba5265b2d1bcc6426cc99cb5fc5b2a09100bd5e6cf205",
+      "width": 1000,
+      "height": 620
+    },
+    {
+      "file": "docs/art/general/game-unit/References-v02/kr6-Gerald-unit-reference.png",
+      "sha256": "1b0dbd53f1f60d424bf9ade6fd5a8ba5d01770895e83963c4edb295b1385fe43",
+      "width": 1000,
+      "height": 620
+    }
+  ],
+  "frames": [
+    {
+      "game": 4,
+      "hero": "Asra",
+      "pose": "idle",
+      "source": "hero_asra_0001.png",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 4,
+      "hero": "Asra",
+      "pose": "shoot",
+      "source": "hero_asra_0047.png",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 4,
+      "hero": "Asra",
+      "pose": "multishot",
+      "source": "hero_asra_0125.png",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 4,
+      "hero": "Asra",
+      "pose": "idle-end",
+      "source": "hero_asra_0014.png",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 5,
+      "hero": "Raelyn",
+      "pose": "idle",
+      "source": "hero_raelyn_hero_0001",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 5,
+      "hero": "Raelyn",
+      "pose": "melee-attack",
+      "source": "hero_raelyn_hero_0065",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 5,
+      "hero": "Raelyn",
+      "pose": "brutal-slash",
+      "source": "hero_raelyn_hero_0115",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 5,
+      "hero": "Raelyn",
+      "pose": "death",
+      "source": "hero_raelyn_hero_0268",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 6,
+      "hero": "Gerald",
+      "pose": "idle",
+      "source": "kr6/data/exoskeletons/go_hero_gerald/hero_geraldDef.exo3:idle[1]",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 6,
+      "hero": "Gerald",
+      "pose": "attack_1",
+      "source": "kr6/data/exoskeletons/go_hero_gerald/hero_geraldDef.exo3:attack_1[19]",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 6,
+      "hero": "Gerald",
+      "pose": "inspire_courage",
+      "source": "kr6/data/exoskeletons/go_hero_gerald/hero_geraldDef.exo3:inspire_courage[25]",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    },
+    {
+      "game": 6,
+      "hero": "Gerald",
+      "pose": "death",
+      "source": "kr6/data/exoskeletons/go_hero_gerald/hero_geraldDef.exo3:death[56]",
+      "method": "Original atlas trim restored; static reference, scaled for inspection."
+    }
+  ],
+  "originalHashes": {
+    "C:\\Users\\Lenovo\\Desktop\\王国保卫战反编译文件\\王国保卫战4\\原始解包\\KR4\\Sprites\\HD\\Gameplay\\Heroes\\kr4_hero_asra.plist": "f833589dbcf1ab5c4bfaa731b75a01833b03a652fb14d7198aebeb57b84d610a",
+    "C:\\Users\\Lenovo\\Desktop\\王国保卫战反编译文件\\王国保卫战4\\原始解包\\KR4\\Sprites\\HD\\Gameplay\\Heroes\\kr4_hero_asra.png": "033de4077a33194c067456575ce0a58d98af93d44680007f89ca05e85b6aa3e5",
+    "C:\\Users\\Lenovo\\Desktop\\王国保卫战反编译文件\\王国保卫战4\\原始解包\\KR4\\Animations\\Heroes\\Asra\\hero_asra_animations.plist": "5fb2d57d66f210bf0e26b2ed2603e2889f09e549361ef719a4c494d6e2aee952",
+    "5:_assets/kr5-desktop/images/ipadhd_bc3/go_hero_raelyn.lua": "f53edd59a550b6f37f9a3550daea0664f1ecb2099acfc6f40a44004457c07b28",
+    "5:_assets/kr5-desktop/images/ipadhd_bc3/go_hero_raelyn-1.dds": "519e2c480c109c5710f1c657abc452b87cd24849720e894c0c0243061685e1eb",
+    "6:kr6/data/exoskeletons/go_hero_gerald/hero_geraldDef.exo3": "d4597472a04d0d7712348127c0406c31c0f63936caa0a8f04e9b3535ea4020be",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_hero_gerald.lua": "85017ac1f65f2ef9209cb36c4480f2b0a8c3c446641c06e42d9172809c66f2f0",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_hero_gerald-1.dds": "fd242e7b1c7266ff89880a15decc795018ed61be2a67f3b2ee7d13ef1cef3d7e"
+  },
+  "notes": "Read-only original image extraction; no Lua executed. KR6 EXO3 static part/pivot conversion is a style reference; not native shader/controller playback certification."
+}

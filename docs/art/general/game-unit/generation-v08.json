@@ -1,0 +1,31 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v08.png",
+  "prompt": "Make a very small FACE-ONLY edit to this approved-style Kingdom Rush gameplay General sprite. Keep the existing full-body unit, scale, head size, camera, armor, cape, sword, parchment, colors and posture.\nSimplify the facial rendering to the casually drawn, sparse marks used on original Kingdom Rush 4/5/6 in-level hero units. The face is NOT the focal point. Two tiny short charcoal eye marks partly tucked under simple brows; make the eyes much smaller and less conspicuous than the current long dark vertical eyes. No detailed irises, eye whites, cheek anatomy, nose ridge highlight, facial gradients or portrait-style expression. Nose is a very small simple shape, beard and moustache are one or two plain flat brown-grey shapes. Maintain the visible two-eye shallow three-quarter right-facing head and serious calm expression without enlarging the facial area. Preserve the grey temple hair and short hair silhouette. Readability should come from the whole unit silhouette, blue cape, silver armor, sword and scroll.\nChange only facial marks/shading. Do not redesign or beautify anything, add facial detail, change proportions, create a new pose or style. Preserve genuine alpha transparency.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v07.png"
+  ],
+  "transparent_background": true,
+  "status": "按用户要求简化面部笔画的局部编辑试稿，待审阅、未定稿未接入",
+  "userApproved": false,
+  "styleApprovalSource": "general-idle-v06.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-1be21626-960c-441c-8168-4a843422b8a5.png",
+  "notes": [
+    "编辑要求只改面部，但生成结果同时改变了人物占画幅比例；不得宣称身体和构图逐像素未变。",
+    "用户强调关卡内单位脸部应疏略，不为双眼可见增加肖像细节。"
+  ],
+  "sha256": "fd10bfa4354ae8d1c5daf4732eafb9e4f61d22439fc8c1bc9f5e7cbf1cbb1c9b",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v07.png",
+      "sha256": "bd822306a685d675485829a45322ba3377a83f295f7f2a17d240e3fe3cdee60e"
+    }
+  ]
+}

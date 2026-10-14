@@ -1,0 +1,53 @@
+{
+  "archive": "D:\\steam\\steamapps\\common\\Kingdom Rush Genesis\\Kingdom Rush Genesis.exe",
+  "originalHashes": {
+    "kr6/data/exoskeletons/go_hero_gerald/hero_geraldDef.exo3": "d4597472a04d0d7712348127c0406c31c0f63936caa0a8f04e9b3535ea4020be",
+    "_assets/kr6-desktop/images/uhd_bc3/go_hero_gerald.lua": "85017ac1f65f2ef9209cb36c4480f2b0a8c3c446641c06e42d9172809c66f2f0",
+    "_assets/kr6-desktop/images/uhd_bc3/go_hero_gerald-1.dds": "fd242e7b1c7266ff89880a15decc795018ed61be2a67f3b2ee7d13ef1cef3d7e"
+  },
+  "clips": [
+    {
+      "clip": "attack_1",
+      "totalFrames": 44,
+      "fps": 30,
+      "sampleIndicesOneBased": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44
+      ],
+      "file": "attack_1-poses.png",
+      "sha256": "f65e2faab2338d38aed4c67a77bdade2394221c255260a22d36b9c25c8c06465"
+    },
+    {
+      "clip": "attack_2",
+      "totalFrames": 32,
+      "fps": 30,
+      "sampleIndicesOneBased": [
+        1,
+        4,
+        7,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        26,
+        29,
+        32
+      ],
+      "file": "attack_2-poses.png",
+      "sha256": "f905374516818628ddbe8783a893eb825326b851525476f14bc325a0cdf415c1"
+    }
+  ],
+  "method": "Original EXO3 part transforms/pivots and UHD atlas; pose/sequence reference only, not full native controller/shader certification; no Lua executed."
+}

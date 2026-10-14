@@ -6,14 +6,16 @@ using KingdomGeneral.RelicPools;
 using KingdomGeneral.Relics;
 using KingdomGeneral.PotionPools;
 using KingdomGeneral.Cards.Models;
+using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace KingdomGeneral.Characters;
 
-/// <summary>Playable General with dedicated pools and selection art; other character visuals remain temporary.</summary>
+/// <summary>Playable General with dedicated pools, selection art and seven frame animations.</summary>
 public sealed class General : PlaceholderCharacterModel
 {
     // Keep the model identity separate from the character whose assets we reuse.
@@ -38,6 +40,10 @@ public sealed class General : PlaceholderCharacterModel
         ModelDb.Card<GeneralEstablishLine>(), ModelDb.Card<GeneralGerald>()
     ];
     public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<GeneralElynieTear>()];
+    public override NCreatureVisuals CreateCustomVisuals() => GeneralCharacterAnimations.CreateVisuals();
+    public override float AttackAnimDelay => 0.30f;
+    public override float CastAnimDelay => 0.25f;
+    public override float DeathAnimTime => 1.20f;
 
     public override Color EnergyLabelOutlineColor => new("806A20");
     public override Color DialogueColor => new("806A20");
@@ -47,6 +53,7 @@ public sealed class General : PlaceholderCharacterModel
     public override Color RemoteTargetingLineOutline => EnergyLabelOutlineColor;
 
     // Explicit paths avoid deriving nonexistent resources from the unique General ID.
+    // Valid native preload/failure fallback; BaseLib uses CreateCustomVisuals for the actual body.
     public override string CustomVisualPath => "res://scenes/creature_visuals/ironclad.tscn";
     public override string CustomTrailPath => "res://scenes/vfx/card_trail_ironclad.tscn";
     public override string CustomMapMarkerPath => "res://images/packed/map/icons/map_marker_ironclad.png";

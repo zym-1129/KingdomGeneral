@@ -1,0 +1,41 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v05.png",
+  "prompt": "Create one NEW original General gameplay unit sprite that visually belongs in the actual Kingdom Rush 4/5/6 in-level game, matching the DRAWING STYLE of images 1–3 with maximum fidelity. These are original game sprites, NOT portraits. Image 4 is the rejected General draft: use ONLY its character identity, blue/silver/gold costume and equipment; replace its oversized head, thick sticker contours and smooth mascot illustration style with the actual native game art of images 1–3.\n\nStudy the sparse thin charcoal ink, tiny simplified faces, irregular curved forms, squat but NOT bobblehead proportions, restrained flat color regions and one simple shadow shape on original gameplay units. The face should have the same VERY LOW detail as the original exposed hero face in image 3. No expressive portrait eyes, sculpted cheek shading, elaborate beard strands, geometric metallic bevels, polished highlights or thick uniform outlines. Hand-drawn compact 2D raster animation asset, not pixel art, not a comic illustration, not a vector icon or mascot. Match the originals' slightly elevated three-quarter view and native asset simplicity, rather than enlarging details.\n\nDesign a distinct commander, not a reskinned Gerald. Keep the General's swept short brown hair, white-grey temple patches, small short beard, serious attentive face, exposed head, silver-grey breastplate and modest shoulder plates with limited dull gold edging, TWO small cape clasps, brown belt with square buckle, dark blue neckwrap, short royal-blue cape and blue front tabard. NO Gerald chest medallion, NO Gerald shield/armor engravings, NO magical curved sword. Give him his own silhouette and natural compact ready stance, facing right. Right hand holds a short plain straight steel sword LOW, left hand carries a small rolled parchment near hip. Both feet on same baseline. Entire body, cape, sword and parchment fully visible.\n\nOne isolated full-body idle sprite, genuine transparent alpha background, generous clear padding. No text, grid, labels, scenery, base, ground shadow or extra characters. PRIORITY is indistinguishable original Kingdom Rush in-level drawing language, not adding resolution/detail or beautifying the art.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v02.png"
+  ],
+  "transparent_background": true,
+  "status": "助手目视检查仍偏第二稿粗描边，暂不采用，未经用户确认",
+  "userApproved": false,
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-079f50de-309a-4de1-a9e3-13ab6fb67cc1.png",
+  "sha256": "8a4d59a9afcb2cf9b277c1ed8ecb8ac5d263a4679c806b98021e4bee3ea31aa6",
+  "width": 1406,
+  "height": 1119,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+      "sha256": "65f0f44d2e373d60b28ba5265b2d1bcc6426cc99cb5fc5b2a09100bd5e6cf205"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+      "sha256": "4c3a28a834b04f060525d2331ff7e713af90a60c50ccf9e96e23bcaddadff0e6"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+      "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v02.png",
+      "sha256": "46a3f978fe480366a39f17ec04f68d21a53c890ec2ca984370c219cbee740dc6"
+    }
+  ]
+}

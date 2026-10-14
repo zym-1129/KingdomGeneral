@@ -1,0 +1,2439 @@
+{
+  "master": "Reference/general-unit-approved.png",
+  "masterSha256": "ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee",
+  "tool": "built-in image_gen",
+  "status": "Seven sequences integrated and user game feedback accepted in v0.13.36; temporary deployment removed",
+  "registration": "Full connected silhouettes; no animated/per-frame rescaling; fixed uniform clip scale when specified; common ground pivot, death preserves horizontal collapse",
+  "background": "Preserve generated contour alpha; undo white matte only on partial-alpha edges; alpha254 interiors RGB unchanged; normalize254 to255; clear hidden RGB under alpha0; never threshold-erode edges",
+  "clips": [
+    {
+      "id": "idle_loop",
+      "title": "普通待机",
+      "fps": 12,
+      "loop": true,
+      "durationSeconds": 1.0,
+      "frameCount": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "impactFrame": null,
+      "sourceSheetSha256": "47b87b10fc72560c8a08a5290d1a68b7bae0cbffb7b38b48b578459d1645792e",
+      "uniqueFrames": 12,
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            7,
+            28,
+            357,
+            334
+          ],
+          "offset": [
+            125,
+            162
+          ],
+          "bounds": [
+            127,
+            164,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/000.png",
+          "sha256": "d8d82fb3cfaafab4ff8cf99d131181762ff81dc0e6cc79884eee2e56fb99e4b3",
+          "pixelSha256": "bc0ad15b75fb5c02edcc94a33613da6ee6d05b9a8ab8c662304c7415b4df651a"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            391,
+            27,
+            741,
+            334
+          ],
+          "offset": [
+            125,
+            161
+          ],
+          "bounds": [
+            127,
+            163,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/001.png",
+          "sha256": "3335bad014b300c3de09bf9e1e13466dbf2461a2d1c0fbbdc2602f35e1db34ef",
+          "pixelSha256": "b31194e8c50fd85ea5afbf78da7009b57643f6595e75c9b52d5b194158c922ea"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            775,
+            23,
+            1126,
+            334
+          ],
+          "offset": [
+            125,
+            157
+          ],
+          "bounds": [
+            127,
+            159,
+            474,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/002.png",
+          "sha256": "9b7460fc6137f9bb3751f242bd5f285560cc5cf4a948d0ac32dbd5e13ee0163d",
+          "pixelSha256": "0381f6d541540f879c5cc841150db1d820d672262ebbfef03946ba4c70bd52ca"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1159,
+            21,
+            1511,
+            334
+          ],
+          "offset": [
+            124,
+            155
+          ],
+          "bounds": [
+            126,
+            157,
+            474,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/003.png",
+          "sha256": "54ee0e8843e6ade24a6fa31da44d528765d45fd8f13cad5a3cde6d557c996e9f",
+          "pixelSha256": "9821c622720a64fa2996bef48b4c015c63ab64e3e885396b370aa0e02ae45e91"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            8,
+            356,
+            357,
+            670
+          ],
+          "offset": [
+            126,
+            154
+          ],
+          "bounds": [
+            128,
+            156,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/004.png",
+          "sha256": "231b21db50867a8e5f1fde45ab7c7dc913f005e5185a234ad8ebbd2f7ad472cf",
+          "pixelSha256": "dd1ea4fdede0047b3789c1a67b0b7851e3772c4dfd3554b2f2ba28063d81a9e4"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            390,
+            356,
+            741,
+            670
+          ],
+          "offset": [
+            124,
+            154
+          ],
+          "bounds": [
+            126,
+            156,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/005.png",
+          "sha256": "c2a0e0dffb67854211431a61792b8c1c3c698bf0ed97a0157946936b827b1c64",
+          "pixelSha256": "117725d5156682d0e84fa394cfc8b434057a8b87edc35d89a76aa28abc722b6b"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            774,
+            366,
+            1127,
+            670
+          ],
+          "offset": [
+            124,
+            164
+          ],
+          "bounds": [
+            126,
+            166,
+            475,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/006.png",
+          "sha256": "a10ef21694c17e28fc290c8ccb9e016f17cda6b759bcbec0dc1990b35704439d",
+          "pixelSha256": "02c3cb1dfa224f34242e887d550b61acb824b40728de3117ddd7c0d907756634"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1159,
+            370,
+            1511,
+            670
+          ],
+          "offset": [
+            124,
+            168
+          ],
+          "bounds": [
+            126,
+            170,
+            474,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/007.png",
+          "sha256": "cc438ff1c78798c3fdd3eca8a6a080f782ca8d253ad661887c69fdc26712798b",
+          "pixelSha256": "ac173bd05185457d8a1363f6c809bb2b9af0ba7968e5a7dc101f3d015c15c99f"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            8,
+            701,
+            357,
+            1007
+          ],
+          "offset": [
+            126,
+            162
+          ],
+          "bounds": [
+            128,
+            164,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/008.png",
+          "sha256": "3ae82ed3c56b0af18c74e23e1b5e6809e83bcabe78d105e6a0fd10e5c7a4284d",
+          "pixelSha256": "08e607508c2a92fc2dbb4f0f9ae18034a47206cc112346d75883943be3c1db27"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            391,
+            704,
+            741,
+            1006
+          ],
+          "offset": [
+            125,
+            166
+          ],
+          "bounds": [
+            127,
+            168,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/009.png",
+          "sha256": "883064181074d848592c6113cbe8e64af415026ccd4039ebb5741635ed8cc06a",
+          "pixelSha256": "3a34749fc1f4769642c2545960bbb887039cbe2f594e0bc3497c3bce5bcc756c"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            775,
+            702,
+            1125,
+            1006
+          ],
+          "offset": [
+            125,
+            164
+          ],
+          "bounds": [
+            127,
+            166,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/010.png",
+          "sha256": "4ef54031e282c7ad95131472e79f3fc69a2151a7def2eab78ac3a8cd1d8917e8",
+          "pixelSha256": "db1e90a9d715b26f1bb00b70dc0ece52a5e3e6e650f1eb0a6a407f9c81f1da68"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1159,
+            700,
+            1510,
+            1006
+          ],
+          "offset": [
+            125,
+            162
+          ],
+          "bounds": [
+            127,
+            164,
+            474,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/idle_loop/011.png",
+          "sha256": "540b5e99f18abb80e36370ece515ae89f229cc227a4235d1bea8244031b95ffa",
+          "pixelSha256": "a6755cf5a6d06a8692a0319b02a37ae3b8efc3e3551fefe2c7d7b2336f6089fc"
+        }
+      ]
+    },
+    {
+      "id": "low_health_loop",
+      "title": "低血量待机",
+      "fps": 10,
+      "loop": true,
+      "durationSeconds": 1.2,
+      "frameCount": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "impactFrame": null,
+      "sourceSheetSha256": "8e5648dfd252a25c0cb459f39c2d2ce0a92d4b5b3130726f5bd2e27a136a3500",
+      "uniqueFrames": 12,
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            22,
+            60,
+            383,
+            360
+          ],
+          "offset": [
+            134,
+            168
+          ],
+          "bounds": [
+            136,
+            170,
+            493,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/000.png",
+          "sha256": "af8e6d015ccb3bd7d74d35b116d1748ae3041bbdeed99fd650e912f0d3f7a83e",
+          "pixelSha256": "b99399ac860460c0e36aa0cd7edfd8fc1bb28fc4a50aeb38d51ec76313630f8a"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            403,
+            53,
+            757,
+            360
+          ],
+          "offset": [
+            130,
+            161
+          ],
+          "bounds": [
+            132,
+            163,
+            482,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/001.png",
+          "sha256": "6340f9fe76c983ceccc0d00ffacaad336d4bce195b66f775d720ae4dd02c9c06",
+          "pixelSha256": "cccafdf1ff853c0ca934a11c117145bf6070ae496fa0d3fe6f06b1565a524073"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            781,
+            43,
+            1134,
+            361
+          ],
+          "offset": [
+            127,
+            150
+          ],
+          "bounds": [
+            129,
+            152,
+            478,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/002.png",
+          "sha256": "1a2280c9ec39f9f0d7095a88c4f44f52bd3abcd10849d1c38c02f4bae6d894e1",
+          "pixelSha256": "402ebc60eefe2f3f960a615a43d97f42715679a5cff3ceab456d7753c0a6d101"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1160,
+            43,
+            1518,
+            361
+          ],
+          "offset": [
+            126,
+            150
+          ],
+          "bounds": [
+            128,
+            152,
+            482,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/003.png",
+          "sha256": "f0582ac433921ced9f919daedd49ecff4e6d5a076b47c02e8e3ff10ccbab627d",
+          "pixelSha256": "4311de7cd0864fb4ccd7647a46b4f9ae8fa755a5b8023a18d1eb75b1fbdafabb"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            21,
+            368,
+            385,
+            681
+          ],
+          "offset": [
+            126,
+            155
+          ],
+          "bounds": [
+            128,
+            157,
+            488,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/004.png",
+          "sha256": "10225860f6d104372f9a6b282c966a9cbf1dea4a0dcc40a2475f421c6307c4c1",
+          "pixelSha256": "de9df94817411da60bd598498ca7d9a54b3832f90cf98a8812fe6cf0349f91d9"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            403,
+            382,
+            767,
+            681
+          ],
+          "offset": [
+            128,
+            169
+          ],
+          "bounds": [
+            130,
+            171,
+            490,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/005.png",
+          "sha256": "1f778a5c861bc24d73072bd9270600ca9360146d295f672a25f3d2cd738bc99f",
+          "pixelSha256": "63d68e6fb9f9cd8de2513c90fff1cc676ed4c9ce61aec04b638f8eb2b705afe3"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            778,
+            401,
+            1151,
+            682
+          ],
+          "offset": [
+            122,
+            187
+          ],
+          "bounds": [
+            124,
+            189,
+            493,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/006.png",
+          "sha256": "41624cb7d5d0beb084b2c9fefd03106c47c544afbc594cf9eea0e0c0ce1eae3f",
+          "pixelSha256": "0b173c3c99aa62f240a041abe26e75f24b74f4e0e0ab9ff55718c29fd308afc9"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1161,
+            402,
+            1526,
+            682
+          ],
+          "offset": [
+            122,
+            188
+          ],
+          "bounds": [
+            124,
+            190,
+            485,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/007.png",
+          "sha256": "59c3c71ad0e44dc573f1118fa81426f5a0e8a26df538a9f788499a84286613ed",
+          "pixelSha256": "522fbf61d626a29faa79c94f442147591ed5de07a415281fe005f3564b5a5459"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            20,
+            735,
+            392,
+            997
+          ],
+          "offset": [
+            122,
+            206
+          ],
+          "bounds": [
+            124,
+            208,
+            492,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/008.png",
+          "sha256": "97ce60cc38d722eb9c8be44f8277dad1683fa6301b81c87f643592fc7df5f004",
+          "pixelSha256": "da7c5ec6dfd6f1f90703e7bf8cb9573f5113a8a4aa188d6bef5a506518f3e9ba"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            404,
+            703,
+            773,
+            998
+          ],
+          "offset": [
+            129,
+            173
+          ],
+          "bounds": [
+            131,
+            175,
+            496,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/009.png",
+          "sha256": "4683446fe8b1611ea38fd925a3e488a4336bb68939e6bbe62012f8394f0e5020",
+          "pixelSha256": "18b430ae9be31e35da3c2eb9a6701c9f2be211c71d037f6dc5c40e106accc20b"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            783,
+            699,
+            1155,
+            998
+          ],
+          "offset": [
+            128,
+            169
+          ],
+          "bounds": [
+            130,
+            171,
+            498,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/010.png",
+          "sha256": "0cf47acc6edd34e9ba5c41cde07df8821fc0eb95f7651226882af909b5ca6cc1",
+          "pixelSha256": "347eb0384d0daa7a0a38ece62925d709bd675ffbd4d907b78cc8c08f8143f249"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1165,
+            700,
+            1531,
+            999
+          ],
+          "offset": [
+            128,
+            169
+          ],
+          "bounds": [
+            130,
+            171,
+            492,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/low_health_loop/011.png",
+          "sha256": "f2b493a4d04e03f01bc5326d22a7f915252e001e52ae2a3de214b090f22bed37",
+          "pixelSha256": "d29be9d8f47c035a5060fb01017543d5181db039f6a43fa2455f23e1834345be"
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "title": "攻击",
+      "fps": 20,
+      "loop": false,
+      "durationSeconds": 0.6,
+      "frameCount": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "impactFrame": 6,
+      "sourceSheetSha256": "02f5403aba9c2345eb94a2352424fdea559251e45add73b5880d2431186eb2e1",
+      "uniqueFrames": 12,
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            16,
+            87,
+            327,
+            340
+          ],
+          "offset": [
+            116,
+            161
+          ],
+          "bounds": [
+            118,
+            163,
+            492,
+            468
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/000.png",
+          "sha256": "7550e914e63575207d026a9d0ee422e0b0ebf5dc1646b50b060411183237f63b",
+          "pixelSha256": "e43bb31e1e1cf74fcbfff178e86d73f3d689278f1306d12083176021922ca745"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            411,
+            87,
+            710,
+            341
+          ],
+          "offset": [
+            125,
+            160
+          ],
+          "bounds": [
+            127,
+            162,
+            487,
+            467
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/001.png",
+          "sha256": "ae7babd4ec5f4a2e4d0080ef81a8c688d670f877cc04efb3ffb7047066148803",
+          "pixelSha256": "0a1e7fed9404809a2f8b5f0625351b2266b632859310f2f8ed61f9be3e94f0f7"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            788,
+            45,
+            1098,
+            341
+          ],
+          "offset": [
+            111,
+            109
+          ],
+          "bounds": [
+            113,
+            110,
+            487,
+            467
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/002.png",
+          "sha256": "203f8b1b7f3d89d9bcb7c3a35bf7f7c9e32f20c32acc12fb861a4beec0e6669e",
+          "pixelSha256": "d850540e696a68f50472cd463cbffadd7afd97b0d6ac9ed3c23f78686b48629c"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1198,
+            14,
+            1502,
+            340
+          ],
+          "offset": [
+            128,
+            72
+          ],
+          "bounds": [
+            129,
+            73,
+            497,
+            468
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/003.png",
+          "sha256": "395df8b6232a983b24988d7d6e05937f2461461a82cb4438926a34efd680b2c3",
+          "pixelSha256": "099c783dad2ea95493f458dbca284b16b64e117492a0a00edac23376d98cf06b"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            28,
+            343,
+            350,
+            670
+          ],
+          "offset": [
+            108,
+            71
+          ],
+          "bounds": [
+            110,
+            73,
+            499,
+            468
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/004.png",
+          "sha256": "bf661de58e889ceb5420fd3cc6f848a58bd15d934fbd82baf51d71c64f9b8492",
+          "pixelSha256": "bd882f50c2efff5389c01ec6830a5fa36b0871819924daa69f4148b9d13bb394"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            420,
+            385,
+            740,
+            670
+          ],
+          "offset": [
+            111,
+            122
+          ],
+          "bounds": [
+            112,
+            124,
+            499,
+            468
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/005.png",
+          "sha256": "90ad9ff568a4c98088b60b416147c9395c18ce9d87f7e3d3f0eb60cd48eb6b39",
+          "pixelSha256": "5821b775e0db3db6b4c748114fb369d5abce3528449a4910d9a6245d6ea8d852"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            790,
+            430,
+            1161,
+            670
+          ],
+          "offset": [
+            127,
+            177
+          ],
+          "bounds": [
+            128,
+            178,
+            576,
+            468
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/006.png",
+          "sha256": "f48521b5e02b55a091088556c2767c9b091d733d16ea6ed83fb63a1944797e1c",
+          "pixelSha256": "717b710d89bcd2c165cc3516e875b3dea80927e6cad9908b08238901f838fb4d"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1184,
+            440,
+            1523,
+            687
+          ],
+          "offset": [
+            145,
+            189
+          ],
+          "bounds": [
+            146,
+            190,
+            556,
+            487
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/007.png",
+          "sha256": "974f6ff6655c57ed50050d23a9a9bc1cd98fe8582c6fcd38c5ea596b802ab651",
+          "pixelSha256": "6d030c7e7fc82b50f12e49ad504bf8ae0b60d2caa6d9bb7c4bf3f5220d5e18f4"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            18,
+            751,
+            365,
+            990
+          ],
+          "offset": [
+            129,
+            184
+          ],
+          "bounds": [
+            131,
+            186,
+            549,
+            473
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/008.png",
+          "sha256": "7e54e56daafe5e5e1b3380caa1b039a419548e54a3ea93637487b141d66da944",
+          "pixelSha256": "36db48c5573a4bd75a9c70cd6d24521487aab3beaaa01e0fe9a56e9407181c42"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            405,
+            732,
+            716,
+            988
+          ],
+          "offset": [
+            113,
+            157
+          ],
+          "bounds": [
+            114,
+            159,
+            489,
+            467
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/009.png",
+          "sha256": "03bfdac7a9b81a97e9cb6abf001243a1c0c34d4d6281d6cdd0585b49f5f297d3",
+          "pixelSha256": "f07841bc0a3cb3e206d63747e2791280fb7ebfced8ac9070afaf4e128921349c"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            785,
+            742,
+            1092,
+            990
+          ],
+          "offset": [
+            116,
+            167
+          ],
+          "bounds": [
+            118,
+            168,
+            488,
+            467
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/010.png",
+          "sha256": "3bbf03a5de6722877f261251e05a2dd60895bcdcb222f64063959f9421cf0eb2",
+          "pixelSha256": "1f1dcfe23697ca6a9802b57484a1f3e9d287225ef64d7ea71ae1a7bd1720e69b"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1170,
+            741,
+            1477,
+            990
+          ],
+          "offset": [
+            116,
+            166
+          ],
+          "bounds": [
+            117,
+            168,
+            488,
+            467
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "uniformScale": 1.2163265306122448,
+          "file": "Frames/attack/011.png",
+          "sha256": "629d07d36d61dae4ffa839b49441e57e5176331b3e239d942db64defba7e99b2",
+          "pixelSha256": "b40d40bbf7e102d6781d15f3cacaceecaa6fe50966dff6435e5d148f41c1a128"
+        }
+      ]
+    },
+    {
+      "id": "cast",
+      "title": "施法与强化",
+      "fps": 16,
+      "loop": false,
+      "durationSeconds": 0.75,
+      "frameCount": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "impactFrame": 4,
+      "sourceSheetSha256": "da670277a5219ca47392ded96472cac5a19d8b7636c21d26c3fe0e8eafb8cf1c",
+      "uniqueFrames": 12,
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            13,
+            13,
+            350,
+            326
+          ],
+          "offset": [
+            136,
+            155
+          ],
+          "bounds": [
+            138,
+            157,
+            471,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/000.png",
+          "sha256": "ad1f5c59f4837aad393b0599329b35804a00ea8dfc253f529eaab6c678911eaa",
+          "pixelSha256": "49be8bc7dbf0c4cd742840337e93230cc580c08ddb95a70968aa1fc4fdf440f9"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            396,
+            12,
+            707,
+            326
+          ],
+          "offset": [
+            138,
+            154
+          ],
+          "bounds": [
+            140,
+            156,
+            447,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/001.png",
+          "sha256": "1a21579bec306b5dba56e3989346d6e9ab5d4feb6b91f3cb966f608c1c4aaa66",
+          "pixelSha256": "33d452fd04cb7b5090bd40af53c686b7a7db98b89855aa097b46846081f208fe"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            778,
+            10,
+            1111,
+            326
+          ],
+          "offset": [
+            134,
+            152
+          ],
+          "bounds": [
+            136,
+            154,
+            465,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/002.png",
+          "sha256": "24f83969568d9930d2b2f251d468ebbc01677f2c07eb3989350c123072f5126e",
+          "pixelSha256": "f232e22317a2f12291c69de06b39ef7019adba623a557c1b66d91a94143c27d1"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1137,
+            11,
+            1495,
+            326
+          ],
+          "offset": [
+            122,
+            153
+          ],
+          "bounds": [
+            124,
+            155,
+            478,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/003.png",
+          "sha256": "98640d6238b72e720694f636d6fa4a21327d0ede5bc0c6d86d62286709e6c9d2",
+          "pixelSha256": "64a5238eb866c0b9cb7f5eb054fede3c3b4d3c974fabe17fecad3eb63c2523c1"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            14,
+            351,
+            419,
+            660
+          ],
+          "offset": [
+            131,
+            159
+          ],
+          "bounds": [
+            133,
+            161,
+            534,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/004.png",
+          "sha256": "c5de5cf65613f3beee0303ad7b1b0b8918912ab861a81f9313ddfab9f3fdbaa2",
+          "pixelSha256": "b3e11a024620b3d819df40b20963ea54a66258cf33dfa1e74bf28d64d17cb576"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            385,
+            348,
+            796,
+            659
+          ],
+          "offset": [
+            116,
+            157
+          ],
+          "bounds": [
+            118,
+            159,
+            525,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/005.png",
+          "sha256": "272acc94d9ac3dae17c48d6917ba6c696197063e64ff405cbca1a8d100af94c8",
+          "pixelSha256": "ba27504942dc8e86b5716795df34cc41b4b14cc0abc6310a7dea13234c718237"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            774,
+            350,
+            1124,
+            660
+          ],
+          "offset": [
+            126,
+            158
+          ],
+          "bounds": [
+            128,
+            160,
+            474,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/006.png",
+          "sha256": "711a0694cda7db6ee4a2d3c00dd82a3ac336f007d2a4fa342550f29886db3bd6",
+          "pixelSha256": "58ef00bfe2decf794a3dbc3a63d77f9872cdb73bdd72105ddc55065b839b4548"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1165,
+            353,
+            1478,
+            661
+          ],
+          "offset": [
+            138,
+            160
+          ],
+          "bounds": [
+            140,
+            162,
+            449,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/007.png",
+          "sha256": "9b9a046b3c225d3b5fdeb4c81ff61a7004f63aae442d276feeba5a955ac33fa2",
+          "pixelSha256": "1f705d3e8dd674e9effa3255cca8f862d55e0f78ee81382bdf660ad9afa0391b"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            21,
+            681,
+            340,
+            997
+          ],
+          "offset": [
+            141,
+            152
+          ],
+          "bounds": [
+            143,
+            154,
+            458,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/008.png",
+          "sha256": "43cdb8e4a43705ddfe1832f37cc48d0974e2d95c28ee64e6d18a62cc6abf690c",
+          "pixelSha256": "5a814512cb5c3c7471a2aafb36c13a85038239f7a51def5bc341d74b8f061db8"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            398,
+            680,
+            726,
+            997
+          ],
+          "offset": [
+            126,
+            151
+          ],
+          "bounds": [
+            128,
+            153,
+            452,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/009.png",
+          "sha256": "8abb7d79afa1f618c972faf33f0c49936aa21ec0215147f35984ab26a7ad7aa5",
+          "pixelSha256": "0be3f3ac32ebbdb4277d183ae72cf4b1c9fe32c9cb2517f203a243e63e74afc5"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            780,
+            682,
+            1121,
+            998
+          ],
+          "offset": [
+            136,
+            152
+          ],
+          "bounds": [
+            138,
+            154,
+            475,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/010.png",
+          "sha256": "e4a600295549c71767236b797773eed545156ec20f76731be9729fe9265f9499",
+          "pixelSha256": "a141caaa9675851fefe01975a6d0879e7feb92177d88b01cd52fedac66e2f51e"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1158,
+            682,
+            1491,
+            997
+          ],
+          "offset": [
+            135,
+            153
+          ],
+          "bounds": [
+            137,
+            155,
+            466,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/cast/011.png",
+          "sha256": "3cd34887024dbde92ea38cae44e91dd443dfc921e318fcce6a8aa3ac8f2656b4",
+          "pixelSha256": "82ece2c26eb840b72b55224582659c2135e09cb35ae21822b95564a30c985c31"
+        }
+      ]
+    },
+    {
+      "id": "hurt",
+      "title": "受击",
+      "fps": 24,
+      "loop": false,
+      "durationSeconds": 0.5,
+      "frameCount": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "impactFrame": null,
+      "sourceSheetSha256": "3263d353ddd1583b9da01925c24478fb0d43132aa8e88b55386d8dacbef6e5bc",
+      "uniqueFrames": 12,
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            17,
+            17,
+            372,
+            336
+          ],
+          "offset": [
+            125,
+            149
+          ],
+          "bounds": [
+            127,
+            151,
+            478,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/000.png",
+          "sha256": "b1b04cbbd9b6f114082b404b4f4f485c59f9cfe46d34ed81bf8af8a9f906896d",
+          "pixelSha256": "be602e5bf8e3c4443a26d0db4502b2479d1bafd13ff402ab7e2130687c0e59d5"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            404,
+            18,
+            754,
+            336
+          ],
+          "offset": [
+            128,
+            150
+          ],
+          "bounds": [
+            130,
+            152,
+            476,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/001.png",
+          "sha256": "f86a256def25b3e990f2101676625bed78f108a6432ae1718f61aed4a2389f81",
+          "pixelSha256": "bc4d49608326fb8a717a01bc75a66bc29b31419973e13c9c2ecc0f24bec6ece8"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            787,
+            11,
+            1136,
+            336
+          ],
+          "offset": [
+            112,
+            143
+          ],
+          "bounds": [
+            114,
+            145,
+            459,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/002.png",
+          "sha256": "d7dd4bd0a17083df0cb1949ba310e557c84ecf47d6a068e9dd976d606000dbe2",
+          "pixelSha256": "1c2ae41176b6b2ec126008d644f4c147c3a53819528dc73e99a8ece0c8cf3b27"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1178,
+            11,
+            1520,
+            336
+          ],
+          "offset": [
+            114,
+            143
+          ],
+          "bounds": [
+            116,
+            145,
+            454,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/003.png",
+          "sha256": "3ca982a3a96b014c6dac2bb4975d5841ae2434eef349e1fdf952d0bf3306ff4d",
+          "pixelSha256": "4a9d9fb7fe60ea649bbaba86626edf8e12c89263171ddc1b4a53e174fbfd65bf"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            23,
+            352,
+            374,
+            677
+          ],
+          "offset": [
+            114,
+            143
+          ],
+          "bounds": [
+            116,
+            145,
+            463,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/004.png",
+          "sha256": "d84cdaddb393621e504753f2e6ce5e7678fa8fc6b604724650675b8a0fa0aa10",
+          "pixelSha256": "a5f1285c0023aa3e599297560ab130ca4e42d49876a8a2e6a58005bda1c3c717"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            406,
+            363,
+            758,
+            677
+          ],
+          "offset": [
+            129,
+            154
+          ],
+          "bounds": [
+            131,
+            156,
+            479,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/005.png",
+          "sha256": "729e4886cf024d1b82a2687ac6a192a508f3df71d30edaa21ce4b32cc1438e5e",
+          "pixelSha256": "01c230c651d55b4f02f273c6a9862b02c2a09dcbb3430c7a984cbec9b79258eb"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            787,
+            368,
+            1142,
+            677
+          ],
+          "offset": [
+            128,
+            159
+          ],
+          "bounds": [
+            130,
+            161,
+            481,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/006.png",
+          "sha256": "0e3c44bb6738deff4c3116d4055b60c65fd9a61c0b57e5074c08b4d12609c69d",
+          "pixelSha256": "f22214bd00bda4a3b430f390583e3092e1cf836e2fba3e3e8fd92c62a955e7a5"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1172,
+            371,
+            1518,
+            677
+          ],
+          "offset": [
+            130,
+            162
+          ],
+          "bounds": [
+            132,
+            164,
+            474,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/007.png",
+          "sha256": "f1979e90a084a0196f8d9cbf1a5fe24e41c33326bf49250b9c2351e74d5ddc78",
+          "pixelSha256": "445239e0b2c5feb076b6441c271fcbe57748a6a594a790e746a8c64593fe05ba"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            19,
+            699,
+            372,
+            1013
+          ],
+          "offset": [
+            130,
+            154
+          ],
+          "bounds": [
+            132,
+            156,
+            481,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/008.png",
+          "sha256": "bb03cdc5402f07894d616c4abbd49252e177f00789ce86e49af01076568f80c8",
+          "pixelSha256": "cb7ce9d7310d2fd1de591425060370fcffa103c8e25ef9f5678d7c6753105832"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            396,
+            700,
+            752,
+            1013
+          ],
+          "offset": [
+            124,
+            155
+          ],
+          "bounds": [
+            126,
+            157,
+            478,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/009.png",
+          "sha256": "8e1103ab8cb1a7979520d390b3f4047284635f319f724659404008d2621564dc",
+          "pixelSha256": "8d712a27f360291195127c95223e1658220fe16116ea9c3bd3cc9d94ada5cdbe"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            778,
+            705,
+            1133,
+            1013
+          ],
+          "offset": [
+            116,
+            160
+          ],
+          "bounds": [
+            118,
+            162,
+            469,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/010.png",
+          "sha256": "0286e8496b8e7e273046cfe65a936700c55c37befe740b4188f67718531f6c90",
+          "pixelSha256": "34658df430bda782e76c7fa289ac47e999b75c093866fcac00d5aaea6c880f7f"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1157,
+            699,
+            1519,
+            1013
+          ],
+          "offset": [
+            116,
+            154
+          ],
+          "bounds": [
+            118,
+            156,
+            476,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/hurt/011.png",
+          "sha256": "8ad82dd50d8794868bf712f2cba370c58bd865187232597350da9ab27ed01751",
+          "pixelSha256": "70a8108b3e2093902b1e3bea443ab958142dffe27b677b0511f70076eefd9479"
+        }
+      ]
+    },
+    {
+      "id": "die",
+      "title": "死亡",
+      "fps": 10,
+      "loop": false,
+      "durationSeconds": 1.2,
+      "frameCount": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "impactFrame": null,
+      "sourceSheetSha256": "285c87ff482f31f5a02fdf8089b22c6e7434a06ab9cc0d6d3415de19d085e724",
+      "uniqueFrames": 12,
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            10,
+            12,
+            365,
+            362
+          ],
+          "offset": [
+            130,
+            118
+          ],
+          "bounds": [
+            132,
+            120,
+            483,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/000.png",
+          "sha256": "a1d6ba1d110c10b172b37270c8456d5bf36caa4b7cc0719a51f0f4b7bf99bbdc",
+          "pixelSha256": "7cc5d67da362e8d89f4cd59e2a2e624da988ac7bcb5c1c897e1c813ff4a651be"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            400,
+            33,
+            752,
+            361
+          ],
+          "offset": [
+            136,
+            140
+          ],
+          "bounds": [
+            138,
+            142,
+            486,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/001.png",
+          "sha256": "1d6f85b633e8eb1f19966ea4bd6cf517ef112cbdb7a0e3d7b40a0287eb56a528",
+          "pixelSha256": "7fbb100f8b0d3cd6e62de11917f66a1d83d5cf50723b82860540cc6985efea7f"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            788,
+            54,
+            1124,
+            362
+          ],
+          "offset": [
+            140,
+            160
+          ],
+          "bounds": [
+            142,
+            162,
+            474,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/002.png",
+          "sha256": "ed2c5cee4c5bbd3998b5d8fb75d86867f09b802520d2b44b23e45168380401dc",
+          "pixelSha256": "4dbc6ad6103ef5afc2cf133e9325fbcad0dc1f1a50f7820ebb849b4a1f2d08ba"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1163,
+            84,
+            1511,
+            370
+          ],
+          "offset": [
+            131,
+            182
+          ],
+          "bounds": [
+            133,
+            184,
+            477,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/003.png",
+          "sha256": "e39b21f9511b4b13a4f5023cfc637fd2d68415f91ce7485f5fabccb065c6a627",
+          "pixelSha256": "0cfe4975276c79e5ff6b43ebd5f51983892406b24efbba903921f12ecb8bb904"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            11,
+            442,
+            373,
+            724
+          ],
+          "offset": [
+            131,
+            186
+          ],
+          "bounds": [
+            133,
+            188,
+            491,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/004.png",
+          "sha256": "c6fc7ed22dc3069f898cce72faeec4534923dbe64e6aefab6458faae8c0ac6e8",
+          "pixelSha256": "4f56d56386dac6ae2c5879f9f171573e9060e497d1ebc1262f27a7480752c3c8"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            394,
+            461,
+            775,
+            719
+          ],
+          "offset": [
+            130,
+            210
+          ],
+          "bounds": [
+            132,
+            212,
+            509,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/005.png",
+          "sha256": "7023781dfbc2befc833d41ef1a74a69131766dca0ae481cef740ad2f40bae4c7",
+          "pixelSha256": "90119738d844b22165d21869f70ba603b96d138a183167f5deadd333d6e2ae58"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            764,
+            520,
+            1151,
+            712
+          ],
+          "offset": [
+            116,
+            276
+          ],
+          "bounds": [
+            118,
+            278,
+            501,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/006.png",
+          "sha256": "d45e45cee671b1d9d107547ed6536414bc9341eeb51d1f752862e0b51d88d96a",
+          "pixelSha256": "615e35896db344046727f711e753f7d1a30806bd8ead51c987128ac04d469b85"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1149,
+            527,
+            1533,
+            711
+          ],
+          "offset": [
+            117,
+            284
+          ],
+          "bounds": [
+            119,
+            286,
+            499,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/007.png",
+          "sha256": "635a116c4d5f14d71b1bc094a4c24a0e77f4afcf9956d572b09c95e5653ef49f",
+          "pixelSha256": "d450d45430747f87341f79843e7f47df4e21a3dd4f6cc106e723ee9ca29d1cdf"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            5,
+            814,
+            385,
+            989
+          ],
+          "offset": [
+            125,
+            293
+          ],
+          "bounds": [
+            127,
+            295,
+            503,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/008.png",
+          "sha256": "4f3ce858606b170fe4db95d3f468d1b4d8f26b2c6e50759ff1c570263931fbda",
+          "pixelSha256": "636918f5e4e5845cb87c811aea27a8bb376ff5a86fe2d7fa565350b92f6149f5"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            385,
+            834,
+            768,
+            989
+          ],
+          "offset": [
+            121,
+            313
+          ],
+          "bounds": [
+            123,
+            315,
+            502,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/009.png",
+          "sha256": "3febe606d3617feea72c0012885be836978e25dbe89698316456c7eb1254d0a9",
+          "pixelSha256": "8898e640eff53186f049421fe7e13a5f5a2234a3e0e5918f07a76b25d5378067"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            766,
+            839,
+            1149,
+            988
+          ],
+          "offset": [
+            118,
+            319
+          ],
+          "bounds": [
+            120,
+            321,
+            499,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/010.png",
+          "sha256": "6cf4dba4314284cc137aed0c8034ca3826171197fd24a158ba99da599ae932b6",
+          "pixelSha256": "4c628d0cd4ce282acb372a8dd48803c4405e244eaac741499d6953daa9048a72"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1147,
+            839,
+            1534,
+            989
+          ],
+          "offset": [
+            115,
+            318
+          ],
+          "bounds": [
+            117,
+            320,
+            500,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/die/011.png",
+          "sha256": "2f4c680ce7d20db5a607684492a0205021c8db2cf11896a488a8258a4f635189",
+          "pixelSha256": "a261dc3953b1dc4a4e2e2328c1f77f55020f16cd7e995bf0fa2b3a4dfbe3224f"
+        }
+      ]
+    },
+    {
+      "id": "relaxed_loop",
+      "title": "放松",
+      "fps": 12,
+      "loop": true,
+      "durationSeconds": 1.0,
+      "frameCount": 12,
+      "frameSize": [
+        640,
+        512
+      ],
+      "pivot": [
+        320,
+        464
+      ],
+      "impactFrame": null,
+      "sourceSheetSha256": "ff364b9cccef6c386bcc9031c68ddce1c5b0ffcb41ae0d238fdff0e0e6dc89b7",
+      "uniqueFrames": 12,
+      "frames": [
+        {
+          "index": 0,
+          "sourceRect": [
+            30,
+            17,
+            361,
+            332
+          ],
+          "offset": [
+            142,
+            153
+          ],
+          "bounds": [
+            144,
+            155,
+            471,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/000.png",
+          "sha256": "ac12cf4aa0da72ce2cdbedfbcaf75ec3684bc2fcb70bc671e5aa4fab0793bb94",
+          "pixelSha256": "69c832e801ed274dc43211aa8a66ea6f69a826918221aab124a925c797fadeda"
+        },
+        {
+          "index": 1,
+          "sourceRect": [
+            410,
+            18,
+            746,
+            333
+          ],
+          "offset": [
+            135,
+            153
+          ],
+          "bounds": [
+            137,
+            155,
+            469,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/001.png",
+          "sha256": "1ab0a7c6ddfca4e4b5526891e27ec3cb436532d3e9b98b411b14eb012242182f",
+          "pixelSha256": "e6276434999b885e8a76175e88e7406fccd9abf966eb86711a05061fc0f4de64"
+        },
+        {
+          "index": 2,
+          "sourceRect": [
+            780,
+            7,
+            1132,
+            332
+          ],
+          "offset": [
+            121,
+            143
+          ],
+          "bounds": [
+            123,
+            145,
+            471,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/002.png",
+          "sha256": "796405346fde2d026ad5920924f76a1e3543c96508cfa8bcaae027518bd3feff",
+          "pixelSha256": "6a721aeb15fe7516764926631c2e0b249a235e0d224700c6814317ccd52f1480"
+        },
+        {
+          "index": 3,
+          "sourceRect": [
+            1158,
+            18,
+            1509,
+            332
+          ],
+          "offset": [
+            109,
+            154
+          ],
+          "bounds": [
+            111,
+            156,
+            458,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/003.png",
+          "sha256": "340b541b23ce8655b32ce2f16c9f6098c85a29f20a876817d71c23242a6457b3",
+          "pixelSha256": "da49be4f3ede233f16b3abaa425f604dc22732db4a09f29f2e23f5c8ac4e6d30"
+        },
+        {
+          "index": 4,
+          "sourceRect": [
+            5,
+            347,
+            363,
+            671
+          ],
+          "offset": [
+            112,
+            144
+          ],
+          "bounds": [
+            114,
+            146,
+            468,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/004.png",
+          "sha256": "66d286584a039fdb9c924fcba1f2327246b1338714db6cfad23a91c7baff83a8",
+          "pixelSha256": "18abd9da25309882d0c97ec3e3056873fc12223c0036330780abf8bab141173c"
+        },
+        {
+          "index": 5,
+          "sourceRect": [
+            389,
+            347,
+            754,
+            671
+          ],
+          "offset": [
+            110,
+            144
+          ],
+          "bounds": [
+            112,
+            146,
+            473,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/005.png",
+          "sha256": "cecd144e087afd13406a8f20f67a805483ba754c757ac65e45dd9d7cf2ea608c",
+          "pixelSha256": "f3daef00cf28f17e68fffda31bcef9bf094aae5ee2c2ef1c0ebb3ae3aef2f98e"
+        },
+        {
+          "index": 6,
+          "sourceRect": [
+            774,
+            356,
+            1127,
+            670
+          ],
+          "offset": [
+            117,
+            154
+          ],
+          "bounds": [
+            119,
+            156,
+            468,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/006.png",
+          "sha256": "0542f5390e15a8655917c334109e3b43087ac82b62c4f3445d1660176c0bca37",
+          "pixelSha256": "fb9a7a4f1c5619e96dc7aa912bb3b32b72f3e168a570022837cd522567fbdf5b"
+        },
+        {
+          "index": 7,
+          "sourceRect": [
+            1178,
+            358,
+            1520,
+            670
+          ],
+          "offset": [
+            132,
+            156
+          ],
+          "bounds": [
+            134,
+            158,
+            472,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/007.png",
+          "sha256": "515bb2d8b1acbba9aacec78948a7b26d61521c5b788e325c2ec3d1aa7ec6b3f7",
+          "pixelSha256": "f80b099a5ff5dd1e6c1ba5c3664932757887133144137976e5f304084a1ae807"
+        },
+        {
+          "index": 8,
+          "sourceRect": [
+            27,
+            691,
+            360,
+            1006
+          ],
+          "offset": [
+            134,
+            153
+          ],
+          "bounds": [
+            136,
+            155,
+            465,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/008.png",
+          "sha256": "608c47f13e6bd260820a4791127e3aaeeff8de476896cf57d83095e048f59326",
+          "pixelSha256": "ba56fc53462de9660d09bf0672bc06ba93db4b8f83b98dbe28822a3447e1122e"
+        },
+        {
+          "index": 9,
+          "sourceRect": [
+            409,
+            701,
+            746,
+            1006
+          ],
+          "offset": [
+            136,
+            163
+          ],
+          "bounds": [
+            138,
+            165,
+            471,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/009.png",
+          "sha256": "9e8e13e9d78c6e92965e17afe4006d06799e5c3f95a65a4e1a295833824f9000",
+          "pixelSha256": "d19a0aa8acfe3e17eb30faaeea7304c8eca962e018c2b2aac56dc242d910b8cf"
+        },
+        {
+          "index": 10,
+          "sourceRect": [
+            793,
+            708,
+            1119,
+            1006
+          ],
+          "offset": [
+            136,
+            170
+          ],
+          "bounds": [
+            138,
+            172,
+            460,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/010.png",
+          "sha256": "bed13565be364b1d6c11ab069e36a59d326bbada1fd6401b6705c41fafc1bec3",
+          "pixelSha256": "ff4453472e2a3ff38afa0c19cf04d489a3fdf092e74fb1f071373b8e4b191bc6"
+        },
+        {
+          "index": 11,
+          "sourceRect": [
+            1185,
+            696,
+            1513,
+            1006
+          ],
+          "offset": [
+            140,
+            158
+          ],
+          "bounds": [
+            142,
+            160,
+            466,
+            466
+          ],
+          "pivot": [
+            320,
+            464
+          ],
+          "coreFootY": 464,
+          "file": "Frames/relaxed_loop/011.png",
+          "sha256": "e5048f50ea0694bba2ac664b6b2244e17fa8434cd6e5dc6e223c7bd436602e5b",
+          "pixelSha256": "4c2d903eea897f0fb034572eea1ecda6664479a9a35b1a4070bb8677a7385535"
+        }
+      ]
+    }
+  ],
+  "totalFrames": 84,
+  "gameIntegrated": true
+}

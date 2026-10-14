@@ -1,0 +1,32 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v09.png",
+  "prompt": "Edit this exact Kingdom Rush gameplay General sprite. Preserve the approved drawing style, full-body pose, profile head angle, head size, armor, blue cape, sword, scroll, colors, framing and scale.\nOnly simplify the tiny face: REMOVE the visible eye mark entirely. No visible eyes are needed. Use only one sparse brow line, a simple nose silhouette, a flat skin color and the existing simple beard shape, like loosely drawn small in-game Kingdom Rush heroes. Do not turn his face toward the viewer or emphasize facial features. No irises, eye whites, cheek highlights or portrait detail. Keep grey temples and serious quiet expression. Do not enlarge the face or character. Genuine transparent background.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v06.png"
+  ],
+  "transparent_background": true,
+  "status": "按用户允许省略双眼要求，从v06画风基准简化眼部，待审阅、未接入",
+  "userApproved": false,
+  "styleApprovalSource": "general-idle-v06.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-d0497c99-a8ef-4f79-8bf3-4c3c114ba397.png",
+  "userRequest": "双眼可以不画",
+  "notes": [
+    "保留v06作为已认可画风基准，不再强制双眼可见或转脸。",
+    "局部编辑结果不宣称身体/比例逐像素不变；透明柔光边缘仍待运行时素材验收。"
+  ],
+  "sha256": "0074abfebdc3ac70a2a85d39aea70af7c9d4308e705c04071e22f0a7da53ff70",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v06.png",
+      "sha256": "e7c6cf370d639a9a6f34e2534e975d7d603c5c962ffba99994d5a30b892da42c"
+    }
+  ]
+}

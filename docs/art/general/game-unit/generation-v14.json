@@ -1,0 +1,27 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v14.png",
+  "prompt": "Remove the background from this image. Extract ONLY the existing cartoon character as a clean transparent PNG cutout.\nDelete the diffuse blurry blue/brown aura outside his solid black silhouette. No background, no glow, no cast shadow, no haze. All empty space must have alpha 0. Make the character solid opaque and keep only a narrow antialiased contour.\nKeep the character EXACTLY as shown, including the two eyebrow dashes, sword, parchment and cape. Keep original scale, position and pose. Do not redraw or enlarge him. This is only a background-removal task, not image generation or relighting.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v12.png"
+  ],
+  "transparent_background": true,
+  "status": "去背景失败：仍有柔光且改变人物占画幅比例，不采用",
+  "userApproved": false,
+  "approvedCharacterSource": "general-idle-v12.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-2c6c98d5-125d-4b3c-a48d-6b785d69db66.png",
+  "sha256": "f448e5a5bfbdb6d2cd0a73fcb9ac7c8d0ba085d19cc23f8aa4aaaf95157a557b",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v12.png",
+      "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a"
+    }
+  ]
+}

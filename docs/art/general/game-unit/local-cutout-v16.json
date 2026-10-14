@@ -1,0 +1,37 @@
+{
+  "file": "general-idle-v16.png",
+  "sha256": "f7b3ff8b301b6e75851bd60125f3bd8aee0c7d96d91f2eb526db26ddd015345d",
+  "source": {
+    "file": "general-idle-v12.png",
+    "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a"
+  },
+  "intermediate": {
+    "file": "general-idle-v15.png",
+    "sha256": "947eeccdeab0e696cc6504bb6bfcafe751694f1471308c186de425fccc91e4a9"
+  },
+  "script": "scripts/clean_general_cutout_rgb.py",
+  "scriptSha256": "e331251d66372351fb84bfada69b731475a167456a1d4eda45b6a25545f57785",
+  "authorization": "改用本地抠图，保留原图人物",
+  "method": "Reuse v15 alpha mask; clear RGB only where alpha==0",
+  "width": 1536,
+  "height": 1024,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "alphaBounds": [
+    305,
+    163,
+    1174,
+    886
+  ],
+  "visibleCharacterRgbUnchanged": true,
+  "alphaUnchangedFromV15": true,
+  "invisibleBackgroundRgbCleared": true,
+  "scaled": false,
+  "translated": false,
+  "redrawn": false,
+  "userApproved": false,
+  "gameIntegrated": false,
+  "status": "v12人物与双眉获认可；v16透明人物已去除背景/柔光及隐藏背景RGB，边缘待查看，未接入"
+}

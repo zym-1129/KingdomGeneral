@@ -1,0 +1,104 @@
+{
+  "attackVersion": "v02",
+  "frames": 12,
+  "impactFrameZeroBased": 6,
+  "impactSeconds": 0.3,
+  "uniformScale": 1.2163265306122448,
+  "originalAttackReferenceFrames": [
+    44,
+    32
+  ],
+  "sourceHashesVerified": true,
+  "otherSixClipsUnchangedFiles": 90,
+  "previewDurations": [
+    {
+      "clip": "idle_loop",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 1000
+    },
+    {
+      "clip": "idle_loop",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 1000.0
+    },
+    {
+      "clip": "low_health_loop",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 1200
+    },
+    {
+      "clip": "low_health_loop",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 1200.0
+    },
+    {
+      "clip": "attack",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 600
+    },
+    {
+      "clip": "attack",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 600.0
+    },
+    {
+      "clip": "cast",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 750
+    },
+    {
+      "clip": "cast",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 750.0
+    },
+    {
+      "clip": "hurt",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 500
+    },
+    {
+      "clip": "hurt",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 500.0
+    },
+    {
+      "clip": "die",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 1200
+    },
+    {
+      "clip": "die",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 1200.0
+    },
+    {
+      "clip": "relaxed_loop",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 1000
+    },
+    {
+      "clip": "relaxed_loop",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 1000.0
+    }
+  ],
+  "masterSha256": "ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee",
+  "bundleSha256": "83b03702e31bf92ca8954c2953297b1b6b518c558aefe6a232be5cf747b62028",
+  "bundleBytes": 41202793,
+  "runtimeChanged": false,
+  "userAnimationApproved": false
+}

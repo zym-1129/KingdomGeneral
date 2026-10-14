@@ -1,0 +1,27 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v13.png",
+  "prompt": "BACKGROUND REMOVAL / CLEAN CUTOUT ONLY. Preserve this exact approved General character: full body, two thin brown eyebrow dashes, no visible eyes, hairstyle, beard, armor, cape, sword, parchment, colors, scale and pose.\nRemove ALL surrounding background and ALL diffuse blurred glow, bloom, haze, colored fringe, drop shadow and ambient halo around the character. The brown/blue/grey blurry light surrounding his hair, cape, boots, sword and scroll is NOT part of the character and must be deleted. Exterior and gaps between body parts must be genuinely fully transparent (alpha zero), not filled black/white or checkerboard. The character's painted interior should be solid and opaque; only the narrow antialiased contour may have partial alpha. Clean tight silhouette, no fading aura outside the outlines, no floor shadow, no platform.\nDo not redraw the character, change facial marks, add eyes, alter clothing or beautify/re-light it. Output ONLY the existing isolated character on a truly transparent canvas.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v12.png"
+  ],
+  "transparent_background": true,
+  "status": "去背景失败：仍有柔光且改变人物占画幅比例，不采用",
+  "userApproved": false,
+  "approvedCharacterSource": "general-idle-v12.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-bd5da7e4-1b53-4739-9e83-7dd1884a3f34.png",
+  "sha256": "12bdd686377a13eadb3e5d833d77853db4d4e01430aa3b96d619491d4c1b76b4",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v12.png",
+      "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a"
+    }
+  ]
+}

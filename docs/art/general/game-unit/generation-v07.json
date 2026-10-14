@@ -1,0 +1,27 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v07.png",
+  "prompt": "EDIT this exact General sprite. The user APPROVES its Kingdom Rush gameplay DRAWING STYLE. Preserve that style, body, armor, cape, colors, sword, scroll, proportions, posture, scale, framing and transparent background.\nChange ONLY the face orientation and tiny facial marks: turn the head a little toward the viewer into a shallow three-quarter RIGHT-facing angle, so BOTH eyes are clearly visible, including the farther eye. Two small dark simple Kingdom Rush-style eyes, one on each side of the nose, with two eyebrows. Keep the same serious seasoned commander expression, short beard, grey temples, head size and sparse native-game facial rendering. Do not enlarge the eyes, make him smile or draw a realistic portrait. It must still face right overall, but must not be a profile or one-eyed face. The far eye should not disappear into the nose/eyebrow/outline. Exactly two eyes total. Avoid changing anything else. Genuine transparent alpha background.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v06.png"
+  ],
+  "transparent_background": true,
+  "status": "v06画风获用户认可后，仅请求调整面朝向以露出两眼；v07局部编辑待审阅，未接入",
+  "userApproved": false,
+  "styleApprovalSource": "general-idle-v06.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-ec7349d5-733f-4d63-ab61-69d02ecfcf1c.png",
+  "sha256": "bd822306a685d675485829a45322ba3377a83f295f7f2a17d240e3fe3cdee60e",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v06.png",
+      "sha256": "e7c6cf370d639a9a6f34e2534e975d7d603c5c962ffba99994d5a30b892da42c"
+    }
+  ]
+}

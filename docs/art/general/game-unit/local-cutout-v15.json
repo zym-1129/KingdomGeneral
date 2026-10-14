@@ -1,0 +1,43 @@
+{
+  "file": "general-idle-v15.png",
+  "sha256": "947eeccdeab0e696cc6504bb6bfcafe751694f1471308c186de425fccc91e4a9",
+  "mask": "general-idle-v15-mask.png",
+  "maskSha256": "4e829781c8f613a693540d8f968e83f2081b92464322262f64c0c5fcc37ee751",
+  "script": "scripts/cutout_general_unit.py",
+  "scriptSha256": "48704c44becadac7e01d878915f6253c81d351236fde83a963e4537908044583",
+  "tool": "User-authorized local PIL alpha-mask edit",
+  "authorization": "改用本地抠图，保留原图人物",
+  "source": {
+    "file": "general-idle-v12.png",
+    "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a"
+  },
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "alphaBounds": [
+    305,
+    163,
+    1174,
+    886
+  ],
+  "transparentPixels": 1200970,
+  "opaquePixels": 361215,
+  "partialAlphaPixels": 10679,
+  "rgbPixelsUnchanged": true,
+  "scaled": false,
+  "translated": false,
+  "redrawn": false,
+  "algorithm": "Alpha>=249 seeds; MedianFilter7; MaxFilter5; outer flood-fill; fill internal alpha noise; MinFilter9; GaussianBlur0.6 narrow antialias",
+  "sourceAlphaExtrema": [
+    31,
+    252
+  ],
+  "review": "Light #eee9dd and dark #26313a composites visually checked; only transparent character delivered",
+  "status": "v12人物与双眉获用户认可；v15本地透明抠图完成，待用户查看边缘，未接入游戏",
+  "userApproved": false,
+  "gameIntegrated": false
+}

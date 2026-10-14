@@ -1,0 +1,367 @@
+{
+  "animation": {
+    "id": "attack",
+    "title": "攻击",
+    "fps": 20,
+    "loop": false,
+    "durationSeconds": 0.6,
+    "frameCount": 12,
+    "frameSize": [
+      640,
+      512
+    ],
+    "pivot": [
+      320,
+      464
+    ],
+    "impactFrame": 3,
+    "sourceSheetSha256": "d6e62d5cc5bc3ea2cbb94b8a10de56f7d3e59f8a8798a60f7be3b28c8fcfba54",
+    "uniqueFrames": 12,
+    "frames": [
+      {
+        "index": 0,
+        "sourceRect": [
+          13,
+          43,
+          358,
+          351
+        ],
+        "offset": [
+          131,
+          160
+        ],
+        "bounds": [
+          133,
+          162,
+          474,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/000.png",
+        "sha256": "d0573db425fe1d14a91e9377cdf4866f07db5d06ca492fafb698b50338ada8f8",
+        "pixelSha256": "e9521467cc7df256441468ee5f99b2d6f98a85c5ee9119862780fba60a57c682"
+      },
+      {
+        "index": 1,
+        "sourceRect": [
+          357,
+          54,
+          784,
+          350
+        ],
+        "offset": [
+          60,
+          172
+        ],
+        "bounds": [
+          62,
+          174,
+          485,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/001.png",
+        "sha256": "e58393dc69417e36a5201c02757a1416a8e46bb66cd6369e54f768a3e3df0c56",
+        "pixelSha256": "1b0e7f08a543e4605e38c52aaa417388c2b9994c8afa9521e12a272a02f4c1f6"
+      },
+      {
+        "index": 2,
+        "sourceRect": [
+          803,
+          11,
+          1113,
+          351
+        ],
+        "offset": [
+          168,
+          128
+        ],
+        "bounds": [
+          170,
+          130,
+          476,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/002.png",
+        "sha256": "ee96b0ec34268d9ae87d554aa0265de63e69060dc9e50b8e3bb89a1125ea626d",
+        "pixelSha256": "41196a66a7844ed0bf1dfeb3f687f6d2f32f6a01cdb35dfe175ee4f992b0dd2e"
+      },
+      {
+        "index": 3,
+        "sourceRect": [
+          1153,
+          74,
+          1530,
+          351
+        ],
+        "offset": [
+          181,
+          191
+        ],
+        "bounds": [
+          183,
+          193,
+          556,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/003.png",
+        "sha256": "8c385492ac6dc84062f3453bfc641ecd8b5e59ec56f660de5d9fd459caff444c",
+        "pixelSha256": "75f97a02bf71ed99650bb0c3299ca6d21b4538ed9f953df10e14daa8adc75814"
+      },
+      {
+        "index": 4,
+        "sourceRect": [
+          44,
+          383,
+          387,
+          675
+        ],
+        "offset": [
+          130,
+          176
+        ],
+        "bounds": [
+          132,
+          178,
+          471,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/004.png",
+        "sha256": "62b17a2ebc120a1c2c86b4b8f7fb7feeb29013dd998832b325465672e7284c36",
+        "pixelSha256": "71eb68eb5bc3867c2249aa7fbdd194aeff48e3452bb49c9182d8e7953a44c0b1"
+      },
+      {
+        "index": 5,
+        "sourceRect": [
+          431,
+          400,
+          794,
+          687
+        ],
+        "offset": [
+          170,
+          193
+        ],
+        "bounds": [
+          172,
+          195,
+          531,
+          478
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/005.png",
+        "sha256": "b72c4109562cd0ba8a68a1aa744057723017acc0f3490dc13759885bae4474f1",
+        "pixelSha256": "831b949c03182254659cac575201b7f55fe962b348e52bc2a4f15ccb944fe68c"
+      },
+      {
+        "index": 6,
+        "sourceRect": [
+          800,
+          384,
+          1121,
+          677
+        ],
+        "offset": [
+          157,
+          175
+        ],
+        "bounds": [
+          159,
+          177,
+          476,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/006.png",
+        "sha256": "485ae564b26a6d62b9f8ab48a9a86c00d37654eac12759b3b95ce7c5e7b11170",
+        "pixelSha256": "21474464c3b49131fd8df5e8a762428fa8c5dbdfe72afd488b10e9d5e1190cc2"
+      },
+      {
+        "index": 7,
+        "sourceRect": [
+          1168,
+          390,
+          1489,
+          677
+        ],
+        "offset": [
+          154,
+          181
+        ],
+        "bounds": [
+          156,
+          183,
+          473,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/007.png",
+        "sha256": "2653c85720563f38995eb2b7b62b5cf84297fe82c8d7b55e9e9d9e7e3f13d1be",
+        "pixelSha256": "e9ef4d859388ba95dbbcf00fba26bd2f3f5dda59a3a91cd52c2d76ae36d4de8d"
+      },
+      {
+        "index": 8,
+        "sourceRect": [
+          39,
+          697,
+          367,
+          996
+        ],
+        "offset": [
+          155,
+          169
+        ],
+        "bounds": [
+          157,
+          171,
+          481,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/008.png",
+        "sha256": "1cddee90e42b6ff7002721addfe6012fdb912cfb26867cb370fee7fa4b6ec8dc",
+        "pixelSha256": "8c8ede01f702983976ca9dea7724e93392c9ce27281aa79fe0e845db23169441"
+      },
+      {
+        "index": 9,
+        "sourceRect": [
+          424,
+          698,
+          764,
+          996
+        ],
+        "offset": [
+          134,
+          170
+        ],
+        "bounds": [
+          136,
+          172,
+          472,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/009.png",
+        "sha256": "11c7891009e4e8a51bb4bc9123057d5944b15212b5d21e769ae88bc73e795e76",
+        "pixelSha256": "a2bfa69b291db4a322dc4e2dc7069cf284da0a14e89a2d2892af0e0c5e123b79"
+      },
+      {
+        "index": 10,
+        "sourceRect": [
+          801,
+          698,
+          1130,
+          996
+        ],
+        "offset": [
+          138,
+          170
+        ],
+        "bounds": [
+          140,
+          172,
+          465,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/010.png",
+        "sha256": "2e01a5eb38e01184ea856b285ff8271a57210b7abb7060011a612b946a972a0f",
+        "pixelSha256": "5f6d657fdee29aea781c670c3aa2c9e6b11aa792f269381eeb8d87c0e9a33128"
+      },
+      {
+        "index": 11,
+        "sourceRect": [
+          1163,
+          697,
+          1492,
+          996
+        ],
+        "offset": [
+          135,
+          169
+        ],
+        "bounds": [
+          137,
+          171,
+          462,
+          466
+        ],
+        "pivot": [
+          320,
+          464
+        ],
+        "coreFootY": 464,
+        "file": "Frames/attack/011.png",
+        "sha256": "1b1eecc49eb22206d323599e78b649237c5b395c45c4ab6c148a5ba4699aec85",
+        "pixelSha256": "07c74d11a934e73a158239bd97b79dc3c906b66af37916c9061022fa8b6bdce9"
+      }
+    ]
+  },
+  "generation": {
+    "id": "attack",
+    "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-11ef9066-743a-4702-894e-5a173baa3f3d.png",
+    "file": "Sheets/attack.png",
+    "prompt": "Use case: game sprite animation sheet. Create a genuine hand-drawn FRAME-BY-FRAME ANIMATION SPRITE SHEET of the EXACT original General in the attached APPROVED MASTER. Master reference determines the character, Kingdom Rush in-level drawing style, compact proportions, face angle, simplified TWO brown eyebrow strokes with NO eyes, swept brown/grey temple hair, short beard, silver/gold armor, two round cape clasps, blue neckwrap/cape/tabard, brown gloves/belt, one plain straight sword held in his RIGHT hand (on viewer's left in the reference) and a rolled parchment in LEFT hand (viewer right). Keep all of these identical in EVERY frame. Do NOT replace him with Gerald or invent clothing/face details.\n\nOutput ONE wide landscape sheet, exactly 4 columns by 3 rows, TWELVE equally sized separate cells in strict row-major order. Target canvas 1536 by 1024 pixels (cells about384x341). NO borders, grid lines, numbers, labels, UI, backgrounds, shadows, bloom, glow or aura. Actual fully TRANSPARENT background, solid opaque character interiors. Exactly ONE full-body General in EACH cell, centered with generous transparent padding; no overlap into neighbors and no clipped sword, cape or hair. All frames same scale/camera, same planted-foot ground baseline at about88% of cell height. Whole unit fits cell including sword swing. It is a coherent sequence, NOT twelve alternative designs and NOT identical copied poses. Motion increments controlled and progressive. Preserve native simple hand-drawn flat-color Kingdom Rush gameplay style, not 3D, realistic, comic portrait or shiny mascot.\n\nANIMATION: ONE complete one-handed sword ATTACK facing RIGHT, readable windup, strike, follow-through, recovery. Frame1 ready pose matching master;2 draw sword arm slightly back;3 raise/cock the sword above near shoulder;4 decisive forward/down slash toward RIGHT, arm extended, blade fully attached and straight, this is the impact;5 lower follow-through;6 settle at end of cut;7–8 pull sword back toward body;9–10 lower into ready;11–12 original ready stance. Boots largely planted, torso turns slightly. Scroll stays continuously in left hand. No enemy, no extra sword, no detached weapon, no backward-facing blade, no magic or attack effects. Exactly one strike, not12different attacks.",
+    "references": [
+      "Reference/general-unit-approved.png"
+    ],
+    "userApproved": false,
+    "sha256": "d6e62d5cc5bc3ea2cbb94b8a10de56f7d3e59f8a8798a60f7be3b28c8fcfba54",
+    "size": [
+      1536,
+      1024
+    ],
+    "alphaExtrema": [
+      0,
+      254
+    ]
+  },
+  "status": "用户否决：举剑上举与向前下劈姿势不正确"
+}

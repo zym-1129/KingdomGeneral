@@ -1,0 +1,38 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v06.png",
+  "prompt": "Draw a NEW original in-level Kingdom Rush hero sprite using EXACTLY the same art style as these three original game assets. The new character must look like a native gameplay unit drawn by the same game artists, with the same tiny-face drawing, ink weight, simple curved shapes, short proportions, limited flat shading and slightly top-down three-quarter camera. Match the actual source sprites, not an HD portrait, sticker, vector mascot or pixel art. Keep the face SMALL, as in the references; extremely simple black brow/eye/nose marks, no portrait facial rendering. Narrow irregular dark contours relative to the body, not a heavy black sticker outline. Only a few simple armor color shapes, no decorative metallic planes. Native low-detail game asset.\n\nCharacter: a grizzled human General with short brown hair grey at the temples and a short beard, uncovered head. Silver-grey armor, modest gold shoulder edging, a blue cape fastened at both shoulders, brown belt and gloves, small blue tabard. A small rolled parchment in one hand, a plain straight sword in the other. No shield. Distinct armor silhouette with two shoulder clasps and a plain breastplate, no Gerald medallion or engraved shield. This is an ORIGINAL commander, not any existing hero with a swapped face.\n\nOne compact full-body idle unit facing right, feet planted, sword held low, parchment close to body. Draw as if it is the next unit in the original games' spritesheets. The same restrained amount of detail as the supplied extracted original sprites is essential. Entire unit visible, generous empty transparent padding, genuine alpha transparency. No words, UI, frame, background, reference board, multiple poses, ground shadow or special effects.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png"
+  ],
+  "transparent_background": true,
+  "status": "画风获用户认可；用户要求露出两只眼睛，不能当作完整人物定稿",
+  "userApproved": false,
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-87a23e2d-2064-429a-87f3-ab812632e1bf.png",
+  "styleApproved": true,
+  "userFeedback": "画风可以了，但是怎么只有一只眼睛",
+  "sha256": "e7c6cf370d639a9a6f34e2534e975d7d603c5c962ffba99994d5a30b892da42c",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+      "sha256": "65f0f44d2e373d60b28ba5265b2d1bcc6426cc99cb5fc5b2a09100bd5e6cf205"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+      "sha256": "4c3a28a834b04f060525d2331ff7e713af90a60c50ccf9e96e23bcaddadff0e6"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+      "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+    }
+  ]
+}

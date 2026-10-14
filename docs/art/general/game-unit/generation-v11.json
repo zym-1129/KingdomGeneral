@@ -1,0 +1,36 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v11.png",
+  "prompt": "Precise local edit to IMAGE 1, our original General unit. Add ONLY one SMALL, SHORT, THIN muted dark-brown eyebrow stroke high on the visible face, just below the hairline, following the sparse eyebrow treatment on the original Kingdom Rush 6 Gerald gameplay sprite in IMAGE 2. One short slightly slanted hand-drawn dash, about one fifth of visible face width, much thinner than the hair/beard outline. It must read as a subtle brow indicating resolve, NOT a thick curved closed eyelid or a black band across the face.\nKeep all eyes OMITTED: no eyeball, pupil, eye white, eyelid, eye socket or other facial marks. Preserve the simple skin field, nose silhouette and beard of IMAGE 1. Do not borrow Gerald's face, blond hair, body, armor, pose, medallion, shield or sword. IMAGE 2 is ONLY a reference for the one sparse eyebrow stroke.\nKeep IMAGE 1's drawing style, silhouette, head angle/size, facial simplicity, body, armor, cape, sword, scroll, colors, scale, position, framing and transparent background. Do not redesign, re-pose or enlarge anything.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v10.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png"
+  ],
+  "transparent_background": true,
+  "status": "按用户建议参考六代杰拉尔德补一条短细棕色眉线，仍省略眼睛，待审阅、未接入",
+  "userApproved": false,
+  "styleApprovalSource": "general-idle-v06.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-5e46aa36-2bb4-499e-b257-4cc5fff67930.png",
+  "notes": [
+    "六代杰拉尔德仅用于眉线画法参考，不沿用身体、装备或脸型。",
+    "局部编辑不宣称编辑外逐像素相同。"
+  ],
+  "sha256": "56e11cbcd27a83e6257d3558351d3b57db24252d0240aa5dc7a68eb48b440d5a",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    7,
+    252
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v10.png",
+      "sha256": "80e7e8e5b1c0801adba1837d05fcdcd6fb0edaf92cedfcfdddb9cf935fc8dd9c"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+      "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+    }
+  ]
+}

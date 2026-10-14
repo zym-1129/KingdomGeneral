@@ -1,0 +1,34 @@
+{
+  "cleanup": true,
+  "clips": 7,
+  "fastImpact": true,
+  "framesObserved": 84,
+  "fullGameUi": false,
+  "nativeSpritePlayback": true,
+  "timings": [
+    0.0,
+    0.0,
+    0.616419,
+    0.766631,
+    0.516839,
+    1.216569,
+    0.0
+  ],
+  "version": "0.13.36",
+  "characterAnimationCases": 162,
+  "existingRegressionPassed": true,
+  "releaseWarnings": 0,
+  "releaseErrors": 0,
+  "userGameTested": true,
+  "temporaryDeployed": false,
+  "coreFilesUnchanged": 6,
+  "otherModFilesUnchanged": 8,
+  "packageSha256": {
+    "KingdomGeneral.dll": "0bb8013e8db7f525825bf64bc1b502d6f84dcd38e5f5b8a4071f3c04e72f6c73",
+    "KingdomGeneral.json": "7a86c91516be8934072ccb051668d3ffdf1ddbefe418265accb127a1c4b2ed29"
+  },
+  "deploymentCleanupPassed": true,
+  "userFeedback": "没有问题，保存版本，更新文档",
+  "receiptStatus": "removed",
+  "acceptanceScope": "User package-level animation feedback; not every multiplayer/save/revival/aspect-ratio combination"
+}

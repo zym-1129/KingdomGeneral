@@ -1,0 +1,100 @@
+{
+  "masterSha256": "ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee",
+  "clips": 7,
+  "totalFrames": 84,
+  "uniqueFramesPerClip": 12,
+  "previewDurations": [
+    {
+      "clip": "idle_loop",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 1000.0
+    },
+    {
+      "clip": "idle_loop",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 1000
+    },
+    {
+      "clip": "low_health_loop",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 1200.0
+    },
+    {
+      "clip": "low_health_loop",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 1200
+    },
+    {
+      "clip": "attack",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 600.0
+    },
+    {
+      "clip": "attack",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 600
+    },
+    {
+      "clip": "cast",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 750.0
+    },
+    {
+      "clip": "cast",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 750
+    },
+    {
+      "clip": "hurt",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 500.0
+    },
+    {
+      "clip": "hurt",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 500
+    },
+    {
+      "clip": "die",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 1200.0
+    },
+    {
+      "clip": "die",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 1200
+    },
+    {
+      "clip": "relaxed_loop",
+      "format": "png",
+      "frames": 12,
+      "milliseconds": 1000.0
+    },
+    {
+      "clip": "relaxed_loop",
+      "format": "gif",
+      "frames": 12,
+      "milliseconds": 1000
+    }
+  ],
+  "bundleSha256": "030d7574e00e0938973da16bb24c640f852ae6844d4956d6accf46d6d187091f",
+  "bundleBytes": 38325242,
+  "archiveFiles": 111,
+  "unchangedApprovedPosterAndStoryConcept": true,
+  "unchangedCardAndSoldierGameplay": true,
+  "runtimeChanged": false,
+  "gameTested": false,
+  "userAnimationApproved": false
+}

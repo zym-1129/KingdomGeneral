@@ -1,0 +1,47 @@
+{
+  "file": "general-idle-v04.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-63a0094f-3607-4a74-a39a-4b6c4b9f5eab.png",
+  "prompt": "Create a NEW independent KINGDOM RUSH in-level hero sprite of OUR GENERAL. This is NOT an edit/skin swap of Gerald. One single full-body combat-idle unit on genuine transparency.\nIMAGE ROLES MUST REMAIN SEPARATE. Image1 is the ONLY character DESIGN and CLOTHING reference, the approved ORIGINAL GENERAL. Images2,3,4 are ONLY the native Kingdom Rush 4/5/6 GAMEPLAY DRAWING STYLE references: their small-unit detail density, fine charcoal ink contours, hand-drawn flat colored shapes, simple restrained hard shadows, compact limbs, slightly elevated three-quarter view. NEVER borrow any named hero's body, stance, shield, chest symbol, armor sculpting, weapon silhouette or equipment. Especially do NOT reuse Gerald's unit body from Image4. Design a fresh silhouette from Image1, translated into the in-level game aesthetic.\nCharacter design locked to Image1: uncovered middle-aged face, short dark brown swept hair and grey temples, thick brows, neatly SHORT dark moustache/beard, serious focused eyes. His face is SMALL AND SIMPLIFIED in the gameplay drawing, not an oversized portrait. Body approximately 3.2 head-heights tall with head at most one third of overall height; stocky human but NOT huge-headed baby/chibi/dwarf proportions. Compact arms and legs and readable boots, like the actual gameplay references. Avoid exaggerated jaw/beard mass.\nGeneral-specific costume: simple silver-grey chest plate with a slightly pointed lower edge, TWO SMALL round gold cape clasps on the LEFT AND RIGHT near the collar, navy cloth neck wrap, plain curved silver shoulder plates with narrow gold edging, brown gloves and brown belt with SQUARE gold buckle, single short blue front tabard with gold border, simple articulated grey greaves, dark leather soles. Royal-blue cape folds behind him. Keep this ORIGINAL GENERAL'S armor layout and silhouette, simplified to the native game. NO central large circular chest medallion, NO engraved curling designs on shoulders, NO shield, NO crown/helmet, NO Gerald heraldry, NO copied hero armor anatomy. No ornate rivets, intricate knee badges, chains, tiny decorative bevels or polished realistic metal lighting.\nNew IDLE stance for this unit: face RIGHT, slightly elevated three-quarter side view. Upright alert torso with feet planted at staggered depths, elbows low. On the RIGHT SIDE OF THE IMAGE, his front/right hand grips a PLAIN STRAIGHT STEEL LONGSWORD with a SMALL STRAIGHT GOLD CROSSGUARD and simple brown grip, held low diagonally forward/down toward the RIGHT. The sword is continuous from pommel/grip/guard to blade tip; NOT Gerald's broad wavy/curved magic sword, no bright blue runes. On the LEFT SIDE OF THE IMAGE his other hand holds a SMALL rolled cream parchment beside the belt. Do not mirror the pose into Gerald's raised-sword stance. The raised sword and shield silhouette in Image4 must NOT appear. Sword and scroll fit fully inside the canvas; exactly two arms, one sword and one scroll.\nDrawing: authentic Kingdom Rush gameplay unit aesthetic, understated fine dark-brown contour lines and a few large flat color patches with minimal cel shading. Render a light, hand-inked small game unit, not a sticker/vector logo, not a comic/poster illustration, not a photorealistic/3D figure and NOT generic enlarged retro pixel art. Do NOT add deliberately blocky stair-step pixels, grain, brush-texture noise, glossy bevels or heavy black outlines. Preserve the General's character design while matching only the native games' UNIT STYLE. One isolated character, generous transparent margins, no floor oval, backdrop, labels, text, UI, reference-grid, duplicates or aura.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/general-concept-v01.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png"
+  ],
+  "inputRoles": [
+    "已认可将军剧情立绘仅管身份/自有装备",
+    "4代原始关卡英雄仅管画风",
+    "5代原始关卡英雄仅管画风",
+    "6代原始关卡英雄仅管画风，禁止沿用杰拉尔德身体和装备"
+  ],
+  "rejectedDraftsUsedAsInput": false,
+  "status": "用户否决，不可接入",
+  "userApproved": false,
+  "userFeedback": "这一版不如第二次生成的图片，画风请完全参考王国保卫战原作",
+  "sha256": "55e205f0841dc9dcdc807e6fa881f75af2527708bbaeed321900ad87d082c9f7",
+  "width": 1407,
+  "height": 1118,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/general-concept-v01.png",
+      "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr4-asra-idle.png",
+      "sha256": "4c3a28a834b04f060525d2331ff7e713af90a60c50ccf9e96e23bcaddadff0e6"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr5-Raelyn-unit-reference.png",
+      "sha256": "65f0f44d2e373d60b28ba5265b2d1bcc6426cc99cb5fc5b2a09100bd5e6cf205"
+    },
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/References-v03/kr6-gerald-idle.png",
+      "sha256": "b9d6c58efe4e6b3b69020b51e7cd9c85220a2a1ffe615a4d8a6ffb8085ade050"
+    }
+  ]
+}

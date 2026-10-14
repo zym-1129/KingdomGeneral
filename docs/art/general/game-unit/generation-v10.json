@@ -1,0 +1,31 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v10.png",
+  "prompt": "Precise local edit: REMOVE the thick dark curved horizontal stripe on this man's upper face. That stripe looks like a single closed eye. Remove ALL eyes AND ALL eyebrows, including that entire black stripe. Replace it with uninterrupted flat warm skin color. The whole face area between the hairline and beard must contain NO black/brown lines or dots at all. Keep only the outer nose silhouette and beard boundary. No visible eye, eyelid, eyebrow, eye socket, mask or visor. Sparse featureless in-game cartoon face.\nPreserve the Kingdom Rush gameplay sprite style and all other parts: hair, beard, head angle/size, armor, sword, scroll, cape, body, proportions, position and framing. No new face details or expression lines. Genuine alpha transparency.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v09.png"
+  ],
+  "transparent_background": true,
+  "status": "去除眼部及粗眉线试稿，待审阅、未接入",
+  "userApproved": false,
+  "styleApprovalSource": "general-idle-v06.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-00722282-9d53-4d95-ae11-9d39517e0cf5.png",
+  "notes": [
+    "v09虽请求去掉眼睛，保留的粗眉线仍被用户指出像一只眼；v10明确去除眼睛和所有眉线，目视上脸部无眼眉笔画。",
+    "保留稀疏面部方向，未宣称编辑外逐像素相同；透明柔光边缘仍待运行时资产验收。"
+  ],
+  "sha256": "80e7e8e5b1c0801adba1837d05fcdcd6fb0edaf92cedfcfdddb9cf935fc8dd9c",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v09.png",
+      "sha256": "0074abfebdc3ac70a2a85d39aea70af7c9d4308e705c04071e22f0a7da53ff70"
+    }
+  ]
+}

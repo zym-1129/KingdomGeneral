@@ -1,0 +1,33 @@
+{
+  "tool": "built-in image_gen",
+  "file": "general-idle-v12.png",
+  "prompt": "Edit this exact Kingdom Rush General gameplay sprite. The requested change is TWO EYEBROWS instead of one. Draw exactly TWO separate short, thin muted-brown eyebrow dashes on the upper face: one near-side brow and a slightly shorter far-side brow, with clear skin-colored space between them. Each represents a different eyebrow, not two parallel lines on one side. Let the face turn only a tiny amount toward the viewer if needed to show the far brow; keep the head size and overall right-facing direction.\nKeep ALL EYES OMITTED. No pupils, eyes, eyelids, eye whites, eye sockets or extra facial detail. Two sparse eyebrow strokes, simple skin field, nose silhouette and beard only. This is a loosely drawn small Kingdom Rush 4/5/6 in-level unit, not a portrait. No thick black arcs or band across the face.\nPreserve the existing unit drawing style, hairstyle, grey temples, beard, head/body proportions, armor, cape, sword, scroll, body pose, colors, framing and transparent background. Change only the small facial eyebrow treatment; do not redesign or enlarge the character.",
+  "references": [
+    "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v11.png"
+  ],
+  "transparent_background": true,
+  "status": "人物造型和两条眉线获认可；背景/柔光不采用，须保留原图人物去背景",
+  "userApproved": false,
+  "styleApprovalSource": "general-idle-v06.png",
+  "generated_source": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-519e2186-1d8f-4afd-a920-b8658e040d2d.png",
+  "notes": [
+    "近侧眉稍长，远侧眉稍短，目视可见两条独立棕色短眉，眼睛省略。",
+    "仅请求局部修改，不宣称编辑外像素完全不变。"
+  ],
+  "sha256": "70e7ee4d7c32295e3cd7b54d341ebebc6d77953bd43feaa24e3e83d63ca4ce2a",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    31,
+    252
+  ],
+  "referenceHashes": [
+    {
+      "file": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/game-unit/general-idle-v11.png",
+      "sha256": "56e11cbcd27a83e6257d3558351d3b57db24252d0240aa5dc7a68eb48b440d5a"
+    }
+  ],
+  "characterApproved": true,
+  "userFeedback": "可以，但是为什么背景是模糊的？不需要背景只需要人物模型就可以了"
+}
