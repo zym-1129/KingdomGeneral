@@ -96,7 +96,7 @@
       "id": "campfire",
       "file": "campfire.png",
       "sha256": "0ad72f8e36a411f4e97b48ff4deae3f400378864b69e9aa1220fec49b4b92b45",
-      "fps": 6,
+      "fps": 2.4,
       "loop": true,
       "pivot": [
         320,

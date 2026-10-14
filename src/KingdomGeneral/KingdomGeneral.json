@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（火堆加载修复）",
+  "name": "王国保卫战：将军（火堆五秒循环）",
   "author": "KingdomGeneral Mod Project",
-  "description": "提前注册商店与火堆场景，兼容直接资源检查，修复火堆回退至铁甲战士。",
-  "version": "0.13.40",
+  "description": "将军火堆动画调整为五秒循环，商店保持两秒循环。",
+  "version": "0.13.41",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

@@ -39,14 +39,14 @@ func probe():
     await create_timer(1.02).timeout
     await RenderingServer.frame_post_draw
     root.get_texture().get_image().save_png(cfg.output+"/middle.png")
-    await create_timer(1.10).timeout
-    for anim in seen:require_ok(seen[anim].slice(0,13)==[0,1,2,3,4,5,6,7,8,9,10,11,0],"24frame order and2sec wrap")
+    await create_timer(4.10).timeout
+    for anim in seen:require_ok(seen[anim].slice(0,13)==[0,1,2,3,4,5,6,7,8,9,10,11,0],"complete order and merchant2sec/rest5sec wrap")
     var body=players[1].get_node("%GeneralBody");var original=body.position;body.scale.x=-body.scale.x;body.position.x=-body.position.x
     require_ok(body.scale.x==-1 and body.position.x==-original.x,"rest mirror")
     body.scale.x=-body.scale.x;body.position.x=-body.position.x;require_ok(body.position==original,"double flip restores")
-    for name in ["overgrowth_loop","hive_loop","glory_loop"]:require_ok(frames.get_frame_count(name)==12 and frames.get_animation_speed(name)==6,"all acts")
+    for name in ["overgrowth_loop","hive_loop","glory_loop"]:require_ok(frames.get_frame_count(name)==12 and is_equal_approx(frames.get_animation_speed(name),2.4),"all acts five seconds")
     for copy in players:copy.queue_free()
     await process_frame
     require_ok(is_instance_valid(frames),"immutable frames survive node cleanup")
-    print("GENERAL_NONCOMBAT_PROBE ",JSON.stringify({"frames":24,"loopsSeconds":2,"actAliases":3,"packedScenes":2,"uniqueInteractionNodes":8,"mirror":true,"cleanup":true}))
+    print("GENERAL_NONCOMBAT_PROBE ",JSON.stringify({"frames":24,"merchantLoopSeconds":2,"restLoopSeconds":5,"actAliases":3,"packedScenes":2,"uniqueInteractionNodes":8,"mirror":true,"cleanup":true}))
     quit()

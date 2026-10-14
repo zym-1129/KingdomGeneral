@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-14（Asia/Shanghai）。v0.13.40火堆修复已获用户游戏反馈“没有问题”，商店与火堆两套24帧接入通过；正式前置仍只有BaseLib。游戏已退出，按after→Remove→cleanup清理临时DLL/清单，6本体/8其他Mod SHA256及完整文件集合与部署前一致。44项非战斗专项、既有回归及原生直接ResourceLoader门槛红绿证据保留，角色余7接口；联机/读档和全部比例不扩大验收。
+更新日期：2026-10-15（Asia/Shanghai）。v0.13.40商店/火堆修复已获用户游戏反馈通过，临时DLL/清单已按after→Remove→cleanup清理；6本体/8其他Mod哈希及完整集合一致，已保存6769ec2及验收标签v0.13.40。当前v0.13.41将火堆12帧调整为2.4FPS/5秒循环，商店保持6FPS/2秒；44专项及既有回归、独立原生5秒完整循环通过，未部署、尚未获得新时长的游戏反馈。另完成6遗物＋3药水共9张透明候选图、24份原作视觉参考及逐件剧情/游戏内人物核对，189项来源/哈希/Alpha检查通过；图片待用户确认、未接入，事件2图仍待补。正式前置仅BaseLib，不修改游戏本体/其他Mod/存档。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -50,7 +50,7 @@ v0.13.38实现：GeneralMechanismPowerIcons只有GeneralCooldownPower→Cooldown
 
 验证：Release零警告零错误；MechanismPowerIconChecks65项核对2PNG签名/尺寸/内嵌SHA256、全部具体Power白名单隔离、原生Icon/BigIcon/血条/闪光/HoverTip及mutable同缓存、唯一Reload调用；99模型、198描述、99升级预览与全部既有回归通过，五项UI27项和136遗物检查保持通过。test_mechanism_power_icons_render.py使用现装引擎独立最小PCK，在深底绘制2图×32/64/128三规格、RGBA实际解码及截图，preview.png已目视检查；不运行游戏项目/存档，不冒称实际游戏验收。仅DLL＋清单包/49原生资源路径、介绍/事件文案检查通过。检测游戏已退出后，以general-ui-baseline.py after→Remove→cleanup核验清理v0.13.37，6本体/8其他Mod及完整集合与before一致；旧五项UI未获反馈，不补验收标签，全部保留于v0.13.38。新包采用独立mechanism-power-icons-baseline.py基线，用户现反馈“没有问题”，确认无游戏进程后按本轮after→Remove→cleanup清理，两文件归属/哈希与6本体/8其他Mod及完整集合均核对通过；保存v0.13.38验收，v0.13.37无独立验收标签。
 
-商店/火堆动画：用户已认可两套12帧并明确要求接入及部署。已核对现装NMerchantCharacter._Ready→relaxed_loop与PlayAnimation、NRestSiteCharacter._Ready三幕overgrowth/hive/glory_loop、FlipX/HideFlameGlow及原生Hitbox/气泡；BaseLib3.4.7的SceneConversionPatch/NodeFactory.TryAutoConvert检测目标已是NMerchantCharacter/NRestSiteCharacter即保留原节点。此前原生4场景/hash证据保留；本轮另以独立最小PCK加载现装Spine扩展DLL和只读原PCK，不启动游戏项目/存档，实际播放铁甲火堆overgrowth_loop并记录14个槽位与bounds；槽位均人物/影子/高光，无火焰本体。不是完整还原全部原版Spine时间线；将军6FPS/2秒来自用户认可的原创序列。
+商店/火堆动画：用户已认可两套12帧并明确要求接入及部署。已核对现装NMerchantCharacter._Ready→relaxed_loop与PlayAnimation、NRestSiteCharacter._Ready三幕overgrowth/hive/glory_loop、FlipX/HideFlameGlow及原生Hitbox/气泡；BaseLib3.4.7的SceneConversionPatch/NodeFactory.TryAutoConvert检测目标已是NMerchantCharacter/NRestSiteCharacter即保留原节点。此前原生4场景/hash证据保留；本轮另以独立最小PCK加载现装Spine扩展DLL和只读原PCK，不启动游戏项目/存档，实际播放铁甲火堆overgrowth_loop并记录14个槽位与bounds；槽位均人物/影子/高光，无火焰本体。不是完整还原全部原版Spine时间线；将军两套原创序列各12帧；v0.13.41按用户最新要求将火堆设为2.4FPS/5秒，商店仍为6FPS/2秒；不以原作帧速声称原创动作。
 
 v0.13.40实现（两套动画始于v0.13.39）：GeneralNonCombatAnimations从内嵌2图集/配置创建不可变SpriteFrames与三幕别名。通过专属res://KingdomGeneral/noncombat/merchant/rest路径克隆原生场景，仅移除人物SpineSprite，新增AnimatedSprite2D并保留原生根C#类型/脚本、Owner与UniqueName、ControlRoot/Hitbox/SelectionReticle/左右ThoughtBubble及环境。火堆按所有24帧中对应12帧边界和统一缩放计算交互框/气泡；人物Scale1.4、脚底(60,240)，保留根0.760006缩放；商店Scale0.9、脚底0。这些是当前显示适配值，实际房间尺寸/位置已获本轮用户反馈通过。Native Ready原逻辑继续执行，只在火堆Ready后缀启动当前幕别名；FlipX保留原UI镜像并后缀镜像人物。商店原Ready/Play只对带标记的将军根接管，其他角色原逻辑不变；原生游戏结束PlayAnimation(die)复用已验收战斗死亡12帧，停末帧。静态仅不可变资源，播放分别附着节点，无新随机流/存档字段。
 
@@ -58,7 +58,7 @@ v0.13.40实现（两套动画始于v0.13.39）：GeneralNonCombatAnimations从�
 
 v0.13.40的Entry.Initialize在注册自身补丁后调用PrepareScenes，先Scene(RestPath)/Scene(MerchantPath)，强引用缓存两PackedScene并TakeOverPath发布。之后直接Godot校验也能识别，既有AssetCache绕开Dispose/线程预加载仍保留；不全局拦截ResourceLoader，不改其他Mod、不替换已认可贴图或商店行为。Godot资源Exists确认缓存优先，不需要新增PCK或磁盘场景文件。BaseLib对目标类型正确的实例不重建，场景元数据/交互节点保持。用户已确认实际火堆修复通过；按独立回执after→Remove→cleanup完成清理，本体及其他Mod文件哈希与完整集合一致，保存v0.13.40验收。
 
-验证：Release零警告零错误；NonCombatAnimationChecks44项检查内嵌哈希/12帧矩形/6FPS/三幕别名、2角色路径及专属缓存归属、4实际Harmony目标、编译后Initialize确实调用PrepareScenes、两路径提前发布及既有死亡序列；99模型/198描述/99升级预览及全部既有回归通过。test_general_noncombat_render.py在独立现装引擎检查24帧实际顺序及2秒首尾循环、3幕别名、PackedScene元数据/8Unique交互节点、双次镜像恢复和节点清理；这部分用Node2D搭建生命周期夹具，未在独立项目运行完整原生C#房间，不能冒称实际房间/联机验收。商店已获用户本轮反馈正常；火堆v0.13.40已获用户反馈通过。test_rest_site_resource_resolution.py对照现装直接Exists→Load→实例化标记动画门槛，旧入口已运行失败（exists=false/generalBody=false/fallback=true），修复后成功（true/true/false）；伴随C#真实入口IL调用断言，避免只测图集或只看自定义路径值。该引擎夹具不运行完整第三方C#工厂，真实回退证据来自用户游戏日志，不能扩大成全量联机验收。47原生路径、介绍/事件正文、两文件包检查通过；新general-noncombat-baseline.py以v0.13.38清理后6本体/8其他Mod和完整集合作before，已临时部署且after核验6本体/8其他Mod及完整集合未改，用户已反馈通过并退出；rest-site-resolution-baseline.py after→Remove→cleanup核验清理，6本体/8其他Mod及完整集合一致，保存v0.13.40验收。
+验证：Release零警告零错误；NonCombatAnimationChecks44项检查内嵌哈希/12帧矩形/商店6FPS及火堆2.4FPS/三幕别名、2角色路径及专属缓存归属、4实际Harmony目标、编译后Initialize确实调用PrepareScenes、两路径提前发布及既有死亡序列；99模型/198描述/99升级预览及全部既有回归通过。test_general_noncombat_render.py在独立现装引擎检查24帧实际顺序及商店2秒/火堆5秒首尾循环、3幕别名、PackedScene元数据/8Unique交互节点、双次镜像恢复和节点清理；这部分用Node2D搭建生命周期夹具，未在独立项目运行完整原生C#房间，不能冒称实际房间/联机验收。商店已获用户本轮反馈正常；火堆v0.13.40已获用户反馈通过。test_rest_site_resource_resolution.py对照现装直接Exists→Load→实例化标记动画门槛，旧入口已运行失败（exists=false/generalBody=false/fallback=true），修复后成功（true/true/false）；伴随C#真实入口IL调用断言，避免只测图集或只看自定义路径值。该引擎夹具不运行完整第三方C#工厂，真实回退证据来自用户游戏日志，不能扩大成全量联机验收。47原生路径、介绍/事件正文、两文件包检查通过；新general-noncombat-baseline.py以v0.13.38清理后6本体/8其他Mod和完整集合作before，已临时部署且after核验6本体/8其他Mod及完整集合未改，用户已反馈通过并退出；rest-site-resolution-baseline.py after→Remove→cleanup核验清理，6本体/8其他Mod及完整集合一致，保存v0.13.40验收。
 
 
 关卡内单位与动作准备：只读核对现装sts2.dll的CharacterModel、五角色AnimationStates、CreatureAnimator/AnimState及BaseLib3.4.7的SetupAnimationState。七种公共表现为普通待机、生命不高于25%的低血量待机、攻击、施法、受击、死亡、放松循环；PowerUp默认使用cast，并非第八种独立造型。攻击延迟0.15秒，施法通常0.25秒、死灵法师0.4秒，均不等于片段总时长。旧提供源码仅六种，BaseLib辅助方法亦无低血量分支/PowerUp别名，当前接入已显式映射；不将revive/stun常量当作所有角色必需片段。类型/程序集SHA256、状态及特殊触发见[动画证据](reference/general-character-animation-evidence.json)。控制器检查未逐条播放Spine二进制；原创逐帧素材及下述v0.13.36运行时已实现；不宣称原版Spine逐段实播验证。
@@ -191,7 +191,13 @@ GeneralSpellAudio由GeneralActionCard和独立GeneralRainOfFire的OnPlay入口�
 
 ### 3.5 物品、事件、对白与额外牌
 
-六件遗物、三瓶药水已实现并获对应轮次用户反馈；自有池与五原版角色正常专属池互不串池。仅远古战锤显示3攻击计数，烈阳宝石每回合首次真实升级回1能量。初始遗物升级由欧洛巴斯之触替换；三瓶药水分别召集步兵、全体2虚弱/8格挡、四塔各建/升一级后自损2。物品一律缺失图占位，不借原版具体物品图。
+六件遗物、三瓶药水已实现并获对应轮次用户反馈；自有池与五原版角色正常专属池互不串池。仅远古战锤显示3攻击计数，烈阳宝石每回合首次真实升级回1能量。初始遗物升级由欧洛巴斯之触替换；三瓶药水分别召集步兵、全体2虚弱/8格挡、四塔各建/升一级后自损2。运行时物品仍用明确缺失图占位，不借尖塔原版具体物品图。现已按六代素材档案、原始LuaJIT本地化常量、漫画及相关游戏内人物/武器逐件制作9张候选图，位于art/general/items；状态为未确认、未接入。
+
+物品美术方法：先查剧情来源，再对照实际人物单位和独立部件。蓝/红艾纳妮之泪取三代漫画4/6；圣剑取六代Gerald实际剑部件和单位；战锤改采四代马利克持械图，中文百科“时代之锤”及英文Hammer of Ages直接确证其身份，二代Stage1_Hammer仅早期对照；阿努瑞取四代漫画7水下中央绿色晶簇；烈阳取六代Rhodes胸口gem/chest_crystal部件；药酒看五代酿酒战熊/Haldan；冰冻药水取一代商店0004；腐化药剂看六代漫画10、女巫/药锅及Blackburn实际单位。神奇药酒的桶箍琥珀瓶、腐化药剂的紫瓶绿液为Mod瓶型设计，不能冒称原作固定库存道具。人物静态EXO3按原部件/枢轴/变换合成作造型参考，不冒称完整原生控制器播放。
+
+9次内置image_gen生成的母版原样复制为Candidates/*-v01.png，均1254×1254 RGBA，实际Alpha0—255，alpha≥32主体边界不裁切；少量低Alpha外缘像素原样保留，待定稿导入阶段处理，不手工重画母版。generation-v01.json存完整提示词/有序输入，sources.json存母版及输入哈希、未确认/未接入状态，References/sources.json存24视觉参考及原始输入哈希，lore-evidence.json区分原作文本与改编。verify_general_item_art.py完成189项检查：原图裁切可重建处独立重建、原始图集/EXO3/本地化输入复核、漫画静态组图保留哈希、候选Alpha与完整主体核对；生成图片只验证保存原件，不声称可确定重建。所有游戏原件只读，9张尚不内嵌DLL，当前运行时缺图仍11主题。
+
+v0.13.41只改变非战斗配置中的火堆fps=2.4，12帧/5秒；商店fps=6仍2秒。export/import脚本同步GIF/APNG和运行时JSON，24帧与2图集字节保持；Smoke44专项改为分支帧率断言，独立原生夹具等待5.12秒验证火堆0→11→0完整轮回/三幕别名及商店2秒循环、镜像/节点清理。Release零警告零错误，既有全部回归通过；.41未部署，游戏反馈仍以已清理并保存的.40为最近验收，不创建.41验收标签。
 
 21段57句对白覆盖8先古之民与建筑师，保留原生首遇/访问/胜利/通关流程，用户已确认能正常通关。两事件与魔眼/仆从/触手已实现：魔眼仅第一幕未知房，封印第二幕以后，各局至多一次；事件当前为单人将军范围。
 
@@ -460,7 +466,9 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 - [x] 商店/火堆原生接口与4场景核对；按用户选择生成2套24帧、透明图集与GIF/APNG，来源及导出--check通过。
 - [x] 用户认可两套动画并授权接入；v0.13.39已实现两个非战斗接口，角色余7接口。
 - [x] v0.13.39商店获反馈正常，火堆回退定位为直接资源验证早于懒注册；旧包已核验清理，无整包验收标签。
-- [ ] v0.13.40提前发布场景已通过44专项/直接资源红绿回归；部署后实际检查火堆显示、三幕、点击和气泡，用户退出后按rest-site-resolution基线清理。
+- [x] v0.13.40火堆修复获用户反馈通过；rest-site-resolution基线after→Remove→cleanup完成，本体/其他Mod集合一致，保存6769ec2与v0.13.40标签。
+- [ ] v0.13.41火堆5秒已通过本地44专项及原生完整循环检查；新时长尚未游戏复测，未部署。
+- [ ] 9张遗物/药水候选图已生成、189项来源/透明度检查通过；用户确认后再适配小图/轮廓/大图，运行时仍占位；两事件插图待补。
 
 v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；v0.13.23士兵原作图片与动画已获用户游戏反馈通过，临时包已核验清理。
 

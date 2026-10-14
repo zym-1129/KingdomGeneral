@@ -40,10 +40,10 @@
     }
   ],
   "status": "User-approved24frame sequences; v0.13.39 code integrated; actual game feedback pending",
-  "exportStatus": "User-approved24frame sequences; v0.13.40 merchant and rest-site game feedback accepted; temporary package cleaned and baseline verified",
+  "exportStatus": "24frame original sequences approved; v0.13.40 scene repair game accepted and cleaned. v0.13.41 rest timing5sec locally verified, not game-tested/deployed; merchant remains2sec",
   "runtimeIntegration": {
     "codeIntegrated": true,
-    "version": "0.13.39",
-    "gameFeedback": "pending"
+    "version": "0.13.41",
+    "gameFeedback": "v0.13.40 accepted; v0.13.41 five-second rest timing pending; not deployed"
   }
 }

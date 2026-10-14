@@ -1,0 +1,408 @@
+{
+  "status": "9 generated candidates, pending user approval; runtime placeholders remain",
+  "tool": "built-in image_gen",
+  "completePrompts": "generation-v01.json",
+  "references": "References/sources.json",
+  "entries": [
+    {
+      "id": "tear",
+      "name": "艾纳妮之泪",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-dd557c77-d912-43aa-b450-89d42a0f5ac8.png",
+      "file": "Candidates/tear-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "df8bc777c43652ade7ab08916864d78a4d53df2b34f6b5af69ec18ad392aba33",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        83,
+        54,
+        1199,
+        1184
+      ],
+      "visibleBounds": [
+        157,
+        71,
+        1098,
+        1179
+      ],
+      "transparentPixels": 1010881,
+      "opaquePixels": 1128,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr3-tear-comic.png",
+          "sha256": "3f760cddead82f1c60dbddc4148c1f5a58fb3254f8f66d442d174412f5e92593"
+        }
+      ],
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    },
+    {
+      "id": "corrupted-tear",
+      "name": "被腐化的艾纳妮之泪",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-70f59d08-6dfb-4e87-8386-2fd3545af6f4.png",
+      "file": "Candidates/corrupted-tear-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "e7fa856dcbfa35871f4cd4743f3fa6d663f29b3d5d86f509e719d82cb4a5e9bc",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        17,
+        1115,
+        1254
+      ],
+      "visibleBounds": [
+        269,
+        69,
+        988,
+        1146
+      ],
+      "transparentPixels": 1179922,
+      "opaquePixels": 776,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr3-corruption-comic.png",
+          "sha256": "b8226079fdc0af245312d63c8c7b6fdb8db240b8cf50cf1fecde518df1a43c2c"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr3-corruption-final.png",
+          "sha256": "fd889ef56bfa0678298b2ffd76512753468cc8efb9fe38bf6ddd9e39554b6599"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr3-tear-comic.png",
+          "sha256": "3f760cddead82f1c60dbddc4148c1f5a58fb3254f8f66d442d174412f5e92593"
+        }
+      ],
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    },
+    {
+      "id": "elynie-sword",
+      "name": "艾纳妮圣剑",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-9686ce45-4f43-4c2e-96a8-2c2462cc9626.png",
+      "file": "Candidates/elynie-sword-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "4845623b3db12c12b654cdda8d2298ef0056df6b15cfc1f786d1117ef3f59833",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        49,
+        25,
+        1209,
+        1230
+      ],
+      "visibleBounds": [
+        276,
+        27,
+        1206,
+        1226
+      ],
+      "transparentPixels": 1044765,
+      "opaquePixels": 1767,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-gerald-sword.png",
+          "sha256": "f77d77ffb9e82114caba6b9b6f4295a6da25188220d5b1270523131626bfc811"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-gerald-unit.png",
+          "sha256": "a932738064c3456b6781e67a5836eaf29c259abbf64b2497dce48f12c348c231"
+        }
+      ],
+      "designId": "GENERAL_RELIC_MJOLNIR",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    },
+    {
+      "id": "ancient-hammer",
+      "name": "远古战锤",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-84d801a2-b692-4bb9-9b92-5e9ed9be70d2.png",
+      "file": "Candidates/ancient-hammer-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "8f4ffe892913b048b48f77faac5a463a6b15244c07dc4e699114fe00f28029b8",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        31,
+        23,
+        1227,
+        1231
+      ],
+      "visibleBounds": [
+        161,
+        51,
+        1224,
+        1205
+      ],
+      "transparentPixels": 970821,
+      "opaquePixels": 1889,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr4-malik-hammer.png",
+          "sha256": "0cfaf832432a578301a0d501fe3afa9542a861240b671900b88a4ebe5ebf785a"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr4-malik-unit.png",
+          "sha256": "3bcca529f25a6bd4ddc4940c8b2bf2d2476eecb16d974b3a04c1afc9738a3451"
+        }
+      ],
+      "designId": "GENERAL_RELIC_TEAR_OF_ELYNIE",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    },
+    {
+      "id": "anurian-crystal",
+      "name": "阿努瑞水晶",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-53c417e2-56d0-46d8-96e7-8beafea53426.png",
+      "file": "Candidates/anurian-crystal-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "8a91c2a7b4245d60d0307464700f204473e695f78a7419a41338055e688bb0c5",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        25,
+        44,
+        1218,
+        1254
+      ],
+      "visibleBounds": [
+        233,
+        140,
+        1023,
+        1118
+      ],
+      "transparentPixels": 1142614,
+      "opaquePixels": 1266,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr4-anurian-comic.png",
+          "sha256": "511bc5ecee4b993d0eab9a8775597b389d9e86ef136e8c45dfe74587f00215d6"
+        }
+      ],
+      "designId": "GENERAL_RELIC_ANURIAN_CRYSTAL",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    },
+    {
+      "id": "sun-gem",
+      "name": "烈阳宝石",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-4e27054d-7b6e-4322-b378-fb101d311bd6.png",
+      "file": "Candidates/sun-gem-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "ef3c786d4714d59c0b68d37e01165b3e5736317ba0dbdf4eafcb404bad05ea61",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        53,
+        1160,
+        1254
+      ],
+      "visibleBounds": [
+        269,
+        175,
+        991,
+        1080
+      ],
+      "transparentPixels": 1196565,
+      "opaquePixels": 521,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-rhodes-gem.png",
+          "sha256": "cf512c83db5343646fadab99a92d62c869dea3bef94cfc2b45d96422f7593ef3"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-rhodes-chest.png",
+          "sha256": "1b3198047585020387c63085da6a8cfaad44e2cf12e4ea9c51460c404609cbc3"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-rhodes-unit.png",
+          "sha256": "35b35c1a50802bcf7ac23390ad1cd4badeaf5a7b22582531e4fd6168d2db7172"
+        }
+      ],
+      "designId": "GENERAL_RELIC_SUN_GEM",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    },
+    {
+      "id": "magic-brew",
+      "name": "神奇药酒",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-99b4b9d7-b56c-44fa-bddc-cd6ad2305cf1.png",
+      "file": "Candidates/magic-brew-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "f14bd8cda6acc898a36fb4e550e5ffb66715192e7fbb1bc3f9780c454bd2eb89",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        49,
+        17,
+        1210,
+        1176
+      ],
+      "visibleBounds": [
+        195,
+        92,
+        1061,
+        1174
+      ],
+      "transparentPixels": 904509,
+      "opaquePixels": 1363,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr5-brewer-tower.png",
+          "sha256": "7f1a0f7a840e396ea8c93671b353eea58d1ea593f5178680a5e4674853c978b3"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr5-haldan-unit.png",
+          "sha256": "d62db3b82e7e7c00f8164d696a3bf2acf475ddc2479bd26045ef6085eabfa294"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr5-magic-brew.png",
+          "sha256": "ea5c85ba9d6f04b4caadb7eb2636df3df036e586743ac0e640fa634a5e698a4d"
+        }
+      ],
+      "designId": "GENERAL_POTION_ELIXIR_OF_MIGHT",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    },
+    {
+      "id": "frozotov",
+      "name": "冰冻药水",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-3e6488a7-a33f-45e3-9320-fe73f75b8d0c.png",
+      "file": "Candidates/frozotov-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "faca31f98374cb3daee177da27fb08cfebc4e520f2d92f8266da8d8a561cfb10",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        25,
+        19,
+        1216,
+        1236
+      ],
+      "visibleBounds": [
+        342,
+        31,
+        895,
+        1219
+      ],
+      "transparentPixels": 1214598,
+      "opaquePixels": 1186,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr1-frozotov.png",
+          "sha256": "ffaa84be7ccf5d70004863c6f0a6f49b1b7a0ed9d21e60ea2ad07f7804a21770"
+        }
+      ],
+      "designId": "GENERAL_POTION_FROZOTOV",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    },
+    {
+      "id": "corrupted-potion",
+      "name": "腐化药剂",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-3071416e-52e2-4866-8812-753bcc8f23c9.png",
+      "file": "Candidates/corrupted-potion-v01.png",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "sha256": "ec67e1db558d16a1c70e7dcb44b9a5351fb5d275c5d0337330f88cac098eefc0",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        71,
+        3,
+        1200,
+        1254
+      ],
+      "visibleBounds": [
+        205,
+        148,
+        1051,
+        1123
+      ],
+      "transparentPixels": 1010231,
+      "opaquePixels": 1220,
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-witch-comic.png",
+          "sha256": "cd13dc005dabb9ea2473f9c03554a5423d5eaa2a97cfca6a3777c822c2e0ae0d"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-witch-unit.png",
+          "sha256": "25823434ec83fa106271577469661aa007cbe282f5628dc4b02357dd44a3a926"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/References/kr6-blackburn-unit.png",
+          "sha256": "de76e71a733d1951a9f2c0bcff00a923737dfee4ff4a9382a476457252909575"
+        }
+      ],
+      "designId": "GENERAL_POTION_CORRUPTED_POTION",
+      "qa": "Actual alpha0..255; visible alpha>=32 silhouette fits within canvas. Generated master preserved byte-identically; faint low-alpha outer pixels remain for review, no manual background editing."
+    }
+  ]
+}

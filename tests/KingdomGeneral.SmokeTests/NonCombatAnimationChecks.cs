@@ -19,7 +19,8 @@ public static class NonCombatAnimationChecks
         {
             var bytes=GeneralNonCombatAnimations.Read(e.GetProperty("file").GetString()!);
             Check(Convert.ToHexStringLower(SHA256.HashData(bytes))==e.GetProperty("sha256").GetString(),"actual embedded atlas hash");
-            Check(e.GetProperty("fps").GetInt32()==6 && e.GetProperty("loop").GetBoolean(),"approved loop speed");
+            var expectedFps=e.GetProperty("id").GetString()=="campfire" ? 2.4 : 6.0;
+            Check(e.GetProperty("fps").GetDouble()==expectedFps && e.GetProperty("loop").GetBoolean(),"merchant2seconds/rest5seconds loop speed");
             Check(e.GetProperty("rects").GetArrayLength()==12,"complete12frames");
             var i=0;
             foreach(var row in e.GetProperty("rects").EnumerateArray())

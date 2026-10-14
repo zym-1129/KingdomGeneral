@@ -1,0 +1,307 @@
+{
+  "entries": [
+    {
+      "game": 1,
+      "file": "kr1-frozotov.png",
+      "frame": "inaps_Icons_0004",
+      "atlas": "_assets/kr1-desktop/images/fullhd/gui_shop.lua",
+      "texture": "_assets/kr1-desktop/images/fullhd/gui_shop-1.png",
+      "atlasSha256": "9abcd0a1aae48b599d0582aa35ab9573078aaa0f214f8a59b6b9641ab38adb9a",
+      "textureSha256": "03d4243d17369ac9c0784b29d193e80b982e08b144d3ee779aae42e67998d99d",
+      "sha256": "ffaa84be7ccf5d70004863c6f0a6f49b1b7a0ed9d21e60ea2ad07f7804a21770",
+      "size": [
+        120,
+        151
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 2,
+      "file": "kr2-ancient-hammer.png",
+      "frame": "Stage1_Hammer",
+      "atlas": "_assets/kr2-desktop/images/fullhd/go_stage01.lua",
+      "texture": "_assets/kr2-desktop/images/fullhd/go_stage01-1.png",
+      "atlasSha256": "fb1cc9bdaa0f09611cb1e14c80983991211d5bfa0044e335e6534219197f94e9",
+      "textureSha256": "2ada9fae0839a6449b37a1bcc55a97067b896f4a4f7d95d5e4f95428c1936ad0",
+      "sha256": "b86b6f15c332f98f079bbb8d2d1174b32125395210e1396b7ae2e29ea9dc1202",
+      "size": [
+        130,
+        146
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 3,
+      "file": "kr3-tear-gem.png",
+      "frame": "stage15_bossDecal_gem",
+      "atlas": "_assets/kr3-desktop/images/fullhd/go_stage15.lua",
+      "texture": "_assets/kr3-desktop/images/fullhd/go_stage15-1.png",
+      "atlasSha256": "e3641063b7428c0b3927b282c990614b90ba7b5745da9ca0f5b78cf29de51fb7",
+      "textureSha256": "d9113d04dc67d66fe1493c8142826584dd96b6f34d52894547dc691e97627c31",
+      "sha256": "c1dca031dc094120a7537bf60d473abed7fda0651ac4b147eedb3b3c7dad181a",
+      "size": [
+        49,
+        83
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 3,
+      "file": "kr3-tear-comic.png",
+      "frame": "4_3",
+      "atlas": "_assets/kr3-desktop/images/fullhd/comic_4.lua",
+      "texture": "_assets/kr3-desktop/images/fullhd/comic_4-1.png",
+      "atlasSha256": "503aa346573c7e0622e60584fcd54c28a38e7b4d63710062425b686478537bc7",
+      "textureSha256": "77414974ec55b968ef9bd14a59411c83f78e5939be9892cf163f45de26dba8b9",
+      "sha256": "3f760cddead82f1c60dbddc4148c1f5a58fb3254f8f66d442d174412f5e92593",
+      "size": [
+        620,
+        488
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 3,
+      "file": "kr3-corruption-comic.png",
+      "frame": "6_1",
+      "atlas": "_assets/kr3-desktop/images/fullhd/comic_6.lua",
+      "texture": "_assets/kr3-desktop/images/fullhd/comic_6-2.png",
+      "atlasSha256": "a49a918a6b11e6a8b136612427905e8714601c37dacdff0c9bc0a05770cc088c",
+      "textureSha256": "6d8381691ce532ee951af518e7b4ce1095a9801e58d21cb813142c59d87d1bbd",
+      "sha256": "b8226079fdc0af245312d63c8c7b6fdb8db240b8cf50cf1fecde518df1a43c2c",
+      "size": [
+        487,
+        484
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 3,
+      "file": "kr3-corruption-final.png",
+      "frame": "6_5",
+      "atlas": "_assets/kr3-desktop/images/fullhd/comic_6.lua",
+      "texture": "_assets/kr3-desktop/images/fullhd/comic_6-1.png",
+      "atlasSha256": "a49a918a6b11e6a8b136612427905e8714601c37dacdff0c9bc0a05770cc088c",
+      "textureSha256": "23fc83e2b7a495fc6ccbf4ffbf832084f24ba41c2502f07de3918cf6533adac7",
+      "sha256": "fd889ef56bfa0678298b2ffd76512753468cc8efb9fe38bf6ddd9e39554b6599",
+      "size": [
+        568,
+        503
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 5,
+      "file": "kr5-magic-brew.png",
+      "frame": "barrel_tower_lvl4_tower_berserker_0001",
+      "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/go_towers_barrel.lua",
+      "texture": "_assets/kr5-desktop/images/ipadhd_bc3/go_towers_barrel-1.dds",
+      "atlasSha256": "bc1a242943d99dcabbfba57f68287786980ed7090329e60282df111cf3ee37d4",
+      "textureSha256": "8bb4d9fd4ec35a3b9785f3b0be7957259422d6fa4e7003e865e956f79ab76f5e",
+      "sha256": "ea5c85ba9d6f04b4caadb7eb2636df3df036e586743ac0e640fa634a5e698a4d",
+      "size": [
+        35,
+        40
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 5,
+      "file": "kr5-brewer-tower.png",
+      "frame": "barrel_tower_lvl4_tower_0001",
+      "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/go_towers_barrel.lua",
+      "texture": "_assets/kr5-desktop/images/ipadhd_bc3/go_towers_barrel-1.dds",
+      "atlasSha256": "bc1a242943d99dcabbfba57f68287786980ed7090329e60282df111cf3ee37d4",
+      "textureSha256": "8bb4d9fd4ec35a3b9785f3b0be7957259422d6fa4e7003e865e956f79ab76f5e",
+      "sha256": "7f1a0f7a840e396ea8c93671b353eea58d1ea593f5178680a5e4674853c978b3",
+      "size": [
+        190,
+        203
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 6,
+      "file": "kr6-gerald-sword.png",
+      "frame": "hero_gerald_asst_sword",
+      "atlas": "_assets/kr6-desktop/images/uhd_bc3/go_hero_gerald.lua",
+      "texture": "_assets/kr6-desktop/images/uhd_bc3/go_hero_gerald-1.dds",
+      "atlasSha256": "85017ac1f65f2ef9209cb36c4480f2b0a8c3c446641c06e42d9172809c66f2f0",
+      "textureSha256": "fd242e7b1c7266ff89880a15decc795018ed61be2a67f3b2ee7d13ef1cef3d7e",
+      "sha256": "f77d77ffb9e82114caba6b9b6f4295a6da25188220d5b1270523131626bfc811",
+      "size": [
+        43,
+        71
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 6,
+      "file": "kr6-rhodes-gem.png",
+      "frame": "hero_rhodes_asst_gem",
+      "atlas": "_assets/kr6-desktop/images/uhd_bc3/go_hero_rhodes.lua",
+      "texture": "_assets/kr6-desktop/images/uhd_bc3/go_hero_rhodes-1.dds",
+      "atlasSha256": "4dabb08ad0265ad43e129e1e7505effce3fec5a032391130c2f045251410696d",
+      "textureSha256": "e71a6919c960f31c86ca69a45de6f1bab6a753720c130261336183628d7bfac7",
+      "sha256": "cf512c83db5343646fadab99a92d62c869dea3bef94cfc2b45d96422f7593ef3",
+      "size": [
+        42,
+        48
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 6,
+      "file": "kr6-rhodes-chest.png",
+      "frame": "hero_rhodes_asst_rhodes_chest_crystal_01",
+      "atlas": "_assets/kr6-desktop/images/uhd_bc3/go_hero_rhodes.lua",
+      "texture": "_assets/kr6-desktop/images/uhd_bc3/go_hero_rhodes-1.dds",
+      "atlasSha256": "4dabb08ad0265ad43e129e1e7505effce3fec5a032391130c2f045251410696d",
+      "textureSha256": "e71a6919c960f31c86ca69a45de6f1bab6a753720c130261336183628d7bfac7",
+      "sha256": "1b3198047585020387c63085da6a8cfaad44e2cf12e4ea9c51460c404609cbc3",
+      "size": [
+        35,
+        42
+      ],
+      "method": "Exact unscaled original atlas frame rectangle; no generated content"
+    },
+    {
+      "game": 4,
+      "file": "kr4-anurian-comic.png",
+      "source": "C:\\Users\\Lenovo\\Desktop\\王国保卫战反编译文件\\王国保卫战4\\原始解包\\KR4\\Sprites\\HD\\Gameplay\\Comics\\kr4_comic7.png",
+      "sha256": "511bc5ecee4b993d0eab9a8775597b389d9e86ef136e8c45dfe74587f00215d6",
+      "method": "Byte-identical original comic atlas; not reconstructed page",
+      "sourceSha256": "511bc5ecee4b993d0eab9a8775597b389d9e86ef136e8c45dfe74587f00215d6"
+    },
+    {
+      "game": 6,
+      "file": "kr6-witch-comic.png",
+      "sha256": "cd13dc005dabb9ea2473f9c03554a5423d5eaa2a97cfca6a3777c822c2e0ae0d",
+      "source": "kr6/data/comics/10.csv",
+      "method": "Prior read-only visible-layer static reference assembly; text/order read separately, not native playback",
+      "comicCsvSha256": "93a68e40cdb657f8600321953aebf57be7c6a1dd06b1e425d818cca30a18dfe0"
+    },
+    {
+      "game": 1,
+      "file": "kr1-malik-unit.png",
+      "frame": "hero_reinforce_0001",
+      "sha256": "880691213a2aea826d502f99629432b5355d13a2be36bd9efd28420b37a6ca94",
+      "method": "Unscaled original sprite/weapon atlas rectangle; input hashes in characterOriginalHashes",
+      "atlas": "_assets/kr1-desktop/images/fullhd/go_hero_malik.lua",
+      "texture": "_assets/kr1-desktop/images/fullhd/go_hero_malik-1.png"
+    },
+    {
+      "game": 3,
+      "file": "kr3-malicia-unit.png",
+      "frame": "malicia_0001",
+      "sha256": "c6fcb655a1592cc40b13179c34adcdc473de76139ffa7e9d02f32d9a2882a85d",
+      "method": "Unscaled original sprite/weapon atlas rectangle; input hashes in characterOriginalHashes",
+      "atlas": "_assets/kr3-desktop/images/fullhd/go_stage11.lua",
+      "texture": "_assets/kr3-desktop/images/fullhd/go_stage11-1.png"
+    },
+    {
+      "game": 3,
+      "file": "kr3-mactans-unit.png",
+      "frame": "mactans_0001",
+      "sha256": "b97d29151feec1bb92157e566ebed81b07d54885781e1cb303afe2fdc8587a36",
+      "method": "Unscaled original sprite/weapon atlas rectangle; input hashes in characterOriginalHashes",
+      "atlas": "_assets/kr3-desktop/images/fullhd/go_stage11.lua",
+      "texture": "_assets/kr3-desktop/images/fullhd/go_stage11-1.png"
+    },
+    {
+      "game": 5,
+      "file": "kr5-haldan-unit.png",
+      "frame": "barrel_tower_berserker_unit_0001",
+      "sha256": "d62db3b82e7e7c00f8164d696a3bf2acf475ddc2479bd26045ef6085eabfa294",
+      "method": "Unscaled original sprite/weapon atlas rectangle; input hashes in characterOriginalHashes",
+      "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/go_towers_barrel.lua",
+      "texture": "_assets/kr5-desktop/images/ipadhd_bc3/go_towers_barrel-1.dds"
+    },
+    {
+      "game": 6,
+      "file": "kr6-malik-hammer.png",
+      "frame": "malik_asst_m_hammer",
+      "sha256": "d993098b7ab0325597ed572ee755a58919d695926b14f0db7244cb21d8278a78",
+      "method": "Unscaled original sprite/weapon atlas rectangle; input hashes in characterOriginalHashes",
+      "atlas": "_assets/kr6-desktop/images/uhd_bc3/go_hero_malik.lua",
+      "texture": "_assets/kr6-desktop/images/uhd_bc3/go_hero_malik-1.dds"
+    },
+    {
+      "game": 6,
+      "file": "kr6-gerald-unit.png",
+      "exo": "kr6/data/exoskeletons/go_hero_gerald/hero_geraldDef.exo3",
+      "clip": "idle",
+      "frame": 1,
+      "sha256": "a932738064c3456b6781e67a5836eaf29c259abbf64b2497dce48f12c348c231",
+      "method": "Static original EXO3 layer/pivot transforms; no Lua execution, not native controller/shader playback"
+    },
+    {
+      "game": 6,
+      "file": "kr6-rhodes-unit.png",
+      "exo": "kr6/data/exoskeletons/go_hero_rhodes/hero_rhodesDef.exo3",
+      "clip": "idle",
+      "frame": 1,
+      "sha256": "35b35c1a50802bcf7ac23390ad1cd4badeaf5a7b22582531e4fd6168d2db7172",
+      "method": "Static original EXO3 layer/pivot transforms; no Lua execution, not native controller/shader playback"
+    },
+    {
+      "game": 6,
+      "file": "kr6-witch-unit.png",
+      "exo": "kr6/data/exoskeletons/witch_stg15Def.exo3",
+      "clip": "idle",
+      "frame": 1,
+      "sha256": "25823434ec83fa106271577469661aa007cbe282f5628dc4b02357dd44a3a926",
+      "method": "Static original EXO3 layer/pivot transforms; no Lua execution, not native controller/shader playback"
+    },
+    {
+      "game": 6,
+      "file": "kr6-blackburn-unit.png",
+      "exo": "kr6/data/exoskeletons/BB_V1Def.exo3",
+      "clip": "idle",
+      "frame": 1,
+      "sha256": "de76e71a733d1951a9f2c0bcff00a923737dfee4ff4a9382a476457252909575",
+      "method": "Static original EXO3 layer/pivot transforms; no Lua execution, not native controller/shader playback"
+    },
+    {
+      "game": 4,
+      "file": "kr4-malik-unit.png",
+      "source": "C:\\Users\\Lenovo\\Desktop\\王国保卫战反编译文件\\王国保卫战4\\原始解包\\KR4\\Sprites\\HD\\Gameplay\\LevelsExtra\\kr4_level36_malik.plist",
+      "frame": "malik_layer1_0001.png",
+      "sha256": "3bcca529f25a6bd4ddc4940c8b2bf2d2476eecb16d974b3a04c1afc9738a3451",
+      "atlasSha256": "9fe7fc239524de9049e895a54a567291a1893f31a17b37000562076cc19058ed",
+      "textureSha256": "bdb042149842211e6006285d142f9b9a9d0a621516b3a1008dea2845023a018f",
+      "method": "Exact rotated plist sprite layer rectangle; not composite or generated"
+    },
+    {
+      "game": 4,
+      "file": "kr4-malik-hammer.png",
+      "source": "C:\\Users\\Lenovo\\Desktop\\王国保卫战反编译文件\\王国保卫战4\\原始解包\\KR4\\Sprites\\HD\\Gameplay\\LevelsExtra\\kr4_level36_malik.plist",
+      "frame": "malik_layer2_0237.png",
+      "sha256": "0cfaf832432a578301a0d501fe3afa9542a861240b671900b88a4ebe5ebf785a",
+      "atlasSha256": "9fe7fc239524de9049e895a54a567291a1893f31a17b37000562076cc19058ed",
+      "textureSha256": "bdb042149842211e6006285d142f9b9a9d0a621516b3a1008dea2845023a018f",
+      "method": "Exact rotated plist sprite layer rectangle; not composite or generated"
+    }
+  ],
+  "characterOriginalHashes": {
+    "1:_assets/kr1-desktop/images/fullhd/go_hero_malik-1.png": "b013d0151668de84baece36f67aaa17be1ce65ee67e38949abfc0342b86218f6",
+    "1:_assets/kr1-desktop/images/fullhd/go_hero_malik.lua": "8d9a02aafd71da9fc841ff61cf1442b9630f68b1cc9662b06d198526ecfafbc6",
+    "3:_assets/kr3-desktop/images/fullhd/go_stage11-1.png": "21b3ad14fb4506855698bafc83902414202e6020cb39447a0a0811d9daa59eed",
+    "3:_assets/kr3-desktop/images/fullhd/go_stage11.lua": "3c0623b55f12e981a7d9b6085ebda1b21c154e449379e8bad0394722cccfe0ca",
+    "5:_assets/kr5-desktop/images/ipadhd_bc3/go_towers_barrel-1.dds": "8bb4d9fd4ec35a3b9785f3b0be7957259422d6fa4e7003e865e956f79ab76f5e",
+    "5:_assets/kr5-desktop/images/ipadhd_bc3/go_towers_barrel.lua": "bc1a242943d99dcabbfba57f68287786980ed7090329e60282df111cf3ee37d4",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_hero_malik-1.dds": "d9986b75418daa7aa656e885b7c78a6e4713a3ecafc68322b9f26322f783e6e2",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_hero_malik.lua": "fab1bcf91efdfce263dd57a6931cf6dc329f659737744b757c83f9d447f46344",
+    "6:kr6/data/exoskeletons/go_hero_gerald/hero_geraldDef.exo3": "d4597472a04d0d7712348127c0406c31c0f63936caa0a8f04e9b3535ea4020be",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_hero_gerald-1.dds": "fd242e7b1c7266ff89880a15decc795018ed61be2a67f3b2ee7d13ef1cef3d7e",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_hero_gerald.lua": "85017ac1f65f2ef9209cb36c4480f2b0a8c3c446641c06e42d9172809c66f2f0",
+    "6:kr6/data/exoskeletons/go_hero_rhodes/hero_rhodesDef.exo3": "179005605b8874aefddc6efb6cbe5c035744783633d5ef3b917e6e4382d9e880",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_hero_rhodes-1.dds": "e71a6919c960f31c86ca69a45de6f1bab6a753720c130261336183628d7bfac7",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_hero_rhodes.lua": "4dabb08ad0265ad43e129e1e7505effce3fec5a032391130c2f045251410696d",
+    "6:kr6/data/exoskeletons/witch_stg15Def.exo3": "4a74af31adb54c5907748de3219c33b5d28dab1bb24f39a6358b5574531001c7",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_stage15-1.dds": "a1d47e42a73db08d79f9fa445f482b86cc12814ff99f28d4e3726047da2d51f5",
+    "6:_assets/kr6-desktop/images/uhd_bc3/go_stage15.lua": "f6eedcdee92e4784b6e1475ca12ec5265863d8dce9a5983d7a4007e8404c1263",
+    "6:kr6/data/exoskeletons/BB_V1Def.exo3": "a6c50cf0ae98842eea1ca7b651c18cdabedc146a313fe4547b460bb69478ab72"
+  },
+  "scope": "Original installed sprite parts, static EXO3 poses and comics; no Lua execution or original-file edits. EXO poses are visual references, not complete native animation/shader reconstruction."
+}

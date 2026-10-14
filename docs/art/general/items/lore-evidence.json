@@ -1,0 +1,134 @@
+{
+  "quotes": [
+    {
+      "game": 1,
+      "source": "_assets/kr1-desktop/strings/zh-Hans.lua",
+      "sourceSha256": "ef149a06160ea5263cb948cf68f1e9d0660a9b93ee9afbee409f588720cd6d2c",
+      "keys": {
+        "INAPP_NAME_0004": "冰冻药水",
+        "INAPP_DESCRIPTION_0004": "这种特别的药剂能将敌人无助地就地冻住一会儿。"
+      },
+      "method": "Original LuaJIT constant table, no execution; readable archive copy cross-reference only"
+    },
+    {
+      "game": 2,
+      "source": "_assets/kr2-desktop/strings/zh-Hans.lua",
+      "sourceSha256": "a4bd484eee4fdaa08e7653dbd015f7ac64b27c096187ce912e385d26f529f1b0",
+      "keys": {
+        "LEVEL_2_HISTORY": "趁着战况混乱，魔王马拉加尔从战锤要塞中盗走了强大的远古之锤。\n\n据我们东边的哨岗报告，马拉加尔正逃向东方，此时岗哨的守卫正在对抗魔王，拖住它逃跑的脚步。将军，我们必须即刻出发，支援哨岗！"
+      },
+      "method": "Original LuaJIT constant table, no execution; readable archive copy cross-reference only"
+    },
+    {
+      "game": 3,
+      "source": "_assets/kr3-desktop/strings/zh-Hans.lua",
+      "sourceSha256": "db2725faacf4c47ecc9c00fc233efbd2578a868c32a3b8196d9cffa288a73ff7",
+      "keys": {
+        "LEVEL_15_HISTORY": "将军，敌人已在我们的女神雕像周围部署军队！此时此刻，黑寡妇与玛丽西娅正全力以赴，夺取强大的“艾纳妮之泪”。整个神殿都充满那泪滴中的上古神力；那股力量不仅造就了我族，如今也让我们疲惫不堪的士兵们重获力量。\n\n我们已经准备好面对这场最终决战。女神与族人的命运，全都交托在这一役中了。\n\n为了光明！为了艾纳妮！"
+      },
+      "method": "Original LuaJIT constant table, no execution; readable archive copy cross-reference only"
+    },
+    {
+      "game": 5,
+      "source": "_assets/kr5-desktop/strings/zh-Hans.lua",
+      "sourceSha256": "5088a5a901fb2409feaa66cca57fcf52fcaa66bd7be166bfa13f68842b46a033",
+      "keys": {
+        "TOWER_BARREL_4_SKILL_WARRIOR_1_NAME": "神奇药酒",
+        "TOWER_BARREL_4_SKILL_WARRIOR_1_DESCRIPTION": "召唤一名喝下力量药酒的战士，其拥有%$towers.barrel.skill_warrior.entity.hp_max[1]%$点生命值，攻击可造成%$towers.barrel.skill_warrior.entity.damage_min[1]%$-%$towers.barrel.skill_warrior.entity.damage_max[1]%$点物理伤害。"
+      },
+      "method": "Original LuaJIT constant table, no execution; readable archive copy cross-reference only"
+    },
+    {
+      "game": 6,
+      "source": "_assets/kr6-desktop/strings/zh-Hans.lua",
+      "sourceSha256": "fcc7fc1eff67e78d44aeea18f9f35547c40e4c78497ae8f3ffdddde02c375ba0",
+      "keys": {
+        "HERO_GERALD_SKILL_C_1_DESCRIPTION": "在即将死亡时，使用圣剑逆转时间，恢复自身 {b.heroes.hero_gerald.skill_c.hp_ptg}% 总生命值，并将攻击者向后传送。",
+        "HERO_GERALD_ULT_TITLE": "圣剑斩",
+        "HERO_RHODES_DESC": "起初，罗德只是一个普通的土元素。然而，在暴云寺院的术士们所做的魔法实验中，嵌在他胸口的 “烈阳宝石” 赋予了他自我意识，并使他获得了守护众人的能力。",
+        "HERO_RHODES_SKILL_A_1_DESCRIPTION": "从胸前的宝石射出一道光束，对一名敌人造成 {b.heroes.hero_rhodes.skill_a.damage_min}-{b.heroes.hero_rhodes.skill_a.damage_max} 点真实伤害。",
+        "LEVEL_15_HISTORY": "伴随着卫兹南的黑暗大军不断壮大，布莱克本军节节败退，如今只能退守至领主城堡，将其作为最后的防线。\n\n布莱克本告诉我们，有位与之交好的女巫调配了特殊的药水，能够让他吸收这片土地与人民所承载的诅咒，将其转换为纯粹的力量……将军，直觉告诉我，这肯定不是什么好主意。",
+        "TAUNT_STAGE_15_MID_0002": "啊！我的腐化药剂终于生效了！"
+      },
+      "method": "Original LuaJIT constant table, no execution; readable archive copy cross-reference only"
+    },
+    {
+      "game": 4,
+      "language": "zh-cn",
+      "source": "C:\\Users\\Lenovo\\Desktop\\王国保卫战反编译文件\\王国保卫战4\\可读文本\\KR4_PC\\Localization\\Localized_zh-cn.txt",
+      "sourceSha256": "625b4fb3749592a9559fa9efd3172fcfc87fb063b3f1bbbd37ce3f0e17fc6953",
+      "keys": {
+        "ENEMY_MALIK_ENCYC_DESCRIPTION": "\"手持时代之锤，从奴隶变成国王的马利克，对那些对他在汉默霍尔德市民统治的竞争者毫无轻视，他发誓要保护他们的生命。\"",
+        "STAGE_17_DESCRIPTION": "\"我们近日以来的胜利，似乎让所有人都自以为有能力来分一杯羹。古时生长在这片大陆上的阿努瑞人曾溃逃而去，之后又卷土重来。他们所控制的强力水晶，对我未来的计划有着至高无上的重要意义。去夺下这片土地，让他们知道自己永远不配活在光天化日之下！\""
+      },
+      "method": "Original extracted localization readable text; English explicitly identifies Malik weapon as Hammer of Ages"
+    },
+    {
+      "game": 4,
+      "language": "en",
+      "source": "C:\\Users\\Lenovo\\Desktop\\王国保卫战反编译文件\\王国保卫战4\\可读文本\\KR4_PC\\Localization\\Localized_en.txt",
+      "sourceSha256": "2396b0c713674df097bbb2815eb42b770bd1fd2a31ebf1ffdcba6afd01f38b58",
+      "keys": {
+        "ENEMY_MALIK_ENCYC_DESCRIPTION": "\"Wielding the Hammer of Ages, the slave turned king, Malik, has no contempt for contenders to his rule upon Hammerhold’s citizens, whose lives he has vowed to protect.\""
+      },
+      "method": "Original extracted localization readable text; English explicitly identifies Malik weapon as Hammer of Ages"
+    }
+  ],
+  "items": [
+    {
+      "id": "tear",
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES",
+      "originalEvidence": "三代女神像上方蓝色菱晶；漫画4。",
+      "adaptation": "原作物品造型，库存图构图重绘。"
+    },
+    {
+      "id": "corrupted-tear",
+      "designId": "GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED",
+      "originalEvidence": "三代漫画6中的红色腐化泪晶；同件物品轮廓。",
+      "adaptation": "腐化完整中文名为用户指定；红色外观有原漫画依据。"
+    },
+    {
+      "id": "elynie-sword",
+      "designId": "GENERAL_RELIC_MJOLNIR",
+      "originalEvidence": "六代杰拉尔德实际单位与独立剑部件，背负宿命之人描述。",
+      "adaptation": "艾纳妮圣剑为用户指定Mod名；不把英文Time Relic说成同键Sword of Elynie。"
+    },
+    {
+      "id": "ancient-hammer",
+      "designId": "GENERAL_RELIC_TEAR_OF_ELYNIE",
+      "originalEvidence": "四代马利克百科明确Hammer of Ages；战斗单位金色方头/青绿菱形宝石。二代Stage1_Hammer作早期对照。",
+      "adaptation": "远古战锤沿用用户Mod名；本机四代译时代之锤，二代译远古之锤；不能由四代证据推断一/六代的所有马利克锤子同为此神器。"
+    },
+    {
+      "id": "anurian-crystal",
+      "designId": "GENERAL_RELIC_ANURIAN_CRYSTAL",
+      "originalEvidence": "四代STAGE_17_DESCRIPTION与comic7水下中央绿色晶簇。",
+      "adaptation": "原作晶簇题材；手持大小、少量石底和三向排列属于Mod库存图适配。"
+    },
+    {
+      "id": "sun-gem",
+      "designId": "GENERAL_RELIC_SUN_GEM",
+      "originalEvidence": "六代罗德实际单位及gem/chest_crystal部件，HERO_RHODES_DESC。",
+      "adaptation": "橙金色独立宝石；不捏造金属挂坠或宣称来自日光塔。"
+    },
+    {
+      "id": "magic-brew",
+      "designId": "GENERAL_POTION_ELIXIR_OF_MIGHT",
+      "originalEvidence": "五代酿酒战熊四级塔、勇猛者哈尔丹单位与神奇药酒原技能文本。",
+      "adaptation": "琥珀酒液与桶箍材质有参照；独立玻璃瓶型为Mod设计。"
+    },
+    {
+      "id": "frozotov",
+      "designId": "GENERAL_POTION_FROZOTOV",
+      "originalEvidence": "一代商店inaps_Icons_0004、同索引名称描述。",
+      "adaptation": "沿用长颈蓝瓶/尖塞/白霜轮廓，去掉原商店价格签。"
+    },
+    {
+      "id": "corrupted-potion",
+      "designId": "GENERAL_POTION_CORRUPTED_POTION",
+      "originalEvidence": "六代15关简介、腐化药剂对白、漫画10、女巫绿色药锅与布莱克本单位。",
+      "adaptation": "紫瓶配绿色药液为Mod设计；原文本未给独立库存瓶型。"
+    }
+  ],
+  "scope": "All six installed games used as a cross-game reference corpus; item-specific sources follow the original generation, not a requirement to mix all six into every item."
+}

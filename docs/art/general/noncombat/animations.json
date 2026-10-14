@@ -348,8 +348,8 @@
     },
     {
       "id": "campfire",
-      "fps": 6,
-      "durationSeconds": 2.0,
+      "fps": 2.4,
+      "durationSeconds": 5.0,
       "loop": true,
       "frameCount": 12,
       "uniqueFrames": 12,
@@ -690,7 +690,7 @@
       ]
     }
   ],
-  "status": "User-approved24frame sequences; v0.13.40 merchant and rest-site game feedback accepted; temporary package cleaned and baseline verified",
+  "status": "24frame original sequences approved; v0.13.40 scene repair game accepted and cleaned. v0.13.41 rest timing5sec locally verified, not game-tested/deployed; merchant remains2sec",
   "registration": "Connected opaque silhouettes preserve full geometry, existing contour antialias/matte cleanup; common boot-ground anchor; no deformation or per-frame rescale",
   "alpha": "Normalize generated alpha254 to255; clear RGB under alpha0; masters unchanged"
 }
