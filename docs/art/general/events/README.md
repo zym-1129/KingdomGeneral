@@ -13,4 +13,4 @@
 
 [runtime-evidence.json](runtime-evidence.json)记录23项实际模型/生命周期检查、144项既有事件回归、原生资源和场景核对；[Previews/native-layout.png](Previews/native-layout.png)为两纹理在独立现装引擎中的完整显示截图。独立渲染不是完整游戏事件房间测试。
 
-v0.13.43已临时部署指定mods/KingdomGeneral，仅DLL和清单；6本体/8其他Mod基线不变，待用户验证初始页、结局页及魔眼战斗返回页。测试退出后核对部署归属并删除临时包，再保存验收版本；当前未建立v0.13.43验收标签。
+v0.13.43已获用户“没有问题”包级反馈。确认游戏退出后after→Remove→cleanup完成，临时DLL/清单及空目录已删除；6本体/8其他Mod哈希及完整集合与原before一致。保留源码与定稿，本轮文档核验后保存验收提交和附注标签；包级反馈不扩大为每个事件选项/保存节点专项。

@@ -1,0 +1,164 @@
+{
+  "date": "2026-10-15 Asia/Shanghai",
+  "version": "0.13.43",
+  "implementationCommit": "09a67a9",
+  "task": "User accepted event illustrations; cleanup and comprehensive current-document refresh",
+  "cards": {
+    "models": 99,
+    "poolCounts": {
+      "Basic": 4,
+      "Solo": 88,
+      "MultiplayerOnly": 5,
+      "Ancient": 2
+    },
+    "rarityCounts": {
+      "Basic": 4,
+      "Common": 20,
+      "Uncommon": 43,
+      "Rare": 30,
+      "Ancient": 2
+    },
+    "typeCounts": {
+      "Attack": 33,
+      "Skill": 40,
+      "Power": 26
+    },
+    "solo": {
+      "rarity": {
+        "Common": 20,
+        "Uncommon": 40,
+        "Rare": 28
+      },
+      "type": {
+        "Attack": 32,
+        "Skill": 32,
+        "Power": 24
+      }
+    },
+    "gameplayFieldsUnchanged": true,
+    "changedStatusFields": {
+      "artwork_status": 49,
+      "status": 1,
+      "tower_build_audio_status": 12
+    }
+  },
+  "soldiers": {
+    "formalDesigns": 9,
+    "enabledSourceModels": 8,
+    "retiredCandidate": "GENERAL_SOLDIER_DARK_KNIGHT",
+    "gameplayFieldsUnchanged": true
+  },
+  "powerModels": 48,
+  "pngCountsByRuntimeFolder": {
+    "HeroPortraits": 17,
+    "TechnologyPortraits": 19,
+    "TowerSkillPortraits": 18,
+    "HeroSpellPortraits": 14,
+    "TowerPortraits": 12,
+    "BasicTowerPortraits": 12,
+    "SupplementalPortraits": 14,
+    "TowerPowerIcons": 16,
+    "CharacterAnimations": 7,
+    "NonCombatAnimations": 2,
+    "ItemArt": 27,
+    "EventArt": 2
+  },
+  "characterVisualInterfaces": {
+    "total": 17,
+    "implemented": 10,
+    "remaining": 7,
+    "remainingNames": [
+      "map marker",
+      "multiplayer pointing hand",
+      "rock hand",
+      "paper hand",
+      "scissors hand",
+      "card trail",
+      "selection transition"
+    ]
+  },
+  "nonHeroPowerIconUses": {
+    "total": 41,
+    "implemented": 37,
+    "remaining": 4,
+    "remainingNames": [
+      "bleed",
+      "burn",
+      "curse",
+      "joint front"
+    ]
+  },
+  "nonCombat": {
+    "merchantFrames": 12,
+    "merchantFps": 6,
+    "merchantLoopSeconds": 2,
+    "campfireFrames": 12,
+    "campfireFps": 2.4,
+    "campfireLoopSeconds": 5
+  },
+  "documents": {
+    "AGENTS.md": {
+      "actualDiff": true,
+      "lines": 179,
+      "localFileLinks": 10,
+      "missingLocalTargets": [],
+      "diskReadbackSha256": "cb91c02b7a394d3d3baec47f7ff6c72dddc430dc6196fb8e3228897cf6414ba0",
+      "currentContentScan": "pass; old in-progress claims removed, historical section excluded"
+    },
+    "docs/DEVELOPMENT.md": {
+      "actualDiff": true,
+      "lines": 1582,
+      "localFileLinks": 29,
+      "missingLocalTargets": [],
+      "diskReadbackSha256": "191fcbefa1d334170416e1d2f4b93e965a693da9e2d6155795d71e0316231180",
+      "currentContentScan": "pass; old in-progress claims removed, historical section excluded"
+    },
+    "docs/将军角色设计总览.md": {
+      "actualDiff": true,
+      "lines": 2772,
+      "localFileLinks": 108,
+      "missingLocalTargets": [],
+      "diskReadbackSha256": "d48b0dc6e6fc12f3523770777d8fd91c3c5b115770e5e16900abe67bd4ec9c38",
+      "currentContentScan": "pass; old in-progress claims removed, historical section excluded"
+    }
+  },
+  "previousDevelopmentHistoryPreserved": true,
+  "localFileLinkCheck": "File existence only; URL availability and rendered anchor navigation not retested",
+  "sourceRuntimeAssetsUnchanged": true,
+  "newBuildOrDeploymentOrGameTest": false,
+  "previousTestEvidence": "v0.13.43 implementation-stage 23 event art/144 event checks, 54 source checks, two isolated native textures; no rerun claimed",
+  "acceptance": {
+    "userFeedback": "没有问题，现在可以保存版本，对三个文档进行一次彻底的更新了",
+    "cleanupOrder": [
+      "after",
+      "Remove",
+      "cleanup"
+    ],
+    "receipt": "removed",
+    "temporaryDirectoryExists": false,
+    "coreFiles": 6,
+    "otherModFiles": 8,
+    "allOriginalBaselineSnapshotsMatch": true,
+    "artifactsMatchTestedPackage": true,
+    "protectedBaseline": {
+      "game": {
+        "SlayTheSpire2.exe": "8602c26bffd2937e3841835fd8360ef8e974624a543e05977229fd3d062be231",
+        "SlayTheSpire2.pck": "c60f672ee7804e6aefa1e19a582fa1c80b126a7b0eef4d084d3abf110df2eab7",
+        "release_info.json": "74f244b13e9c6849149bec3b37e1729777a7f21306c56383405c2949eea62e22",
+        "data_sts2_windows_x86_64/sts2.dll": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9",
+        "data_sts2_windows_x86_64/GodotSharp.dll": "0e4897ecdfb31456a97c7d8028dfb8d7dbdc632e2f73fc9b438d7b266a139289",
+        "data_sts2_windows_x86_64/0Harmony.dll": "ef1898322c9f5c86dc1b0758b272a9c440823b4a41ca9a0b82a3aa6b3d206387"
+      },
+      "existing_mods": {
+        "HomoAnthony\\HomoAnthony.dll": "67d864aa8b370858c98083039f5e1e7a1365589aa2fc1453f5955047ce0872c2",
+        "HomoAnthony\\HomoAnthony.json": "f444073ac09482b2cca148ea72767afff4ee8633d8085a0c001a23f74e6edff0",
+        "HomoMod\\HomoMod.dll": "c0abe2b87ee410f976e93e9bafd84fea302c4d66331d26dafcde242a0eaf4930",
+        "HomoMod\\HomoMod.json": "7a4d10d3522399da8be1fd724828a88ece8dd493d09e537865690c104bb8f598",
+        "HomoMod\\HomoMod.pck": "7a863e9e097ca0b94d71ac467a67681e16c5a9ee4d98c07cc96301307b4ccbac",
+        "StS2Hoshino\\StS2Hoshino.dll": "ccc4e6932145e9ccc00eab1b8c68431b1980a192a0c76707dd856d02ebd5feff",
+        "StS2Hoshino\\StS2Hoshino.json": "3389c1197b6d45aa174cce375ca94cda2ab6e73319a6875f581598155a66c9da",
+        "StS2Hoshino\\StS2Hoshino.pck": "684bc7113f6b88196789bd7dd95ef52c1f70b06b35255419ef44a4ecf80709e1"
+      }
+    }
+  }
+}

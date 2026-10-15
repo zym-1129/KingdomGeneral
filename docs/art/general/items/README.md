@@ -16,6 +16,6 @@
 
 [完整提示词与有序输入](generation-v01.json)和[生成原件/成品/Alpha记录](sources.json)保留九次内置image_gen实际输入输出。生成图是参考原作的新绘定稿，已获用户明确认可；不能声称逐像素等同原作或可由原图确定重建。
 
-`python scripts/verify_general_item_art.py`通过189项原作输入、可重建裁图、候选哈希、有序参考和Alpha检查。运行时六遗物小图/白轮廓85×85、三药水80×80，大图均256×256，共27PNG，已内嵌DLL并沿用原生模型路径。GeneralItemArt提前注册，沿用唯一AssetCache归属入口，避免直接资源读取失败或跨菜单释放。140项模型/资源专项、189项来源核验、27纹理独立原生加载/渲染通过；[查看原生尺寸预览](Previews/native-layout.png)，[技术证据](runtime-evidence.json)。两事件主图另外待补。效果、品质、计数、掉落池均不变。
+`python scripts/verify_general_item_art.py`通过189项原作输入、可重建裁图、候选哈希、有序参考和Alpha检查。运行时六遗物小图/白轮廓85×85、三药水80×80，大图均256×256，共27PNG，已内嵌DLL并沿用原生模型路径。GeneralItemArt提前注册，沿用唯一AssetCache归属入口，避免直接资源读取失败或跨菜单释放。140项模型/资源专项、189项来源核验、27纹理独立原生加载/渲染通过；[查看原生尺寸预览](Previews/native-layout.png)，[技术证据](runtime-evidence.json)。两事件主图已于v0.13.43另外接入并获用户包级反馈，来源见相邻events目录。效果、品质、计数、掉落池均不变。
 
 用户确认后已按item-art基线after→Remove→cleanup清理临时包，6本体/8其他Mod及完整集合一致；保留源码与素材，不扩大为全部界面/联机/读档专项验收。

@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-15（Asia/Shanghai）。v0.13.43已接入用户确认的两张专属事件插画：安布拉的封印、决战全视之魔眼；1774×887不透明母版原样内嵌DLL，使用原生事件图片入口与等比居中布局，全部六结局及战斗返回沿用对应主图。23项美术专项、54项来源检查、2纹理原生Exists/Load及独立渲染、144项事件及既有回归通过，Release零警告零错误。已临时部署指定mods/KingdomGeneral，仅DLL＋清单；event-art独立before/after核验6本体/8其他Mod哈希及完整集合一致，游戏显示待用户复测退出后清理，不预建v0.13.43验收标签。最近游戏验收e0d2418/v0.13.42已清理；静态遗物/药水/事件11主题已补齐，角色余7接口、非英雄Power余4，火堆5秒/商店2秒保持。
+更新日期：2026-10-15（Asia/Shanghai）。v0.13.43已获用户“没有问题”游戏反馈；两张专属事件插画已接入并通过本轮包级验收。确认游戏退出后，event-art基线after→Remove→cleanup完成，临时DLL/清单及空目录已删除，6本体/8其他Mod SHA256和完整集合与原before一致。源码实现提交09a67a9；本轮同步验收记录与三份正式文档后保存v0.13.43，不提高游戏版本、不移动旧标签。现有99牌效/99卡图、8士兵与3事件敌人原作动画、7套84帧角色战斗动画、商店2秒/火堆5秒、头像/能量UI、六遗物/三药水及两事件插画均已接入。剩余美术为7个角色视觉接口、4种非英雄Power图标；完整读档、联机组合、逐项音画与长期平衡仍需专项验证。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -9,13 +9,13 @@
 以下为全项目强制规则。在遵守上级指令和用户最新要求的前提下，优先于可选优化、额外功能及进入下一项任务；不得以“之后补文档”跳过。
 
 1. 每次设计、代码、素材、修复或游戏验收变更，都必须在同一任务内同步三份文档的对应正文：本文维护当前工作守则和接手状态；开发文档维护实现方法、验证证据和待办；设计总览维护用户查看的当前设计及素材清单。用户明确要求更新三份时，必须实际编辑三份文件。
-2. 直接修改原章节、原条目；核对已实现内容、剩余数量、版本、部署状态和下一步。只改日期、页首版本号或追加一句“已更新”，不算完成同步。设计总览不得追加修订章节替代正式条目，历史执行证据只留开发文档和Git。
+2. 直接修改原章节、原条目；核对已实现内容、剩余数量、版本、部署状态和下一步。全面更新时须扫描三文档所有当前章节，逐项核对源码、正式数据、素材清单和验收证据，修正旧数量、旧占位和旧待办；只改日期、页首版本号或追加一句“已更新”，不算完成同步。设计总览不得追加修订章节替代正式条目，历史执行证据只留开发文档和Git。
 3. 牌效变更同步正式JSON并导出CSV和总览标记段，回复复述修改牌的基础与升级效果供用户核对；角色、机制、遗物、药水、事件、对白及美术也同步各自原条目。先合并用户手改，不为制造修改记录改动无关数据。
 4. 必须先保存文件，再从磁盘回读三份文档的修改段，查看`git diff`并执行适用的一致性检查。计划、口头承诺、工具调用失败或仅打开文件，都不能作为更新成功的证据。没有实际差异的文件只能报告“已核对，无需改动”，不能声称“已更新”。
 5. 文档同步及上述核验完成后，才可报告任务完成、提交本轮变更或创建游戏验收标签。最终回复提供三份文件的可点击绝对路径及修改位置，说明实际改动；只有Git命令成功后才能报告提交或标签。未完成时明确说明缺项。
 6. 文档维护本身只做相关检查和本地文档提交，不重复构建、部署或游戏测试，不新增游戏验收版本、不移动既有标签。游戏复测通过后的清理顺序仍按下文执行。
 7. 原作动画移植必须先追踪技能/科技/等级→实体模板→释放控制器→子弹/命中/残留控制器→动画表/图集，核实回调、图层、锚点、运动和升级是替换还是追加；Lua可读副本对照原始字节码，四代原生C++用RTTI/.pdata/RIP引用定位并锁定RVA及代码SHA256。先建立能识别缺层/错时序的失败回归，再移植控制逻辑；只接表现、不引入原作伤害或消耗玩法随机流。保留用户确认的落点和明确例外（皇家无纸花、火雨0.3秒），持续场只展示一个完整循环。先检查完整时间线/清理及截图，再构建/牌效回归/临时部署/用户反馈/退出清理/原基线核验，最后保存Git。不能用单个clip、30FPS、局部探针或语法通过替代控制器还原证据；原速优先于统一2秒，未核实部分必须标注。
-8. 将军人物美术先依据关卡介绍与漫画讨论性格，再按用户指定的4/5/6代画风生成。严格区分原作明示、性格推测和Mod跨代整合；不将国王/英雄的对白、杰拉尔德穿越与王室信物移作将军本人的经历，不据作品发行顺序推算将军年龄。保留用户确认的身份介绍；露面资深统帅方向已获认可，具体面貌和装备仍随初稿讨论，候选稿不能标成定稿或已接入素材。关卡内单位必须直接参考原作英雄单位的画法；将军自身造型与原作画风分开，不准通过杰拉尔德换脸或换道具代替原创统帅。用户要求从头生成时排除失败稿；风格获认可后只按反馈局部编辑，保留认可稿与完整输入记录。关卡内单位面部按用户要求采用疏略笔画，整体轮廓、发色和装备承担辨识度，用户允许双眼不画；眼睛省略，眉线按用户最新要求参考六代杰拉尔德画两条短细棕线，避免粗黑弧线，不再把双眼可见作为验收要求，不为面部增加肖像细节。人物模型只需透明人物，不添加背景、柔光或地面影子；须检查实际Alpha，工具透明开关不等于透明验收。用户已否决v15/v16抠图并重新附图；当前人物基准固定为docs/art/general/animations/Reference/general-unit-approved.png，原样保存，不再次抠裁或用旧稿覆盖。逐帧动画按此图制作真实动作序列，不能用静图整体摇晃、缩放或变形代替。近战动作须先查看原作连续帧，明确剑手、上举和下劈路径，再逐阶段生成；动画草稿、用户验收和游戏接入分别记状态。角色动画接入必须研究现装NCreature/CreateVisuals/TriggerAnim/AttackCommand与BaseLib真实死亡、复活适配，不能只改贴图路径；检查低血量阈值、完整帧序、命中延迟、快速模式、死亡末帧、复活回待机及退出订阅清理，独立探针不能冒称游戏验收。
+8. 将军人物美术先依据关卡介绍与漫画讨论性格，再按用户指定的4/5/6代画风生成。严格区分原作明示、性格推测和Mod跨代整合；不将国王/英雄的对白、杰拉尔德穿越与王室信物移作将军本人的经历，不据作品发行顺序推算将军年龄。保留用户确认的身份介绍；露面资深统帅与现行人物、海报、头像已获认可，定稿与当前动画基准分别锁定；新候选稿不能标成定稿或已接入素材。关卡内单位必须直接参考原作英雄单位的画法；将军自身造型与原作画风分开，不准通过杰拉尔德换脸或换道具代替原创统帅。用户要求从头生成时排除失败稿；风格获认可后只按反馈局部编辑，保留认可稿与完整输入记录。关卡内单位面部按用户要求采用疏略笔画，整体轮廓、发色和装备承担辨识度，用户允许双眼不画；眼睛省略，眉线按用户最新要求参考六代杰拉尔德画两条短细棕线，避免粗黑弧线，不再把双眼可见作为验收要求，不为面部增加肖像细节。人物模型只需透明人物，不添加背景、柔光或地面影子；须检查实际Alpha，工具透明开关不等于透明验收。用户已否决v15/v16抠图并重新附图；当前人物基准固定为docs/art/general/animations/Reference/general-unit-approved.png，原样保存，不再次抠裁或用旧稿覆盖。逐帧动画按此图制作真实动作序列，不能用静图整体摇晃、缩放或变形代替。近战动作须先查看原作连续帧，明确剑手、上举和下劈路径，再逐阶段生成；动画草稿、用户验收和游戏接入分别记状态。角色动画接入必须研究现装NCreature/CreateVisuals/TriggerAnim/AttackCommand与BaseLib真实死亡、复活适配，不能只改贴图路径；检查低血量阈值、完整帧序、命中延迟、快速模式、死亡末帧、复活回待机及退出订阅清理，独立探针不能冒称游戏验收。
 
 9. 遗物/药水美术先核对逐件原作文本、漫画及相关人物的游戏内单位/部件；记录精确来源、完整提示词、输入顺序和SHA256，实际检查Alpha及小图辨识度。原作实物造型与Mod瓶型/摆放改编分开，候选、用户认可、运行时接入分别计数。四代马利克百科ENEMY_MALIK_ENCYC_DESCRIPTION已明确Hammer of Ages，远古战锤以四代实际持械图为主；不能再以缺少证据否定此关系，也不据此断定一/六代所有马利克锤子是同一神器。未获确认不覆盖既有占位，不把生成图片写成原作直接提取物。
 
@@ -36,7 +36,7 @@
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
 - 优先原版生命周期、命令、选择、随机流与存档机制；补丁只填实际缺口。战斗状态按玩家和战斗隔离，不用静态可变字段保存塔、士兵或冷却。
 - 当前包仅DLL＋清单，has_pck=false；英雄/科技/技能法术/基础及四级塔百科PNG、8士兵/三事件敌人及99组战斗特效PNG动画图集和帧配置、塔Buff建造图标与英雄/基础及四级塔建造/法术/塔技能升级/英雄技能释放Ogg及闪电WAV、将军选角海报PNG及7套84帧角色动画图集/帧配置及8张GeneralUI原生PNG、2张机制Power图标及2套24帧非战斗图集/配置、27张遗物/药水原生尺寸PNG及配置、2张事件插画PNG及来源配置内嵌DLL。不得重打包或修改游戏PCK、本体程序集、其他Mod、玩家存档。
-- 六代原作参考档案固定在`C:/Users/Lenovo/Desktop/王国保卫战反编译文件/王国保卫战1`至`王国保卫战6`。主要交付图片、动画配置和原始音频：2948 PNG、1476 DDS、5621 Ogg/57 MP3，EXO3明文表934份及XML plist2256份；DDS另转PNG，动画保留图集与配置，尚未逐帧裁切或转GIF。先查根README及各代素材导航/媒体索引，再查提取清单与处理报告。Lua可读副本仅辅助查资源绑定，严格/不完整/失败分开，语法通过不等于语义完全还原；4代原生C++程序未恢复完整源码。批量脚本为scripts/export_kingdom_rush_reference.py，归档和外部工具放桌面/.work，不纳入Mod包或Git，不执行导出Lua、不反向覆盖安装文件；本轮已核对六代整个安装目录SHA256与文件集合一致，18773份原件及衍生文件哈希通过；浏览导航已生成；当前基础塔百科卡图另按原安装包精确提取并独立核验。
+- 六代原作参考档案固定在`C:/Users/Lenovo/Desktop/王国保卫战反编译文件/王国保卫战1`至`王国保卫战6`。主要交付图片、动画配置和原始音频：2948 PNG、1476 DDS、5621 Ogg/57 MP3，EXO3明文表934份及XML plist2256份；DDS另转PNG，动画保留图集与配置，尚未逐帧裁切或转GIF。先查根README及各代素材导航/媒体索引，再查提取清单与处理报告。Lua可读副本仅辅助查资源绑定，严格/不完整/失败分开，语法通过不等于语义完全还原；4代原生C++程序未恢复完整源码。批量脚本为scripts/export_kingdom_rush_reference.py，归档和外部工具放桌面/.work，不纳入Mod包或Git，不执行导出Lua、不反向覆盖安装文件；原档案建立时已核对六代整个安装目录SHA256与文件集合一致，18773份原件及衍生文件哈希通过；浏览导航已生成；当前基础塔百科卡图另按原安装包精确提取并独立核验。
 
 ## 必须保持的机制规则
 
@@ -59,13 +59,13 @@
 
 - 打击/防御新增2张imagegen原创卡图：人物以四代圣骑士及六代enemy_dark_slayer（本机译名黑暗屠夫）为参考，不用一代造型，也不将六代蓝金守卫骑士当圣骑士。风格直接参考现装尖塔二打击、防御、重锤的卡图，采用简洁色块、硬边明暗和动作轮廓；打击表现左侧黑暗屠杀者单手劈中右侧圣骑士盾牌，两人大小相近，防御表现银白圣骑士举盾接刀。用户已认可防御并附图确认打击定稿，逐像素核对打击与用户附图一致，保留两张定稿；基础/升级共用，不改变牌效。SupplementalPortraits现为14张（此前12张＋本轮2张原创图）；99张目录牌均有指定插画，Beta和打击/防御借图均为0。GeneralStrike/GeneralDefend移除铁甲战士CustomPortraitPath覆盖，复用GeneralCard→GeneralSupplementalPortraits及唯一FitPortrait/不透明底层。extract_basic_card_references.py --check只读核对四/六代人物图集和三张尖塔二PCK卡图；参考输入、完整提示词、成品尺寸/SHA256记入来源清单。SourceImages仅开发归档，不内嵌DLL；原创图只验证保留成品，不冒称原作提取图或可确定性重建。
 
-- 本轮补齐8张Beta卡图：再来一波！、双英雄模式、为了王国！、联合阵线分别原样复制下载目录再来一波.png、双英雄模式.png、为了王国.png、联合阵线.png；6元3士兵将同名1/2截图左右拼接，别再点羊了将同名1/2截图上下拼接；建设阵地使用一代弓兵/兵营/法师/炮塔四张I级完整百科演示图组成四宫格；启动资金使用二代《前线》商店金币袋彩色图标。金币袋严格按iap_data.shop_data.coins.item_idx=6→ShopItemView的inaps_Icons_%04i和本地INAPP_NAME_0006核对，裁切完整inaps_Icons_0006，不用空白boardDrawings或顶部金币计数图。三组成品由imagegen组合，归档原件与成品哈希，不冒称逐字节重建；4张下载直用PNG保持字节不变。本轮扩展既有SupplementalPortraits/sources.json至12牌，GeneralSupplementalPortraits按稳定DesignId自动路由，基础/升级共用，继续唯一FitPortrait/防透蓝底层；无新增布局补丁，不改牌效、Power图标或声音。建设阵地复用BasicTowerPortraits已核对的4张I级来源，import_supplemental_portraits.py --check复查下载原件/原作商店绑定与裁图、成品尺寸/哈希；SourceImages仅作开发归档，不内嵌DLL。259项补充图、423项布局及既有回归通过，新图显示待反馈。已导入用户图片若原目录文件被移走，只可退回已入清单且SHA256一致的归档原件。
+- 本轮补齐8张Beta卡图：再来一波！、双英雄模式、为了王国！、联合阵线分别原样复制下载目录再来一波.png、双英雄模式.png、为了王国.png、联合阵线.png；6元3士兵将同名1/2截图左右拼接，别再点羊了将同名1/2截图上下拼接；建设阵地使用一代弓兵/兵营/法师/炮塔四张I级完整百科演示图组成四宫格；启动资金使用二代《前线》商店金币袋彩色图标。金币袋严格按iap_data.shop_data.coins.item_idx=6→ShopItemView的inaps_Icons_%04i和本地INAPP_NAME_0006核对，裁切完整inaps_Icons_0006，不用空白boardDrawings或顶部金币计数图。三组成品由imagegen组合，归档原件与成品哈希，不冒称逐字节重建；4张下载直用PNG保持字节不变。本轮扩展既有SupplementalPortraits/sources.json至12牌，GeneralSupplementalPortraits按稳定DesignId自动路由，基础/升级共用，继续唯一FitPortrait/防透蓝底层；无新增布局补丁，不改牌效、Power图标或声音。建设阵地复用BasicTowerPortraits已核对的4张I级来源，import_supplemental_portraits.py --check复查下载原件/原作商店绑定与裁图、成品尺寸/哈希；SourceImages仅作开发归档，不内嵌DLL。259项补充图、423项布局及既有回归通过；后续v0.13.22卡图包已获用户反馈，保留逐图/遮罩专项边界。已导入用户图片若原目录文件被移走，只可退回已入清单且SHA256一致的归档原件。
 
-- 四张补充卡图：王国防空战使用腐化云鹰（五代enemy_small_stalker）、火箭骑兵（一代enemy_rocketeer）、粉尘飞蛾（五代enemy_dust_cryptid）的完整百科演示图横向拼接，重复写出的火箭骑兵按一种处理。五代严格沿EncyclopediaRoomView.show_detail→GD.notifications[template_name].image定位0024/0042，不用列表位置15/42或info.enc_icon38/47猜大图；一代按敌人列表21及原格式定位0021。三张原始裁图与名称/UI/绑定/图集哈希保存在SupplementalPortraits/SourceImages及sources.json；拼图由imagegen组合，保留三幅场景，属于加工成品，不冒称与原图逐字节一致。天意宝石使用桌面天意宝石.jpg，解码为PNG且RGB像素一致；你能走到这里很了不起、我的！分别原样复制桌面同名PNG，保留画面和文字。桌面原件与原作安装文件不修改。GeneralSupplementalPortraits按4个DesignId路由内嵌PNG并缓存不可变纹理，基础/升级共用；接入GeneralCard.CustomPortrait和既有GeneralTechnologyPortraits唯一FitPortrait/GeneralPortraitBackdrop，等比居中、防透蓝、复用节点恢复，不加新布局钩子、不改Power图标/声音或牌效。import_supplemental_portraits.py --check核对三张原作裁图、桌面原件/PNG像素和成品SHA256；拼图只验证保留成品哈希，不声称可确定性重建。SourceImages仅作开发来源归档，不内嵌进DLL。219项新卡图/423项布局及既有回归通过；原生显示待v0.13.20反馈。
+- 四张补充卡图：王国防空战使用腐化云鹰（五代enemy_small_stalker）、火箭骑兵（一代enemy_rocketeer）、粉尘飞蛾（五代enemy_dust_cryptid）的完整百科演示图横向拼接，重复写出的火箭骑兵按一种处理。五代严格沿EncyclopediaRoomView.show_detail→GD.notifications[template_name].image定位0024/0042，不用列表位置15/42或info.enc_icon38/47猜大图；一代按敌人列表21及原格式定位0021。三张原始裁图与名称/UI/绑定/图集哈希保存在SupplementalPortraits/SourceImages及sources.json；拼图由imagegen组合，保留三幅场景，属于加工成品，不冒称与原图逐字节一致。天意宝石使用桌面天意宝石.jpg，解码为PNG且RGB像素一致；你能走到这里很了不起、我的！分别原样复制桌面同名PNG，保留画面和文字。桌面原件与原作安装文件不修改。GeneralSupplementalPortraits按4个DesignId路由内嵌PNG并缓存不可变纹理，基础/升级共用；接入GeneralCard.CustomPortrait和既有GeneralTechnologyPortraits唯一FitPortrait/GeneralPortraitBackdrop，等比居中、防透蓝、复用节点恢复，不加新布局钩子、不改Power图标/声音或牌效。import_supplemental_portraits.py --check核对三张原作裁图、桌面原件/PNG像素和成品SHA256；拼图只验证保留成品哈希，不声称可确定性重建。SourceImages仅作开发来源归档，不内嵌进DLL。219项新卡图/423项布局及既有回归通过；四图随后保留于已验收卡图包，v0.13.20没有单独验收标签，不把整包反馈当作每图专项。
 
 - 6张英雄技能来源牌均找到原作释放音效：冰刺取四代艾斯酷特eiskalt_ice_peaks.sound_start；鼓舞取六代杰拉尔德inspire_courage的sound；勇气旗帜取四代banner_courage的旗帜命中与恢复启动两层声音；黑曜庇护取五代HeroSpaceElfBlackAegis施法声；誓言守护者取三代hero_elves_denas_ultimate的两句召集语音，按原sequence轮换；背负宿命之人取六代HeroGeraldFatedSurvivorCast。共8个原始Ogg、304635字节，无转码。19张科技来源牌不增加音效；后续技能若无可核实的释放声音，保持静默，不借用升级语音或其他技能音。GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立GeneralGeneralEpic.OnPlay调用，仅IsFirstInSeries播放；多人指定队友牌须先通过目标校验，播放归施法者一次，不按受益玩家人数重复。基础/升级、手动/自动共用；重复结算、多段、Buff自然触发和描述预览不重播。独立AssetFile定位DLL原件，BaseLib SFX、原音量、非循环，声音异常不阻断牌效。展示进度弱附着PlayerCombatState、按玩家/DesignId隔离，本场保留、新战斗重置，不消耗玩法随机流。勇气旗帜两层同时播放，誓言守护者两句循环；出牌即播放，不复制背负宿命之人原动画1.2秒延时。extract_hero_skill_audio.py --check静态核对原实体/技能槽位animation/sound寄存器关系及plist路径、音频字节和哈希，不执行Lua、不改原作文件。251项音效专项通过，游戏听感已获v0.13.19用户反馈通过。
 
-- 14种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power余4种用途缺图（本轮另补冷却/双英雄）。原13种已获v0.13.19反馈；本轮14种路由共163项专项通过，新增皇家图标随v0.13.32待游戏反馈。
+- 14种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技11种为军团士兵、战地后勤、精良护甲、强化魔力、震骇效应、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power余4种用途缺图（本轮另补冷却/双英雄）。原13种已获v0.13.19反馈；本轮14种路由共163项专项通过，皇家图标随已验收后续包保留，不单列未经实测的逐图验收。
 
 - 英雄牌先结算即时效果，再切换具名Power；新英雄不响应创建它的那次出牌。默认一名，双英雄模式允许两名不同英雄，满额替换最早获得者；同名重打不叠加、不刷新驻场顺序。双英雄模式1→0费、不可叠加，已实现。
 - 每回合首次/第二张等计数按本人、战斗与英雄身份隔离；切走切回不刷新本回合记录。电云每回合首次将军直接攻击实际扣敌人生命获得7金币；波恩哈特仅将军直接攻击逐段加毒。塔、士兵、英雄附伤、持续伤害、自身灼伤/腐朽与生命支付均不触发这两项。
@@ -96,7 +96,7 @@
 
 - 基础塔音效为四组13个原作Ogg（222584字节），来源Assets/BasicTowerAudio/sources.json及extract_basic_tower_audio.py --check。原kr1/game_templates.lua的tower_archer_1/barrack_1/mage_1/engineer_1分别绑定ArcherTaunt/BarrackTaunt/MageTaunt/EngineerTaunt；II/III直接继承I，无insert覆盖，按原sounds.lua完整sequence顺序循环（箭3/兵4/法3/炮3）、gain=0.6、非循环、无转码。GeneralBasicTowerAudio复用已验证的BaseLib ModSound/SFX模式，以独立AssetFile读取DLL；进度弱附着PlayerCombatState、按玩家/塔系隔离，普通牌和确认选择共用，本场跨回合保留、新战斗重置，不占玩法随机流或存档。GeneralTowerCmd.BuildWithAudio先await原Build，再核实等级实际增加才播放；普通四牌仅IsFirstInSeries走此包装，重复结算继续原Build。建设阵地、两种初始遗物及建筑大师的真实选择确认共用包装，不在选择卡OnPlay或预览时播放；不改原Build签名或牌效。普通牌升已解锁IV仍播放本牌基础塔组；IV能力牌继续既有GeneralTowerAudio，不重复基础音效。腐化药剂等直接Build及塔行动保持静默。 本地240项专项及全部回归通过，v0.13.15基础塔音效已获用户反馈通过并清理。
 
-- 四级塔建造音效覆盖12张牌、28个Ogg/27个轮换位置，原作事件与文件见TowerBuildAudio/sources.json。GeneralTowerCard仅在CardPlay.IsFirstInSeries调用GeneralTowerAudio.PlayBuild；基础/升级、手动/自动打出共用，未到IV也随打牌播放，重复结算不重播。建造牌、初始遗物、药水及直接Build/SelectBranch不额外播放该语音；塔行动也不播放。原建造事件为sequence的按原组顺序循环，按玩家/塔分支弱附着PlayerCombatState，本场保留、新战斗重置；不消费玩法随机流。T200保留Ready＋Spawn两层同时播放，四代炙热宝石/死灵墓取level4的build_taunt_4。保留原gain、BaseLib SFX与非循环；独立AssetFile定位内嵌Ogg，不使用ModSound.File作资源名。提取--check逐字节复核原作绑定/音频，747项本地检查覆盖真实构造/解码入口与OnPlay；实际听感待v0.13.12用户复测。
+- 四级塔建造音效覆盖12张牌、28个Ogg/27个轮换位置，原作事件与文件见TowerBuildAudio/sources.json。GeneralTowerCard仅在CardPlay.IsFirstInSeries调用GeneralTowerAudio.PlayBuild；基础/升级、手动/自动打出共用，未到IV也随打牌播放，重复结算不重播。建造牌、初始遗物、药水及直接Build/SelectBranch不额外播放该语音；塔行动也不播放。原建造事件为sequence的按原组顺序循环，按玩家/塔分支弱附着PlayerCombatState，本场保留、新战斗重置；不消费玩法随机流。T200保留Ready＋Spawn两层同时播放，四代炙热宝石/死灵墓取level4的build_taunt_4。保留原gain、BaseLib SFX与非循环；独立AssetFile定位内嵌Ogg，不使用ModSound.File作资源名。提取--check逐字节复核原作绑定/音频，747项本地检查覆盖真实构造/解码入口与OnPlay；内容保留于后续已验收包，v0.13.12未单独建立验收标签；逐塔逐句仍按专项验证。
 
 - 四固定塔位，I—IV等级；默认上限III。IV能力牌先保存/替换分支并以不可叠加Power解锁本塔系IV，再升1级；真正达IV才启用分支。同系互换、不同系共存，不能建出无分支IV。
 - 非炮IV牌1→0费，炮系IV牌2→1费，升级仅降费。III基础与分支重合行动合并一次：游侠总共4伤害＋1中毒，魔法师8穿透/-1敏捷/1回合诅咒；炮塔穿透/+9仅一份。
@@ -153,8 +153,8 @@
 - 初始艾纳妮之泪开战选1塔系建I，腐化版由欧洛巴斯之触替换后选2不同塔系各建I；不进入普通遗物袋。其余4件普通/罕见/稀有/商店各一。仅远古战锤显示计数，每累计3张攻击牌全体6＋1虚弱，跨回合累计、每战清零。烈阳宝石每本人回合首次实际建造/升级获1能量，开战预建奖励等能量重置后发放。
 - GeneralRelicPool.GetUnlockedRelics保留全部6件供解锁/图鉴，普通袋Starter过滤另走原版。圣剑WasUsed整局持久保存；背负宿命之人本战仅一次、不可叠加，圣剑/宿命同击只触发一项。
 - 药水普通神奇药酒召集1步兵，罕见冰冻药水全体2虚弱＋8格挡，稀有腐化药剂建造/升级四塔各1级后本人失去2生命；不授予IV分支、不额外行动，自损不经士兵、不保底1生命。均CombatOnly。
-- 六遗物/三药水9张v01母版均已获用户确认并授权接入，docs/art/general/items原样锁定1254×1254 RGBA及输入哈希。import_general_item_art.py导出27PNG：遗物小图/白轮廓85×85，药水80×80，大图256×256；整画布等比缩放，仅导出副本清除Alpha<32及透明RGB、白轮廓膨胀1px，不重画/抠裁母版。GeneralItemArt以DesignId路由27个精确白名单路径，Initialize提前TakeOverPath发布；直接ResourceLoader的Exists/Load及大图回退检查可识别，沿用GeneralUIAssets唯一AssetCache归属/线程预载绕开，避免跨菜单Dispose释放，无新增NRelic/NPotion补丁。140专项/189来源/27纹理原生加载与独立截图通过，实际游戏显示已获v0.13.42包级反馈通过。原生计数/状态灰置/小大图和其他角色逻辑保持；物品缺图9→0；两事件主图已在v0.13.43接入，游戏显示待测。独立瓶型改编与四代马利克战锤来源边界继续保留，不把母版认可当作全部游戏界面验收。
-- 事件插画：用户已确认docs/art/general/events/Candidates的两张v01并授权接入。原样保留1774×887 RGB及SHA256；安布拉参考二代终战关卡/漫画04与finalBoss实体（青色双眼），魔眼参考五代关卡/漫画04—05、实际魔眼/教徒和现代漫画画风。Mod封印遗迹与再次集结不冒称原作现成画面。GeneralEventArt按两个稳定DesignId路由，BaseLib CustomInitialPortraitPath→EventModel.CreateInitialPortrait→NEventLayout；Entry提前TakeOverPath，扩展现有唯一AssetCache归属/预载补丁，严格只处理两路径，不新增布局补丁、存档或玩法随机。原生2560×1200框stretch5完整等比居中；结局刷新不换图，战斗返回新布局重读同路径。23模型/六结局专项、54来源与2纹理原生独立显示通过；v0.13.43临时包待用户测试，测试后按event-art基线after→Remove→cleanup，不提前建立验收标签。
+- 六遗物/三药水9张v01母版均已获用户确认并授权接入，docs/art/general/items原样锁定1254×1254 RGBA及输入哈希。import_general_item_art.py导出27PNG：遗物小图/白轮廓85×85，药水80×80，大图256×256；整画布等比缩放，仅导出副本清除Alpha<32及透明RGB、白轮廓膨胀1px，不重画/抠裁母版。GeneralItemArt以DesignId路由27个精确白名单路径，Initialize提前TakeOverPath发布；直接ResourceLoader的Exists/Load及大图回退检查可识别，沿用GeneralUIAssets唯一AssetCache归属/线程预载绕开，避免跨菜单Dispose释放，无新增NRelic/NPotion补丁。140专项/189来源/27纹理原生加载与独立截图通过，实际游戏显示已获v0.13.42包级反馈通过。原生计数/状态灰置/小大图和其他角色逻辑保持；物品缺图9→0；两事件主图已在v0.13.43接入并获本轮包级反馈通过。独立瓶型改编与四代马利克战锤来源边界继续保留，不把母版认可当作全部游戏界面验收。
+- 事件插画：用户已确认docs/art/general/events/Candidates的两张v01并授权接入。原样保留1774×887 RGB及SHA256；安布拉参考二代终战关卡/漫画04与finalBoss实体（青色双眼），魔眼参考五代关卡/漫画04—05、实际魔眼/教徒和现代漫画画风。Mod封印遗迹与再次集结不冒称原作现成画面。GeneralEventArt按两个稳定DesignId路由，BaseLib CustomInitialPortraitPath→EventModel.CreateInitialPortrait→NEventLayout；Entry提前TakeOverPath，扩展现有唯一AssetCache归属/预载补丁，严格只处理两路径，不新增布局补丁、存档或玩法随机。原生2560×1200框stretch5完整等比居中；结局刷新不换图，战斗返回新布局重读同路径。23模型/六结局专项、54来源与2纹理原生独立显示通过；v0.13.43本轮获用户反馈通过；游戏退出后event-art基线after→Remove→cleanup已完成，原基线一致；保留整包反馈与逐页面/读档专项的范围区分。
 - 两事件已实现：安布拉封印仅单人将军第二幕以后，魔眼决战仅第一幕未知房间，每局各至多一次。魔眼胜利100金币＋2正常袋遗物＋原版Boss稀有牌三选一；不另发普通战斗奖励或地图Boss结算。显式控制台可绕过自然候选限制。
 - 魔眼基础意图16、8×2，召唤施加2虚弱，仆从6/触手9；原生意图会受力量/虚弱等修正。排查旧数值须核对实际加载DLL与原生意图，测试要设置LocalContext.NetId才能覆盖本地玩家预览修正；无虚弱显示旧数值尚未复现，不只凭源码或虚弱推断关闭问题。旧包Entry启动日志硬编码0.13.13；v0.13.16改为读取内嵌同源清单version，避免再误报旧版本。
 - 两张先古牌稳定ID保留，杰拉尔德经古老牙齿转化；背负宿命之人经达弗尘封魔典指定获得升级牌。不得让其自然混入常规奖励。
@@ -168,30 +168,12 @@
 - `generate_card_catalog.py`同步99张本地化并只创建缺失模型，不覆盖既有逻辑；Build-General.ps1先--check。对白改总览原段后运行`sync_dialogue_catalog.py`。
 - 三文档维护必须执行本文开头的优先工作守则，以及[开发文档第7.1节](docs/DEVELOPMENT.md#71-三份文档同步与完成核验)；保存、磁盘回读、差异核对和适用检查均为完成条件，不能只更新页首状态。
 - Git跟踪源码/脚本/测试/正式数据/文档，忽略.work、artifacts、bin/obj、依赖程序集、反编译材料及个人缓存。仅管理本地仓库；远程创建/推送需另有用户指示。
-- 游戏复测通过后：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，最近v0.13.36；仅文档维护另作提交、不升游戏版本。
+- 游戏复测通过后：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，当前验收版本v0.13.43；纯文档整理不升游戏版本，验收标签在本轮实际提交成功后创建，不在文档预填未知提交号。
 
 ## 部署与下一步
 
-- v0.13.36用户游戏反馈通过，确认无游戏进程后，general-character-animation-baseline.py after核验两部署文件归属/哈希，Deploy-General.ps1 -Mode Remove仅删除本轮DLL/清单及空目录，再以cleanup核对game-general-character-animation-before.json。receipt=removed、mods/KingdomGeneral不存在，6本体/8其他Mod SHA256及完整集合一致；源码与artifacts保留。保存本地v0.13.36验收，不补造v0.13.35标签，不修改既有标签。
-
-- 用户确认v0.13.34测试无问题；确认无游戏进程后controller-baseline.py after核验两部署文件归属/哈希，Deploy-General.ps1 -Mode Remove删除，再以cleanup复核game-controller-before.json的6本体/8其他Mod SHA256及完整集合一致，receipt=removed、mods/KingdomGeneral不存在。源码与artifacts保留，验收提交be8fe43及附注标签v0.13.34已保存；不改已有标签，不扩大为完整原生引擎、联机或读档等价。
-
-- v0.13.25魔眼居中放大及五代末关BGM已获用户“没有问题”反馈（实现9009e16），游戏已退出。overseer-presentation-baseline.py after核验两文件归属/哈希后执行Remove与cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录；保存v0.13.25验收，不补造v0.13.24标签，不扩大为全部读档/联机验证。
-
-- v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈通过（实现86fc505）。确认游戏退出后，soldier-animation-baseline.py after核验本轮两文件归属/哈希，再执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录，源码/artifacts保留；保存本地验收，不扩大为全部联机/读档专项。
-
-- v0.13.22打击/防御卡图已获用户“没有问题”反馈（实现ba80048）。确认无游戏进程后，basic-card-art-baseline.py after核验归属→Deploy-General.ps1 Remove→cleanup完成；receipt=removed、临时目录不存在，6本体/8其他Mod的SHA256及完整集合与原before一致。此前素材保留，不补造v0.13.20/21标签，不扩大为全部读档/联机专项通过。
-
-- v0.13.19已获用户“这些都没有问题”反馈，覆盖本批英雄技能释放音效与科技/英雄技能Buff图标，以及随包保留的法术/塔技能音画。确认游戏退出后已按hero-skill-media原before核验归属、Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256和完整集合一致。保存v0.13.19验收，不补造v0.13.17/18标签，不扩大为逐句语音、联机或读档全部通过。
-
-- v0.13.20四张补充卡图旧包尚未单独验收；确认无游戏进程，supplemental-portraits-baseline.py after核验归属后按receipt Remove及cleanup，临时目录已删除，6本体/8其他Mod SHA256和完整集合与原before一致。四张卡图随v0.13.21保留，不创建v0.13.20标签。
-
-- v0.13.21临时包已在确认无游戏进程后核验receipt，执行remaining-card-art-baseline.py after→Remove→cleanup，所属两文件和空目录已删除，6本体/8其他Mod的SHA256与完整集合对照原before一致；此前12张补图保留。未创建v0.13.21验收标签。
-
-- 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。只装本轮DLL/清单，测试结束且退出后必须删除；按receipt核对绝对目录/文件哈希，只删所属两文件及空目录，不递归清理未知内容。
-- v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
-- v0.13.14基础塔百科卡图已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-art-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交f4ed013，保存v0.13.14验收；此前未单项验收的音效、读档与联机专项不扩大认定。
-- v0.13.15基础塔建造音效已获用户“没有问题”反馈，游戏进程已退出；按本轮receipt核验两文件后执行Remove及basic-tower-audio-baseline.py cleanup。临时目录已删除，receipt=removed，6本体/8其他Mod的SHA256及完整集合与原before一致。实现提交fcc2908，保存v0.13.15验收；本次反馈不扩大为全部语音、读档或联机专项通过。
-- v0.13.16塔Buff图标已获用户“没有问题”反馈，实现提交d1379a9。确认游戏退出后，tower-power-icons-baseline.py after核验两文件归属/哈希，执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、mods/KingdomGeneral不存在。game-tower-power-icons-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致，仅删除本轮DLL/清单和空目录。源码/artifacts保留，保存v0.13.16验收，不补造旧标签或扩大本次反馈范围。
-- 当前99张已补卡图，无Beta或借图；8士兵及3事件敌人本体/动画、魔眼居中放大/BGM已获用户反馈通过。21牌/99组特效已接入；灵魂冲击v0.13.33已认可并清理。本轮15套表现修正已获v0.13.34反馈通过并清理；六代剧情取材已完成，露面资深统帅形象获认可，选角海报v03保持；将军单位7套84帧已接入v0.13.36并获本轮用户反馈通过、临时包已清理。角色剩余7视觉接口及余4种Power图标仍待补；物品9主题及事件2主图已接入，事件图待v0.13.43游戏复测；完整读档/联机与各窗口比例另行验证。
-- 需继续验证：英雄卡图专项、逐英雄逐句/联机语音、完整战斗读档、断线重连和平衡。v0.13.13反馈覆盖本次卡图透蓝修复，不扩大为上述专项全部通过。
+- 当前验收版本v0.13.43，实现提交09a67a9；用户已确认无问题。event-art基线after→Remove→cleanup通过，receipt=removed、指定mods/KingdomGeneral目录不存在，6本体/8其他Mod哈希及完整集合一致。源码与artifacts保留，本轮完成文档核验后保存验收提交及附注标签；后续以`git show v0.13.43`读取实际提交，不把09a67a9误记为清理验收提交。
+- 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。安装前确认游戏退出、检查目录归属并建独立before；仅装本轮DLL/清单。测试后执行本轮after→Remove→cleanup，只删receipt中哈希一致的两文件及空目录，不递归删未知内容。每轮独立保存原before，禁止覆盖、重建或用after替代原基线。
+- 当前美术缺口：地图标记、四种联机手势、卡牌轨迹、选角转场共7个角色接口；流血、灼伤、诅咒、联合阵线共4种非英雄Power图标。角色5个声音入口、士兵攻击/事件敌人死亡音与对白配音尚沿用原声或未制作，可按用户优先级补充；不得记成已获认可的新原创素材。
+- 后续验证：各宽高比/随机选角/重复切换，低血量与死亡复活组合，完整战斗/事件保存恢复，多个将军及其他宠物共存、断线重连，逐英雄逐句声音和长期数值平衡。已有包级反馈不替代所有专项。基础兵种候选特性、沙躯和黑暗骑士仍未启用，实施前须用户确认。
+- 历次实现/验收证据集中在开发文档及Git，AGENTS只保留现行规则和交接；不再把旧版本流水列作下一步。

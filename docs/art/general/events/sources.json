@@ -1,7 +1,7 @@
 {
   "tool": "built-in image_gen",
   "transparent_background": false,
-  "status": "User approved both v01 illustrations and authorized integration; v0.13.43 native event portrait routes",
+  "status": "Both v01 illustrations approved and integrated; v0.13.43 user package feedback passed; temporary deployment verified and removed",
   "completePrompts": "generation-v01.json",
   "originalReferences": "References/sources.json",
   "entries": [
@@ -51,7 +51,8 @@
         255
       ],
       "initialNarrative": "石门后没有灯火，只有一团不会随你移动的阴影。碎裂的符文环绕着它，仿佛还在勉强履行某个古老的命令。\n\n你认得这股黑暗。那场远离国境的远征中，黑暗仪式险些让整个世界付出代价；你的军队一路追击，直到安布拉面前。\n\n如今，一道裂隙正在封印上缓缓张开。你可以重新压住它，也可以抽取其中一小部分力量。身后的路仍然畅通——这一次，决定不需要交给任何国王。",
-      "visualReview": "User approved unchanged master; native resource and layout verification recorded separately. Full game display pending test."
+      "visualReview": "Unchanged approved master, native path/aspect verified; v0.13.43 user package feedback passed. Full branch-by-branch/read-save and multiplayer remain scoped separately.",
+      "gameFeedback": "v0.13.43 user: 没有问题。Package-level feedback; not every branch/save point separately certified."
     },
     {
       "id": "overseer-battle",
@@ -99,7 +100,8 @@
         255
       ],
       "initialNarrative": "嵌满水晶的传送门矗立在大厅中央。门后的天空像一只缓缓睁开的眼睛，复明教徒跪伏在它的注视之下。\n\n你曾率领光明与黑暗的军队并肩作战，救回迪纳斯，越过那道通往异界的门。最后一战教会了你：在全视之魔眼面前，分裂的军队只会成为它的祭品。\n\n如今，高塔再次把这场决战摆在你面前。你握住指挥剑，目光越过各色军旗。\n\n“旧账，等战争结束再算。联盟，集结！”",
-      "visualReview": "User approved unchanged master; native resource and layout verification recorded separately. Full game display pending test."
+      "visualReview": "Unchanged approved master, native path/aspect verified; v0.13.43 user package feedback passed. Full branch-by-branch/read-save and multiplayer remain scoped separately.",
+      "gameFeedback": "v0.13.43 user: 没有问题。Package-level feedback; not every branch/save point separately certified."
     }
   ],
   "formatReference": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.13.43已接入用户确认的两张专属事件插画：安布拉的封印、决战全视之魔眼；1774×887不透明母版原样内嵌DLL，使用原生事件图片入口与等比居中布局，全部六结局及战斗返回沿用对应主图。23项美术专项、54项来源检查、2纹理原生Exists/Load及独立渲染、144项事件及既有回归通过，Release零警告零错误。已临时部署指定mods/KingdomGeneral，仅DLL＋清单；event-art独立before/after核验6本体/8其他Mod哈希及完整集合一致，游戏显示待用户复测退出后清理，不预建v0.13.43验收标签。最近游戏验收e0d2418/v0.13.42已清理；静态遗物/药水/事件11主题已补齐，角色余7接口、非英雄Power余4，火堆5秒/商店2秒保持。",
+  "status": "v0.13.43已获用户“没有问题”游戏反馈；两张专属事件插画已接入并通过本轮包级验收。确认游戏退出后，event-art基线after→Remove→cleanup完成，临时DLL/清单及空目录已删除，6本体/8其他Mod SHA256和完整集合与原before一致。源码实现提交09a67a9；本轮同步验收记录与三份正式文档后保存v0.13.43，不提高游戏版本、不移动旧标签。现有99牌效/99卡图、8士兵与3事件敌人原作动画、7套84帧角色战斗动画、商店2秒/火堆5秒、头像/能量UI、六遗物/三药水及两事件插画均已接入。剩余美术为7个角色视觉接口、4种非英雄Power图标；完整读档、联机组合、逐项音画与长期平衡仍需专项验证。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -602,7 +602,7 @@
       "upgraded_card_text": "获得10点格挡。\n切换为英雄：杰拉尔德爵士。\n将你格挡掉的敌人攻击伤害反弹给攻击者。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Gerald.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -698,7 +698,7 @@
       "design_rules": "此单体攻击牌正常触发箭塔1次，牌内额外触发基础1/升级2次，合计2/3次；两段直接攻击不各自追加正常触发。需有已建箭塔，按当前等级/分支执行，未建时不建设或临时生成塔。 “触发N次塔效果”逐次执行已建塔当前等级/分支的基础行动及其附带效果；游侠每次4伤害和1中毒，魔法师每次8穿透、减1敏捷和1回合诅咒。每次实际行动推进火枪手/奥术弓手/死灵墓等行动计数，达到阈值正常触发附加效果；炙热宝石同目标射线连续增长照常生效。不是每次直接重复全套周期效果，不推进游侠每2回合等时间计数，不消耗或刷新法师每回合第2技能的自然触发。目标逐次从当前存活可命中敌人中选择；无塔或无目标不临时生成塔或虚增行动计数。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ARROW_VOLLEY.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 2,
         "upgrade": "archer_twin_shot",
@@ -1184,7 +1184,7 @@
       "upgraded_card_text": "造成13点伤害。\n切换为英雄：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Alleria.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Alleria.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -1219,7 +1219,7 @@
       "upgraded_card_text": "造成7点伤害。\n获得7点格挡。\n切换为英雄：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，召集1名沙漠勇士。顺序不限，每回合仅触发一次。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Alric.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Alric.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -2321,7 +2321,7 @@
       "design_rules": "仅统计所属玩家在能量效果结算时存活的GeneralSoldier实体，最多3名；不计英雄Power、其他玩家或敌方单位。无士兵获得0能量，格挡照常；不牺牲或治疗士兵。正常支付1费后，0/1/2/3名士兵的净能量变化为-1/0/+1/+2；升级只增加格挡。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FIELD_SUPPLIES.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 4,
         "upgrade": "war_rations",
@@ -2353,7 +2353,7 @@
       "design_rules": "仅统计本人存活士兵，当前最多3名；基础总格挡3至6，升级只降費。移除已有兵营条件。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_HOLD_THE_LINE.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 2,
         "upgrade": "barrack_defensive_techniques",
@@ -2518,7 +2518,7 @@
       "design_rules": "基础与升级均1费，所有本人存活士兵攻击所选敌人一次；有驻场英雄时基础抽1张、升级抽2张牌。无驻场英雄不抽牌；额外攻击不重置自然行动，目标死亡后剩余士兵不改选随机敌人。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_RALLY.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 2,
         "upgrade": "barrack_esprit_des_corps",
@@ -2551,7 +2551,7 @@
       "upgraded_card_text": "造成8点伤害两次。\n切换为英雄：艾瑞丹。\n箭塔造成的伤害增加3点。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Eridan.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Eridan.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -2585,7 +2585,7 @@
       "upgraded_card_text": "造成14点伤害。\n给予4层中毒。\n切换为英雄：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标2层中毒。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Asra.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Asra.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -3030,7 +3030,7 @@
       "upgraded_card_text": "获得10点格挡。\n给予所有敌人2层虚弱。\n切换为英雄：伊罗拉。\n每回合首次施放法术后，给予所有敌人2层虚弱。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Elora.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Elora.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -3064,7 +3064,7 @@
       "upgraded_card_text": "抽3张牌。\n切换为英雄：马格纳斯。\n每回合首次施放法术后，对所有敌人造成12点伤害。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Magnus.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Magnus.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -3237,7 +3237,7 @@
       "upgraded_card_text": "获得14点格挡。\n下回合开始时，获得8点格挡。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SUPPLY_LINE.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 1,
         "upgrade": "reinforcement_level_4",
@@ -3361,7 +3361,7 @@
       "design_rules": "选择所属玩家真实冷却区副本，不复制牌；没有可选法术时抽牌仍结算。减少后最低1，不能立刻取回牌。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FOCUSED_MEDITATION.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 6,
         "upgrade": "power_rain_of_fire_l2a",
@@ -3386,14 +3386,14 @@
       "upgraded_effect": "每有一种已建防御塔，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。额外抽1张牌。",
       "design_role": "按已建塔系回复能量与抽牌",
       "origin": "王国保卫战4：商人行会；原作要点：降低防御塔特殊技能的金币价格。本地名称键：KR4_UPGRADE_TACTICIAN_MERCHANT_TITLE；尖塔效果为回合制改编。",
-      "status": "0.9.4按用户反馈补充升级独立额外抽1张，基础回能/抽牌上限2与0费保持；已同步运行时并通过实际出牌和升级预览验证，游戏复测待完成。",
+      "status": "0.9.4按用户反馈补充升级独立额外抽1张，基础回能/抽牌上限2与0费保持；已同步运行时并通过实际出牌和升级预览验证，用户已反馈遗物与商人行会修正无问题，后续包保留；全部循环/联机组合仍需专项。",
       "reference_slot": "Overclock",
       "card_text": "每有一种已建防御塔，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。",
       "upgraded_card_text": "每有一种已建防御塔，获得1点能量并抽1张牌，最多获得2点能量并抽2张牌。\n抽1张牌。",
       "design_rules": "仅统计本人已建箭塔/兵营/法师塔/炮塔的不同塔系，数量0至4，回能与对应抽牌均为min(2,塔系数)。升级独立额外抽1张牌，无塔也抽1张，最多仍只回复2能量、合计抽3张；基础/升级均0费，无消耗。IV分支或解锁Power不另计种类；未建塔不计。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_QUICK_CAST.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 4,
         "upgrade": "merchant",
@@ -3949,7 +3949,7 @@
       "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层中毒。\n每2回合开始时，所有敌人失去2点力量。",
       "runtime_implemented": true,
       "artwork_source": "原作1代百科四级防御塔演示图：游侠匿所（encyclopedia_towers_0013）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_RANGERS_HIDEOUT",
         "name": "游侠匿所",
@@ -4041,7 +4041,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_HOLY_ORDER",
@@ -4068,7 +4068,7 @@
       "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名圣骑士。\n圣骑士在你的回合开始时恢复4点生命，回合结束时交替进行单体3点伤害的攻击与全体6点伤害的神圣打击。",
       "runtime_implemented": true,
       "artwork_source": "原作1代百科四级防御塔演示图：神圣秩序（encyclopedia_towers_0014）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_HOLY_ORDER",
         "name": "神圣秩序",
@@ -4172,7 +4172,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_SORCERER_MAGE",
@@ -4198,7 +4198,7 @@
       "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，使其失去1点敏捷并给予1回合诅咒。",
       "runtime_implemented": true,
       "artwork_source": "原作1代百科四级防御塔演示图：魔法师（encyclopedia_towers_0019）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_SORCERER_MAGE",
         "name": "魔法师",
@@ -4290,7 +4290,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_TESLA_X104",
@@ -4316,7 +4316,7 @@
       "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
       "runtime_implemented": true,
       "artwork_source": "原作1代百科四级防御塔演示图：特拉斯x104（encyclopedia_towers_0020）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_TESLA_X104",
         "name": "特斯拉X104",
@@ -4384,7 +4384,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_ENGINEER_DRILLS",
@@ -4407,7 +4407,7 @@
       "upgraded_card_text": "每回合第一张防御塔牌的费用减少1，最低为0。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ENGINEER_DRILLS.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 1,
         "upgrade": "engineer_field_logistics",
@@ -4468,7 +4468,7 @@
       "upgraded_card_text": "箭塔对没有格挡的敌人造成的伤害增加3点。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_QUIVER_SUPPLIES.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 3,
         "upgrade": "archer_el_obsidian_heads",
@@ -4530,7 +4530,7 @@
       "design_rules": "保留1/0费；生命强化只作用后续召集的本人新兵，已有士兵不增加最大生命；新兵以增加后的满生命入场。每个本人回合开始对所有存活士兵给予2格挡，包含能力前已有士兵。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SHIELDWALL_DRILLS.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 1,
         "upgrade": "barrack_better_armor",
@@ -4592,7 +4592,7 @@
       "design_rules": "保留1/0费；覆盖法师塔I—III及所有IV分支的所有伤害行动，包括牌内命令的额外行动。不只增强基础第2技能触发。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_RUNE_RESONANCE.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 1,
         "upgrade": "mage_empowered_magic",
@@ -4653,7 +4653,7 @@
       "upgraded_card_text": "每回合炮塔首次行动后，给予所有敌人1层虚弱。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ARTILLERY_SPOTTER.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 2,
         "upgrade": "engineer_shock_and_awe",
@@ -4714,7 +4714,7 @@
       "upgraded_card_text": "每当你的士兵攻击后，对其目标额外造成2点伤害，无视格挡。每次攻击仅触发一次。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_LEGION_DISCIPLINE.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 3,
         "upgrade": "barrack_el_moon_forged_blades",
@@ -4898,7 +4898,7 @@
       "upgraded_card_text": "对所有敌人造成16点伤害。\n切换为英雄：艾斯酷特。\n本次驻场中累计花费4点能量后，击晕所有敌人1回合。每次驻场仅触发一次。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Eiskalt.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Eiskalt.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -4932,7 +4932,7 @@
       "upgraded_card_text": "对所有敌人造成28点伤害。\n切换为英雄：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层中毒。\n每当一个敌人死亡时，对所有敌人造成20点伤害。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Bonehart.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Bonehart.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -5290,7 +5290,7 @@
       "upgraded_card_text": "获得12点格挡。\n抽2张牌。\n切换为英雄：尼鲁。\n每回合首次施放法术后，选择一张冷却中的法术，冷却减少1回合，最低为1回合。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Nyru.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Nyru.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -5463,7 +5463,7 @@
       "design_rules": "从本人冷却区取回真实法术副本并移除各自旧冷却记录，不复制或改永久牌组。只对本次取回的法术给予本回合减费1/2，最低0；其他手牌或之后自行回来的法术不享受。再施放时正常启动原本冷却，回合结束只移除此临时减费，保留原有本场战斗长期修饰；满手按原生牌堆行为实现前核对。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_TIME_DISPATCH.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 2,
         "upgrade": "engineer_gnomish_tinkering",
@@ -5552,7 +5552,7 @@
       "design_rules": "保留1/0费和消耗。选中本人当前手牌的真实法术副本，将其本场战斗费用设为0，不仅减1；进入冷却、再回抽牌堆仍保留。不得更改永久牌组、缩短冷却或复制牌。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ROYAL_RESERVES.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 1,
         "upgrade": "mage_hermetic_study",
@@ -5586,7 +5586,7 @@
       "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成24点伤害。",
       "runtime_implemented": true,
       "artwork_source": "原作1代百科四级防御塔演示图：火枪手要塞（encyclopedia_towers_0017）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_MUSKETEER_GARRISON",
         "name": "火枪手要塞",
@@ -5678,7 +5678,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_BARBARIAN_HALL",
@@ -5705,7 +5705,7 @@
       "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：在你的回合开始时，召集1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。",
       "runtime_implemented": true,
       "artwork_source": "原作1代百科四级防御塔演示图：蛮族大殿（encyclopedia_towers_0018）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_BARBARIAN_HALL",
         "name": "蛮族大殿",
@@ -5809,7 +5809,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_BATTLEFIELD_ACADEMY",
@@ -5833,7 +5833,7 @@
       "design_rules": "保留2/1费能力，移除每回合首次限制，每次箭塔行动均触发，包括I—III/IV及牌内额外行动。对该次行动实际作用的存活目标加3流血，同一行动同一目标最多一次；多段不重复算行动，范围行动对其实际目标分别结算；无效/死亡目标不重定向。流血层数不受伤害倍率增加，失血结算可受知识之卷倍率。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_BATTLEFIELD_ACADEMY.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 3,
         "upgrade": "archer_el_bloodletting_shoot",
@@ -5895,7 +5895,7 @@
       "design_rules": "本人存活士兵数量0至3，每回合开始给将军3N/4N格挡，不给士兵自身格挡；与精良护甲不同。基础/升级均1费，满三名9/12基础格挡。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_KINGDOM_BANNER.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 3,
         "upgrade": "barrack_el_enchanted_armor",
@@ -5957,7 +5957,7 @@
       "design_rules": "保留2/1费能力，移除旧每回合首次限制、选其他冷却牌和抽牌。每次成功施放法术后，减少刚使用的真实副本本场战斗费用1，最低0；随冷却/抽牌堆流转保留，不影响同名其他副本，不改变永久牌组。减费在本次支付之后，不退回本次已经支付的能量；本场战斗时限沿用现有费用修饰约定。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SPELL_COORDINATION.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 6,
         "upgrade": "power_soaring_shop_l2b",
@@ -6625,7 +6625,7 @@
       "runtime_implemented": true,
       "design_rules": "所有存活玩家（包含施法者）分别从本人四种塔系的空塔位中选择1座，建成I级；已有塔不升级、不降级、不替换。无空位时跳过建造，仍获得持续塔增伤。 队友即使不是将军也能拥有四系塔位，并按相同规则获得和使用该塔；不能由施法者代选全部队友的塔。 兵营建成I级立即为该玩家召集1民兵，人数与强化按受援者本人计算；建造计入该玩家真实建设触发，施法者不因别人建塔重复触发自己的遗物。 建造是每次打出时的一次性即时效果；塔增伤为本场战斗持续Power，在每名受益玩家血条下显示建筑大师及实际累计+N伤害，独立于本回合皇家号令Power；同名Power叠加实际伤害增加量。 塔增伤覆盖箭塔/炮塔/法师塔I—IV的全部行动和分支附伤，不加兵营士兵伤害、状态层数或持续失血。炮塔只提高自身对群体攻击牌的额外贡献。 不授予力量，不解锁IV上限或分支；建设塔I级和持续增伤不因升级提高建造等级或数量。",
       "artwork_source": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ALLIANCE_OATH.png",
-      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，游戏显示待复测",
+      "artwork_status": "已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计",
       "technology_art_source": {
         "game": 4,
         "upgrade": "supreme_architects",
@@ -6688,7 +6688,7 @@
       "upgraded_card_text": "获得15点格挡。\n切换为英雄：杰拉尔德爵士.超越布莱克本。\n每当你受到敌人的攻击，对攻击者造成等于本次格挡抵消伤害两倍的伤害。\n每当你打出一张攻击牌，所有士兵获得1点格挡和1点力量。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Gerald.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Gerald.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -6853,7 +6853,7 @@
       "upgraded_card_text": "对所有敌人造成24点伤害，无视格挡。\n切换为英雄：维兹南。\n每回合首次施放法术后，使生命最低的敌人失去15点生命。若击杀，获得1点能量。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Veznan.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Veznan.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -6887,7 +6887,7 @@
       "upgraded_card_text": "获得9点格挡。\n所有士兵恢复6点生命。\n切换为英雄：电云。\n每回合首次用攻击牌对敌人造成直接伤害时，获得7金币。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Dianyun.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Dianyun.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作taunt首句代用，未核实独立Select。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -6921,7 +6921,7 @@
       "upgraded_card_text": "对所有敌人造成10点伤害。\n给予所有敌人5层灼伤。\n切换为英雄：天十。\n每回合打出第2张攻击牌后，获得1点力量。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/TenShi.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/TenShi.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -6956,7 +6956,7 @@
       "upgraded_card_text": "造成5点伤害四次。\n切换为英雄：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害四次。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Wilbur.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Wilbur.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -6990,7 +6990,7 @@
       "upgraded_card_text": "对所有敌人造成16点伤害。\n给予所有敌人4层灼伤。\n切换为英雄：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人2层灼伤。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Ashbite.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Ashbite.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -7024,7 +7024,7 @@
       "upgraded_card_text": "抽3张牌。\n切换为英雄：纽维斯。\n你的法术牌每段直接伤害增加4点。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Nivus.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Nivus.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -7059,7 +7059,7 @@
       "upgraded_card_text": "获得16点格挡。\n召集1名骑士。\n切换为英雄：迪纳斯。\n每回合首次召集的士兵最大生命与当前生命增加4点，获得2点力量。",
       "runtime_implemented": true,
       "artwork_source": "src/KingdomGeneral/Assets/HeroPortraits/Denas.png",
-      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；游戏内显示待用户复测。",
+      "artwork_status": "0.13.1已接入与英雄Buff相同的头像纹理，基础与升级共用；已保留于当前验收包；逐英雄/升级/遮罩专项不据包级反馈自动全覆盖。",
       "selection_audio_source": "src/KingdomGeneral/Assets/HeroSelectionAudio/Denas.ogg",
       "selection_audio_status": "0.13.6：实际获得对应英雄Power播放选中语音；选中不推进轮换进度。原作显式Select事件。用户已确认本轮语音正常（v0.13.6）。",
       "taunt_audio_sources": [
@@ -7095,7 +7095,7 @@
       "upgraded_card_text": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。",
       "runtime_implemented": true,
       "artwork_source": "原作3代百科四级防御塔演示图：咏剑士殿堂（encyclopedia_towers_0020）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_BLADE_SINGERS_HALL",
         "name": "咏剑士殿堂",
@@ -7199,7 +7199,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_BATTLE_MECHA_T200",
@@ -7225,7 +7225,7 @@
       "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成10点伤害2次。",
       "runtime_implemented": true,
       "artwork_source": "原作2代百科四级防御塔演示图：T200 型战斗机甲（encyclopedia_towers_0120）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_BATTLE_MECHA_T200",
         "name": "T200型战斗机甲",
@@ -7303,7 +7303,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_DWAARP",
@@ -7329,7 +7329,7 @@
       "upgraded_card_text": "将你的炮塔等级上限提高至IV级，并升级1级。\nIV级：你的群体攻击牌无视格挡，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成4点伤害并给予2层灼伤。",
       "runtime_implemented": true,
       "artwork_source": "原作2代百科四级防御塔演示图：自动钻地武器平台（encyclopedia_towers_0116）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_DWAARP",
         "name": "自动钻地武器平台",
@@ -7397,7 +7397,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_BLAZING_GEM",
@@ -7423,7 +7423,7 @@
       "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。",
       "runtime_implemented": true,
       "artwork_source": "原作4代百科四级防御塔演示图：炙热宝石（encyclopedia_towers_0056.png）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_BLAZING_GEM",
         "name": "炙热宝石",
@@ -7483,7 +7483,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_SPECTERS_MAUSOLEUM",
@@ -7510,7 +7510,7 @@
       "upgraded_card_text": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n每触发2次，召集1名守墓石像鬼。",
       "runtime_implemented": true,
       "artwork_source": "原作4代百科四级防御塔演示图：死灵墓（encyclopedia_towers_0048.png）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_SPECTERS_MAUSOLEUM",
         "name": "死灵墓",
@@ -7570,7 +7570,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     },
     {
       "id": "GENERAL_ARCANE_ARCHERS",
@@ -7596,7 +7596,7 @@
       "upgraded_card_text": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视格挡。\n每触发2次，对所有敌人造成8点伤害，无视格挡，并对随机敌人给予1层虚弱。",
       "runtime_implemented": true,
       "artwork_source": "原作3代百科四级防御塔演示图：奥术弓手塔（encyclopedia_towers_0017）",
-      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；待游戏显示复测。",
+      "artwork_status": "v0.13.11已接入原作百科演示图，基础/升级同源；已保留于后续验收卡图包；v0.13.11无单独验收标签，逐图专项另计。",
       "tower_art_source": {
         "card_id": "GENERAL_ARCANE_ARCHERS",
         "name": "奥术弓手塔",
@@ -7664,7 +7664,7 @@
           ]
         ]
       },
-      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；待游戏听感复测。"
+      "tower_build_audio_status": "v0.13.12接入原作建造事件；基础/升级共用，每次出牌序列首次结算播放；原组顺序循环，T200就绪/出舱同时播放；已保留于后续验收包；v0.13.12无单独验收标签，逐塔逐句听感专项另计。"
     }
   ],
   "design_document": "../将军角色设计总览.md",
@@ -7678,7 +7678,7 @@
       "trait_effect": "成功召集时，将军获得1格挡。",
       "design_role": "早期补位与入场护卫",
       "origin": "一代基础民兵兵营；集结为Mod额外特性。",
-      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装",
+      "status": "当前已启用独立士兵；生命/攻击、原生血条意图、召集顺序承伤及当前特性均已实现。v0.13.23原作本体与动画获用户反馈通过；完整读档、联机组合与长期平衡仍需专项验证。候选附加特性未实装。",
       "artwork_source": {
         "asset_id": "Militia",
         "game": 1,
@@ -7702,7 +7702,7 @@
       "trait_effect": "由卡牌命令攻击时，该次主目标伤害额外增加1；自然攻击没有此加成。",
       "design_role": "均衡兵种与命令配合",
       "origin": "一代基础步兵兵营；命令增伤为Mod额外特性。",
-      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装",
+      "status": "当前已启用独立士兵；生命/攻击、原生血条意图、召集顺序承伤及当前特性均已实现。v0.13.23原作本体与动画获用户反馈通过；完整读档、联机组合与长期平衡仍需专项验证。候选附加特性未实装。",
       "artwork_source": {
         "asset_id": "Footman",
         "game": 1,
@@ -7726,7 +7726,7 @@
       "trait_effect": "回合结束自然攻击完成后，将军获得1格挡。",
       "design_role": "基础前排与稳定输出",
       "origin": "一代基础骑士兵营；坚守为Mod额外特性。",
-      "status": "基础生命/攻击用户确认；0.5.2基础实体/原版攻击图标、血条及跳字通过用户复测，部署已清理；额外特性未实装",
+      "status": "当前已启用独立士兵；生命/攻击、原生血条意图、召集顺序承伤及当前特性均已实现。v0.13.23原作本体与动画获用户反馈通过；完整读档、联机组合与长期平衡仍需专项验证。候选附加特性未实装。",
       "artwork_source": {
         "asset_id": "Knight",
         "game": 1,
@@ -7750,7 +7750,7 @@
       "trait_effect": "每个本人回合开始恢复自身4生命。本人回合末从召集当回合起交替进行普通单体攻击（基础3）和神圣打击（全体6），神圣打击由该士兵本人发动，替代该次普通攻击。每名圣骑士独立轮替，离场者不行动。",
       "design_role": "长线守备与自疗",
       "origin": "一代TOWER_PALADINS_HEALING_NAME对应治疗技能；数值为Mod改编。",
-      "status": "12生命/3基础攻击按授权设计实现；用户确认自疗4、从召集当回合回合末起单体3/全体6交替，圣击由本人发动且替代普通攻击。0.7.2真实钩子与意图检查通过，游戏复测待完成。",
+      "status": "当前已启用独立士兵；生命/攻击、原生血条意图、召集顺序承伤及当前特性均已实现。v0.13.23原作本体与动画获用户反馈通过；完整读档、联机组合与长期平衡仍需专项验证。每本人回合开始自疗4；从召集当回合起，单体3与全体6神圣打击独立交替，圣击由本人发动并替代当次普通攻击。",
       "artwork_source": {
         "asset_id": "Paladin",
         "game": 1,
@@ -7776,7 +7776,7 @@
       "trait_effect": "攻击主目标后，对其他所有敌人造成2伤害；每次士兵攻击只触发一次。",
       "design_role": "范围输出与快速补充",
       "origin": "一代TOWER_BARBARIANS_TWISTER_NAME对应旋风斩；数值为Mod改编。",
-      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。",
+      "status": "当前已启用独立士兵；生命/攻击、原生血条意图、召集顺序承伤及当前特性均已实现。v0.13.23原作本体与动画获用户反馈通过；完整读档、联机组合与长期平衡仍需专项验证。",
       "artwork_source": {
         "asset_id": "Barbarian",
         "game": 1,
@@ -7801,7 +7801,7 @@
       "trait_effect": "被敌方攻击击败时，对击败它的敌人施加1虚弱；退场不触发，沙躯为原创特性。",
       "design_role": "英雄补兵与死亡控制",
       "origin": "二代HERO_ALRIC_SANDWARRIORS_DESCRIPTION_1；沙躯为Mod原创。",
-      "status": "0.6.1随阿尔里奇实现6生命/3攻击、继承承伤/回合末攻击/上限及原生显示；机制本地验证通过，完整流程待验证；沙躯未实现、仍候选",
+      "status": "当前已启用独立士兵；生命/攻击、原生血条意图、召集顺序承伤及当前特性均已实现。v0.13.23原作本体与动画获用户反馈通过；完整读档、联机组合与长期平衡仍需专项验证。沙躯仍为候选，未实装。",
       "artwork_source": {
         "asset_id": "DesertWarrior",
         "game": 2,
@@ -7836,7 +7836,7 @@
       "trait_effect": "每次本人回合结束自然攻击对同一敌人造成3伤害2次；第二段前目标已死则停止，不重选。命令攻击是否沿用两段留待对应卡牌设计确认。仅代挡敌人攻击：先结算将军格挡，按最早召集的存活士兵顺序轮到咏剑士承伤时，由其承受整次剩余攻击；被击倒也不将溢出伤害传给将军。非敌人攻击的伤害、状态失血和主动支付生命不由此特性代挡；其他兵种仍沿用原溢出规则。",
       "design_role": "与骑士同档生命、以双段攻击表现精锐",
       "origin": "三代咏剑士剑刃乱舞；10生命/3攻击双段为下调草稿，完美闪避不在本稿叠加。",
-      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。",
+      "status": "当前已启用独立士兵；生命/攻击、原生血条意图、召集顺序承伤及当前特性均已实现。v0.13.23原作本体与动画获用户反馈通过；完整读档、联机组合与长期平衡仍需专项验证。自然与卡牌命令攻击均沿用同目标两段，前段致死不重选；整次承受敌人攻击，溢出不伤将军。",
       "artwork_source": {
         "asset_id": "BladeSinger",
         "game": 3,
@@ -7862,7 +7862,7 @@
       "trait_effect": "沿用士兵独立血条、最早召集者承伤和本人回合结束自然攻击；不额外带自疗或闪避。",
       "design_role": "法师塔低频召集的守墓护卫",
       "origin": "四代死灵墓GARGOYLES_DESCRIPTION_1守墓石像鬼；10生命/2攻击为下调草稿。",
-      "status": "用户授权按当前稿实现；0.7.0独立实体生命/攻击、原生血条意图、承伤及既定特性已编码，本地专项检查通过；数字与原生画面待用户复测/平衡。",
+      "status": "当前已启用独立士兵；生命/攻击、原生血条意图、召集顺序承伤及当前特性均已实现。v0.13.23原作本体与动画获用户反馈通过；完整读档、联机组合与长期平衡仍需专项验证。",
       "artwork_source": {
         "asset_id": "Gargoyle",
         "game": 4,

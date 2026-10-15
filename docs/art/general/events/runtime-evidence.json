@@ -16,7 +16,7 @@
     "textures": 2,
     "unmodifiedImages": true,
     "nativeLayoutSha256": "06752203520b7412fa221cad5d7ce008f70eee13878af6edee585ff77c27cd24",
-    "scope": "Independent decode/cache/render; model routing is covered by compiled C# smoke tests; real event rooms pending user test"
+    "scope": "Independent decode/cache/render; compiled C# routing covered separately. Subsequent user package feedback passed; full branch/save coverage not inferred."
   },
   "nativeLayout": "scenes/events/default_event_layout.tscn",
   "layoutRules": "2560x1200, native scale1.04, expand1/stretch5; complete illustration fit, no new layout patch",
@@ -47,7 +47,7 @@
       "method": "Fresh ILSpy read-only decompilation; full local scratch in .work/event-art-api, actual IL assertions in smoke tests"
     }
   },
-  "gameDisplay": "Pending user test; native standalone rendering is not complete C# room execution",
+  "gameDisplay": "User confirmed v0.13.43 package: 没有问题. Not an assertion that every event branch or save point was individually exercised.",
   "previewSha256": "39d0bc39b1946ae2ded8689f79904a63afb7c8c5c86d55ab146ebb264f844ad6",
   "assemblies": {
     "sts2": {
@@ -57,6 +57,28 @@
     "BaseLib": {
       "path": "D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib/BaseLib.dll",
       "sha256": "55863ca6adc30a61a7544874e157a519ffe148ccf2b18025947609c4bff813ce"
+    }
+  },
+  "acceptance": {
+    "userFeedback": "没有问题，现在可以保存版本，对三个文档进行一次彻底的更新了",
+    "implementationCommit": "09a67a9",
+    "version": "0.13.43",
+    "gameProcessAbsentBeforeRemove": true,
+    "cleanupOrder": [
+      "event-art-baseline.py after",
+      "Deploy-General.ps1 -Mode Remove",
+      "event-art-baseline.py cleanup"
+    ],
+    "receiptStatus": "removed",
+    "temporaryDirectoryExists": false,
+    "coreFiles": 6,
+    "otherModFiles": 8,
+    "originalBaselineUnchanged": true,
+    "newBuildOrGameTestDuringDocumentationMaintenance": false,
+    "baselineEvidenceSha256": {
+      "before": "22470ac48d5a87504698c1df9ada814fd601acdede16462b1d9904cc37823a2d",
+      "after": "22470ac48d5a87504698c1df9ada814fd601acdede16462b1d9904cc37823a2d",
+      "cleanup": "22470ac48d5a87504698c1df9ada814fd601acdede16462b1d9904cc37823a2d"
     }
   }
 }

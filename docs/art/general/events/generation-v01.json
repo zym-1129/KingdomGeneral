@@ -1,7 +1,7 @@
 {
   "tool": "built-in image_gen",
   "transparent_background": false,
-  "status": "User approved both v01 illustrations and authorized integration; v0.13.43 native event portrait routes",
+  "status": "Both v01 illustrations approved and integrated; v0.13.43 user package feedback passed; temporary deployment verified and removed",
   "entries": [
     {
       "id": "umbra-seal",
@@ -30,7 +30,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-loading-style.png"
       ],
       "userApproved": true,
-      "runtimeIntegrated": true
+      "runtimeIntegrated": true,
+      "gameFeedback": "v0.13.43 user: 没有问题。Package-level feedback; not every branch/save point separately certified."
     },
     {
       "id": "overseer-battle",
@@ -59,7 +60,8 @@
         "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-acolyte-unit.png"
       ],
       "userApproved": true,
-      "runtimeIntegrated": true
+      "runtimeIntegrated": true,
+      "gameFeedback": "v0.13.43 user: 没有问题。Package-level feedback; not every branch/save point separately certified."
     }
   ]
 }
