@@ -54,6 +54,8 @@
     "textures": 27
   },
   "smokeChecks": 140,
-  "scope": "Real compiled model/embedded path checks and independent native cache/render fixture. Not full native C# inventory/game UI acceptance; real game feedback pending.",
-  "previewSha256": "fa176422e3be0fde1b17f50e6fc504d4387283d16cee2469d31f7bc491faaa35"
+  "scope": "Real compiled model/embedded path checks and independent native cache/render fixture; user v0.13.42 package-level game feedback accepted. Not comprehensive multiplayer/save/each-UI-case certification.",
+  "previewSha256": "fa176422e3be0fde1b17f50e6fc504d4387283d16cee2469d31f7bc491faaa35",
+  "gameFeedback": "User: 没有问题 /2026-10-15",
+  "deployment": "Removed with item-art after→Remove→cleanup; six core/eight other-Mod file hashes and fullsets unchanged"
 }
