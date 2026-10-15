@@ -1,6 +1,6 @@
 {
   "version": "0.14.1",
-  "status": "awaiting-user-retest",
+  "status": "accepted-user-feedback",
   "reportedSymptom": "帝王蟹一只爪子死亡后，将军/士兵贴图脱离原站位及血条。",
   "cause": "SurroundedPower通过Body.Scale.X翻转；旧AnimatedSprite2D把脚底登记放在Body.Position，翻转围绕纹理左上角而非脚底。角色本身节点未移动，将军显示脚底左移576像素。",
   "fix": "Body.Position保持零，未缩放的图集脚底登记写AnimatedSprite2D.Offset，DisplayScale只应用一次；Visuals节点名称/类型、原图/帧序、原生夹击转向/倍率、血条/阵型保持。",
@@ -149,9 +149,17 @@
     "coreFiles": 6,
     "otherModFiles": 8,
     "hashesAndSetsUnchanged": true,
-    "status": "installed-awaiting-user-test"
+    "status": "removed",
+    "baselineCleanup": ".work/deployment/game-crab-facing-cleanup.json",
+    "gameProcessAbsentBeforeCleanup": true,
+    "temporaryDirectoryAbsent": true
   },
-  "package": {
+  "remaining": "完整读档/联机组合、未逐项报告的左右爪组合及长期平衡仍需专项；本轮用户游戏反馈已通过。",
+  "userFeedback": {
+    "text": "没有问题，保存版本，更新一下压缩包和3个文档",
+    "scope": "用户确认本轮转向修复包无问题；不扩大为全部左右爪/读档/联机专项。"
+  },
+  "previewPackage": {
     "version": "0.14.1",
     "acceptedTag": null,
     "acceptedCommit": null,
@@ -193,6 +201,5 @@
     "zipEntryCount": 4,
     "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
     "oldArchivesUnchanged": true
-  },
-  "remaining": "真实帝王蟹左右选敌/击杀任一爪子及完整读档/联机待用户复测；未造验收标签。"
+  }
 }

@@ -1,9 +1,9 @@
 {
   "version": "0.14.1",
-  "status": "awaiting-user-test",
+  "status": "accepted-user-feedback",
   "acceptedTag": null,
   "acceptedCommit": null,
-  "archive": "KingdomGeneral-v0.14.1-试玩版.zip",
+  "archive": "KingdomGeneral-v0.14.1-正式试玩版.zip",
   "zipTimestamp": [
     2026,
     10,
@@ -34,8 +34,8 @@
     "https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127",
     "https://github.com/Alchyr/BaseLib-StS2/releases"
   ],
-  "policy": "Pinned locally validated facing fix; awaiting in-game Kaiser Crab retest; BaseLib separate; old archives and accepted v0.13.43 tag untouched",
-  "packageVerification": {
+  "policy": "User accepted v0.14.1; temporary package removed and original baseline verified; package exact tested bytes after saving annotated acceptance tag; BaseLib separate; old tags and archives untouched",
+  "previewPackageVerification": {
     "version": "0.14.1",
     "acceptedTag": null,
     "acceptedCommit": null,

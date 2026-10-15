@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-15（Asia/Shanghai）。v0.14.1已修复帝王蟹爪子死亡后转向造成将军/士兵贴图偏移：Body保持脚底原点，图集登记使用AnimatedSprite2D.Offset。原生死亡转向8项、独立引擎左右转向162项及完整回归通过；保留v0.14.0全部平衡与99牌/99图。v0.14.0已因用户报告此Bug撤下并按原基线核验清理，未获验收标签；.14.1临时包已部署、新版ZIP已生成，待用户帝王蟹复测。最近完整验收仍v0.13.43，旧标签/ZIP不覆盖；余7角色视觉接口、4非英雄Power图标及完整读档/联机/平衡专项。
+更新日期：2026-10-15（Asia/Shanghai）。v0.14.1帝王蟹转向锚点修复已获用户“没有问题”游戏反馈，保留v0.14.0全部平衡、99牌效与99卡图。原生死亡转向8项、独立引擎转向162项及既有完整回归通过；确认游戏退出后，game-crab-facing原before→after→Remove→cleanup已完成，临时DLL/清单及空目录已删除，6本体/8其他Mod哈希与完整集合一致。实现提交98fc926；本轮保存v0.14.1验收，旧标签与旧ZIP保持，v0.14.0失败包无验收标签。余7角色视觉接口、4非英雄Power图标及完整读档/联机/长期平衡专项。
 
-当前v0.14.1已临时部署，receipt=installed-awaiting-user-test；game-crab-facing-before/after.json的6本体/8其他Mod哈希与集合一致。.14.0失败包已按game-balance原before完成after→Remove→cleanup；旧收据另存。等待新版反馈及游戏退出后清理，不提前记验收或标签。
+当前v0.14.1已获用户“没有问题，保存版本，更新一下压缩包和3个文档”反馈。检查无SlayTheSpire2进程，执行crab-facing-baseline.py after、Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、目标目录不存在，game-crab-facing-before/after/cleanup.json的6本体/8其他Mod哈希及集合一致。.14.0失败包已按旧game-balance原before清理。本轮只做验收、文档与分发，不重复构建或游戏测试。
 
 ## 1. 接手时先读
 
@@ -12,7 +12,7 @@
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近完整用户验收仍v0.13.43；v0.14.0已获帝王蟹转向位置Bug反馈，原本地回归记录保留，不标用户验收。当前v0.14.1仅修视觉锚点，保留.14.0数值、牌面及美术；等待实战复测。
+当前v0.14.1获用户游戏反馈通过：仅修将军/8士兵的转向绘图锚点，保留.14.0全部数值、牌面和美术。此前.14.0帝王蟹Bug反馈及本地回归证据保留，该失败版本不补造验收标签。本轮反馈不等于完整读档、所有联机组合或长期平衡专项已通过。
 
 ## 2. 已确认需求与角色身份
 
@@ -257,7 +257,7 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 
 ### 5.1 当前环境
 
-- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，当前验收版本v0.13.43；不补造更早历史。
+- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，当前验收版本v0.14.1；不补造更早历史。
 - 项目`src/KingdomGeneral/KingdomGeneral.csproj`，C#/.NET9；已核查SDK9.0.316与PowerShell。Mod ID为KingdomGeneral，独立角色模型，Placeholder仅复用视觉。
 - 游戏`D:/steam/steamapps/common/Slay the Spire 2`，已核查v0.111.0/41cef1ea、public-beta/Build24724944；BaseLib工坊3737335127，实际3.4.7。后续若本机版本变化，重新核对而非直接沿用旧签名。
 - 用户提供sts2.beta与BaseLib3.4.5反编译、其他Mod及旧AI项目为只读参考，现装程序集优先。[接口准备](reference/2026-10-04-source-readiness.md)及[原版统计](reference/sts2-v0.111.0-card-pools.md)保存原核查依据。
@@ -359,7 +359,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-最新构建v0.14.1 Release零警告零错误，完整SmokeTests通过，新增crabFacingCases=8，原balanceCombatCases=42及99牌/198描述/99升级和既有音画回归保持。独立引擎转向162项由81失败（将军左向-576像素）变为0失败；将军84帧、8士兵及神圣打击实际播放保持。完整证据见[转向锚点检查](reference/general-facing-evidence.json)。nativeRenderingTested=false是Smoke进程的UI范围，独立引擎探针另记，尚无修复版真实帝王蟹战斗反馈。
+最新构建v0.14.1 Release零警告零错误，完整SmokeTests通过，新增crabFacingCases=8，原balanceCombatCases=42及99牌/198描述/99升级和既有音画回归保持。独立引擎转向162项由81失败（将军左向-576像素）变为0失败；将军84帧、8士兵及神圣打击实际播放保持。完整证据见[转向锚点检查](reference/general-facing-evidence.json)。nativeRenderingTested=false是Smoke进程的UI范围，独立引擎探针另记，修复版已获本轮用户游戏反馈通过；具体未逐项报告的左右爪/读档/联机组合仍不视为专项验收。
 
 [v0.13.43验收时全面核对证据](reference/current-document-audit.json)记录正式数据/实体/资源清单、三文档链接、历史保留及部署原基线。
 
@@ -427,21 +427,21 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-当前v0.13.43用户反馈“没有问题”。确认无SlayTheSpire2进程后，先执行event-art-baseline.py after核验收据、两文件和原基线，再执行Deploy-General.ps1 -Mode Remove，最后cleanup。receipt=removed、指定mods/KingdomGeneral不存在；game-event-art-before/after/cleanup.json的6本体/8其他Mod SHA256与完整集合一致。仅删除已核实的DLL、清单和空目录；源码/artifacts保留。该部署清理是本轮新执行的证据，上一实现阶段测试没有重跑。
+本轮v0.14.1用户反馈“没有问题”。确认无SlayTheSpire2进程后，执行crab-facing-baseline.py after核验收据、两文件和原基线，再执行Deploy-General.ps1 -Mode Remove与cleanup。receipt=removed、指定mods/KingdomGeneral不存在；game-crab-facing-before/after/cleanup.json的6本体/8其他Mod SHA256及完整集合一致。仅删除已核实的DLL、清单和空目录，源码/artifacts保留；已测运行时两文件哈希锁定，不重建、不重跑此前测试。
 
 唯一授权目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。每轮独立before，确认退出和目标归属后Install；只安装本Mod两文件，不改本体、其他Mod、存档、启用设置。测试后执行本轮after→Remove→cleanup；未知文件/哈希变化先核对，禁止递归删除、覆盖原before或用after替代原基线。下轮从已清理状态新建基线。
 
-验收顺序：用户反馈通过→确认退出→after/Remove/cleanup→同步三文档及正式状态→回读/差异/一致性核验→本地提交→创建新版本附注标签。v0.13.43验收提交2b21b05与附注标签已保存，源码实现09a67a9；以`git show v0.13.43`读取实际验收提交。不能为避免自引用而预填虚构提交号，不移动旧标签，不补造未测中间版本标签。
+验收顺序：用户反馈通过→确认退出→after/Remove/cleanup→同步三文档及正式状态→回读/差异/一致性核验→本地提交→创建新版本附注标签。本轮v0.14.1实现提交98fc926，验收提交及附注标签在文档核验后实际保存，以git show v0.14.1读取真实提交；随后按已测字节打正式包并保存发行记录。旧v0.13.43验收提交2b21b05及标签保持，不移动旧标签，不补造.14.0失败版标签。
 
 纯文档整理不提高游戏版本、不重建/重部署。Git跟踪源码/脚本/测试/正式设计/文档，排除.work、构建物、游戏/依赖/反编译及个人缓存；远程操作另按用户要求。历次清理执行细节归档到第12节。
 
 ### 10.1 朋友试玩压缩包
 
-最新包为`artifacts/releases/KingdomGeneral-v0.14.1-试玩版.zip`，修复帝王蟹转向锚点并保留.14.0平衡。DLL/清单与本轮完整回归、当前临时部署一致；状态awaiting-user-test，尚无.14.1验收标签。固定原件/CRC/实际解压/哈希证据见[.14.1发行记录](releases/v0.14.1.json)，说明源为[修复版试玩说明](releases/PLAYTEST_README_v0.14.1_ZH.txt)。旧.14.0 ZIP未覆盖，其[发行记录](releases/v0.14.0.json)已标已知转向Bug、由.14.1取代；旧.13.43 ZIP与验收标签保持。
+当前正式包为`artifacts/releases/KingdomGeneral-v0.14.1-正式试玩版.zip`，使用获本轮用户游戏反馈的DLL/清单，修复帝王蟹转向并保留.14.0平衡。[发行记录](releases/v0.14.1.json)锁定已测字节、实际验收提交/标签及包级校验；[中文说明](releases/PLAYTEST_README_v0.14.1_ZH.txt)区分本轮反馈和完整读档/联机/长期平衡待办。原.14.1待测ZIP及旧.14.0/.13.43 ZIP原样保留，正式包另用明确名称，不覆盖旧字节；.14.0发行记录继续标已知Bug/被取代。
 
-Package-General.py默认仍校验已验收v0.13.43标签和固定原件。本轮沿用户授权同步修复ZIP，使用`--spec docs/releases/v0.14.1.json --allow-unaccepted`；必须awaiting-user-test、说明含“待游戏验收”、固定原件与源清单一致，不伪造acceptedTag、不覆盖不同字节的同名包。包仅DLL/清单/UTF-8 BOM及CRLF中文说明/SHA256SUMS共4条目，BaseLib、源码、原作档案及存档不入包。
+正式打包使用`python scripts/Package-General.py --spec docs/releases/v0.14.1.json`，必须核验实际v0.14.1标签提交、源清单及两个运行时固定哈希；默认参数仍指旧.13.43，不用于本轮分发。不需--allow-unaccepted；该开关仅用于明确授权的待测包。包共4条目：DLL/清单、UTF-8 BOM及CRLF中文说明、SHA256SUMS；CRC、实际解压、逐文件哈希与说明编码均核对，不含BaseLib、源码、原作档案或存档，不重建、不再部署。
 
-.14.0临时包按game-balance-before原基线完成after→Remove→cleanup，6本体/8其他Mod哈希与集合不变，旧移除收据另存。新部署原before为.work/deployment/game-crab-facing-before.json，after仍对照一致，只部署两个运行时文件；当前等待用户复测与退出后清理。旧版本的本地回归、包生成和用户反馈状态分开，不能把失败包标成已验收。
+.14.0临时包已按game-balance-before原基线清理；.14.1另按.work/deployment/game-crab-facing-before.json完成after→Remove→cleanup，两轮各自6本体/8其他Mod哈希与集合不变。当前receipt=removed，目标目录不存在。正式包保留本轮已测两文件，实际包大小/SHA256和解压证据以发行JSON为准；旧验收包、失败包及待测包均保持原字节。
 
 ## 11. 当前决策、待办与下一步
 
@@ -460,13 +460,13 @@ Package-General.py默认仍校验已验收v0.13.43标签和固定原件。本轮
 - [x] 17英雄头像、选中与驻场轮换语音；科技/塔技能/英雄技能/法术卡图及已核实音效、16塔图标、37非英雄Power显示用途。
 - [x] 8士兵/3事件敌人原作动画、魔眼居中放大/BGM、21牌99组2177帧特效；原作控制器流程及用户明确例外已记录。
 - [x] 将军剧情取材和认可造型、海报v03、7套84帧战斗动画、5项头像/能量美术、2机制图标、商店/火堆24帧及资源入口修复；火堆5秒/商店2秒。
-- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43均获用户包级反馈；两次临时包按各自原基线核验清理。.43验收保持；当前平衡/锚点修复构建为.14.1待测。
+- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43均获用户包级反馈；两次临时包按各自原基线核验清理。.43验收保持；当前.14.1锚点修复已获用户反馈，按本轮原基线清理并保存验收。
 - [x] 六代参考素材归档、媒体/图集导航与原始哈希证据；Lua严格/不完整/失败状态分离，四代原生C++未冒称完整恢复。
 - [x] 三文档当前章节、正式卡牌/兵种导出、素材/实现数量、版本及待办全面核对；历史事实保留在第12节和Git，不再占据AGENTS/总览现状区。
 
 ### 真正待办
 
-- [ ] v0.14.1帝王蟹实战复测及.14.0平衡调整反馈；通过且退出后按game-crab-facing原before执行after→Remove→cleanup，再保存验收提交/标签。
+- [ ] v0.14.0平衡在v0.14.1中的长期试玩评估；本轮用户反馈已通过，不把包级确认扩大为逐张卡牌或全部组合的专项验收。
 
 - [ ] 补齐7个角色视觉接口：地图标记、联机指向/石头/布/剪刀四手势、卡牌轨迹、选角转场。
 - [ ] 补齐4种非英雄Power图标：流血、灼伤、诅咒、联合阵线。其余37用途已接；不把隐藏宿命标记计作缺图。
@@ -1580,7 +1580,7 @@ GeneralMultiplayerCard接原生PowerCmd、CreatureCmd.Heal/GainBlock、PlayerCmd
 
 ### 历次部署清理证据（历史归档）
 
-以下从旧交接区移入，描述各自版本当时的执行，不覆盖第10节当前v0.13.43已清理状态。
+以下从旧交接区移入，描述各自版本当时的执行，不覆盖第10节当前v0.14.1已清理状态。
 
 
 用户确认v0.13.34测试无问题；确认无游戏进程后controller-baseline.py after核验两部署文件归属/哈希，Deploy-General.ps1 -Mode Remove删除，再以cleanup复核game-controller-before.json的6本体/8其他Mod SHA256及完整集合一致，receipt=removed、mods/KingdomGeneral不存在。源码与artifacts保留，验收提交be8fe43及附注标签v0.13.34已保存；不改已有标签，不扩大为完整原生引擎、联机或读档等价。
