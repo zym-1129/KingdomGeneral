@@ -1,0 +1,76 @@
+{
+  "version": "0.13.43",
+  "acceptedTag": "v0.13.43",
+  "acceptedCommit": "2b21b05247c92d113c9647ea0bfa913574efbf1b",
+  "archive": "KingdomGeneral-v0.13.43-试玩版.zip",
+  "zipTimestamp": [
+    2026,
+    10,
+    15,
+    0,
+    0,
+    0
+  ],
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 97692672,
+      "sha256": "3a61d19adc83bd2505450cf547f9fbd1b272b3b2de0130e1733b82bc7be8103a"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 501,
+      "sha256": "1e799fe83bdd86be040402ce316f8a7813ab48ee4d92d1653892b8c954a9ba94"
+    }
+  ],
+  "testedEnvironment": {
+    "platform": "Windows Steam",
+    "game": "v0.111.0 public-beta Build24724944",
+    "BaseLib": "3.4.7"
+  },
+  "dependencySources": [
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127",
+    "https://github.com/Alchyr/BaseLib-StS2/releases"
+  ],
+  "policy": "Exact accepted DLL/manifest only; no rebuild or deployment; BaseLib separate; source/references/saves not included",
+  "packageVerification": {
+    "version": "0.13.43",
+    "acceptedTag": "v0.13.43",
+    "acceptedCommit": "2b21b05247c92d113c9647ea0bfa913574efbf1b",
+    "archive": "KingdomGeneral-v0.13.43-试玩版.zip",
+    "bytes": 93217963,
+    "sha256": "25f63094ee48b39b0182fcb292d32877bee9f6ad3dc7ba662b4b60de6ab67d8f",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 97692672,
+        "sha256": "3a61d19adc83bd2505450cf547f9fbd1b272b3b2de0130e1733b82bc7be8103a"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 501,
+        "sha256": "1e799fe83bdd86be040402ce316f8a7813ab48ee4d92d1653892b8c954a9ba94"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 296,
+        "sha256": "21cef65b96c72fb3f6305ed8ec59c4d149f39be423aba5e82431dcfe0b2ea81a"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 3305,
+        "sha256": "282b5eafc67b087628e68735d6132e08f486ca4abc161fa8edcd199333a81f5d"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": true,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "installationFolderFiles": 2,
+    "zipEntryCount": 4,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF"
+  }
+}

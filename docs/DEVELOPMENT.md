@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-15（Asia/Shanghai）。v0.13.43已获用户“没有问题”游戏反馈；两张专属事件插画已接入并通过本轮包级验收。确认游戏退出后，event-art基线after→Remove→cleanup完成，临时DLL/清单及空目录已删除，6本体/8其他Mod SHA256和完整集合与原before一致。源码实现提交09a67a9；本轮同步验收记录与三份正式文档后保存v0.13.43，不提高游戏版本、不移动旧标签。现有99牌效/99卡图、8士兵与3事件敌人原作动画、7套84帧角色战斗动画、商店2秒/火堆5秒、头像/能量UI、六遗物/三药水及两事件插画均已接入。剩余美术为7个角色视觉接口、4种非英雄Power图标；完整读档、联机组合、逐项音画与长期平衡仍需专项验证。
+更新日期：2026-10-15（Asia/Shanghai）。v0.13.43已完成游戏验收，验收提交2b21b05与附注标签保持。朋友试玩ZIP已生成，93,217,963字节，内含将军DLL/清单、中文安装试玩说明和校验表共4文件；运行时文件与已测包SHA256一致，CRC及实际解压核对通过。BaseLib另行安装，已测环境为Windows/Steam v0.111.0 public-beta＋BaseLib3.4.7。本轮仅打包与同步文档，不重编译、不部署、不提高游戏版本；指定mods/KingdomGeneral仍不存在。现有99牌效/99卡图、物品/事件11静态主题、角色与士兵动画保持；余7角色视觉接口、4非英雄Power图标及读档/联机/逐项音画/平衡专项继续保留。
 
 当前无临时游戏部署。历史版本的清理和局部探针只证明对应轮次范围；当前包验收、原基线及剩余验证见第9—11节，不以旧页首流水覆盖现状。
 
@@ -347,7 +347,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 最新构建为v0.13.43，实现阶段Release零警告零错误。保存的SmokeTests记录含23事件美术、140物品美术、44非战斗动画、65机制图标、27UI、162战斗角色、144事件、99模型/198描述/99升级预览等及既有回归；nativeRenderingTested=false。事件来源54项与两纹理独立原生显示证据在art/general/events/runtime-evidence.json；物品189来源与27纹理独立显示证据在items/runtime-evidence.json。用户本轮确认包没有问题，临时包已清理；不据此宣称每个结局/全部存档或联机组合已专项验收。
 
-[本轮全面核对证据](reference/current-document-audit.json)记录正式数据/实体/资源清单、三文档链接、历史保留及部署原基线。
+[v0.13.43验收时全面核对证据](reference/current-document-audit.json)记录正式数据/实体/资源清单、三文档链接、历史保留及部署原基线。
 
 本次全面文档维护不重新构建、不部署、不重复机制/画面测试；只核对正式数据、源码入口、资源清单、引用、文档一致性及本轮部署原基线。现有构建/探针结果是上一实现阶段证据，不能伪写成本轮新跑测试。
 
@@ -415,9 +415,17 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 唯一授权目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。每轮独立before，确认退出和目标归属后Install；只安装本Mod两文件，不改本体、其他Mod、存档、启用设置。测试后执行本轮after→Remove→cleanup；未知文件/哈希变化先核对，禁止递归删除、覆盖原before或用after替代原基线。下轮从已清理状态新建基线。
 
-验收顺序：用户反馈通过→确认退出→after/Remove/cleanup→同步三文档及正式状态→回读/差异/一致性核验→本地提交→创建新版本附注标签。本轮保存v0.13.43，源码实现09a67a9；标签创建成功后以`git show v0.13.43`读取实际验收提交。不能为避免自引用而预填虚构提交号，不移动旧标签，不补造未测中间版本标签。
+验收顺序：用户反馈通过→确认退出→after/Remove/cleanup→同步三文档及正式状态→回读/差异/一致性核验→本地提交→创建新版本附注标签。v0.13.43验收提交2b21b05与附注标签已保存，源码实现09a67a9；以`git show v0.13.43`读取实际验收提交。不能为避免自引用而预填虚构提交号，不移动旧标签，不补造未测中间版本标签。
 
 纯文档整理不提高游戏版本、不重建/重部署。Git跟踪源码/脚本/测试/正式设计/文档，排除.work、构建物、游戏/依赖/反编译及个人缓存；远程操作另按用户要求。历次清理执行细节归档到第12节。
+
+### 10.1 朋友试玩压缩包
+
+当前可分享包为`artifacts/releases/KingdomGeneral-v0.13.43-试玩版.zip`，93,217,963字节（约93MB），来源为已验收标签v0.13.43/2b21b05；不是重新构建的版本。`scripts/Package-General.py`先校验标签指向、artifacts恰为两个文件、DLL/清单大小和SHA256与验收收据一致，再核对清单与标签源码、固定依赖和has_pck=false。运行时原件保持；打包不接触游戏安装目录或存档。
+
+压缩包4个条目：KingdomGeneral/KingdomGeneral.dll、KingdomGeneral/KingdomGeneral.json、安装与试玩说明.txt、SHA256SUMS.txt。朋友只需把KingdomGeneral文件夹复制到自己的游戏mods目录，并另装BaseLib；中文说明给出Steam浏览本地文件步骤、正确目录层级、启用/重启、卸载和反馈信息。说明采用UTF-8 BOM/CRLF，ZIP中文文件名使用原生UTF-8标志。依赖入口只核对作者[工坊页](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)和[发布页](https://github.com/Alchyr/BaseLib-StS2/releases)，本包不附带前置，不以清单最低版本承诺全部新版组合兼容。
+
+打包使用明确文件白名单、固定条目顺序/时间及DEFLATE；写入后重开检查CRC、完整文件列表/安全相对路径和每份解压字节，再实际解压到.work/share-package-check核对安装层级、SHA256SUMS与说明编码。ZIP SHA256为25f63094ee48b39b0182fcb292d32877bee9f6ad3dc7ba662b4b60de6ab67d8f，旁附.zip.sha256及机器核验JSON；版本、两运行时原件和包内文件哈希/检查范围保存在[发行记录](releases/v0.13.43.json)，说明源为[中文试玩说明](releases/PLAYTEST_README_ZH.txt)。没有重新构建/机制测试/游戏部署，指定临时mods目录仍不存在；本轮保存打包与文档提交，不移动v0.13.43验收标签。
 
 ## 11. 当前决策、待办与下一步
 
