@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-15（Asia/Shanghai）。v0.14.1帝王蟹转向锚点修复已获用户“没有问题”游戏反馈，保留v0.14.0全部平衡、99牌效与99卡图。原生死亡转向8项、独立引擎转向162项及既有完整回归通过；确认游戏退出后，game-crab-facing原before→after→Remove→cleanup已完成，临时DLL/清单及空目录已删除，6本体/8其他Mod哈希与完整集合一致。实现提交98fc926；本轮已保存v0.14.1附注标签（验收提交69e0172），正式试玩ZIP已生成并解压核验，旧标签与旧ZIP保持，v0.14.0失败包无验收标签。余7角色视觉接口、4非英雄Power图标及完整读档/联机/长期平衡专项。
+更新日期：2026-10-15（Asia/Shanghai）。v0.14.1帝王蟹转向锚点修复已获用户“没有问题”游戏反馈，保留v0.14.0全部平衡、99牌效与99卡图。原生死亡转向8项、独立引擎转向162项及既有完整回归通过；确认游戏退出后，game-crab-facing原before→after→Remove→cleanup已完成，验收轮临时DLL/清单及空目录已删除、6本体/8其他Mod基线一致；随后按用户要求重新部署同版供游玩，当前安装状态见部署章节。实现提交98fc926；本轮已保存v0.14.1附注标签（验收提交69e0172），正式试玩ZIP已生成并解压核验，旧标签与旧ZIP保持，v0.14.0失败包无验收标签。余7角色视觉接口、4非英雄Power图标及完整读档/联机/长期平衡专项。
 
-当前v0.14.1已获用户“没有问题，保存版本，更新一下压缩包和3个文档”反馈。检查无SlayTheSpire2进程，执行crab-facing-baseline.py after、Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、目标目录不存在，game-crab-facing-before/after/cleanup.json的6本体/8其他Mod哈希及集合一致。.14.0失败包已按旧game-balance原before清理。本轮只做验收、文档与分发，不重复构建或游戏测试。
+用户随后要求部署用于游玩，现已重新安装已验收v0.14.1，仅含原已测DLL/清单；独立基线为.work/deployment/game-personal-play-0141-before.json，after核验6本体/8其他Mod哈希及集合一致，receipt=installed-awaiting-user-test。当前保留供用户游玩，结束并退出后按本轮receipt执行Remove及python .work/personal-play-0141-baseline.py cleanup；不得误用上一轮清理状态。验收标签、正式ZIP和牌效保持。
 
 ## 1. 接手时先读
 
@@ -427,7 +427,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-本轮v0.14.1用户反馈“没有问题”。确认无SlayTheSpire2进程后，执行crab-facing-baseline.py after核验收据、两文件和原基线，再执行Deploy-General.ps1 -Mode Remove与cleanup。receipt=removed、指定mods/KingdomGeneral不存在；game-crab-facing-before/after/cleanup.json的6本体/8其他Mod SHA256及完整集合一致。仅删除已核实的DLL、清单和空目录，源码/artifacts保留；已测运行时两文件哈希锁定，不重建、不重跑此前测试。
+v0.14.1验收阶段已完成game-crab-facing原before→after→Remove→cleanup；该清理证据保留。用户随后要求部署用于游玩，现已重新安装已验收v0.14.1，仅含原已测DLL/清单；独立基线为.work/deployment/game-personal-play-0141-before.json，after核验6本体/8其他Mod哈希及集合一致，receipt=installed-awaiting-user-test。当前保留供用户游玩，结束并退出后按本轮receipt执行Remove及python .work/personal-play-0141-baseline.py cleanup；不得误用上一轮清理状态。验收标签、正式ZIP和牌效保持。 本次只部署既有验收包，不重建、不重复运行牌效测试，不新增或移动验收标签。
 
 唯一授权目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。每轮独立before，确认退出和目标归属后Install；只安装本Mod两文件，不改本体、其他Mod、存档、启用设置。测试后执行本轮after→Remove→cleanup；未知文件/哈希变化先核对，禁止递归删除、覆盖原before或用after替代原基线。下轮从已清理状态新建基线。
 
@@ -441,7 +441,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 正式打包使用`python scripts/Package-General.py --spec docs/releases/v0.14.1.json`，必须核验实际v0.14.1标签提交、源清单及两个运行时固定哈希；默认参数仍指旧.13.43，不用于本轮分发。不需--allow-unaccepted；该开关仅用于明确授权的待测包。包共4条目：DLL/清单、UTF-8 BOM及CRLF中文说明、SHA256SUMS；CRC、实际解压、逐文件哈希与说明编码均核对，不含BaseLib、源码、原作档案或存档，不重建、不再部署。
 
-.14.0临时包已按game-balance-before原基线清理；.14.1另按.work/deployment/game-crab-facing-before.json完成after→Remove→cleanup，两轮各自6本体/8其他Mod哈希与集合不变。当前receipt=removed，目标目录不存在。正式包保留本轮已测两文件，正式ZIP为93,218,754字节，SHA256=26dd26951841d388653d2350c4eca9c601befc6bfc26f836ddc866fb31cda7e6；CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF全部通过，详细证据见发行JSON；旧验收包、失败包及待测包均保持原字节。
+.14.0临时包已按game-balance-before原基线清理；.14.1另按.work/deployment/game-crab-facing-before.json完成after→Remove→cleanup，两轮各自6本体/8其他Mod哈希与集合不变。验收轮receipt=removed、目标目录已清理；随后用户要求重新部署供游玩，当前安装和独立基线见第10节。正式包保留本轮已测两文件，正式ZIP为93,218,754字节，SHA256=26dd26951841d388653d2350c4eca9c601befc6bfc26f836ddc866fb31cda7e6；CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF全部通过，详细证据见发行JSON；旧验收包、失败包及待测包均保持原字节。
 
 ## 11. 当前决策、待办与下一步
 
