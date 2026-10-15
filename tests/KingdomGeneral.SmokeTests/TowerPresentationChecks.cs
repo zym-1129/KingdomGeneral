@@ -29,7 +29,7 @@ internal static class TowerPresentationChecks
         {
             node.ToggleIsInteractable(false);
             Check(_lastInteractable, "Native pet setup must keep soldier HP and damage VFX enabled");
-            Check(new GeneralSoldierAttackIntent((GeneralSoldier)soldier!.Monster!).GetIntentLabel(Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), soldier).GetFormattedText() == "2", "Native single attack format shows militia damage");
+            Check(new GeneralSoldierAttackIntent((GeneralSoldier)soldier!.Monster!).GetIntentLabel(Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), soldier).GetFormattedText() == "1", "Native single attack format shows militia damage");
             soldier.LoseHpInternal(100, ValueProp.Unpowered);
             node.ToggleIsInteractable(false);
             Check(!_lastInteractable, "Dead soldiers retain native hiding behavior");
@@ -65,21 +65,21 @@ internal static class TowerPresentationChecks
                 var expected = choice.Kind switch
                 {
                     GeneralTowerKind.Archers => $"造成{new[] { 1, 2, 4 }[level - 1]}点伤害",
-                    GeneralTowerKind.Mages => $"造成{new[] { 3, 5, 7 }[level - 1]}点伤害",
+                    GeneralTowerKind.Mages => $"造成{new[] { 4, 6, 8 }[level - 1]}点伤害",
                     GeneralTowerKind.Artillery => $"伤害增加{level * 3}",
-                    _ => new[] { "民兵（6生命／2攻击）", "步兵（8生命／3攻击）", "骑士（10生命／4攻击）" }[level - 1]
+                    _ => new[] { "民兵（3生命／1攻击）", "步兵（4生命／2攻击）", "骑士（5生命／3攻击）" }[level - 1]
                 };
                 Check(text.Contains(expected) && !text.Contains("choiceDescription") && !text.Contains('{'),
                     $"Namespaced {choice.Kind} {level} selection has resolved Chinese description");
             }
             var entity = await GeneralSoldierCmd.Summon(context, player, level);
             var intent = new GeneralSoldierAttackIntent((GeneralSoldier)entity!.Monster!);
-            Check(intent.GetIntentLabel(new[] { player.Creature }, entity).GetFormattedText() == $"{level + 1}", "Each species uses native numeric intent format");
+            Check(intent.GetIntentLabel(new[] { player.Creature }, entity).GetFormattedText() == $"{level}", "Each species uses native numeric intent format");
             Check(intent.GetAnimation(Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), entity) == "attack_1", "Native low-damage attack icon animation reused");
             var tip = (MegaCrit.Sts2.Core.Localization.LocString)typeof(GeneralSoldierAttackIntent)
                 .GetMethod("GetIntentDescription", BindingFlags.NonPublic | BindingFlags.Instance)!
                 .Invoke(intent, new object[] { Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), entity })!;
-            Check(tip.GetFormattedText().Contains($"造成{level + 1}点基础伤害")
+            Check(tip.GetFormattedText().Contains($"造成{level}点基础伤害")
                 && tip.GetFormattedText().Contains("你的回合结束"), "Namespaced intent hover describes allied end-turn attack");
             Check(entity.Monster!.NextMove.Intents.Count == 0, "Icon does not add an executable enemy-turn move");
         }

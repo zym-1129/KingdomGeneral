@@ -101,11 +101,11 @@ internal static class GeneralPotionChecks
             Check(player.UnlockState.Potions.Intersect(potions).Count() == 3, "All potions unlocked in native compendium");
             var elixir = Potion<GeneralElixirOfMight>(); await Use(elixir);
             var troop = GeneralSoldierCmd.Active(player).Single();
-            Check(troop.Monster is GeneralFootman && troop.MaxHp == 8 && troop.CurrentHp == 8, "Elixir summons one normal infantry");
+            Check(troop.Monster is GeneralFootman && troop.MaxHp == 4 && troop.CurrentHp == 4, "Elixir summons one normal infantry");
             Check(GeneralTowerCmd.Get(player, GeneralTowerKind.Barracks) is null && enemy.CurrentHp == 100, "Elixir needs no barracks and does not command immediate attacks");
-            Reset(); await PowerCmd.Apply<GeneralFineArmorPower>(context, player.Creature, 1, player.Creature, null);
+            Reset(); await PowerCmd.Apply<GeneralFineArmorPower>(context, player.Creature, 2, player.Creature, null);
             await Use(Potion<GeneralElixirOfMight>());
-            Check(GeneralSoldierCmd.Active(player).Single().MaxHp == 10, "Potion infantry receives existing summon technology");
+            Check(GeneralSoldierCmd.Active(player).Single().MaxHp == 6, "Potion infantry receives existing summon technology");
 
             Reset(); for (var i = 0; i < 3; i++) await GeneralSoldierCmd.Summon(context, player, 1);
             var old = GeneralSoldierCmd.Active(player).ToArray(); await Use(Potion<GeneralElixirOfMight>());
@@ -173,7 +173,7 @@ internal static class GeneralPotionChecks
             var gold = player.Gold; await CreatureCmd.GainBlock(player.Creature, 20, ValueProp.Unpowered, null);
             await Use(Potion<GeneralCorruptedPotion>());
             Check(player.PlayerCombatState.Energy == beforeEnergy + 1, "Four constructions trigger Sun Gem once");
-            Check(player.Creature.CurrentHp == 73 && player.Creature.Block == 20 && GeneralSoldierCmd.Active(player).Single().CurrentHp == 6,
+            Check(player.Creature.CurrentHp == 73 && player.Creature.Block == 20 && GeneralSoldierCmd.Active(player).Single().CurrentHp == 3,
                 "Self loss ignores block/soldiers and knowledge multiplication");
             Check(player.Gold == gold && hammer.DisplayAmount == 0 && enemy.CurrentHp == 100 && enemy.GetPower<PoisonPower>() is null,
                 "Potion self-loss triggers no attack, gold or poison");

@@ -1,0 +1,83 @@
+{
+  "version": "0.14.0",
+  "status": "awaiting-user-test",
+  "acceptedTag": null,
+  "acceptedCommit": null,
+  "archive": "KingdomGeneral-v0.14.0-平衡试玩版.zip",
+  "zipTimestamp": [
+    2026,
+    10,
+    15,
+    0,
+    0,
+    0
+  ],
+  "readme": "docs/releases/PLAYTEST_README_v0.14.0_ZH.txt",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 97693184,
+      "sha256": "7e6e1575bf9eb383afebb274ba0601472f64ffac80788786fdbe68cb72da1765"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 505,
+      "sha256": "ae041ae10065942272c2e04489b52e017dffe1fb41c71e496ecbdddb5e198b37"
+    }
+  ],
+  "testedEnvironment": {
+    "platform": "Windows Steam",
+    "game": "v0.111.0 public-beta Build24724944",
+    "BaseLib": "3.4.7"
+  },
+  "dependencySources": [
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127",
+    "https://github.com/Alchyr/BaseLib-StS2/releases"
+  ],
+  "policy": "Pinned locally validated DLL/manifest; awaiting game feedback; BaseLib separate; existing v0.13.43 archive and acceptance tag untouched",
+  "packageVerification": {
+    "version": "0.14.0",
+    "acceptedTag": null,
+    "acceptedCommit": null,
+    "archive": "KingdomGeneral-v0.14.0-平衡试玩版.zip",
+    "bytes": 93218472,
+    "sha256": "d065aaecd734240f007252fa9061937e356356011872b9b4f6b36ef013c8724b",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 97693184,
+        "sha256": "7e6e1575bf9eb383afebb274ba0601472f64ffac80788786fdbe68cb72da1765"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 505,
+        "sha256": "ae041ae10065942272c2e04489b52e017dffe1fb41c71e496ecbdddb5e198b37"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 296,
+        "sha256": "219cd104b6ba793b965f0b12831358ce486660930dbf9f495cb9aa594c6f2dae"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 4145,
+        "sha256": "e2e2b72ec4dfe20fd67c28281b7d2ceffdd923b6ff5c4ca566aca3fefe316c47"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": false,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": true,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "installationFolderFiles": 2,
+    "zipEntryCount": 4,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
+    "oldArchiveUnchanged": true,
+    "unacceptedOptInEnforced": true,
+    "acceptedBaselineGuardPreserved": true
+  }
+}

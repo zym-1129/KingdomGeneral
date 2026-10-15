@@ -25,7 +25,7 @@ public static class GeneralCombatPatches
         harmony.CreateClassProcessor(typeof(ArtilleryPenetration)).Patch();
         harmony.CreateClassProcessor(typeof(SoldierIgnoresWeak)).Patch();
         harmony.CreateClassProcessor(typeof(GeneralSoldierDamagePatches)).Patch();
-        harmony.CreateClassProcessor(typeof(SoldierIgnoresPersonalHive)).Patch();
+        harmony.CreateClassProcessor(typeof(SoldierPersonalHiveRecipient)).Patch();
         harmony.CreateClassProcessor(typeof(ConstructionChoiceText)).Patch();
         harmony.CreateClassProcessor(typeof(HeroPassiveStrength)).Patch();
         harmony.CreateClassProcessor(typeof(AttributedPoison)).Patch();
@@ -109,15 +109,15 @@ public static class GeneralCombatPatches
     }
 
     [HarmonyPatch(typeof(PersonalHivePower), nameof(PersonalHivePower.AfterDamageReceived))]
-    private static class SoldierIgnoresPersonalHive
+    private static class SoldierPersonalHiveRecipient
     {
-        private static bool Prefix(Creature? dealer, ref Task __result)
+        private static void Prefix(ref Creature? dealer)
         {
-            // Soldiers do not provoke Hive's status cards. Return a completed
-            // task so the native damage/turn-end pipeline can keep awaiting it.
-            if (dealer?.Monster is not GeneralSoldier) return true;
-            __result = Task.CompletedTask;
-            return false;
+            // Hive's native command expects dealer.Player. Normalize only this
+            // method's recipient argument, leaving actual damage/Thorns ownership
+            // untouched. Native stacks, blocked hits, cards and timing all remain.
+            if (dealer?.Monster is GeneralSoldier && dealer.PetOwner is { } player)
+                dealer = player.Creature;
         }
     }
 

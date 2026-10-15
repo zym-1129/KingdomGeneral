@@ -76,7 +76,7 @@ internal static class FourthTierTowerCombatChecks
             await archer.BeforeHandDraw(p,context,s);
             Check(e.GetPowerAmount<StrengthPower>() == 0, "Rangers first owner start waits");
             await archer.BeforeHandDraw(p,context,s);
-            Check(e.GetPowerAmount<StrengthPower>() == -2 && other.GetPowerAmount<StrengthPower>() == -2, "Second start debuffs all living enemies");
+            Check(e.GetPowerAmount<StrengthPower>() == -1 && other.GetPowerAmount<StrengthPower>() == -1, "Second start debuffs all living enemies");
             await Activate(p,GeneralTowerBranch.Musketeers);
             // Remove other target so the exact random single shot is deterministic.
             await CreatureCmd.Escape(other);
@@ -86,7 +86,7 @@ internal static class FourthTierTowerCombatChecks
             await archer.AfterCardPlayed(context,Play(strike));
             Check(e.CurrentHp == 92, "Musketeer counter retained across branch switch, no early burst");
             await archer.AfterCardPlayed(context,Play(strike));
-            Check(e.CurrentHp == 64, "Third shot adds one 24 burst, ignores fixed shot modifiers");
+            Check(e.CurrentHp == 70, "Third shot adds one 18 burst, ignores fixed shot modifiers");
             await Activate(p,GeneralTowerBranch.ArcaneArchers);
             e.GainBlockInternal(40); e.SetCurrentHpInternal(100);
             await archer.AfterCardPlayed(context,Play(strike));
@@ -115,29 +115,32 @@ internal static class FourthTierTowerCombatChecks
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.HolyOrder);
             var barracks=p.Creature.GetPower<GeneralBarracksTowerPower>()!;
             var paladin=GeneralSoldierCmd.Active(p).Last();
-            Check(paladin.Monster is GeneralPaladin && paladin.MaxHp==12,"Actual IV upgrade summons current paladin, no extra knight");
+            Check(paladin.Monster is GeneralPaladin && paladin.MaxHp==8,"Actual IV upgrade summons current paladin, no extra knight");
             paladin.SetCurrentHpInternal(4);
             await ((GeneralPaladin)paladin.Monster!).BeforeSideTurnStart(context,CombatSide.Player,[p.Creature],s);
-            Check(paladin.CurrentHp==8,"Paladin heals four on owner start");
+            Check(paladin.CurrentHp==7,"Paladin heals three on owner start");
             await ((GeneralPaladin)paladin.Monster!).BeforeSideTurnEnd(context,CombatSide.Player,[p.Creature]);
             Check(e.CurrentHp==97,"First paladin turn is natural three only");
             await ((GeneralPaladin)paladin.Monster!).BeforeSideTurnStart(context,CombatSide.Player,[p.Creature],s);
             await ((GeneralPaladin)paladin.Monster!).BeforeSideTurnEnd(context,CombatSide.Player,[p.Creature]);
-            Check(paladin.CurrentHp==12 && e.CurrentHp==91,"Second turn holy strike six replaces natural three");
+            Check(paladin.CurrentHp==8 && e.CurrentHp==93,"Second turn holy strike four replaces natural three");
             await barracks.BeforeHandDraw(p,context,s);
-            Check(barracks.RecruitmentProgress==1,"IV barracks keeps two-turn recruitment clock");
+            Check(barracks.RecruitmentProgress==1,"IV barracks keeps three-turn recruitment clock");
             await Activate(p,GeneralTowerBranch.BladeSingers);
             Check(barracks.RecruitmentProgress==1 && GeneralSoldierCmd.Active(p).Last()==paladin,"Branch replacement preserves waiting progress and existing paladin");
             await barracks.BeforeHandDraw(p,context,s);
+            Check(barracks.RecruitmentProgress==2 && GeneralSoldierCmd.Active(p).Last()==paladin,"Blade branch also waits three turns");
+            await barracks.BeforeHandDraw(p,context,s);
             Check(GeneralSoldierCmd.Active(p).Last().Monster is GeneralBladeSinger,"Next automatic recruitment uses current blade singer branch");
             await Activate(p,GeneralTowerBranch.Barbarians); await barracks.BeforeHandDraw(p,context,s);
+            Check(barracks.RecruitmentProgress==1,"Barbarians wait first turn"); await barracks.BeforeHandDraw(p,context,s);
             var barbarian=GeneralSoldierCmd.Active(p).Last();
-            Check(barbarian.Monster is GeneralBarbarian && barbarian.MaxHp==8,"Barbarian recruits each owner start");
+            Check(barbarian.Monster is GeneralBarbarian && barbarian.MaxHp==6,"Barbarian recruits each second owner start");
             other=SpellCombatChecks.AddEnemy(s); var hp=e.CurrentHp;
             await PowerCmd.Apply<WeakPower>(context,barbarian,3,null,null);
             await PowerCmd.Apply<VulnerablePower>(context,e,3,null,null);
             await GeneralSoldierCmd.Attack(context,barbarian,e);
-            Check(e.CurrentHp==hp-7 && other.CurrentHp==98,"Barbarian five accepts vulnerable and ignores weak; swirl two to others");
+            Check(e.CurrentHp==hp-6 && other.CurrentHp==98,"Barbarian four accepts vulnerable and ignores weak; swirl two to others");
 
             (s,p,e)=New(); await GeneralTowerCmd.SelectBranch(context,p,GeneralTowerBranch.BladeSingers,null);
             // At I the branch is dormant. Remove the three ordinary soldiers by filling with blades.
@@ -147,15 +150,15 @@ internal static class FourthTierTowerCombatChecks
             await GeneralSoldierCmd.SummonBarracks(context,p); await GeneralSoldierCmd.SummonBarracks(context,p);
             var blade=GeneralSoldierCmd.Active(p)[0];
             await GeneralSoldierCmd.Attack(context,blade,e);
-            Check(e.CurrentHp==94,"Blade natural attack is same target three twice");
+            Check(e.CurrentHp==96,"Blade natural attack is same target two twice");
             blade.SetCurrentHpInternal(5); p.Creature.GainBlockInternal(4);
             await CreatureCmd.Damage(context,p.Creature,24,ValueProp.Move,e,null,null);
             Check(blade.IsDead && p.Creature.CurrentHp==75 && p.Creature.Block==0,"Block first, blade consumes entire remaining attack without overflow");
             var nextBlade=GeneralSoldierCmd.Active(p)[0];
             await CreatureCmd.Damage(context,p.Creature,3,ValueProp.Unpowered|ValueProp.Unblockable,e,null,null);
-            Check(p.Creature.CurrentHp==72 && nextBlade.CurrentHp==10,"Blade does not absorb status HP loss");
+            Check(p.Creature.CurrentHp==72 && nextBlade.CurrentHp==6,"Blade does not absorb status HP loss");
             var intent=new GeneralSoldierMultiAttackIntent((GeneralSoldier)nextBlade.Monster!);
-            Check(intent.GetTotalDamage([],nextBlade)==6 && intent.Repeats==2,"Native multi intent displays blade attack twice");
+            Check(intent.GetTotalDamage([],nextBlade)==4 && intent.Repeats==2,"Native multi intent displays blade attack twice");
             Check(intent.GetIntentLabel([],nextBlade).GetFormattedText().Contains('2'),"Native multi-hit label formats repeat count");
 
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.Sorcerer);
@@ -181,7 +184,7 @@ internal static class FourthTierTowerCombatChecks
             await NextSkills();
             Check(GeneralSoldierCmd.Active(p).Count==before,"Mausoleum first IV action does not summon");
             await NextSkills();
-            Check(GeneralSoldierCmd.Active(p).Last().Monster is GeneralGargoyle && GeneralSoldierCmd.Active(p).Last().MaxHp==10,"Mausoleum second action summons ten HP two attack gargoyle");
+            Check(GeneralSoldierCmd.Active(p).Last().Monster is GeneralGargoyle && GeneralSoldierCmd.Active(p).Last().MaxHp==5,"Mausoleum second action summons five HP two attack gargoyle");
             Check(e.GetPowerAmount<DexterityPower>()==-3,"Mage branches reduce dexterity once per action");
 
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.BlazingGem); mage=p.Creature.GetPower<GeneralMageTowerPower>()!;
@@ -207,11 +210,11 @@ internal static class FourthTierTowerCombatChecks
             await artillery.AfterCardPlayed(context,Play(rain));
             Check(e.Block==20,"Missiles once per owner turn");
             await Activate(p,GeneralTowerBranch.Dwaarp); await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.Block==16 && e.GetPowerAmount<GeneralBurnPower>()==2,"Dwaarp furnace four plus two burn");
+            Check(e.Block==12 && e.GetPowerAmount<GeneralBurnPower>()==3,"Dwaarp furnace eight plus three burn");
             await Activate(p,GeneralTowerBranch.BattleMecha); await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.Block==16,"Reentering T200 does not reset first group use");
+            Check(e.Block==12,"Reentering T200 does not reset first group use");
             await artillery.BeforeHandDraw(p,context,s);await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.CurrentHp==86 && e.Block==0,"Owner start resets two ten missiles");
+            Check(e.CurrentHp==82 && e.Block==0,"Owner start resets two ten missiles");
 
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.Tesla); artillery=p.Creature.GetPower<GeneralArtilleryTowerPower>()!;
             other=SpellCombatChecks.AddEnemy(s); strike=s.CreateCard(ModelDb.Card<GeneralStrike>(),p);

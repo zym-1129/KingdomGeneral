@@ -66,9 +66,9 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
             }
             else
             {
-                await GeneralTowerDamage.All(context, Owner, 4);
+                await GeneralTowerDamage.All(context, Owner, 8);
                 foreach (var target in GeneralTowerDamage.Enemies(Owner))
-                    await PowerCmd.Apply<GeneralBurnPower>(context, target, 2, Owner, null);
+                    await PowerCmd.Apply<GeneralBurnPower>(context, target, 3, Owner, null);
             }
         }
         else _splash?.Remove(play.Card);

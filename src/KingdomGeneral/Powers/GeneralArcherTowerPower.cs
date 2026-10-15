@@ -40,14 +40,14 @@ public sealed class GeneralArcherTowerPower : GeneralTowerPower
         {
             progress.Actions = 0;
             foreach (var enemy in GeneralTowerDamage.Enemies(Owner)) affected.Add(enemy);
-            await GeneralTowerDamage.All(context, Owner, branch == GeneralTowerBranch.Musketeers ? 24 : 8,
+            await GeneralTowerDamage.All(context, Owner, branch == GeneralTowerBranch.Musketeers ? 18 : 8,
                 GeneralTowerDamage.FixedArrow | (branch == GeneralTowerBranch.ArcaneArchers ? ValueProp.Unblockable : 0), kind: GeneralTowerKind.Archers);
             if (branch == GeneralTowerBranch.ArcaneArchers && GeneralTowerCmd.RandomEnemy(Owner) is { } weakTarget)
                 await PowerCmd.Apply<WeakPower>(context, weakTarget, 1, Owner, null);
         }
         if (Owner.GetPower<GeneralBloodlettingPower>() is { } blood)
             foreach (var enemy in affected.Where(e => e.IsAlive && e.CombatState == Owner.CombatState))
-                await PowerCmd.Apply<GeneralBleedPower>(context, enemy, 3 * blood.Amount, Owner, null);
+                await PowerCmd.Apply<GeneralBleedPower>(context, enemy, 2 * blood.Amount, Owner, null);
         await GeneralTowerCmd.RecordAction(context, Owner.Player!, Kind);
     }
     public override async Task BeforeHandDraw(Player player, PlayerChoiceContext context, ICombatState state)
@@ -56,6 +56,6 @@ public sealed class GeneralArcherTowerPower : GeneralTowerPower
         if (++Progress.Turns < 2) return;
         Progress.Turns = 0;
         foreach (var target in GeneralTowerDamage.Enemies(Owner))
-            await PowerCmd.Apply<StrengthPower>(context, target, -2, Owner, null);
+            await PowerCmd.Apply<StrengthPower>(context, target, -1, Owner, null);
     }
 }

@@ -11,8 +11,8 @@ namespace KingdomGeneral.Cards.Models;
 public sealed class GeneralRainOfFire : GeneralSpellCard
 {
     public GeneralRainOfFire() : base("GENERAL_RAIN_OF_FIRE") { }
-    public override int CooldownTurns => 2;
-    protected override CardKeyword CooldownKeyword => GeneralSpellKeywords.Cooldown2;
+    public override int CooldownTurns => 3;
+    protected override CardKeyword CooldownKeyword => GeneralSpellKeywords.Cooldown3;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(14m, ValueProp.Move), new DynamicVar("Burn", 4m)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

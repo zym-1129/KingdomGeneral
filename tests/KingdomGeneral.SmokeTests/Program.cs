@@ -160,6 +160,7 @@ var soldierHiveCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType(
 var heroAudioCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("HeroAudioChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var heroCombatCases = await HeroCombatChecks.Run();
+var balanceCombatCases = await BalanceCombatChecks.Run();
 var heroPortraitCases = HeroPortraitChecks.Run();
 var technologyPortraitCases = TechnologyPortraitChecks.Run();
 var towerSkillPortraitCases = TowerSkillPortraitChecks.Run();
@@ -195,7 +196,7 @@ var selectionPosterCases = (int)Assembly.GetExecutingAssembly().GetType("Selecti
 var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("CharacterAnimationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 Console.WriteLine(JsonSerializer.Serialize(new { eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -261,6 +262,8 @@ void CheckUpgradeHighlight()
         if (id == "GENERAL_REINFORCEMENTS") expected = new[] { "2" };
         if (id == "GENERAL_BRAVE_CHARGE") expected = new[] { "三" };
         if (id == "GENERAL_REPEATING_CROSSBOW") expected = new[] { "六" };
+        if (id == "GENERAL_THUNDER_STRIKE") expected = new[] { "9", "四" };
+        if (id == "GENERAL_REBUILD_LINE") expected = new[] { "步" };
         if (id == "GENERAL_QUICK_CAST") expected = new[] { "\n抽1张牌。" };
         Require(greenParts.SequenceEqual(expected),
             "Only changed effect fields may be green: " + id + " => " + rendered);
@@ -289,8 +292,8 @@ void CheckDescription(object card, JsonElement definition, bool upgraded)
     if (definition.GetProperty("id").GetString() == "GENERAL_RAIN_OF_FIRE")
     {
         expected = "对所有敌人造成" + (upgraded ? "18" : "14") + "点伤害。\n给予所有敌人" + (upgraded ? "6" : "4") + "层灼伤。";
-        Require(Regex.Matches(StripTags(rendered), "法术").Count == 1 && Regex.Matches(StripTags(rendered), "冷却2").Count == 1,
-            "Spell and Cooldown2 append exactly once through keyword attributes.");
+        Require(Regex.Matches(StripTags(rendered), "法术").Count == 1 && Regex.Matches(StripTags(rendered), "冷却3").Count == 1,
+            "Spell and Cooldown3 append exactly once through keyword attributes.");
     }
     Require(StripTags(rendered).Contains(StripTags(expected)), "Displayed current effect: " + Read(card, "DesignId"));
     foreach (var keyword in definition.GetProperty("standardKeywords").EnumerateArray())

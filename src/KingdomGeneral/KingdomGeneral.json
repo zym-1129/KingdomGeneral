@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（专属事件美术）",
+  "name": "王国保卫战：将军（平衡调整）",
   "author": "KingdomGeneral Mod Project",
-  "description": "接入安布拉的封印、决战全视之魔眼两张事件插画；保留遗物药水美术与火堆五秒循环。",
-  "version": "0.13.43",
+  "description": "调整士兵、兵营、四级塔、流血和30张卡牌；士兵伤害逐段触发月铸剑刃，并正常触发人体蜂巢。",
+  "version": "0.14.0",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

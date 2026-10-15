@@ -25,7 +25,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
     })];
     public override int CooldownTurns => Spec.Cooldown;
     protected override CardKeyword CooldownKeyword => Spec.Cooldown switch
-    { 1 => GeneralSpellKeywords.Cooldown1, 3 => GeneralSpellKeywords.Cooldown3, _ => GeneralSpellKeywords.Cooldown2 };
+    { 1 => GeneralSpellKeywords.Cooldown1, 3 => GeneralSpellKeywords.Cooldown3, 4 => GeneralSpellKeywords.Cooldown4, _ => GeneralSpellKeywords.Cooldown2 };
     public override IEnumerable<CardKeyword> CanonicalKeywords => Spec.Tower
         ? [..base.CanonicalKeywords, GeneralSpellKeywords.Tower] : base.CanonicalKeywords;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
@@ -53,7 +53,8 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
             "GENERAL_REPEATING_CROSSBOW" => V(5, 6),
             "GENERAL_BRAVE_CHARGE" => troops.Length * V(2, 3),
             "GENERAL_DRAGON_BREATH" => 5,
-            "GENERAL_THUNDER_STRIKE" or "GENERAL_FOUR_FRONT_ASSAULT" => 3,
+            "GENERAL_THUNDER_STRIKE" => V(3, 4),
+            "GENERAL_FOUR_FRONT_ASSAULT" => 3,
             "GENERAL_RAIN_OF_ARROWS" => Owner.Creature.GetPower<GeneralArcherTowerPower>()?.Level ?? 0,
             _ => 1
         };
@@ -64,11 +65,11 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
             await Attack(context, play, damage, hits, target, DesignId == "GENERAL_BUILD_ARCHERS" || TargetType == TargetType.RandomEnemy);
         }
         if (DesignId == "GENERAL_FROZEN_FRONT" && target is { IsAlive: true })
-            await Attack(context, play, target.MaxHp * V(15, 20) / 100m, 1, target);
+            await Attack(context, play, target.MaxHp * V(10, 15) / 100m, 1, target);
         if (Spec.Block > 0)
         {
             var amount = DynamicVars.Block.BaseValue;
-            if (DesignId == "GENERAL_HOLD_THE_LINE") amount += troops.Length;
+            if (DesignId == "GENERAL_HOLD_THE_LINE") amount += 2 * troops.Length;
             if (DesignId == "GENERAL_WE_CAN_HOLD" && Owner.Creature.CurrentHp * 2 <= Owner.Creature.MaxHp) amount *= 2;
             await CreatureCmd.GainBlock(Owner.Creature, amount, ValueProp.Move, play);
         }
@@ -96,20 +97,20 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                 if (GeneralHeroCmd.All(Owner).Count > 0) await CardPileCmd.Draw(context, V(1, 2), Owner); break;
             case "GENERAL_ARTILLERY_COVER":
                 await AllDebuff<GeneralBurnPower>(context, V(4, 6) + (Owner.Creature.HasPower<GeneralArtilleryTowerPower>() ? V(2, 3) : 0)); break;
-            case "GENERAL_ICE_LANCE": await Debuff<WeakPower>(context, target, V(1, 2)); break;
-            case "GENERAL_SOUL_IMPACT": await AllDebuff<StrengthPower>(context, -2); break;
+            case "GENERAL_ICE_LANCE": await Debuff<WeakPower>(context, target, 2); break;
+            case "GENERAL_SOUL_IMPACT": await AllDebuff<StrengthPower>(context, -V(1, 2)); break;
             case "GENERAL_EMERGENCY_BUILD":
                 foreach (var troop in troops) await CreatureCmd.GainMaxHp(troop, V(6, 8)); break;
             case "GENERAL_ROTATE_GUARDS":
                 await Retrieve(context, Owner.PlayerCombatState!.DiscardPile.Cards.ToArray(), V(1, 2)); break;
-            case "GENERAL_SCOUT_REPORT": await PowerCmd.Apply<VigorPower>(context, Owner.Creature, V(3, 5), Owner.Creature, this); break;
+            case "GENERAL_SCOUT_REPORT": await PowerCmd.Apply<VigorPower>(context, Owner.Creature, V(2, 3), Owner.Creature, this); break;
             case "GENERAL_SUPPLY_LINE": await PowerCmd.Apply<GeneralNextTurnBlockPower>(context, Owner.Creature, V(6, 8), Owner.Creature, this); break;
             case "GENERAL_FOCUSED_MEDITATION":
                 var cooling = GeneralCooldownPile.For(Owner)!.Cards.OfType<GeneralSpellCard>().Where(c => c.RemainingCooldown > 1).Cast<CardModel>().ToArray();
                 foreach (var card in await Select(context, cooling, 1))
                     ((GeneralSpellCard)card).RemainingCooldown = Math.Max(1, ((GeneralSpellCard)card).RemainingCooldown - V(1, 2)); break;
             case "GENERAL_QUICK_CAST":
-                var count = Math.Min(2, Enum.GetValues<GeneralTowerKind>().Count(k => GeneralTowerCmd.Get(Owner, k) is not null));
+                var count = Enum.GetValues<GeneralTowerKind>().Count(k => GeneralTowerCmd.Get(Owner, k) is not null);
                 await PlayerCmd.GainEnergy(count, Owner); await CardPileCmd.Draw(context, count + V(0, 1), Owner); break;
             case "GENERAL_RUNE_SHIELD": await PowerCmd.Apply<GeneralTurnTowerDamagePower>(context, Owner.Creature, V(4, 6), Owner.Creature, this); break;
             case "GENERAL_HOLY_AEGIS": await AllDebuff<WeakPower>(context, V(2, 3)); break;
@@ -133,7 +134,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                 await GeneralCooldownPower.Synchronize(context, Owner); break;
             case "GENERAL_REBUILD_LINE":
                 await PlayerCmd.LoseGold(Math.Min(6, Owner.Gold), Owner);
-                for (var i = 0; i < 3; i++) await GeneralSoldierCmd.Summon(context, Owner, 1); break;
+                for (var i = 0; i < 3; i++) await GeneralSoldierCmd.Summon(context, Owner, V(1, 2)); break;
             case "GENERAL_ROYAL_RESERVES":
                 foreach (var spell in await Select(context, Owner.PlayerCombatState!.Hand.Cards.Where(c => c != this && c.Keywords.Contains(GeneralSpellKeywords.Spell)).ToArray(), 1))
                     spell.EnergyCost.SetThisCombat(0); break;

@@ -11,17 +11,17 @@ public sealed class GeneralPaladin : GeneralSoldier
 {
     private bool _nextHolyStrike;
     public bool NextHolyStrike => _nextHolyStrike;
-    public int NextAttackDamage => NextHolyStrike ? 6 : AttackDamage;
+    public int NextAttackDamage => NextHolyStrike ? 4 : AttackDamage;
     protected override string LocalizationSection => "Paladin";
-    public override int MinInitialHp => 12;
-    public override int MaxInitialHp => 12;
+    public override int MinInitialHp => 8;
+    public override int MaxInitialHp => 8;
     public override int BaseAttackDamage => 3;
     public override async Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side,
         IReadOnlyList<Creature> participants, ICombatState state)
     {
         if (side != CombatSide.Player || !Creature.IsAlive || Creature.CombatState != state
             || Creature.PetOwner is not { } player || !player.Creature.IsAlive || !participants.Contains(player.Creature)) return;
-        await CreatureCmd.Heal(Creature, 4);
+        await CreatureCmd.Heal(Creature, 3);
     }
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
     {
@@ -40,8 +40,7 @@ public sealed class GeneralPaladin : GeneralSoldier
         var animation = GeneralSoldierAnimations.BeginAttack(Creature, holy: true);
         await animation.WaitForHit();
         if (!Creature.IsAlive) return;
-        await CreatureCmd.Damage(context, targets, 6, ValueProp.Move, Creature, null, null);
-        await GeneralSoldierCmd.AfterAttack(context, Creature, targets);
+        await CreatureCmd.Damage(context, targets, 4, ValueProp.Move, Creature, null, null);
         await animation.Finish();
         _nextHolyStrike = false;
         await GeneralSoldierPresentation.RefreshAttackIntent(Creature);

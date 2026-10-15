@@ -136,7 +136,7 @@ internal static class AncientCardChecks
                 player.Creature.SetCurrentHpInternal(5);
                 await GeneralSoldierCmd.Summon(context, player, 1);
                 await CreatureCmd.Damage(context, player.Creature, 6, ValueProp.Move, enemy, null, null);
-                Check(player.Creature.CurrentHp == 5 && player.Creature.HasPower<GeneralFatePower>(),
+                Check(player.Creature.CurrentHp == 2 && player.Creature.HasPower<GeneralFatePower>(),
                     "Soldier absorption precedes Fate and does not spend protection.");
                 await GeneralSoldierCmd.Summon(context, player, 1);
                 await CreatureCmd.Damage(context, player.Creature, 20, ValueProp.Move, enemy, null, null);

@@ -114,8 +114,9 @@ internal static class SpellAudioChecks
                 var rain = (GeneralRainOfFire)state.CreateCard(ModelDb.Card<GeneralRainOfFire>(),player);
                 await CardPileCmd.Add(rain,GeneralCooldownPile.Cooldown); Requests.Clear();
                 await rain.AfterCardPlayed(new ThrowingPlayerChoiceContext(),Play(rain,enemy,index:1));
-                Check(rain.RemainingCooldown == 2 && Requests.Count == 0, "Cooldown start is silent and duration unchanged");
+                Check(rain.RemainingCooldown == 3 && Requests.Count == 0, "Cooldown start is silent and duration unchanged");
                 var power = player.Creature.GetPower<GeneralCooldownPower>()!;
+                await power.BeforeHandDraw(player,new ThrowingPlayerChoiceContext(),state);
                 await power.BeforeHandDraw(player,new ThrowingPlayerChoiceContext(),state);
                 await power.BeforeHandDraw(player,new ThrowingPlayerChoiceContext(),state);
                 Check(player.PlayerCombatState!.DrawPile.Cards.Contains(rain) && rain.RemainingCooldown == 0 && Requests.Count == 0, "Natural cooldown return is silent, retains same card");

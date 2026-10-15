@@ -64,21 +64,21 @@ internal static class TurnStartDamageChecks
             {
                 var (state, player, turn) = Fixture();
                 var victim = SpellCombatChecks.AddEnemy(state, lethal ? 1 : 30);
-                await PowerCmd.Apply<GeneralBleedPower>(Context(), victim, 10, player.Creature, null);
+                await PowerCmd.Apply<GeneralBleedPower>(Context(), victim, 12, player.Creature, null);
                 await CreatureCmd.Add<GeneralOverseer>(state);
                 await CreatureCmd.Add<GeneralOverseer>(state);
                 state.CurrentSide = CombatSide.Enemy;
                 await (Task)typeof(CombatManager).GetMethod("EndEnemyTurnInternal", BindingFlags.Instance | BindingFlags.NonPublic)!
                     .Invoke(CombatManager.Instance, [turn])!;
                 Check(lethal ? victim.IsDead && !state.ContainsCreature(victim) && victim.GetPower<VulnerablePower>() is null
-                    : victim.CurrentHp == 20 && victim.GetPowerAmount<GeneralBleedPower>() == 10 && victim.GetPowerAmount<VulnerablePower>() == 1,
+                    : victim.CurrentHp == 18 && victim.GetPowerAmount<GeneralBleedPower>() == 12 && victim.GetPowerAmount<VulnerablePower>() == 1,
                     "Native Bleed end-phase kills cleanly or grants next-turn Vulnerable without stack decay.");
                 await Start(state, CombatSide.Player);
                 Check(player.Creature.CurrentHp == 75, "Player turn initialization continues after Bleed death.");
                 await Start(state, CombatSide.Enemy);
                 foreach (var enemy in state.Enemies.Where(e => e.Monster is GeneralOverseer)) await enemy.TakeTurn();
                 Check(player.Creature.CurrentHp == 43, "Both other enemies act on the next enemy turn after Bleed resolution.");
-                if (!lethal) Check(victim.CurrentHp == 20, "Bleed remains turn-end-only.");
+                if (!lethal) Check(victim.CurrentHp == 18, "Bleed remains turn-end-only.");
             }
             return cases;
         }

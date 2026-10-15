@@ -142,7 +142,7 @@ internal static class GeneralRelicChecks
         Reset(); sword = Add<GeneralElynieSword>(); player.Creature.SetCurrentHpInternal(10);
         await GeneralSoldierCmd.Summon(context, player, 1);
         await CreatureCmd.Damage(context, player.Creature, 6, ValueProp.Move, enemy, null, null);
-        Check(player.Creature.CurrentHp == 10 && !sword.WasUsed, "Soldier absorbs enemy attack before fatal sword check");
+        Check(player.Creature.CurrentHp == 7 && !sword.WasUsed, "Soldier absorbs three and remaining three hits General before fatal sword check");
         Reset(); sword = Add<GeneralElynieSword>(); player.Creature.SetCurrentHpInternal(75);
         await CreatureCmd.Damage(context, player.Creature, 1000, ValueProp.Unpowered | ValueProp.Unblockable, enemy, null, null);
         Check(player.Creature.CurrentHp == 52, "Sword restores to 70 percent instead of adding 70 percent to previous HP");
@@ -201,10 +201,10 @@ internal static class GeneralRelicChecks
         await fire.AfterCardPlayed(context, Play(fire, 0, 2, GeneralCooldownPile.Cooldown));
         Check(fire.RemainingCooldown == 0 && crystal.Status == RelicStatus.Normal, "Nonfinal replay does not start/discount cooldown");
         await fire.AfterCardPlayed(context, Play(fire, 1, 2, GeneralCooldownPile.Cooldown));
-        Check(fire.RemainingCooldown == 1 && !crystal.ShowCounter && crystal.Status == RelicStatus.Disabled && crystalEvents == 0, "First real cooldown gets one reduction without numeric counter updates");
+        Check(fire.RemainingCooldown == 2 && !crystal.ShowCounter && crystal.Status == RelicStatus.Disabled && crystalEvents == 0, "First real cooldown gets one reduction without numeric counter updates");
         var fire2 = Card<GeneralRainOfFire>();
         await fire2.AfterCardPlayed(context, Play(fire2, pile: GeneralCooldownPile.Cooldown));
-        Check(fire2.RemainingCooldown == 2, "Second spell keeps its normal cooldown");
+        Check(fire2.RemainingCooldown == 3, "Second spell keeps its normal cooldown");
         await Start(crystal);
         Check(crystal.Status == RelicStatus.Normal && !crystal.ShowCounter, "Owner turn refreshes crystal opportunity without a number");
         var fire3 = Card<GeneralRainOfFire>();
@@ -218,8 +218,9 @@ internal static class GeneralRelicChecks
         await fire.AfterCardPlayed(context, Play(fire, pile: GeneralCooldownPile.Cooldown));
         await CardPileCmd.Add(fire, GeneralCooldownPile.Cooldown);
         await Hook.BeforeHandDraw(state, player, context);
-        Check(fire.RemainingCooldown == 0 && fire.Pile == player.PlayerCombatState!.DrawPile && fire.CooldownTurns == 2,
-            "Discounted real copy returns to draw pile next turn; printed base cooldown remains two");
+        await Hook.BeforeHandDraw(state, player, context);
+        Check(fire.RemainingCooldown == 0 && fire.Pile == player.PlayerCombatState!.DrawPile && fire.CooldownTurns == 3,
+            "Discounted real copy returns after two turns; printed base cooldown remains three");
 
         async Task BeginEnergyTurn()
         {

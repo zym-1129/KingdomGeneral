@@ -31,16 +31,18 @@ internal static class TowerCombatChecks
             await Cast(build);
         Check(player.Creature.Block == 4, "Actual construction grants four block");
         Check(player.Creature.GetPowerAmount<GeneralBarracksTowerPower>() == 1, "Actual four-option selector builds requested I barracks");
-        Check(GeneralSoldierCmd.Active(player).Single().MaxHp == 6, "Build 0 to I immediately creates independent militia");
+        Check(GeneralSoldierCmd.Active(player).Single().MaxHp == 3, "Build 0 to I immediately creates independent militia");
         Check(GeneralSoldierCmd.Active(player).Single().Monster is GeneralMilitia, "I barracks summons correct species");
         Check(GeneralSoldierCmd.Active(player).Single().Monster!.Title.GetFormattedText() == "民兵", "Actual BaseLib localization names soldier");
         var barracks = player.Creature.GetPower<GeneralBarracksTowerPower>()!;
         await barracks.BeforeHandDraw(player, context, state);
         Check(barracks.RecruitmentProgress == 1 && GeneralSoldierCmd.Active(player).Count == 1, "First next turn waits without auto recruitment");
         await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Barracks, build);
-        Check(barracks.Level == 2 && barracks.RecruitmentProgress == 1 && GeneralSoldierCmd.Active(player).Last().MaxHp == 8, "II upgrade immediately summons footman and preserves progress");
+        Check(barracks.Level == 2 && barracks.RecruitmentProgress == 1 && GeneralSoldierCmd.Active(player).Last().MaxHp == 4, "II upgrade immediately summons footman and preserves progress");
         await barracks.BeforeHandDraw(player, context, state);
-        Check(barracks.RecruitmentProgress == 0 && GeneralSoldierCmd.Active(player).Count == 3, "Second start automatically fills third soldier");
+        Check(barracks.RecruitmentProgress == 2 && GeneralSoldierCmd.Active(player).Count == 2, "Second start still waits");
+        await barracks.BeforeHandDraw(player, context, state);
+        Check(barracks.RecruitmentProgress == 0 && GeneralSoldierCmd.Active(player).Count == 3, "Third start automatically fills third soldier");
         var oldest = GeneralSoldierCmd.Active(player)[0];
         await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Barracks, build);
         Check(barracks.Level == 3 && GeneralSoldierCmd.Active(player).Count == 3
@@ -51,14 +53,14 @@ internal static class TowerCombatChecks
         Check(barracks.Level == 3 && GeneralSoldierCmd.Active(player).SequenceEqual(soldiers), "Full-level construction does not recruit");
         Check(!GeneralTowerCmd.Choices(player).Any(o => o.Kind == GeneralTowerKind.Barracks), "Full tower omitted from selection");
         await CreatureCmd.Damage(context, player.Creature, 7, ValueProp.Move, enemy, null, null);
-        Check(player.Creature.CurrentHp == 75 && player.Creature.Block == 0 && soldiers[0].CurrentHp == 5, "General block first, then earliest living soldier takes remaining attack");
-        Check(soldiers[1].CurrentHp == 8 && soldiers[2].CurrentHp == 10, "Other soldiers do not share first attack");
+        Check(player.Creature.CurrentHp == 75 && player.Creature.Block == 0 && soldiers[0].CurrentHp == 1, "General block first, then earliest living soldier takes remaining attack");
+        Check(soldiers[1].CurrentHp == 4 && soldiers[2].CurrentHp == 5, "Other soldiers do not share first attack");
         await CreatureCmd.Damage(context, player.Creature, 9, ValueProp.Move, enemy, null, null);
-        Check(soldiers[0].IsDead && player.Creature.CurrentHp == 71 && soldiers[1].CurrentHp == 8, "Soldier death overkill goes to general without a second redirect");
+        Check(soldiers[0].IsDead && player.Creature.CurrentHp == 67 && soldiers[1].CurrentHp == 4, "Soldier death overkill goes to general without a second redirect");
         await CreatureCmd.Damage(context, player.Creature, 2, ValueProp.Move, enemy, null, null);
-        Check(soldiers[1].CurrentHp == 6 && player.Creature.CurrentHp == 71, "Next hit finds next earliest living soldier");
+        Check(soldiers[1].CurrentHp == 2 && player.Creature.CurrentHp == 67, "Next hit finds next earliest living soldier");
         await CreatureCmd.Damage(context, player.Creature, 2, ValueProp.Unpowered | ValueProp.Unblockable, enemy, null, null);
-        Check(player.Creature.CurrentHp == 69 && soldiers[1].CurrentHp == 6, "HP loss bypasses soldiers");
+        Check(player.Creature.CurrentHp == 65 && soldiers[1].CurrentHp == 2, "HP loss bypasses soldiers");
         await PowerCmd.Apply<StrengthPower>(context, player.Creature, 50, null, null);
         await PowerCmd.Apply<WeakPower>(context, player.Creature, 3, null, null);
         await PowerCmd.Apply<WeakPower>(context, soldiers[1], 3, null, null);
@@ -66,12 +68,12 @@ internal static class TowerCombatChecks
         enemy.GainBlockInternal(1);
         var hp = enemy.CurrentHp;
         await GeneralSoldierCmd.Attack(context, soldiers[1], enemy);
-        Check(enemy.CurrentHp == hp - 3 && enemy.Block == 0, "Footman three damage accepts Vulnerable, ignores owner Strength/Weak and own Weak, blocked normally");
+        Check(enemy.CurrentHp == hp - 2 && enemy.Block == 0, "Footman two damage accepts Vulnerable, ignores owner Strength/Weak and own Weak, blocked normally");
         hp = enemy.CurrentHp;
         await ((GeneralSoldier)soldiers[2].Monster!).BeforeSideTurnEnd(context, CombatSide.Enemy, new[] { player.Creature });
         Check(enemy.CurrentHp == hp, "Soldier does not attack on enemy end");
         await ((GeneralSoldier)soldiers[2].Monster!).BeforeSideTurnEnd(context, CombatSide.Player, new[] { player.Creature });
-        Check(enemy.CurrentHp == hp - 6, "Living knight attacks on owner's end, target Vulnerable multiplies four to six");
+        Check(enemy.CurrentHp == hp - 4, "Living knight attacks on owner's end, target Vulnerable multiplies three to four");
         player.PlayerCombatState.AfterCombatEnd();
         Check(player.PlayerCombatState.Pets.Count == 0, "Native combat cleanup clears pet collection");
 
@@ -138,12 +140,12 @@ internal static class TowerCombatChecks
         enemy.GainBlockInternal(20);
         CombatManager.Instance.History.CardPlayFinished(state, Play(build));
         await mage.AfterCardPlayed(context, Play(build));
-        Check(enemy.CurrentHp == 97 && enemy.Block == 20 && enemy.GetPowerAmount<DexterityPower>() == -1,
-            "Second skill including pre-build history deals piercing three and -1 Dexterity");
+        Check(enemy.CurrentHp == 96 && enemy.Block == 20 && enemy.GetPowerAmount<DexterityPower>() == -1,
+            "Second skill including pre-build history deals piercing four and -1 Dexterity");
         await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
         CombatManager.Instance.History.CardPlayFinished(state, Play(defend));
         await mage.AfterCardPlayed(context, Play(defend));
-        Check(enemy.CurrentHp == 97 && mage.Level == 2, "Third skill and upgrade do not refresh Mage trigger");
+        Check(enemy.CurrentHp == 96 && mage.Level == 2, "Third skill and upgrade do not refresh Mage trigger");
         for (var level = 2; level <= 3; level++)
         {
             player.PlayerCombatState!.IncrementTurnNumber();
@@ -153,7 +155,7 @@ internal static class TowerCombatChecks
             hp = enemy.CurrentHp;
             CombatManager.Instance.History.CardPlayFinished(state, Play(build));
             await mage.AfterCardPlayed(context, Play(build));
-            Check(enemy.CurrentHp == hp - (level == 2 ? 5 : 7), "Mage next-turn tier " + level + " damage");
+            Check(enemy.CurrentHp == hp - (level == 2 ? 6 : 8), "Mage next-turn tier " + level + " damage");
             if (level == 2) await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
         }
         Check(enemy.GetPowerAmount<DexterityPower>() == -3 && enemy.Block == 20, "Dexterity reductions stack without consuming block");

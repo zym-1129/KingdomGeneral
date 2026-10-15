@@ -33,7 +33,7 @@ internal static class SoldierRetaliationChecks
             Check(player.Creature.CurrentHp == 75 && player.Creature.Block == 5,
                 $"{model.GetType().Name}: Thorns cannot spend owner HP/block (actual {player.Creature.CurrentHp}/{player.Creature.Block})");
             Check(soldier.CurrentHp == soldier.MaxHp - Math.Max(0, 3 * model.AttackHits - ownBlock)
-                && soldier.Block == Math.Max(0, ownBlock - 3 * model.AttackHits), "Thorns spends the attacking soldier's own block/HP per hit");
+                && soldier.Block == Math.Max(0, ownBlock - 3 * model.AttackHits), $"Thorns spends attacking {model.GetType().Name} block/HP per hit: HP={soldier.CurrentHp}/{soldier.MaxHp}, block={soldier.Block}, initialBlock={ownBlock}, hits={model.AttackHits}");
             Check(enemy.CurrentHp == 100 - model.AttackDamage * model.AttackHits, "Native attack damage and hit count preserved");
         }
         {
@@ -43,7 +43,7 @@ internal static class SoldierRetaliationChecks
             player.Creature.GainBlockInternal(5);
             await PowerCmd.Apply<ThornsPower>(context, enemy, 3, null, null);
             await GeneralSoldierCmd.Attack(context, rear, enemy);
-            Check(front.CurrentHp == 6 && rear.CurrentHp == 5 && player.Creature.Block == 5,
+            Check(front.CurrentHp == 3 && rear.CurrentHp == 1 && player.Creature.Block == 5,
                 "Retaliation hits the attacker, never the oldest/front soldier");
         }
         {
@@ -54,9 +54,9 @@ internal static class SoldierRetaliationChecks
             await PowerCmd.Apply<ThornsPower>(context, enemy, 20, null, null);
             await GeneralSoldierCmd.Attack(context, blade, enemy);
             Check(blade.IsDead && GeneralSoldierCmd.Active(player).SequenceEqual([next]), "Fatal retaliation removes attacker from native pet collection");
-            Check(player.Creature.CurrentHp == 75 && player.Creature.Block == 5 && next.CurrentHp == 6,
+            Check(player.Creature.CurrentHp == 75 && player.Creature.Block == 5 && next.CurrentHp == 3,
                 "Retaliation overkill cannot spill to owner or another soldier");
-            Check(enemy.CurrentHp == 97, "Fatal first-hit retaliation prevents the second soldier attack hit");
+            Check(enemy.CurrentHp == 98, "Fatal first-hit retaliation prevents the second soldier attack hit");
         }
         {
             var (state, player, enemy) = SpellCombatChecks.MakeCombat();
@@ -67,11 +67,11 @@ internal static class SoldierRetaliationChecks
             await PowerCmd.Apply<ThornsPower>(context, enemy, 3, null, null);
             await PowerCmd.Apply<ThornsPower>(context, other, 3, null, null);
             await model.BeforeSideTurnEnd(context, CombatSide.Player, [player.Creature]);
-            Check(paladin.CurrentHp == 9 && model.NextHolyStrike, "Natural end-turn single attack receives its own Thorns");
+            Check(paladin.CurrentHp == 5 && model.NextHolyStrike, "Natural end-turn single attack receives its own Thorns");
             await model.BeforeSideTurnEnd(context, CombatSide.Player, [player.Creature]);
-            Check(paladin.CurrentHp == 3 && !model.NextHolyStrike, "Holy Strike receives Thorns from each hit enemy");
+            Check(paladin.IsDead && !model.NextHolyStrike, "Holy Strike receives Thorns from each hit enemy");
             Check(player.Creature.CurrentHp == 75 && player.Creature.Block == 8, "Holy Strike never spends General HP/block");
-            Check(new[] { enemy.CurrentHp, other.CurrentHp }.Order().SequenceEqual(new[] { 91, 94 }), "Paladin single and all-enemy damage preserved");
+            Check(new[] { enemy.CurrentHp, other.CurrentHp }.Order().SequenceEqual(new[] { 93, 96 }), "Paladin single and all-enemy damage preserved");
         }
         {
             var (state, player, enemy) = SpellCombatChecks.MakeCombat();
@@ -81,20 +81,20 @@ internal static class SoldierRetaliationChecks
             await PowerCmd.Apply<ThornsPower>(context, enemy, 3, null, null);
             await PowerCmd.Apply<ThornsPower>(context, other, 3, null, null);
             await GeneralSoldierCmd.Attack(context, barbarian, enemy);
-            Check(barbarian.CurrentHp == 2 && player.Creature.Block == 8 && player.Creature.CurrentHp == 75,
+            Check(barbarian.IsDead && player.Creature.Block == 8 && player.Creature.CurrentHp == 75,
                 "Barbarian direct and cleave retaliation both hit Barbarian");
-            Check(enemy.CurrentHp == 95 && other.CurrentHp == 98, "Barbarian cleave damage unchanged");
+            Check(enemy.CurrentHp == 96 && other.CurrentHp == 98, "Barbarian cleave damage unchanged");
         }
         {
             var (state, player, enemy) = SpellCombatChecks.MakeCombat();
             var soldier = (await GeneralSoldierCmd.Summon(context, player, 1))!;
             player.Creature.GainBlockInternal(8);
             await PowerCmd.Apply<GeneralKnowledgePower>(context, player.Creature, 100, null, null);
-            await PowerCmd.Apply<GeneralMoonBladePower>(context, player.Creature, 1, null, null);
-            await PowerCmd.Apply<ThornsPower>(context, enemy, 3, null, null);
+            await PowerCmd.Apply<GeneralMoonBladePower>(context, player.Creature, 2, null, null);
+            await PowerCmd.Apply<ThornsPower>(context, enemy, 1, null, null);
             await GeneralSoldierCmd.Attack(context, soldier, enemy);
-            Check(enemy.CurrentHp == 92, "Owner Knowledge still scales soldier attack and Moon Blade");
-            Check(soldier.CurrentHp == 3 && player.Creature.Block == 8, "Knowledge does not amplify enemy retaliation; Moon Blade does not cause another Thorns hit");
+            Check(enemy.CurrentHp == 94, "Owner Knowledge still scales soldier attack and Moon Blade");
+            Check(soldier.CurrentHp == 2 && player.Creature.Block == 8, "Knowledge does not amplify enemy retaliation; Moon Blade does not cause another Thorns hit");
         }
         {
             var (state, player, enemy) = SpellCombatChecks.MakeCombat();
@@ -107,9 +107,9 @@ internal static class SoldierRetaliationChecks
             var play = new CardPlay { Card = card, Player = player, Target = enemy, Resources = default,
                 IsAutoPlay = false, ResultPile = PileType.Discard, PlayIndex = 0, PlayCount = 1 };
             await (Task)card.GetType().GetMethod("OnPlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(card, [context, play])!;
-            Check(first.CurrentHp == 3 && second.CurrentHp == 5 && player.Creature.Block == 5 && player.Creature.CurrentHp == 75,
+            Check(first.IsDead && second.CurrentHp == 1 && player.Creature.Block == 5 && player.Creature.CurrentHp == 75,
                 "Team Spirit command applies retaliation separately to each attacking soldier");
-            Check(enemy.CurrentHp == 95, "Team Spirit still executes both soldier attacks");
+            Check(enemy.CurrentHp == 97, "Team Spirit still executes both soldier attacks");
         }
         {
             var (state, player, enemy) = SpellCombatChecks.MakeCombat();
@@ -126,7 +126,7 @@ internal static class SoldierRetaliationChecks
                 "Native Osty retains its original owner-block rule");
             var knight = (await GeneralSoldierCmd.Summon(context, ally, 3))!;
             await GeneralSoldierCmd.Attack(context, knight, enemy);
-            Check(knight.CurrentHp == 7 && ally.Creature.Block == 2 && ally.Osty!.CurrentHp == 6,
+            Check(knight.CurrentHp == 2 && ally.Creature.Block == 2 && ally.Osty!.CurrentHp == 6,
                 "Ally-owned soldier takes its own retaliation alongside Osty");
         }
         SpellCombatChecks.SetTurnState(null);

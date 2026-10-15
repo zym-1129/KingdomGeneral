@@ -17,7 +17,7 @@ public sealed class GeneralMageTowerPower : GeneralTowerPower
     private int _rayCharge;
     protected override string LocalizationSection => "MageTower";
     public override GeneralTowerKind Kind => GeneralTowerKind.Mages;
-    protected override int EffectAmount => new[] { 3, 5, 7, 8 }[Level - 1];
+    protected override int EffectAmount => new[] { 4, 6, 8, 8 }[Level - 1];
     public override Task BeforeHandDraw(Player player, PlayerChoiceContext context, ICombatState state)
     {
         if (player == Owner.Player && state == Owner.CombatState) _firedThisTurn = false;

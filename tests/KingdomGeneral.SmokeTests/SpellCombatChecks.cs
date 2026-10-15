@@ -77,10 +77,10 @@ internal static class SpellCombatChecks
         var (state, player, enemy) = MakeCombat();
         var card = (GeneralRainOfFire)state.CreateCard(ModelDb.Card<GeneralRainOfFire>(), player);
         Check(card.DynamicVars.Damage.BaseValue == 14 && card.DynamicVars["Burn"].BaseValue == 4
-            && card.CooldownTurns == 2, "Rain base values and cooldown");
-        Check(card.Keywords.Contains(GeneralSpellKeywords.Spell) && card.Keywords.Contains(GeneralSpellKeywords.Cooldown2), "Real custom keywords present");
+            && card.CooldownTurns == 3, "Rain base values and cooldown");
+        Check(card.Keywords.Contains(GeneralSpellKeywords.Spell) && card.Keywords.Contains(GeneralSpellKeywords.Cooldown3), "Real custom keywords present");
         Check(new MegaCrit.Sts2.Core.Localization.LocString("card_keywords", "GENERAL_SPELL_KEYWORDS.spell.title").GetFormattedText() == "法术"
-            && new MegaCrit.Sts2.Core.Localization.LocString("card_keywords", "GENERAL_SPELL_KEYWORDS.cooldown2.title").GetFormattedText() == "冷却2", "Actual BaseLib model localization injects both keyword titles");
+            && new MegaCrit.Sts2.Core.Localization.LocString("card_keywords", "GENERAL_SPELL_KEYWORDS.cooldown3.title").GetFormattedText() == "冷却3", "Actual BaseLib model localization injects both keyword titles");
         player.PlayerCombatState!.PlayPile.AddInternal(card);
         var otherEnemy = AddEnemy(state);
         var play = Play(card);
@@ -146,7 +146,7 @@ internal static class SpellCombatChecks
         Check(card.RemainingCooldown == 0, "First replay does not prematurely start cooldown");
         await card.AfterCardPlayed(context, Play(card, 1, 2));
         await card.AfterCardPlayed(context, Play(card, 1, 2));
-        Check(card.RemainingCooldown == 2 && player.Creature.GetPowerAmount<GeneralCooldownPower>() == 1, "Final replay starts one cooldown entry");
+        Check(card.RemainingCooldown == 3 && player.Creature.GetPowerAmount<GeneralCooldownPower>() == 1, "Final replay starts one cooldown entry");
         card.SetToFreeThisCombat();
         Check(card.EnergyCost.GetWithModifiers(CostModifiers.All) == 0, "Native TouchOfInsanity combat discount sets zero");
         var pile = GeneralCooldownPile.For(player)!;
@@ -154,20 +154,22 @@ internal static class SpellCombatChecks
         Check(card.Pile == pile && pile.IsCombatPile && player.Piles.Contains(pile), "Actual BaseLib custom pile lookup/membership works");
         Check(!player.PlayerCombatState!.DrawPile.Cards.Contains(card) && !player.PlayerCombatState!.DiscardPile.Cards.Contains(card), "Cooling card excluded from normal draw and discard");
         var clock = player.Creature.GetPower<GeneralCooldownPower>()!;
-        Check(clock.Description.GetFormattedText().Contains(card.Title + "：2"), "Cooldown tooltip shows actual upgraded card title and remaining time: " + clock.Description.GetFormattedText());
+        Check(clock.Description.GetFormattedText().Contains(card.Title + "：3"), "Cooldown tooltip shows actual upgraded card title and remaining time: " + clock.Description.GetFormattedText());
         await clock.BeforeHandDraw(MakePlayer(2), context, state);
-        Check(card.RemainingCooldown == 2, "Another player's draw does not advance cooldown");
+        Check(card.RemainingCooldown == 3, "Another player's draw does not advance cooldown");
         await Hook.BeforeHandDraw(state, player, context);
-        Check(card.RemainingCooldown == 1 && card.Pile == pile, "First own draw-start tick is two to one");
+        Check(card.RemainingCooldown == 2 && card.Pile == pile, "First own draw-start tick is three to two");
         var second = (GeneralRainOfFire)state.CreateCard(ModelDb.Card<GeneralRainOfFire>(), player);
         player.PlayerCombatState!.PlayPile.AddInternal(second);
         await second.AfterCardPlayed(context, Play(second));
         await CardPileCmd.Add(second, GeneralCooldownPile.Cooldown, skipVisuals: true);
-        Check(second.RemainingCooldown == 2 && card.RemainingCooldown == 1 && clock.Amount == 2, "Two actual copies have independent clocks");
+        Check(second.RemainingCooldown == 3 && card.RemainingCooldown == 2 && clock.Amount == 2, "Two actual copies have independent clocks");
         var firstFiller = state.CreateCard(ModelDb.Card<GeneralStrike>(), player);
         var secondFiller = state.CreateCard(ModelDb.Card<GeneralDefend>(), player);
         player.PlayerCombatState!.DrawPile.AddInternal(firstFiller);
         player.PlayerCombatState!.DrawPile.AddInternal(secondFiller);
+        await Hook.BeforeHandDraw(state, player, context);
+        Check(card.RemainingCooldown == 1 && second.RemainingCooldown == 2, "Second tick retains both cooling copies");
         await Hook.BeforeHandDraw(state, player, context);
         Check(card.RemainingCooldown == 0 && card.Pile == player.PlayerCombatState!.DrawPile && second.RemainingCooldown == 1 && second.Pile == pile, "Due copy returns to draw pile before draw; later copy remains cooling");
         Check(player.PlayerCombatState!.DrawPile.Cards.Where(c => c != card).SequenceEqual(new[] { firstFiller, secondFiller }), "Random insertion preserves other card order");

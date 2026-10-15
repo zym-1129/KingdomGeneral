@@ -66,7 +66,7 @@ internal static class MultiplayerCardChecks
             var banner = New<GeneralSharedSupplies>(state, caster, upgraded);
             await Cast(banner, ally.Creature);
             var healing = upgraded ? 5 : 3;
-            Check(caster.Creature.CurrentHp == 60 + healing && ally.Creature.CurrentHp == 60 + healing && soldier.CurrentHp == 1 + healing, "Banner heals caster, chosen ally and only caster soldiers.");
+            Check(caster.Creature.CurrentHp == 60 + healing && ally.Creature.CurrentHp == 60 + healing && soldier.CurrentHp == Math.Min(soldier.MaxHp, 1 + healing), "Banner heals caster, chosen ally and only caster soldiers.");
             Check(third.Creature.CurrentHp == 60 && allySoldier.CurrentHp == 1 && banner.Keywords.Contains(CardKeyword.Exhaust), "Banner leaves other players/pets unchanged and is Exhaust.");
             await Cast(banner, ally.Creature);
             Check(soldier.CurrentHp == soldier.MaxHp, "Banner respects soldier maximum HP.");
@@ -116,21 +116,21 @@ internal static class MultiplayerCardChecks
         {
             var (state, caster, enemy) = SpellCombatChecks.MakeCombat();
             var ally = Add(state, 2, character); var dead = Add(state, 3); dead.Creature.SetCurrentHpInternal(0);
-            await PowerCmd.Apply<GeneralFineArmorPower>(context, caster.Creature, 1, caster.Creature, null);
+            await PowerCmd.Apply<GeneralFineArmorPower>(context, caster.Creature, 2, caster.Creature, null);
             var oath = New<GeneralBattlefieldCooperation>(state, caster, true);
             await Cast(oath);
             var knight = GeneralSoldierCmd.Active(ally).Single();
-            Check(knight.Monster is GeneralKnight && knight.MaxHp == 10 && knight.PetOwner == ally, character.Id + " receives its own unmodified knight.");
-            Check(GeneralSoldierCmd.Active(caster).Single().MaxHp == 12 && GeneralSoldierCmd.Active(dead).Count == 0, "Summoning uses recipient upgrades and excludes dead players.");
+            Check(knight.Monster is GeneralKnight && knight.MaxHp == 5 && knight.PetOwner == ally, character.Id + " receives its own unmodified knight.");
+            Check(GeneralSoldierCmd.Active(caster).Single().MaxHp == 7 && GeneralSoldierCmd.Active(dead).Count == 0, "Summoning uses recipient upgrades and excludes dead players.");
             Check(oath.EnergyCost.GetWithModifiers(CostModifiers.All) == 1 && !oath.Keywords.Contains(CardKeyword.Exhaust), "Oath upgrade lowers cost only and remains reusable.");
             await CreatureCmd.Damage(context, ally.Creature, 14, ValueProp.Move, enemy, null, null);
-            Check(knight.IsDead && ally.Creature.CurrentHp == 71 && caster.Creature.CurrentHp == 75, "Shared knight absorbs for its owner only; overflow returns to that owner.");
+            Check(knight.IsDead && ally.Creature.CurrentHp == 66 && caster.Creature.CurrentHp == 75, "Shared knight absorbs for its owner only; overflow returns to that owner.");
             await Cast(oath); knight = GeneralSoldierCmd.Active(ally).Single();
             var hp = enemy.CurrentHp;
             await ((GeneralSoldier)knight.Monster!).BeforeSideTurnEnd(context, CombatSide.Player, [caster.Creature]);
             Check(enemy.CurrentHp == hp, "Shared knight ignores a different owner's end turn.");
             await ((GeneralSoldier)knight.Monster!).BeforeSideTurnEnd(context, CombatSide.Player, [ally.Creature]);
-            Check(enemy.CurrentHp == hp - 4, "Shared knight attacks on its owner's end turn.");
+            Check(enemy.CurrentHp == hp - 3, "Shared knight attacks on its owner's end turn.");
             var oldest = knight;
             for (var i = 0; i < 3; i++) await Cast(oath);
             Check(GeneralSoldierCmd.Active(ally).Count == 3 && !GeneralSoldierCmd.Active(ally).Contains(oldest)
@@ -144,9 +144,9 @@ internal static class MultiplayerCardChecks
             var knight = GeneralSoldierCmd.Active(ally).Single();
             Check(ally.PlayerCombatState!.Pets.Count == 2 && ally.Osty!.CurrentHp == 6, "Native Osty coexists and does not occupy a soldier slot.");
             await CreatureCmd.Damage(context, ally.Creature, 9, ValueProp.Move, enemy, null, null);
-            Check(ally.Osty!.IsDead && knight.CurrentHp == 10 && ally.Creature.CurrentHp == 72, "Native first redirect stays with Osty; overflow returns to owner without a second soldier redirect.");
+            Check(ally.Osty!.IsDead && knight.CurrentHp == 5 && ally.Creature.CurrentHp == 72, "Native first redirect stays with Osty; overflow returns to owner without a second soldier redirect.");
             await CreatureCmd.Damage(context, ally.Creature, 4, ValueProp.Move, enemy, null, null);
-            Check(knight.CurrentHp == 6 && ally.Creature.CurrentHp == 72, "After Osty falls, the earliest living soldier takes subsequent enemy attacks.");
+            Check(knight.CurrentHp == 1 && ally.Creature.CurrentHp == 72, "After Osty falls, the earliest living soldier takes subsequent enemy attacks.");
         }
         foreach (var upgraded in new[] { false, true })
         {
@@ -208,7 +208,7 @@ internal static class MultiplayerCardChecks
                 CombatManager.Instance.History.CardPlayFinished(state, play);
                 await mage.AfterCardPlayed(context, play);
             }
-            Check(enemy.CurrentHp == hp - 8 && enemy.GetPowerAmount<DexterityPower>() == -1,
+            Check(enemy.CurrentHp == hp - 9 && enemy.GetPowerAmount<DexterityPower>() == -1,
                 "Shared mage tower responds to the recipient's second skill and gains Architect damage.");
             var bonus = ally.Creature.GetPower<GeneralArchitectPower>()!;
             var text = bonus.Description; text.Add("Amount", bonus.Amount);

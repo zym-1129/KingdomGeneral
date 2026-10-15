@@ -36,25 +36,25 @@ internal static class TowerFeedbackChecks
             // Build during the player turn, after BeforeSideTurnStart has already happened.
             await Hook.BeforeSideTurnEnd(state,CombatSide.Player,[player.Creature]);
             Check(enemy.CurrentHp+other.CurrentHp==197,"First summoned-turn paladin action deals three total");
-            Check(new GeneralSoldierAttackIntent((GeneralSoldier)paladin.Monster!).GetIntentLabel([],paladin).GetFormattedText()=="6","Paladin next native intent is holy six");
+            Check(new GeneralSoldierAttackIntent((GeneralSoldier)paladin.Monster!).GetIntentLabel([],paladin).GetFormattedText()=="4","Paladin next native intent is holy four");
             paladin.SetCurrentHpInternal(4);
             await Hook.BeforeSideTurnStart(state,CombatSide.Player,[player.Creature]);
-            Check(paladin.CurrentHp==8,"Paladin self heal four still follows native owner start");
+            Check(paladin.CurrentHp==7,"Paladin self heal three still follows native owner start");
             var hp=enemy.CurrentHp;var otherHp=other.CurrentHp;
             await Hook.BeforeSideTurnEnd(state,CombatSide.Player,[player.Creature]);
-            Check(enemy.CurrentHp==hp-6 && other.CurrentHp==otherHp-6,"Second paladin action through native hooks is only all-enemy six, not extra single three");
+            Check(enemy.CurrentHp==hp-4 && other.CurrentHp==otherHp-4,"Second paladin action through native hooks is only all-enemy four, not extra single three");
             Check(new GeneralSoldierAttackIntent((GeneralSoldier)paladin.Monster!).GetIntentLabel([],paladin).GetFormattedText()=="3","After holy strike intent returns to single attack");
             hp=enemy.CurrentHp+other.CurrentHp;
             await Hook.BeforeSideTurnStart(state,CombatSide.Player,[player.Creature]);
             await Hook.BeforeSideTurnEnd(state,CombatSide.Player,[player.Creature]);
-            Check(enemy.CurrentHp+other.CurrentHp==hp-3 && paladin.CurrentHp==12,"Third action returns to single three and heal remains capped");
+            Check(enemy.CurrentHp+other.CurrentHp==hp-3 && paladin.CurrentHp==8,"Third action returns to single three and heal remains capped");
             await PowerCmd.Apply<StrengthPower>(context,player.Creature,50,null,null);
             await PowerCmd.Apply<WeakPower>(context,player.Creature,2,null,null);
             await PowerCmd.Apply<WeakPower>(context,paladin,2,null,null);
             await PowerCmd.Apply<VulnerablePower>(context,enemy,2,null,null);
             hp=enemy.CurrentHp;otherHp=other.CurrentHp;
             await Hook.BeforeSideTurnEnd(state,CombatSide.Player,[player.Creature]);
-            Check(enemy.CurrentHp==hp-9 && other.CurrentHp==otherHp-6,"Holy strike is dealt by soldier: ignores general strength/weak and soldier weak, accepts enemy vulnerable");
+            Check(enemy.CurrentHp==hp-6 && other.CurrentHp==otherHp-4,"Holy strike is dealt by soldier: ignores general strength/weak and soldier weak, accepts enemy vulnerable");
             Check(player.Creature.GetPower<GeneralBarracksTowerPower>()!.HoverTips.Count()>=2,"Barracks power exposes separate mechanic hover description");
 
             foreach(var kind in Enum.GetValues<GeneralTowerKind>())

@@ -24,7 +24,7 @@ internal static class BleedCombatChecks
         // HoverTip construction loads textures through native Godot. Validate its
         // actual source text here; the rendered hover panel is checked in game.
         var description = ModelDb.Power<GeneralBleedPower>().SmartDescription.GetFormattedText();
-        Check(description.Contains("流血层数不衰减") && description.Contains("10层流血"), "Bleed hover source text is localized");
+        Check(description.Contains("流血层数不衰减") && description.Contains("12层流血"), "Bleed hover source text is localized");
 
         var target = MakeTarget();
         var bleed = await PowerCmd.Apply<GeneralBleedPower>(context, target, 3, null, null);
@@ -34,35 +34,40 @@ internal static class BleedCombatChecks
         Check(target.CurrentHp == 93 && bleed!.Amount == 7, "Persistent seven stacks deal seven HP loss");
         await Tick(target);
         Check(target.CurrentHp == 86 && bleed!.Amount == 7, "Second turn repeats without decay");
-        Check(target.GetPowerAmount<VulnerablePower>() == 0, "Below ten does not grant Vulnerable");
+        Check(target.GetPowerAmount<VulnerablePower>() == 0, "Below twelve does not grant Vulnerable");
+
+        var eleven = MakeTarget();
+        await PowerCmd.Apply<GeneralBleedPower>(context, eleven, 11, null, null);
+        await Tick(eleven);
+        Check(eleven.CurrentHp == 89 && eleven.GetPowerAmount<VulnerablePower>() == 0, "Eleven stacks do not grant Vulnerable");
 
         var threshold = MakeTarget();
         threshold.GainBlockInternal(50);
-        await PowerCmd.Apply<GeneralBleedPower>(context, threshold, 10, null, null);
+        await PowerCmd.Apply<GeneralBleedPower>(context, threshold, 12, null, null);
         await PowerCmd.Apply<StrengthPower>(context, threshold, 20, null, null);
         await PowerCmd.Apply<WeakPower>(context, threshold, 5, null, null);
         await PowerCmd.Apply<VulnerablePower>(context, threshold, 3, null, null);
         await Tick(threshold);
-        Check(threshold.CurrentHp == 90 && threshold.Block == 50, "Bleed bypasses block and ignores Strength/Weak/Vulnerable multipliers");
+        Check(threshold.CurrentHp == 88 && threshold.Block == 50, "Bleed bypasses block and ignores Strength/Weak/Vulnerable multipliers");
         Check(threshold.GetPowerAmount<VulnerablePower>() == 3, "Existing Vulnerable ticks then gains one; no skipped duration tick");
 
         var ten = MakeTarget();
-        var tenBleed = (await PowerCmd.Apply<GeneralBleedPower>(context, ten, 10, null, null))!;
+        var tenBleed = (await PowerCmd.Apply<GeneralBleedPower>(context, ten, 12, null, null))!;
         await Tick(ten);
-        Check(ten.CurrentHp == 90 && ten.GetPowerAmount<VulnerablePower>() == 1, "Exactly ten grants next-turn Vulnerable");
+        Check(ten.CurrentHp == 88 && ten.GetPowerAmount<VulnerablePower>() == 1, "Exactly twelve grants next-turn Vulnerable");
         await Tick(ten);
-        Check(ten.CurrentHp == 80 && ten.GetPowerAmount<VulnerablePower>() == 1, "Threshold triggers again next turn");
+        Check(ten.CurrentHp == 76 && ten.GetPowerAmount<VulnerablePower>() == 1, "Threshold triggers again next turn");
         await tenBleed.BeforeSideTurnEnd(context, CombatSide.Player, new[] { ten });
         await tenBleed.AfterSideTurnEndLate(context, CombatSide.Player, new[] { ten });
-        Check(ten.CurrentHp == 80, "Wrong side does not tick");
+        Check(ten.CurrentHp == 76, "Wrong side does not tick");
         await tenBleed.BeforeSideTurnEnd(context, CombatSide.Enemy, Array.Empty<Creature>());
         await tenBleed.AfterSideTurnEndLate(context, CombatSide.Enemy, Array.Empty<Creature>());
-        Check(ten.CurrentHp == 80, "Nonparticipant does not tick");
+        Check(ten.CurrentHp == 76, "Nonparticipant does not tick");
 
         var other = MakeTarget();
         await PowerCmd.Apply<GeneralBleedPower>(context, other, 4, null, null);
         await Tick(other);
-        Check(other.CurrentHp == 96 && ten.CurrentHp == 80 && tenBleed.Amount == 10, "Targets and combats have independent stacks and state");
+        Check(other.CurrentHp == 96 && ten.CurrentHp == 76 && tenBleed.Amount == 12, "Targets and combats have independent stacks and state");
 
         var protectedTarget = MakeTarget();
         await PowerCmd.Apply<ArtifactPower>(context, protectedTarget, 1, null, null);

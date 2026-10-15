@@ -31,7 +31,8 @@ public abstract class GeneralHeroPower : CustomPowerModel
 {
     public abstract GeneralHero Hero { get; }
     // Transferred with the single active Power, never stored globally. Leaving
-    // and returning does not refresh once-per-turn effects or Alric's progress.
+    // and returning does not refresh once-per-turn effects or Alric's turn progress.
+    // Alric's three-summon residence quota belongs to this Power instance instead.
     internal Dictionary<GeneralHero, GeneralHeroTurn> TurnLedger { get; private set; } = null!;
     private CardPlay? _entryPlay;
     private HashSet<Creature> _exploded = null!;
@@ -39,6 +40,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
     private bool _exploding;
     public int EnergySpent { get; private set; }
     public bool StunUsed { get; private set; }
+    public int ResidenceSummons { get; private set; }
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
     public override List<(string, string)> Localization => GeneralLocalization.Load("powers", Hero.ToString());
@@ -51,7 +53,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
     internal void Initialize(Dictionary<GeneralHero, GeneralHeroTurn> ledger, CardPlay? entryPlay)
     {
         AssertMutable(); TurnLedger = ledger; _entryPlay = entryPlay;
-        _exploded = []; _deathQueue = [];
+        _exploded = []; _deathQueue = []; ResidenceSummons = 0;
     }
     private GeneralHeroTurn Turn
     {
@@ -83,8 +85,11 @@ public abstract class GeneralHeroPower : CustomPowerModel
         var turn = Turn;
         if (play.Card.Type == CardType.Attack) turn.Attacks++;
         if (play.Card.Type == CardType.Skill) turn.Skill = true;
-        if (Hero == GeneralHero.Alric && turn.Attacks > 0 && turn.Skill && !turn.Fired)
-        { turn.Fired = true; await GeneralSoldierCmd.SummonDesertWarrior(context, Owner.Player!); }
+        if (Hero == GeneralHero.Alric && turn.Attacks > 0 && turn.Skill && !turn.Fired && ResidenceSummons < 3)
+        {
+            turn.Fired = true;
+            if (await GeneralSoldierCmd.SummonDesertWarrior(context, Owner.Player!) is not null) ResidenceSummons++;
+        }
         if (play.Card.Type == CardType.Attack)
         {
             if (Hero == GeneralHero.GeraldBeyond)
@@ -101,7 +106,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
                 var targets = play.Card.TargetType == TargetType.AllEnemies ? Enemies()
                     : play.Target is { } target ? new[] { target } : [];
                 foreach (var enemy in targets.Where(enemy => enemy.IsAlive && enemy.Side == CombatSide.Enemy))
-                    await PowerCmd.Apply<PoisonPower>(context, enemy, 2, Owner, null);
+                    await PowerCmd.Apply<PoisonPower>(context, enemy, 4, Owner, null);
             }
             if (Hero == GeneralHero.Ashbite && !turn.Fired)
             {
@@ -191,7 +196,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
     }
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? play) =>
-        IsActive && Hero == GeneralHero.Nivus && dealer == Owner && props.IsPoweredAttack()
+        IsActive && Hero == GeneralHero.Nivus && dealer == Owner
         && (target is null || target.Side == CombatSide.Enemy && target.CombatState == Owner.CombatState)
         && cardSource?.Owner.Creature == Owner && cardSource.Keywords.Contains(GeneralSpellKeywords.Spell) ? 4 : 0;
     public async Task AfterSoldierSummoned(PlayerChoiceContext context, Creature soldier)

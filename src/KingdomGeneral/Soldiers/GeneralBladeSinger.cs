@@ -8,9 +8,9 @@ namespace KingdomGeneral.Soldiers;
 public sealed class GeneralBladeSinger : GeneralSoldier
 {
     protected override string LocalizationSection => "BladeSinger";
-    public override int MinInitialHp => 10;
-    public override int MaxInitialHp => 10;
-    public override int BaseAttackDamage => 3;
+    public override int MinInitialHp => 6;
+    public override int MaxInitialHp => 6;
+    public override int BaseAttackDamage => 2;
     public override int AttackHits => 2;
     // Native redirection forwards OverkillDamage to the general. Cap the pet's
     // HP loss after redirection so that this enemy attack has no overkill to forward.

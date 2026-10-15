@@ -33,7 +33,7 @@ public sealed class GeneralBleedPower : CustomPowerModel
         var stacks = Amount;
         await CreatureCmd.Damage(choiceContext, Owner, stacks,
             ValueProp.Unblockable | ValueProp.Unpowered, Applier, null, null);
-        _pendingVulnerable = stacks >= 10 && Owner.IsAlive;
+        _pendingVulnerable = stacks >= 12 && Owner.IsAlive;
     }
 
     public override async Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext,

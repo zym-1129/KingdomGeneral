@@ -1,4 +1,5 @@
-"""Package pinned, accepted binaries without rebuilding or installing anything."""
+"""Package pinned binaries; unaccepted playtests require an explicit opt-in."""
+import argparse
 import hashlib
 import io
 import json
@@ -15,26 +16,44 @@ def sha(raw):
 
 
 def main():
-    spec = json.loads(SPEC.read_text('utf8'))
-    tag = subprocess.check_output(['git', '-c', 'core.excludesFile=.work/git-empty-excludes',
-                                   'rev-list', '-n', '1', spec['acceptedTag']], cwd=ROOT).decode().strip()
-    if tag != spec['acceptedCommit']:
-        raise ValueError('Accepted tag changed; refuse to package a different baseline')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--spec', type=Path, default=SPEC)
+    parser.add_argument('--allow-unaccepted', action='store_true')
+    args = parser.parse_args()
+    spec_path = args.spec.resolve()
+    if spec_path.parent != SPEC.parent:
+        raise ValueError('Release spec must be inside docs/releases')
+    spec = json.loads(spec_path.read_text('utf8'))
+    accepted = spec.get('acceptedTag') is not None
+    tag = None
+    if accepted:
+        tag = subprocess.check_output(['git', '-c', 'core.excludesFile=.work/git-empty-excludes',
+                                       'rev-list', '-n', '1', spec['acceptedTag']], cwd=ROOT).decode().strip()
+        if tag != spec['acceptedCommit']:
+            raise ValueError('Accepted tag changed; refuse to package a different baseline')
+    elif not args.allow_unaccepted or spec.get('status') != 'awaiting-user-test':
+        raise ValueError('Unaccepted build requires --allow-unaccepted and awaiting-user-test status')
     source = ROOT / 'artifacts/KingdomGeneral'
     if sorted(p.name for p in source.iterdir()) != ['KingdomGeneral.dll', 'KingdomGeneral.json']:
-        raise ValueError('Runtime package must contain exactly the two accepted files')
+        raise ValueError('Runtime package must contain exactly the two pinned files')
     payload = {}
     for entry in spec['runtimeFiles']:
         raw = (source / entry['file']).read_bytes()
         if sha(raw) != entry['sha256'] or len(raw) != entry['bytes']:
-            raise ValueError('Runtime file differs from user-tested bytes: ' + entry['file'])
+            raise ValueError('Runtime file differs from pinned bytes: ' + entry['file'])
         payload['KingdomGeneral/' + entry['file']] = raw
     manifest = json.loads(payload['KingdomGeneral/KingdomGeneral.json'].decode('utf-8-sig'))
-    accepted_manifest = json.loads(subprocess.check_output(['git', '-c', 'core.excludesFile=.work/git-empty-excludes',
-        'show', spec['acceptedTag'] + ':src/KingdomGeneral/KingdomGeneral.json'], cwd=ROOT).decode('utf-8-sig'))
-    if manifest != accepted_manifest or manifest['version'] != spec['version'] or manifest['has_pck']:
-        raise ValueError('Manifest does not match accepted version')
-    readme = (ROOT / 'docs/releases/PLAYTEST_README_ZH.txt').read_text('utf-8-sig').replace('\r\n', '\n')
+    expected_manifest = json.loads(subprocess.check_output(['git', '-c', 'core.excludesFile=.work/git-empty-excludes',
+        'show', spec['acceptedTag'] + ':src/KingdomGeneral/KingdomGeneral.json'], cwd=ROOT).decode('utf-8-sig')) if accepted else json.loads(
+            (ROOT / 'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8-sig'))
+    if manifest != expected_manifest or manifest['version'] != spec['version'] or manifest['has_pck']:
+        raise ValueError('Manifest does not match pinned version')
+    readme_path = ROOT / spec.get('readme', 'docs/releases/PLAYTEST_README_ZH.txt')
+    if readme_path.resolve().parent != SPEC.parent:
+        raise ValueError('Playtest readme must be inside docs/releases')
+    readme = readme_path.read_text('utf-8-sig').replace('\r\n', '\n')
+    if not accepted and '待游戏验收' not in readme:
+        raise ValueError('Unaccepted package must clearly identify its pending game-test status')
     payload['安装与试玩说明.txt'] = b'\xef\xbb\xbf' + readme.replace('\n', '\r\n').encode('utf8')
     payload['SHA256SUMS.txt'] = ''.join(sha(raw) + '  ' + name + '\r\n'
         for name, raw in sorted(payload.items())).encode('utf8')
@@ -63,11 +82,12 @@ def main():
     target.write_bytes(raw_zip)
     checksum = sha(raw_zip)
     (out / (target.name + '.sha256')).write_text(checksum + '  ' + target.name + '\n', encoding='utf8')
-    result = dict(version=spec['version'], acceptedTag=spec['acceptedTag'], acceptedCommit=tag,
+    result = dict(version=spec['version'], acceptedTag=spec.get('acceptedTag'), acceptedCommit=tag,
         archive=target.name, bytes=len(raw_zip), sha256=checksum, files=[dict(file=name, bytes=len(raw),
         sha256=sha(raw)) for name, raw in sorted(payload.items())], crcVerified=True,
-        runtimeMatchesAcceptedBytes=True, rebuilt=False, deployed=False, dependencyBundled=False)
-    (out / 'KingdomGeneral-v0.13.43-package-check.json').write_text(
+        runtimeMatchesAcceptedBytes=accepted, runtimeMatchesPinnedBytes=True,
+        awaitingUserTest=not accepted, rebuilt=False, deployed=False, dependencyBundled=False)
+    (out / f"KingdomGeneral-v{spec['version']}-package-check.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     print(json.dumps({k: result[k] for k in ['version', 'archive', 'bytes', 'sha256',
         'crcVerified', 'runtimeMatchesAcceptedBytes', 'rebuilt', 'deployed']}))

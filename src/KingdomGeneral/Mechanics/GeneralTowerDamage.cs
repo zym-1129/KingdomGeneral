@@ -16,6 +16,7 @@ public static class GeneralTowerDamage
         owner.GetPowerAmount<GeneralTurnTowerDamagePower>() + owner.GetPowerAmount<GeneralArchitectPower>()
         + (kind == GeneralTowerKind.Archers && owner.Player is { } player && GeneralHeroCmd.Has(player, GeneralHero.Eridan) ? 3 : 0)
         + (kind == GeneralTowerKind.Mages ? 6 * owner.GetPowerAmount<GeneralMagicPower>() : 0)
+        + (kind == GeneralTowerKind.Mages && owner.Player is { } magePlayer && GeneralHeroCmd.Has(magePlayer, GeneralHero.Nivus) ? 4 : 0)
         + (kind == GeneralTowerKind.Archers && target?.Block == 0 ? 3 * owner.GetPowerAmount<GeneralObsidianPower>() : 0);
     public static Creature[] Enemies(Creature owner) => owner.CombatState?.HittableEnemies.ToArray() ?? [];
     public static async Task All(PlayerChoiceContext context, Creature owner, int damage, ValueProp extra = 0, Creature? except = null, GeneralTowerKind kind = GeneralTowerKind.Artillery)

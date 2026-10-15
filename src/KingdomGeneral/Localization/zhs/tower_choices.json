@@ -5,7 +5,7 @@
   },
   "Barracks": {
     "title": "兵营",
-    "description": "建造或升级兵营，立即[gold]召集[/gold]1名{Soldier}。\n每2回合开始时，[gold]召集[/gold]1名当前兵种。"
+    "description": "建造或升级兵营，立即[gold]召集[/gold]1名{Soldier}。\n每3回合开始时，[gold]召集[/gold]1名当前兵种。"
   },
   "Mages": {
     "title": "法师塔",
