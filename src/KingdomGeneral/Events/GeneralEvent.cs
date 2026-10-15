@@ -1,6 +1,7 @@
 using BaseLib.Abstracts;
 using KingdomGeneral.Characters;
 using KingdomGeneral.Localization;
+using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -15,7 +16,7 @@ public abstract class GeneralEvent : CustomEventModel
     protected new Player Owner => base.Owner ?? throw new InvalidOperationException("事件尚未开始。");
     protected abstract bool AllowsAct(int index);
     public override List<(string, string)> Localization => GeneralLocalization.Load("events", DesignId);
-    public override string CustomInitialPortraitPath => "res://images/powers/missing_power.png";
+    public override string CustomInitialPortraitPath => GeneralEventArt.PathFor(DesignId);
     public override bool IsAllowed(IRunState runState) => runState.Players.Count == 1
         && runState.Players[0].Character is General && AllowsAct(runState.CurrentActIndex)
         && !runState.MapPointHistory.SelectMany(act => act).SelectMany(point => point.Rooms)

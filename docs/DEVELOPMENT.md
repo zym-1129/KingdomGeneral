@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-15（Asia/Shanghai）。v0.13.42遗物/药水美术包已获用户游戏反馈“没有问题”；6遗物/3药水的27份资源接入通过包级反馈，火堆5秒/商店2秒保持。已确认游戏退出，item-art基线after→Remove→cleanup完成；临时DLL/清单已删除，6本体/8其他Mod哈希及完整集合一致。140美术专项、189来源检查、27纹理原生独立显示及既有回归证据保留；不扩大为全部联机/读档或逐界面专项验收。当前静态缺图余2事件，角色余7接口、非英雄Power余4；接下来按现行事件叙述和原作关卡/漫画生成两张候选图，未生成的素材不算已补齐。
+更新日期：2026-10-15（Asia/Shanghai）。v0.13.43已接入用户确认的两张专属事件插画：安布拉的封印、决战全视之魔眼；1774×887不透明母版原样内嵌DLL，使用原生事件图片入口与等比居中布局，全部六结局及战斗返回沿用对应主图。23项美术专项、54项来源检查、2纹理原生Exists/Load及独立渲染、144项事件及既有回归通过，Release零警告零错误。已临时部署指定mods/KingdomGeneral，仅DLL＋清单；event-art独立before/after核验6本体/8其他Mod哈希及完整集合一致，游戏显示待用户复测退出后清理，不预建v0.13.43验收标签。最近游戏验收e0d2418/v0.13.42已清理；静态遗物/药水/事件11主题已补齐，角色余7接口、非英雄Power余4，火堆5秒/商店2秒保持。
 
 v0.13.13卡图透蓝修复已获用户反馈通过；确认游戏进程退出，portrait-backdrop-baseline.py after核验两文件归属及哈希后执行Deploy-General.ps1 -Mode Remove，再执行cleanup。上轮清理时receipt=removed、mods/KingdomGeneral不存在，game-portrait-backdrop-cleanup.json与本轮原before的6本体/8其他Mod SHA256及完整集合一致。源码与artifacts保留；下轮部署另建独立基线。v0.13.11/12未补验收标签；保留的塔百科卡图与建造音效不据本次透蓝反馈视为逐项专项通过。
 
@@ -195,12 +195,18 @@ GeneralSpellAudio由GeneralActionCard和独立GeneralRainOfFire的OnPlay入口�
 
 物品美术方法：先查剧情来源，再对照实际人物单位和独立部件。蓝/红艾纳妮之泪取三代漫画4/6；圣剑取六代Gerald实际剑部件和单位；战锤改采四代马利克持械图，中文百科“时代之锤”及英文Hammer of Ages直接确证其身份，二代Stage1_Hammer仅早期对照；阿努瑞取四代漫画7水下中央绿色晶簇；烈阳取六代Rhodes胸口gem/chest_crystal部件；药酒看五代酿酒战熊/Haldan；冰冻药水取一代商店0004；腐化药剂看六代漫画10、女巫/药锅及Blackburn实际单位。神奇药酒的桶箍琥珀瓶、腐化药剂的紫瓶绿液为Mod瓶型设计，不能冒称原作固定库存道具。人物静态EXO3按原部件/枢轴/变换合成作造型参考，不冒称完整原生控制器播放。
 
-9次内置image_gen生成的母版原样复制为Candidates/*-v01.png，均1254×1254 RGBA，实际Alpha0—255，alpha≥32主体边界不裁切；母版少量低Alpha外缘像素原样保留；导出副本统一清除Alpha<32、透明RGB清零，不手工重画母版。generation-v01.json存完整提示词/有序输入，sources.json存母版及输入哈希、用户确认与v0.13.42接入状态，References/sources.json存24视觉参考及原始输入哈希，lore-evidence.json区分原作文本与改编。verify_general_item_art.py完成189项检查：原图裁切可重建处独立重建、原始图集/EXO3/本地化输入复核、漫画静态组图保留哈希、候选Alpha与完整主体核对；生成图片只验证保存原件，不声称可确定重建。所有游戏原件只读；当前27张派生PNG及来源JSON内嵌DLL，9个物品主题已补齐，静态缺图仅余2事件。
+9次内置image_gen生成的母版原样复制为Candidates/*-v01.png，均1254×1254 RGBA，实际Alpha0—255，alpha≥32主体边界不裁切；母版少量低Alpha外缘像素原样保留；导出副本统一清除Alpha<32、透明RGB清零，不手工重画母版。generation-v01.json存完整提示词/有序输入，sources.json存母版及输入哈希、用户确认与v0.13.42接入状态，References/sources.json存24视觉参考及原始输入哈希，lore-evidence.json区分原作文本与改编。verify_general_item_art.py完成189项检查：原图裁切可重建处独立重建、原始图集/EXO3/本地化输入复核、漫画静态组图保留哈希、候选Alpha与完整主体核对；生成图片只验证保存原件，不声称可确定重建。所有游戏原件只读；当前27张派生PNG及来源JSON内嵌DLL，9个物品主题已补齐，两张事件主图已在v0.13.43补齐，静态11主题均已接入。
 
 v0.13.42物品接入：只读复查现装RelicModel/PotionModel与BaseLib的三个药水路径补丁。遗物Icon/Outline和药水Image/Outline均直接ResourceLoader.Load，遗物ResolvedBigIconPath与药水LargeImage还会先Exists判定；因此不能只在图鉴节点临时换Texture。原PCK图集的region+margin得到遗物85×85、药水80×80，原生CTEX头得到两类大图256×256。import_general_item_art.py整画布等比LANCZOS导出27张，轮廓用白色Alpha膨胀1px；母版不裁切/重画，导出副本清除低Alpha杂点与透明RGB。GeneralItemArt.PathFor将6遗物/3药水DesignId固定映射小/轮廓/大图；Relic原生三个路径、Potion的BaseLib三个Custom路径分别接入。Initialize在GeneralUI补丁后立即Register27个ImageTexture/TakeOverPath，提前满足原生Exists门槛；仅缓存不可变纹理，不保存玩家/战斗状态。既有GeneralUIAssets唯一GetAsset与CreateSession归属入口扩展到精确27路径，避免原生AssetCache跨菜单Dispose或线程预载；不新增NRelic/NPotion补丁，不影响其他角色、状态灰置、物品池或远古战锤计数。
 
-验证：Release零警告零错误；ItemArtChecks140项检查实际编译入口提前注册、27内嵌哈希/尺寸/白名单、6遗物3药水canonical/mutable模型三类路径、BaseLib真实药水getter、线程预载只过滤自有路径、通用原版物品隔离；测试显式安装/清理BaseLib路径补丁，不能依赖此前药水测试已清理的Harmony。全部既有回归通过。test_general_item_art_render.py使用现装引擎独立最小PCK，27纹理RGBA实际解码→TakeOverPath→Exists/Load同资源检查，并绘制9组42px小图/白轮廓及128px大图，已目视截图；不是运行完整原生C#图鉴/HUD，游戏显示待用户复测。runtime-evidence.json存现装DLL/BaseLib哈希、尺寸、140专项与独立探针范围，Previews/native-layout.png保留截图。verify_character_assets.py通过45原生路径/2文件包/介绍及事件正文检查；189来源和27派生导出可复核。
+验证：Release零警告零错误；ItemArtChecks140项检查实际编译入口提前注册、27内嵌哈希/尺寸/白名单、6遗物3药水canonical/mutable模型三类路径、BaseLib真实药水getter、线程预载只过滤自有路径、通用原版物品隔离；测试显式安装/清理BaseLib路径补丁，不能依赖此前药水测试已清理的Harmony。全部既有回归通过。test_general_item_art_render.py使用现装引擎独立最小PCK，27纹理RGBA实际解码→TakeOverPath→Exists/Load同资源检查，并绘制9组42px小图/白轮廓及128px大图，已目视截图；不是运行完整原生C#图鉴/HUD；v0.13.42已获包级反馈，不扩大为逐界面专项。runtime-evidence.json存现装DLL/BaseLib哈希、尺寸、140专项与独立探针范围，Previews/native-layout.png保留截图。verify_character_assets.py通过45原生路径/2文件包/介绍及事件正文检查；189来源和27派生导出可复核。
 v0.13.41只改变非战斗配置中的火堆fps=2.4，12帧/5秒；商店fps=6仍2秒。export/import脚本同步GIF/APNG和运行时JSON，24帧与2图集字节保持；Smoke44专项改为分支帧率断言，独立原生夹具等待5.12秒验证火堆0→11→0完整轮回/三幕别名及商店2秒循环、镜像/节点清理。Release零警告零错误，既有全部回归通过；.41未单独部署；5秒循环现随.42物品美术包进入用户复测，当前已获.42包级反馈且清理保存；.41不补独立验收标签。
+
+事件插画v0.13.43：两张v01经用户确认后原样接入。先按现行初始正文确定尚未作出选择的场面，再查二代LEVEL_15_HISTORY/安布拉与暗影元素百科、comic04/Stage15/finalBoss_0001，五代LEVEL_8/11/12/16_HISTORY/教徒百科、comic04—05/Stage11及魔眼、教徒单位。共10张身份/环境/画风参考；原始文本字节与精确图集裁切只读核对，漫画使用既有可见层静态组图，不冒称完整原生播放。安布拉保持原实体青色眼睛；封印裂隙、将军再遇魔眼与军队布阵为Mod叙述加工。generation-v01.json保存完整提示词、有序输入角色与用户批准；sources.json保存母版SHA256、初始正文快照和接入状态。两张1774×887 RGB无透明边、不重画不裁切；import_general_event_art.py原样复制为Assets/EventArt的两PNG及来源JSON，--check共54项核对原作文本/绑定/图集像素、全部输入及运行时字节。
+
+实现路径：只读反编译现装BaseLib3.4.7 CustomEventModel/InitialPortraitPath与sts2v0.111.0 EventModel/NEventLayout/NEventRoom。GeneralEvent.CustomInitialPortraitPath按稳定DesignId指向GeneralEventArt精确两路径；Entry.Initialize提前ImageTexture/TakeOverPath发布，沿用GeneralUIAssets唯一GetAsset与CreateSession过滤自有路径，防止AssetCache跨菜单释放/线程预载。原生CreateInitialPortrait返回Texture2D，不需类型替换或NEvent布局补丁。现装default_event_layout.tscn Portrait为2560×1200、scale1.04、expand1/stretch5，保持原生等比居中完整显示；SetEventFinished/RefreshEventState只改文字/选项，六结局保留主图；魔眼战斗返回EventRoom.Resume重建布局，重新走同一路由。无新状态/存档字段、玩法随机、奖励或事件出现限制修改。
+
+验证证据：EventArtChecks23项覆盖实际编译入口、两内嵌SHA/尺寸/所有权、BaseLib真实canonical/mutable路径、六结局、原生预载/初始化/刷新调用及其他事件隔离。既有144事件、140物品美术及99牌/198描述等全部回归通过，Release零警告零错误。test_general_event_art_render.py只读验证现装场景参数，在独立最小PCK实际解码两PNG、TakeOverPath→Exists/Load同纹理并按原生宽高比绘制，已查看Previews/native-layout.png；这是独立引擎显示，不冒称完整C#事件房间/读档验收，真实游戏待测。runtime-evidence.json保存范围/结果/反编译文本SHA及布局SHA；参考输入与开发记录不内嵌，运行时只含两定稿及来源配置。已建event-art独立基线，Install前确认游戏退出；指定mods/KingdomGeneral仅DLL/清单，before/after核对6本体/8其他Mod哈希及完整集合一致，receipt=installed-awaiting-user-test。用户测试退出后after→Remove→cleanup再保存验收Git/标签，当前不创建v0.13.43标签。
 
 21段57句对白覆盖8先古之民与建筑师，保留原生首遇/访问/胜利/通关流程，用户已确认能正常通关。两事件与魔眼/仆从/触手已实现：魔眼仅第一幕未知房，封印第二幕以后，各局至多一次；事件当前为单人将军范围。
 
@@ -470,10 +476,11 @@ v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈
 - [x] 用户认可两套动画并授权接入；v0.13.39已实现两个非战斗接口，角色余7接口。
 - [x] v0.13.39商店获反馈正常，火堆回退定位为直接资源验证早于懒注册；旧包已核验清理，无整包验收标签。
 - [x] v0.13.40火堆修复获用户反馈通过；rest-site-resolution基线after→Remove→cleanup完成，本体/其他Mod集合一致，保存6769ec2与v0.13.40标签。
-- [ ] v0.13.41火堆5秒已通过本地44专项及原生完整循环检查；新时长尚未游戏复测，未部署。
+- [x] 火堆5秒通过本地44专项及原生完整循环检查，随v0.13.42获包级反馈并清理；不为未单独部署的.41建立验收标签。
 - [x] 9张遗物/药水图获用户确认，v0.13.42接入27个小图/白轮廓/大图资源；140专项、189来源与27纹理原生独立显示通过。
 - [x] .42已获用户包级反馈通过，确认游戏退出后item-art after→Remove→cleanup完成；6本体/8其他Mod哈希及完整集合一致，保存v0.13.42验收，不扩大为逐界面/全联机专项。
-- [ ] 两事件插图按现行初始叙述与原作漫画/关卡生成，待用户确认后接入。
+- [x] 两事件插图按现行叙述与原作漫画/关卡生成，用户确认后v0.13.43原样接入；23专项、54来源和2纹理独立原生显示通过。
+- [ ] v0.13.43已临时部署；待用户检查事件初始/结局及魔眼战斗返回画面，退出后event-art after→Remove→cleanup、原基线核验再保存验收标签。
 
 v0.13.22卡图已获用户反馈通过并核验清理、保存验收标签；v0.13.23士兵原作图片与动画已获用户游戏反馈通过，临时包已核验清理。
 

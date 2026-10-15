@@ -1,0 +1,30 @@
+{
+  "runtimePathPrefix": "res://KingdomGeneral/events/",
+  "version": "0.13.43",
+  "masterCount": 2,
+  "method": "Byte-identical approved generated masters; original references are inputs, not extracted final art",
+  "entries": [
+    {
+      "id": "umbra-seal",
+      "designId": "GENERAL_EVENT_UMBRA_SEAL",
+      "file": "umbra-seal.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "7ec912f451b857135d0ed3a91dac0c3cc56dbbb9a2949c054f1fc5b0e7c5c02e",
+      "master": "docs/art/general/events/Candidates/umbra-seal-v01.png"
+    },
+    {
+      "id": "overseer-battle",
+      "designId": "GENERAL_EVENT_OVERSEER_BATTLE",
+      "file": "overseer-battle.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "c395936a341302248633dd946e592b4272b5ba6cf49d04559fc4fd19fe749b93",
+      "master": "docs/art/general/events/Candidates/overseer-battle-v01.png"
+    }
+  ]
+}

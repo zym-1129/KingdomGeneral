@@ -1,0 +1,142 @@
+{
+  "entries": [
+    {
+      "game": 2,
+      "file": "kr2-umbra-unit.png",
+      "frame": "finalBoss_0001",
+      "atlas": "_assets/kr2-desktop/images/fullhd/go_stage15.lua",
+      "texture": "_assets/kr2-desktop/images/fullhd/go_stage15-2.png",
+      "atlasSha256": "f4201af0e976a9e4643820c2be5abed7a889aa95a0b1c94315375c5772c208d1",
+      "textureSha256": "44f0d6bc2a8221d76c62307ffac282529ce307a84b9cb3a49e399b81165dcfda",
+      "sha256": "1b67b20ba9b9fae961fcf3ea5ecc56fa1f813c49fd085665c9a35ce51072a8da",
+      "size": [
+        242,
+        196
+      ],
+      "method": "Exact original unscaled atlas frame crop; no source writes or Lua execution"
+    },
+    {
+      "game": 2,
+      "file": "kr2-stage15.png",
+      "frame": "Stage15_0001",
+      "atlas": "_assets/kr2-desktop/images/fullhd/go_stage15_bg.lua",
+      "texture": "_assets/kr2-desktop/images/fullhd/go_stage15_bg-1.png",
+      "atlasSha256": "7fd76ca4fe5c19521e00f7a6eaf65ce4d0376078225b3949792c57674fef0a6d",
+      "textureSha256": "33d8b5ca0463a5d27df1d908123c24acc69d9b5cc1b39a47634deddb676f0418",
+      "sha256": "fcaea687914183cbb95bcd052a91e8424a286348216a2f5310833bc04f23bc52",
+      "size": [
+        1980,
+        1080
+      ],
+      "method": "Exact original unscaled atlas frame crop; no source writes or Lua execution"
+    },
+    {
+      "game": 5,
+      "file": "kr5-stage11.png",
+      "frame": "Stage11_0001",
+      "atlas": "_assets/kr5-desktop/images/ipadhd_bc3/go_stage11_bg.lua",
+      "texture": "_assets/kr5-desktop/images/ipadhd_bc3/go_stage11_bg-1.dds",
+      "atlasSha256": "e28389a885df0846c801bb346f46efcdfb2cfbbc6c732a840f7070fe70f3218c",
+      "textureSha256": "35af84aed316df6f68cf1affc902ee89b6e82b00b418c7fbe9c8e02d404bc2cd",
+      "sha256": "38fe16fbfa62d288f1547220afe917a7def5e1a294430fb29f64247af15aba2e",
+      "size": [
+        2800,
+        1536
+      ],
+      "method": "Exact original unscaled atlas frame crop; no source writes or Lua execution"
+    },
+    {
+      "game": 2,
+      "file": "kr2-comic04.png",
+      "sha256": "6feb6ad2e79d399690d0e9fdf3dbb11691ba567ea0eb91cda05763c82406b3d5",
+      "sourceCsv": "kr2-desktop/data/comics/04.csv",
+      "sourceCsvSha256": "9b007f816f36a2864be7d1a0a902a1b4b84fed5d8d3ca4c8b23448f76c1d6e8f",
+      "role": "Original final campaign ritual/crystal story, not current Mod event literal staging",
+      "method": "Retained read-only static visible-layer assembly from original CSV/atlas; not native playback or exact complete source layout"
+    },
+    {
+      "game": 5,
+      "file": "kr5-comic04-portal.png",
+      "sha256": "15795b51b10b07feea98eb4c4d53e010f96dacc9e82c741fd5aa29beeea4639b",
+      "sourceCsv": "kr5/data/comics/04.csv",
+      "sourceCsvSha256": "9734e71cc582933dd9031b5ada047c0b23ca6bc029459e2426dc72e7f3ad8c9d",
+      "role": "Original crystal gate/corrupted realm and army; color/staging reference",
+      "method": "Retained read-only static visible-layer assembly from original CSV/atlas; not native playback or exact complete source layout"
+    },
+    {
+      "game": 5,
+      "file": "kr5-comic05-overseer.png",
+      "sha256": "919a51ff616735af5bbd985b5306ef709bd3846d9a32833f0ed93dfa878ab9a5",
+      "sourceCsv": "kr5/data/comics/05.csv",
+      "sourceCsvSha256": "d3891132af255ecfa3161825f4f6ffa8ce67fa6d12b6ccb73c56b90686955b3f",
+      "role": "Original Overseer anatomy and comic drawing style",
+      "method": "Retained read-only static visible-layer assembly from original CSV/atlas; not native playback or exact complete source layout"
+    },
+    {
+      "game": 5,
+      "file": "kr5-acolyte-unit.png",
+      "sha256": "63bef0198ba72cc4aeb38e0b43b3d68398c00334f0d541657adf50123feafcc3",
+      "source": "src/KingdomGeneral/Assets/EventMonsterAnimations/Acolyte-1.png",
+      "sourceSha256": "6aa185df841e8cbd2aeda4aab23f1064f5fdf1e7f2978a28273c02a414dabd54",
+      "sourceManifestSha256": "c596c8dfff26ddb9875aaa947eb2d557308c06e57683337c0de3ebe595b8b13a",
+      "method": "Frame0 of already verified original Acolyte idle atlas; no repaint"
+    },
+    {
+      "file": "kr5-overseer-unit.png",
+      "source": "docs/art/general/References/kr5-overseer-preview.png",
+      "sha256": "f0458b2af0f01520c97db1e5588cbefde8c511e94fce2daabf1f355c00cc4018",
+      "role": "Original verified monster-layer static pose, identity only",
+      "method": "Byte-identical retained reference copy"
+    },
+    {
+      "file": "kr5-loading-style.png",
+      "source": "docs/art/general/References/kr5-loading00.png",
+      "sha256": "64508c52c220011424666b07e7a8f376a1494cecc5634bfc34d548b5b5674767",
+      "role": "Original KR5 loading illustration, comic/key-art drawing style only",
+      "method": "Byte-identical retained reference copy"
+    },
+    {
+      "file": "general-identity.png",
+      "source": "docs/art/general/general-concept-v01.png",
+      "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588",
+      "role": "User-approved original General identity; no original-game claim",
+      "method": "Byte-identical retained reference copy"
+    }
+  ],
+  "quotes": [
+    {
+      "game": 2,
+      "source": "_assets/kr2-desktop/strings/zh-Hans.lua",
+      "sha256": "a4bd484eee4fdaa08e7653dbd015f7ac64b27c096187ce912e385d26f529f1b0",
+      "keys": {
+        "LEVEL_15_HISTORY": "终于！与魔王和其军队的决战即将到来！黑暗仪式正在把魔王邪恶的主人释放出来！将军，整个世界的命运就落在你的肩上了。\n\n我们穿越荒芜的大地，远离国境，九死一生，是你的光辉榜样和卓越战术将我们带到了这里。只有你才能完成这项艰巨的任务，将敌人消灭。为了利尼维亚！",
+        "EB_UMBRA_DESCRIPTION": "不是阴影组成了安布拉，而是安布拉组成了阴影...",
+        "ENEMY_UMBRA_MINION_DESCRIPTION": "作为暗影位面的居民，暗影元素是黑暗与死亡的具象化表现..."
+      }
+    },
+    {
+      "game": 2,
+      "source": "kr2/data/game_animations.lua",
+      "sha256": "96cf68bb4e72436fa9299d887c3a415fcda5c147fff78475ead1f4a6c14a009a",
+      "binding": {
+        "prefix": "finalBoss",
+        "to": 24,
+        "from": 1
+      },
+      "method": "Closed literal decoder reconstructs original animation bytecode table; eb_umbra_idle→finalBoss0001..0024, readable template sprite prefix cross-reference. Not an animation-controller port."
+    },
+    {
+      "game": 5,
+      "source": "_assets/kr5-desktop/strings/zh-Hans.lua",
+      "sha256": "5088a5a901fb2409feaa66cca57fcf52fcaa66bd7be166bfa13f68842b46a033",
+      "keys": {
+        "LEVEL_8_HISTORY": "我们在深入邪教领地时，发现了一系列巨大洞穴，里面充满了与诡异魔法产生共鸣的水晶。复明教会正在开采这些水晶，这无疑是为了充当能量来源。至于目的何在，我们尚不清楚，但干扰开采活动一定能有效地打乱他们的阵脚。",
+        "LEVEL_11_HISTORY": "我们终于走出了峡谷，但前路依旧漫长。现在，我们站在一个嵌满水晶的巨型传送门前，泛视先知魔蒂娅丝已经完成了她的仪式。接下来要面临什么，我们无从知晓，但我们依旧严阵以待。全体戒备！",
+        "LEVEL_12_HISTORY": "我们迎回了迪纳斯国王，并一起穿过传送门踏入未知世界。这个奇异的世界看起来像是利尼维亚的扭曲倒影，但却是满目疮痍。小心脚下，潜伏在黑暗中的东西可比复明教会还要可怕。",
+        "LEVEL_16_HISTORY": "魔蒂娅丝已不复存在，但更强大的敌人全视之魔眼还在等着我们。这是彻底终结邪教与侵略的最后机会。如果我们不能团结到最后一刻，接下来不管事态如何发展都将毫无意义。开始决战吧！",
+        "ENEMY_ACOLYTE_DESCRIPTION": "身材矮小且弱不禁风的随从，在战场上往往以数量取胜。",
+        "ENEMY_ACOLYTE_TENTACLE_DESCRIPTION": "作为最后手段，随从们会将生命献给全视之魔眼，从而召唤出致命的触手。"
+      }
+    }
+  ]
+}

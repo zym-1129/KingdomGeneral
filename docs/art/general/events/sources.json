@@ -1,0 +1,113 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": false,
+  "status": "User approved both v01 illustrations and authorized integration; v0.13.43 native event portrait routes",
+  "completePrompts": "generation-v01.json",
+  "originalReferences": "References/sources.json",
+  "entries": [
+    {
+      "id": "umbra-seal",
+      "designId": "GENERAL_EVENT_UMBRA_SEAL",
+      "title": "安布拉的封印",
+      "file": "Candidates/umbra-seal-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-9e5b98ce-0f0b-440b-b147-0a4fadf8a2d1.png",
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/general-identity.png",
+          "role": "User-approved General identity only",
+          "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr2-umbra-unit.png",
+          "role": "Exact original Umbra anatomy/color, not pixel-art style",
+          "sha256": "1b67b20ba9b9fae961fcf3ea5ecc56fa1f813c49fd085665c9a35ce51072a8da"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr2-comic04.png",
+          "role": "Original KR2 final ritual and blue crystalline prison motifs",
+          "sha256": "6feb6ad2e79d399690d0e9fdf3dbb11691ba567ea0eb91cda05763c82406b3d5"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr2-stage15.png",
+          "role": "Original KR2 final-level stone arches, cavern and crystal environment",
+          "sha256": "fcaea687914183cbb95bcd052a91e8424a286348216a2f5310833bc04f23bc52"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-loading-style.png",
+          "role": "Modern original KR5 comic/key-art linework, scene depth and colors only",
+          "sha256": "64508c52c220011424666b07e7a8f376a1494cecc5634bfc34d548b5b5674767"
+        }
+      ],
+      "userApproved": true,
+      "runtimeIntegrated": true,
+      "sha256": "7ec912f451b857135d0ed3a91dac0c3cc56dbbb9a2949c054f1fc5b0e7c5c02e",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "initialNarrative": "石门后没有灯火，只有一团不会随你移动的阴影。碎裂的符文环绕着它，仿佛还在勉强履行某个古老的命令。\n\n你认得这股黑暗。那场远离国境的远征中，黑暗仪式险些让整个世界付出代价；你的军队一路追击，直到安布拉面前。\n\n如今，一道裂隙正在封印上缓缓张开。你可以重新压住它，也可以抽取其中一小部分力量。身后的路仍然畅通——这一次，决定不需要交给任何国王。",
+      "visualReview": "User approved unchanged master; native resource and layout verification recorded separately. Full game display pending test."
+    },
+    {
+      "id": "overseer-battle",
+      "designId": "GENERAL_EVENT_OVERSEER_BATTLE",
+      "title": "决战全视之魔眼",
+      "file": "Candidates/overseer-battle-v01.png",
+      "generatedSource": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a10290-3383-7910-af3c-96093ca8bb9e\\exec-e84fad60-c6de-4d80-84e7-976dfec10137.png",
+      "references": [
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/general-identity.png",
+          "role": "User-approved General identity only",
+          "sha256": "3ef3740d5c34e620eaca2f89249d32ee9657fd47bfdfc8820c23f382dedca588"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-overseer-unit.png",
+          "role": "Exact original Overseer anatomy and colors",
+          "sha256": "f0458b2af0f01520c97db1e5588cbefde8c511e94fce2daabf1f355c00cc4018"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-comic04-portal.png",
+          "role": "Original KR5 crystal portal, corrupted realm, allied armies and comic drawing style",
+          "sha256": "15795b51b10b07feea98eb4c4d53e010f96dacc9e82c741fd5aa29beeea4639b"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-stage11.png",
+          "role": "Original KR5 level11 ritual stonework, platforms and color palette",
+          "sha256": "38fe16fbfa62d288f1547220afe917a7def5e1a294430fb29f64247af15aba2e"
+        },
+        {
+          "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-acolyte-unit.png",
+          "role": "Exact original cultist: red hood, yellow eyes and green hands",
+          "sha256": "63bef0198ba72cc4aeb38e0b43b3d68398c00334f0d541657adf50123feafcc3"
+        }
+      ],
+      "userApproved": true,
+      "runtimeIntegrated": true,
+      "sha256": "c395936a341302248633dd946e592b4272b5ba6cf49d04559fc4fd19fe749b93",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "initialNarrative": "嵌满水晶的传送门矗立在大厅中央。门后的天空像一只缓缓睁开的眼睛，复明教徒跪伏在它的注视之下。\n\n你曾率领光明与黑暗的军队并肩作战，救回迪纳斯，越过那道通往异界的门。最后一战教会了你：在全视之魔眼面前，分裂的军队只会成为它的祭品。\n\n如今，高塔再次把这场决战摆在你面前。你握住指挥剑，目光越过各色军旗。\n\n“旧账，等战争结束再算。联盟，集结！”",
+      "visualReview": "User approved unchanged master; native resource and layout verification recorded separately. Full game display pending test."
+    }
+  ],
+  "formatReference": {
+    "nativePath": "images/events/abyssal_baths.png",
+    "nativeTextureSize": [
+      3440,
+      1613
+    ],
+    "usage": "Read-only original texture header dimensions for wide composition only; no STS2 drawing style copied. Approved images now use native default event layout; exact portrait frame/aspect evidence in runtime-evidence.json."
+  }
+}

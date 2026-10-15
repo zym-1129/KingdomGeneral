@@ -12,6 +12,7 @@ public static class Entry
     {
         GeneralUIAssets.Register();
         GeneralItemArt.Register();
+        GeneralEventArt.Register();
         GeneralNonCombatAnimations.Register();
         GeneralNonCombatAnimations.PrepareScenes();
         GeneralCooldownPile.Register();

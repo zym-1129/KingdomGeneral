@@ -59,7 +59,7 @@ internal static class GeneralEventChecks
         assetRoutes.CreateClassProcessor(typeof(CustomEncounterModel).GetNestedType("ScenePathPatch", BindingFlags.NonPublic)!).Patch();
         foreach (var e in events)
             Check((string)typeof(EventModel).GetProperty("InitialPortraitPath", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(e)!
-                == e.CustomInitialPortraitPath, "Actual native portrait getter routes to the existing placeholder.");
+                == e.CustomInitialPortraitPath, "Actual native portrait getter routes to the approved event illustration.");
         Check((string)typeof(EncounterModel).GetProperty("ScenePath", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(canonicalEncounter)!
             == canonicalEncounter.CustomScenePath,
             "Actual native encounter getter routes to the verified three-slot scene.");

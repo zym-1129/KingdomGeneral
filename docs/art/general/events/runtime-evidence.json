@@ -1,0 +1,62 @@
+{
+  "version": "0.13.43",
+  "approval": "User: 可以，把这两张图片接入游戏",
+  "eventArtCases": 23,
+  "existingEventCases": 144,
+  "existingItemArtCases": 140,
+  "nativeProbe": {
+    "directExistsLoad": true,
+    "nativePortraitSize": [
+      2560,
+      1200
+    ],
+    "renders": 2,
+    "sameCachedResource": true,
+    "stretchMode": 5,
+    "textures": 2,
+    "unmodifiedImages": true,
+    "nativeLayoutSha256": "06752203520b7412fa221cad5d7ce008f70eee13878af6edee585ff77c27cd24",
+    "scope": "Independent decode/cache/render; model routing is covered by compiled C# smoke tests; real event rooms pending user test"
+  },
+  "nativeLayout": "scenes/events/default_event_layout.tscn",
+  "layoutRules": "2560x1200, native scale1.04, expand1/stretch5; complete illustration fit, no new layout patch",
+  "compiledApi": {
+    "CustomEventModel": {
+      "sha256": "b2cabf5bae0f53ff8a4767c787d3c4db481c452dca2d2c994027c13dd99df4f7",
+      "sourceAssembly": "BaseLib3.4.7",
+      "method": "Fresh ILSpy read-only decompilation; full local scratch in .work/event-art-api, actual IL assertions in smoke tests"
+    },
+    "InitialPortraitPath": {
+      "sha256": "370c77068625fee444e7dde5e068486762700ec6705e8f23e974a37edda1a4ff",
+      "sourceAssembly": "BaseLib3.4.7",
+      "method": "Fresh ILSpy read-only decompilation; full local scratch in .work/event-art-api, actual IL assertions in smoke tests"
+    },
+    "EventModel": {
+      "sha256": "07c7c53bd91b69fee191b84550e7e3f41196c6da473b4e3b42043ad584885b4d",
+      "sourceAssembly": "sts2v0.111.0",
+      "method": "Fresh ILSpy read-only decompilation; full local scratch in .work/event-art-api, actual IL assertions in smoke tests"
+    },
+    "NEventLayout": {
+      "sha256": "ab37abdb1135806a93f2dbd472d135701b8c9c5a708f17e3d3bf5c4d6f8225ad",
+      "sourceAssembly": "sts2v0.111.0",
+      "method": "Fresh ILSpy read-only decompilation; full local scratch in .work/event-art-api, actual IL assertions in smoke tests"
+    },
+    "NEventRoom": {
+      "sha256": "67361a2172f415c4f825ad14578c132b8cbdc7432ddded195a432964ba148223",
+      "sourceAssembly": "sts2v0.111.0",
+      "method": "Fresh ILSpy read-only decompilation; full local scratch in .work/event-art-api, actual IL assertions in smoke tests"
+    }
+  },
+  "gameDisplay": "Pending user test; native standalone rendering is not complete C# room execution",
+  "previewSha256": "39d0bc39b1946ae2ded8689f79904a63afb7c8c5c86d55ab146ebb264f844ad6",
+  "assemblies": {
+    "sts2": {
+      "path": "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64/sts2.dll",
+      "sha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9"
+    },
+    "BaseLib": {
+      "path": "D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib/BaseLib.dll",
+      "sha256": "55863ca6adc30a61a7544874e157a519ffe148ccf2b18025947609c4bff813ce"
+    }
+  }
+}

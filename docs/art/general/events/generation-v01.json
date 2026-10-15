@@ -1,0 +1,65 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": false,
+  "status": "User approved both v01 illustrations and authorized integration; v0.13.43 native event portrait routes",
+  "entries": [
+    {
+      "id": "umbra-seal",
+      "designId": "GENERAL_EVENT_UMBRA_SEAL",
+      "title": "安布拉的封印",
+      "refs": [
+        "general-identity.png",
+        "kr2-umbra-unit.png",
+        "kr2-comic04.png",
+        "kr2-stage15.png",
+        "kr5-loading-style.png"
+      ],
+      "roles": [
+        "User-approved General identity only",
+        "Exact original Umbra anatomy/color, not pixel-art style",
+        "Original KR2 final ritual and blue crystalline prison motifs",
+        "Original KR2 final-level stone arches, cavern and crystal environment",
+        "Modern original KR5 comic/key-art linework, scene depth and colors only"
+      ],
+      "prompt": "Use case: illustration-story. Asset: ONE full-scene Slay the Spire2 mod event illustration, drawn in authentic KINGDOM RUSH STORY COMIC / loading-illustration style. Horizontal widescreen composition, target about2:1; one uninterrupted scene, NO comic panels, frames, lettering, speech bubbles, captions, logo, UI, cards or watermark. Bold confident dark contour lines, chunky readable fantasy shapes, lively original Kingdom Rush proportions, clean saturated cel shading, limited crisp color facets and atmospheric scene depth. NOT photorealism,3D, anime, pixel sprites, generic painterly card art or soft airbrushed illustration. Fully painted scene background, no transparency. Preserve the specific referenced character/monster identities. This is the INITIAL scene before the player chooses an outcome: no victory, defeated boss, completed spell, exploding gate, reward or sacrifice already happening. Keep important figures and their weapons completely inside the frame, clean silhouettes, generous safe margins. REFERENCE ROLES: Image1 sets the GENERAL identity ONLY: veteran uncovered head, swept dark brown hair with pale grey temples, short beard, silver plate armor edged in gold, deep royal-blue cape and scarf, round golden clasps, brown gloves, sword and rolled map. Image2 is the ACTUAL UMBRA in-game body and fixes its shadow anatomy: charcoal-black living shadow, cyan-blue contours, narrow BRIGHT CYAN EYES, a crown-like ragged plume, angular shoulders, curling clawed shadow arms and tapering smoky lower body. Do not give Umbra yellow eyes, one giant eyeball, green flesh, tentacles of the Overseer or a red demon face. Image3 supplies the original vast BLUE CRYSTAL prison and final-ritual comic motifs. Image4 supplies the old dark cavern stone arches and rough grey masonry. Image5 sets polished modern KINGDOM RUSH loading/comic drawing style ONLY; none of its armies, dragons or named heroes appear here.\nSCENE: The General has just discovered a weakening seal in an ancient dark ruin inside the Spire. Center-right stands an open thick weathered STONE DOORWAY, its stone door slab pushed aside. Beyond it is NO torch or lamp, just one fixed mass of unnatural shadow, only PARTLY suggesting Umbra's referenced angular upper silhouette and dim cyan eyes deep in the blackness. The entity remains contained INSIDE the doorway, not an enormous free boss attacking in the room. A fractured ring of ancient cyan-blue runic stone segments surrounds that shadow; a few rune segments are misaligned and fading. A narrow jagged DARK FISSURE has opened through the fragile blue crystalline seal inside the ring. It is visibly still holding and has not shattered. Use a restrained blue crystalline edge and small shards embedded in the masonry as a clear echo of KR2's original crystal prison, not a huge jewelry diamond. Thin wisps of shadow creep through that single fissure toward the floor. The faint blue runes and residual crystal light illuminate rough stone edges; the deep shadow remains the central focus.\nFOREGROUND: Lower-left, the EXACT General is seen from behind in three-quarter profile, about one quarter of picture height, standing still at a respectful distance from the doorway. His short grey temples and beard profile, blue cloak, silver-gold shoulder armor and belt map identify him; expression grave and evaluating, no smug smile. His sword remains SHEATHED at his waist. One gloved hand rests near its hilt; the other holds a closed parchment map low at his side. Hands simple and natural, only two arms. No glowing spell in his hand, no drawing power, no already-restored seal. An unobstructed stone aisle extends behind him to the lower-left edge, making departure still possible. Not a battle scene.\nMOOD/COMPOSITION: quiet dangerous deliberation, a veteran recognizing an old enemy. Cold cyan light against charcoal/blue-grey cavern masonry; small warmer neutral highlights on the General but NO flame sources. Clear visual hierarchy: failing seal and shadow first, General second, empty safe route third. Show worn arches and broken ancient stonework without ornate Gothic cathedral excess. No other heroes or huge troop formations. Runes are simple abstract fantasy marks, not readable text. The ruins and repeat seal are Mod-original staging drawn from the stated event narrative, not a claim that the original game depicted this exact room.",
+      "referenced_image_paths": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/general-identity.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr2-umbra-unit.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr2-comic04.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr2-stage15.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-loading-style.png"
+      ],
+      "userApproved": true,
+      "runtimeIntegrated": true
+    },
+    {
+      "id": "overseer-battle",
+      "designId": "GENERAL_EVENT_OVERSEER_BATTLE",
+      "title": "决战全视之魔眼",
+      "refs": [
+        "general-identity.png",
+        "kr5-overseer-unit.png",
+        "kr5-comic04-portal.png",
+        "kr5-stage11.png",
+        "kr5-acolyte-unit.png"
+      ],
+      "roles": [
+        "User-approved General identity only",
+        "Exact original Overseer anatomy and colors",
+        "Original KR5 crystal portal, corrupted realm, allied armies and comic drawing style",
+        "Original KR5 level11 ritual stonework, platforms and color palette",
+        "Exact original cultist: red hood, yellow eyes and green hands"
+      ],
+      "prompt": "Use case: illustration-story. Asset: ONE full-scene Slay the Spire2 mod event illustration, drawn in authentic KINGDOM RUSH STORY COMIC / loading-illustration style. Horizontal widescreen composition, target about2:1; one uninterrupted scene, NO comic panels, frames, lettering, speech bubbles, captions, logo, UI, cards or watermark. Bold confident dark contour lines, chunky readable fantasy shapes, lively original Kingdom Rush proportions, clean saturated cel shading, limited crisp color facets and atmospheric scene depth. NOT photorealism,3D, anime, pixel sprites, generic painterly card art or soft airbrushed illustration. Fully painted scene background, no transparency. Preserve the specific referenced character/monster identities. This is the INITIAL scene before the player chooses an outcome: no victory, defeated boss, completed spell, exploding gate, reward or sacrifice already happening. Keep important figures and their weapons completely inside the frame, clean silhouettes, generous safe margins. REFERENCE ROLES: Image1 is the approved GENERAL identity, preserve his swept brown hair with grey temples, compact beard, uncovered head, silver plate with gold edges, blue cape/scarf and round gold clasps. Image2 fixes the OVERSEER identity: colossal teal-green fleshy many-tentacled eldritch creature, dark floating rock foundation, many small golden eyes, ONE dominant luminous YELLOW-ORANGE eye with a vertical RED pupil. It has no human face or toothy mouth substituted for the huge eye. Image3 sets the exact original KINGDOM RUSH5 comic drawing style, curved stone-and-PINK-CRYSTAL portal, magenta dimensional boundary, dark corrupted realm beyond, and united-army theme; ignore all text/panel boundaries. Image4 supplies level11's weathered grey-purple ritual masonry, suspended/stepped platforms, rune motifs and rose-colored sky light, not the map's overhead viewpoint. Image5 is the exact cultist identity: small stooped humanoid, RED/MAROON pointed hood and tunic, TWO glowing yellow eyes in its dark hood, greenish hands/feet. Do not turn them into purple crowned Vez'nan clones or generic black-hooded human monks.\nINITIAL SCENE: A vast ancient ritual HALL inside the Spire. In its center on a slightly raised stone dais stands an immense complete arched PORTAL, flanked by thick uneven curved dark-stone pillars visibly studded with large faceted PINK/MAGENTA energy crystals. The gate is intact and active, not being destroyed. THROUGH its oval opening lies the distant corrupted purple sky and hovering dark rock of the original Overseer's realm. The recognizable teal tentacled Overseer looms INSIDE that distant opening, its enormous central golden eye looking directly toward the gathering army; its limbs and rock body are framed by the gate, not already physically overrunning the hall. The sky around it feels like a slowly opening eye, as in the narrative. Several original small red-hooded CULTISTS kneel on the steps and at the foot of the portal, heads bowed toward it, secondary to the central eye. Their tiny hands are clasped or resting on the ground; those in three-quarter view may show both yellow eyes. No cultist sacrifice or attacking tentacles already killing someone.\nALLIED FOREGROUND: The General is the central readable human figure in the LOWER-LEFT foreground, viewed three-quarter from behind toward the portal, stern veteran commander, blue cloak and silver-gold armor matching Image1. He firmly holds ONE straight command sword low in his right hand, blade pointing down and forward; left hand makes a restrained rallying gesture, two natural arms, not already casting or striking. Behind/alongside him, on the SAME side facing the portal, assemble small clear ranks from TWO formerly opposed armies: left flank silver-white armored paladins with blue cloth/plumes and shields; right flank dark horned steel warriors with red eye slits, plus two green-skinned orc allies with plain axes. They are allies and do NOT fight one another. A blue banner and a dark purple banner rise behind them, no lettering or invented complex heraldry. No named king, princess or extra famous hero needs to be added. Keep the General separate from the troops and keep the lower-center stone aisle open so the army can still withdraw.\nCOMPOSITION: crystal portal and huge watching eye dominate the upper-middle; kneeling cultists in middle distance; General and two cooperating army silhouettes frame the lower third. Wide scene depth, readable at small event-art size. Use the original Kingdom Rush comic clean outlines and simplified solid forms, cool silver/blue ally armor against magenta crystals and teal monster, with controlled warm eye light. A moment of tense alliance gathering and choice, not a victory poster or a full ongoing battle. The gate's power crystals must be clearly visible because destroying them is an alternative option, but no crystal is broken yet. No gold piles, treasure, cards, UI or text. The transplanted hall, return encounter and General leadership are Mod-original event framing; use original-game visual vocabulary without pretending the game shows this exact event.",
+      "referenced_image_paths": [
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/general-identity.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-overseer-unit.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-comic04-portal.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-stage11.png",
+        "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/events/References/kr5-acolyte-unit.png"
+      ],
+      "userApproved": true,
+      "runtimeIntegrated": true
+    }
+  ]
+}
