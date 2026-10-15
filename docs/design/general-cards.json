@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.14.0平衡调整已实装，Release零警告零错误，完整回归及42项新增联动通过；已临时部署并生成新版试玩ZIP，尚待用户游戏验收。v0.13.43旧标签及ZIP保持。",
+  "status": "v0.14.1修复帝王蟹转向贴图锚点，保留v0.14.0全部99牌定义、士兵数值及平衡调整。原生死亡转向8项、独立引擎162转向及完整回归通过；临时包已部署，待游戏复测。.14.0因用户Bug反馈已撤下清理，未获验收标签。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -9070,7 +9070,8 @@
     "validation": "v0.13.23 Release零警告零错误，448项SoldierAnimationChecks覆盖8种实际召集/攻击、9份PNG及SHA256、316帧边界、30段动作、普通攻击轮换、原生预加载过滤和死亡时长；所有既有回归通过，包括89项反伤、112项蜂房、158项IV塔、37项士兵显示、100项多人、99模型/198描述/99升级。独立最小PCK引擎探针播放8种本体及神圣打击地面特效，验证帧推进、9次动画完成、返回待机、%Visuals唯一Owner路径以及播放中销毁；生成待机/攻击/圣击截图并人工核对。该探针不加载游戏工程/存档/Mod，不等于完整NCreature游戏显示验收。52原生资源路径/两文件包及原作逐字节提取检查通过。",
     "game_feedback": "v0.13.23已获用户“可以，没有问题”游戏反馈；不扩大为全部联机/读档专项。",
     "asset_manifest": "src/KingdomGeneral/Assets/SoldierAnimations/sources.json",
-    "deployment": "v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈通过（实现86fc505）。确认游戏退出后，soldier-animation-baseline.py after核验本轮两文件归属/哈希，再执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录，源码/artifacts保留；保存本地验收，不扩大为全部联机/读档专项。"
+    "deployment": "v0.13.23士兵原作图片与动画已获用户“可以，没有问题”反馈通过（实现86fc505）。确认游戏退出后，soldier-animation-baseline.py after核验本轮两文件归属/哈希，再执行Deploy-General.ps1 -Mode Remove及cleanup；receipt=removed、临时目录不存在，6本体/8其他Mod SHA256及完整文件集合与原before一致。仅删除本轮DLL/清单和空目录，源码/artifacts保留；保存本地验收，不扩大为全部联机/读档专项。",
+    "facing_anchor": "v0.14.1原生SurroundedPower通过Body.Scale翻转；将军及所有士兵Body.Position固定脚底原点、图集登记写入未缩放Offset，Scale应用DisplayScale一次。保留原图/帧序、血条/意图、阵型槽位及神圣打击地面定位，不拦截原生夹击或改伤害。"
   },
   "event_monster_animation_rules": {
     "version": "0.13.25",

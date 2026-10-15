@@ -1,0 +1,198 @@
+{
+  "version": "0.14.1",
+  "status": "awaiting-user-retest",
+  "reportedSymptom": "帝王蟹一只爪子死亡后，将军/士兵贴图脱离原站位及血条。",
+  "cause": "SurroundedPower通过Body.Scale.X翻转；旧AnimatedSprite2D把脚底登记放在Body.Position，翻转围绕纹理左上角而非脚底。角色本身节点未移动，将军显示脚底左移576像素。",
+  "fix": "Body.Position保持零，未缩放的图集脚底登记写AnimatedSprite2D.Offset，DisplayScale只应用一次；Visuals节点名称/类型、原图/帧序、原生夹击转向/倍率、血条/阵型保持。",
+  "installedNative": {
+    "sts2DllSha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9",
+    "surroundedTypeTextSha256": "2cb4ac32258d1cf7eae5184a3e5c671f2a049dee978f23422c4bd71b449f89db",
+    "checkedMethods": [
+      "SurroundedPower.AfterDeath",
+      "UpdateDirection",
+      "FaceDirection",
+      "FlipScale(Node2D)",
+      "FlipScale(Control)"
+    ],
+    "existingFlipOperation": "body.Scale *= new Vector2(-1f, 1f)",
+    "nativePowerPatched": false
+  },
+  "regressions": {
+    "command": "python scripts/test_general_facing_render.py",
+    "before": {
+      "checks": 162,
+      "failed": 81,
+      "generalLeftDriftPixels": -576
+    },
+    "after": {
+      "checks": 162,
+      "failed": 0
+    },
+    "coverage": [
+      "General及全部8士兵",
+      "原生Scale翻转运算",
+      "左/右/往返/同向重复",
+      "三种父级缩放",
+      "画布脚底世界坐标与角色/阵型节点相同"
+    ],
+    "nativeProbeLoadsGameProject": false,
+    "fullBossBattleTested": false,
+    "managedCases": 8,
+    "managedCoverage": [
+      "实际原生SurroundedPower出牌转向",
+      "实际CreatureCmd致死/AfterDeath朝向剩余敌人",
+      "原版1.5背击倍率",
+      "实际构建工厂IL使用Offset、保持节点Position"
+    ],
+    "build": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "smoke": {
+      "eventArtCases": 23,
+      "itemArtCases": 140,
+      "nonCombatAnimationCases": 44,
+      "mechanismPowerIconCases": 65,
+      "generalUICases": 27,
+      "characterAnimationCases": 162,
+      "modelConstruction": true,
+      "baselibRegistration": true,
+      "embeddedLocalization": true,
+      "startingDeck": 10,
+      "cards": 99,
+      "renderedDescriptions": 198,
+      "upgradeHighlightCases": 99,
+      "vanillaTagBonusCases": 8,
+      "bleedCombatCases": 17,
+      "pools": 3,
+      "nativeRenderingTested": false,
+      "selectionPosterCases": 7,
+      "eventCases": 144,
+      "turnStartDamageCases": 22,
+      "ancientCardCases": 50,
+      "multiplayerCardCases": 100,
+      "relicCases": 136,
+      "relicFeedbackCases": 30,
+      "potionCases": 145,
+      "potionCatalogCases": 9,
+      "exclusivityCases": 115,
+      "dialogueCases": 418,
+      "soloCardCombatCases": 284,
+      "spellCombatCases": 41,
+      "crabFacingCases": 8,
+      "heroCombatCases": 238,
+      "balanceCombatCases": 42,
+      "heroPortraitCases": 134,
+      "technologyPortraitCases": 294,
+      "towerSkillPortraitCases": 289,
+      "heroSpellPortraitCases": 269,
+      "towerPortraitCases": 259,
+      "basicTowerPortraitCases": 95,
+      "supplementalPortraitCases": 273,
+      "basicTowerAudioCases": 240,
+      "spellAudioCases": 354,
+      "towerSkillAudioCases": 657,
+      "towerSkillIconCases": 60,
+      "heroSkillAudioCases": 251,
+      "cardPowerIconCases": 163,
+      "towerIconCases": 581,
+      "portraitBackdropCases": 423,
+      "heroAudioCases": 1129,
+      "towerAudioCases": 747,
+      "towerCombatCases": 45,
+      "soldierRetaliationCases": 89,
+      "soldierHiveCases": 112,
+      "towerPresentationCases": 37,
+      "soldierAnimationCases": 448,
+      "eventMonsterAnimationCases": 834,
+      "combatEffectCases": 5196,
+      "overseerPresentationCases": 17,
+      "fourthTierTowerCases": 160,
+      "towerFeedbackCases": 121,
+      "testCardId": "KINGDOMGENERAL-GENERAL_RAIN_OF_FIRE",
+      "bleedPowerId": "KINGDOMGENERAL-GENERAL_BLEED_POWER"
+    }
+  },
+  "animationProbes": {
+    "general": {
+      "cleanup": true,
+      "clips": 7,
+      "fastImpact": true,
+      "framesObserved": 84,
+      "fullGameUi": false,
+      "nativeSpritePlayback": true,
+      "timings": [
+        0.0,
+        0.0,
+        0.617113,
+        0.766692,
+        0.516614,
+        1.216769,
+        0.0
+      ]
+    },
+    "soldiers": {
+      "advances": 326,
+      "bodies": 8,
+      "finishes": 9,
+      "fullGameUi": false,
+      "holyStrikeEffect": true,
+      "nativePlayback": true
+    }
+  },
+  "formalCardsAndSoldierNumbersUnchanged": true,
+  "deployment": {
+    "previousFailedVersion": "0.14.0",
+    "previousCleanup": ".work/deployment/game-balance-cleanup.json",
+    "baselineBefore": ".work/deployment/game-crab-facing-before.json",
+    "baselineAfter": ".work/deployment/game-crab-facing-after.json",
+    "coreFiles": 6,
+    "otherModFiles": 8,
+    "hashesAndSetsUnchanged": true,
+    "status": "installed-awaiting-user-test"
+  },
+  "package": {
+    "version": "0.14.1",
+    "acceptedTag": null,
+    "acceptedCommit": null,
+    "archive": "KingdomGeneral-v0.14.1-试玩版.zip",
+    "bytes": 93218691,
+    "sha256": "c3062d1dd357931590b9b63500a0991f6596c31ef2a73bb44f21e19591b5bd47",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 97693184,
+        "sha256": "de4c68655c45eb2274f956448fc8dfaac7ab5deb938660dd33b7ce039f95315e"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 494,
+        "sha256": "fa1274993cab9ebb63debb5d8a676acaaaffe79e4a2ca1d0739be8b24dfc4e08"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 296,
+        "sha256": "2790ee888bdbf65a38f4ffca4b58ee86a360812c68c87e9e7b97db108833a5b0"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 4372,
+        "sha256": "d31d3394d7bfa0094a10b64f300ce7150df8bacd6684f2bafa67d58a6fc9a08f"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": false,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": true,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "installationFolderFiles": 2,
+    "zipEntryCount": 4,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
+    "oldArchivesUnchanged": true
+  },
+  "remaining": "真实帝王蟹左右选敌/击杀任一爪子及完整读档/联机待用户复测；未造验收标签。"
+}

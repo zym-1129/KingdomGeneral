@@ -43,7 +43,7 @@ var names = new[]
     "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
     "Events.Neow", "Events.Darv", "Events.Tezcatara", "Events.Orobas", "Events.Pael", "Events.Nonupeipe", "Events.Tanx", "Events.Vakuu", "Events.TheArchitect",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
-    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Powers.ThornsPower", "Powers.PersonalHivePower", "Monsters.TwigSlimeS", "Monsters.Osty", "Powers.DieForYouPower", "Enchantments.Instinct", "Enchantments.Nimble",
+    "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Powers.ThornsPower", "Powers.PersonalHivePower", "Powers.BackAttackLeftPower", "Powers.BackAttackRightPower", "Powers.SurroundedPower", "Monsters.TwigSlimeS", "Monsters.Osty", "Powers.DieForYouPower", "Enchantments.Instinct", "Enchantments.Nimble",
     "Acts.Overgrowth", "Acts.Hive", "Acts.Glory", "Singleton.MultiplayerScalingModel"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
@@ -144,6 +144,7 @@ CheckUpgradeHighlight();
 CheckVanillaTagBonuses();
 var bleedCombatCases = await BleedCombatChecks.Run();
 var spellCombatCases = await SpellCombatChecks.Run();
+var crabFacingCases = await CrabFacingChecks.Run();
 var towerPresentationCases = await TowerPresentationChecks.Run();
 var soldierAnimationCases = await SoldierAnimationChecks.Run();
 var eventMonsterAnimationCases = EventMonsterAnimationChecks.Run();
@@ -196,7 +197,7 @@ var selectionPosterCases = (int)Assembly.GetExecutingAssembly().GetType("Selecti
 var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("CharacterAnimationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 Console.WriteLine(JsonSerializer.Serialize(new { eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));

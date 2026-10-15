@@ -84,7 +84,9 @@ public static class GeneralSoldierAnimations
         {
             Name = "Visuals", SpriteFrames = Frames(key), Centered = false,
             Scale = Vector2.One * a.DisplayScale,
-            Position = new Vector2(-a.Canvas[0] * a.Anchor[0], -a.Canvas[1] * (1f - a.Anchor[1])) * a.DisplayScale,
+            // Draw-space anchoring keeps native facing flips at this pet's
+            // formation slot, and also preserves the holy impact's ground origin.
+            Offset = new Vector2(-a.Canvas[0] * a.Anchor[0], -a.Canvas[1] * (1f - a.Anchor[1])),
             TextureFilter = CanvasItem.TextureFilterEnum.Linear
         };
     }

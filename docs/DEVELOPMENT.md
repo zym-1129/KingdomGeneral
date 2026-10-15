@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-15（Asia/Shanghai）。v0.14.0大型平衡调整已实装，完整本地回归及42项新增联动通过，尚待用户游戏验收。兵营除蛮族每2本人回合外全部每3回合补当前兵种；8兵种、法师塔4/6/8、流血12阈值、30张牌及3个IV分支数值已同步，完美风暴均3费/冷却4。临时包已部署，新版93,218,472字节试玩ZIP已校验；保留v0.13.43验收提交2b21b05、标签及旧ZIP。99牌/99图及现有音画素材数量不变；余7角色视觉接口、4非英雄Power图标，完整读档/联机/长期平衡待专项验证。
+更新日期：2026-10-15（Asia/Shanghai）。v0.14.1已修复帝王蟹爪子死亡后转向造成将军/士兵贴图偏移：Body保持脚底原点，图集登记使用AnimatedSprite2D.Offset。原生死亡转向8项、独立引擎左右转向162项及完整回归通过；保留v0.14.0全部平衡与99牌/99图。v0.14.0已因用户报告此Bug撤下并按原基线核验清理，未获验收标签；.14.1临时包已部署、新版ZIP已生成，待用户帝王蟹复测。最近完整验收仍v0.13.43，旧标签/ZIP不覆盖；余7角色视觉接口、4非英雄Power图标及完整读档/联机/平衡专项。
 
-当前v0.14.0已临时部署，receipt=installed-awaiting-user-test；原before及after的6本体/8其他Mod哈希、集合一致。用户手动放回的旧.43已核验与发行文件相同，按其明确要求备份并删除。等待用户反馈和退出后清理，不提前记验收或新标签。
+当前v0.14.1已临时部署，receipt=installed-awaiting-user-test；game-crab-facing-before/after.json的6本体/8其他Mod哈希与集合一致。.14.0失败包已按game-balance原before完成after→Remove→cleanup；旧收据另存。等待新版反馈及游戏退出后清理，不提前记验收或标签。
 
 ## 1. 接手时先读
 
@@ -12,7 +12,7 @@
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规88＋基础4＋多人5＋先古2＝99；常规20普通/40罕见/28稀有、32攻击/32技能/24能力，全目录33攻击/40技能/26能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-最近用户验收版本v0.13.43及其原始证据保留；当前开发构建v0.14.0尚无游戏反馈。本轮更改玩法、正式牌表、说明与相关测试，不变更已认可素材。旧朋友ZIP继续对应.43。
+最近完整用户验收仍v0.13.43；v0.14.0已获帝王蟹转向位置Bug反馈，原本地回归记录保留，不标用户验收。当前v0.14.1仅修视觉锚点，保留.14.0数值、牌面及美术；等待实战复测。
 
 ## 2. 已确认需求与角色身份
 
@@ -77,7 +77,9 @@ v0.13.40的Entry.Initialize在注册自身补丁后调用PrepareScenes，先Scen
 
 本地复核：导出及--check通过，七源图哈希与工具原件一致，认可附件哈希一致；84帧640×512、每套12个完整人物及12个不同像素帧、边界无裁断、登记锚点与解码像素可复现。全部七图集已逐页目视查看动作顺序/武器/卷轴及透明边缘；这是素材复核，不代替实际游戏验收；用户最新认可攻击v02。逐套GIF/APNG均解码12帧，总时长分别1000/1200/600/750/500/1200/1000毫秒，GIF用累计舍入分配时长，避免16FPS被统一60ms截短；一次动作只播放一次，待机循环。总览仅为比较统一10FPS循环，不用它冒充实际动作速度。原版DLL控制器证据保持，不以静态源码或像素哈希宣称连续播放体验已完全验证。
 
-角色运行时接入（v0.13.36）：继续只读反编译现装NCreature、Creature、AttackCommand、Cmd、BaseLib CustomCharacterVisuals/CustomAnimation/CustomAnimationPatch，补充类型/原件SHA256到[动画证据](reference/general-character-animation-evidence.json)。General.CreateCustomVisuals直接返回原生NCreatureVisuals和AnimatedSprite2D，7张2560×1536图集逐行取12个640×512帧，所有帧与导出PNG逐像素相同；只内嵌图集和精简sources.json，不内嵌原始生成图/预览/参考。import_general_character_animations.py负责字节/帧序/速度/锚点核验，固定显示0.9倍，脚底(320,464)，无逐帧重定位、额外缩放或静图补间替代。保留唯一Owner的Visuals/Bounds/CenterPos/IntentPos/OrbPos/TalkPos/FormVfx，边界360×285，地面原点为角色站位；原生HP/意图/跳字/选择继续生效。
+角色运行时接入（v0.13.36，v0.14.1补齐转向锚点）：继续只读反编译现装NCreature、Creature、AttackCommand、Cmd、BaseLib CustomCharacterVisuals/CustomAnimation/CustomAnimationPatch，补充类型/原件SHA256到[动画证据](reference/general-character-animation-evidence.json)。General.CreateCustomVisuals直接返回原生NCreatureVisuals和AnimatedSprite2D，7张2560×1536图集逐行取12个640×512帧，所有帧与导出PNG逐像素相同；只内嵌图集和精简sources.json，不内嵌原始生成图/预览/参考。import_general_character_animations.py负责字节/帧序/速度/锚点核验，固定显示0.9倍，脚底(320,464)，无逐帧重定位、额外缩放或静图补间替代。保留唯一Owner的Visuals/Bounds/CenterPos/IntentPos/OrbPos/TalkPos/FormVfx，边界360×285，地面原点为角色站位；原生HP/意图/跳字/选择继续生效。
+
+所有会被原生转向的AnimatedSprite2D，Body节点Position必须保持脚底原点；图集登记使用未缩放的Offset，DisplayScale只通过Scale应用一次。原生SurroundedPower翻转Body.Scale，不加全局拦截、不移动角色节点或士兵阵型来补偿。维持Visuals名称、类型及唯一节点，保留BaseLib死亡/复活、原生血条/意图和神圣打击地面锚点；新增或调整单位须运行test_general_facing_render.py和真实死亡转向回归。 旧实现把(-320,-464)×0.9写入Body.Position，原生Scale.X翻负后画面脚底偏移-576；士兵同类问题。改Offset后未转向画面坐标等价，反向围绕脚底翻转。
 
 GeneralCharacterAnimationState是节点专属表现状态：Idle按当前生命≤25%选低血量；Attack/Cast/PowerUp/Hit分别进入attack/cast/cast/hurt，完成后按当时HP回待机；受击/下一张牌允许打断，重打同动作Stop/Play回帧0；死亡保持die末帧，死者不响应攻击/受击/施法/放松。CurrentHpChanged/MaxHpChanged只刷新空闲时的待机，退出树时解除订阅；不是静态战斗状态或存档资源。原生OnCombatEnded存活者转relaxed_loop。仅将军角色及自建Visuals走桥接，士兵、敌人、原版角色不受影响。
 
@@ -172,6 +174,8 @@ GeneralTowerSkillAudio从GeneralActionCard及独立GeneralSwordThrust.OnPlay调�
 8种实体：民兵3/1、步兵4/2、骑士5/3、圣骑士8/3、蛮族6/4、沙漠勇士4/1、咏剑士6/2×2、守墓石像鬼5/2（生命/攻击）。圣骑士自疗3、单体3/全体4交替；蛮族附带其他敌人2伤害，咏剑士同目标双段。民兵/步兵/骑士额外特性与沙躯仍为未启用候选。
 
 主人受敌方攻击先扣本人格挡，再由最早士兵代挡；普通溢出直达主人，咏剑士整次承担无溢出；反伤扣攻击士兵自身格挡/生命。士兵攻击正常触发原生人体蜂巢和荆棘。SoldierPersonalHiveRecipient仅把原生PersonalHivePower.AfterDamageReceived的局部dealer参数映射到士兵所属玩家以生成Dazed；不改真实伤害来源、PetOwner、原生塞牌流程或时序。包括多段、群攻、完全格挡、反伤致死及队友士兵；状态牌归该士兵持有者，荆棘仍由实际攻击士兵承担。
+
+v0.14.1士兵Sprite工厂将未缩放画布锚点写入Offset，Body.Position保持零；8兵种与神圣打击共用，原生转向不移动阵型槽位。角色/士兵攻击、死亡等待和资源均保持。
 
 独立原生血条、跳字、固定间距、头顶攻击意图图标均已有代码，三基础兵种显示获用户反馈；8种士兵本体已替换为原作逐帧图：民兵/步兵/骑士使用一代I—III兵营单位，圣骑士/蛮族使用一代各自四级兵营单位，咏剑士使用三代soldier_blade，沙漠勇士使用二代soldier_sand_warrior，守墓石像鬼使用四代fallen_ones_gargoyle。每种均有待机、普通攻击和死亡动作；圣骑士额外使用一代soldier_paladin_holystrike（31—59帧）及decal_paladin_holystrike（1—12帧），自然第二次攻击的全体4伤害由本人发动，卡牌命令仍为普通攻击、不推进圣击周期。现有动画素材与时序保持，玩法按v0.14.0当前数值及蜂巢规则。
 
@@ -355,7 +359,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-最新构建v0.14.0 Release零警告零错误；完整SmokeTests通过：99模型/198描述/99升级、42新增平衡、17流血、41法术、45基础塔、160四级塔、238英雄、284单人牌、89荆棘/112蜂巢、100多人及所有既有音画回归。新版本地回归见[证据](reference/balance-v0.14.0.json)，真实游戏显示及长期平衡待用户验收。旧.43的23事件美术、140物品美术、44非战斗动画等证据只证明当时范围，nativeRenderingTested=false。
+最新构建v0.14.1 Release零警告零错误，完整SmokeTests通过，新增crabFacingCases=8，原balanceCombatCases=42及99牌/198描述/99升级和既有音画回归保持。独立引擎转向162项由81失败（将军左向-576像素）变为0失败；将军84帧、8士兵及神圣打击实际播放保持。完整证据见[转向锚点检查](reference/general-facing-evidence.json)。nativeRenderingTested=false是Smoke进程的UI范围，独立引擎探针另记，尚无修复版真实帝王蟹战斗反馈。
 
 [v0.13.43验收时全面核对证据](reference/current-document-audit.json)记录正式数据/实体/资源清单、三文档链接、历史保留及部署原基线。
 
@@ -433,13 +437,11 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ### 10.1 朋友试玩压缩包
 
-本轮用户要求同步更新压缩包，已生成`artifacts/releases/KingdomGeneral-v0.14.0-平衡试玩版.zip`，93,218,472字节。文件与本轮完整回归/临时部署的DLL、清单完全一致；新版尚待游戏验收，不能记为已测发行版。固定原件与包核验见[.14.0发行记录](releases/v0.14.0.json)，中文说明源为[新版试玩说明](releases/PLAYTEST_README_v0.14.0_ZH.txt)。旧`KingdomGeneral-v0.13.43-试玩版.zip`、[旧发行记录](releases/v0.13.43.json)与验收标签保持，旧ZIP SHA256仍为25f63094ee48b39b0182fcb292d32877bee9f6ad3dc7ba662b4b60de6ab67d8f。
+最新包为`artifacts/releases/KingdomGeneral-v0.14.1-试玩版.zip`，修复帝王蟹转向锚点并保留.14.0平衡。DLL/清单与本轮完整回归、当前临时部署一致；状态awaiting-user-test，尚无.14.1验收标签。固定原件/CRC/实际解压/哈希证据见[.14.1发行记录](releases/v0.14.1.json)，说明源为[修复版试玩说明](releases/PLAYTEST_README_v0.14.1_ZH.txt)。旧.14.0 ZIP未覆盖，其[发行记录](releases/v0.14.0.json)已标已知转向Bug、由.14.1取代；旧.13.43 ZIP与验收标签保持。
 
-Package-General.py默认仍要求已验收标签、固定文件大小/SHA256与标签清单一致。本轮明确授权的未验收包通过`--spec docs/releases/v0.14.0.json --allow-unaccepted`单独分支：必须awaiting-user-test状态、说明含“待游戏验收”、源清单和固定原件一致；没有opt-in即拒绝。不生成游戏验收标签、不弱化默认已验收校验，不覆盖不同字节的同名ZIP。新包SHA256为d065aaecd734240f007252fa9061937e356356011872b9b4f6b36ef013c8724b。
+Package-General.py默认仍校验已验收v0.13.43标签和固定原件。本轮沿用户授权同步修复ZIP，使用`--spec docs/releases/v0.14.1.json --allow-unaccepted`；必须awaiting-user-test、说明含“待游戏验收”、固定原件与源清单一致，不伪造acceptedTag、不覆盖不同字节的同名包。包仅DLL/清单/UTF-8 BOM及CRLF中文说明/SHA256SUMS共4条目，BaseLib、源码、原作档案及存档不入包。
 
-包内只有KingdomGeneral/KingdomGeneral.dll、KingdomGeneral/KingdomGeneral.json、安装与试玩说明.txt、SHA256SUMS.txt。说明以UTF-8 BOM/CRLF写入，明确唯一前置BaseLib及v0.111.0 public-beta/3.4.7本地回归环境，列本轮主要调整、正确安装层级、新开局核对与反馈/卸载方法；BaseLib、源码、原作参考及存档不入包。ZIP固定时间/条目顺序、DEFLATE后重开核对CRC、相对路径、4条目及逐字节内容；实际解压.work/share-package-v0.14.0-check，核对SHA256SUMS、两安装文件与编码。新包缺少opt-in及默认旧规格与新原件不符均正确拒绝；旧包哈希保持。
-
-本轮部署原基线为.work/deployment/game-balance-before.json，after对照6本体/8其他Mod哈希及集合一致；只部署两运行时文件，未改本体、其他Mod或存档。用户手动部署的.43与旧发行原件匹配，按其明确授权仅删两文件及空目录，副本保留.work/deployment/preexisting-balance-v0.13.43。新版仍在游戏等待验收，待退出后after→Remove→cleanup，不能提前标记已清理。
+.14.0临时包按game-balance-before原基线完成after→Remove→cleanup，6本体/8其他Mod哈希与集合不变，旧移除收据另存。新部署原before为.work/deployment/game-crab-facing-before.json，after仍对照一致，只部署两个运行时文件；当前等待用户复测与退出后清理。旧版本的本地回归、包生成和用户反馈状态分开，不能把失败包标成已验收。
 
 ## 11. 当前决策、待办与下一步
 
@@ -458,13 +460,13 @@ Package-General.py默认仍要求已验收标签、固定文件大小/SHA256与�
 - [x] 17英雄头像、选中与驻场轮换语音；科技/塔技能/英雄技能/法术卡图及已核实音效、16塔图标、37非英雄Power显示用途。
 - [x] 8士兵/3事件敌人原作动画、魔眼居中放大/BGM、21牌99组2177帧特效；原作控制器流程及用户明确例外已记录。
 - [x] 将军剧情取材和认可造型、海报v03、7套84帧战斗动画、5项头像/能量美术、2机制图标、商店/火堆24帧及资源入口修复；火堆5秒/商店2秒。
-- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43均获用户包级反馈；两次临时包按各自原基线核验清理。.43验收保持；当前平衡构建为.14.0待测。
+- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43均获用户包级反馈；两次临时包按各自原基线核验清理。.43验收保持；当前平衡/锚点修复构建为.14.1待测。
 - [x] 六代参考素材归档、媒体/图集导航与原始哈希证据；Lua严格/不完整/失败状态分离，四代原生C++未冒称完整恢复。
 - [x] 三文档当前章节、正式卡牌/兵种导出、素材/实现数量、版本及待办全面核对；历史事实保留在第12节和Git，不再占据AGENTS/总览现状区。
 
 ### 真正待办
 
-- [ ] v0.14.0新平衡实际游戏复测；反馈通过且游戏退出后按本轮原before执行after→Remove→cleanup，再提交验收与新标签。旧.43朋友ZIP不自动重打包。
+- [ ] v0.14.1帝王蟹实战复测及.14.0平衡调整反馈；通过且退出后按game-crab-facing原before执行after→Remove→cleanup，再保存验收提交/标签。
 
 - [ ] 补齐7个角色视觉接口：地图标记、联机指向/石头/布/剪刀四手势、卡牌轨迹、选角转场。
 - [ ] 补齐4种非英雄Power图标：流血、灼伤、诅咒、联合阵线。其余37用途已接；不把隐藏宿命标记计作缺图。

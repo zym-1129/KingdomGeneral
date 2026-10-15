@@ -56,7 +56,7 @@ func run() -> void:
 		sprite.sprite_frames = frames
 		sprite.centered = false
 		sprite.scale = Vector2.ONE * entry.displayScale
-		sprite.position = Vector2(-entry.canvas[0] * entry.anchor[0], -entry.canvas[1] * (1.0 - entry.anchor[1])) * entry.displayScale
+		sprite.offset = Vector2(-entry.canvas[0] * entry.anchor[0], -entry.canvas[1] * (1.0 - entry.anchor[1]))
 		sprite.frame_changed.connect(func(): advances += 1)
 		sprite.animation_finished.connect(func():
 			finishes += 1

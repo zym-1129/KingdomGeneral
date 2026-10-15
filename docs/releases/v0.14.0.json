@@ -1,6 +1,6 @@
 {
   "version": "0.14.0",
-  "status": "awaiting-user-test",
+  "status": "superseded-known-facing-bug",
   "acceptedTag": null,
   "acceptedCommit": null,
   "archive": "KingdomGeneral-v0.14.0-平衡试玩版.zip",
@@ -79,5 +79,7 @@
     "oldArchiveUnchanged": true,
     "unacceptedOptInEnforced": true,
     "acceptedBaselineGuardPreserved": true
-  }
+  },
+  "supersededBy": "0.14.1",
+  "gameFeedback": "用户报告帝王蟹一只爪子死亡后将军及士兵贴图位置偏移；未通过游戏验收。原ZIP保留为历史文件，请改用修复版。"
 }

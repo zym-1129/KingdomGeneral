@@ -1,6 +1,6 @@
 {
   "version": "0.14.0",
-  "status": "awaiting-user-test",
+  "status": "superseded-after-user-bug-report",
   "acceptedVersion": "0.13.43",
   "build": {
     "configuration": "Release",
@@ -134,7 +134,7 @@
     ]
   },
   "deployment": {
-    "status": "installed-awaiting-user-test",
+    "status": "removed-after-bug-report",
     "baselineBefore": ".work/deployment/game-balance-before.json",
     "baselineAfter": ".work/deployment/game-balance-after.json",
     "coreFiles": 6,
@@ -142,7 +142,8 @@
     "hashesAndSetsUnchanged": true,
     "removedUserInstalledAcceptedFiles": true,
     "backup": ".work/deployment/preexisting-balance-v0.13.43",
-    "runtimeMatchesPackage": true
+    "runtimeMatchesPackage": true,
+    "baselineCleanup": ".work/deployment/game-balance-cleanup.json"
   },
   "package": {
     "version": "0.14.0",
@@ -203,5 +204,7 @@
     "无0.14.0用户游戏反馈或验收标签",
     "完整读档、多人断线重连及长期平衡未专项验收",
     "旧0.13.43 ZIP与标签未覆盖"
-  ]
+  ],
+  "supersededBy": "0.14.1",
+  "gameFeedback": "用户报告帝王蟹一只爪子死亡后将军及士兵贴图位置偏移；未通过游戏验收。原ZIP保留为历史文件，请改用修复版。"
 }

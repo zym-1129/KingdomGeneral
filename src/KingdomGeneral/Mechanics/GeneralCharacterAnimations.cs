@@ -71,7 +71,9 @@ public static class GeneralCharacterAnimations
         {
             Name = "Visuals", SpriteFrames = Frames(), Centered = false,
             Scale = Vector2.One * Assets.DisplayScale,
-            Position = -new Vector2(pivot[0], pivot[1]) * Assets.DisplayScale,
+            // SurroundedPower flips the body's Scale. Keep its transform at
+            // the feet; the image registration belongs in drawing coordinates.
+            Offset = -new Vector2(pivot[0], pivot[1]),
             TextureFilter = CanvasItem.TextureFilterEnum.Linear
         };
         Add(root, sprite);

@@ -49,7 +49,7 @@ func run() -> void:
 		sprite.sprite_frames = frames
 		sprite.centered = false
 		sprite.scale = Vector2.ONE*config.displayScale
-		sprite.position = -Vector2(clip.pivot[0],clip.pivot[1])*config.displayScale
+		sprite.offset = -Vector2(clip.pivot[0],clip.pivot[1])
 		owner_node.add_child(sprite)
 		sprite.owner = owner_node
 		sprite.unique_name_in_owner = true
