@@ -1,8 +1,8 @@
 {
   "version": "0.14.1",
   "status": "accepted-user-feedback",
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "acceptedTag": "v0.14.1",
+  "acceptedCommit": "69e017289f72b62a9afa1b531ff254b2dd928474",
   "archive": "KingdomGeneral-v0.14.1-正式试玩版.zip",
   "zipTimestamp": [
     2026,
@@ -68,6 +68,49 @@
     "runtimeMatchesAcceptedBytes": false,
     "runtimeMatchesPinnedBytes": true,
     "awaitingUserTest": true,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "installationFolderFiles": 2,
+    "zipEntryCount": 4,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
+    "oldArchivesUnchanged": true
+  },
+  "packageVerification": {
+    "version": "0.14.1",
+    "acceptedTag": "v0.14.1",
+    "acceptedCommit": "69e017289f72b62a9afa1b531ff254b2dd928474",
+    "archive": "KingdomGeneral-v0.14.1-正式试玩版.zip",
+    "bytes": 93218754,
+    "sha256": "26dd26951841d388653d2350c4eca9c601befc6bfc26f836ddc866fb31cda7e6",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 97693184,
+        "sha256": "de4c68655c45eb2274f956448fc8dfaac7ab5deb938660dd33b7ce039f95315e"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 494,
+        "sha256": "fa1274993cab9ebb63debb5d8a676acaaaffe79e4a2ca1d0739be8b24dfc4e08"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 296,
+        "sha256": "b70eb2461ef8ada988aae386f9a8757acb4211c54ce4490aaf0996dad42b4880"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 4507,
+        "sha256": "0c47d9693cc8fcf0fff925bdb3f93f42e86d4be2c62f3974ba515f80a0e6db55"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": true,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": false,
     "rebuilt": false,
     "deployed": false,
     "dependencyBundled": false,
