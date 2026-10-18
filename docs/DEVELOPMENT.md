@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-19（Asia/Shanghai）。v0.15.1按用户确认将箭塔Ⅱ级修正为3伤害，Ⅰ/Ⅱ/Ⅲ级为2/3/4；普通/四级Buff、机制悬停与建造选项保持力量/易伤修正规则。用户反馈v0.15.0其他内容没有问题，本轮除Ⅱ级箭塔数值及对应展示外不改牌效；98模型/196描述/98升级着色、49更新专项及完整回归通过。三份文档、正式JSON/CSV和运行时审计已同步。旧v0.15.0按game-card-update-0150原before完成after→Remove→cleanup，6本体/8其他Mod哈希与集合一致。新试玩ZIP已生成并实际解压/哈希核对，准备按独立game-archer-0151原before部署供游玩；修正DLL待游戏反馈，旧验收标签/ZIP不覆盖。
+更新日期：2026-10-19（Asia/Shanghai）。v0.15.1按用户确认将箭塔Ⅱ级修正为3伤害，Ⅰ/Ⅱ/Ⅲ级为2/3/4；普通/四级Buff、机制悬停与建造选项保持力量/易伤修正规则。用户反馈v0.15.0其他内容没有问题，本轮除Ⅱ级箭塔数值及对应展示外不改牌效；98模型/196描述/98升级着色、49更新专项及完整回归通过。三份文档、正式JSON/CSV和运行时审计已同步。旧v0.15.0按game-card-update-0150原before完成after→Remove→cleanup，6本体/8其他Mod哈希与集合一致。新试玩ZIP已生成并实际解压/哈希核对，已按独立game-archer-0151原before临时部署供游玩；修正DLL待游戏反馈，旧验收标签/ZIP不覆盖。
 
-旧v0.15.0已按原before核验并清理，仅移除收据的DLL/清单和空目录。新v0.15.1已建独立game-archer-0151-before，准备部署；完成后after仍须核对6本体/8其他Mod完整集合与哈希。试玩结束退出后执行Remove和python .work/archer-0151-baseline.py cleanup，不重建或覆盖原before。
+v0.15.1已临时部署供用户游玩，仅mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；game-archer-0151-before/after的6本体/8其他Mod哈希与完整集合一致。已先保存实现/打包提交2028562，再部署同源两文件；结束且退出后按receipt执行Remove及python .work/archer-0151-baseline.py cleanup，保持独立原before。
 
 ## 1. 接手时先读
 
@@ -430,7 +430,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-旧v0.15.0已按原before核验并清理，仅移除收据的DLL/清单和空目录。新v0.15.1已建独立game-archer-0151-before，准备部署；完成后after仍须核对6本体/8其他Mod完整集合与哈希。试玩结束退出后执行Remove和python .work/archer-0151-baseline.py cleanup，不重建或覆盖原before。
+v0.15.1已临时部署供用户游玩，仅mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；game-archer-0151-before/after的6本体/8其他Mod哈希与完整集合一致。已先保存实现/打包提交2028562，再部署同源两文件；结束且退出后按receipt执行Remove及python .work/archer-0151-baseline.py cleanup，保持独立原before。
 
 唯一授权目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。每轮独立before，确认退出和目标归属后Install；只安装本Mod两文件，不改本体、其他Mod、存档、启用设置。测试后执行本轮after→Remove→cleanup；未知文件/哈希变化先核对，禁止递归删除、覆盖原before或用after替代原基线。下轮从已清理状态新建基线。
 

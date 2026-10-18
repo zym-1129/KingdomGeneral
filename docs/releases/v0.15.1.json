@@ -73,5 +73,16 @@
     "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
     "oldAcceptedArchiveUnchanged": true
   },
-  "userFeedback": "箭塔2级是3伤害，其他没有问题，更新压缩包文档保存版本，然后部署给我来玩"
+  "userFeedback": "箭塔2级是3伤害，其他没有问题，更新压缩包文档保存版本，然后部署给我来玩",
+  "implementationCommit": "2028562",
+  "deployment": {
+    "status": "installed-awaiting-user-test",
+    "directory": "D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral",
+    "baselineBefore": ".work/deployment/game-archer-0151-before.json",
+    "baselineAfter": ".work/deployment/game-archer-0151-after.json",
+    "coreFiles": 6,
+    "otherModFiles": 8,
+    "hashesAndSetsUnchanged": true,
+    "runtimeMatchesArchive": true
+  }
 }

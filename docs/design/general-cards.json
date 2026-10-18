@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v0.15.1将II级箭塔修正为3，I/II/III为2/3/4；v0.15.0其他改动获用户无问题反馈。98张卡牌效果与描述保持；本轮修正待游戏反馈，旧0.15.0部署已清理。",
+  "status": "v0.15.1将II级箭塔修正为3，I/II/III为2/3/4；v0.15.0其他改动获用户无问题反馈。98张牌效/描述保持，本地完整回归通过；新版ZIP已校验并与临时部署同源，game-archer-0151原before/after的6本体/8其他Mod一致，待本轮游玩反馈。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",

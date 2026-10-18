@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-10-19（Asia/Shanghai）。v0.15.1按用户确认将箭塔Ⅱ级修正为3伤害，Ⅰ/Ⅱ/Ⅲ级为2/3/4；普通/四级Buff、机制悬停与建造选项保持力量/易伤修正规则。用户反馈v0.15.0其他内容没有问题，本轮除Ⅱ级箭塔数值及对应展示外不改牌效；98模型/196描述/98升级着色、49更新专项及完整回归通过。三份文档、正式JSON/CSV和运行时审计已同步。旧v0.15.0按game-card-update-0150原before完成after→Remove→cleanup，6本体/8其他Mod哈希与集合一致。新试玩ZIP已生成并实际解压/哈希核对，准备按独立game-archer-0151原before部署供游玩；修正DLL待游戏反馈，旧验收标签/ZIP不覆盖。
+更新日期：2026-10-19（Asia/Shanghai）。v0.15.1按用户确认将箭塔Ⅱ级修正为3伤害，Ⅰ/Ⅱ/Ⅲ级为2/3/4；普通/四级Buff、机制悬停与建造选项保持力量/易伤修正规则。用户反馈v0.15.0其他内容没有问题，本轮除Ⅱ级箭塔数值及对应展示外不改牌效；98模型/196描述/98升级着色、49更新专项及完整回归通过。三份文档、正式JSON/CSV和运行时审计已同步。旧v0.15.0按game-card-update-0150原before完成after→Remove→cleanup，6本体/8其他Mod哈希与集合一致。新试玩ZIP已生成并实际解压/哈希核对，已按独立game-archer-0151原before临时部署供游玩；修正DLL待游戏反馈，旧验收标签/ZIP不覆盖。
 
 本文件适用于整个项目。每轮先阅读[开发与工作文档](docs/DEVELOPMENT.md)和[将军角色设计总览](docs/将军角色设计总览.md)，再按任务阅读源码。当前要求以用户最新消息、总览原条目和正式数据为准；历史记录中的“当前”“待实现”只描述当时版本，不能据此恢复旧设计。
 
@@ -179,7 +179,7 @@
 
 ## 部署与下一步
 
-- 旧v0.15.0已按原before核验并清理，仅移除收据的DLL/清单和空目录。新v0.15.1已建独立game-archer-0151-before，准备部署；完成后after仍须核对6本体/8其他Mod完整集合与哈希。试玩结束退出后执行Remove和python .work/archer-0151-baseline.py cleanup，不重建或覆盖原before。
+- v0.15.1已临时部署供用户游玩，仅mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；game-archer-0151-before/after的6本体/8其他Mod哈希与完整集合一致。已先保存实现/打包提交2028562，再部署同源两文件；结束且退出后按receipt执行Remove及python .work/archer-0151-baseline.py cleanup，保持独立原before。
 - 朋友试玩分发：本轮按用户要求生成KingdomGeneral-v0.15.1-试玩版.zip，依据docs/releases/v0.15.1.json固定DLL/清单，说明已区分0.15.0用户反馈与Ⅱ级箭塔修正包待游戏反馈。Package-General.py --spec docs/releases/v0.15.1.json --allow-unaccepted；4条目、仅两运行时安装文件，BaseLib单独安装。旧验收标签和ZIP原字节保留。
 - 唯一授权临时目录：`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。安装前确认游戏退出、检查目录归属并建独立before；仅装本轮DLL/清单。测试后执行本轮after→Remove→cleanup，只删receipt中哈希一致的两文件及空目录，不递归删未知内容。每轮独立保存原before，禁止覆盖、重建或用after替代原基线。
 - 当前美术缺口：地图标记、四种联机手势、卡牌轨迹、选角转场共7个角色接口；流血、灼伤、诅咒、联合阵线共4种非英雄Power图标。角色5个声音入口、士兵攻击/事件敌人死亡音与对白配音尚沿用原声或未制作，可按用户优先级补充；不得记成已获认可的新原创素材。
