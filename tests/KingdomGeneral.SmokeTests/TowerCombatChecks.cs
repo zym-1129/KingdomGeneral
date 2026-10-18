@@ -88,7 +88,7 @@ internal static class TowerCombatChecks
         await PowerCmd.Apply<VulnerablePower>(context, enemy, 3, null, null);
         for (var level = 1; level <= 3; level++)
         {
-            var expected = (new[] { 2, 2, 4 }[level - 1] + 10) * 3 / 2;
+            var expected = (new[] { 2, 3, 4 }[level - 1] + 10) * 3 / 2;
             hp = enemy.CurrentHp;
             await archer.AfterCardPlayed(context, Play(strike));
             Check(enemy.CurrentHp == hp - expected, "Archer level " + level + " accepts owner Strength and target Vulnerable, ignores Weak");

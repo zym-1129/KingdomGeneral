@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（箭塔与卡池更新）",
+  "name": "王国保卫战：将军（箭塔Ⅱ级修正）",
   "author": "KingdomGeneral Mod Project",
-  "description": "箭塔支持力量与易伤，调整多段攻击与卡牌，新增智能瞄准并移除战地后勤和震骇效应；共98种卡牌。",
-  "version": "0.15.0",
+  "description": "箭塔I/II/III级伤害为2/3/4，支持力量和易伤；保留0.15.0全部98牌更新。",
+  "version": "0.15.1",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

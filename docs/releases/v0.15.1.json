@@ -1,0 +1,77 @@
+{
+  "version": "0.15.1",
+  "status": "awaiting-user-test",
+  "acceptedTag": null,
+  "acceptedCommit": null,
+  "archive": "KingdomGeneral-v0.15.1-试玩版.zip",
+  "zipTimestamp": [
+    2026,
+    10,
+    19,
+    0,
+    0,
+    0
+  ],
+  "readme": "docs/releases/PLAYTEST_README_v0.15.1_ZH.txt",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 97735168,
+      "sha256": "fc53e42e847ea8d6776341b0418377b0939c6142dc0026620191af61a664e0d7"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 473,
+      "sha256": "88daf67842a7d38b12948cac375223b34d66445531e4bbdd95adf9752a4bb695"
+    }
+  ],
+  "testedEnvironment": {
+    "platform": "Windows Steam",
+    "game": "v0.111.0 public-beta Build24724944",
+    "BaseLib": "3.4.7"
+  },
+  "policy": "User confirmed v0.15.0 except requested II archer damage three; v0.15.1 corrects only this damage and matching presentation; locally verified, pending this corrected binary game feedback. Prior tags and ZIP bytes retained; BaseLib separate.",
+  "packageVerification": {
+    "version": "0.15.1",
+    "acceptedTag": null,
+    "acceptedCommit": null,
+    "archive": "KingdomGeneral-v0.15.1-试玩版.zip",
+    "bytes": 93210931,
+    "sha256": "c4429777487a506bbb7a131e98b044d6a606cc0a25796ecb9e9aed0e8dec2f57",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 97735168,
+        "sha256": "fc53e42e847ea8d6776341b0418377b0939c6142dc0026620191af61a664e0d7"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 473,
+        "sha256": "88daf67842a7d38b12948cac375223b34d66445531e4bbdd95adf9752a4bb695"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 296,
+        "sha256": "6440e764730deb15d7a2f01a50c4cf3be0dbf36b1f4ab59522b72720d983e87c"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 2573,
+        "sha256": "51b83d504fe5710c405484b558aaa66b020043f3eb26e3a59d23ca1c06250532"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": false,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": true,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "installationFolderFiles": 2,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
+    "oldAcceptedArchiveUnchanged": true
+  },
+  "userFeedback": "箭塔2级是3伤害，其他没有问题，更新压缩包文档保存版本，然后部署给我来玩"
+}

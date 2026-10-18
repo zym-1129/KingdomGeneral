@@ -53,6 +53,7 @@ def native_style():
 
 
 def audit(runtime, smoke_log):
+    version = json.loads((ROOT/'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version']
     design = json.loads((ROOT/'docs/design/general-cards.json').read_text('utf-8'))
     catalog = json.loads((ROOT/'src/KingdomGeneral/Localization/zhs/cards.json').read_text('utf-8'))
     runtime_rows = json.loads(runtime.read_text('utf-8'))
@@ -98,14 +99,14 @@ def audit(runtime, smoke_log):
     for name in ('AGENTS.md', 'docs/DEVELOPMENT.md', 'docs/将军角色设计总览.md'):
         path = ROOT/name
         text = path.read_text('utf-8')
-        assert 'v0.15.0' in text and '98' in text
+        assert f'v{version}' in text and '98' in text
         links = []
         for target in re.findall(r'\]\(([^)]+)\)', text):
             if '://' in target or target.startswith('#'):
                 continue
             target = target.split('#')[0]
             if target:
-                assert (path.parent/target).exists() or (path.parent/target).resolve() == ROOT/'docs/reference/card-catalog-audit-v0.15.0.json', (name, target)
+                assert (path.parent/target).exists() or (path.parent/target).resolve() == ROOT/f'docs/reference/card-catalog-audit-v{version}.json', (name, target)
                 links.append(target)
         documents[name] = dict(relativeLinksChecked=len(links), sha256=digest(path))
     powers = json.loads((ROOT/'src/KingdomGeneral/Localization/zhs/powers.json').read_text('utf-8'))
@@ -113,26 +114,30 @@ def audit(runtime, smoke_log):
         if k.endswith('description'):
             assert '力量' in v and '易伤' in v and '不受[gold]虚弱[/gold]影响' in v
             assert '不受[gold]力量' not in v
+    assert design['basic_tower_rules']['archers'] == [2, 3, 4]
+    assert '[blue]2[/blue]/[blue]3[/blue]/[blue]4[/blue]' in powers['ArcherTower']['mechanic.description']
     sources = ['docs/design/general-cards.json', 'docs/design/general-cards.csv',
                'src/KingdomGeneral/Localization/zhs/cards.json', 'src/KingdomGeneral/Localization/zhs/powers.json',
                'artifacts/KingdomGeneral/KingdomGeneral.dll', 'artifacts/KingdomGeneral/KingdomGeneral.json']
     sources += [str(p.relative_to(ROOT)).replace('\\', '/')
                 for group in ('Cards', 'Powers', 'Mechanics') for p in sorted((ROOT/'src/KingdomGeneral'/group).rglob('*.cs'))]
-    return dict(version='0.15.0', status='local-verified-awaiting-game-feedback',
+    return dict(version=version, status='local-verified-awaiting-game-feedback',
                 nativeStyle=native_style(), counts=dict(cards=98, solo=87, runtimeDescriptions=196, upgradePreviews=98),
                 documents=documents, sourceSha256={n:digest(ROOT/n) for n in sources},
                 smoke=smoke, runtimeReportSha256=digest(runtime), cards=rows,
-                limitation='本地真实模型/命令/格式化验证；未代替v0.15.0用户游戏实测、完整读档或全部联机组合。')
+                limitation=f'本地真实模型/命令/格式化验证；未代替v{version}用户游戏实测、完整读档或全部联机组合。')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runtime', type=Path, default=ROOT/'.work/card-runtime-0150.json')
-    parser.add_argument('--smoke-log', type=Path, default=ROOT/'.work/update-0150-smoke.log')
+    parser.add_argument('--smoke-log', type=Path)
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
-    result = audit(args.runtime, args.smoke_log)
-    output = ROOT/'docs/reference/card-catalog-audit-v0.15.0.json'
+    manifest_version = json.loads((ROOT/'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version']
+    smoke_log = args.smoke_log or ROOT/f".work/update-{manifest_version.replace('.', '')}-smoke.log"
+    result = audit(args.runtime, smoke_log)
+    output = ROOT/f"docs/reference/card-catalog-audit-v{result['version']}.json"
     encoded = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:
         output.write_text(encoded, encoding='utf-8')

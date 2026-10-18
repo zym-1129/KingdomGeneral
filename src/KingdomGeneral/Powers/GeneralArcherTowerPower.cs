@@ -13,7 +13,7 @@ public sealed class GeneralArcherTowerPower : GeneralTowerPower
 {
     protected override string LocalizationSection => "ArcherTower";
     public override GeneralTowerKind Kind => GeneralTowerKind.Archers;
-    protected override int EffectAmount => new[] { 2, 2, 4, 4 }[Level - 1]
+    protected override int EffectAmount => new[] { 2, 3, 4, 4 }[Level - 1]
         + (IsMutable && Owner.Player is { } player && GeneralHeroCmd.Has(player, GeneralHero.Eridan) ? 3 : 0)
         + (IsMutable ? Owner.GetPowerAmount<StrengthPower>() : 0);
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay play)
@@ -32,7 +32,7 @@ public sealed class GeneralArcherTowerPower : GeneralTowerPower
         affected.Add(target);
         var branch = ActiveBranch;
         var progress = Progress;
-        await CreatureCmd.Damage(context, target, new[] { 2, 2, 4, 4 }[Level - 1] + GeneralTowerDamage.Flat(Owner, Kind, target), ValueProp.Unpowered | GeneralTowerDamage.FixedArrow
+        await CreatureCmd.Damage(context, target, new[] { 2, 3, 4, 4 }[Level - 1] + GeneralTowerDamage.Flat(Owner, Kind, target), ValueProp.Unpowered | GeneralTowerDamage.FixedArrow
             | (branch == GeneralTowerBranch.ArcaneArchers ? ValueProp.Unblockable : 0), Owner, null, null);
         if (branch == GeneralTowerBranch.Rangers && target.IsAlive && target.CombatState == Owner.CombatState)
             await PowerCmd.Apply<PoisonPower>(context, target, 1, Owner, null);
