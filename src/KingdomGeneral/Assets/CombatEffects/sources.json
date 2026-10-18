@@ -41612,7 +41612,7 @@
         "StormBolt",
         "StormHit"
       ],
-      "target": "selected",
+      "target": "enemies",
       "repeat": 1,
       "gap": 0,
       "travel": false,

@@ -64,7 +64,7 @@ internal static class TowerPresentationChecks
                 var text = choice.Card.GetDescriptionForPile(PileType.None);
                 var expected = choice.Kind switch
                 {
-                    GeneralTowerKind.Archers => $"造成{new[] { 1, 2, 4 }[level - 1]}点伤害",
+                    GeneralTowerKind.Archers => $"造成{new[] { 2, 2, 4 }[level - 1]}点伤害",
                     GeneralTowerKind.Mages => $"造成{new[] { 4, 6, 8 }[level - 1]}点伤害",
                     GeneralTowerKind.Artillery => $"伤害增加{level * 3}",
                     _ => new[] { "民兵（3生命／1攻击）", "步兵（4生命／2攻击）", "骑士（5生命／3攻击）" }[level - 1]

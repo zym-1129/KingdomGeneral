@@ -24,7 +24,7 @@ internal static class GeneralCardCatalog
         var cards = JsonSerializer.Deserialize<CardDefinition[]>(stream,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
             ?? throw new InvalidOperationException("将军卡牌目录为空。");
-        if (cards.Length != 99) throw new InvalidOperationException("将军卡牌目录应包含99种牌。");
+        if (cards.Length != 98) throw new InvalidOperationException("将军卡牌目录应包含98种牌。");
         return cards.ToFrozenDictionary(card => card.Id);
     }
 }

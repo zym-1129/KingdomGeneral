@@ -165,7 +165,7 @@ internal static class MultiplayerCardChecks
             Check(GeneralSoldierCmd.Active(players[1]).Single().Monster is GeneralMilitia, "Ally I barracks immediately summons its own militia.");
             var hp = enemy.CurrentHp;
             await caster.Creature.GetPower<GeneralArcherTowerPower>()!.Act(context);
-            Check(enemy.CurrentHp == hp - (upgraded ? 4 : 3), "Architect increases manual archer action damage.");
+            Check(enemy.CurrentHp == hp - (upgraded ? 5 : 4), "Architect increases manual archer action damage.");
             var artillery = players[3].Creature.GetPower<GeneralArtilleryTowerPower>()!;
             var aoe = New<GeneralRainOfFire>(state, players[3]);
             Check(artillery.ModifyDamageAdditive(enemy, 14, ValueProp.Move, players[3].Creature, aoe, null) == (upgraded ? 6 : 5), "Artillery contribution receives Architect once.");
@@ -197,7 +197,7 @@ internal static class MultiplayerCardChecks
             await archer.AfterCardPlayed(context, Attack(caster));
             Check(enemy.CurrentHp == hp, "Shared arrow tower ignores caster/other players' attacks.");
             await archer.AfterCardPlayed(context, Attack(ally));
-            Check(enemy.CurrentHp == hp - 3, "Shared arrow tower naturally responds to its recipient's attacks.");
+            Check(enemy.CurrentHp == hp - 4, "Shared arrow tower naturally responds to its recipient's attacks.");
             await GeneralTowerCmd.Build(context, ally, GeneralTowerKind.Mages, null);
             var mage = ally.Creature.GetPower<GeneralMageTowerPower>()!;
             for (var i = 0; i < 2; i++)
@@ -208,7 +208,7 @@ internal static class MultiplayerCardChecks
                 CombatManager.Instance.History.CardPlayFinished(state, play);
                 await mage.AfterCardPlayed(context, play);
             }
-            Check(enemy.CurrentHp == hp - 9 && enemy.GetPowerAmount<DexterityPower>() == -1,
+            Check(enemy.CurrentHp == hp - 10 && enemy.GetPowerAmount<DexterityPower>() == -1,
                 "Shared mage tower responds to the recipient's second skill and gains Architect damage.");
             var bonus = ally.Creature.GetPower<GeneralArchitectPower>()!;
             var text = bonus.Description; text.Add("Amount", bonus.Amount);

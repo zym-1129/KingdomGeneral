@@ -22,7 +22,7 @@ GAMES = {**GAMES, 6: 'Kingdom Rush Genesis'}
 # Stable design ID, source game, original upgrade, name key, original icon.
 SOURCES = [
     ('GENERAL_SUPPLY_LINE', 1, 'reinforcement_level_4', 'UPGRADE_REINFORCEMENTLEVEL4_NAME', 1),
-    ('GENERAL_ENGINEER_DRILLS', 1, 'engineer_field_logistics', 'UPGRADE_ENGINEERSUPFIELDLOGISTICS_NAME', 25),
+    ('GENERAL_SMART_TARGETING', 1, 'engineer_efficiency', 'engineer_efficiency_NAME', 27),
     ('GENERAL_SHIELDWALL_DRILLS', 1, 'barrack_better_armor', 'UPGRADE_BARRACKSUPBETTERARMOR_NAME', 9),
     ('GENERAL_RUNE_RESONANCE', 1, 'mage_empowered_magic', 'UPGRADE_MAGESUPEMPOWEREDMAGIC_NAME', 21),
     ('GENERAL_ROYAL_RESERVES', 1, 'mage_hermetic_study', 'UPGRADE_MAGESUPHERMETICSTUDY_NAME', 20),
@@ -30,7 +30,6 @@ SOURCES = [
     ('GENERAL_HOLD_THE_LINE', 2, 'barrack_defensive_techniques', 'UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME', 6),
     ('GENERAL_RALLY', 2, 'barrack_esprit_des_corps', 'UPGRADE_BARRACK_SV_ESPRIT_DE_CORPS_NAME', 8),
     ('GENERAL_TIME_DISPATCH', 2, 'engineer_gnomish_tinkering', 'UPGRADE_ENGINEER_SV_GNOMISH_TINKERING_NAME', 19),
-    ('GENERAL_ARTILLERY_SPOTTER', 2, 'engineer_shock_and_awe', 'UPGRADE_ENGINEER_SV_SHOCK_AND_AWE_NAME', 20),
     ('GENERAL_QUIVER_SUPPLIES', 3, 'archer_el_obsidian_heads', 'UPGRADE_ARCHER_EL_OBSIDIAN_HEADS_NAME', 3),
     ('GENERAL_LEGION_DISCIPLINE', 3, 'barrack_el_moon_forged_blades', 'UPGRADE_BARRACK_EL_MOON_FORGED_BLADES_NAME', 9),
     ('GENERAL_BATTLEFIELD_ACADEMY', 3, 'archer_el_bloodletting_shoot', 'UPGRADE_ARCHER_EL_BLOODLETTING_SHOOT_NAME', 5),

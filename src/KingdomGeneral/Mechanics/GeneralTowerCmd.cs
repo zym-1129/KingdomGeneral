@@ -73,7 +73,7 @@ public static class GeneralTowerCmd
                 var text = GeneralLocalization.Load("tower_choices", option.Item1.ToString()).ToDictionary(p => p.Item1, p => p.Item2);
                 var damage = option.Item1 switch
                 {
-                    GeneralTowerKind.Archers => new[] { 1, 2, 4, 4 }[level - 1],
+                    GeneralTowerKind.Archers => new[] { 2, 2, 4, 4 }[level - 1],
                     GeneralTowerKind.Artillery => Math.Min(level, 3) * 3,
                     _ => new[] { 4, 6, 8, 8 }[level - 1]
                 };
@@ -125,7 +125,6 @@ public static class GeneralTowerCmd
     public static async Task RecordAction(PlayerChoiceContext context, Player player, GeneralTowerKind kind)
     {
         if (player.Creature.GetPower<GeneralUnitedFrontPower>() is { } united) await united.Record(context, kind);
-        if (kind == GeneralTowerKind.Artillery && player.Creature.GetPower<GeneralShockPower>() is { } shock) await shock.Trigger(context);
     }
     public static Creature? RandomEnemy(Creature owner)
     {

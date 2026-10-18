@@ -18,7 +18,7 @@ public sealed record GeneralHeroSpec(int Damage = 0, int UpDamage = 0, int Hits 
         GeneralHero.Asra => new(10, 12, Poison: 3, UpPoison: 4),
         GeneralHero.Elora => new(Block: 7, UpBlock: 10, Weak: 1, UpWeak: 2),
         GeneralHero.Magnus => new(Draw: 2, UpDraw: 3),
-        GeneralHero.Eiskalt => new(16, 16),
+        GeneralHero.Eiskalt => new(24, 24),
         GeneralHero.Bonehart => new(20, 28),
         GeneralHero.Nyru => new(Block: 12, UpBlock: 12, Draw: 1, UpDraw: 2),
         GeneralHero.Veznan => new(20, 24),

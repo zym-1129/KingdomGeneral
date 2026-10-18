@@ -8,7 +8,7 @@ namespace KingdomGeneral.Mechanics;
 
 public static class GeneralTowerDamage
 {
-    // Marks distinguish ordinary tower damage from direct HP loss and fixed arrow shots.
+    // Marks distinguish ordinary tower damage from direct HP loss and arrow shots with selective native modifiers.
     public const ValueProp TowerEffect = (ValueProp)(1 << 21);
     public const ValueProp FixedArrow = (ValueProp)(1 << 22);
     public const ValueProp AlreadyScaled = (ValueProp)(1 << 23);

@@ -42,7 +42,7 @@ internal static class HeroCombatChecks
             (GeneralHero.Asra,10,12,1,0,0,0,0,3,4,0,0),
             (GeneralHero.Elora,0,0,1,7,10,0,0,0,0,0,0),
             (GeneralHero.Magnus,0,0,1,0,0,2,3,0,0,0,0),
-            (GeneralHero.Eiskalt,16,16,1,0,0,0,0,0,0,0,0),
+            (GeneralHero.Eiskalt,24,24,1,0,0,0,0,0,0,0,0),
             (GeneralHero.Bonehart,20,28,1,0,0,0,0,0,0,0,0),
             (GeneralHero.Nyru,0,0,1,12,12,1,2,0,0,0,0),
             (GeneralHero.Veznan,20,24,1,0,0,0,0,0,0,0,0),
@@ -101,10 +101,11 @@ internal static class HeroCombatChecks
         Check(sand.Monster is GeneralDesertWarrior && sand.MaxHp==4 && ((GeneralSoldier)sand.Monster).AttackDamage==1,"Alric mixed cards summon one 4/1 desert warrior");
         await Start(); await Played(New<GeneralStrike>()); await Played(New<GeneralDefend>());
         Check(GeneralSoldierCmd.Active(player).Count==2,"Alric works in opposite order next turn");
+        enemy.SetMaxHpInternal(1000); enemy.SetCurrentHpInternal(1000);
         await Set(GeneralHero.Eridan); await GeneralTowerCmd.Build(context,player,GeneralTowerKind.Archers,null);
         var archer=player.Creature.GetPower<GeneralArcherTowerPower>()!;
         var hp=enemy.CurrentHp; await archer.AfterCardPlayed(context,Play(New<GeneralStrike>(),enemy));
-        Check(enemy.CurrentHp==hp-4,"Eridan adds three to I arrows without vulnerability multiplier");
+        Check(enemy.CurrentHp==hp-82,"Eridan I arrow adds three, accepts owner fifty Strength and target Vulnerable");
         await Set(GeneralHero.Asra); await Played(New<GeneralStrike>(),enemy); await Played(New<GeneralStrike>(),enemy);
         Check(enemy.GetPowerAmount<PoisonPower>()==4,"Asra first attack target poison once");
 

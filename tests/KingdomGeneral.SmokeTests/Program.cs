@@ -86,19 +86,19 @@ var customCharacters = (IEnumerable)baseLib.GetType("BaseLib.Patches.Content.Cus
 Require(customCharacters.Cast<object>().Contains(model), "The actual BaseLib constructor registers the character.");
 var pool = Get("CardPool");
 var cards = ((IEnumerable)Read(pool, "AllCards")).Cast<object>().ToArray();
-Require(cards.Length == 99 && cards.Select(card => Read(card, "DesignId")).Distinct().Count() == 99, "99 unique cards in the actual pool.");
+Require(cards.Length == 98 && cards.Select(card => Read(card, "DesignId")).Distinct().Count() == 98, "98 unique cards in the actual pool.");
 Require(cards.All(card => (bool)Read(card, "ShouldShowInCardLibrary")), "Every General card is eligible for the compendium.");
 Require((bool)Read(pool, "SeenByDefault"), "BaseLib reveals the catalog when opening the compendium.");
 Require(cards.Count(card => Read(card, "MultiplayerConstraint").ToString() == "MultiplayerOnly") == 5, "Five cards remain multiplayer-only.");
-Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 99, "All 99 cards, including five multiplayer cards, implement designed effects.");
+Require(cards.Count(card => (bool)Read(card, "IsEffectImplemented")) == 98, "All 98 cards, including five multiplayer cards, implement designed effects.");
 
 using var catalogStream = mod.GetManifestResourceStream("KingdomGeneral.Localization.zhs.cards.json")!;
 using var catalogDocument = JsonDocument.Parse(catalogStream);
 var catalog = catalogDocument.RootElement.EnumerateArray().ToDictionary(item => item.GetProperty("id").GetString()!, item => item.Clone());
 Require(cards.Count(card => Read(card, "Rarity").ToString() == "Basic") == 4 && cards.Count(card => Read(card, "Rarity").ToString() == "Ancient") == 2, "Basic and Ancient rarity counts.");
 var solo = cards.Where(card => catalog[(string)Read(card, "DesignId")].GetProperty("pool").GetString() == "Solo").ToArray();
-Require(solo.Length == 88, "88 solo reward designs.");
-foreach (var expected in new[] { ("Common", "Attack", 13), ("Common", "Skill", 7), ("Uncommon", "Attack", 11), ("Uncommon", "Skill", 16), ("Uncommon", "Power", 13), ("Rare", "Attack", 8), ("Rare", "Skill", 9), ("Rare", "Power", 11) })
+Require(solo.Length == 87, "87 solo reward designs.");
+foreach (var expected in new[] { ("Common", "Attack", 13), ("Common", "Skill", 7), ("Uncommon", "Attack", 11), ("Uncommon", "Skill", 16), ("Uncommon", "Power", 12), ("Rare", "Attack", 8), ("Rare", "Skill", 9), ("Rare", "Power", 11) })
     Require(solo.Count(card => Read(card, "Rarity").ToString() == expected.Item1 && Read(card, "Type").ToString() == expected.Item2) == expected.Item3, "Rarity/type cross count: " + expected);
 
 // Test-only localization fixture: populate memory without initializing Godot or reading/writing saves.
@@ -125,6 +125,7 @@ var cardModel = game.GetType("MegaCrit.Sts2.Core.Models.CardModel", throwOnError
 var descriptionMethod = cardModel.GetMethod("GetDescriptionForPile", new[] { pileType, game.GetType("MegaCrit.Sts2.Core.Entities.Creatures.Creature", true)! })!;
 var costModifiers = game.GetType("MegaCrit.Sts2.Core.Entities.Cards.CostModifiers", true)!;
 int renderedDescriptions = 0;
+var renderedCardAudit = new List<object>();
 foreach (var card in cards)
 {
     var definition = catalog[(string)Read(card, "DesignId")];
@@ -140,6 +141,8 @@ foreach (var card in cards)
     var amount = (int)cost.GetType().GetMethod("GetWithModifiers")!.Invoke(cost, new[] { Enum.Parse(costModifiers, "None") })!;
     Require(amount == definition.GetProperty("upgradedCost").GetInt32(), "Upgraded cost: " + Read(card, "DesignId"));
 }
+Directory.CreateDirectory(".work");
+File.WriteAllText(".work/card-runtime-0150.json", JsonSerializer.Serialize(renderedCardAudit, new JsonSerializerOptions { WriteIndented = true }));
 CheckUpgradeHighlight();
 CheckVanillaTagBonuses();
 var bleedCombatCases = await BleedCombatChecks.Run();
@@ -196,7 +199,8 @@ var selectionPosterCases = (int)Assembly.GetExecutingAssembly().GetType("Selecti
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("CharacterAnimationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
-Console.WriteLine(JsonSerializer.Serialize(new { eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
+var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
+Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
     selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
@@ -261,9 +265,9 @@ void CheckUpgradeHighlight()
         if (id == "GENERAL_SWORD_THRUST") expected = new[] { "11", "4" };
         if (id == "GENERAL_RAIN_OF_FIRE") expected = new[] { "18", "6" };
         if (id == "GENERAL_REINFORCEMENTS") expected = new[] { "2" };
-        if (id == "GENERAL_BRAVE_CHARGE") expected = new[] { "三" };
-        if (id == "GENERAL_REPEATING_CROSSBOW") expected = new[] { "六" };
-        if (id == "GENERAL_THUNDER_STRIKE") expected = new[] { "9", "四" };
+        if (id == "GENERAL_BRAVE_CHARGE") expected = new[] { "3" };
+        if (id == "GENERAL_REPEATING_CROSSBOW") expected = new[] { "6" };
+        if (id == "GENERAL_THUNDER_STRIKE") expected = new[] { "9", "4" };
         if (id == "GENERAL_REBUILD_LINE") expected = new[] { "步" };
         if (id == "GENERAL_QUICK_CAST") expected = new[] { "\n抽1张牌。" };
         Require(greenParts.SequenceEqual(expected),
@@ -302,6 +306,10 @@ void CheckDescription(object card, JsonElement definition, bool upgraded)
         var word = keyword.GetString() == "Exhaust" ? "消耗" : "保留";
         Require(Regex.Matches(StripTags(rendered), word).Count == 1, "One automatic keyword: " + Read(card, "DesignId"));
     }
+    renderedCardAudit.Add(new { id = (string)Read(card, "DesignId"), upgraded, name = (string)Read(card, "Title"),
+        type = Read(card, "Type").ToString(), rarity = Read(card, "Rarity").ToString(), target = Read(card, "TargetType").ToString(),
+        cost = (int)Read(card, "EnergyCost").GetType().GetMethod("GetWithModifiers")!.Invoke(Read(card, "EnergyCost"), new[] { Enum.Parse(costModifiers, "None") })!,
+        text = rendered, plainText = StripTags(rendered) });
     renderedDescriptions++;
 }
 

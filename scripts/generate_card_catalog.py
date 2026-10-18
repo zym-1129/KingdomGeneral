@@ -174,7 +174,7 @@ def main(check):
     data = json.loads((ROOT / "docs/design/general-cards.json").read_text(encoding="utf-8"))
     IMPLEMENTED.update(c["id"] for c in data["cards"] if c["pool"] in {"Basic", "Solo"})
     catalog = [export_card(card) for card in data["cards"]]
-    assert len(catalog) == len({c["id"] for c in catalog}) == len({c["className"] for c in catalog}) == 99
+    assert len(catalog) == len({c["id"] for c in catalog}) == len({c["className"] for c in catalog}) == 98
     encoded = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
     if check:
         assert OUTPUT.read_text(encoding="utf-8") == encoded, "Run generate_card_catalog.py to synchronize the card catalog."
@@ -194,7 +194,7 @@ def main(check):
                 f"public sealed class {card['className']} : GeneralCard\n{{\n"
                 f"    public {card['className']}() : base(\"{card['id']}\") {{ }}\n}}\n", encoding="utf-8")
             created += 1
-    assert len(list(MODELS.glob("*.cs"))) == 99, "Unexpected source count in Cards/Models."
+    assert len(list(MODELS.glob("*.cs"))) == 98, "Unexpected source count in Cards/Models."
     print(json.dumps({"cards": len(catalog), "implemented": len(IMPLEMENTED), "created_files": created, "check": check}))
 
 

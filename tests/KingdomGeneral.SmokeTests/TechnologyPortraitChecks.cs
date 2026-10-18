@@ -19,7 +19,7 @@ internal static class TechnologyPortraitChecks
         using var manifest = assembly.GetManifestResourceStream("KingdomGeneral.Assets.TechnologyPortraits.sources.json")!;
         using var data = JsonDocument.Parse(manifest);
         var entries = data.RootElement.EnumerateArray().ToDictionary(e => e.GetProperty("card_id").GetString()!);
-        if (entries.Count != 19 || entries.Values.Select(e => e.GetProperty("game").GetInt32()).Distinct().Count() != 5)
+        if (entries.Count != 18 || entries.Values.Select(e => e.GetProperty("game").GetInt32()).Distinct().Count() != 5)
             throw new InvalidOperationException("Technology artwork coverage changed without updating the source audit.");
         var cache = (Dictionary<string, Texture2D>)AccessTools.Field(typeof(GeneralTechnologyPortraits), "Textures").GetValue(null)!;
         var harmony = new Harmony("KingdomGeneral.HeadlessTechnologyPortraits");
@@ -43,7 +43,7 @@ internal static class TechnologyPortraitChecks
                 GC.SuppressFinalize(dummy); cache.Add(id,dummy); checks++;
             }
             var cards = ModelDb.CardPool<GeneralCardPool>().AllCards.OfType<GeneralCard>().ToArray();
-            if (cards.Length != 99) throw new InvalidOperationException("Unexpected General catalog size.");
+            if (cards.Length != 98) throw new InvalidOperationException("Unexpected General catalog size.");
             foreach (var canonical in cards)
             {
                 if (GeneralTechnologyPortraits.HasPortrait(canonical.DesignId) != entries.ContainsKey(canonical.DesignId))

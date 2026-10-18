@@ -69,9 +69,9 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
         if (Spec.Block > 0)
         {
             var amount = DynamicVars.Block.BaseValue;
-            if (DesignId == "GENERAL_HOLD_THE_LINE") amount += 2 * troops.Length;
-            if (DesignId == "GENERAL_WE_CAN_HOLD" && Owner.Creature.CurrentHp * 2 <= Owner.Creature.MaxHp) amount *= 2;
-            await CreatureCmd.GainBlock(Owner.Creature, amount, ValueProp.Move, play);
+            var grants = DesignId == "GENERAL_HOLD_THE_LINE" ? 1 + troops.Length : 1;
+            for (var i = 0; i < grants; i++)
+                await CreatureCmd.GainBlock(Owner.Creature, amount, ValueProp.Move, play);
         }
         switch (DesignId)
         {
@@ -123,7 +123,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                 { await CreatureCmd.Heal(troop, V(3, 4)); await CreatureCmd.GainBlock(troop, V(3, 4), ValueProp.Unpowered, null); } break;
             case "GENERAL_HELLFIRE_PILLAR":
                 await AllDebuff<WeakPower>(context, V(2, 3)); await AllDebuff<GeneralBurnPower>(context, V(4, 6)); break;
-            case "GENERAL_FINISHING_FIRE": await Arrow(context, V(3, 4)); await AllDebuff<WeakPower>(context, V(2, 3)); break;
+            case "GENERAL_FINISHING_FIRE": await Arrow(context, V(4, 5)); await AllDebuff<WeakPower>(context, V(2, 3)); break;
             case "GENERAL_FOR_THE_KINGDOM": await PowerCmd.Apply<GeneralTurnTowerDamagePower>(context, Owner.Creature, V(6, 8), Owner.Creature, this); break;
             case "GENERAL_EMERGENCY_MOBILIZATION":
                 foreach (var type in new[] { CardType.Attack, CardType.Skill, CardType.Power })
@@ -132,6 +132,9 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                 foreach (var spell in GeneralCooldownPile.For(Owner)!.Cards.OfType<GeneralSpellCard>().ToArray())
                 { spell.RemainingCooldown = 0; spell.EnergyCost.AddThisTurn(-V(1, 2)); await CardPileCmd.Add(spell, PileType.Hand); }
                 await GeneralCooldownPower.Synchronize(context, Owner); break;
+            case "GENERAL_WE_CAN_HOLD":
+                await PowerCmd.Apply<StrengthPower>(context, Owner.Creature, 3, Owner.Creature, this);
+                await PowerCmd.Apply<DexterityPower>(context, Owner.Creature, 3, Owner.Creature, this); break;
             case "GENERAL_REBUILD_LINE":
                 await PlayerCmd.LoseGold(Math.Min(6, Owner.Gold), Owner);
                 for (var i = 0; i < 3; i++) await GeneralSoldierCmd.Summon(context, Owner, V(1, 2)); break;

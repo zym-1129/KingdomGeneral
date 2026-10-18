@@ -19,7 +19,7 @@ internal static class CombatEffectChecks
         Check(GeneralCombatEffects.Routes.Count == 21, "21 unique active skill/spell cards; overlapping cards resolve only once.");
         Check(GeneralCombatEffects.Assets.Count == 99, "99 decoded effect assets including source-correct eagle, Elora and DWAARP layers.");
         Check(GeneralCombatEffects.Routes["GENERAL_CLEAR_STRAGGLERS"].Target == "enemies", "Shrapnel is an all-enemy attack.");
-        Check(GeneralCombatEffects.Routes["GENERAL_DRAGON_BREATH"].Target == "selected" && GeneralCombatEffects.Routes["GENERAL_ICE_LANCE"].Target == "selected", "Storm and winter spells use only their selected enemy.");
+        Check(GeneralCombatEffects.Routes["GENERAL_DRAGON_BREATH"].Target == "enemies" && GeneralCombatEffects.Routes["GENERAL_ICE_LANCE"].Target == "selected", "Storm targets every enemy; winter keeps its selected enemy.");
         Check(GeneralCombatEffects.Routes["GENERAL_THUNDER_STRIKE"].Target == "resolved", "Random lightning waits for the native resolved target; no extra RNG.");
         foreach (var excluded in new[] { "GENERAL_SHIELD_BASH", "GENERAL_SCOUT_REPORT", "GENERAL_ROYAL_ARSENAL", "GENERAL_TACTICAL_RETREAT", "GENERAL_REINFORCEMENTS" })
             Check(!GeneralCombatEffects.Routes.ContainsKey(excluded) && GeneralCombatEffects.Excluded.ContainsKey(excluded), "User exclusion: " + excluded);

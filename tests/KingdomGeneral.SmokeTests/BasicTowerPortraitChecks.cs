@@ -44,7 +44,7 @@ internal static class BasicTowerPortraitChecks
             }
             var cards = ModelDb.CardPool<GeneralCardPool>().AllCards.OfType<GeneralCard>().ToArray();
             var builders = cards.Where(c => GeneralBasicTowerPortraits.HasPortrait(c.DesignId)).ToArray();
-            Check(cards.Length == 99 && builders.Length == 4, "Catalog count and artwork whitelist");
+            Check(cards.Length == 98 && builders.Length == 4, "Catalog count and artwork whitelist");
             foreach (var canonical in builders)
             foreach (var upgraded in new[] { false, true })
             {

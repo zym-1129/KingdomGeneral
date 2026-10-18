@@ -292,7 +292,7 @@ def main(common,fl_root,check):
         if recipe['wait'] is not None:r['impactDelay']=recipe['wait']
         if r['cardId'] in ['GENERAL_RAIN_OF_FIRE','GENERAL_SOUL_IMPACT','GENERAL_FOUR_FRONT_ASSAULT']:
             r['target']='enemyArea';r['repeat']=1;r['gap']=0
-        if r['cardId']=='GENERAL_DRAGON_BREATH':r['repeat']=1;r['gap']=0
+        if r['cardId']=='GENERAL_DRAGON_BREATH':r['repeat']=1;r['gap']=0;r['target']='enemies'
         if r['cardId']=='GENERAL_RAIN_OF_ARROWS':r['gap']=.3
         if r['cardId']=='GENERAL_REPEATING_CROSSBOW':r['gap']=3/30
         if r['cardId']=='GENERAL_ANTI_CAVALRY':r['gap']=.28

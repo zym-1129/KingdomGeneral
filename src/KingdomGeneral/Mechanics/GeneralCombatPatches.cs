@@ -28,6 +28,8 @@ public static class GeneralCombatPatches
         harmony.CreateClassProcessor(typeof(SoldierPersonalHiveRecipient)).Patch();
         harmony.CreateClassProcessor(typeof(ConstructionChoiceText)).Patch();
         harmony.CreateClassProcessor(typeof(HeroPassiveStrength)).Patch();
+        harmony.CreateClassProcessor(typeof(ArrowStrength)).Patch();
+        harmony.CreateClassProcessor(typeof(ArrowVulnerable)).Patch();
         harmony.CreateClassProcessor(typeof(AttributedPoison)).Patch();
         harmony.CreateClassProcessor(typeof(AttributedPoisonPreview)).Patch();
         GeneralHeroPortraits.Register(harmony);
@@ -130,6 +132,21 @@ public static class GeneralCombatPatches
             __result = 1m;
             return false;
         }
+    }
+
+    // Change only the native modifier input, keeping the real hit Unpowered.
+    // Arrow actions remain tower damage: no card attack/proc/retaliation conversion.
+    [HarmonyPatch(typeof(StrengthPower), nameof(StrengthPower.ModifyDamageAdditive))]
+    private static class ArrowStrength
+    {
+        private static void Prefix(ref ValueProp props)
+        { if (props.HasFlag(GeneralTowerDamage.FixedArrow)) props = (props & ~ValueProp.Unpowered) | ValueProp.Move; }
+    }
+    [HarmonyPatch(typeof(VulnerablePower), nameof(VulnerablePower.ModifyDamageMultiplicative))]
+    private static class ArrowVulnerable
+    {
+        private static void Prefix(ref ValueProp props)
+        { if (props.HasFlag(GeneralTowerDamage.FixedArrow)) props = (props & ~ValueProp.Unpowered) | ValueProp.Move; }
     }
 
     [HarmonyPatch(typeof(StrengthPower), nameof(StrengthPower.ModifyDamageAdditive))]

@@ -19,8 +19,8 @@ internal static class CardPowerIconChecks
         var count=0;
         var expected=new Dictionary<Type,string>
         {
-            [typeof(GeneralLogisticsPower)]="GENERAL_ENGINEER_DRILLS",[typeof(GeneralFineArmorPower)]="GENERAL_SHIELDWALL_DRILLS",
-            [typeof(GeneralMagicPower)]="GENERAL_RUNE_RESONANCE",[typeof(GeneralShockPower)]="GENERAL_ARTILLERY_SPOTTER",
+            [typeof(GeneralSmartTargetingPower)]="GENERAL_SMART_TARGETING",[typeof(GeneralFineArmorPower)]="GENERAL_SHIELDWALL_DRILLS",
+            [typeof(GeneralMagicPower)]="GENERAL_RUNE_RESONANCE",
             [typeof(GeneralObsidianPower)]="GENERAL_QUIVER_SUPPLIES",[typeof(GeneralMoonBladePower)]="GENERAL_LEGION_DISCIPLINE",
             [typeof(GeneralBloodlettingPower)]="GENERAL_BATTLEFIELD_ACADEMY",[typeof(GeneralEnchantedArmorPower)]="GENERAL_KINGDOM_BANNER",
             [typeof(GeneralRestockPower)]="GENERAL_SPELL_COORDINATION",[typeof(GeneralArchitectPower)]="GENERAL_ALLIANCE_OATH",

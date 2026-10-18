@@ -27,7 +27,10 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
         && card.Type == CardType.Attack && card.TargetType == TargetType.AllEnemies && props.IsPoweredAttack();
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay) =>
-        Affects(dealer, cardSource, props) ? EffectAmount + GeneralTowerDamage.Flat(Owner, Kind, target) : 0m;
+        (Affects(dealer, cardSource, props) || dealer == Owner && Owner.IsAlive
+            && Owner.HasPower<GeneralSmartTargetingPower>() && cardSource?.Owner.Creature == Owner
+            && cardSource.Type == CardType.Attack && props.IsPoweredAttack()
+            && cardSource.TargetType is TargetType.AnyEnemy or TargetType.RandomEnemy) ? EffectAmount + GeneralTowerDamage.Flat(Owner, Kind, target) : 0m;
     public override Task AfterDamageGiven(PlayerChoiceContext context, Creature? dealer, DamageResult result,
         ValueProp props, Creature target, CardModel? cardSource)
     {
@@ -62,7 +65,7 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
             {
                 for (var i = 0; i < 2; i++)
                     if (GeneralTowerCmd.RandomEnemy(Owner) is { } target)
-                        await CreatureCmd.Damage(context, target, 10 + GeneralTowerDamage.Flat(Owner, Kind, target), ValueProp.Unpowered | GeneralTowerDamage.TowerEffect, Owner, null, null);
+                        await CreatureCmd.Damage(context, target, 14 + GeneralTowerDamage.Flat(Owner, Kind, target), ValueProp.Unpowered | GeneralTowerDamage.TowerEffect, Owner, null, null);
             }
             else
             {

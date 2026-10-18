@@ -71,12 +71,14 @@ internal static class FourthTierTowerCombatChecks
             await PowerCmd.Apply<VulnerablePower>(context,e,3,null,null);
             await PowerCmd.Apply<GeneralCursePower>(context,e,3,null,null);
             await archer.AfterCardPlayed(context,Play(strike));
-            Check(e.CurrentHp == 96 && e.GetPowerAmount<PoisonPower>() == 1, "Rangers merges III shot once, fixed four and one poison");
+            Check(e.CurrentHp == 64 && e.GetPowerAmount<PoisonPower>() == 1, "Rangers merges III shot once, four plus Strength/Vulnerable and one poison, Weak ignored");
             var other = SpellCombatChecks.AddEnemy(s);
             await archer.BeforeHandDraw(p,context,s);
             Check(e.GetPowerAmount<StrengthPower>() == 0, "Rangers first owner start waits");
             await archer.BeforeHandDraw(p,context,s);
             Check(e.GetPowerAmount<StrengthPower>() == -1 && other.GetPowerAmount<StrengthPower>() == -1, "Second start debuffs all living enemies");
+            await PowerCmd.Remove(p.Creature.GetPower<StrengthPower>()!);
+            await PowerCmd.Remove(e.GetPower<VulnerablePower>()!);
             await Activate(p,GeneralTowerBranch.Musketeers);
             // Remove other target so the exact random single shot is deterministic.
             await CreatureCmd.Escape(other);
@@ -206,15 +208,15 @@ internal static class FourthTierTowerCombatChecks
             await CreatureCmd.Damage(context,e,1,ValueProp.Move,p.Creature,rain,Play(rain));
             Check(e.CurrentHp==90 && e.Block==40,"T200 preserves III +9 and group penetration exactly once");
             await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.CurrentHp==90 && e.Block==20,"Two ten-damage missiles respect enemy block");
+            Check(e.CurrentHp==90 && e.Block==12,"Two fourteen-damage missiles respect enemy block");
             await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.Block==20,"Missiles once per owner turn");
+            Check(e.Block==12,"Missiles once per owner turn");
             await Activate(p,GeneralTowerBranch.Dwaarp); await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.Block==12 && e.GetPowerAmount<GeneralBurnPower>()==3,"Dwaarp furnace eight plus three burn");
+            Check(e.Block==4 && e.GetPowerAmount<GeneralBurnPower>()==3,"Dwaarp furnace eight plus three burn");
             await Activate(p,GeneralTowerBranch.BattleMecha); await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.Block==12,"Reentering T200 does not reset first group use");
+            Check(e.Block==4,"Reentering T200 does not reset first group use");
             await artillery.BeforeHandDraw(p,context,s);await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.CurrentHp==82 && e.Block==0,"Owner start resets two ten missiles");
+            Check(e.CurrentHp==66 && e.Block==0,"Owner start resets two fourteen missiles");
 
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.Tesla); artillery=p.Creature.GetPower<GeneralArtilleryTowerPower>()!;
             other=SpellCombatChecks.AddEnemy(s); strike=s.CreateCard(ModelDb.Card<GeneralStrike>(),p);

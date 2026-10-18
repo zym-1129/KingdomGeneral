@@ -19,7 +19,7 @@ public abstract class GeneralPassivePower : CustomPowerModel
 {
     public abstract string CardId { get; }
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => CardId == "GENERAL_HERO_ROTATION" ? PowerStackType.Single : PowerStackType.Counter;
+    public override PowerStackType StackType => CardId is "GENERAL_HERO_ROTATION" or "GENERAL_SMART_TARGETING" ? PowerStackType.Single : PowerStackType.Counter;
     public override List<(string, string)> Localization
     {
         get
@@ -30,11 +30,10 @@ public abstract class GeneralPassivePower : CustomPowerModel
     }
     protected virtual string PowerText => CardId switch
     {
-        "GENERAL_ENGINEER_DRILLS" => "每回合第一张[gold]防御塔[/gold]牌的费用减少{Amount}，最低为0。",
+        "GENERAL_SMART_TARGETING" => "炮塔的增伤效果对单体攻击牌也生效。",
         "GENERAL_QUIVER_SUPPLIES" => "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加{Bonus}点。",
         "GENERAL_SHIELDWALL_DRILLS" => "此后[gold]召集[/gold]的士兵最大生命值增加{Bonus}。\n在你的回合开始时，你的所有士兵获得{Bonus}点[gold]格挡[/gold]。",
         "GENERAL_RUNE_RESONANCE" => "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加{Bonus}点。",
-        "GENERAL_ARTILLERY_SPOTTER" => "每回合炮塔首次行动后，给予所有敌人{Amount}层[gold]虚弱[/gold]。",
         "GENERAL_LEGION_DISCIPLINE" => "每当你的士兵造成伤害后，对该目标额外造成{Bonus}点伤害，无视格挡。",
         "GENERAL_BATTLEFIELD_ACADEMY" => "箭塔行动后，给予本次行动的存活目标{Bonus}层[gold]流血[/gold]。",
         "GENERAL_SPELL_COORDINATION" => "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少{Amount}，最低为0。",
@@ -63,11 +62,10 @@ public abstract class GeneralPassivePower : CustomPowerModel
         PowerModel model = id switch
         {
             "GENERAL_HERO_ROTATION" => ModelDb.Power<GeneralDualHeroPower>(),
-            "GENERAL_ENGINEER_DRILLS" => ModelDb.Power<GeneralLogisticsPower>(),
+            "GENERAL_SMART_TARGETING" => ModelDb.Power<GeneralSmartTargetingPower>(),
             "GENERAL_QUIVER_SUPPLIES" => ModelDb.Power<GeneralObsidianPower>(),
             "GENERAL_SHIELDWALL_DRILLS" => ModelDb.Power<GeneralFineArmorPower>(),
             "GENERAL_RUNE_RESONANCE" => ModelDb.Power<GeneralMagicPower>(),
-            "GENERAL_ARTILLERY_SPOTTER" => ModelDb.Power<GeneralShockPower>(),
             "GENERAL_LEGION_DISCIPLINE" => ModelDb.Power<GeneralMoonBladePower>(),
             "GENERAL_BATTLEFIELD_ACADEMY" => ModelDb.Power<GeneralBloodlettingPower>(),
             "GENERAL_KINGDOM_BANNER" => ModelDb.Power<GeneralEnchantedArmorPower>(),
@@ -80,6 +78,7 @@ public abstract class GeneralPassivePower : CustomPowerModel
             "GENERAL_SHIELDWALL_DRILLS" or "GENERAL_LEGION_DISCIPLINE" => upgraded ? 3 : 2,
             "GENERAL_ROYAL_ARSENAL" => upgraded ? 100 : 50, _ => 1 };
         if (id == "GENERAL_HERO_ROTATION" && player.Creature.HasPower<GeneralDualHeroPower>()) return;
+        if (id == "GENERAL_SMART_TARGETING" && player.Creature.HasPower<GeneralSmartTargetingPower>()) return;
         if (model is GeneralKnowledgePower && player.Creature.GetPower<GeneralKnowledgePower>() is { } existing)
         {
             // A stronger copy replaces the percentage; neither copy can add a
@@ -124,24 +123,7 @@ public sealed class GeneralMoonBladePower : GeneralPassivePower
     }
 }
 
-public sealed class GeneralLogisticsPower : GeneralPassivePower
-{
-    private bool _used;
-    public override string CardId => "GENERAL_ENGINEER_DRILLS";
-    public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
-    {
-        var affects = !_used && card.Owner.Creature == Owner && card.Keywords.Contains(GeneralSpellKeywords.Tower);
-        modifiedCost = affects ? Math.Max(0, originalCost - Amount) : originalCost;
-        return affects;
-    }
-    public override Task BeforeCardPlayed(CardPlay play)
-    {
-        if (play.Card.Owner.Creature == Owner && play.Card.Keywords.Contains(GeneralSpellKeywords.Tower)) _used = true;
-        return Task.CompletedTask;
-    }
-    public override Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side, IReadOnlyList<Creature> participants, ICombatState state)
-    { if (side == CombatSide.Player && participants.Contains(Owner) && state == Owner.CombatState) _used = false; return Task.CompletedTask; }
-}
+public sealed class GeneralSmartTargetingPower : GeneralPassivePower { public override string CardId => "GENERAL_SMART_TARGETING"; }
 public sealed class GeneralFineArmorPower : GeneralPassivePower
 {
     public override string CardId => "GENERAL_SHIELDWALL_DRILLS";
@@ -169,18 +151,6 @@ public sealed class GeneralRestockPower : GeneralPassivePower
         if (play.Card.Owner.Creature == Owner && play.Card.Keywords.Contains(GeneralSpellKeywords.Spell))
             play.Card.EnergyCost.AddThisCombat(-Amount);
         return Task.CompletedTask;
-    }
-}
-public sealed class GeneralShockPower : GeneralPassivePower
-{
-    private bool _used;
-    public override string CardId => "GENERAL_ARTILLERY_SPOTTER";
-    public override Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side, IReadOnlyList<Creature> participants, ICombatState state)
-    { if (side == CombatSide.Player && participants.Contains(Owner) && state == Owner.CombatState) _used = false; return Task.CompletedTask; }
-    public async Task Trigger(PlayerChoiceContext context)
-    {
-        if (_used) return; _used = true;
-        foreach (var enemy in GeneralTowerDamage.Enemies(Owner)) await PowerCmd.Apply<WeakPower>(context, enemy, Amount, Owner, null);
     }
 }
 public sealed class GeneralUnitedFrontPower : GeneralPassivePower

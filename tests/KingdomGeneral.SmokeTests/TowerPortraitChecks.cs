@@ -43,7 +43,7 @@ internal static class TowerPortraitChecks
                 GC.SuppressFinalize(dummy); cache.Add(id,dummy); checks++;
             }
             var cards = ModelDb.CardPool<GeneralCardPool>().AllCards.OfType<GeneralCard>().ToArray();
-            if (cards.Length != 99) throw new InvalidOperationException("Unexpected General catalog size.");
+            if (cards.Length != 98) throw new InvalidOperationException("Unexpected General catalog size.");
             foreach (var canonical in cards)
             {
                 if (GeneralTowerPortraits.HasPortrait(canonical.DesignId) != entries.ContainsKey(canonical.DesignId))

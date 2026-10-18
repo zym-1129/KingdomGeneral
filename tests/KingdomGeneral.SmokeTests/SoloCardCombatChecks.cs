@@ -78,7 +78,7 @@ internal static class SoloCardCombatChecks
         {
             Reset(); await Activate(branch);
             CardModel card = volley ? New<GeneralArrowVolley>(upgraded) : New<GeneralFinishingFire>(upgraded);
-            var actions = volley ? upgraded ? 3 : 2 : upgraded ? 4 : 3;
+            var actions = volley ? upgraded ? 3 : 2 : upgraded ? 5 : 4;
             await Cast(card, enemy);
             var burst = branch == GeneralTowerBranch.Musketeers ? actions / 3 * 18
                 : branch == GeneralTowerBranch.ArcaneArchers ? actions / 2 * 8 : 0;
@@ -128,7 +128,7 @@ internal static class SoloCardCombatChecks
             player.PlayerCombatState!.DiscardPile.AddInternal(New<GeneralDefend>());
             player.PlayerCombatState.DiscardPile.AddInternal(New<GeneralStrike>());
             player.PlayerCombatState.Hand.AddInternal(New<GeneralRainOfFire>());
-            player.PlayerCombatState.DrawPile.AddInternal(New<GeneralEngineerDrills>());
+            player.PlayerCombatState.DrawPile.AddInternal(New<GeneralSmartTargeting>());
             var cooling = New<GeneralLightningBolt>(); typeof(GeneralSpellCard).GetProperty("RemainingCooldown")!.SetValue(cooling, 1);
             await CardPileCmd.Add(cooling, GeneralCooldownPile.Cooldown);
             var card = state.CreateCard(prototype, player);
@@ -154,7 +154,7 @@ internal static class SoloCardCombatChecks
             Check(player.Gold == gold + 7,
                 "Archer construction's direct attack earns Dianyun's once-per-turn gold");
             Reset(); await Cast(New<GeneralBuildArchers>(upgraded));
-            Check(enemy.CurrentHp == 9993 && player.Creature.GetPowerAmount<GeneralArcherTowerPower>() == 1,
+            Check(enemy.CurrentHp == 9992 && player.Creature.GetPowerAmount<GeneralArcherTowerPower>() == 1,
                 "Archer construction hits twice and then triggers newly built tower once as an attack card");
             Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
             await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
@@ -188,7 +188,7 @@ internal static class SoloCardCombatChecks
             }
             Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
             await Cast(New<GeneralArrowVolley>(upgraded), enemy);
-            Check(enemy.CurrentHp == 10000 - (upgraded ? 8 : 6) - (upgraded ? 3 : 2), "Double arrows includes one normal trigger plus one/two commanded triggers");
+            Check(enemy.CurrentHp == 10000 - (upgraded ? 8 : 6) - 2 * (upgraded ? 3 : 2), "Double arrows includes one normal trigger plus one/two commanded triggers");
             Reset(); await Troops(3);
             var energy = player.PlayerCombatState!.Energy;
             await Cast(New<GeneralFieldSupplies>(upgraded));
@@ -259,12 +259,6 @@ internal static class SoloCardCombatChecks
         Check(rain.EnergyCost.GetWithModifiers(CostModifiers.All) == 2, "Gnome temporary discount expires without changing combat base");
         await Cast(rain);
         Check(rain.RemainingCooldown == 3, "Returned spell can start a fresh full cooldown");
-        Reset(); await Cast(New<GeneralEngineerDrills>());
-        var builder = New<GeneralBuildArchers>(); player.PlayerCombatState!.Hand.AddInternal(builder);
-        Check(builder.EnergyCost.GetWithModifiers(CostModifiers.All) == 0, "Logistics discounts next tower card");
-        await Cast(builder);
-        var nextBuilder = New<GeneralBuildMages>(); player.PlayerCombatState.Hand.AddInternal(nextBuilder);
-        Check(nextBuilder.EnergyCost.GetWithModifiers(CostModifiers.All) == 1, "First tower card consumes logistics discount");
         Reset(); Fill(); await Cast(New<GeneralUnitedFront>());
         var baseline = player.PlayerCombatState!.Energy;
         foreach (var kind in Enum.GetValues<GeneralTowerKind>()) await GeneralTowerCmd.RecordAction(context, player, kind);

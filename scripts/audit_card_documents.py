@@ -1,0 +1,142 @@
+"""Audit formal cards against compiled-model descriptions and the overview's original entries.
+
+Run SmokeTests first to produce the actual native-formatted description report.
+This reads the installed PCK only; it never launches the game or changes saves.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def plain(text):
+    text = re.sub(r'\{energyPrefix:energyIcons\((\d+)\)\}',
+                  lambda m: '[能量]' * int(m[1]) if int(m[1]) <= 3 else m[1] + '[能量]', text)
+    text = re.sub(r'\[img\]res://KingdomGeneral/ui/Inline.png\[/img\]', '[能量]', text)
+    return re.sub(r'\[(?!能量\])[^\]]+\]', '', text)
+
+
+def native_style():
+    pck = Path('D:/steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.pck')
+    with pck.open('rb') as f:
+        assert struct.unpack('<II', f.read(8)) == (0x43504447, 3)
+        f.seek(24)
+        base, directory = struct.unpack('<QQ', f.read(16))
+        f.seek(directory)
+        for _ in range(struct.unpack('<I', f.read(4))[0]):
+            n = struct.unpack('<I', f.read(4))[0]
+            name = f.read(n).rstrip(b'\0').decode('utf-8')
+            offset, size = struct.unpack('<QQ', f.read(16))
+            md5 = f.read(16)
+            flags = struct.unpack('<I', f.read(4))[0]
+            if name != 'localization/zhs/cards.json':
+                continue
+            assert flags == 0
+            f.seek(base + offset)
+            raw = f.read(size)
+            assert hashlib.md5(raw).digest() == md5
+            data = json.loads(raw)
+            assert data['SWORD_BOOMERANG.description'] == '随机对敌人造成{Damage:diff()}点伤害{Repeat:diff()}次。'
+            return dict(source='installed PCK: localization/zhs/cards.json',
+                        sha256=hashlib.sha256(raw).hexdigest(),
+                        key='SWORD_BOOMERANG.description', text=data['SWORD_BOOMERANG.description'])
+    raise AssertionError('Missing native card translations')
+
+
+def audit(runtime, smoke_log):
+    design = json.loads((ROOT/'docs/design/general-cards.json').read_text('utf-8'))
+    catalog = json.loads((ROOT/'src/KingdomGeneral/Localization/zhs/cards.json').read_text('utf-8'))
+    runtime_rows = json.loads(runtime.read_text('utf-8'))
+    smoke = next(json.loads(line) for line in reversed(smoke_log.read_text('utf-8-sig').splitlines())
+                 if line.startswith('{"cardUpdate0150Cases"'))
+    assert smoke['cards'] == len(catalog) == len(design['cards']) == 98
+    assert smoke['renderedDescriptions'] == len(runtime_rows) == 196
+    assert smoke['cardUpdate0150Cases'] >= 41 and smoke['upgradeHighlightCases'] == 98
+    report = {(r['id'], r['upgraded']): r for r in runtime_rows}
+    definitions = {c['id']: c for c in catalog}
+    retired = {'GENERAL_ENGINEER_DRILLS', 'GENERAL_ARTILLERY_SPOTTER'}
+    assert not retired.intersection(definitions)
+    assert len(list((ROOT/'src/KingdomGeneral/Cards/Models').glob('*.cs'))) == 98
+    overview = (ROOT/'docs/将军角色设计总览.md').read_text('utf-8')
+    section = overview.split('<!-- CARDS:START -->')[1].split('<!-- CARDS:END -->')[0]
+    sections = {m[1]: m[2] for m in re.finditer(r'^#### ([^\n]+)\n(.*?)(?=^#### |\Z)', section, re.M | re.S)}
+    assert set(sections) == {c['name'] for c in design['cards']}
+    rows = []
+    for c in design['cards']:
+        d = definitions[c['id']]
+        assert c['name'] == d['name'] and c['type'] == d['type'] and c['rarity'] == d['rarity']
+        assert (ROOT/f"src/KingdomGeneral/Cards/Models/{d['className']}.cs").exists()
+        shown = sections[c['name']]
+        assert f"费用：{c['cost']}→{c['upgraded_cost']}" in shown
+        assert c['card_text'].replace('\n', ' ') in shown
+        assert c['upgraded_card_text'].replace('\n', ' ') in shown
+        assert c['base_effect'] == c['card_text'] and c['upgraded_effect'] == c['upgraded_card_text']
+        for upgraded in (False, True):
+            r = report[c['id'], upgraded]
+            assert r['name'] == c['name'] + ('+' if upgraded else '') and r['type'] == c['type'] and r['rarity'] == c['rarity'], c['id']
+            assert r['cost'] == c['upgraded_cost' if upgraded else 'cost']
+            assert r['target'] == d['target']
+            authored = c['upgraded_card_text' if upgraded else 'card_text']
+            expected = plain(re.sub(r'(\d+)点能量', lambda m: '{energyPrefix:energyIcons(' + m[1] + ')}', authored))
+            actual = plain(r['text'])
+            assert expected in actual, (c['id'], expected, actual)
+            assert not re.search(r'伤害(?:两|三|四|五|六|七|八|九|十)次', actual)
+        rows.append(dict(id=c['id'], name=c['name'], type=c['type'], rarity=c['rarity'],
+                         cost=[c['cost'], c['upgraded_cost']], target=d['target'], cooldown=c['cooldown'],
+                         base=plain(report[c['id'], False]['text']),
+                         upgraded=plain(report[c['id'], True]['text'])))
+    documents = {}
+    for name in ('AGENTS.md', 'docs/DEVELOPMENT.md', 'docs/将军角色设计总览.md'):
+        path = ROOT/name
+        text = path.read_text('utf-8')
+        assert 'v0.15.0' in text and '98' in text
+        links = []
+        for target in re.findall(r'\]\(([^)]+)\)', text):
+            if '://' in target or target.startswith('#'):
+                continue
+            target = target.split('#')[0]
+            if target:
+                assert (path.parent/target).exists() or (path.parent/target).resolve() == ROOT/'docs/reference/card-catalog-audit-v0.15.0.json', (name, target)
+                links.append(target)
+        documents[name] = dict(relativeLinksChecked=len(links), sha256=digest(path))
+    powers = json.loads((ROOT/'src/KingdomGeneral/Localization/zhs/powers.json').read_text('utf-8'))
+    for k, v in powers['ArcherTower'].items():
+        if k.endswith('description'):
+            assert '力量' in v and '易伤' in v and '不受[gold]虚弱[/gold]影响' in v
+            assert '不受[gold]力量' not in v
+    sources = ['docs/design/general-cards.json', 'docs/design/general-cards.csv',
+               'src/KingdomGeneral/Localization/zhs/cards.json', 'src/KingdomGeneral/Localization/zhs/powers.json',
+               'artifacts/KingdomGeneral/KingdomGeneral.dll', 'artifacts/KingdomGeneral/KingdomGeneral.json']
+    sources += [str(p.relative_to(ROOT)).replace('\\', '/')
+                for group in ('Cards', 'Powers', 'Mechanics') for p in sorted((ROOT/'src/KingdomGeneral'/group).rglob('*.cs'))]
+    return dict(version='0.15.0', status='local-verified-awaiting-game-feedback',
+                nativeStyle=native_style(), counts=dict(cards=98, solo=87, runtimeDescriptions=196, upgradePreviews=98),
+                documents=documents, sourceSha256={n:digest(ROOT/n) for n in sources},
+                smoke=smoke, runtimeReportSha256=digest(runtime), cards=rows,
+                limitation='本地真实模型/命令/格式化验证；未代替v0.15.0用户游戏实测、完整读档或全部联机组合。')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--runtime', type=Path, default=ROOT/'.work/card-runtime-0150.json')
+    parser.add_argument('--smoke-log', type=Path, default=ROOT/'.work/update-0150-smoke.log')
+    parser.add_argument('--write', action='store_true')
+    args = parser.parse_args()
+    result = audit(args.runtime, args.smoke_log)
+    output = ROOT/'docs/reference/card-catalog-audit-v0.15.0.json'
+    encoded = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
+    if args.write:
+        output.write_text(encoded, encoding='utf-8')
+    else:
+        assert output.read_text('utf-8') == encoded, 'Audit evidence is stale; rerun --write after reviewing changes.'
+    print(json.dumps(dict(cards=98, descriptions=196, overviewEntries=98, docs=3,
+                          currentArrowHovers=True, sourceHashes=len(result['sourceSha256']), check=not args.write)))

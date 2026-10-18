@@ -25,7 +25,7 @@ internal static class TowerCombatChecks
         player.PlayerCombatState!.PlayPile.AddInternal(build);
         var initialChoices = GeneralTowerCmd.Choices(player);
         Check(initialChoices.Count == 4 && initialChoices[0].Card.Title == "箭塔 I"
-            && initialChoices[0].Card.GetDescriptionForPile(PileType.None).Contains("1点伤害")
+            && initialChoices[0].Card.GetDescriptionForPile(PileType.None).Contains("2点伤害")
             && !initialChoices[0].Card.GetDescriptionForPile(PileType.None).Contains("抽"), "Choice cards show tower-specific effects without unrelated scaffold rewards");
         using (CardSelectCmd.PushSelector(new Selector(typeof(GeneralBuildBarracks))))
             await Cast(build);
@@ -78,6 +78,7 @@ internal static class TowerCombatChecks
         Check(player.PlayerCombatState.Pets.Count == 0, "Native combat cleanup clears pet collection");
 
         (state, player, enemy) = SpellCombatChecks.MakeCombat();
+        enemy.SetMaxHpInternal(1000); enemy.SetCurrentHpInternal(1000);
         await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Archers, null);
         var archer = player.Creature.GetPower<GeneralArcherTowerPower>()!;
         var strike = state.CreateCard(ModelDb.Card<GeneralStrike>(), player);
@@ -87,10 +88,10 @@ internal static class TowerCombatChecks
         await PowerCmd.Apply<VulnerablePower>(context, enemy, 3, null, null);
         for (var level = 1; level <= 3; level++)
         {
-            var expected = new[] { 1, 2, 4 }[level - 1];
+            var expected = (new[] { 2, 2, 4 }[level - 1] + 10) * 3 / 2;
             hp = enemy.CurrentHp;
             await archer.AfterCardPlayed(context, Play(strike));
-            Check(enemy.CurrentHp == hp - expected, "Archer level " + level + " ignores owner Strength/Weak and target Vulnerable");
+            Check(enemy.CurrentHp == hp - expected, "Archer level " + level + " accepts owner Strength and target Vulnerable, ignores Weak");
             hp = enemy.CurrentHp;
             await archer.AfterCardPlayed(context, Play(strike));
             Check(enemy.CurrentHp == hp - expected, "Every attack triggers, without once-per-turn cap");
@@ -101,7 +102,7 @@ internal static class TowerCombatChecks
         Check(enemy.CurrentHp == hp, "Archer excludes area attacks");
         enemy.GainBlockInternal(20);
         await archer.AfterCardPlayed(context, Play(strike));
-        Check(enemy.CurrentHp == hp && enemy.Block == 16, "Archer respects block");
+        Check(enemy.CurrentHp == hp - 1 && enemy.Block == 0, "Strength/Vulnerable arrow damage still respects block");
 
         (state, player, enemy) = SpellCombatChecks.MakeCombat();
         rain = state.CreateCard(ModelDb.Card<GeneralRainOfFire>(), player);
