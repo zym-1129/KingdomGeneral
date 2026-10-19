@@ -112,8 +112,8 @@ def audit(runtime, smoke_log):
     powers = json.loads((ROOT/'src/KingdomGeneral/Localization/zhs/powers.json').read_text('utf-8'))
     for k, v in powers['ArcherTower'].items():
         if k.endswith('description'):
-            assert '力量' in v and '易伤' in v and '不受[gold]虚弱[/gold]影响' in v
-            assert '不受[gold]力量' not in v
+            assert '力量' in v and '易伤' in v and '不受[gold]力量[/gold]和[gold]虚弱[/gold]影响' in v
+            assert '受[gold]易伤[/gold]影响' in v
     assert design['basic_tower_rules']['archers'] == [2, 3, 4]
     assert '[blue]2[/blue]/[blue]3[/blue]/[blue]4[/blue]' in powers['ArcherTower']['mechanic.description']
     sources = ['docs/design/general-cards.json', 'docs/design/general-cards.csv',

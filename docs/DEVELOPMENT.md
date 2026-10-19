@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-19（Asia/Shanghai）。v0.15.1按用户确认将箭塔Ⅱ级修正为3伤害，Ⅰ/Ⅱ/Ⅲ级为2/3/4；普通/四级Buff、机制悬停与建造选项保持力量/易伤修正规则。用户反馈v0.15.0其他内容没有问题，本轮除Ⅱ级箭塔数值及对应展示外不改牌效；98模型/196描述/98升级着色、49更新专项及完整回归通过。三份文档、正式JSON/CSV和运行时审计已同步。旧v0.15.0按game-card-update-0150原before完成after→Remove→cleanup，6本体/8其他Mod哈希与集合一致。新试玩ZIP已生成并实际解压/哈希核对，已按独立game-archer-0151原before临时部署供游玩；修正DLL待游戏反馈，旧验收标签/ZIP不覆盖。
+更新日期：2026-10-19（Asia/Shanghai）。v0.15.2取消箭塔全部等级及IV分支伤害的力量修正，保留易伤并忽略虚弱，基础伤害仍为2/3/4；防御姿态每次格挡由2提高为3，费用1→0与分次结算不变。98模型/196实际描述/98升级着色、49更新专项及完整本地回归通过，新DLL待游戏反馈。旧v0.15.1已按独立原before完成after→Remove→cleanup，6本体/8其他Mod哈希与集合一致；本轮试玩包与部署状态见对应章节，旧ZIP和验收标签保留。
 
-v0.15.1已临时部署供用户游玩，仅mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；game-archer-0151-before/after的6本体/8其他Mod哈希与完整集合一致。已先保存实现/打包提交2028562，再部署同源两文件；结束且退出后按receipt执行Remove及python .work/archer-0151-baseline.py cleanup，保持独立原before。
+旧v0.15.1游玩部署已按game-archer-0151原before完成after→Remove→cleanup，6本体/8其他Mod哈希与完整集合一致。v0.15.2已构建并建立独立game-balance-0152-before；当前尚未安装新版。游戏反馈后仍按本轮after→Remove→cleanup执行，不覆盖旧基线。
 
 ## 1. 接手时先读
 
@@ -12,7 +12,7 @@ v0.15.1已临时部署供用户游玩，仅mods/KingdomGeneral的DLL/清单，re
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规87＋基础4＋多人5＋先古2＝98；常规20普通/39罕见/28稀有、32攻击/32技能/23能力，全目录33攻击/40技能/25能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-用户已反馈v0.15.0除Ⅱ级箭塔数值外其他没有问题；本轮v0.15.1仅改Ⅱ级为3及对应展示，通过本地回归，修正后DLL等待游戏反馈。既有验收标签仍v0.14.1，不移动旧标签或补造未测版本标签。
+本轮v0.15.2只取消箭塔力量修正并将防御姿态每次格挡改为3；Ⅰ/Ⅱ/Ⅲ级箭塔保持2/3/4，完整本地回归通过，新DLL等待游戏反馈。既有验收标签仍v0.14.1，不移动旧标签或补造未测版本标签。
 
 ## 2. 已确认需求与角色身份
 
@@ -249,7 +249,7 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 - 机制数据属于玩家/战斗/副本，不存到UI或静态队列；伤害命令逐步await，目标死亡、来源死亡或战斗结束及时停止。
 - 兵营补当前等级/分支兵种，升级不清计时，同级分支切换不赠兵；已召集单位保留原能力。
 - GeneralSoldierDamagePatches只修正原生Damage异步体中GeneralSoldier的格挡归属，不改PetOwner；匹配数量须为1。GeneralCombatPatches只跳过士兵来源蜂房回调，返回已完成Task，避免原生await空引用。
-- 箭塔全等级与IV分支全部伤害吃本人力量/目标易伤，不吃虚弱；士兵不吃虚弱但吃易伤与自身力量；英雄追加伤害通过独立标记排除力量/虚弱；各牌直接攻击继续原版修正。不要以统一增伤补丁改变已定归属。
+- 箭塔全等级与IV分支全部伤害受目标易伤影响，不受本人力量或虚弱影响；士兵不吃虚弱但吃易伤与自身力量；英雄追加伤害通过独立标记排除力量/虚弱；各牌直接攻击继续原版修正。不要以统一增伤补丁改变已定归属。
 - 实际模型Id.Entry决定本地化键；BaseLib会增加KINGDOMGENERAL-前缀。升级预览检查真实原版格式化路径，不能用普通描述代替。
 - 三基础兵种候选特性、沙躯与黑暗骑士不启用；完整战斗读档和断线重连属于尚未全面验收的兼容范围。
 
@@ -362,7 +362,7 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-最新v0.15.1 Release与SmokeTests零警告零错误；98模型/196实际描述/98升级着色、49本轮更新专项及全部既有回归通过。箭塔Ⅰ—Ⅳ与分支爆发验证原生力量/易伤、虚弱隔离和格挡；智能瞄准0—IV塔、每段加成/不可叠加/不授予单体穿透；分次格挡逐次敏捷；完美风暴全体5段、炮塔穿透与冷却4均通过。实际运行时逐牌输出为.work/card-runtime-0150.json，核对摘要及来源哈希见[当前牌表审计](reference/card-catalog-audit-v0.15.1.json)；不把独立进程验证当作新包游戏实测。旧转向8项和独立引擎162项证据保持于原文件。
+最新v0.15.2 Release与SmokeTests零警告零错误；98模型/196实际描述/98升级着色、49本轮更新专项及全部既有回归通过。箭塔Ⅰ—Ⅳ与分支爆发验证仅原生易伤参与、力量/虚弱隔离、Buff实际数值及格挡；智能瞄准0—IV塔、每段加成/不可叠加/不授予单体穿透；防御姿态每次3格挡、0—3名士兵分次格挡逐次敏捷；完美风暴全体5段、炮塔穿透与冷却4均通过。实际运行时逐牌输出为.work/card-runtime-0150.json，核对摘要及来源哈希见[当前牌表审计](reference/card-catalog-audit-v0.15.2.json)；不把独立进程验证当作新包游戏实测。旧转向8项和独立引擎162项证据保持于原文件。
 
 [v0.13.43验收时全面核对证据](reference/current-document-audit.json)记录正式数据/实体/资源清单、三文档链接、历史保留及部署原基线。
 
@@ -430,7 +430,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-v0.15.1已临时部署供用户游玩，仅mods/KingdomGeneral的DLL/清单，receipt=installed-awaiting-user-test；game-archer-0151-before/after的6本体/8其他Mod哈希与完整集合一致。已先保存实现/打包提交2028562，再部署同源两文件；结束且退出后按receipt执行Remove及python .work/archer-0151-baseline.py cleanup，保持独立原before。
+旧v0.15.1游玩部署已按game-archer-0151原before完成after→Remove→cleanup，6本体/8其他Mod哈希与完整集合一致。v0.15.2已构建并建立独立game-balance-0152-before；当前尚未安装新版。游戏反馈后仍按本轮after→Remove→cleanup执行，不覆盖旧基线。
 
 唯一授权目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。每轮独立before，确认退出和目标归属后Install；只安装本Mod两文件，不改本体、其他Mod、存档、启用设置。测试后执行本轮after→Remove→cleanup；未知文件/哈希变化先核对，禁止递归删除、覆盖原before或用after替代原基线。下轮从已清理状态新建基线。
 
@@ -440,9 +440,9 @@ v0.15.1已临时部署供用户游玩，仅mods/KingdomGeneral的DLL/清单，re
 
 ### 10.1 朋友试玩压缩包
 
-本轮新版为`artifacts/releases/KingdomGeneral-v0.15.1-试玩版.zip`，93,210,931字节，SHA256=c4429777487a506bbb7a131e98b044d6a606cc0a25796ecb9e9aed0e8dec2f57。用户确认.15.0其他内容无问题，Ⅱ级箭塔修正后的新DLL仍待本轮游戏反馈；[发行记录](releases/v0.15.1.json)锁定原件，CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF均通过。旧v0.14.1验收标签与正式ZIP保持。
+本轮新版为`artifacts/releases/KingdomGeneral-v0.15.2-试玩版.zip`，93,210,874字节，SHA256=8e941bcf6c337a0306263eab59921a8eeaec4cf8547f1efbb2246c135c497795。箭塔不再受力量影响，防御姿态每次3格挡，新DLL待游戏反馈；[发行记录](releases/v0.15.2.json)锁定原件。CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF验证记录见该文件。旧v0.14.1验收标签与正式ZIP保持。
 
-本轮打包命令为`python scripts/Package-General.py --spec docs/releases/v0.15.1.json --allow-unaccepted`，固定构建的两运行时字节，说明明确待游戏验收；不创建未测版本验收标签。CRC、实际解压、层级、逐文件SHA256和说明编码均已检查，包中不含BaseLib/其他Mod/源码/存档。
+本轮打包命令为`python scripts/Package-General.py --spec docs/releases/v0.15.2.json --allow-unaccepted`，固定构建的两运行时字节，说明明确待游戏验收；不创建未测版本验收标签。CRC、实际解压、层级、逐文件SHA256和说明编码均已检查，包中不含BaseLib/其他Mod/源码/存档。
 
 .14.0临时包已按game-balance-before原基线清理；.14.1另按.work/deployment/game-crab-facing-before.json完成after→Remove→cleanup，两轮各自6本体/8其他Mod哈希与集合不变。验收轮receipt=removed、目标目录已清理；随后用户要求重新部署供游玩，当前安装和独立基线见第10节。正式包保留本轮已测两文件，正式ZIP为93,218,754字节，SHA256=26dd26951841d388653d2350c4eca9c601befc6bfc26f836ddc866fb31cda7e6；CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF全部通过，详细证据见发行JSON；旧验收包、失败包及待测包均保持原字节。
 
@@ -463,13 +463,13 @@ v0.15.1已临时部署供用户游玩，仅mods/KingdomGeneral的DLL/清单，re
 - [x] 17英雄头像、选中与驻场轮换语音；科技/塔技能/英雄技能/法术卡图及已核实音效、16塔图标、36非英雄Power显示用途。
 - [x] 8士兵/3事件敌人原作动画、魔眼居中放大/BGM、21牌99组2177帧特效；原作控制器流程及用户明确例外已记录。
 - [x] 将军剧情取材和认可造型、海报v03、7套84帧战斗动画、5项头像/能量美术、2机制图标、商店/火堆24帧及资源入口修复；火堆5秒/商店2秒。
-- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43与v0.14.1转向修复均保留各自用户反馈和清理证据；当前v0.15.1按98牌/196实际描述同步正式数据及三文档，新版待游戏复测。
+- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43与v0.14.1转向修复均保留各自用户反馈和清理证据；当前v0.15.2按98牌/196实际描述同步正式数据及三文档，新版待游戏复测。
 - [x] 六代参考素材归档、媒体/图集导航与原始哈希证据；Lua严格/不完整/失败状态分离，四代原生C++未冒称完整恢复。
 - [x] 三文档当前章节、正式卡牌/兵种导出、素材/实现数量、版本及待办全面核对；历史事实保留在第12节和Git，不再占据AGENTS/总览现状区。
 
 ### 真正待办
 
-- [ ] v0.15.1Ⅱ级箭塔3伤害与悬停/建造选项的游戏复核；v0.15.0其他内容已获本轮用户反馈，完整读档/联机/长期平衡仍需专项。
+- [ ] v0.15.2箭塔不受力量影响、悬停/建造选项及防御姿态每次3格挡的游戏复核；v0.15.0其他内容已获本轮用户反馈，完整读档/联机/长期平衡仍需专项。
 
 - [ ] 补齐7个角色视觉接口：地图标记、联机指向/石头/布/剪刀四手势、卡牌轨迹、选角转场。
 - [ ] 补齐4种非英雄Power图标：流血、灼伤、诅咒、联合阵线。其余36用途已接；不把隐藏宿命标记计作缺图。

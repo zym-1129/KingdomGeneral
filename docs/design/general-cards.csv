@@ -100,11 +100,11 @@ GENERAL_FIELD_SUPPLIES,军粮,Solo,Common,Skill,2,2,自己,,,"获得6点格挡�
 每名存活士兵使你获得1点能量。",以存活士兵人数回复当回合能量,王国保卫战4：军粮；原作要点：战术科技提高军营单位生命值。本地名称键：KR4_UPGRADE_TACTICIAN_WAR_RATIONS_TITLE；尖塔效果为回合制改编。,v0.15.0牌效与描述已获用户本轮无问题反馈；v0.15.1保留本牌效果，仅修正Ⅱ级箭塔为3伤害。98模型/196描述/98升级预览本地核对通过，组合/读档专项另计。,Hotfix,"获得6点格挡。
 每名存活士兵使你获得1点能量。","获得9点格挡。
 每名存活士兵使你获得1点能量。",True,src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FIELD_SUPPLIES.png,已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计,,,,,,,,,,仅统计本人存活士兵，每名获得1能量，最多3；基础/升级均2费，无消耗。0/1/2/3名时净能量-2/-1/0/+1；升级仅格挡6→9。,"{'game': 4, 'upgrade': 'war_rations', 'name_key': 'KR4_UPGRADE_TACTICIAN_WAR_RATIONS_TITLE', 'frame': 'upgrade_button_0007.png', 'provenance': 'src/KingdomGeneral/Assets/TechnologyPortraits/sources.json'}",按用户要求：科技来源牌不增加音效。,,,,,,,,,,,
-GENERAL_HOLD_THE_LINE,防御姿态,Solo,Common,Skill,1,0,自己,,,"获得2点格挡1次。
-每有一名士兵，额外获得2点格挡1次。","获得2点格挡1次。
-每有一名士兵，额外获得2点格挡1次。",以存活士兵人数提供格挡,王国保卫战2：防御姿态；原作要点：提高兵营士兵的护甲。本地名称键：UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME；尖塔效果为回合制改编。,v0.15.0牌效与描述已获用户本轮无问题反馈；v0.15.1保留本牌效果，仅修正Ⅱ级箭塔为3伤害。98模型/196描述/98升级预览本地核对通过，组合/读档专项另计。,Leap,"获得2点格挡1次。
-每有一名士兵，额外获得2点格挡1次。","获得2点格挡1次。
-每有一名士兵，额外获得2点格挡1次。",True,src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_HOLD_THE_LINE.png,已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计,,,,,,,,,,仅统计本人存活士兵N，分别执行1+N次获得2格挡的原生命令；每次分别结算敏捷、脆弱及获得格挡触发，不合并为2+2N的一次获得。费用1→0，基础与升级格挡效果相同。,"{'game': 2, 'upgrade': 'barrack_defensive_techniques', 'name_key': 'UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME', 'frame': 'Upgrades_Icons_0006', 'provenance': 'src/KingdomGeneral/Assets/TechnologyPortraits/sources.json'}",按用户要求：科技来源牌不增加音效。,,,,,,,,,,,
+GENERAL_HOLD_THE_LINE,防御姿态,Solo,Common,Skill,1,0,自己,,,"获得3点格挡1次。
+每有一名士兵，额外获得3点格挡1次。","获得3点格挡1次。
+每有一名士兵，额外获得3点格挡1次。",以存活士兵人数提供格挡,王国保卫战2：防御姿态；原作要点：提高兵营士兵的护甲。本地名称键：UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME；尖塔效果为回合制改编。,v0.15.2每次格挡由2提高为3，保留1→0费和分次结算；完整本地回归通过，待游戏反馈。,Leap,"获得3点格挡1次。
+每有一名士兵，额外获得3点格挡1次。","获得3点格挡1次。
+每有一名士兵，额外获得3点格挡1次。",True,src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_HOLD_THE_LINE.png,已接入原作科技图标，基础/升级共用；v0.13.7本地验证，已纳入后续验收卡图包；逐图原生显示专项另计,,,,,,,,,,仅统计本人存活士兵N，分别执行1+N次获得3格挡的原生命令；每次分别结算敏捷、脆弱及获得格挡触发，不合并。费用1→0，基础/升级效果相同。,"{'game': 2, 'upgrade': 'barrack_defensive_techniques', 'name_key': 'UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME', 'frame': 'Upgrades_Icons_0006', 'provenance': 'src/KingdomGeneral/Assets/TechnologyPortraits/sources.json'}",按用户要求：科技来源牌不增加音效。,,,,,,,,,,,
 GENERAL_REINFORCEMENTS,呼叫援军,Solo,Common,Skill,1,1,自己,法术/冷却1/召集,1,"获得4点格挡。
 召集1名民兵。","获得4点格挡。
 召集2名民兵。",通过法术召集援军，但士兵后续行动不依赖施法,KR1—5 援军主题；保留前轮基础数值,v0.15.0牌效与描述已获用户本轮无问题反馈；v0.15.1保留本牌效果，仅修正Ⅱ级箭塔为3伤害。98模型/196描述/98升级预览本地核对通过，组合/读档专项另计。,Turbo,"获得4点格挡。

@@ -346,9 +346,9 @@
     "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得2点[gold]格挡[/gold]1次。",
-    "baseText": "获得2点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得2点[gold]格挡[/gold]1次。",
-    "upgradedText": "获得2点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得2点[gold]格挡[/gold]1次。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
+    "baseText": "获得3点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
+    "upgradedText": "获得3点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
     "implemented": true
   },
   {

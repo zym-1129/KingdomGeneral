@@ -17,7 +17,7 @@ public sealed record GeneralActionSpec(int Damage, int UpDamage, int Block, int 
         "GENERAL_BUILD_MAGES" => new(0, 0, 0, 0, 1, 1, 0, true),
         "GENERAL_BUILD_ARTILLERY" => new(6, 6, 0, 0, 0, 0, 0, true),
         "GENERAL_FIELD_SUPPLIES" => new(0, 0, 6, 9, 0, 0, 0, false),
-        "GENERAL_HOLD_THE_LINE" => new(0, 0, 2, 2, 0, 0, 0, false),
+        "GENERAL_HOLD_THE_LINE" => new(0, 0, 3, 3, 0, 0, 0, false),
         "GENERAL_REINFORCEMENTS" => new(0, 0, 4, 4, 0, 0, 1, false),
         "GENERAL_RALLY" => new(0, 0, 0, 0, 0, 0, 0, false),
         "GENERAL_REPEATING_CROSSBOW" => new(2, 2, 0, 0, 0, 0, 0, false),

@@ -88,10 +88,10 @@ internal static class TowerCombatChecks
         await PowerCmd.Apply<VulnerablePower>(context, enemy, 3, null, null);
         for (var level = 1; level <= 3; level++)
         {
-            var expected = (new[] { 2, 3, 4 }[level - 1] + 10) * 3 / 2;
+            var expected = new[] { 2, 3, 4 }[level - 1] * 3 / 2;
             hp = enemy.CurrentHp;
             await archer.AfterCardPlayed(context, Play(strike));
-            Check(enemy.CurrentHp == hp - expected, "Archer level " + level + " accepts owner Strength and target Vulnerable, ignores Weak");
+            Check(enemy.CurrentHp == hp - expected, "Archer level " + level + " accepts target Vulnerable, ignores owner Strength and Weak");
             hp = enemy.CurrentHp;
             await archer.AfterCardPlayed(context, Play(strike));
             Check(enemy.CurrentHp == hp - expected, "Every attack triggers, without once-per-turn cap");
@@ -102,7 +102,7 @@ internal static class TowerCombatChecks
         Check(enemy.CurrentHp == hp, "Archer excludes area attacks");
         enemy.GainBlockInternal(20);
         await archer.AfterCardPlayed(context, Play(strike));
-        Check(enemy.CurrentHp == hp - 1 && enemy.Block == 0, "Strength/Vulnerable arrow damage still respects block");
+        Check(enemy.CurrentHp == hp && enemy.Block == 14, "Vulnerable arrow damage ignores Strength and still respects block");
 
         (state, player, enemy) = SpellCombatChecks.MakeCombat();
         rain = state.CreateCard(ModelDb.Card<GeneralRainOfFire>(), player);

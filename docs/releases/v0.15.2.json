@@ -1,0 +1,77 @@
+{
+  "version": "0.15.2",
+  "status": "awaiting-user-test",
+  "acceptedTag": null,
+  "acceptedCommit": null,
+  "archive": "KingdomGeneral-v0.15.2-试玩版.zip",
+  "zipTimestamp": [
+    2026,
+    10,
+    19,
+    0,
+    0,
+    0
+  ],
+  "readme": "docs/releases/PLAYTEST_README_v0.15.2_ZH.txt",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 97735168,
+      "sha256": "1a8a43305577f2a07069235c82098ad15d1750ab5af53cc8caec667b02a225bb"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 492,
+      "sha256": "860dce1921f35d040f1d7df61974c63492b34091920f9a49f525184df991099d"
+    }
+  ],
+  "testedEnvironment": {
+    "platform": "Windows Steam",
+    "game": "v0.111.0 public-beta Build24724944",
+    "BaseLib": "3.4.7"
+  },
+  "policy": "Archer damage ignores Strength and Weak, retaining Vulnerable. Defense stance grants three block per separate command at cost 1->0. Full local regression passed; awaiting game feedback. Prior ZIPs/tags retained.",
+  "packageVerification": {
+    "version": "0.15.2",
+    "acceptedTag": null,
+    "acceptedCommit": null,
+    "archive": "KingdomGeneral-v0.15.2-试玩版.zip",
+    "bytes": 93210874,
+    "sha256": "8e941bcf6c337a0306263eab59921a8eeaec4cf8547f1efbb2246c135c497795",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 97735168,
+        "sha256": "1a8a43305577f2a07069235c82098ad15d1750ab5af53cc8caec667b02a225bb"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 492,
+        "sha256": "860dce1921f35d040f1d7df61974c63492b34091920f9a49f525184df991099d"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 296,
+        "sha256": "ed8caa333024300fbf9aa434fe0408c3bc58c926a3bf0998e0def9c1af7d3af5"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 2590,
+        "sha256": "df7a0d0d19e82fa343f85e2930864c6bff77febc9c073d8965fdad425d22518f"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": false,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": true,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "installationFolderFiles": 2,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
+    "oldAcceptedArchiveUnchanged": true,
+    "old0151ArchiveUnchanged": true
+  }
+}

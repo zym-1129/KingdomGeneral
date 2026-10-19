@@ -33,8 +33,7 @@ internal static class CardUpdate0150Checks
             if (result.pileType != PileType.None) await CardPileCmd.Add(card, result.pileType);
         }
         foreach (var (key, text) in ModelDb.Power<GeneralArcherTowerPower>().Localization.Where(p => p.Item1.EndsWith("description")))
-            Check(text.Contains("力量") && text.Contains("易伤") && text.Contains("不受[gold]虚弱[/gold]影响")
-                && !text.Contains("不受[gold]力量"), "All base and IV arrow hover descriptions use current modifier rules: " + key);
+            Check(text.Contains("力量") && text.Contains("易伤") && text.Contains("不受[gold]力量[/gold]和[gold]虚弱[/gold]影响"), "All base and IV arrow hover descriptions use current modifier rules: " + key);
         foreach (var upgraded in new[] { false, true })
         {
             for (var n = 0; n <= 3; n++)
@@ -45,7 +44,7 @@ internal static class CardUpdate0150Checks
                 var card = state.CreateCard(ModelDb.Card<GeneralHoldTheLine>(), p);
                 if (upgraded) { card.UpgradeInternal(); card.FinalizeUpgradeInternal(); }
                 await Cast(card);
-                Check(p.Creature.Block == 5 * (1 + n), "Defensive stance grants separate blocks; Dexterity applies to each grant");
+                Check(p.Creature.Block == 6 * (1 + n), "Defensive stance grants separate blocks; Dexterity applies to each grant");
             }
             {
                 var (state, p, e) = SpellCombatChecks.MakeCombat();
@@ -90,9 +89,9 @@ internal static class CardUpdate0150Checks
             var arrow = p.Creature.GetPower<GeneralArcherTowerPower>()!;
             var actions = branch == GeneralTowerBranch.Musketeers ? 3 : 2;
             for (var i = 0; i < actions; i++) await arrow.Act(context);
-            var baseDamage = branch == GeneralTowerBranch.None ? 6 : 9;
-            var burst = branch == GeneralTowerBranch.Musketeers ? 30 : branch == GeneralTowerBranch.ArcaneArchers ? 15 : 0;
-            Check(e.CurrentHp == 1000 - actions * baseDamage - burst, "Every arrow shot and IV burst receives Strength/Vulnerable exactly once; Weak excluded: " + branch);
+            var baseDamage = branch == GeneralTowerBranch.None ? 3 : 6;
+            var burst = branch == GeneralTowerBranch.Musketeers ? 27 : branch == GeneralTowerBranch.ArcaneArchers ? 12 : 0;
+            Check(e.CurrentHp == 1000 - actions * baseDamage - burst, "Every arrow shot and IV burst receives Vulnerable exactly once; Strength/Weak excluded: " + branch);
             Check(p.Creature.CurrentHp == 75, "Arrow retains tower hit ownership/Unpowered flags and does not become a card attack: " + branch);
             if (branch == GeneralTowerBranch.Rangers) Check(e.GetPowerAmount<PoisonPower>() == actions, "Ranger poison remains one per action");
         }

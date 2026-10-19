@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（箭塔Ⅱ级修正）",
+  "name": "王国保卫战：将军（箭塔与格挡调整）",
   "author": "KingdomGeneral Mod Project",
-  "description": "箭塔I/II/III级伤害为2/3/4，支持力量和易伤；保留0.15.0全部98牌更新。",
-  "version": "0.15.1",
+  "description": "箭塔不受力量和虚弱影响，保留易伤；防御姿态每次获得3格挡，保留分次结算。",
+  "version": "0.15.2",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

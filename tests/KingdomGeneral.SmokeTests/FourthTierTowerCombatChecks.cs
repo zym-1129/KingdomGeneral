@@ -71,7 +71,7 @@ internal static class FourthTierTowerCombatChecks
             await PowerCmd.Apply<VulnerablePower>(context,e,3,null,null);
             await PowerCmd.Apply<GeneralCursePower>(context,e,3,null,null);
             await archer.AfterCardPlayed(context,Play(strike));
-            Check(e.CurrentHp == 64 && e.GetPowerAmount<PoisonPower>() == 1, "Rangers merges III shot once, four plus Strength/Vulnerable and one poison, Weak ignored");
+            Check(e.CurrentHp == 94 && e.GetPowerAmount<PoisonPower>() == 1, "Rangers merges III shot once, four plus Vulnerable and one poison, Strength/Weak ignored");
             var other = SpellCombatChecks.AddEnemy(s);
             await archer.BeforeHandDraw(p,context,s);
             Check(e.GetPowerAmount<StrengthPower>() == 0, "Rangers first owner start waits");

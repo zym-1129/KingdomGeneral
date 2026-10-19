@@ -105,7 +105,7 @@ internal static class HeroCombatChecks
         await Set(GeneralHero.Eridan); await GeneralTowerCmd.Build(context,player,GeneralTowerKind.Archers,null);
         var archer=player.Creature.GetPower<GeneralArcherTowerPower>()!;
         var hp=enemy.CurrentHp; await archer.AfterCardPlayed(context,Play(New<GeneralStrike>(),enemy));
-        Check(enemy.CurrentHp==hp-82,"Eridan I arrow adds three, accepts owner fifty Strength and target Vulnerable");
+        Check(enemy.CurrentHp==hp-7,"Eridan I arrow adds three, ignores owner fifty Strength, accepts target Vulnerable");
         await Set(GeneralHero.Asra); await Played(New<GeneralStrike>(),enemy); await Played(New<GeneralStrike>(),enemy);
         Check(enemy.GetPowerAmount<PoisonPower>()==4,"Asra first attack target poison once");
 
