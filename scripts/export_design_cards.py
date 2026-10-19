@@ -1,5 +1,6 @@
 """Export card and soldier design data; CSV contains cards only, no Mod logic."""
 
+import argparse
 import csv
 from copy import deepcopy
 import json
@@ -29,8 +30,33 @@ def count(cards):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--runtime', type=Path, help='SmokeTests actual compiled-model descriptions; verify before exporting.')
+    args = parser.parse_args()
     payload = json.loads(DATA.read_text(encoding="utf-8"))
     cards = payload["cards"]
+    version = json.loads((ROOT / 'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version']
+    if args.runtime:
+        # Reuse the native energy-icon normalization; do not copy automatic keyword
+        # suffixes into the authored body or silently change a mismatching design.
+        from audit_card_documents import plain
+        import re
+        runtime = {(r['id'], r['upgraded']): r for r in json.loads(args.runtime.read_text('utf-8'))}
+        assert len(runtime) == 2 * len(cards)
+        for c in cards:
+            for upgraded in (False, True):
+                r = runtime[c['id'], upgraded]
+                assert r['name'] == c['name'] + ('+' if upgraded else '')
+                assert r['type'] == c['type'] and r['rarity'] == c['rarity']
+                assert r['cost'] == c['upgraded_cost' if upgraded else 'cost']
+                body = c['upgraded_card_text' if upgraded else 'card_text']
+                body = plain(re.sub(r'(\d+)点能量', lambda m: '{energyPrefix:energyIcons(' + m[1] + ')}', body))
+                actual = plain(r['text'])
+                start = actual.find(body)
+                assert start >= 0, (c['id'], body, actual)
+                extra = (actual[:start] + actual[start + len(body):]).strip().splitlines()
+                automatic = {'消耗。', '保留。', '固有。', '虚无。', '法术。', '英雄。', '防御塔。', f"冷却{c['cooldown']}。"}
+                assert all(line in automatic for line in extra), (c['id'], extra)
     reference = json.loads(
         (ROOT / "docs/reference/sts2-v0.111.0-card-pool-summary.json").read_text(encoding="utf-8")
     )["characters"]["Defect"]
@@ -84,25 +110,27 @@ def main():
         ("Ancient", "Ancient", "远古专属牌：2种"),
     ]
     labels = {"Attack": "攻击", "Skill": "技能", "Power": "能力"}
+    rarity_labels = {'Basic': '基础', 'Common': '普通', 'Uncommon': '罕见', 'Rare': '稀有', 'Ancient': '先古'}
     lines = []
     for pool, rarity, title in sections:
         lines += ["### " + title, ""]
         for c in cards:
             if (c["pool"], c["rarity"]) != (pool, rarity):
                 continue
-            tags = "、".join(c["keywords"]) or "无"
+            tags = "、".join(tag for tag in c["keywords"] if not tag.startswith('冷却')) or "无"
+            cooldown = f"｜冷却：{c['cooldown']}" if c['cooldown'] is not None else ''
             lines += [
                 "#### " + c["name"], "",
-                f"{labels[c['type']]}｜费用：{c['cost']}→{c['upgraded_cost']}｜目标：{c['target']}｜词条：{tags}", "",
-                f"- **基础效果**：{c['base_effect']}",
-                f"- **升级效果**：{c['upgraded_effect']}",
+                f"{rarity_labels[c['rarity']]}·{labels[c['type']]}｜费用：{c['cost']}→{c['upgraded_cost']}｜目标：{c['target']}｜词条：{tags}{cooldown}", "",
+                "**基础效果**", "",
+                *['> ' + line for line in c['base_effect'].splitlines()], "",
+                "**升级效果**", "",
+                *['> ' + line for line in c['upgraded_effect'].splitlines()], "",
                 f"- **设计用途**：{c['design_role']}。", "",
                 f"- **确认状态**：{c['status']}", "",
                 f"- **原作对应**：{c['origin']}", "",
             ]
-            if "card_text" in c:
-                lines += ["- **游戏牌面（基础）**：" + c["card_text"].replace("\n", " "),
-                          "- **游戏牌面（升级）**：" + c.get("upgraded_card_text", c["card_text"]).replace("\n", " "), ""]
+            lines += [f"- **牌表标识**：`{c['id']}`；当前核对版本：v{version}。", ""]
     document = DOCUMENT.read_text(encoding="utf-8")
     assert document.count(START) == document.count(END) == 1
     before, rest = document.split(START)

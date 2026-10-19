@@ -16,20 +16,20 @@
   "documents": {
     "AGENTS.md": {
       "relativeLinksChecked": 10,
-      "sha256": "6d30f75c27566cc875dc464fe9e90b18d97d6eebea02268596db62e08c476c8a"
+      "sha256": "df5e00c4c0950a8c239b179a1682ff7783f20efe2d19a038a329449a1be25dcc"
     },
     "docs/DEVELOPMENT.md": {
-      "relativeLinksChecked": 31,
-      "sha256": "e01817cf8b872a0fceebe9022ce124a8edf7bdf87eea6525a22538d99e1f01b0"
+      "relativeLinksChecked": 32,
+      "sha256": "837ad135f22b5323a170cecb49278eef9ca45e979aa5a8ff9cc6f03f860ba687"
     },
     "docs/将军角色设计总览.md": {
-      "relativeLinksChecked": 108,
-      "sha256": "289134b32e9ce76865194699fbf1edefdccea91509ffcfe3edd5a36f4a476ab9"
+      "relativeLinksChecked": 110,
+      "sha256": "a20608d63d675840ac8e7cc2ecb6b5200f4735f31e3e60f66a8636a2b355b431"
     }
   },
   "sourceSha256": {
-    "docs/design/general-cards.json": "a30773999eb43cf74d70709058d5ba19c978b28f908853bc1cc7e58be7fa692c",
-    "docs/design/general-cards.csv": "24d8a56c8ff97a0ce82b5cd6ba4127636f6b7fb76eb229722fb46bbab7a2ed47",
+    "docs/design/general-cards.json": "429c003d761e3ee7fa446f0d5f8434dadd085bbff269fbefa3cccb24a2fe89c3",
+    "docs/design/general-cards.csv": "01f5d3f79f5aee51a76df6f1b564b97132a28873152231365ee8e66fced2e5c0",
     "src/KingdomGeneral/Localization/zhs/cards.json": "75f61af05ecf06b83f108095bfda41294184461be7a52aef0613f1eae0971f9d",
     "src/KingdomGeneral/Localization/zhs/powers.json": "3913d1ac5920803f49d6974042812f1699a636b68d9719638360bf24b7efd341",
     "artifacts/KingdomGeneral/KingdomGeneral.dll": "1a8a43305577f2a07069235c82098ad15d1750ab5af53cc8caec667b02a225bb",

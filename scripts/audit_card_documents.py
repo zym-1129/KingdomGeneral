@@ -78,8 +78,21 @@ def audit(runtime, smoke_log):
         assert (ROOT/f"src/KingdomGeneral/Cards/Models/{d['className']}.cs").exists()
         shown = sections[c['name']]
         assert f"费用：{c['cost']}→{c['upgraded_cost']}" in shown
-        assert c['card_text'].replace('\n', ' ') in shown
-        assert c['upgraded_card_text'].replace('\n', ' ') in shown
+        assert f"目标：{c['target']}" in shown
+        labels = {'Attack': '攻击', 'Skill': '技能', 'Power': '能力'}
+        rarities = {'Basic': '基础', 'Common': '普通', 'Uncommon': '罕见', 'Rare': '稀有', 'Ancient': '先古'}
+        assert f"{rarities[c['rarity']]}·{labels[c['type']]}｜" in shown
+        assert '词条：' + ('、'.join(tag for tag in c['keywords'] if not tag.startswith('冷却')) or '无') in shown
+        if c['cooldown'] is not None:
+            assert f"｜冷却：{c['cooldown']}" in shown
+        assert c['origin'] in shown and c['design_role'] in shown
+        for label, field in [('基础', 'card_text'), ('升级', 'upgraded_card_text')]:
+            block = re.search(r'\*\*' + label + r'效果\*\*\n\n((?:> [^\n]*\n)+)', shown)
+            assert block, (c['id'], label, 'Missing original effect block')
+            text = '\n'.join(line[2:] for line in block[1].splitlines())
+            assert text == c[field], (c['id'], label, text, c[field])
+        assert f"`{c['id']}`；当前核对版本：v{version}" in shown
+        assert c['status'] in shown
         assert c['base_effect'] == c['card_text'] and c['upgraded_effect'] == c['upgraded_card_text']
         for upgraded in (False, True):
             r = report[c['id'], upgraded]

@@ -2,13 +2,13 @@
 
 更新日期：2026-10-19（Asia/Shanghai）。v0.15.2取消箭塔全部等级及IV分支伤害的力量修正，保留易伤并忽略虚弱，基础伤害仍为2/3/4；防御姿态每次格挡由2提高为3，费用1→0与分次结算不变。98模型/196实际描述/98升级着色、49更新专项及完整本地回归通过，新DLL待游戏反馈。旧v0.15.1已按独立原before完成after→Remove→cleanup，6本体/8其他Mod哈希与集合一致；本轮试玩包与部署状态见对应章节，旧ZIP和验收标签保留。
 
-旧v0.15.1游玩部署已按game-archer-0151原before完成after→Remove→cleanup，6本体/8其他Mod哈希与完整集合一致。v0.15.2已构建并建立独立game-balance-0152-before；当前尚未安装新版。游戏反馈后仍按本轮after→Remove→cleanup执行，不覆盖旧基线。
+旧v0.15.1游玩部署已按game-archer-0151原before完成after→Remove→cleanup，6本体/8其他Mod哈希与完整集合一致。v0.15.2已从实现提交e773ed9同源两文件临时部署供游玩，receipt=installed-awaiting-user-test；独立game-balance-0152-before/after确认6本体/8其他Mod哈希与完整集合一致，安装文件与新版ZIP相同。游戏反馈后仍按本轮after→Remove→cleanup执行，不覆盖旧基线。
 
 ## 1. 接手时先读
 
 先读根目录[AGENTS.md](../AGENTS.md)、本文第1—11节及[将军角色设计总览](将军角色设计总览.md)，再按用户最新任务阅读代码。总览记录当前设计，本文保存开发方法与执行证据，AGENTS提供接手约定。开工即把三文档同步纳入本轮完成条件；执行AGENTS开头的优先工作守则及本文第7.1节，不能做完代码后仅口头声称文档已更新。第12节是历史工作记录，其中“本轮”“待实现”“最近版本”仅描述当时，不能覆盖前文现状。
 
-当前98种牌效全部接入；18英雄牌、18科技、18四级塔技能、14英雄技能/法术、12四级塔百科和4普通建造牌共84张使用原作图，另有12张补充图＋2张原创图，合计98张；Beta和借图均为0。18英雄Power及英雄17组67 Ogg/69轮换位置保持，另有IV塔12组28 Ogg/27轮换位置、基础塔四组13 Ogg，8张原作法术来源牌14 Ogg＋1 WAV，本轮18张塔技能来源牌新增18 Ogg及知识之卷Power技能图标；资源接入、本地验证、原生显示反馈分别统计。 当前新增6张英雄技能牌8 Ogg及14种科技/英雄技能/法术Power图标，科技牌不加音效。
+当前98种牌效全部接入；18英雄牌、18科技、18四级塔技能、14英雄技能/法术、12四级塔百科和4普通建造牌共84张使用原作图，另有12张补充图＋2张原创图，合计98张；Beta和借图均为0。18英雄Power及英雄17组67 Ogg/69轮换位置保持，另有IV塔12组28 Ogg/27轮换位置、基础塔四组13 Ogg，8张原作法术来源牌14 Ogg＋1 WAV，本轮18张塔技能来源牌新增18 Ogg及知识之卷Power技能图标；资源接入、本地验证、原生显示反馈分别统计。 现有6张英雄技能牌8 Ogg及13种科技/英雄技能/法术Power图标，科技牌不加音效。
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规87＋基础4＋多人5＋先古2＝98；常规20普通/39罕见/28稀有、32攻击/32技能/23能力，全目录33攻击/40技能/25能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
@@ -93,13 +93,13 @@ GeneralCharacterAnimationState是节点专属表现状态：Idle按当前生命�
 
 内置image_gen先生成海报v01，按用户四项反馈分两次局部编辑：v02修正维兹南仅一双绿眼、将军凝重神情；v03补齐将军右手一拇指+四指，并把迪纳斯镰刀/斧状武器改为直刃长剑，黑暗屠杀者仍持原弯刃。用户已确认的选角海报定稿为[general-selection-poster-v03.png](art/general/general-selection-poster-v03.png)，v01/v02保留供溯源；已目视检查四处，不宣称编辑外区域逐像素不变。完整初始/编辑提示词、输入顺序及每版SHA256见[poster-sources.json](art/general/poster-sources.json)与[poster-iterations.json](art/general/poster-iterations.json)。首次8参考输入被工具上限5拒绝，无图生成；正式生成合并至5输入并说明卡图仅供兵种身份参考，画风仍取五代加载海报。
 
-三份文档原条目与正式总状态同步，回读磁盘及git diff核验；4张原创成品与工具原件SHA256一致，5项海报参考和加载图集来源核验，99牌与兵种逐项不变，CSV导出无内容差异、部署目录不存在。人物v01保留开发参考；海报v03于v0.13.35接入、随v0.13.36获包级反馈；所有宽高比等专项不扩大认定，最新验收版本v0.13.36。
+历史证据（v0.13.36人物阶段）：当时三份文档原条目与正式总状态同步，回读磁盘及git diff核验；4张原创成品与工具原件SHA256一致，5项海报参考和加载图集来源核验，99牌与兵种逐项不变，CSV导出无内容差异、部署目录不存在。人物v01保留开发参考；海报v03于v0.13.35接入、随v0.13.36获包级反馈；所有宽高比等专项不扩大认定，该阶段验收版本为v0.13.36；现行版本/部署见第10节。
 
 选角定稿接入：用户明确“这版可以当选择角色时的海报”，锁定v03原PNG（1672×941，SHA256 d87a060bc2fbec74827d1749612f47a9d086bf50231495bb8f2b006036ff48ba），复制到Assets/CharacterArt/GeneralSelectionPoster.png并内嵌DLL；仅该定稿及sources.json入包，人物/参考/中间版本留docs/art/general。使用DOTNET_ROLL_FORWARD=Major运行已有ilspycmd只读核对现装sts2.dll，确认SelectCharacter、OnLocalCharacterChangedForRandom、AfterMultiplayerStarted都在AnimatedBg下按真实角色Id.Entry命名背景，且_bgContainer为Control。BaseLib现有CustomCharacterSelectBg只提供场景路径，因此保留原生可预加载场景作后备，新增GeneralSelectionPoster后缀只替换当前将军背景，不复制原生UI/大厅逻辑、不改本体或PCK。TextureRect为FullRect、IgnoreSize、KeepAspectCovered、MouseFilter.Ignore；保持比例居中铺满，非原图比例窗口允许裁边，不拉伸。战斗角色现另由v0.13.36接入，其余7角色视觉接口继续占位。
 
 验证：Build-General.ps1及SmokeTests Release零警告零错误；新增7项检查从真实DLL读取PNG核对定稿SHA256/签名/尺寸/内嵌来源清单，并实际安装三个Harmony后缀，验证现装私有字段参数绑定，随后仅撤销测试补丁。99模型、198描述、卡牌/对白目录及既有全部回归通过，含5196特效检查；没有把无Godot的模型/补丁检查称为真实画面测试。初次构建缺Helpers命名空间、测试清理误用当前Harmony没有的UnpatchSelf及旧测试版本断言均已修正，最终重跑通过。verify_character_assets.py核对51资源路径、介绍/事件正文及仅DLL/清单包通过；三文档回读、4原创图/参考哈希、99牌与兵种不变及git diff --check通过。海报实现版本为0.13.35，现随0.13.36包获用户整体游戏反馈并已清理；仅DLL/清单，未改存档或本体，不补造v0.13.35游戏验收标签。宽高比/重复切换等专项仍可继续，用户定稿PNG不得自行重画。
 
-本轮文档核验已通过：从磁盘回读三份修改正文，核对6份本地化来源及71套漫画定义SHA256、175/462覆盖计数；已确认角色介绍、99牌逐项记录及兵种数据与验收提交相同。正式JSON仅同步过期的总状态，export_design_cards.py通过且CSV无内容差异；git diff --check通过，临时部署目录不存在。剧情讨论文档单独提交，不移动v0.13.34标签。
+历史证据（v0.13.34后的剧情讨论）：当时文档核验通过，从磁盘回读三份修改正文，核对6份本地化来源及71套漫画定义SHA256、175/462覆盖计数；已确认角色介绍、99牌逐项记录及兵种数据与验收提交相同。正式JSON仅同步过期的总状态，export_design_cards.py通过且CSV无内容差异；git diff --check通过，临时部署目录不存在。剧情讨论文档单独提交，不移动v0.13.34标签。
 
 ## 3. 当前玩法与实现范围
 
@@ -135,7 +135,7 @@ GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立Gener
 
 四张普通建造牌（修筑箭塔、征召步兵、设立法师塔、架设炮塔）基础/升级均固定使用一代I级百科演示图。建设选择牌通过ConstructionChoiceLevel显示目标I—III级，共12张演示图；IV选项按ConstructionChoiceBranch复用现有分支图。普通牌升级不换成II级图，选择等级仅为展示元数据，不改建造结算。原图由一代tower_data实体、icon/索引、encyclopedia_tower_fmt与百科UI绑定定位，完整裁出高清图集画面并保持比例；不使用建造按钮或技能图标。资源/来源清单为Assets/BasicTowerPortraits，extract_basic_tower_portraits.py --check逐字节复核。GeneralBasicTowerPortraits优先接入CustomPortrait，复用唯一FitPortrait及不透明底层；不另加布局钩子、不改Power或牌效。新增4张目录卡图与8张仅菜单使用的等级变体，不增加卡牌数量。
 
-共享卡图显示在GeneralTechnologyPortraits.FitPortrait中增加不透明底层：NeedsBackdrop识别99张已补图的牌，分别在%Portrait和%AncientPortrait创建命名GeneralPortraitBackdrop的ColorRect子节点，#2B2520FF、FullRect、ShowBehindParent=true、MouseFilter.Ignore。底层遮住透明像素及等比缩放留白，卡图仍为原PNG、原比例，Power头像不变；不改原版Highlight/可用提示Shader，也不全局删光效。底层受父插画原生显隐和CanvasGroup遮罩约束，反复刷新复用同节点，切换到未补图牌/其他角色时隐藏，避免污染池化NCard。原有非英雄等比布局恢复及先古英雄布局钩子保持。
+共享卡图显示在GeneralTechnologyPortraits.FitPortrait中增加不透明底层：NeedsBackdrop识别98张已补图的牌，分别在%Portrait和%AncientPortrait创建命名GeneralPortraitBackdrop的ColorRect子节点，#2B2520FF、FullRect、ShowBehindParent=true、MouseFilter.Ignore。底层遮住透明像素及等比缩放留白，卡图仍为原PNG、原比例，Power头像不变；不改原版Highlight/可用提示Shader，也不全局删光效。底层受父插画原生显隐和CanvasGroup遮罩约束，反复刷新复用同节点，切换到未补图牌/其他角色时隐藏，避免污染池化NCard。原有非英雄等比布局恢复及先古英雄布局钩子保持。
 
 阿尔里奇每个Power实例保存ResidenceSummons，成功召集计一次、上限3；同名重打返回原Power，真实重新驻场建立新额度。TurnLedger保持独立，切换不刷新本回合已使用次数。
 
@@ -145,7 +145,7 @@ GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立Gener
 
 用户指定纯被动不加特效；兵营仅主动攻击技能显示血花/命中等攻击特效，不新增兵营或士兵本体。多重战斧、驯鹰者、知识之卷、完美闪避保持无新增特效；呼叫援军不加法术特效。圣骑士本人神圣打击继续既有原作动画与地面冲击，不受这次卡牌筛选影响。
 
-灵魂冲击使用独立GeneralSoulImpactEffects控制器，GeneralCombatEffects.PlayCard只进入一次该路由，不再用通用soulHoming路径。Plan按原作安排4主冲击（0/0.8/1.6/2.4秒）和2单次风暴（0.8/1.2秒），每次独立25%产生1秒后的同点回响；每条光束的射线本体与7段run粒子和原爆炸同时出现，0.566秒后向最多4名不同的已有敌人释放幽魂。原生0.5秒衰减冲量、45度向上分散、5速度上限、120力上限及10追踪倍率逐步积分，原单帧尾迹每0.03秒生成、0.25秒缩小淡出；不再固定0.22秒到达或0.04秒折线转向。HD贴图统一2倍/原生世界坐标4倍，运动固定60Hz子步、原图30FPS；沿用已确认的SoulHit原画布(.5,.5)轴心。每次施法可变状态附着唯一房间节点/补间，房间退出取消，全部层播放完提前清理，幽魂6秒异常寿命上限；玩法随机流、伤害、状态、冷却和存档不变。皇家无纸花/法术Buff图标和火雨0.3秒下落保持。 其他20条路由按原控制器复核，其中15套表现程序修正。揭示弱点换成58帧鹰＋第28帧后标记start/idle/fade；霰弹同时六发、飞行4—8帧；弹幕采用600单位/秒直线与3帧间隔；远古橡木矛使用真正飞行帧、14帧抛物线。烈焰火柱每2帧铺一段、六段后第12帧升柱；终结一钉改射线，hit_time/hit_delay/ray_duration共用同一ts，命中第3帧而非把等待相加；群簇七枚碎片各按10/30+i/30×整数1或2飞行。守护圣域第6帧插入地印/护盾/治疗；凛冬补艾罗拉和雾气、六轮18冰刺，按最长一循环共享退场时点；传送粒子直接idle，先完成粒子out再关符印，传送两闪间隔0.44秒。四代风暴云原生cooldown/action_time均为0，立即shoot/发射，再回travel，恢复65地面高度、±3晃动及0.3/0.5秒渐显隐。狂袭箭矢按fixed_height=35计算飞行与0.3秒间隔；闪电每次已选目标只显示一道原作射线和一轮20滴雨。静态路径映射、确定性散布、持续场一循环后保持末帧及有限环境粒子为明确适配；不导入原作伤害、不改变99牌效果。
+灵魂冲击使用独立GeneralSoulImpactEffects控制器，GeneralCombatEffects.PlayCard只进入一次该路由，不再用通用soulHoming路径。Plan按原作安排4主冲击（0/0.8/1.6/2.4秒）和2单次风暴（0.8/1.2秒），每次独立25%产生1秒后的同点回响；每条光束的射线本体与7段run粒子和原爆炸同时出现，0.566秒后向最多4名不同的已有敌人释放幽魂。原生0.5秒衰减冲量、45度向上分散、5速度上限、120力上限及10追踪倍率逐步积分，原单帧尾迹每0.03秒生成、0.25秒缩小淡出；不再固定0.22秒到达或0.04秒折线转向。HD贴图统一2倍/原生世界坐标4倍，运动固定60Hz子步、原图30FPS；沿用已确认的SoulHit原画布(.5,.5)轴心。每次施法可变状态附着唯一房间节点/补间，房间退出取消，全部层播放完提前清理，幽魂6秒异常寿命上限；玩法随机流、伤害、状态、冷却和存档不变。皇家无纸花/法术Buff图标和火雨0.3秒下落保持。 其他20条路由按原控制器复核，其中15套表现程序修正。揭示弱点换成58帧鹰＋第28帧后标记start/idle/fade；霰弹同时六发、飞行4—8帧；弹幕采用600单位/秒直线与3帧间隔；远古橡木矛使用真正飞行帧、14帧抛物线。烈焰火柱每2帧铺一段、六段后第12帧升柱；终结一钉改射线，hit_time/hit_delay/ray_duration共用同一ts，命中第3帧而非把等待相加；群簇七枚碎片各按10/30+i/30×整数1或2飞行。守护圣域第6帧插入地印/护盾/治疗；凛冬补艾罗拉和雾气、六轮18冰刺，按最长一循环共享退场时点；传送粒子直接idle，先完成粒子out再关符印，传送两闪间隔0.44秒。四代风暴云原生cooldown/action_time均为0，立即shoot/发射，再回travel，恢复65地面高度、±3晃动及0.3/0.5秒渐显隐。狂袭箭矢按fixed_height=35计算飞行与0.3秒间隔；闪电每次已选目标只显示一道原作射线和一轮20滴雨。静态路径映射、确定性散布、持续场一循环后保持末帧及有限环境粒子为明确适配；不导入原作伤害、不改变现行98牌效果。
 
 本轮逐条追踪20张非灵魂冲击主动牌的模板、控制函数和图集，docs/reference/kr-effect-controllers.json记录16份原始文件、32段Lua函数及6段KRCOFollowTarget原生RVA/SHA256；check_effect_controller_sources.py从现装原作ZIP/EXE只读核对，不执行Lua。可读反编译只作辅助，复杂函数按原始字节码追踪。灵魂冲击既有12段原生代码证据与专用控制器保持；未恢复完整C++引擎、不把局部哈希锁定视为完整程序语义证明。当前99图集/2177帧/19642770字节；新增鹰标记、艾罗拉/雾气、霰弹烟气与熔岩变体，远古橡木矛改用真正飞行图，其余旧原图保留供来源审计，未引用的旧片段不再填充播放。
 
@@ -153,7 +153,7 @@ GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立Gener
 
 GeneralTowerSkillAudio从GeneralActionCard及独立GeneralSwordThrust.OnPlay调用，仅CardPlay.IsFirstInSeries播放；基础/升级、手动/自动共用，同次重复结算、多段、塔行动和预览不额外播放。以独立AssetFile读取DLL内嵌原件，经BaseLib SFX保留原音量、非循环；声音异常不阻断牌效。展示进度弱附着PlayerCombatState，按玩家/DesignId隔离，本场保留、新战斗重置，不占玩法随机流或存档。本轮各组均为单音。extract_tower_skill_audio.py --check只静态解析原作菜单字面表、研究购买queue调用和plist，复核绑定/哈希，不执行Lua、不修改原作文件。
 
-这18张牌中只有知识之卷为能力牌：GeneralTowerSkillPortraits按GeneralPassivePower.CardId复用现有GENERAL_ROYAL_ARSENAL技能PNG及纹理缓存，不新增图片。血条下小图、闪光、悬停大图和HoverTip共用技能图标；接入既有GeneralHeroPortraits图标入口及唯一NPower.Reload调用点，不添加第二套Reload补丁。其他技能牌不新增Power；其余非英雄Power缺图由21减至20种。
+这18张牌中只有知识之卷为能力牌：GeneralTowerSkillPortraits按GeneralPassivePower.CardId复用现有GENERAL_ROYAL_ARSENAL技能PNG及纹理缓存，不新增图片。血条下小图、闪光、悬停大图和HoverTip共用技能图标；接入既有GeneralHeroPortraits图标入口及唯一NPower.Reload调用点，不添加第二套Reload补丁。其他技能牌不新增Power；当前非英雄Power共40种显示用途，36种已接专属图，流血/灼伤/诅咒/联合阵线4种待补。
 
 防御塔Buff使用16张原作建造菜单图标：I—III四系分别共用一代Archers/Barracks/Mages/Artillery图，达到IV后按ActiveBranch换12个分支图，未到IV保持基础图；四个上限解锁Power复用基础塔图。一至三代按tower_menus_data的tw_upgrade/action_arg/tt_title→image核对，四代按metagame_settings的tower_groups.quickmenu.main_level→main_icon核对（炙热宝石/死灵墓为塔组各等级共用的建造按钮），不用百科演示图、技能图或通用升级箭头。来源Assets/TowerPowerIcons/sources.json，extract_tower_power_icons.py --check逐字节复现；保留原比例、透明和原按钮边框。GeneralTowerIcons仅缓存不可变纹理，按实时Power等级/分支路由Icon/BigIcon；沿用既有NPower.Reload的英雄/塔共享CombatIcon与CombatFlashIcon调用点，不增加第二个Reload转译补丁。原生OnDisplayAmountChanged前为塔/解锁Power调用Reload，确保升级及同级替换时图像先于闪光刷新；不改变等级数字、玩法、英雄头像、卡图或其他Power图标。 v0.13.16已获用户游戏反馈通过；本轮不改图标或玩法，未据此认定所有读档、联机与遮罩组合均已验收。
 
@@ -220,7 +220,7 @@ v0.13.41只改变非战斗配置中的火堆fps=2.4，12帧/5秒；商店fps=6�
 
 实现路径：只读反编译现装BaseLib3.4.7 CustomEventModel/InitialPortraitPath与sts2v0.111.0 EventModel/NEventLayout/NEventRoom。GeneralEvent.CustomInitialPortraitPath按稳定DesignId指向GeneralEventArt精确两路径；Entry.Initialize提前ImageTexture/TakeOverPath发布，沿用GeneralUIAssets唯一GetAsset与CreateSession过滤自有路径，防止AssetCache跨菜单释放/线程预载。原生CreateInitialPortrait返回Texture2D，不需类型替换或NEvent布局补丁。现装default_event_layout.tscn Portrait为2560×1200、scale1.04、expand1/stretch5，保持原生等比居中完整显示；SetEventFinished/RefreshEventState只改文字/选项，六结局保留主图；魔眼战斗返回EventRoom.Resume重建布局，重新走同一路由。无新状态/存档字段、玩法随机、奖励或事件出现限制修改。
 
-验证证据：EventArtChecks23项覆盖实际编译入口、两内嵌SHA/尺寸/所有权、BaseLib真实canonical/mutable路径、六结局、原生预载/初始化/刷新调用及其他事件隔离。既有144事件、140物品美术及99牌/198描述等全部回归通过，Release零警告零错误。test_general_event_art_render.py只读验证现装场景参数，在独立最小PCK实际解码两PNG、TakeOverPath→Exists/Load同纹理并按原生宽高比绘制，已查看Previews/native-layout.png；这是独立引擎显示；随后用户确认v0.13.43包没有问题，仍不扩大为每个结局/完整读档点专项验收。runtime-evidence.json保存范围/结果/反编译文本SHA及布局SHA；参考输入与开发记录不内嵌，运行时只含两定稿及来源配置。已建event-art独立基线，Install前确认游戏退出；指定mods/KingdomGeneral仅DLL/清单，before/after核对6本体/8其他Mod哈希及完整集合一致，本次receipt已在验收清理后变为removed，指定临时目录不存在。本轮用户反馈通过且游戏已退出，event-art after→Remove→cleanup完成；6本体/8其他Mod及完整集合一致。完成本轮三文档全面核验后保存v0.13.43验收提交与附注标签，不移动旧标签。
+验证证据：EventArtChecks23项覆盖实际编译入口、两内嵌SHA/尺寸/所有权、BaseLib真实canonical/mutable路径、六结局、原生预载/初始化/刷新调用及其他事件隔离。既有144事件、140物品美术及99牌/198描述等全部回归通过，Release零警告零错误。test_general_event_art_render.py只读验证现装场景参数，在独立最小PCK实际解码两PNG、TakeOverPath→Exists/Load同纹理并按原生宽高比绘制，已查看Previews/native-layout.png；这是独立引擎显示；随后用户确认v0.13.43包没有问题，仍不扩大为每个结局/完整读档点专项验收。runtime-evidence.json保存范围/结果/反编译文本SHA及布局SHA；参考输入与开发记录不内嵌，运行时只含两定稿及来源配置。已建event-art独立基线，Install前确认游戏退出；指定mods/KingdomGeneral仅DLL/清单，before/after核对6本体/8其他Mod哈希及完整集合一致，当时event-art验收receipt已变为removed，目录已清理；当前v0.15.2部署另见第10节。本轮用户反馈通过且游戏已退出，event-art after→Remove→cleanup完成；6本体/8其他Mod及完整集合一致。当时完成三文档核验后已保存v0.13.43验收提交与附注标签，不移动旧标签。
 
 21段57句对白覆盖8先古之民与建筑师，保留原生首遇/访问/胜利/通关流程，用户已确认能正常通关。两事件与魔眼/仆从/触手已实现：魔眼仅第一幕未知房，封印第二幕以后，各局至多一次；事件当前为单人将军范围。
 
@@ -248,7 +248,7 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 
 - 机制数据属于玩家/战斗/副本，不存到UI或静态队列；伤害命令逐步await，目标死亡、来源死亡或战斗结束及时停止。
 - 兵营补当前等级/分支兵种，升级不清计时，同级分支切换不赠兵；已召集单位保留原能力。
-- GeneralSoldierDamagePatches只修正原生Damage异步体中GeneralSoldier的格挡归属，不改PetOwner；匹配数量须为1。GeneralCombatPatches只跳过士兵来源蜂房回调，返回已完成Task，避免原生await空引用。
+- GeneralSoldierDamagePatches只修正原生Damage异步体中GeneralSoldier的格挡归属，不改PetOwner；匹配数量须为1。GeneralCombatPatches.SoldierPersonalHiveRecipient仅把蜂房回调的局部dealer映射为士兵所属玩家，使原版眩晕塞牌正常结算；真实攻击/反伤来源仍是士兵，不再跳过蜂房。
 - 箭塔全等级与IV分支全部伤害受目标易伤影响，不受本人力量或虚弱影响；士兵不吃虚弱但吃易伤与自身力量；英雄追加伤害通过独立标记排除力量/虚弱；各牌直接攻击继续原版修正。不要以统一增伤补丁改变已定归属。
 - 实际模型Id.Entry决定本地化键；BaseLib会增加KINGDOMGENERAL-前缀。升级预览检查真实原版格式化路径，不能用普通描述代替。
 - 三基础兵种候选特性、沙躯与黑暗骑士不启用；完整战斗读档和断线重连属于尚未全面验收的兼容范围。
@@ -297,8 +297,8 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 
 1. 先合并用户在总览的手改，更新原章节和JSON正式条目；角色/机制/物品/事件/对白同理。不把未确认建议当作实现。
 2. 卡牌记录稳定ID、池/稀有度/类型/费用/目标/关键词、基础/升级完整规则与独立牌面card_text/upgraded_card_text；数值与逻辑一起核对。
-3. 先只读对照现装中文卡牌本地化：TWIN_STRIKE/RIP_AND_TEAR使用“造成…点伤害两次／随机对敌人造成…点伤害两次”，SPUR/NOT_YET使用“回复…点生命”，ADRENALINE使用能量图标后分行抽牌。固定两/三/四次沿用原版文字，逐次选敌、顺序不限等判定留机制文档。英雄治疗的动态变量生成同时识别“恢复/回复”，避免升级数值仍显示基础治疗。自身费用不写正文，标准消耗/保留/固有/虚无由CardKeyword追加；伤害/格挡动态变量用diff()，静态变化只局部IfUpgraded:show，共同文字放在分支外；仅降费正文不变绿。
-4. 运行`python scripts/export_design_cards.py`同步总览卡牌/兵种标记段及CSV，再`python scripts/generate_card_catalog.py`同步嵌入牌面。生成器只创建缺失模型，不覆盖已有逻辑。
+3. 先只读对照现装中文卡牌本地化：SWORD_BOOMERANG使用“随机对敌人造成{Damage:diff()}点伤害{Repeat:diff()}次”，固定多段次数写2次/3次等阿拉伯数字；治疗使用“回复…点生命”，能量采用energyIcons并按效果分行。逐次选敌、顺序不限等判定留机制文档。英雄治疗的动态变量生成同时识别“恢复/回复”，避免升级数值仍显示基础治疗。自身费用不写正文，标准消耗/保留/固有/虚无由CardKeyword追加；伤害/格挡动态变量用diff()，静态变化只局部IfUpgraded:show，共同文字放在分支外；仅降费正文不变绿。
+4. 运行`python scripts/export_design_cards.py --runtime .work/card-runtime-0150.json`逐项验证真实模型后同步总览卡牌/兵种标记段及CSV，再`python scripts/generate_card_catalog.py`同步嵌入牌面。生成器只创建缺失模型，不覆盖已有逻辑。
 5. 专属对话改总览原段后运行`python scripts/sync_dialogue_catalog.py`；保留用户指定原话及原生WinRun/Both收尾。
 6. 修改资源记录来源、文件、用途、占位/正式状态和哈希；美术缺口只维护总览原清单。每轮核对三个入口正文、待办、数量和引用，不能只更新页首版本号。
 
@@ -306,8 +306,12 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 
 当前逐牌核验命令：先运行SmokeTests生成`.work/card-runtime-0150.json`（98模型、196份实际描述及费用/目标/类型/稀有度），再执行`python scripts/audit_card_documents.py --write`记录原版PCK描述格式、正式牌表/CSV/源码哈希、总览98原条目及三文档链接；最后不带--write重跑确认。中文可读能量与游戏能量图标按同一数量核对，自动词条另计，升级名称自动+不算改名。审计不代替实际游戏效果、读档或联机验收。
 
+全文核查另执行`python scripts/audit_project_documents.py --write`，随后不带--write复核；[本轮全文证据](reference/documentation-audit-v0.15.2.json)逐章列出三份完整文件的标题、行号和SHA256，核对98牌、8种启用士兵、47种具体Power、图片/声音清单、物品、当前部署及历史边界。历史正文与e773ed9逐字节比较，保留当时数值，不将旧验收或旧目录状态作为现状。原条目正文用独立基础/升级引用块展示，审计精确比对每块全文，同时检查费用、类型、稀有度、目标、词条、冷却、用途和出处，拒绝只有页首改动或宽松包含检查。当前文档整理复用既有v0.15.2运行时报告，不重复构建、打包、部署或游戏测试。
+
 
 文档同步属于任务交付，不是后续可选工作。三份文件各有用途，不能用同一句“本轮已更新”替代正文维护：
+
+0. “更新文档”固定指AGENTS.md、docs/DEVELOPMENT.md、docs/将军角色设计总览.md三份全文。每次变更先列出变更内容，再从头至尾搜索三份文件中所有对应原条目及交叉摘要，覆盖完整卡牌、机制、举例、素材数量、实现/验证、部署和待办；逐处修改后回读、核对差异并保存。只改日期、页首、状态或导出区不算完成。历史记录保留当时事实，不能作为现行规则；最终提供变更到三文档具体章节/行号的核对清单。
 
 1. 修改前核对用户最新要求、现有原条目和源码/正式数据，保留用户手改。AGENTS维护持久约束、当前入口及交接；本文维护实现决策、验证范围和下一步；总览维护当前设计、牌表及素材缺口。
 2. 实际写入三份文件中本轮涉及的原章节。牌效修改同步JSON并运行导出；对白、素材变更按各自同步脚本处理。核对全文中仍作为“当前”使用的旧数量、旧版本和旧待办，不擅改第12节的历史事实。
@@ -318,7 +322,7 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 ## 8. 开发阶段与完成情况
 
 - 角色可选、开局、战斗和通关已获用户对应轮次反馈。98牌效（87常规/4基础/5多人/2先古）、18英雄Power、四基础塔/12分支/8士兵/10法术和持续状态均已实现；六遗物、三药水、两事件与21段57句对白已接入。
-- 99张卡图已全部指定，Beta/铁甲卡图借用为0；菜单等级变体另计。8士兵及3事件敌人原作动画、21牌/99组2177帧战斗特效已接入并保留对应反馈。
+- 98张卡图已全部指定，Beta/铁甲卡图借用为0；菜单等级变体另计。8士兵及3事件敌人原作动画、21牌/99组2177帧战斗特效已接入并保留对应反馈。
 - 将军定稿海报、7套84帧战斗动画、头像/能量UI、冷却/双英雄图标、商店2秒/火堆5秒均已接入；角色17接口已接10、余7。六遗物/三药水27PNG与两事件插画均已接入，物品/事件静态主题共11、缺图0。
 - 当前工作重点是余7角色视觉接口/4非英雄Power图标、兼容与读档联机验证、长期平衡；候选兵种特性/沙躯/黑暗骑士不算现行效果，也不擅自启动实施。
 
@@ -430,7 +434,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-旧v0.15.1游玩部署已按game-archer-0151原before完成after→Remove→cleanup，6本体/8其他Mod哈希与完整集合一致。v0.15.2已构建并建立独立game-balance-0152-before；当前尚未安装新版。游戏反馈后仍按本轮after→Remove→cleanup执行，不覆盖旧基线。
+旧v0.15.1游玩部署已按game-archer-0151原before完成after→Remove→cleanup，6本体/8其他Mod哈希与完整集合一致。v0.15.2已从实现提交e773ed9同源两文件临时部署供游玩，receipt=installed-awaiting-user-test；独立game-balance-0152-before/after确认6本体/8其他Mod哈希与完整集合一致，安装文件与新版ZIP相同。游戏反馈后仍按本轮after→Remove→cleanup执行，不覆盖旧基线。
 
 唯一授权目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。每轮独立before，确认退出和目标归属后Install；只安装本Mod两文件，不改本体、其他Mod、存档、启用设置。测试后执行本轮after→Remove→cleanup；未知文件/哈希变化先核对，禁止递归删除、覆盖原before或用after替代原基线。下轮从已清理状态新建基线。
 
@@ -478,9 +482,11 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 - [ ] 完整战斗与事件各保存节点的继续游戏、冷却副本/计数/召集实体恢复；局部序列化用例不代替真实读档。
 - [ ] 不同原版角色/多个将军、队友召集与选塔、宠物共存、断线重连和特殊取牌/伤害Mod组合的双端实测。
 - [ ] 逐英雄逐句/逐塔建造与升级声音、各图/先古遮罩及特效组合专项；包级反馈与独立原生探针保持分开。
-- [ ] 长期试玩评估75生命、99牌循环、兵营持续收益、穿透/多段/降费、知识之卷倍率与事件奖励。基础兵种候选特性、沙躯和黑暗骑士须另获确认后再实施。
+- [ ] 长期试玩评估75生命、98牌循环、兵营持续收益、穿透/多段/降费、知识之卷倍率与事件奖励。基础兵种候选特性、沙躯和黑暗骑士须另获确认后再实施。
 
 ## 12. 工作记录
+
+本节从头至尾保留历史执行证据。各条标题中的“待测试”“当前”“本轮”及牌数/数值只描述当时版本，不能据此覆盖第1—11节、总览完整牌表或现行源码。历史未单独验收的版本不补造标签；实际当前构建v0.15.2、部署和验收边界见第9—11节。
 
 ### 0.13.13透明卡图透蓝修复（用户确认通过，临时包已清理）
 
