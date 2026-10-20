@@ -76,13 +76,16 @@
   },
   "implementationCommit": "e773ed9",
   "deployment": {
-    "status": "installed-awaiting-user-test",
+    "status": "removed",
     "directory": "D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral",
     "baselineBefore": ".work/deployment/game-balance-0152-before.json",
     "baselineAfter": ".work/deployment/game-balance-0152-after.json",
     "coreFiles": 6,
     "otherModFiles": 8,
     "hashesAndSetsUnchanged": true,
-    "runtimeMatchesArchive": true
+    "runtimeMatchesArchive": true,
+    "baselineCleanup": ".work/deployment/game-balance-0152-cleanup.json",
+    "replacedBy": "0.16.0",
+    "gameFeedbackReceived": false
   }
 }

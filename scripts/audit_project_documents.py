@@ -108,7 +108,14 @@ def main():
         assert release['deployment']['status'] == 'installed-awaiting-user-test'
         for item in release['runtimeFiles']:
             assert digest(ROOT/'artifacts/KingdomGeneral'/item['file']) == item['sha256']
+            assert digest(Path(release['deployment']['directory'])/item['file']) == item['sha256']
         assert release['acceptedTag'] is None
+        package = release['packageVerification']
+        assert digest(ROOT/'artifacts/releases'/release['archive']) == package['sha256']
+        assert package['crcVerified'] and package['diskExtractionVerified'] and package['checksumListVerified']
+        before = json.loads((ROOT/release['deployment']['baselineBefore']).read_text('utf-8-sig'))
+        after = json.loads((ROOT/release['deployment']['baselineAfter']).read_text('utf-8-sig'))
+        assert before == after and len(before['game']) == 6 and len(before['existing_mods']) == 8
     else:
         # A local implementation does not imply a new release or permission to
         # replace an existing play deployment. Check built bytes separately.
@@ -164,7 +171,7 @@ def main():
                  for name,marker in zip(NAMES, starts)} for change,starts in markers.items()
     }
     result['currentBuildVerification'] = dict(version=version, newBalanceCases=46, cards=98, descriptions=196,
-                                            gameTested=False, deployedThisTask=False, packagedThisTask=False)
+                                            gameTested=False, deployedThisTask=release_path.exists(), packagedThisTask=release_path.exists())
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:

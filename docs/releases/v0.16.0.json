@@ -1,0 +1,101 @@
+{
+  "version": "0.16.0",
+  "status": "awaiting-user-test",
+  "acceptedTag": null,
+  "acceptedCommit": null,
+  "archive": "KingdomGeneral-v0.16.0-试玩版.zip",
+  "zipTimestamp": [
+    2026,
+    10,
+    20,
+    0,
+    0,
+    0
+  ],
+  "readme": "docs/releases/PLAYTEST_README_v0.16.0_ZH.txt",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 97745408,
+      "sha256": "ffcd7a3392f343f152ed49dc6f5a9d19af26a3d84e74584121b3f0677afe2680"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 503,
+      "sha256": "78e2b37aad843e006c9b4ff367d53cfb92679bf7019d29d3a9d1c7e63da51113"
+    }
+  ],
+  "testedEnvironment": {
+    "platform": "Windows Steam",
+    "game": "v0.111.0 public-beta Build24724944",
+    "BaseLib": "3.4.7"
+  },
+  "implementationCommit": "0bea56a",
+  "policy": "22 card changes, Curse 40%, construction/commanded cannon actions and temporary tower bonus for all owned soldiers. Local regressions passed, awaiting game feedback. Reuse verified binaries; retain prior archives/tags.",
+  "deployment": {
+    "status": "installed-awaiting-user-test",
+    "directory": "D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral",
+    "baselineBefore": ".work/deployment/game-balance-0160-before.json",
+    "baselineAfter": ".work/deployment/game-balance-0160-after.json",
+    "coreFiles": 6,
+    "otherModFiles": 8,
+    "hashesAndSetsUnchanged": true,
+    "runtimeMatchesArchive": true,
+    "installedAt": "2026-10-20T20:16:59.8087181+08:00",
+    "cleanupCommand": "python .work/balance-0160-baseline.py after; ./scripts/Deploy-General.ps1 -Mode Remove; python .work/balance-0160-baseline.py cleanup"
+  },
+  "localVerification": {
+    "cards": 98,
+    "descriptions": 196,
+    "upgradePreviews": 98,
+    "newBalanceCases": 46,
+    "rebuiltThisTask": false,
+    "reference": "docs/reference/card-catalog-audit-v0.16.0.json"
+  },
+  "packageVerification": {
+    "version": "0.16.0",
+    "acceptedTag": null,
+    "acceptedCommit": null,
+    "archive": "KingdomGeneral-v0.16.0-试玩版.zip",
+    "bytes": 93214347,
+    "sha256": "d8f69365b96b8b64fe78b10beff094df0d51412dbcb5fdc9a3fcc8b2a2fd2dfa",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 97745408,
+        "sha256": "ffcd7a3392f343f152ed49dc6f5a9d19af26a3d84e74584121b3f0677afe2680"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 503,
+        "sha256": "78e2b37aad843e006c9b4ff367d53cfb92679bf7019d29d3a9d1c7e63da51113"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 296,
+        "sha256": "7ec5689f3a512c91707b1c3c93f19624cbb4603938339edd4a4d690117aa509d"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 3163,
+        "sha256": "e7d2ab40fbc1c8fb6762e542cacb4db09ae05bdbe4b2fe9154008fb29e9205f9"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": false,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": true,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "installationFolderFiles": 2,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
+    "oldArchivesUnchanged": [
+      "0.14.1",
+      "0.15.1",
+      "0.15.2"
+    ]
+  }
+}

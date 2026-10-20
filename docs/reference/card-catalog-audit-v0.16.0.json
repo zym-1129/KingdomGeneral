@@ -16,15 +16,15 @@
   "documents": {
     "AGENTS.md": {
       "relativeLinksChecked": 10,
-      "sha256": "0f3afca47e97cb8353a2a0f518522a98431805aa5599472106404ceff63cfc2a"
+      "sha256": "6764500fa09b94ff6acca54f712e5f6a667bfab9be397bdef0035142929cfe0d"
     },
     "docs/DEVELOPMENT.md": {
       "relativeLinksChecked": 31,
-      "sha256": "c76d6432e499cd093c56da399a774fe19beeb87b842c8a2c67337a61ffcb123c"
+      "sha256": "454f9468eae0b82477123ea33eff9614af9106928d2d53870ba8ebd61c1d3a8f"
     },
     "docs/将军角色设计总览.md": {
       "relativeLinksChecked": 110,
-      "sha256": "13b7f7f58e2aff88a21b668d1ffcb6f37647c76205aa8bdd8120246c7c34f229"
+      "sha256": "7b0156a7f56f408e8a9a44909d61ee275d0a10d2f8570eacd43885ad2eb43e80"
     }
   },
   "sourceSha256": {

@@ -1,8 +1,8 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-10-20（Asia/Shanghai）。v0.16.0已实现22张卡牌的数值与联动调整，诅咒增伤40%；炮塔每次实际建造/升级或卡牌命令行动造成全体3/6/9/9伤害，保留易伤及通用塔增伤，不叠自身攻击牌增量。本回合塔增伤覆盖本人全部士兵；尼鲁减费可累加至下次打出，侏儒技术取回抽牌堆/弃牌堆/冷却区法术。98牌数量与美术保持，当前本地构建待游戏实测；未创建新验收标签。
+更新日期：2026-10-20（Asia/Shanghai）。v0.16.0已实现22张卡牌的数值与联动调整，诅咒增伤40%；炮塔每次实际建造/升级或卡牌命令行动造成全体3/6/9/9伤害，保留易伤及通用塔增伤，不叠自身攻击牌增量。本回合塔增伤覆盖本人全部士兵；尼鲁减费可累加至下次打出，侏儒技术取回抽牌堆/弃牌堆/冷却区法术。98牌数量与美术保持；v0.16.0试玩ZIP和临时部署均已更新，待游戏反馈，未创建新验收标签。
 
-现装游玩包仍为v0.15.2（receipt=installed-awaiting-user-test），本轮仅生成本地v0.16.0构建，未覆盖其DLL或原独立game-balance-0152-before基线。v0.15.2退出清理时仍执行原after→Remove→cleanup；旧ZIP及v0.14.1验收标签保留。
+旧v0.15.2已按原game-balance-0152-before完成after→Remove→cleanup，6本体/8其他Mod哈希及完整集合一致，原receipt另行归档。现装为v0.16.0，receipt=installed-awaiting-user-test，与新版试玩ZIP使用实现提交0bea56a同源DLL/清单；独立game-balance-0160-before/after核对6本体/8其他Mod哈希与完整集合一致。用户测试结束并退出后，按本轮after→Remove→cleanup核对原before；旧ZIP与v0.14.1验收标签保留。
 
 ## 1. 接手时先读
 
@@ -12,7 +12,7 @@
 
 卡牌唯一正式数据为[general-cards.json](design/general-cards.json)，[CSV](design/general-cards.csv)与总览逐牌段由导出脚本同步。常规87＋基础4＋多人5＋先古2＝98；常规20普通/39罕见/28稀有、32攻击/32技能/23能力，全目录33攻击/40技能/25能力。9种兵种设计中8种启用，黑暗骑士仅候选。
 
-v0.16.0已实现22张卡牌的数值与联动调整，诅咒增伤40%；炮塔每次实际建造/升级或卡牌命令行动造成全体3/6/9/9伤害，保留易伤及通用塔增伤，不叠自身攻击牌增量。本回合塔增伤覆盖本人全部士兵；尼鲁减费可累加至下次打出，侏儒技术取回抽牌堆/弃牌堆/冷却区法术。98牌数量与美术保持，当前本地构建待游戏实测；未创建新验收标签。
+v0.16.0已实现22张卡牌的数值与联动调整，诅咒增伤40%；炮塔每次实际建造/升级或卡牌命令行动造成全体3/6/9/9伤害，保留易伤及通用塔增伤，不叠自身攻击牌增量。本回合塔增伤覆盖本人全部士兵；尼鲁减费可累加至下次打出，侏儒技术取回抽牌堆/弃牌堆/冷却区法术。98牌数量与美术保持；v0.16.0试玩ZIP和临时部署均已更新，待游戏反馈，未创建新验收标签。
 
 ## 2. 已确认需求与角色身份
 
@@ -224,7 +224,7 @@ v0.13.41只改变非战斗配置中的火堆fps=2.4，12帧/5秒；商店fps=6�
 
 实现路径：只读反编译现装BaseLib3.4.7 CustomEventModel/InitialPortraitPath与sts2v0.111.0 EventModel/NEventLayout/NEventRoom。GeneralEvent.CustomInitialPortraitPath按稳定DesignId指向GeneralEventArt精确两路径；Entry.Initialize提前ImageTexture/TakeOverPath发布，沿用GeneralUIAssets唯一GetAsset与CreateSession过滤自有路径，防止AssetCache跨菜单释放/线程预载。原生CreateInitialPortrait返回Texture2D，不需类型替换或NEvent布局补丁。现装default_event_layout.tscn Portrait为2560×1200、scale1.04、expand1/stretch5，保持原生等比居中完整显示；SetEventFinished/RefreshEventState只改文字/选项，六结局保留主图；魔眼战斗返回EventRoom.Resume重建布局，重新走同一路由。无新状态/存档字段、玩法随机、奖励或事件出现限制修改。
 
-验证证据：EventArtChecks23项覆盖实际编译入口、两内嵌SHA/尺寸/所有权、BaseLib真实canonical/mutable路径、六结局、原生预载/初始化/刷新调用及其他事件隔离。既有144事件、140物品美术及99牌/198描述等全部回归通过，Release零警告零错误。test_general_event_art_render.py只读验证现装场景参数，在独立最小PCK实际解码两PNG、TakeOverPath→Exists/Load同纹理并按原生宽高比绘制，已查看Previews/native-layout.png；这是独立引擎显示；随后用户确认v0.13.43包没有问题，仍不扩大为每个结局/完整读档点专项验收。runtime-evidence.json保存范围/结果/反编译文本SHA及布局SHA；参考输入与开发记录不内嵌，运行时只含两定稿及来源配置。已建event-art独立基线，Install前确认游戏退出；指定mods/KingdomGeneral仅DLL/清单，before/after核对6本体/8其他Mod哈希及完整集合一致，当时event-art验收receipt已变为removed，目录已清理；当前v0.15.2部署另见第10节。本轮用户反馈通过且游戏已退出，event-art after→Remove→cleanup完成；6本体/8其他Mod及完整集合一致。当时完成三文档核验后已保存v0.13.43验收提交与附注标签，不移动旧标签。
+验证证据：EventArtChecks23项覆盖实际编译入口、两内嵌SHA/尺寸/所有权、BaseLib真实canonical/mutable路径、六结局、原生预载/初始化/刷新调用及其他事件隔离。既有144事件、140物品美术及99牌/198描述等全部回归通过，Release零警告零错误。test_general_event_art_render.py只读验证现装场景参数，在独立最小PCK实际解码两PNG、TakeOverPath→Exists/Load同纹理并按原生宽高比绘制，已查看Previews/native-layout.png；这是独立引擎显示；随后用户确认v0.13.43包没有问题，仍不扩大为每个结局/完整读档点专项验收。runtime-evidence.json保存范围/结果/反编译文本SHA及布局SHA；参考输入与开发记录不内嵌，运行时只含两定稿及来源配置。已建event-art独立基线，Install前确认游戏退出；指定mods/KingdomGeneral仅DLL/清单，before/after核对6本体/8其他Mod哈希及完整集合一致，当时event-art验收receipt已变为removed，目录已清理；当前v0.16.0部署另见第10节。本轮用户反馈通过且游戏已退出，event-art after→Remove→cleanup完成；6本体/8其他Mod及完整集合一致。当时完成三文档核验后已保存v0.13.43验收提交与附注标签，不移动旧标签。
 
 21段57句对白覆盖8先古之民与建筑师，保留原生首遇/访问/胜利/通关流程，用户已确认能正常通关。两事件与魔眼/仆从/触手已实现：魔眼仅第一幕未知房，封印第二幕以后，各局至多一次；事件当前为单人将军范围。
 
@@ -310,7 +310,7 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 
 当前逐牌核验命令：先运行SmokeTests生成`.work/card-runtime-0150.json`（98模型、196份实际描述及费用/目标/类型/稀有度），再执行`python scripts/audit_card_documents.py --write`记录原版PCK描述格式、正式牌表/CSV/源码哈希、总览98原条目及三文档链接；最后不带--write重跑确认。中文可读能量与游戏能量图标按同一数量核对，自动词条另计，升级名称自动+不算改名。审计不代替实际游戏效果、读档或联机验收。
 
-全文核查另执行`python scripts/audit_project_documents.py --write`，随后不带--write复核；[本轮全文证据](reference/documentation-audit-v0.16.0.json)逐章列出三份完整文件的标题、行号和SHA256，核对98牌、8种启用士兵、47种具体Power、图片/声音清单、物品、当前部署及历史边界。历史正文与e773ed9逐字节比较，保留当时数值，不将旧验收或旧目录状态作为现状。原条目正文用独立基础/升级引用块展示，审计精确比对每块全文，同时检查费用、类型、稀有度、目标、词条、冷却、用途和出处，拒绝只有页首改动或宽松包含检查。本轮重新构建v0.16.0并导出实际98模型/196描述，完成牌效回归后再导出正式牌表；未部署或启动游戏。
+全文核查另执行`python scripts/audit_project_documents.py --write`，随后不带--write复核；[本轮全文证据](reference/documentation-audit-v0.16.0.json)逐章列出三份完整文件的标题、行号和SHA256，核对98牌、8种启用士兵、47种具体Power、图片/声音清单、物品、当前部署及历史边界。历史正文与e773ed9逐字节比较，保留当时数值，不将旧验收或旧目录状态作为现状。原条目正文用独立基础/升级引用块展示，审计精确比对每块全文，同时检查费用、类型、稀有度、目标、词条、冷却、用途和出处，拒绝只有页首改动或宽松包含检查。本轮重新构建v0.16.0并导出实际98模型/196描述，完成牌效回归后再导出正式牌表；本次仅复用该构建打包/部署并检查三文档，不重新构建或启动游戏。
 
 
 文档同步属于任务交付，不是后续可选工作。三份文件各有用途，不能用同一句“本轮已更新”替代正文维护：
@@ -438,7 +438,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-现装游玩包仍为v0.15.2（receipt=installed-awaiting-user-test），本轮仅生成本地v0.16.0构建，未覆盖其DLL或原独立game-balance-0152-before基线。v0.15.2退出清理时仍执行原after→Remove→cleanup；旧ZIP及v0.14.1验收标签保留。
+旧v0.15.2已按原game-balance-0152-before完成after→Remove→cleanup，6本体/8其他Mod哈希及完整集合一致，原receipt另行归档。现装为v0.16.0，receipt=installed-awaiting-user-test，与新版试玩ZIP使用实现提交0bea56a同源DLL/清单；独立game-balance-0160-before/after核对6本体/8其他Mod哈希与完整集合一致。用户测试结束并退出后，按本轮after→Remove→cleanup核对原before；旧ZIP与v0.14.1验收标签保留。
 
 唯一授权目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。每轮独立before，确认退出和目标归属后Install；只安装本Mod两文件，不改本体、其他Mod、存档、启用设置。测试后执行本轮after→Remove→cleanup；未知文件/哈希变化先核对，禁止递归删除、覆盖原before或用after替代原基线。下轮从已清理状态新建基线。
 
@@ -448,9 +448,9 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ### 10.1 朋友试玩压缩包
 
-仍保留旧试玩分发包`artifacts/releases/KingdomGeneral-v0.15.2-试玩版.zip`，93,210,874字节，SHA256=8e941bcf6c337a0306263eab59921a8eeaec4cf8547f1efbb2246c135c497795。该旧包为箭塔不受力量/防御姿态每次3格挡版本，v0.16.0本轮尚未重新打包；[发行记录](releases/v0.15.2.json)锁定原件。CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF验证记录见该文件。旧v0.14.1验收标签与正式ZIP保持。
+本轮试玩分发包为`artifacts/releases/KingdomGeneral-v0.16.0-试玩版.zip`，93,214,347字节，SHA256=d8f69365b96b8b64fe78b10beff094df0d51412dbcb5fdc9a3fcc8b2a2fd2dfa。复用实现提交0bea56a已验证的两运行时文件，不重新构建；[发行记录](releases/v0.16.0.json)锁定二进制、CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF检查与独立部署基线。旧v0.14.1/0.15.1/0.15.2三份ZIP已在打包前后核对SHA256保持，当前仍待游戏反馈，不创建v0.16.0验收标签。
 
-旧v0.15.2打包命令为`python scripts/Package-General.py --spec docs/releases/v0.15.2.json --allow-unaccepted`，固定构建的两运行时字节，说明明确待游戏验收；不创建未测版本验收标签。CRC、实际解压、层级、逐文件SHA256和说明编码均已检查，包中不含BaseLib/其他Mod/源码/存档。
+当前v0.16.0打包命令为`python scripts/Package-General.py --spec docs/releases/v0.16.0.json --allow-unaccepted`，固定已验证的两运行时字节，说明明确待游戏验收；不创建未测版本验收标签。CRC、实际解压、层级、逐文件SHA256和说明编码均已检查，包中不含BaseLib/其他Mod/源码/存档。
 
 .14.0临时包已按game-balance-before原基线清理；.14.1另按.work/deployment/game-crab-facing-before.json完成after→Remove→cleanup，两轮各自6本体/8其他Mod哈希与集合不变。验收轮receipt=removed、目标目录已清理；随后用户要求重新部署供游玩，当前安装和独立基线见第10节。正式包保留本轮已测两文件，正式ZIP为93,218,754字节，SHA256=26dd26951841d388653d2350c4eca9c601befc6bfc26f836ddc866fb31cda7e6；CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF全部通过，详细证据见发行JSON；旧验收包、失败包及待测包均保持原字节。
 
@@ -477,7 +477,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ### 真正待办
 
-- [ ] v0.16.0本轮22牌、炮塔主动群伤、全体士兵临时增伤与诅咒40%的游戏复测；完整读档/联机/长期平衡仍需专项。现装v0.15.2仍保留原待反馈/清理责任。
+- [ ] v0.16.0本轮22牌、炮塔主动群伤、全体士兵临时增伤与诅咒40%的游戏复测；完整读档/联机/长期平衡仍需专项。现装v0.16.0在反馈并退出后按新原before清理；旧v0.15.2已核验清理，不补造验收。
 
 - [ ] 补齐7个角色视觉接口：地图标记、联机指向/石头/布/剪刀四手势、卡牌轨迹、选角转场。
 - [ ] 补齐4种非英雄Power图标：流血、灼伤、诅咒、联合阵线。其余36用途已接；不把隐藏宿命标记计作缺图。
@@ -490,7 +490,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 12. 工作记录
 
-本节既有历史原字节保留；2026-10-20起现行规则见前文及v0.16.0正式牌表。尼鲁采用原生AddUntilPlayed并在本次Played事件（费用清理后）安装新优惠；额外塔行动复用各系Act，兵营不刷新自然进度，炮塔主动独立于群攻牌被动。当前旧部署/ZIP保持，新构建待游戏反馈，不创建验收标签。
+本节既有历史原字节保留；2026-10-20起现行规则见前文及v0.16.0正式牌表。尼鲁采用原生AddUntilPlayed并在本次Played事件（费用清理后）安装新优惠；额外塔行动复用各系Act，兵营不刷新自然进度，炮塔主动独立于群攻牌被动。以上仅描述0bea56a本地实现阶段；本次v0.16.0打包/部署记录与当前清理责任见前文第10节，待游戏反馈，不创建验收标签。
 
 
 本节从头至尾保留历史执行证据。各条标题中的“待测试”“当前”“本轮”及牌数/数值只描述当时版本，不能据此覆盖第1—11节、总览完整牌表或现行源码。历史未单独验收的版本不补造标签；实际当前构建v0.15.2、部署和验收边界见第9—11节。
