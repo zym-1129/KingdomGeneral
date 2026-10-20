@@ -140,7 +140,9 @@ def audit(runtime, smoke_log):
                'artifacts/KingdomGeneral/KingdomGeneral.dll', 'artifacts/KingdomGeneral/KingdomGeneral.json']
     sources += [str(p.relative_to(ROOT)).replace('\\', '/')
                 for group in ('Cards', 'Powers', 'Mechanics') for p in sorted((ROOT/'src/KingdomGeneral'/group).rglob('*.cs'))]
-    return dict(version=version, status='local-verified-awaiting-game-feedback',
+    release_path = ROOT/f'docs/releases/v{version}.json'
+    accepted = release_path.exists() and json.loads(release_path.read_text('utf-8')).get('gameAcceptance', {}).get('confirmed', False)
+    return dict(version=version, status='user-verified-deployment-retained' if accepted else 'local-verified-awaiting-game-feedback',
                 nativeStyle=native_style(), counts=dict(cards=98, solo=87, runtimeDescriptions=196, upgradePreviews=98),
                 documents=documents, sourceSha256={n:digest(ROOT/n) for n in sources},
                 smoke=smoke, runtimeReportSha256=digest(runtime), cards=rows,

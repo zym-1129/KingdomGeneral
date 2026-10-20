@@ -105,11 +105,26 @@ def main():
     release_path = ROOT/f'docs/releases/v{version}.json'
     if release_path.exists():
         release = json.loads(release_path.read_text('utf-8'))
-        assert release['deployment']['status'] == 'installed-awaiting-user-test'
+        accepted = release.get('gameAcceptance', {}).get('confirmed', False)
+        if accepted:
+            assert release['status'] == 'accepted-deployment-retained'
+            assert release['deployment']['status'] == 'installed-accepted-retained'
+            assert release['deployment']['keepDeployment'] and release['gameAcceptance']['keepDeployment']
+            receipt = json.loads((ROOT/'.work/deployment/KingdomGeneral.json').read_text('utf-8-sig'))
+            assert receipt['status'] == 'installed-accepted-retained' and receipt['keepDeployment']
+            if release['acceptedTag'] is None:
+                assert release['gameAcceptance']['tagStatus'] == 'create-after-verified-commit'
+            else:
+                tagged = subprocess.check_output(['git', '-c', 'core.excludesFile=.work/git-empty-excludes',
+                    'rev-list', '-n', '1', release['acceptedTag']], cwd=ROOT).decode().strip()
+                assert tagged == release['acceptedCommit']
+                assert subprocess.check_output(['git', 'cat-file', '-t', release['acceptedTag']], cwd=ROOT).decode().strip() == 'tag'
+        else:
+            assert release['deployment']['status'] == 'installed-awaiting-user-test'
         for item in release['runtimeFiles']:
             assert digest(ROOT/'artifacts/KingdomGeneral'/item['file']) == item['sha256']
             assert digest(Path(release['deployment']['directory'])/item['file']) == item['sha256']
-        assert release['acceptedTag'] is None
+        if not accepted: assert release['acceptedTag'] is None
         package = release['packageVerification']
         assert digest(ROOT/'artifacts/releases'/release['archive']) == package['sha256']
         assert package['crcVerified'] and package['diskExtractionVerified'] and package['checksumListVerified']
@@ -171,7 +186,9 @@ def main():
                  for name,marker in zip(NAMES, starts)} for change,starts in markers.items()
     }
     result['currentBuildVerification'] = dict(version=version, newBalanceCases=46, cards=98, descriptions=196,
-                                            gameTested=False, deployedThisTask=release_path.exists(), packagedThisTask=release_path.exists())
+                                            gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else False,
+                                            deploymentRetained=release.get('deployment', {}).get('keepDeployment', False) if release_path.exists() else False,
+                                            deployedThisTask=False, packagedThisTask=False)
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:

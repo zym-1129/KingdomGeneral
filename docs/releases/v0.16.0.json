@@ -1,6 +1,6 @@
 {
   "version": "0.16.0",
-  "status": "awaiting-user-test",
+  "status": "accepted-deployment-retained",
   "acceptedTag": null,
   "acceptedCommit": null,
   "archive": "KingdomGeneral-v0.16.0-试玩版.zip",
@@ -31,9 +31,9 @@
     "BaseLib": "3.4.7"
   },
   "implementationCommit": "0bea56a",
-  "policy": "22 card changes, Curse 40%, construction/commanded cannon actions and temporary tower bonus for all owned soldiers. Local regressions passed, awaiting game feedback. Reuse verified binaries; retain prior archives/tags.",
+  "policy": "User confirmed v0.16.0 test passed and explicitly requested keeping the deployment. Preserve installed binaries and the original ZIP; do not rebuild, redeploy, remove, or extend feedback to all save/multiplayer combinations.",
   "deployment": {
-    "status": "installed-awaiting-user-test",
+    "status": "installed-accepted-retained",
     "directory": "D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral",
     "baselineBefore": ".work/deployment/game-balance-0160-before.json",
     "baselineAfter": ".work/deployment/game-balance-0160-after.json",
@@ -42,7 +42,9 @@
     "hashesAndSetsUnchanged": true,
     "runtimeMatchesArchive": true,
     "installedAt": "2026-10-20T20:16:59.8087181+08:00",
-    "cleanupCommand": "python .work/balance-0160-baseline.py after; ./scripts/Deploy-General.ps1 -Mode Remove; python .work/balance-0160-baseline.py cleanup"
+    "keepDeployment": true,
+    "cleanupDeferredByUser": true,
+    "retentionInstruction": "保留当前部署，除非用户后续要求清理或替换，不自动执行Remove。"
   },
   "localVerification": {
     "cards": 98,
@@ -97,5 +99,14 @@
       "0.15.1",
       "0.15.2"
     ]
+  },
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-10-20",
+    "userMessage": "没有问题，不要取消部署，保存版本",
+    "scope": "User feedback on v0.16.0 deployed playtest; does not imply all save/multiplayer scenarios",
+    "keepDeployment": true,
+    "cleanupPerformed": false,
+    "tagStatus": "create-after-verified-commit"
   }
 }
