@@ -1,8 +1,8 @@
 {
   "version": "0.16.0",
   "status": "accepted-deployment-retained",
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "acceptedTag": "v0.16.0",
+  "acceptedCommit": "1e3aedb17f0078c40b23b26479d0ee3c4fc8410e",
   "archive": "KingdomGeneral-v0.16.0-试玩版.zip",
   "zipTimestamp": [
     2026,
@@ -107,6 +107,9 @@
     "scope": "User feedback on v0.16.0 deployed playtest; does not imply all save/multiplayer scenarios",
     "keepDeployment": true,
     "cleanupPerformed": false,
-    "tagStatus": "create-after-verified-commit"
-  }
+    "tagStatus": "created",
+    "acceptedTag": "v0.16.0",
+    "acceptedCommit": "1e3aedb17f0078c40b23b26479d0ee3c4fc8410e"
+  },
+  "packageVerificationScope": "保留原试玩ZIP制作时的检查结果及待验收标识，不重打包已测原件；当前用户验收与保留部署状态以gameAcceptance/deployment为准。"
 }
