@@ -133,8 +133,8 @@ internal static class GeneralEventChecks
         seal = await Seal(); await seal.Event.CurrentOptions[1].Chosen();
         Check(seal.Event.IsFinished && seal.Player.Deck.Cards.OfType<GeneralSoulImpact>().Single().IsUpgraded
             && seal.Player.Deck.Cards.OfType<Decay>().Count() == 1, "Actual shadow choice adds existing upgraded spell and native curse.");
-        Check(seal.Player.Deck.Cards.OfType<GeneralSoulImpact>().Single().DynamicVars.Damage.BaseValue == 18,
-            "Shadow uses the current formal card value, not stale 20/24 damage.");
+        Check(seal.Player.Deck.Cards.OfType<GeneralSoulImpact>().Single().DynamicVars.Damage.BaseValue == 10,
+            "Shadow reward uses the current upgraded Soul Impact ten damage per hit.");
         seal = await Seal(); await seal.Event.CurrentOptions[2].Chosen();
         Check(seal.Event.IsFinished && seal.Player.Creature.CurrentHp == 75 && seal.Player.Gold == 99 && seal.Player.Deck.Cards.Count == 1,
             "Leave seal has no hidden payment/reward.");

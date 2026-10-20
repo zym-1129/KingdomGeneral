@@ -14,7 +14,7 @@ public sealed class GeneralArcherTowerPower : GeneralTowerPower
     protected override string LocalizationSection => "ArcherTower";
     public override GeneralTowerKind Kind => GeneralTowerKind.Archers;
     protected override int EffectAmount => new[] { 2, 3, 4, 4 }[Level - 1]
-        + (IsMutable && Owner.Player is { } player && GeneralHeroCmd.Has(player, GeneralHero.Eridan) ? 3 : 0);
+        + (IsMutable && Owner.Player is { } player && GeneralHeroCmd.Has(player, GeneralHero.Eridan) ? 4 : 0);
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay play)
     {
         if (play.Card.Owner.Creature != Owner || !Owner.IsAlive

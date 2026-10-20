@@ -234,7 +234,7 @@ internal static class GeneralRelicChecks
             var energy = player.PlayerCombatState!.Energy;
             await GeneralTowerCmd.Build(context, player, kind, null);
             Check(player.PlayerCombatState.Energy == energy + 1 && currentGem.Status == RelicStatus.Disabled
-                && !currentGem.ShowCounter && enemy.CurrentHp == 10000, "First construction grants one energy without gem damage: " + kind);
+                && !currentGem.ShowCounter && enemy.CurrentHp == (kind == GeneralTowerKind.Artillery ? 9997 : 10000), "First construction grants one energy; cannon alone deals build damage: " + kind);
             await GeneralTowerCmd.Build(context, player, kind, null);
             Check(player.PlayerCombatState.Energy == energy + 1, "Another upgrade this turn grants no further energy: " + kind);
             player.PlayerCombatState.IncrementTurnNumber(); await BeginEnergyTurn();
@@ -247,7 +247,7 @@ internal static class GeneralRelicChecks
             Check(player.PlayerCombatState.Energy == energy && currentGem.Status == RelicStatus.Normal,
                 "At max level failed construction preserves energy and opportunity: " + kind);
             await GeneralTowerCmd.RecordAction(context, player, kind);
-            Check(player.PlayerCombatState.Energy == energy && currentGem.Status == RelicStatus.Normal && enemy.CurrentHp == 10000,
+            Check(player.PlayerCombatState.Energy == energy && currentGem.Status == RelicStatus.Normal && enemy.CurrentHp == (kind == GeneralTowerKind.Artillery ? 9982 : 10000),
                 "Tower actions no longer proc Sun Gem: " + kind);
         }
         Reset(); var gem = Add<GeneralSunGem>(); var gemEvents = 0; gem.DisplayAmountChanged += () => gemEvents++;

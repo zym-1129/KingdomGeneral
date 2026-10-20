@@ -54,7 +54,7 @@ def main():
                 actual = plain(r['text'])
                 start = actual.find(body)
                 assert start >= 0, (c['id'], body, actual)
-                extra = (actual[:start] + actual[start + len(body):]).strip().splitlines()
+                extra = [line for line in (actual[:start] + actual[start + len(body):]).strip().splitlines() if line]
                 automatic = {'消耗。', '保留。', '固有。', '虚无。', '法术。', '英雄。', '防御塔。', f"冷却{c['cooldown']}。"}
                 assert all(line in automatic for line in extra), (c['id'], extra)
     reference = json.loads(

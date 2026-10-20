@@ -44,12 +44,12 @@ internal static class HeroCombatChecks
             (GeneralHero.Magnus,0,0,1,0,0,2,3,0,0,0,0),
             (GeneralHero.Eiskalt,24,24,1,0,0,0,0,0,0,0,0),
             (GeneralHero.Bonehart,20,28,1,0,0,0,0,0,0,0,0),
-            (GeneralHero.Nyru,0,0,1,12,12,1,2,0,0,0,0),
-            (GeneralHero.Veznan,20,24,1,0,0,0,0,0,0,0,0),
+            (GeneralHero.Nyru,0,0,1,10,12,1,2,0,0,0,0),
+            (GeneralHero.Veznan,20,28,1,0,0,0,0,0,0,0,0),
             (GeneralHero.Dianyun,0,0,1,7,10,0,0,0,0,0,0),
             (GeneralHero.TenShi,8,10,1,0,0,0,0,0,0,4,5),
             (GeneralHero.Wilbur,3,4,4,0,0,0,0,0,0,0,0),
-            (GeneralHero.Ashbite,12,16,1,0,0,0,0,0,0,3,4),
+            (GeneralHero.Ashbite,12,16,1,0,0,0,0,0,0,4,6),
             (GeneralHero.Nivus,0,0,1,0,0,2,3,0,0,0,0),
             (GeneralHero.Denas,0,0,1,12,16,0,0,0,0,0,0)
         };
@@ -105,7 +105,7 @@ internal static class HeroCombatChecks
         await Set(GeneralHero.Eridan); await GeneralTowerCmd.Build(context,player,GeneralTowerKind.Archers,null);
         var archer=player.Creature.GetPower<GeneralArcherTowerPower>()!;
         var hp=enemy.CurrentHp; await archer.AfterCardPlayed(context,Play(New<GeneralStrike>(),enemy));
-        Check(enemy.CurrentHp==hp-7,"Eridan I arrow adds three, ignores owner fifty Strength, accepts target Vulnerable");
+        Check(enemy.CurrentHp==hp-9,"Eridan I arrow adds four, ignores owner fifty Strength, accepts target Vulnerable");
         await Set(GeneralHero.Asra); await Played(New<GeneralStrike>(),enemy); await Played(New<GeneralStrike>(),enemy);
         Check(enemy.GetPowerAmount<PoisonPower>()==4,"Asra first attack target poison once");
 
@@ -123,8 +123,8 @@ internal static class HeroCombatChecks
         await Set(GeneralHero.Elora); await Played(New<GeneralRainOfFire>()); await Played(New<GeneralRainOfFire>());
         Check(enemy.GetPowerAmount<WeakPower>()==2,"Elora passive weak once");
         await Set(GeneralHero.Magnus); hp=enemy.CurrentHp; await Played(New<GeneralRainOfFire>());
-        Check(enemy.CurrentHp==hp-12,"Magnus twelve all-enemy damage after first spell");
-        await Played(New<GeneralRainOfFire>()); Check(enemy.CurrentHp==hp-12,"Magnus subsequent spell no extra damage");
+        Check(enemy.CurrentHp==hp-18,"Magnus eighteen all-enemy damage after first spell");
+        await Played(New<GeneralRainOfFire>()); Check(enemy.CurrentHp==hp-18,"Magnus subsequent spell no extra damage");
 
         (state,player,enemy)=SpellCombatChecks.MakeCombat();
         enemy.Monster!.SetUpForCombat(); enemy.Monster.RollMove([player.Creature]);
@@ -181,18 +181,19 @@ internal static class HeroCombatChecks
         await Set(GeneralHero.Alleria);await Set(GeneralHero.Dianyun);
         await CreatureCmd.Damage(context,enemy,3,ValueProp.Move,player.Creature,strike,null);Check(player.Gold==gold+7,"Gold not farmed by switching");
         await Start();await CreatureCmd.Damage(context,enemy,3,ValueProp.Move,player.Creature,strike,null);Check(player.Gold==gold+14,"Gold resets next owner turn");
+        MegaCrit.Sts2.Core.Combat.CombatManager.Instance.History.Clear();
         await Set(GeneralHero.TenShi);await Played(strike);await Played(strike);await Played(strike);await Played(strike);
-        Check(player.Creature.GetPowerAmount<StrengthPower>()==1,"Ten Shi only second attack, not fourth");
+        Check(player.Creature.GetPowerAmount<StrengthPower>()==1,"Ten Shi only third card, not fourth");
         await Set(GeneralHero.Wilbur); hp=enemy.CurrentHp;
         await GeneralHeroCmd.Active(player)!.BeforeSideTurnEnd(context,CombatSide.Player,[player.Creature]);
         Check(enemy.CurrentHp==hp-12,"Wilbur four separate three-damage attacks");
-        await Set(GeneralHero.Ashbite);await Played(strike);await Played(strike);Check(enemy.GetPowerAmount<GeneralBurnPower>()==2,"Ashbite two burn once");
+        await Set(GeneralHero.Ashbite);await Played(strike);await Played(strike);Check(enemy.GetPowerAmount<GeneralBurnPower>()==3,"Ashbite three burn once");
 
         (state,player,enemy)=SpellCombatChecks.MakeCombat();
         await Set(GeneralHero.Nivus); var rain=New<GeneralRainOfFire>();await Cast(rain);
-        Check(enemy.CurrentHp==82 && enemy.GetPowerAmount<GeneralBurnPower>()==4,"Nivus adds four to spell direct damage only");
+        Check(enemy.CurrentHp==78 && enemy.GetPowerAmount<GeneralBurnPower>()==4,"Nivus adds six to spell direct damage only");
         await enemy.GetPower<GeneralBurnPower>()!.AfterSideTurnStart(CombatSide.Enemy,[enemy],state);
-        Check(enemy.CurrentHp==78,"Nivus does not increase burn loss");
+        Check(enemy.CurrentHp==74,"Nivus does not increase burn loss");
         await Set(GeneralHero.Nyru);var newRain=New<GeneralRainOfFire>();
         var rainPlay=Play(newRain);await Cast(newRain,null,rainPlay);
         Check(newRain.RemainingCooldown==2,"Nyru selects just-cast real spell before engine moves it");
@@ -201,39 +202,39 @@ internal static class HeroCombatChecks
         await Played(New<GeneralRainOfFire>());Check(laterRain.RemainingCooldown==2,"Nyru selects existing cooldown card");
         await Set(GeneralHero.Veznan);var weakTarget=SpellCombatChecks.AddEnemy(state,12);weakTarget.GainBlockInternal(100);
         var energy=player.PlayerCombatState!.Energy;await Played(New<GeneralRainOfFire>());
-        Check(weakTarget.IsDead && player.PlayerCombatState.Energy==energy+1,"Veznan fifteen HP loss ignores block and refunds only its kill");
+        Check(weakTarget.IsDead && player.PlayerCombatState.Energy==energy+1,"Veznan thirteen HP loss ignores block and refunds only its kill");
 
         (state,player,enemy)=SpellCombatChecks.MakeCombat();
         await Set(GeneralHero.Denas);var knight=await GeneralSoldierCmd.Summon(context,player,3);
-        Check(knight!.MaxHp==9 && knight.CurrentHp==9 && knight.GetPowerAmount<StrengthPower>()==2
-            && ((GeneralSoldier)knight.Monster!).AttackDamage==3,"Denas first new soldier +4 HP/+2 Strength, without changing base damage");
-        Check(((GeneralSoldier)knight.Monster!).PreviewAttackDamage==5,"Denas Strength included once in soldier intent preview");
+        Check(knight!.MaxHp==11 && knight.CurrentHp==11 && knight.GetPowerAmount<StrengthPower>()==3
+            && ((GeneralSoldier)knight.Monster!).AttackDamage==3,"Denas first new soldier +6 HP/+3 Strength, without changing base damage");
+        Check(((GeneralSoldier)knight.Monster!).PreviewAttackDamage==6,"Denas Strength included once in soldier intent preview");
         var beforeSoldierAttack=enemy.CurrentHp;await GeneralSoldierCmd.Attack(context,knight,enemy);
-        Check(enemy.CurrentHp==beforeSoldierAttack-5,"Denas applies actual native Strength to soldier attack once");
+        Check(enemy.CurrentHp==beforeSoldierAttack-6,"Denas applies actual native Strength to soldier attack once");
         var militia=await GeneralSoldierCmd.Summon(context,player,1);Check(militia!.MaxHp==3 && militia.GetPowerAmount<StrengthPower>()==0
             && ((GeneralSoldier)militia.Monster!).AttackDamage==1,"Denas second soldier unchanged");
         await Set(GeneralHero.Gerald);await Set(GeneralHero.Denas);var sand2=await GeneralSoldierCmd.SummonDesertWarrior(context,player);
         Check(sand2!.MaxHp==4 && sand2.GetPowerAmount<StrengthPower>()==0,"Denas once per turn survives hero switching");
-        Check(knight.GetPowerAmount<StrengthPower>()==2 && ((GeneralSoldier)knight.Monster!).AttackDamage==3,
+        Check(knight.GetPowerAmount<StrengthPower>()==3 && ((GeneralSoldier)knight.Monster!).AttackDamage==3,
             "Native Strength remains on living soldier when hero is switched");
         await Start();var oldest=GeneralSoldierCmd.Active(player)[0];await GeneralSoldierCmd.SummonDesertWarrior(context,player);
-        Check(GeneralSoldierCmd.Active(player).Count==3 && !state.ContainsCreature(oldest) && GeneralSoldierCmd.Active(player).Last().MaxHp==8
-            && GeneralSoldierCmd.Active(player).Last().GetPowerAmount<StrengthPower>()==2,"Denas enhances replacement next turn with Strength, preserves cap and oldest retreat");
+        Check(GeneralSoldierCmd.Active(player).Count==3 && !state.ContainsCreature(oldest) && GeneralSoldierCmd.Active(player).Last().MaxHp==10
+            && GeneralSoldierCmd.Active(player).Last().GetPowerAmount<StrengthPower>()==3,"Denas enhances replacement next turn with Strength, preserves cap and oldest retreat");
         Check(((GeneralSoldier)knight.Monster!).AttackDamage==3 && ModelDb.Monster<GeneralKnight>().AttackDamage==3,
             "Denas Strength never changes soldier base damage or canonical species");
         var otherPlayer=SpellCombatChecks.MakePlayer(2);state.AddPlayer(otherPlayer);otherPlayer.ResetCombatState();
         await GeneralHeroCmd.Switch(context,otherPlayer,GeneralHero.Denas,null);
         var isolated=await GeneralSoldierCmd.Summon(context,otherPlayer,1);
-        Check(isolated!.MaxHp==7 && isolated.GetPowerAmount<StrengthPower>()==2,"Hero counters isolated by owner");
+        Check(isolated!.MaxHp==9 && isolated.GetPowerAmount<StrengthPower>()==3,"Hero counters isolated by owner");
         await PowerCmd.Apply<StrengthPower>(context,isolated,3,otherPlayer.Creature,null);
-        Check(isolated.GetPowerAmount<StrengthPower>()==5 && ((GeneralSoldier)isolated.Monster!).PreviewAttackDamage==6,
+        Check(isolated.GetPowerAmount<StrengthPower>()==6 && ((GeneralSoldier)isolated.Monster!).PreviewAttackDamage==7,
             "Denas native Strength stacks with other soldier Strength in intent");
         var beforeStackedAttack=enemy.CurrentHp;await GeneralSoldierCmd.Attack(context,isolated,enemy);
-        Check(enemy.CurrentHp==beforeStackedAttack-6,"Stacked soldier Strength affects real attack exactly once");
+        Check(enemy.CurrentHp==beforeStackedAttack-7,"Stacked soldier Strength affects real attack exactly once");
         var (nextState,nextPlayer,_)=SpellCombatChecks.MakeCombat();
         await GeneralHeroCmd.Switch(context,nextPlayer,GeneralHero.Denas,null);
         var nextSoldier=await GeneralSoldierCmd.Summon(context,nextPlayer,1);
-        Check(nextSoldier!.MaxHp==7 && nextSoldier.GetPowerAmount<StrengthPower>()==2,"Hero counters isolated by new combat");
+        Check(nextSoldier!.MaxHp==9 && nextSoldier.GetPowerAmount<StrengthPower>()==3,"Hero counters isolated by new combat");
         SpellCombatChecks.SetTurnState(null);
         return cases;
 
@@ -248,7 +249,12 @@ internal static class HeroCombatChecks
             await (Task)card.GetType().GetMethod("OnPlay",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(card,[context,play])!;
             await Hook.AfterCardPlayed(card.CombatState!,context,play);
         }
-        Task Played(CardModel card,Creature? target=null)=>Hook.AfterCardPlayed(state,context,Play(card,target));
+        async Task Played(CardModel card,Creature? target=null)
+        {
+            var play = Play(card,target);
+            MegaCrit.Sts2.Core.Combat.CombatManager.Instance.History.CardPlayFinished(state, play);
+            await Hook.AfterCardPlayed(state,context,play);
+        }
     }
     private static CardPlay Play(CardModel card,Creature? target=null)=>new()
     {

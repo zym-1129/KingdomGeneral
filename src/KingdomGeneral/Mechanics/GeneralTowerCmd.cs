@@ -77,7 +77,7 @@ public static class GeneralTowerCmd
                     GeneralTowerKind.Artillery => Math.Min(level, 3) * 3,
                     _ => new[] { 4, 6, 8, 8 }[level - 1]
                 };
-                if (option.Item1 == GeneralTowerKind.Archers && GeneralHeroCmd.Has(player, GeneralHero.Eridan)) damage += 3;
+                if (option.Item1 == GeneralTowerKind.Archers && GeneralHeroCmd.Has(player, GeneralHero.Eridan)) damage += 4;
                 var title = text["title"];
                 var description = text["description"].Replace("{Damage}", damage.ToString())
                     .Replace("{Soldier}", new[] { "民兵（3生命／1攻击）", "步兵（4生命／2攻击）", "骑士（5生命／3攻击）", "当前分支士兵" }[level - 1]);
@@ -117,10 +117,24 @@ public static class GeneralTowerCmd
             case GeneralTowerKind.Mages:
                 await PowerCmd.Apply<GeneralMageTowerPower>(context, player.Creature, 1, player.Creature, source); break;
             case GeneralTowerKind.Artillery:
-                await PowerCmd.Apply<GeneralArtilleryTowerPower>(context, player.Creature, 1, player.Creature, source); break;
+                await PowerCmd.Apply<GeneralArtilleryTowerPower>(context, player.Creature, 1, player.Creature, source);
+                await player.Creature.GetPower<GeneralArtilleryTowerPower>()!.Act(context); break;
         }
         if ((Get(player, kind)?.Level ?? 0) > previousLevel && player.GetRelic<GeneralSunGem>() is { } gem)
             await gem.AfterTowerBuilt();
+    }
+    public static async Task Act(PlayerChoiceContext context, Player player, GeneralTowerKind kind)
+    {
+        switch (Get(player, kind))
+        {
+            case GeneralArcherTowerPower arrow: await arrow.Act(context); break;
+            case GeneralMageTowerPower mage: await mage.Act(context); break;
+            case GeneralArtilleryTowerPower cannon: await cannon.Act(context); break;
+            case GeneralBarracksTowerPower:
+                if (player.Creature.IsAlive)
+                { await GeneralSoldierCmd.SummonBarracks(context, player); await RecordAction(context, player, kind); }
+                break;
+        }
     }
     public static async Task RecordAction(PlayerChoiceContext context, Player player, GeneralTowerKind kind)
     {

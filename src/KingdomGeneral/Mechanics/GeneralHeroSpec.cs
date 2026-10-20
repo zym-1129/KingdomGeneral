@@ -6,7 +6,7 @@ public enum GeneralHero { Gerald, Alleria, Alric, Eridan, Asra, Elora, Magnus, E
 public sealed record GeneralHeroSpec(int Damage = 0, int UpDamage = 0, int Hits = 1,
     int Block = 0, int UpBlock = 0, int Draw = 0, int UpDraw = 0,
     int Poison = 0, int UpPoison = 0, int Weak = 0, int UpWeak = 0,
-    int Burn = 0, int UpBurn = 0, int Heal = 0, int UpHeal = 0)
+    int Burn = 0, int UpBurn = 0, int Heal = 0, int UpHeal = 0, int Strength = 0, int UpStrength = 0)
 {
     public static GeneralHeroSpec For(GeneralHero hero) => hero switch
     {
@@ -20,12 +20,12 @@ public sealed record GeneralHeroSpec(int Damage = 0, int UpDamage = 0, int Hits 
         GeneralHero.Magnus => new(Draw: 2, UpDraw: 3),
         GeneralHero.Eiskalt => new(24, 24),
         GeneralHero.Bonehart => new(20, 28),
-        GeneralHero.Nyru => new(Block: 12, UpBlock: 12, Draw: 1, UpDraw: 2),
-        GeneralHero.Veznan => new(20, 24),
-        GeneralHero.Dianyun => new(Block: 7, UpBlock: 10, Heal: 3, UpHeal: 4),
+        GeneralHero.Nyru => new(Block: 10, UpBlock: 12, Draw: 1, UpDraw: 2),
+        GeneralHero.Veznan => new(20, 28),
+        GeneralHero.Dianyun => new(Block: 7, UpBlock: 10, Heal: 3, UpHeal: 4, Strength: 1, UpStrength: 2),
         GeneralHero.TenShi => new(8, 10, Burn: 4, UpBurn: 5),
         GeneralHero.Wilbur => new(3, 4, Hits: 4),
-        GeneralHero.Ashbite => new(12, 16, Burn: 3, UpBurn: 4),
+        GeneralHero.Ashbite => new(12, 16, Burn: 4, UpBurn: 6),
         GeneralHero.Nivus => new(Draw: 2, UpDraw: 3),
         GeneralHero.Denas => new(Block: 12, UpBlock: 16),
         _ => throw new ArgumentOutOfRangeException(nameof(hero))

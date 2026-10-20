@@ -22,6 +22,13 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
         if (player == Owner.Player && state == Owner.CombatState) { ResetBranchTurns(); _splash?.Clear(); }
         return Task.CompletedTask;
     }
+    // Commanded actions are distinct from the passive per-hit card bonus and IV attack-card procs.
+    public async Task Act(PlayerChoiceContext context)
+    {
+        if (!Owner.IsAlive || Owner.CombatState is null || GeneralTowerDamage.Enemies(Owner).Length == 0) return;
+        await GeneralTowerDamage.All(context, Owner, Math.Min(Level, 3) * 3, GeneralTowerDamage.CannonAction);
+        await GeneralTowerCmd.RecordAction(context, Owner.Player!, Kind);
+    }
     public bool Affects(Creature? dealer, CardModel? card, ValueProp props) =>
         dealer == Owner && Owner.IsAlive && card?.Owner.Creature == Owner
         && card.Type == CardType.Attack && card.TargetType == TargetType.AllEnemies && props.IsPoweredAttack();

@@ -46,11 +46,11 @@ public abstract class GeneralPassivePower : CustomPowerModel
         {
             var text = base.Description;
             text.Add("energyPrefix", ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().EnergyColorName);
-            var stacks = IsMutable ? Amount : CardId is "GENERAL_SHIELDWALL_DRILLS" or "GENERAL_LEGION_DISCIPLINE" ? 2 : 1;
+            var stacks = IsMutable ? Amount : CardId is "GENERAL_SHIELDWALL_DRILLS" or "GENERAL_LEGION_DISCIPLINE" ? 3 : 1;
             text.Add("Amount", stacks);
-            var factor = CardId switch { "GENERAL_QUIVER_SUPPLIES" => 3,
+            var factor = CardId switch { "GENERAL_QUIVER_SUPPLIES" => 4,
                 "GENERAL_SHIELDWALL_DRILLS" or "GENERAL_LEGION_DISCIPLINE" => 1,
-                "GENERAL_RUNE_RESONANCE" => 6, _ => 2 };
+                "GENERAL_RUNE_RESONANCE" => 8, _ => 2 };
             text.Add("Bonus", factor * stacks);
             return text;
         }
@@ -75,7 +75,7 @@ public abstract class GeneralPassivePower : CustomPowerModel
             _ => throw new ArgumentOutOfRangeException(nameof(id))
         };
         var amount = id switch { "GENERAL_KINGDOM_BANNER" => upgraded ? 4 : 3,
-            "GENERAL_SHIELDWALL_DRILLS" or "GENERAL_LEGION_DISCIPLINE" => upgraded ? 3 : 2,
+            "GENERAL_SHIELDWALL_DRILLS" or "GENERAL_LEGION_DISCIPLINE" => upgraded ? 4 : 3,
             "GENERAL_ROYAL_ARSENAL" => upgraded ? 100 : 50, _ => 1 };
         if (id == "GENERAL_HERO_ROTATION" && player.Creature.HasPower<GeneralDualHeroPower>()) return;
         if (id == "GENERAL_SMART_TARGETING" && player.Creature.HasPower<GeneralSmartTargetingPower>()) return;
@@ -103,7 +103,7 @@ public sealed class GeneralMagicPower : GeneralPassivePower
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? play) => dealer == Owner
         && (target is null || target.Side == CombatSide.Enemy && target.CombatState == Owner.CombatState)
-        && cardSource?.Owner.Creature == Owner && cardSource.Keywords.Contains(GeneralSpellKeywords.Spell) ? 6 * Amount : 0;
+        && cardSource?.Owner.Creature == Owner && cardSource.Keywords.Contains(GeneralSpellKeywords.Spell) ? 8 * Amount : 0;
 }
 public sealed class GeneralBloodlettingPower : GeneralPassivePower { public override string CardId => "GENERAL_BATTLEFIELD_ACADEMY"; }
 public sealed class GeneralMoonBladePower : GeneralPassivePower

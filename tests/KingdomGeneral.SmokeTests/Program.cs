@@ -163,6 +163,8 @@ var soldierHiveCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType(
 // Install the audio request spy before hero resolution is JIT-compiled by other fixtures.
 var heroAudioCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("HeroAudioChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
+var balance0160Cases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("Balance0160Checks", true)!
+    .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var heroCombatCases = await HeroCombatChecks.Run();
 var balanceCombatCases = await BalanceCombatChecks.Run();
 var heroPortraitCases = HeroPortraitChecks.Run();
@@ -200,7 +202,7 @@ var selectionPosterCases = (int)Assembly.GetExecutingAssembly().GetType("Selecti
 var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("CharacterAnimationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
-Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
+Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, balance0160Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
     selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
@@ -263,7 +265,7 @@ void CheckUpgradeHighlight()
         if (id == "GENERAL_STRIKE") expected = new[] { "9" };
         if (id == "GENERAL_DEFEND") expected = new[] { "8" };
         if (id == "GENERAL_SWORD_THRUST") expected = new[] { "11", "4" };
-        if (id == "GENERAL_RAIN_OF_FIRE") expected = new[] { "18", "6" };
+        if (id == "GENERAL_RAIN_OF_FIRE") expected = new[] { "20", "6" };
         if (id == "GENERAL_REINFORCEMENTS") expected = new[] { "2" };
         if (id == "GENERAL_BRAVE_CHARGE") expected = new[] { "3" };
         if (id == "GENERAL_REPEATING_CROSSBOW") expected = new[] { "6" };
@@ -277,7 +279,7 @@ void CheckUpgradeHighlight()
         if (id == "GENERAL_DEFEND") expectedText = "获得8点格挡。";
         if (id == "GENERAL_SWORD_THRUST") expectedText = "造成11点伤害。\n给予4层流血。";
         if (id == "GENERAL_ESTABLISH_LINE") expectedText = "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。";
-        if (id == "GENERAL_RAIN_OF_FIRE") expectedText = "对所有敌人造成18点伤害。\n给予所有敌人6层灼伤。";
+        if (id == "GENERAL_RAIN_OF_FIRE") expectedText = "对所有敌人造成20点伤害。\n给予所有敌人6层灼伤。";
         Require(StripTags(rendered).Contains(StripTags(expectedText)), "Preview keeps full upgraded effect: " + id);
         cardModel.GetMethod("FinalizeUpgradeInternal")!.Invoke(preview, null);
         var normal = (string)descriptionMethod.Invoke(preview, new[] { noPile, null })!;
@@ -296,7 +298,7 @@ void CheckDescription(object card, JsonElement definition, bool upgraded)
     if (definition.GetProperty("id").GetString() == "GENERAL_SWORD_THRUST") expected = "造成" + (upgraded ? "11" : "8") + "点伤害。\n给予" + (upgraded ? "4" : "3") + "层流血。";
     if (definition.GetProperty("id").GetString() == "GENERAL_RAIN_OF_FIRE")
     {
-        expected = "对所有敌人造成" + (upgraded ? "18" : "14") + "点伤害。\n给予所有敌人" + (upgraded ? "6" : "4") + "层灼伤。";
+        expected = "对所有敌人造成" + (upgraded ? "20" : "16") + "点伤害。\n给予所有敌人" + (upgraded ? "6" : "4") + "层灼伤。";
         Require(Regex.Matches(StripTags(rendered), "法术").Count == 1 && Regex.Matches(StripTags(rendered), "冷却3").Count == 1,
             "Spell and Cooldown3 append exactly once through keyword attributes.");
     }

@@ -48,7 +48,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
     public override string CustomBigIconPath => "res://images/powers/loop_power.png";
     public override LocString Description
     {
-        get { var text = base.Description; text.Add("Energy", EnergySpent); text.Add("StunState", StunUsed ? "已发动" : "未发动"); return text; }
+        get { var text = base.Description; text.Add("Energy", EnergySpent); text.Add("StunState", StunUsed ? "已发动" : "未发动"); text.Add("energyPrefix", ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().EnergyColorName); return text; }
     }
     internal void Initialize(Dictionary<GeneralHero, GeneralHeroTurn> ledger, CardPlay? entryPlay)
     {
@@ -111,43 +111,68 @@ public abstract class GeneralHeroPower : CustomPowerModel
             if (Hero == GeneralHero.Ashbite && !turn.Fired)
             {
                 turn.Fired = true;
-                foreach (var enemy in Enemies()) await PowerCmd.Apply<GeneralBurnPower>(context, enemy, 2, Owner, null);
+                foreach (var enemy in Enemies()) await PowerCmd.Apply<GeneralBurnPower>(context, enemy, 3, Owner, null);
             }
-            if (Hero == GeneralHero.TenShi && turn.Attacks == 2 && !turn.Fired)
-            { turn.Fired = true; await PowerCmd.Apply<StrengthPower>(context, Owner, 1, Owner, null); }
+
         }
-        if (!play.Card.Keywords.Contains(GeneralSpellKeywords.Spell) || turn.SpellFired) return;
+        if (Hero == GeneralHero.TenShi && !turn.Fired && CombatManager.Instance.History.CardPlaysFinished.Count(entry =>
+            entry.Actor == Owner && entry.HappenedThisTurn(Owner.CombatState!) && entry.CardPlay.PlayIndex == entry.CardPlay.PlayCount - 1) == 3)
+        {
+            turn.Fired = true;
+            await PowerCmd.Apply<StrengthPower>(context, Owner, 1, Owner, null);
+            await PowerCmd.Apply<DexterityPower>(context, Owner, 1, Owner, null);
+        }
+        if (!play.Card.Keywords.Contains(GeneralSpellKeywords.Spell)) return;
+        if (Hero == GeneralHero.Veznan) { await AfterMageActionOrSpell(context); return; }
+        if (turn.SpellFired) return;
         turn.SpellFired = true;
         switch (Hero)
         {
             case GeneralHero.Elora:
                 foreach (var enemy in Enemies()) await PowerCmd.Apply<WeakPower>(context, enemy, 2, Owner, null);
                 break;
-            case GeneralHero.Magnus: await DamageAll(context, 12); break;
-            case GeneralHero.Veznan:
-                var enemies = Enemies();
-                if (enemies.Length == 0) break;
-                var min = enemies.Min(enemy => enemy.CurrentHp);
-                var victim = Owner.CombatState!.RunState.Rng.CombatTargets.NextItem(enemies.Where(enemy => enemy.CurrentHp == min).ToArray());
-                if (victim is null) break;
-                var results = await CreatureCmd.Damage(context, victim, 15, ValueProp.Unpowered | ValueProp.Unblockable, Owner, null, null);
-                if (results.Any(result => result.WasTargetKilled) && IsActive) await PlayerCmd.GainEnergy(1, Owner.Player!);
-                break;
+            case GeneralHero.Magnus: await DamageAll(context, 18); break;
             case GeneralHero.Nyru:
                 // AfterCardPlayedLate runs before the engine moves the just-cast
                 // spell from Play into its result pile. Include that real copy.
                 var cooling = GeneralCooldownPile.For(Owner.Player!)?.Cards.OfType<GeneralSpellCard>() ?? [];
                 if (play.Card is GeneralSpellCard justCast && play.ResultPile == GeneralCooldownPile.Cooldown)
                     cooling = cooling.Append(justCast);
-                var cards = cooling.Where(card => card.RemainingCooldown > 1).Distinct().Cast<CardModel>().ToArray();
+                var cards = cooling.Where(card => card.RemainingCooldown > 0).Distinct().Cast<CardModel>().ToArray();
                 if (cards.Length == 0) break;
                 var chosen = (await CardSelectCmd.FromSimpleGrid(context, cards, Owner.Player!,
                     new CardSelectorPrefs(new LocString("powers", Id.Entry + ".selectionScreenPrompt"), 1))).FirstOrDefault() as GeneralSpellCard;
                 if (chosen is not null && (chosen.Pile == GeneralCooldownPile.For(Owner.Player!)
                     || chosen == play.Card && play.ResultPile == GeneralCooldownPile.Cooldown))
+                {
                     chosen.RemainingCooldown = Math.Max(1, chosen.RemainingCooldown - 1);
+                    if (chosen == play.Card)
+                    {
+                        // The native Played event follows AfterCardPlayedCleanup.
+                        // A new discount on this cast must survive that cleanup.
+                        void DiscountNextPlay()
+                        {
+                            chosen.Played -= DiscountNextPlay;
+                            chosen.EnergyCost.AddUntilPlayed(-1);
+                        }
+                        chosen.Played += DiscountNextPlay;
+                    }
+                    else chosen.EnergyCost.AddUntilPlayed(-1);
+                }
                 break;
         }
+    }
+    public async Task AfterMageActionOrSpell(PlayerChoiceContext context)
+    {
+        if (!IsActive || Hero != GeneralHero.Veznan || Turn.SpellFired) return;
+        Turn.SpellFired = true;
+        var enemies = Enemies();
+        if (enemies.Length == 0) return;
+        var min = enemies.Min(enemy => enemy.CurrentHp);
+        var victim = Owner.CombatState!.RunState.Rng.CombatTargets.NextItem(enemies.Where(enemy => enemy.CurrentHp == min).ToArray());
+        if (victim is null) return;
+        var results = await CreatureCmd.Damage(context, victim, 13, ValueProp.Unpowered | ValueProp.Unblockable, Owner, null, null);
+        if (results.Any(result => result.WasTargetKilled) && IsActive) await PlayerCmd.GainEnergy(1, Owner.Player!);
     }
     public override async Task AfterDamageGiven(PlayerChoiceContext context, Creature? dealer, DamageResult result,
         ValueProp props, Creature target, CardModel? cardSource)
@@ -198,14 +223,14 @@ public abstract class GeneralHeroPower : CustomPowerModel
         Creature? dealer, CardModel? cardSource, CardPlay? play) =>
         IsActive && Hero == GeneralHero.Nivus && dealer == Owner
         && (target is null || target.Side == CombatSide.Enemy && target.CombatState == Owner.CombatState)
-        && cardSource?.Owner.Creature == Owner && cardSource.Keywords.Contains(GeneralSpellKeywords.Spell) ? 4 : 0;
+        && cardSource?.Owner.Creature == Owner && cardSource.Keywords.Contains(GeneralSpellKeywords.Spell) ? 6 : 0;
     public async Task AfterSoldierSummoned(PlayerChoiceContext context, Creature soldier)
     {
         if (!IsActive || Hero != GeneralHero.Denas || Turn.SummonFired || !soldier.IsAlive
             || soldier.PetOwner?.Creature != Owner || soldier.Monster is not GeneralSoldier) return;
         Turn.SummonFired = true;
-        await PowerCmd.Apply<StrengthPower>(context, soldier, 2, Owner, null);
-        await CreatureCmd.GainMaxHp(soldier, 4); // Native command heals the gained maximum once.
+        await PowerCmd.Apply<StrengthPower>(context, soldier, 3, Owner, null);
+        await CreatureCmd.GainMaxHp(soldier, 6); // Native command heals the gained maximum once.
         if (soldier.GetCreatureNode() is { } node) await node.UpdateIntent([]);
     }
     private Creature[] Enemies() => Owner.CombatState?.GetOpponentsOf(Owner).Where(enemy => enemy.IsAlive && enemy.IsHittable).ToArray() ?? [];

@@ -24,7 +24,7 @@ internal static class BalanceCombatChecks
         try
         {
             Check(GeneralHeroCmd.Prototype(GeneralHero.Asra).SmartDescription.GetFormattedText().Contains("4层"), "Asra hover matches four poison gameplay");
-            foreach (var bonus in new[] { 2, 3 })
+            foreach (var bonus in new[] { 3, 4 })
             {
                 var (state, player, enemy) = SpellCombatChecks.MakeCombat();
                 await PowerCmd.Apply<GeneralMoonBladePower>(context, player.Creature, bonus, null, null);
@@ -62,14 +62,15 @@ internal static class BalanceCombatChecks
             foreach (var nivus in new[] { false, true })
             {
                 var (state, player, enemy) = SpellCombatChecks.MakeCombat();
+                enemy.SetMaxHpInternal(1000); enemy.SetCurrentHpInternal(1000);
                 if (magic) await PowerCmd.Apply<GeneralMagicPower>(context, player.Creature, 1, null, null);
                 if (nivus) await GeneralHeroCmd.Switch(context, player, GeneralHero.Nivus, null);
-                var extra = (magic ? 6 : 0) + (nivus ? 4 : 0);
+                var extra = (magic ? 8 : 0) + (nivus ? 6 : 0);
                 var storm = state.CreateCard(ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().AllCards
                     .OfType<GeneralCard>().Single(c => c.DesignId == "GENERAL_DRAGON_BREATH"), player);
                 for (var i = 0; i < 5; i++)
                     await CreatureCmd.Damage(context, enemy, 6, ValueProp.Move, player.Creature, storm, null);
-                Check(enemy.CurrentHp == 100 - 5 * (6 + extra), "Magic and Nivus stack once on every spell hit");
+                Check(enemy.CurrentHp == 1000 - 5 * (6 + extra), "Magic and Nivus stack once on every spell hit");
                 await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Mages, null);
                 var hp = enemy.CurrentHp;
                 await player.Creature.GetPower<GeneralMageTowerPower>()!.Act(context);

@@ -41,6 +41,14 @@ def main():
     assert '以后每次修改内容都要将修改的内容找到这3个文档中对应的部分并修改和记载。' in texts[NAMES[0]]
     for name in NAMES:
         assert '三份全文' in texts[name], name
+        current = texts[name].split('## 12. 工作记录')[0]
+        assert '40%' in current and '46项' in current
+    assert card_audit['smoke']['balance0160Cases'] == 46
+    assert data['iv_tower_design_rules']['curse']['damage_multiplier'] == 1.4
+    assert data['basic_tower_rules']['artillery'] == [3, 6, 9]
+    assert '每次独立25%' in data['combat_effect_rules']['implementation'], 'Unrelated animation probability must stay unchanged'
+    assert '存活士兵攻击选中敌人一次' not in overview
+    assert '迪纳斯首次召集新兵+4' not in texts[NAMES[1]].split('## 12. 工作记录')[0]
 
     # Explicitly compare every enabled soldier to its concrete C# stats, rather
     # than treating a candidate trait in the design JSON as implemented.
@@ -94,11 +102,20 @@ def main():
         'show', 'e773ed9:docs/DEVELOPMENT.md'], cwd=ROOT).decode('utf-8').split('## 12. 工作记录\n', 1)[1]
     assert historical.endswith(original)
     history_hash = hashlib.sha256(original.encode('utf-8')).hexdigest()
-    release = json.loads((ROOT/f'docs/releases/v{version}.json').read_text('utf-8'))
-    assert release['deployment']['status'] == 'installed-awaiting-user-test'
-    for item in release['runtimeFiles']:
-        assert digest(ROOT/'artifacts/KingdomGeneral'/item['file']) == item['sha256']
-    assert release['acceptedTag'] is None
+    release_path = ROOT/f'docs/releases/v{version}.json'
+    if release_path.exists():
+        release = json.loads(release_path.read_text('utf-8'))
+        assert release['deployment']['status'] == 'installed-awaiting-user-test'
+        for item in release['runtimeFiles']:
+            assert digest(ROOT/'artifacts/KingdomGeneral'/item['file']) == item['sha256']
+        assert release['acceptedTag'] is None
+    else:
+        # A local implementation does not imply a new release or permission to
+        # replace an existing play deployment. Check built bytes separately.
+        assert '本轮仅生成本地v' + version + '构建' in overview
+        assert json.loads((ROOT/'artifacts/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version'] == version
+        for n in ['artifacts/KingdomGeneral/KingdomGeneral.dll', 'artifacts/KingdomGeneral/KingdomGeneral.json']:
+            assert digest(ROOT/n) == card_audit['sourceSha256'][n]
 
     document_rows = {}
     for name, text in texts.items():
@@ -133,6 +150,21 @@ def main():
                               '冷却/流血/灼伤/诅咒', '6遗物/3药水与品质及图标', '2事件/3敌人与奖励',
                               '21段57句对白（独立同步检查）', '图片/动画/声音清单与缺口', '环境/代码入口/验证方法',
                               'Git/ZIP/当前部署/待办', '全部历史记录的边界与原字节保留'])
+    # The map names the existing original sections; it is not a revision appendix.
+    markers = {
+        '22张牌与英雄即时/驻场效果': ['- v0.16.0：', '17名常规英雄＋', '## 完整卡牌'],
+        '炮塔I—IV主动行动/兵营命令/本回合士兵增伤': ['- 炮塔实际建设', '炮塔每次实际建设', '### 建设与切换规则'],
+        '尼鲁持续至下次出牌/侏儒真实副本回收': ['- 尼鲁首次法术', '尼鲁即时10/12', '### 冷却缩减与费用规则'],
+        '诅咒40%': ['- 灼伤在敌方AfterSideTurnStart', '流血在持有者方回合末', '**诅咒Debuff**'],
+        '三文档正文维护/运行时精确审计': ['## 优先工作守则', '### 7.1 三份文档', '**文档维护约定'],
+        '待游戏反馈/旧部署与ZIP保持': ['## 部署与下一步', '## 10.', '### 构建、临时部署'],
+    }
+    result['changeMap'] = {
+        change: {name: next(i+1 for i,l in enumerate(texts[name].splitlines()) if l.startswith(marker))
+                 for name,marker in zip(NAMES, starts)} for change,starts in markers.items()
+    }
+    result['currentBuildVerification'] = dict(version=version, newBalanceCases=46, cards=98, descriptions=196,
+                                            gameTested=False, deployedThisTask=False, packagedThisTask=False)
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:

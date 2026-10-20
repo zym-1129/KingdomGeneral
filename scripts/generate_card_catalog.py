@@ -136,7 +136,7 @@ def export_card(card):
         for name, pattern in [("Damage", r"\d+(?=点伤害)"), ("Block", r"\d+(?=点\[gold\]格挡)"),
                               ("Draw", r"(?<=抽)\d+(?=张牌)"), ("Poison", r"\d+(?=层\[gold\]中毒)"),
                               ("Weak", r"\d+(?=层\[gold\]虚弱)"), ("Burn", r"\d+(?=层\[gold\]灼伤)"),
-                              ("Heal", r"(?<=[恢回]复)\d+(?=点生命)")]:
+                              ("Heal", r"(?<=[恢回]复)\d+(?=点生命)"), ("Strength", r"\d+(?=点\[gold\]力量)")]:
             immediate = re.sub(pattern, "{" + name + ":diff()}", immediate)
         description = immediate + "切换为" + passive
     if card["id"] in IMPLEMENTED and card["id"] not in {'GENERAL_DEFEND', 'GENERAL_DWAARP', 'GENERAL_MUSKETEER_GARRISON', 'GENERAL_DENAS', 'GENERAL_BATTLE_MECHA_T200', 'GENERAL_TEN_SHI', 'GENERAL_ELORA', 'GENERAL_SORCERER_MAGE', 'GENERAL_STRIKE', 'GENERAL_ARCANE_ARCHERS', 'GENERAL_NYRU', 'GENERAL_ALLERIA', 'GENERAL_RAIN_OF_FIRE', 'GENERAL_SWORD_THRUST', 'GENERAL_BLAZING_GEM', 'GENERAL_MAGNUS', 'GENERAL_TESLA_X104', 'GENERAL_ASRA', 'GENERAL_WILBUR', 'GENERAL_GERALD', 'GENERAL_ASHBITE', 'GENERAL_BONEHART', 'GENERAL_HOLY_ORDER', 'GENERAL_ERIDAN', 'GENERAL_VEZNAN', 'GENERAL_RANGERS_HIDEOUT', 'GENERAL_BARBARIAN_HALL', 'GENERAL_SPECTERS_MAUSOLEUM', 'GENERAL_BLADE_SINGERS_HALL', 'GENERAL_NIVUS', 'GENERAL_ESTABLISH_LINE', 'GENERAL_ALRIC', 'GENERAL_EISKALT', 'GENERAL_DIANYUN'} and card["type"] != "Power" and card["pool"] != "MultiplayerOnly":

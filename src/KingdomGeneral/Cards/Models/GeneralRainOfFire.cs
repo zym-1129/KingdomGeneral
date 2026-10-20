@@ -14,7 +14,7 @@ public sealed class GeneralRainOfFire : GeneralSpellCard
     public override int CooldownTurns => 3;
     protected override CardKeyword CooldownKeyword => GeneralSpellKeywords.Cooldown3;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(14m, ValueProp.Move), new DynamicVar("Burn", 4m)];
+        [new DamageVar(16m, ValueProp.Move), new DynamicVar("Burn", 4m)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<GeneralBurnPower>(DynamicVars["Burn"].IntValue)];
 

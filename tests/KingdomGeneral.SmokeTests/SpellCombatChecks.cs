@@ -76,7 +76,7 @@ internal static class SpellCombatChecks
         var context = new ThrowingPlayerChoiceContext();
         var (state, player, enemy) = MakeCombat();
         var card = (GeneralRainOfFire)state.CreateCard(ModelDb.Card<GeneralRainOfFire>(), player);
-        Check(card.DynamicVars.Damage.BaseValue == 14 && card.DynamicVars["Burn"].BaseValue == 4
+        Check(card.DynamicVars.Damage.BaseValue == 16 && card.DynamicVars["Burn"].BaseValue == 4
             && card.CooldownTurns == 3, "Rain base values and cooldown");
         Check(card.Keywords.Contains(GeneralSpellKeywords.Spell) && card.Keywords.Contains(GeneralSpellKeywords.Cooldown3), "Real custom keywords present");
         Check(new MegaCrit.Sts2.Core.Localization.LocString("card_keywords", "GENERAL_SPELL_KEYWORDS.spell.title").GetFormattedText() == "法术"
@@ -85,28 +85,28 @@ internal static class SpellCombatChecks
         var otherEnemy = AddEnemy(state);
         var play = Play(card);
         await Cast(card, play);
-        Check(enemy.CurrentHp == 86 && otherEnemy.CurrentHp == 86, "Actual Rain OnPlay damages all enemies");
+        Check(enemy.CurrentHp == 84 && otherEnemy.CurrentHp == 84, "Actual Rain OnPlay damages all enemies");
         Check(enemy.GetPowerAmount<GeneralBurnPower>() == 4 && otherEnemy.GetPowerAmount<GeneralBurnPower>() == 4, "Actual Rain applies Burn to each enemy");
         card.UpgradeInternal();
         card.FinalizeUpgradeInternal();
-        Check(card.DynamicVars.Damage.BaseValue == 18 && card.DynamicVars["Burn"].BaseValue == 6, "Rain upgraded values");
+        Check(card.DynamicVars.Damage.BaseValue == 20 && card.DynamicVars["Burn"].BaseValue == 6, "Rain upgraded values");
         await Cast(card, play);
-        Check(enemy.CurrentHp == 68 && enemy.GetPowerAmount<GeneralBurnPower>() == 10, "Actual upgraded Rain hits and stacks six Burn");
+        Check(enemy.CurrentHp == 64 && enemy.GetPowerAmount<GeneralBurnPower>() == 10, "Actual upgraded Rain hits and stacks six Burn");
 
         var burn = enemy.GetPower<GeneralBurnPower>()!;
         enemy.GainBlockInternal(50);
         await PowerCmd.Apply<VulnerablePower>(context, enemy, 3, null, null);
         await PowerCmd.Apply<WeakPower>(context, enemy, 3, null, null);
         await burn.BeforeSideTurnStart(context, CombatSide.Enemy, new[] { enemy }, state);
-        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Pre-initialization hook no longer ticks Burn");
+        Check(enemy.CurrentHp == 64 && burn.RemainingTurns == 2, "Pre-initialization hook no longer ticks Burn");
         await burn.AfterSideTurnStart(CombatSide.Player, new[] { enemy }, state);
-        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Burn ignores player-side start");
+        Check(enemy.CurrentHp == 64 && burn.RemainingTurns == 2, "Burn ignores player-side start");
         await burn.AfterSideTurnStart(CombatSide.Enemy, Array.Empty<Creature>(), state);
-        Check(enemy.CurrentHp == 68, "Burn ignores nonparticipants");
+        Check(enemy.CurrentHp == 64, "Burn ignores nonparticipants");
         await burn.AfterSideTurnStart(CombatSide.Enemy, new[] { enemy }, new CombatState());
-        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Burn ignores another combat's turn start");
+        Check(enemy.CurrentHp == 64 && burn.RemainingTurns == 2, "Burn ignores another combat's turn start");
         await burn.BeforeSideTurnEnd(context, CombatSide.Enemy, new[] { enemy });
-        Check(enemy.CurrentHp == 68 && burn.RemainingTurns == 2, "Old enemy turn-end hook no longer ticks Burn");
+        Check(enemy.CurrentHp == 64 && burn.RemainingTurns == 2, "Old enemy turn-end hook no longer ticks Burn");
         var previousNetId = MegaCrit.Sts2.Core.Context.LocalContext.NetId;
         try
         {
@@ -114,25 +114,25 @@ internal static class SpellCombatChecks
             await Hook.AfterSideTurnStart(state, CombatSide.Enemy, new[] { enemy });
         }
         finally { MegaCrit.Sts2.Core.Context.LocalContext.NetId = previousNetId; }
-        Check(enemy.CurrentHp == 58 && enemy.Block == 50 && burn.Amount == 10 && burn.RemainingTurns == 1, "First tick bypasses block/multipliers without stack decay");
+        Check(enemy.CurrentHp == 54 && enemy.Block == 50 && burn.Amount == 10 && burn.RemainingTurns == 1, "First tick bypasses block/multipliers without stack decay");
         await burn.BeforeSideTurnEnd(context, CombatSide.Enemy, new[] { enemy });
-        Check(enemy.CurrentHp == 58 && burn.RemainingTurns == 1, "Enemy turn end after start does not double-tick");
+        Check(enemy.CurrentHp == 54 && burn.RemainingTurns == 1, "Enemy turn end after start does not double-tick");
         var burnText = burn.Description;
         burnText.Add("Amount", burn.Amount);
         Check(burnText.GetFormattedText().Contains("敌方回合开始时") && burnText.GetFormattedText().Contains("剩余1个敌方回合"), "Burn hover source shows actual remaining duration");
         await PowerCmd.Apply<GeneralBurnPower>(context, enemy, 3, null, null);
         Check(burn.Amount == 13 && burn.RemainingTurns == 2, "Stacking refreshes whole duration to two");
         await Tick(enemy);
-        Check(enemy.CurrentHp == 45 && burn.RemainingTurns == 1, "Refreshed first tick is full thirteen");
+        Check(enemy.CurrentHp == 41 && burn.RemainingTurns == 1, "Refreshed first tick is full thirteen");
         await PowerCmd.Apply<ArtifactPower>(context, enemy, 1, null, null);
         await PowerCmd.Apply<GeneralBurnPower>(context, enemy, 4, null, null);
         Check(burn.Amount == 13 && burn.RemainingTurns == 1 && enemy.GetPowerAmount<ArtifactPower>() == 0, "Blocked reapplication does not refresh Burn");
         await Tick(enemy);
-        Check(enemy.CurrentHp == 32 && enemy.GetPower<GeneralBurnPower>() is null, "Second tick removes Burn");
+        Check(enemy.CurrentHp == 28 && enemy.GetPower<GeneralBurnPower>() is null, "Second tick removes Burn");
         await Tick(enemy);
-        Check(enemy.CurrentHp == 32, "Expired Burn stops ticking");
+        Check(enemy.CurrentHp == 28, "Expired Burn stops ticking");
         await Tick(otherEnemy);
-        Check(otherEnemy.CurrentHp == 58 && otherEnemy.GetPower<GeneralBurnPower>()!.RemainingTurns == 1, "Each enemy owns independent Burn duration");
+        Check(otherEnemy.CurrentHp == 54 && otherEnemy.GetPower<GeneralBurnPower>()!.RemainingTurns == 1, "Each enemy owns independent Burn duration");
         var dying = AddEnemy(state, 3);
         await PowerCmd.Apply<GeneralBurnPower>(context, dying, 4, null, null);
         await Tick(dying);

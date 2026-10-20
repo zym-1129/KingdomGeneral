@@ -1,4 +1,8 @@
 using BaseLib.Abstracts;
+using KingdomGeneral.Mechanics;
+using KingdomGeneral.Soldiers;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -17,9 +21,20 @@ public abstract class GeneralTemporaryPower : CustomPowerModel
 }
 public sealed class GeneralTurnTowerDamagePower : GeneralTemporaryPower
 {
-    public override List<(string, string)> Localization => [("title", "皇家号令"), ("description", "本回合，箭塔、炮塔和法师塔行动造成的伤害增加{Amount}点。")];
+    public override List<(string, string)> Localization => [("title", "皇家号令"), ("description", "本回合，你的所有防御塔行动和士兵造成的伤害增加{Amount}点。")];
+    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource, CardPlay? play) =>
+        Owner.IsAlive && dealer?.Monster is GeneralSoldier && dealer.PetOwner?.Creature == Owner
+        && dealer.CombatState == Owner.CombatState && (target is null || target.Side == CombatSide.Enemy && target.CombatState == Owner.CombatState)
+        ? Amount : 0;
+    public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
+    { foreach (var soldier in GeneralSoldierCmd.Active(Owner.Player!)) await GeneralSoldierPresentation.RefreshAttackIntent(soldier); }
     public override async Task AfterSideTurnEndLate(PlayerChoiceContext context, CombatSide side, IEnumerable<Creature> participants)
-    { if (side == CombatSide.Player && participants.Contains(Owner)) await PowerCmd.Remove(this); }
+    {
+        if (side != CombatSide.Player || !participants.Contains(Owner)) return;
+        await PowerCmd.Remove(this);
+        foreach (var soldier in GeneralSoldierCmd.Active(Owner.Player!)) await GeneralSoldierPresentation.RefreshAttackIntent(soldier);
+    }
 }
 public sealed class GeneralNextTurnBlockPower : GeneralTemporaryPower
 {

@@ -102,7 +102,12 @@ def audit(runtime, smoke_log):
             authored = c['upgraded_card_text' if upgraded else 'card_text']
             expected = plain(re.sub(r'(\d+)点能量', lambda m: '{energyPrefix:energyIcons(' + m[1] + ')}', authored))
             actual = plain(r['text'])
-            assert expected in actual, (c['id'], expected, actual)
+            automatic = {'消耗。', '保留。', '固有。', '虚无。', '法术。', '英雄。', '防御塔。', f"冷却{c['cooldown']}。"}
+            actual_body = '\n'.join(line for line in actual.splitlines() if line not in automatic).strip()
+            assert actual_body == expected, (c['id'], 'Exact runtime body mismatch', expected, actual_body)
+            for tag in c['keywords']:
+                if tag + '。' in automatic:
+                    assert actual.splitlines().count(tag + '。') == 1, (c['id'], tag, 'Missing or duplicate automatic keyword')
             assert not re.search(r'伤害(?:两|三|四|五|六|七|八|九|十)次', actual)
         rows.append(dict(id=c['id'], name=c['name'], type=c['type'], rarity=c['rarity'],
                          cost=[c['cost'], c['upgraded_cost']], target=d['target'], cooldown=c['cooldown'],
@@ -119,7 +124,8 @@ def audit(runtime, smoke_log):
                 continue
             target = target.split('#')[0]
             if target:
-                assert (path.parent/target).exists() or (path.parent/target).resolve() == ROOT/f'docs/reference/card-catalog-audit-v{version}.json', (name, target)
+                generated = {ROOT/f'docs/reference/card-catalog-audit-v{version}.json', ROOT/f'docs/reference/documentation-audit-v{version}.json'}
+                assert (path.parent/target).exists() or (path.parent/target).resolve() in generated, (name, target)
                 links.append(target)
         documents[name] = dict(relativeLinksChecked=len(links), sha256=digest(path))
     powers = json.loads((ROOT/'src/KingdomGeneral/Localization/zhs/powers.json').read_text('utf-8'))

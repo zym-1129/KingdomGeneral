@@ -107,9 +107,9 @@ internal static class SoldierRetaliationChecks
             var play = new CardPlay { Card = card, Player = player, Target = enemy, Resources = default,
                 IsAutoPlay = false, ResultPile = PileType.Discard, PlayIndex = 0, PlayCount = 1 };
             await (Task)card.GetType().GetMethod("OnPlay", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(card, [context, play])!;
-            Check(first.IsDead && second.CurrentHp == 1 && player.Creature.Block == 5 && player.Creature.CurrentHp == 75,
+            Check(first.IsDead && second.IsDead && player.Creature.Block == 5 && player.Creature.CurrentHp == 75,
                 "Team Spirit command applies retaliation separately to each attacking soldier");
-            Check(enemy.CurrentHp == 97, "Team Spirit still executes both soldier attacks");
+            Check(enemy.CurrentHp == 95, "Team Spirit repeats living footman's attack; dead militia cannot attack again");
         }
         {
             var (state, player, enemy) = SpellCombatChecks.MakeCombat();

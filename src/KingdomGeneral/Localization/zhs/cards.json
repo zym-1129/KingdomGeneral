@@ -170,9 +170,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{Damage:diff()}点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
+    "description": "造成{Damage:diff()}点伤害。\n如果敌人的意图不是攻击，额外造成{IfUpgraded:show:8|6}点伤害。",
     "baseText": "造成9点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
-    "upgradedText": "造成12点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
+    "upgradedText": "造成12点伤害。\n如果敌人的意图不是攻击，额外造成8点伤害。",
     "implemented": true
   },
   {
@@ -378,9 +378,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "令你的所有士兵攻击该敌人一次。\n如果你有驻场[gold]英雄[/gold]，抽{IfUpgraded:show:2|1}张牌。",
-    "baseText": "令你的所有士兵攻击该敌人一次。\n如果你有驻场[gold]英雄[/gold]，抽1张牌。",
-    "upgradedText": "令你的所有士兵攻击该敌人一次。\n如果你有驻场[gold]英雄[/gold]，抽2张牌。",
+    "description": "令你的所有士兵攻击该敌人2次。\n如果你有驻场[gold]英雄[/gold]，抽{IfUpgraded:show:2|1}张牌。",
+    "baseText": "令你的所有士兵攻击该敌人2次。\n如果你有驻场[gold]英雄[/gold]，抽1张牌。",
+    "upgradedText": "令你的所有士兵攻击该敌人2次。\n如果你有驻场[gold]英雄[/gold]，抽2张牌。",
     "implemented": true
   },
   {
@@ -394,9 +394,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{Damage:diff()}点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加3点。",
-    "baseText": "造成6点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加3点。",
-    "upgradedText": "造成8点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加3点。",
+    "description": "造成{Damage:diff()}点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加4点。",
+    "baseText": "造成6点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加4点。",
+    "upgradedText": "造成8点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加4点。",
     "implemented": true
   },
   {
@@ -490,9 +490,9 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "对所有敌人造成{Damage:diff()}点伤害。\n所有敌人失去{IfUpgraded:show:2|1}点[gold]力量[/gold]。",
-    "baseText": "对所有敌人造成14点伤害。\n所有敌人失去1点[gold]力量[/gold]。",
-    "upgradedText": "对所有敌人造成18点伤害。\n所有敌人失去2点[gold]力量[/gold]。",
+    "description": "对所有敌人造成{Damage:diff()}点伤害2次。\n所有敌人失去{IfUpgraded:show:2|1}点[gold]力量[/gold]。",
+    "baseText": "对所有敌人造成7点伤害2次。\n所有敌人失去1点[gold]力量[/gold]。",
+    "upgradedText": "对所有敌人造成10点伤害2次。\n所有敌人失去2点[gold]力量[/gold]。",
     "implemented": true
   },
   {
@@ -522,9 +522,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "抽{Draw:diff()}张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成12点伤害。",
-    "baseText": "抽2张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成12点伤害。",
-    "upgradedText": "抽3张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成12点伤害。",
+    "description": "抽{Draw:diff()}张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成18点伤害。",
+    "baseText": "抽2张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成18点伤害。",
+    "upgradedText": "抽3张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成18点伤害。",
     "implemented": true
   },
   {
@@ -554,7 +554,8 @@
     "cost": 0,
     "upgradedCost": 0,
     "standardKeywords": [
-      "Exhaust"
+      "Exhaust",
+      "Retain"
     ],
     "description": "选择[gold]弃牌堆[/gold]中的最多{IfUpgraded:show:2|1}张牌，加入[gold]手牌[/gold]。",
     "baseText": "选择[gold]弃牌堆[/gold]中的最多1张牌，加入[gold]手牌[/gold]。",
@@ -652,9 +653,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "本回合，所有塔行动造成的伤害增加{IfUpgraded:show:6|4}点。\n抽{Draw:diff()}张牌。",
-    "baseText": "本回合，所有塔行动造成的伤害增加4点。\n抽2张牌。",
-    "upgradedText": "本回合，所有塔行动造成的伤害增加6点。\n抽2张牌。",
+    "description": "本回合，所有塔行动和你的士兵造成的伤害增加{IfUpgraded:show:6|4}点。\n抽{Draw:diff()}张牌。",
+    "baseText": "本回合，所有塔行动和你的士兵造成的伤害增加4点。\n抽2张牌。",
+    "upgradedText": "本回合，所有塔行动和你的士兵造成的伤害增加6点。\n抽2张牌。",
     "implemented": true
   },
   {
@@ -736,9 +737,9 @@
     "standardKeywords": [
       "Retain"
     ],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n你的所有士兵回复{IfUpgraded:show:4|3}点生命并获得{IfUpgraded:show:4|3}点[gold]格挡[/gold]。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n你的所有士兵回复{IfUpgraded:show:5|3}点生命并获得{IfUpgraded:show:5|3}点[gold]格挡[/gold]。",
     "baseText": "获得8点[gold]格挡[/gold]。\n你的所有士兵回复3点生命并获得3点[gold]格挡[/gold]。",
-    "upgradedText": "获得8点[gold]格挡[/gold]。\n你的所有士兵回复4点生命并获得4点[gold]格挡[/gold]。",
+    "upgradedText": "获得10点[gold]格挡[/gold]。\n你的所有士兵回复5点生命并获得5点[gold]格挡[/gold]。",
     "implemented": true
   },
   {
@@ -816,9 +817,9 @@
     "cost": 2,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
-    "baseText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
-    "upgradedText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
+    "description": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
+    "baseText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
+    "upgradedText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。",
     "implemented": true
   },
   {
@@ -832,9 +833,9 @@
     "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加3点。",
-    "baseText": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加3点。",
-    "upgradedText": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加3点。",
+    "description": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加4点。",
+    "baseText": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加4点。",
+    "upgradedText": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加4点。",
     "implemented": true
   },
   {
@@ -848,9 +849,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "此后[gold]召集[/gold]的士兵最大生命值增加{IfUpgraded:show:3|2}。\n在你的回合开始时，你的所有士兵获得{IfUpgraded:show:3|2}点[gold]格挡[/gold]。",
-    "baseText": "此后[gold]召集[/gold]的士兵最大生命值增加2。\n在你的回合开始时，你的所有士兵获得2点[gold]格挡[/gold]。",
-    "upgradedText": "此后[gold]召集[/gold]的士兵最大生命值增加3。\n在你的回合开始时，你的所有士兵获得3点[gold]格挡[/gold]。",
+    "description": "此后[gold]召集[/gold]的士兵最大生命值增加{IfUpgraded:show:4|3}。\n在你的回合开始时，你的所有士兵获得{IfUpgraded:show:4|3}点[gold]格挡[/gold]。",
+    "baseText": "此后[gold]召集[/gold]的士兵最大生命值增加3。\n在你的回合开始时，你的所有士兵获得3点[gold]格挡[/gold]。",
+    "upgradedText": "此后[gold]召集[/gold]的士兵最大生命值增加4。\n在你的回合开始时，你的所有士兵获得4点[gold]格挡[/gold]。",
     "implemented": true
   },
   {
@@ -864,9 +865,9 @@
     "cost": 2,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加6点。",
-    "baseText": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加6点。",
-    "upgradedText": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加6点。",
+    "description": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加8点。",
+    "baseText": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加8点。",
+    "upgradedText": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加8点。",
     "implemented": true
   },
   {
@@ -880,9 +881,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "每当你的士兵造成伤害后，对该目标额外造成{IfUpgraded:show:3|2}点伤害，无视[gold]格挡[/gold]。",
-    "baseText": "每当你的士兵造成伤害后，对该目标额外造成2点伤害，无视[gold]格挡[/gold]。",
-    "upgradedText": "每当你的士兵造成伤害后，对该目标额外造成3点伤害，无视[gold]格挡[/gold]。",
+    "description": "每当你的士兵造成伤害后，对该目标额外造成{IfUpgraded:show:4|3}点伤害，无视[gold]格挡[/gold]。",
+    "baseText": "每当你的士兵造成伤害后，对该目标额外造成3点伤害，无视[gold]格挡[/gold]。",
+    "upgradedText": "每当你的士兵造成伤害后，对该目标额外造成4点伤害，无视[gold]格挡[/gold]。",
     "implemented": true
   },
   {
@@ -1040,9 +1041,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n抽{Draw:diff()}张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，冷却减少1回合，最低为1回合。",
-    "baseText": "获得12点[gold]格挡[/gold]。\n抽1张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，冷却减少1回合，最低为1回合。",
-    "upgradedText": "获得12点[gold]格挡[/gold]。\n抽2张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，冷却减少1回合，最低为1回合。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n抽{Draw:diff()}张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，使其冷却减少1回合，最低为1回合，且下次打出前费用减少1，最低为0。",
+    "baseText": "获得10点[gold]格挡[/gold]。\n抽1张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，使其冷却减少1回合，最低为1回合，且下次打出前费用减少1，最低为0。",
+    "upgradedText": "获得12点[gold]格挡[/gold]。\n抽2张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，使其冷却减少1回合，最低为1回合，且下次打出前费用减少1，最低为0。",
     "implemented": true
   },
   {
@@ -1058,9 +1059,9 @@
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n本回合，所有塔行动造成的伤害增加{IfUpgraded:show:8|6}点。",
-    "baseText": "获得20点[gold]格挡[/gold]。\n本回合，所有塔行动造成的伤害增加6点。",
-    "upgradedText": "获得25点[gold]格挡[/gold]。\n本回合，所有塔行动造成的伤害增加8点。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n本回合，所有塔行动和你的士兵造成的伤害增加{IfUpgraded:show:8|6}点。\n立即触发所有[gold]防御塔[/gold]的效果2次。",
+    "baseText": "获得18点[gold]格挡[/gold]。\n本回合，所有塔行动和你的士兵造成的伤害增加6点。\n立即触发所有[gold]防御塔[/gold]的效果2次。",
+    "upgradedText": "获得22点[gold]格挡[/gold]。\n本回合，所有塔行动和你的士兵造成的伤害增加8点。\n立即触发所有[gold]防御塔[/gold]的效果2次。",
     "implemented": true
   },
   {
@@ -1076,9 +1077,9 @@
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。",
-    "baseText": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。",
-    "upgradedText": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。",
+    "description": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。\n立即令兵营[gold]召集[/gold]3次士兵。\n你的所有士兵攻击2次。",
+    "baseText": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。\n立即令兵营[gold]召集[/gold]3次士兵。\n你的所有士兵攻击2次。",
+    "upgradedText": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。\n立即令兵营[gold]召集[/gold]3次士兵。\n你的所有士兵攻击2次。",
     "implemented": true
   },
   {
@@ -1112,9 +1113,9 @@
     "standardKeywords": [
       "Exhaust"
     ],
-    "description": "将所有冷却中的[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少{IfUpgraded:show:2|1}，最低为0。",
-    "baseText": "将所有冷却中的[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少1，最低为0。",
-    "upgradedText": "将所有冷却中的[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少2，最低为0。",
+    "description": "将[gold]抽牌堆[/gold]、[gold]弃牌堆[/gold]和冷却中的所有[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少{IfUpgraded:show:2|1}，最低为0。",
+    "baseText": "将[gold]抽牌堆[/gold]、[gold]弃牌堆[/gold]和冷却中的所有[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少1，最低为0。",
+    "upgradedText": "将[gold]抽牌堆[/gold]、[gold]弃牌堆[/gold]和冷却中的所有[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少2，最低为0。",
     "implemented": true
   },
   {
@@ -1388,9 +1389,9 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "对所有敌人造成{Damage:diff()}点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
-    "baseText": "对所有敌人造成20点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
-    "upgradedText": "对所有敌人造成24点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]后，使生命最低的敌人失去15点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
+    "description": "对所有敌人造成{Damage:diff()}点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]或触发法师塔效果后，使生命最低的敌人失去13点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
+    "baseText": "对所有敌人造成20点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]或触发法师塔效果后，使生命最低的敌人失去13点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
+    "upgradedText": "对所有敌人造成28点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]或触发法师塔效果后，使生命最低的敌人失去13点生命。若击杀，获得{energyPrefix:energyIcons(1)}。",
     "implemented": true
   },
   {
@@ -1404,9 +1405,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n你的所有士兵回复{Heal:diff()}点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。",
-    "baseText": "获得7点[gold]格挡[/gold]。\n你的所有士兵回复3点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。",
-    "upgradedText": "获得10点[gold]格挡[/gold]。\n你的所有士兵回复4点生命。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n你的所有士兵回复{Heal:diff()}点生命并获得{Strength:diff()}点[gold]力量[/gold]。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。",
+    "baseText": "获得7点[gold]格挡[/gold]。\n你的所有士兵回复3点生命并获得1点[gold]力量[/gold]。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。",
+    "upgradedText": "获得10点[gold]格挡[/gold]。\n你的所有士兵回复4点生命并获得2点[gold]力量[/gold]。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。",
     "implemented": true
   },
   {
@@ -1420,9 +1421,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "对所有敌人造成{Damage:diff()}点伤害。\n给予所有敌人{Burn:diff()}层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第2张攻击牌后，获得1点[gold]力量[/gold]。",
-    "baseText": "对所有敌人造成8点伤害。\n给予所有敌人4层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第2张攻击牌后，获得1点[gold]力量[/gold]。",
-    "upgradedText": "对所有敌人造成10点伤害。\n给予所有敌人5层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第2张攻击牌后，获得1点[gold]力量[/gold]。",
+    "description": "对所有敌人造成{Damage:diff()}点伤害。\n给予所有敌人{Burn:diff()}层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第3张牌后，获得1点[gold]力量[/gold]和1点[gold]敏捷[/gold]。",
+    "baseText": "对所有敌人造成8点伤害。\n给予所有敌人4层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第3张牌后，获得1点[gold]力量[/gold]和1点[gold]敏捷[/gold]。",
+    "upgradedText": "对所有敌人造成10点伤害。\n给予所有敌人5层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第3张牌后，获得1点[gold]力量[/gold]和1点[gold]敏捷[/gold]。",
     "implemented": true
   },
   {
@@ -1452,9 +1453,9 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "对所有敌人造成{Damage:diff()}点伤害。\n给予所有敌人{Burn:diff()}层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人2层[gold]灼伤[/gold]。",
-    "baseText": "对所有敌人造成12点伤害。\n给予所有敌人3层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人2层[gold]灼伤[/gold]。",
-    "upgradedText": "对所有敌人造成16点伤害。\n给予所有敌人4层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人2层[gold]灼伤[/gold]。",
+    "description": "对所有敌人造成{Damage:diff()}点伤害。\n给予所有敌人{Burn:diff()}层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人3层[gold]灼伤[/gold]。",
+    "baseText": "对所有敌人造成12点伤害。\n给予所有敌人4层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人3层[gold]灼伤[/gold]。",
+    "upgradedText": "对所有敌人造成16点伤害。\n给予所有敌人6层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人3层[gold]灼伤[/gold]。",
     "implemented": true
   },
   {
@@ -1468,9 +1469,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "抽{Draw:diff()}张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加4点。",
-    "baseText": "抽2张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加4点。",
-    "upgradedText": "抽3张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加4点。",
+    "description": "抽{Draw:diff()}张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加6点。",
+    "baseText": "抽2张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加6点。",
+    "upgradedText": "抽3张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加6点。",
     "implemented": true
   },
   {
@@ -1484,9 +1485,9 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命与当前生命增加4点，获得2点[gold]力量[/gold]。",
-    "baseText": "获得12点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命与当前生命增加4点，获得2点[gold]力量[/gold]。",
-    "upgradedText": "获得16点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命与当前生命增加4点，获得2点[gold]力量[/gold]。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命值和当前生命值增加6，并获得3点[gold]力量[/gold]。",
+    "baseText": "获得12点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命值和当前生命值增加6，并获得3点[gold]力量[/gold]。",
+    "upgradedText": "获得16点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命值和当前生命值增加6，并获得3点[gold]力量[/gold]。",
     "implemented": true
   },
   {
@@ -1516,9 +1517,9 @@
     "cost": 2,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。",
-    "baseText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。",
-    "upgradedText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。",
+    "description": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。",
+    "baseText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。",
+    "upgradedText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。",
     "implemented": true
   },
   {
@@ -1532,9 +1533,9 @@
     "cost": 2,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。",
-    "baseText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。",
-    "upgradedText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。",
+    "description": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。",
+    "baseText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。",
+    "upgradedText": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成3/6/9/9点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加9点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。",
     "implemented": true
   },
   {

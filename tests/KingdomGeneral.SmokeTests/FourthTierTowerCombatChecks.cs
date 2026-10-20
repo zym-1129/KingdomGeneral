@@ -169,9 +169,9 @@ internal static class FourthTierTowerCombatChecks
             Check(e.CurrentHp==92 && e.Block==50 && e.GetPowerAmount<DexterityPower>()==-1 && e.GetPowerAmount<GeneralCursePower>()==1,"Sorcerer one merged eight ray, one dexterity and curse");
             var curse=e.GetPower<GeneralCursePower>()!;
             await CreatureCmd.Damage(context,e,8,ValueProp.Move|ValueProp.Unblockable,p.Creature,null,null);
-            Check(e.CurrentHp==82,"Curse amplifies ordinary attack by 25 percent");
+            Check(e.CurrentHp==81,"Curse amplifies ordinary attack by 40 percent");
             await curse.AfterSideTurnStart(CombatSide.Enemy,[e],s);
-            Check(e.CurrentHp==78 && e.Block==50,"Curse tick loses exactly four, bypasses block and its own multiplier");
+            Check(e.CurrentHp==77 && e.Block==50,"Curse tick loses exactly four, bypasses block and its own multiplier");
             await PowerCmd.Apply<GeneralCursePower>(context,e,1,p.Creature,null);
             Check(curse.Amount==2,"Reapplication extends duration only");
             await PowerCmd.Apply<ArtifactPower>(context,e,1,null,null);
@@ -206,9 +206,9 @@ internal static class FourthTierTowerCombatChecks
             var artillery=p.Creature.GetPower<GeneralArtilleryTowerPower>()!;
             var rain=s.CreateCard(ModelDb.Card<GeneralRainOfFire>(),p); e.GainBlockInternal(40);
             await CreatureCmd.Damage(context,e,1,ValueProp.Move,p.Creature,rain,Play(rain));
-            Check(e.CurrentHp==90 && e.Block==40,"T200 preserves III +9 and group penetration exactly once");
+            Check(e.CurrentHp==63 && e.Block==40,"T200 preserves III +9 and group penetration exactly once");
             await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.CurrentHp==90 && e.Block==12,"Two fourteen-damage missiles respect enemy block");
+            Check(e.CurrentHp==63 && e.Block==12,"Two fourteen-damage missiles respect enemy block");
             await artillery.AfterCardPlayed(context,Play(rain));
             Check(e.Block==12,"Missiles once per owner turn");
             await Activate(p,GeneralTowerBranch.Dwaarp); await artillery.AfterCardPlayed(context,Play(rain));
@@ -216,14 +216,14 @@ internal static class FourthTierTowerCombatChecks
             await Activate(p,GeneralTowerBranch.BattleMecha); await artillery.AfterCardPlayed(context,Play(rain));
             Check(e.Block==4,"Reentering T200 does not reset first group use");
             await artillery.BeforeHandDraw(p,context,s);await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.CurrentHp==66 && e.Block==0,"Owner start resets two fourteen missiles");
+            Check(e.CurrentHp==39 && e.Block==0,"Owner start resets two fourteen missiles");
 
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.Tesla); artillery=p.Creature.GetPower<GeneralArtilleryTowerPower>()!;
             other=SpellCombatChecks.AddEnemy(s); strike=s.CreateCard(ModelDb.Card<GeneralStrike>(),p);
             e.GainBlockInternal(5);
             await CreatureCmd.Damage(context,e,6,ValueProp.Move,p.Creature,strike,Play(strike,e));
             await artillery.AfterCardPlayed(context,Play(strike,e));
-            Check(e.CurrentHp==93 && other.CurrentHp==88,"Tesla single primary six (including blocked) splashes six once plus all six");
+            Check(e.CurrentHp==66 && other.CurrentHp==88,"Tesla single primary six (including blocked) splashes six once plus all six");
             await artillery.AfterCardPlayed(context,Play(strike,e));
             Check(other.CurrentHp==82,"Tesla consumes splash results; second hook cannot replay prior hit");
             rain=s.CreateCard(ModelDb.Card<GeneralRainOfFire>(),p); hp=e.CurrentHp;
@@ -235,7 +235,7 @@ internal static class FourthTierTowerCombatChecks
             await CreatureCmd.Damage(context,e,2,ValueProp.Move,p.Creature,strike,Play(strike,e));
             await CreatureCmd.Damage(context,e,3,ValueProp.Move,p.Creature,strike,Play(strike,e));
             await artillery.AfterCardPlayed(context,Play(strike,e));
-            Check(e.CurrentHp==89 && other.CurrentHp==89,"Tesla aggregates multiple primary hits and splashes others once");
+            Check(e.CurrentHp==62 && other.CurrentHp==89,"Tesla aggregates multiple primary hits and splashes others once");
             e.SetCurrentHpInternal(1);other.SetCurrentHpInternal(100);
             await CreatureCmd.Damage(context,e,6,ValueProp.Move,p.Creature,strike,Play(strike,e));
             await artillery.AfterCardPlayed(context,Play(strike,e));
@@ -244,10 +244,10 @@ internal static class FourthTierTowerCombatChecks
             (s,p,e)=New();await Activate(p,GeneralTowerBranch.Sorcerer);mage=p.Creature.GetPower<GeneralMageTowerPower>()!;
             await Skills();var h=e.CurrentHp;
             await CreatureCmd.Damage(context,e,8,ValueProp.Unpowered|ValueProp.Unblockable|GeneralTowerDamage.TowerEffect,p.Creature,null,null);
-            Check(e.CurrentHp==h-10,"Curse amplifies mage piercing damage while excluding direct HP loss");
+            Check(e.CurrentHp==h-11,"Curse amplifies mage piercing damage while excluding direct HP loss");
             await PowerCmd.Apply<VulnerablePower>(context,e,2,null,null);
             h=e.CurrentHp;await CreatureCmd.Damage(context,e,8,ValueProp.Move,p.Creature,null,null);
-            Check(e.CurrentHp==h-15,"Curse combines multiplicatively with native vulnerable");
+            Check(e.CurrentHp==h-16,"Curse combines multiplicatively with native vulnerable");
 
             // A new combat and another player's power have independent branch clocks.
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.Musketeers); archer=p.Creature.GetPower<GeneralArcherTowerPower>()!;

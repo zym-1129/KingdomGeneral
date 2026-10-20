@@ -22,7 +22,7 @@ public abstract class GeneralHeroCard(string id) : GeneralCard(id)
         new DamageVar(Spec.Damage, Hero == GeneralHero.Veznan ? ValueProp.Move | ValueProp.Unblockable : ValueProp.Move),
         new BlockVar(Spec.Block, ValueProp.Move), new DynamicVar("Draw", Spec.Draw),
         new DynamicVar("Poison", Spec.Poison), new DynamicVar("Weak", Spec.Weak),
-        new DynamicVar("Burn", Spec.Burn), new DynamicVar("Heal", Spec.Heal)
+        new DynamicVar("Burn", Spec.Burn), new DynamicVar("Heal", Spec.Heal), new DynamicVar("Strength", Spec.Strength)
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [HoverTipFactory.FromPower(GeneralHeroCmd.Prototype(Hero))];
@@ -55,6 +55,12 @@ public abstract class GeneralHeroCard(string id) : GeneralCard(id)
         if (Spec.Heal > 0)
             foreach (var soldier in GeneralSoldierCmd.Active(Owner))
                 await CreatureCmd.Heal(soldier, DynamicVars["Heal"].BaseValue);
+        if (Spec.Strength > 0)
+            foreach (var soldier in GeneralSoldierCmd.Active(Owner))
+            {
+                await PowerCmd.Apply<StrengthPower>(context, soldier, DynamicVars["Strength"].BaseValue, Owner.Creature, this);
+                await GeneralSoldierPresentation.RefreshAttackIntent(soldier);
+            }
         if (Spec.Draw > 0) await CardPileCmd.Draw(context, DynamicVars["Draw"].BaseValue, Owner);
         if (Hero == GeneralHero.Denas) await GeneralSoldierCmd.Summon(context, Owner, 3);
         await GeneralHeroCmd.Switch(context, Owner, Hero, this, play);
@@ -66,7 +72,7 @@ public abstract class GeneralHeroCard(string id) : GeneralCard(id)
         if (Spec.UpDamage != Spec.Damage) DynamicVars.Damage.UpgradeValueBy(Spec.UpDamage - Spec.Damage);
         if (Spec.UpBlock != Spec.Block) DynamicVars.Block.UpgradeValueBy(Spec.UpBlock - Spec.Block);
         foreach (var (name, value) in new[] { ("Draw", Spec.UpDraw - Spec.Draw), ("Poison", Spec.UpPoison - Spec.Poison),
-            ("Weak", Spec.UpWeak - Spec.Weak), ("Burn", Spec.UpBurn - Spec.Burn), ("Heal", Spec.UpHeal - Spec.Heal) })
+            ("Weak", Spec.UpWeak - Spec.Weak), ("Burn", Spec.UpBurn - Spec.Burn), ("Heal", Spec.UpHeal - Spec.Heal), ("Strength", Spec.UpStrength - Spec.Strength) })
             if (value != 0) DynamicVars[name].UpgradeValueBy(value);
     }
 }

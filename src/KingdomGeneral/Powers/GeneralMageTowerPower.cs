@@ -65,5 +65,6 @@ public sealed class GeneralMageTowerPower : GeneralTowerPower
             if (Owner.Player is { } player) await GeneralSoldierCmd.SummonGargoyle(context, player);
         }
         await GeneralTowerCmd.RecordAction(context, Owner.Player!, Kind);
+        foreach (var hero in GeneralHeroCmd.All(Owner.Player!)) await hero.AfterMageActionOrSpell(context);
     }
 }

@@ -49,7 +49,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
         var troops = GeneralSoldierCmd.Active(Owner).ToArray();
         var hits = DesignId switch
         {
-            "GENERAL_ARROW_VOLLEY" or "GENERAL_ANTI_CAVALRY" or "GENERAL_BUILD_ARCHERS" => 2,
+            "GENERAL_ARROW_VOLLEY" or "GENERAL_ANTI_CAVALRY" or "GENERAL_BUILD_ARCHERS" or "GENERAL_SOUL_IMPACT" => 2,
             "GENERAL_REPEATING_CROSSBOW" => V(5, 6),
             "GENERAL_BRAVE_CHARGE" => troops.Length * V(2, 3),
             "GENERAL_DRAGON_BREATH" => 5,
@@ -61,7 +61,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
         if (Spec.Damage > 0)
         {
             var damage = DynamicVars.Damage.BaseValue;
-            if (DesignId == "GENERAL_FOREST_AMBUSH" && target?.Monster?.IntendsToAttack == false) damage += 6;
+            if (DesignId == "GENERAL_FOREST_AMBUSH" && target?.Monster?.IntendsToAttack == false) damage += V(6, 8);
             await Attack(context, play, damage, hits, target, DesignId == "GENERAL_BUILD_ARCHERS" || TargetType == TargetType.RandomEnemy);
         }
         if (DesignId == "GENERAL_FROZEN_FRONT" && target is { IsAlive: true })
@@ -93,7 +93,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
             case "GENERAL_REINFORCEMENTS":
                 for (var i = 0; i < V(1, 2); i++) await GeneralSoldierCmd.Summon(context, Owner, 1); break;
             case "GENERAL_RALLY":
-                await Command(context, troops, target);
+                await Command(context, troops, target, 2);
                 if (GeneralHeroCmd.All(Owner).Count > 0) await CardPileCmd.Draw(context, V(1, 2), Owner); break;
             case "GENERAL_ARTILLERY_COVER":
                 await AllDebuff<GeneralBurnPower>(context, V(4, 6) + (Owner.Creature.HasPower<GeneralArtilleryTowerPower>() ? V(2, 3) : 0)); break;
@@ -120,21 +120,28 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                 await PlayerCmd.GainEnergy(V(2, 3), Owner); await AllDebuff<StrengthPower>(context, 1); break;
             case "GENERAL_GARRISON":
                 foreach (var troop in troops)
-                { await CreatureCmd.Heal(troop, V(3, 4)); await CreatureCmd.GainBlock(troop, V(3, 4), ValueProp.Unpowered, null); } break;
+                { await CreatureCmd.Heal(troop, V(3, 5)); await CreatureCmd.GainBlock(troop, V(3, 5), ValueProp.Unpowered, null); } break;
             case "GENERAL_HELLFIRE_PILLAR":
                 await AllDebuff<WeakPower>(context, V(2, 3)); await AllDebuff<GeneralBurnPower>(context, V(4, 6)); break;
             case "GENERAL_FINISHING_FIRE": await Arrow(context, V(4, 5)); await AllDebuff<WeakPower>(context, V(2, 3)); break;
-            case "GENERAL_FOR_THE_KINGDOM": await PowerCmd.Apply<GeneralTurnTowerDamagePower>(context, Owner.Creature, V(6, 8), Owner.Creature, this); break;
+            case "GENERAL_FOR_THE_KINGDOM":
+                await PowerCmd.Apply<GeneralTurnTowerDamagePower>(context, Owner.Creature, V(6, 8), Owner.Creature, this);
+                for (var i = 0; i < 2; i++)
+                    foreach (var kind in Enum.GetValues<GeneralTowerKind>()) await GeneralTowerCmd.Act(context, Owner, kind);
+                break;
             case "GENERAL_EMERGENCY_MOBILIZATION":
                 foreach (var type in new[] { CardType.Attack, CardType.Skill, CardType.Power })
                     await Retrieve(context, Owner.PlayerCombatState!.DrawPile.Cards.Where(c => c.Type == type).ToArray(), 1); break;
             case "GENERAL_TIME_DISPATCH":
-                foreach (var spell in GeneralCooldownPile.For(Owner)!.Cards.OfType<GeneralSpellCard>().ToArray())
-                { spell.RemainingCooldown = 0; spell.EnergyCost.AddThisTurn(-V(1, 2)); await CardPileCmd.Add(spell, PileType.Hand); }
+                foreach (var spell in Owner.PlayerCombatState!.DrawPile.Cards.Concat(Owner.PlayerCombatState.DiscardPile.Cards)
+                    .Concat(GeneralCooldownPile.For(Owner)!.Cards).Where(c => c.Keywords.Contains(GeneralSpellKeywords.Spell)).ToArray())
+                { if (spell is GeneralSpellCard coolingSpell) coolingSpell.RemainingCooldown = 0; spell.EnergyCost.AddThisTurn(-V(1, 2)); await CardPileCmd.Add(spell, PileType.Hand); }
                 await GeneralCooldownPower.Synchronize(context, Owner); break;
             case "GENERAL_WE_CAN_HOLD":
                 await PowerCmd.Apply<StrengthPower>(context, Owner.Creature, 3, Owner.Creature, this);
-                await PowerCmd.Apply<DexterityPower>(context, Owner.Creature, 3, Owner.Creature, this); break;
+                await PowerCmd.Apply<DexterityPower>(context, Owner.Creature, 3, Owner.Creature, this);
+                for (var i = 0; i < 3; i++) await GeneralTowerCmd.Act(context, Owner, GeneralTowerKind.Barracks);
+                await Command(context, GeneralSoldierCmd.Active(Owner).ToArray(), times: 2); break;
             case "GENERAL_REBUILD_LINE":
                 await PlayerCmd.LoseGold(Math.Min(6, Owner.Gold), Owner);
                 for (var i = 0; i < 3; i++) await GeneralSoldierCmd.Summon(context, Owner, V(1, 2)); break;
@@ -179,8 +186,8 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
         : GeneralTowerCmd.Build(context, Owner, kind, this);
     private async Task Arrow(PlayerChoiceContext context, int times)
     { for (var i = 0; i < times; i++) if (Owner.Creature.GetPower<GeneralArcherTowerPower>() is { } arrow) await arrow.Act(context); }
-    private static async Task Command(PlayerChoiceContext context, IEnumerable<Creature> troops, Creature? target = null)
-    { foreach (var troop in troops) await GeneralSoldierCmd.Attack(context, troop, target); }
+    private static async Task Command(PlayerChoiceContext context, IEnumerable<Creature> troops, Creature? target = null, int times = 1)
+    { foreach (var troop in troops) for (var i = 0; i < times; i++) await GeneralSoldierCmd.Attack(context, troop, target); }
     private async Task Debuff<T>(PlayerChoiceContext context, Creature? target, int amount) where T : PowerModel
     { if (target is { IsAlive: true } && target.CombatState == CombatState) await PowerCmd.Apply<T>(context, target, amount, Owner.Creature, this); }
     private async Task AllDebuff<T>(PlayerChoiceContext context, int amount) where T : PowerModel

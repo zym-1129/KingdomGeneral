@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（箭塔与格挡调整）",
+  "name": "王国保卫战：将军（英雄与塔行动调整）",
   "author": "KingdomGeneral Mod Project",
-  "description": "箭塔不受力量和虚弱影响，保留易伤；防御姿态每次获得3格挡，保留分次结算。",
-  "version": "0.15.2",
+  "description": "调整英雄、法术与士兵联动，新增炮塔建造及命令群伤；本回合塔增伤覆盖所有士兵。",
+  "version": "0.16.0",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

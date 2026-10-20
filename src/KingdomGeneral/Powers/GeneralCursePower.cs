@@ -22,7 +22,7 @@ public sealed class GeneralCursePower : CustomPowerModel
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? play) => target == Owner && Owner.Side == CombatSide.Enemy
         && !props.HasFlag(GeneralTowerDamage.FixedArrow)
-        && (!(props.HasFlag(ValueProp.Unpowered) && props.HasFlag(ValueProp.Unblockable)) || props.HasFlag(GeneralTowerDamage.TowerEffect)) ? 1.25m : 1m;
+        && (!(props.HasFlag(ValueProp.Unpowered) && props.HasFlag(ValueProp.Unblockable)) || props.HasFlag(GeneralTowerDamage.TowerEffect)) ? 1.4m : 1m;
     public override async Task AfterSideTurnStart(CombatSide side,
         IReadOnlyList<Creature> participants, ICombatState state)
     {

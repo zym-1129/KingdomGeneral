@@ -139,7 +139,7 @@ public static class GeneralCombatPatches
     private static class ArrowVulnerable
     {
         private static void Prefix(ref ValueProp props)
-        { if (props.HasFlag(GeneralTowerDamage.FixedArrow)) props = (props & ~ValueProp.Unpowered) | ValueProp.Move; }
+        { if (props.HasFlag(GeneralTowerDamage.FixedArrow) || props.HasFlag(GeneralTowerDamage.CannonAction)) props = (props & ~ValueProp.Unpowered) | ValueProp.Move; }
     }
 
     [HarmonyPatch(typeof(StrengthPower), nameof(StrengthPower.ModifyDamageAdditive))]
