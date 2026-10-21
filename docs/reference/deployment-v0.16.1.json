@@ -1,6 +1,6 @@
 {
   "version": "0.16.1",
-  "status": "installed-awaiting-user-test",
+  "status": "replaced-before-acceptance",
   "implementationCommit": "fce8036",
   "userInstruction": "你部署我测试一下",
   "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
@@ -26,5 +26,7 @@
   "coreFilesVerified": 6,
   "otherModFilesVerified": 8,
   "gameAccepted": false,
-  "packageUpdated": false
+  "packageUpdated": false,
+  "supersededByVersion": "0.16.2",
+  "feedback": "用户确认只是Buff数字未变化，实际格挡尚未核对；修正版补充动态计数/悬停和状态刷新。"
 }

@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（士兵预览与法术研究修复）",
+  "name": "王国保卫战：将军（延迟格挡显示修复）",
   "author": "KingdomGeneral Mod Project",
-  "description": "修正士兵塔增伤预览及军团士兵延迟格挡来源；玄奥研究新增保留及本战冷却减1。",
-  "version": "0.16.1",
+  "description": "军团士兵Buff计数和悬停说明显示当前状态修正后的预计格挡，状态变化时仅刷新数字。",
+  "version": "0.16.2",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

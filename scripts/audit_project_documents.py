@@ -44,13 +44,18 @@ def main():
         current = texts[name].split('## 12. 工作记录')[0]
         assert '40%' in current and '46项' in current
     assert card_audit['smoke']['balance0160Cases'] == 46
-    if version == '0.16.1':
+    if version in {'0.16.1', '0.16.2'}:
         assert card_audit['smoke']['fix0161Cases'] == 32
         study = next(c for c in data['cards'] if c['id'] == 'GENERAL_ROYAL_RESERVES')
         assert set(study['keywords']) == {'保留', '消耗'} and '冷却减少1' in study['card_text']
         for name in NAMES:
             current = texts[name].split('## 12. 工作记录')[0]
             assert all(key in current for key in ['玄奥研究', '军团士兵', '坚定不移', '融入黑暗'])
+    if version == '0.16.2':
+        assert card_audit['smoke']['fix0162Cases'] == 14
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert '14项' in current and '预览' in current and '6/8基础' in current, name
     assert data['iv_tower_design_rules']['curse']['damage_multiplier'] == 1.4
     assert data['basic_tower_rules']['artillery'] == [3, 6, 9]
     assert '每次独立25%' in data['combat_effect_rules']['implementation'], 'Unrelated animation probability must stay unchanged'
@@ -194,6 +199,7 @@ def main():
                               'Git/ZIP/当前部署/待办', '全部历史记录的边界与原字节保留'])
     # The map names the existing original sections; it is not a revision appendix.
     markers = {
+        '军团士兵动态数字/悬停预览及状态变化刷新': ['- 本轮v0.16.2验证', 'v0.16.2补充显示', '军团士兵立即获得10/14'],
         '22张牌与英雄即时/驻场效果': ['- v0.16.0：', '17名常规英雄＋', '## 完整卡牌'],
         '炮塔I—IV主动行动/兵营命令/本回合士兵增伤': ['- 炮塔实际建设', '炮塔每次实际建设', '### 建设与切换规则'],
         '尼鲁持续至下次出牌/侏儒真实副本回收': ['- 尼鲁首次法术', '尼鲁即时10/12', '### 冷却缩减与费用规则'],
@@ -207,6 +213,7 @@ def main():
     }
     result['currentBuildVerification'] = dict(version=version, newBalanceCases=46, cards=98, descriptions=196,
                                             fix0161Cases=card_audit['smoke'].get('fix0161Cases', 0),
+                                            fix0162Cases=card_audit['smoke'].get('fix0162Cases', 0),
                                             gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else False,
                                             deploymentRetained=release.get('deployment', {}).get('keepDeployment', False) if release_path.exists() else False,
                                             deployedThisTask=(ROOT/f'docs/reference/deployment-v{version}.json').exists(), packagedThisTask=False)

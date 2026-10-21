@@ -33,6 +33,7 @@ public static class GeneralCombatPatches
         harmony.CreateClassProcessor(typeof(AttributedPoisonPreview)).Patch();
         GeneralHeroPortraits.Register(harmony);
         GeneralTowerIcons.Register(harmony);
+        GeneralNextTurnBlockDisplay.Register(harmony);
         GeneralTechnologyPortraits.Register(harmony);
         GeneralSoldierPresentation.Register(harmony);
         GeneralSoldierAnimations.Register(harmony);
