@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Hooks;
 
 namespace KingdomGeneral.Cards;
 
@@ -28,8 +29,16 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
     { 1 => GeneralSpellKeywords.Cooldown1, 3 => GeneralSpellKeywords.Cooldown3, 4 => GeneralSpellKeywords.Cooldown4, _ => GeneralSpellKeywords.Cooldown2 };
     public override IEnumerable<CardKeyword> CanonicalKeywords => Spec.Tower
         ? [..base.CanonicalKeywords, GeneralSpellKeywords.Tower] : base.CanonicalKeywords;
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [new DamageVar(Spec.Damage, ValueProp.Move), new BlockVar(Spec.Block, ValueProp.Move), new DynamicVar("Draw", Spec.Draw)];
+    protected override IEnumerable<DynamicVar> CanonicalVars
+    {
+        get
+        {
+            yield return new DamageVar(Spec.Damage, ValueProp.Move);
+            yield return new BlockVar(Spec.Block, ValueProp.Move);
+            yield return new DynamicVar("Draw", Spec.Draw);
+            if (DesignId == "GENERAL_SUPPLY_LINE") yield return new BlockVar("NextTurnBlock", 6, ValueProp.Move);
+        }
+    }
     private int V(int normal, int upgraded) => IsUpgraded ? upgraded : normal;
     protected override void OnUpgrade()
     {
@@ -37,6 +46,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
         if (Spec.UpDamage != Spec.Damage) DynamicVars.Damage.UpgradeValueBy(Spec.UpDamage - Spec.Damage);
         if (Spec.UpBlock != Spec.Block) DynamicVars.Block.UpgradeValueBy(Spec.UpBlock - Spec.Block);
         if (Spec.UpDraw != Spec.Draw) DynamicVars["Draw"].UpgradeValueBy(Spec.UpDraw - Spec.Draw);
+        if (DesignId == "GENERAL_SUPPLY_LINE") DynamicVars["NextTurnBlock"].UpgradeValueBy(2);
     }
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -66,8 +76,15 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
         }
         if (DesignId == "GENERAL_FROZEN_FRONT" && target is { IsAlive: true })
             await Attack(context, play, target.MaxHp * V(10, 15) / 100m, 1, target);
+        decimal nextTurnBlock = 0;
         if (Spec.Block > 0)
         {
+            // Snapshot both block values from the same play-time state. Unlike
+            // DodgeAndRoll, this card has different immediate/deferred bases.
+            // Read before immediate block consumes any first-card bonuses.
+            if (DesignId == "GENERAL_SUPPLY_LINE")
+                nextTurnBlock = Math.Max(0, Hook.ModifyBlock(CombatState, Owner.Creature,
+                    DynamicVars["NextTurnBlock"].BaseValue, ValueProp.Move, this, play, out _));
             var amount = DynamicVars.Block.BaseValue;
             var grants = DesignId == "GENERAL_HOLD_THE_LINE" ? 1 + troops.Length : 1;
             for (var i = 0; i < grants; i++)
@@ -105,8 +122,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                 await Retrieve(context, Owner.PlayerCombatState!.DiscardPile.Cards.ToArray(), V(1, 2)); break;
             case "GENERAL_SCOUT_REPORT": await PowerCmd.Apply<VigorPower>(context, Owner.Creature, V(2, 3), Owner.Creature, this); break;
             case "GENERAL_SUPPLY_LINE":
-                await PowerCmd.Apply<GeneralNextTurnBlockPower>(context, Owner.Creature, V(6, 8), Owner.Creature, this);
-                Owner.Creature.GetPower<GeneralNextTurnBlockPower>()?.Remember(play, V(6, 8)); break;
+                await PowerCmd.Apply<GeneralNextTurnBlockPower>(context, Owner.Creature, nextTurnBlock, Owner.Creature, this); break;
             case "GENERAL_FOCUSED_MEDITATION":
                 var cooling = GeneralCooldownPile.For(Owner)!.Cards.OfType<GeneralSpellCard>().Where(c => c.RemainingCooldown > 1).Cast<CardModel>().ToArray();
                 foreach (var card in await Select(context, cooling, 1))

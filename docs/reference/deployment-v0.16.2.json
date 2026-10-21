@@ -1,6 +1,6 @@
 {
   "version": "0.16.2",
-  "status": "installed-awaiting-user-test",
+  "status": "replaced-before-acceptance",
   "implementationCommit": null,
   "userInstruction": "继续此前部署测试：修复用户反馈的军团士兵Buff数字未变化",
   "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
@@ -27,5 +27,7 @@
   "otherModFilesVerified": 8,
   "gameAccepted": false,
   "packageUpdated": false,
-  "implementationState": "current-worktree-built-and-verified"
+  "implementationState": "current-worktree-built-and-verified",
+  "supersededByVersion": "0.16.3",
+  "feedback": "用户要求对齐闪躲翻滚：打出时锁定延迟格挡，否定上一版按下回合状态重算。"
 }

@@ -100,25 +100,25 @@ internal static class Fix0161Checks
             await PowerCmd.Apply<ShadowmeldPower>(context,p.Creature,1,null,null);
             await PowerCmd.Apply<UnmovablePower>(context,p.Creature,1,null,null);
             p.PlayerCombatState!.IncrementTurnNumber();
-            await p.Creature.GetPower<GeneralNextTurnBlockPower>()!.AfterSideTurnStart(CombatSide.Player,[p.Creature],s);
-            Check(p.Creature.Block==(upgraded?30:24),"next-turn block uses live Dexterity/Frail/Shadowmeld/Unmovable");
+            await p.Creature.GetPower<GeneralNextTurnBlockPower>()!.AfterBlockCleared(p.Creature);
+            Check(p.Creature.Block==(upgraded?16:12),"Unpowered payout ignores late Dexterity/Frail/Unmovable but preserves native Shadowmeld");
             Check(!p.Creature.HasPower<GeneralNextTurnBlockPower>(),"delayed block is consumed once");
             await PowerCmd.Remove(p.Creature.GetPower<FrailPower>()!);await PowerCmd.Remove(p.Creature.GetPower<ShadowmeldPower>()!);
             p.Creature.LoseBlockInternal(p.Creature.Block);
             await Cast(s.CreateCard(ModelDb.Card<GeneralDefend>(),p));
-            Check(p.Creature.Block==7,"delayed card block consumes Unmovable first-card quota");
+            Check(p.Creature.Block==14,"unpowered delayed block does not consume Unmovable first-card quota");
         }
         {
             var(s,p,e)=SpellCombatChecks.MakeCombat();
             await Cast(s.CreateCard(ModelDb.Card<GeneralSupplyLine>(),p));
             p.Creature.LoseBlockInternal(p.Creature.Block);
             // Acquire a source-sensitive native relic only after the original
-            // immediate block. Its next-turn hook must see the real skill card.
+            // play. Like DodgeAndRoll, locked Unpowered block ignores it.
             var relic=(Vambrace)ModelDb.Relic<Vambrace>().ToMutable();p.AddRelicInternal(relic);
             await relic.BeforeCombatStart();
             p.PlayerCombatState!.IncrementTurnNumber();
-            await p.Creature.GetPower<GeneralNextTurnBlockPower>()!.AfterSideTurnStart(CombatSide.Player,[p.Creature],s);
-            Check(p.Creature.Block==12,"source-sensitive Vambrace modifies delayed card block");
+            await p.Creature.GetPower<GeneralNextTurnBlockPower>()!.AfterBlockCleared(p.Creature);
+            Check(p.Creature.Block==6,"later source-sensitive Vambrace does not modify locked block");
         }
         {
             var(s,p,e)=SpellCombatChecks.MakeCombat();
@@ -128,8 +128,8 @@ internal static class Fix0161Checks
             await PowerCmd.Apply<DexterityPower>(context,p.Creature,2,null,null);
             await PowerCmd.Apply<UnmovablePower>(context,p.Creature,1,null,null);
             p.PlayerCombatState!.IncrementTurnNumber();
-            await p.Creature.GetPower<GeneralNextTurnBlockPower>()!.AfterSideTurnStart(CombatSide.Player,[p.Creature],s);
-            Check(p.Creature.Block==24,"two pending plays each gain Dexterity, only first consumes Unmovable double");
+            await p.Creature.GetPower<GeneralNextTurnBlockPower>()!.AfterBlockCleared(p.Creature);
+            Check(p.Creature.Block==12,"two play-time snapshots sum without later modifiers");
         }
         {
             var(s,p,e)=SpellCombatChecks.MakeCombat();

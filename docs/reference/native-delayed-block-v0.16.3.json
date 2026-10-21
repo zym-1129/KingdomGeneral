@@ -1,0 +1,48 @@
+{
+  "version": "0.16.3",
+  "date": "2026-10-22",
+  "assembly": "D:/steam/steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64/sts2.dll",
+  "assemblySha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9",
+  "nativeFlow": [
+    "DodgeAndRoll.OnPlay: GainBlock(BlockVar,cardPlay) result -> BlockNextTurnPower.Amount",
+    "BlockNextTurnPower.AfterBlockCleared: GainBlock(Amount,Unpowered,null) -> Remove"
+  ],
+  "generalAdaptation": "v0.16.3延迟格挡：已从现装sts2.dll核对DodgeAndRoll.OnPlay与BlockNextTurnPower.AfterBlockCleared，来源/程序集哈希见reference/native-delayed-block-v0.16.3.json。原版将GainBlock返回值存入Power.Amount，清除旧格挡后用Unpowered/null发放。军团士兵即时/延迟基础值不同，故在即时GainBlock前用同一CardPlay和Hook.ModifyBlock计算6/8延迟值，避免即时格挡的历史记录或次数消耗影响同张牌的第二个基础值；即时10/14仍由真实GainBlock处理加成及次数。专用NextTurnBlock BlockVar负责手牌预览及升级局部着色，升级只把该变量6改8。GeneralNextTurnBlockPower只存已修正的Amount，复用原版AfterBlockCleared→GainBlock(Unpowered,null)→Remove。已移除GeneralNextTurnBlockDisplay及其NPower生命周期补丁、动态Hook预览和_pending CardPlay队列；图标仍复用军团士兵科技图。坚定不移只在打出时计入卡牌格挡，延迟发放不占下一回合额度；融入黑暗原版对Unpowered仍生效，保留该行为。",
+  "semantics": "军团士兵立即获得10/14格挡，下回合基础获得6/8格挡，费用仍1。参照原版闪躲翻滚，打出时按敏捷、脆弱、坚定不移及适用遗物计算并锁定延迟值；例如打出时无加成锁定6，之后才获得脆弱，下回合仍为6，打出时已有脆弱则锁定4，即使之后移除脆弱仍为4。Buff数字和悬停显示锁定值，后续敏捷/脆弱变化不改数字。下回合沿原版AfterBlockCleared清除旧格挡后，以Unpowered及无CardPlay来源发放合计值，不再次计入敏捷/脆弱/坚定不移或消耗卡牌次数。融入黑暗的原版倍率不检查Move，若发放时仍存在，也会修正这次非卡牌格挡；此例外严格沿用原版。多张牌各在打出时计算后累加到Power.Amount，不保留真实CardPlay队列、不做未来动态预览。",
+  "tests": 30,
+  "red": ".work/fix0163-red.log",
+  "green": ".work/update-0163-smoke.log",
+  "renderingTested": false,
+  "sources": [
+    {
+      "type": "MegaCrit.Sts2.Core.Models.Cards.DodgeAndRoll",
+      "localPath": ".work\\native-block-0163\\MegaCrit.Sts2.Core.Models.Cards.DodgeAndRoll.decompiled.cs",
+      "sha256": "45ff5fda6906d29114e375cc8d3de70eb98b69b0d58dbdd8e5866d4fbb04ff0f"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.Powers.BlockNextTurnPower",
+      "localPath": ".work\\native-block-0163\\MegaCrit.Sts2.Core.Models.Powers.BlockNextTurnPower.decompiled.cs",
+      "sha256": "e314a9b65f0f75087ed8e14340474dd6fbf725ca09ad83adcd06e393d1ef38db"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.Powers.DexterityPower",
+      "localPath": ".work\\native-block-0163\\MegaCrit.Sts2.Core.Models.Powers.DexterityPower.decompiled.cs",
+      "sha256": "a85853d43e07a9e1789806dc0a1f31d6ace72b99011caf74de55e55e8a52359d"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.Powers.FrailPower",
+      "localPath": ".work\\native-block-0163\\MegaCrit.Sts2.Core.Models.Powers.FrailPower.decompiled.cs",
+      "sha256": "a7187047aa6f3d53e417189628c42f401cb7b4af58e7c19c3d9242d049a0a10d"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.Powers.UnmovablePower",
+      "localPath": ".work\\native-block-0163\\MegaCrit.Sts2.Core.Models.Powers.UnmovablePower.decompiled.cs",
+      "sha256": "3d6495f6229534346cfe0aa6565470621a7cd350aa12ed6416ef53ec4793406c"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.Powers.ShadowmeldPower",
+      "localPath": ".work\\native-block-0163\\MegaCrit.Sts2.Core.Models.Powers.ShadowmeldPower.decompiled.cs",
+      "sha256": "5616bd7f1cbe70f3aa0c3cf16dad66b6d0daf8bc4206d073b65939e9d7852c68"
+    }
+  ]
+}

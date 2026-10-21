@@ -37,7 +37,7 @@ Require(entry.CustomAttributes.Any(attribute => attribute.AttributeType.FullName
 var database = game.GetType("MegaCrit.Sts2.Core.Models.ModelDb", throwOnError: true)!;
 var names = new[]
 {
-    "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn",
+    "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn", "Cards.DodgeAndRoll", "Powers.BlockNextTurnPower",
     "Cards.Break", "Cards.Neutralize", "Cards.Suppress", "Cards.Unleash", "Cards.Protector", "Cards.FallingStar", "Cards.MeteorShower", "Cards.Dualcast", "Cards.Quadcast", "Cards.Doubt",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Relics.TouchOfOrobas", "Powers.FastenPower",
     "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
@@ -165,6 +165,8 @@ var heroAudioCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("H
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var balance0160Cases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("Balance0160Checks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
+var fix0163Cases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("Fix0163Checks", true)!
+    .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var fix0161Cases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("Fix0161Checks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var fix0162Cases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("Fix0162Checks", true)!
@@ -206,7 +208,7 @@ var selectionPosterCases = (int)Assembly.GetExecutingAssembly().GetType("Selecti
 var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("CharacterAnimationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
-Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, balance0160Cases, fix0161Cases, fix0162Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
+Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
     selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!

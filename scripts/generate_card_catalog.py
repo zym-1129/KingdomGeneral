@@ -156,6 +156,8 @@ def export_card(card):
         "GENERAL_ALLIANCE_OATH": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加{TowerDamage:diff()}点。",
     }
     description = multiplayer_text.get(card["id"], description)
+    if card['id'] == 'GENERAL_SUPPLY_LINE':
+        description = "获得{Block:diff()}点[gold]格挡[/gold]。\n下回合开始时，获得{NextTurnBlock:diff()}点[gold]格挡[/gold]。"
     targets = {"另一名存活玩家": "AnyAlly", "自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}
     # A soldier command still requires choosing the enemy that will receive its attack.
     target = "AnyEnemy" if card["id"] == "GENERAL_RALLY" else targets[card["target"]]

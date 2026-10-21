@@ -589,7 +589,7 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n下回合开始时，获得{IfUpgraded:show:8|6}点[gold]格挡[/gold]。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]。\n下回合开始时，获得{NextTurnBlock:diff()}点[gold]格挡[/gold]。",
     "baseText": "获得10点[gold]格挡[/gold]。\n下回合开始时，获得6点[gold]格挡[/gold]。",
     "upgradedText": "获得14点[gold]格挡[/gold]。\n下回合开始时，获得8点[gold]格挡[/gold]。",
     "implemented": true

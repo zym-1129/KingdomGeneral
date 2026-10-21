@@ -1,9 +1,9 @@
 {
   "id": "KingdomGeneral",
-  "name": "王国保卫战：将军（延迟格挡显示修复）",
+  "name": "王国保卫战：将军（延迟格挡原版规则修正）",
   "author": "KingdomGeneral Mod Project",
-  "description": "军团士兵Buff计数和悬停说明显示当前状态修正后的预计格挡，状态变化时仅刷新数字。",
-  "version": "0.16.2",
+  "description": "军团士兵参照闪躲翻滚，在打出时锁定延迟格挡，清除旧格挡后按已锁定数值获得格挡。",
+  "version": "0.16.3",
   "min_game_version": "0.111.0",
   "has_pck": false,
   "has_dll": true,

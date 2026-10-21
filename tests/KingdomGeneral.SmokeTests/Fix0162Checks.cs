@@ -15,6 +15,13 @@ internal static class Fix0162Checks
         var count=0;
         void Check(bool ok,string message){if(!ok)throw new InvalidOperationException("0.16.2: "+message);count++;}
         var context=new ThrowingPlayerChoiceContext();
+        string Describe(PowerModel power)
+        {
+            var text=power.Description;
+            typeof(PowerModel).GetMethod("AddDumbVariablesToDescription",BindingFlags.NonPublic|BindingFlags.Instance)!
+                .Invoke(power,[text,null]);
+            return text.GetFormattedText();
+        }
         foreach(var upgraded in new[]{false,true})
         {
             var(s,p,e)=SpellCombatChecks.MakeCombat();
@@ -27,19 +34,19 @@ internal static class Fix0162Checks
             var basis=upgraded?8:6;
             Check(power.DisplayAmount==basis,"unmodified counter matches base delayed block");
             await PowerCmd.Apply<DexterityPower>(context,p.Creature,2,null,null);
-            Check(power.DisplayAmount==basis+2,"counter updates after Dexterity changes");
-            Check(power.Description.GetFormattedText().Contains($"获得{basis+2}点"),"hover description uses modified preview, not raw Amount");
+            Check(power.DisplayAmount==basis,"counter keeps play-time snapshot after Dexterity changes");
+            Check(Describe(power).Contains($"获得{basis}点"),"hover description uses locked Amount");
             var hp=p.Creature.CurrentHp;var block=p.Creature.Block;var history=CombatManager.Instance.History.Entries.Count();
-            for(var i=0;i<20;i++){_=power.DisplayAmount;_=power.Description.GetFormattedText();}
+            for(var i=0;i<20;i++){_=power.DisplayAmount;_=Describe(power);}
             Check(power.Amount==basis&&p.Creature.CurrentHp==hp&&p.Creature.Block==block&&CombatManager.Instance.History.Entries.Count()==history,"preview does not grant block or mutate stacks/history");
             await PowerCmd.Apply<ShadowmeldPower>(context,p.Creature,1,null,null);
-            Check(power.DisplayAmount==(basis+2)*2,"Shadowmeld participates in displayed preview");
+            Check(power.DisplayAmount==basis,"later Shadowmeld does not change snapshot");
             await PowerCmd.Remove(p.Creature.GetPower<ShadowmeldPower>()!);
             await PowerCmd.Apply<FrailPower>(context,p.Creature,2,null,null);
-            Check(power.DisplayAmount==(int)((basis+2)*.75m),"Frail participates in displayed preview");
+            Check(power.DisplayAmount==basis,"later Frail does not change snapshot");
             p.Creature.LoseBlockInternal(p.Creature.Block);
             var preview=power.DisplayAmount;
-            await power.AfterSideTurnStart(CombatSide.Player,[p.Creature],s);
+            await power.AfterBlockCleared(p.Creature);
             Check(p.Creature.Block==preview,"actual next-turn block matches unchanged preview state");
         }
         return count;
