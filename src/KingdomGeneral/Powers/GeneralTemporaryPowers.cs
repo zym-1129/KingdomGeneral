@@ -38,11 +38,28 @@ public sealed class GeneralTurnTowerDamagePower : GeneralTemporaryPower
 }
 public sealed class GeneralNextTurnBlockPower : GeneralTemporaryPower
 {
+    private List<(int Amount, CardPlay Play)> _pending = [];
+    protected override void DeepCloneFields() { base.DeepCloneFields(); _pending = []; }
+    public void Remember(CardPlay play, int amount)
+    {
+        AssertMutable();
+        if (play.Card.Owner.Creature == Owner && amount > 0) _pending.Add((amount, play));
+    }
     public override List<(string, string)> Localization => [("title", "军团士兵"), ("description", "下回合开始时，获得{Amount}点[gold]格挡[/gold]。")];
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState state)
     {
         if (side != CombatSide.Player || !participants.Contains(Owner) || state != Owner.CombatState || !Owner.IsAlive) return;
-        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Move, null);
+        // Resolve each original play with next-turn modifiers. Preserve the real
+        // card source and BlockGained history; do not synthesize another play.
+        var pending = _pending.ToArray();
+        _pending.Clear();
+        foreach (var grant in pending)
+        {
+            if (!Owner.IsAlive || Owner.CombatState != state) break;
+            await CreatureCmd.GainBlock(Owner, grant.Amount, ValueProp.Move, grant.Play);
+        }
+        var untracked = Amount - pending.Sum(grant => grant.Amount);
+        if (untracked > 0 && Owner.IsAlive) await CreatureCmd.GainBlock(Owner, untracked, ValueProp.Move, null);
         await PowerCmd.Remove(this);
     }
 }

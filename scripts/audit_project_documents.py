@@ -44,6 +44,13 @@ def main():
         current = texts[name].split('## 12. 工作记录')[0]
         assert '40%' in current and '46项' in current
     assert card_audit['smoke']['balance0160Cases'] == 46
+    if version == '0.16.1':
+        assert card_audit['smoke']['fix0161Cases'] == 32
+        study = next(c for c in data['cards'] if c['id'] == 'GENERAL_ROYAL_RESERVES')
+        assert set(study['keywords']) == {'保留', '消耗'} and '冷却减少1' in study['card_text']
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert all(key in current for key in ['玄奥研究', '军团士兵', '坚定不移', '融入黑暗'])
     assert data['iv_tower_design_rules']['curse']['damage_multiplier'] == 1.4
     assert data['basic_tower_rules']['artillery'] == [3, 6, 9]
     assert '每次独立25%' in data['combat_effect_rules']['implementation'], 'Unrelated animation probability must stay unchanged'
@@ -186,6 +193,7 @@ def main():
                  for name,marker in zip(NAMES, starts)} for change,starts in markers.items()
     }
     result['currentBuildVerification'] = dict(version=version, newBalanceCases=46, cards=98, descriptions=196,
+                                            fix0161Cases=card_audit['smoke'].get('fix0161Cases', 0),
                                             gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else False,
                                             deploymentRetained=release.get('deployment', {}).get('keepDeployment', False) if release_path.exists() else False,
                                             deployedThisTask=False, packagedThisTask=False)

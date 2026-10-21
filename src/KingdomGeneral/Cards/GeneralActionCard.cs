@@ -20,7 +20,7 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
     public override List<(string, string)> Localization => [..base.Localization, ("selectionScreenPrompt", DesignId switch
     {
         "GENERAL_FOCUSED_MEDITATION" => "选择一张法术，减少其冷却。",
-        "GENERAL_ROYAL_RESERVES" => "选择一张法术，使其费用变为0。",
+        "GENERAL_ROYAL_RESERVES" => "选择一张法术，使其费用变为0且冷却减少1。",
         _ => "选择最多{Amount}张牌加入手牌。"
     })];
     public override int CooldownTurns => Spec.Cooldown;
@@ -104,7 +104,9 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
             case "GENERAL_ROTATE_GUARDS":
                 await Retrieve(context, Owner.PlayerCombatState!.DiscardPile.Cards.ToArray(), V(1, 2)); break;
             case "GENERAL_SCOUT_REPORT": await PowerCmd.Apply<VigorPower>(context, Owner.Creature, V(2, 3), Owner.Creature, this); break;
-            case "GENERAL_SUPPLY_LINE": await PowerCmd.Apply<GeneralNextTurnBlockPower>(context, Owner.Creature, V(6, 8), Owner.Creature, this); break;
+            case "GENERAL_SUPPLY_LINE":
+                await PowerCmd.Apply<GeneralNextTurnBlockPower>(context, Owner.Creature, V(6, 8), Owner.Creature, this);
+                Owner.Creature.GetPower<GeneralNextTurnBlockPower>()?.Remember(play, V(6, 8)); break;
             case "GENERAL_FOCUSED_MEDITATION":
                 var cooling = GeneralCooldownPile.For(Owner)!.Cards.OfType<GeneralSpellCard>().Where(c => c.RemainingCooldown > 1).Cast<CardModel>().ToArray();
                 foreach (var card in await Select(context, cooling, 1))
@@ -147,7 +149,10 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
                 for (var i = 0; i < 3; i++) await GeneralSoldierCmd.Summon(context, Owner, V(1, 2)); break;
             case "GENERAL_ROYAL_RESERVES":
                 foreach (var spell in await Select(context, Owner.PlayerCombatState!.Hand.Cards.Where(c => c != this && c.Keywords.Contains(GeneralSpellKeywords.Spell)).ToArray(), 1))
-                    spell.EnergyCost.SetThisCombat(0); break;
+                {
+                    spell.EnergyCost.SetThisCombat(0);
+                    if (spell is GeneralSpellCard coolingSpell) coolingSpell.ReduceCooldownThisCombat(1);
+                } break;
             default:
                 if (Type == CardType.Power) await GeneralPassivePower.Apply(context, Owner, DesignId, IsUpgraded, this);
                 break;

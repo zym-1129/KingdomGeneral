@@ -137,9 +137,10 @@ def audit(runtime, smoke_log):
     assert '[blue]2[/blue]/[blue]3[/blue]/[blue]4[/blue]' in powers['ArcherTower']['mechanic.description']
     sources = ['docs/design/general-cards.json', 'docs/design/general-cards.csv',
                'src/KingdomGeneral/Localization/zhs/cards.json', 'src/KingdomGeneral/Localization/zhs/powers.json',
+               'src/KingdomGeneral/Localization/zhs/monsters.json',
                'artifacts/KingdomGeneral/KingdomGeneral.dll', 'artifacts/KingdomGeneral/KingdomGeneral.json']
     sources += [str(p.relative_to(ROOT)).replace('\\', '/')
-                for group in ('Cards', 'Powers', 'Mechanics') for p in sorted((ROOT/'src/KingdomGeneral'/group).rglob('*.cs'))]
+                for group in ('Cards', 'Powers', 'Mechanics', 'Soldiers') for p in sorted((ROOT/'src/KingdomGeneral'/group).rglob('*.cs'))]
     release_path = ROOT/f'docs/releases/v{version}.json'
     accepted = release_path.exists() and json.loads(release_path.read_text('utf-8')).get('gameAcceptance', {}).get('confirmed', False)
     return dict(version=version, status='user-verified-deployment-retained' if accepted else 'local-verified-awaiting-game-feedback',

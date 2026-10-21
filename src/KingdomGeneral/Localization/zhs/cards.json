@@ -1145,11 +1145,12 @@
     "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [
+      "Retain",
       "Exhaust"
     ],
-    "description": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌，使其在本场战斗的费用变为0。",
-    "baseText": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌，使其在本场战斗的费用变为0。",
-    "upgradedText": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌，使其在本场战斗的费用变为0。",
+    "description": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌。\n本场战斗中，使其费用变为0，冷却减少1，最低为1。",
+    "baseText": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌。\n本场战斗中，使其费用变为0，冷却减少1，最低为1。",
+    "upgradedText": "选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌。\n本场战斗中，使其费用变为0，冷却减少1，最低为1。",
     "implemented": true
   },
   {
