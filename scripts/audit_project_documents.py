@@ -139,9 +139,22 @@ def main():
         after = json.loads((ROOT/release['deployment']['baselineAfter']).read_text('utf-8-sig'))
         assert before == after and len(before['game']) == 6 and len(before['existing_mods']) == 8
     else:
-        # A local implementation does not imply a new release or permission to
-        # replace an existing play deployment. Check built bytes separately.
-        assert '本轮仅生成本地v' + version + '构建' in overview
+        # A deployment-only request does not imply a new distributable ZIP.
+        deployment_path = ROOT/f'docs/reference/deployment-v{version}.json'
+        if deployment_path.exists():
+            deployment = json.loads(deployment_path.read_text('utf-8'))
+            assert deployment['status'] == 'installed-awaiting-user-test' and not deployment['gameAccepted']
+            assert not deployment['packageUpdated']
+            receipt = json.loads((ROOT/'.work/deployment/KingdomGeneral.json').read_text('utf-8-sig'))
+            assert receipt['status'] == deployment['status']
+            for item in deployment['runtimeFiles']:
+                assert digest(ROOT/'artifacts/KingdomGeneral'/item['file']) == item['sha256']
+                assert digest(Path(deployment['directory'])/item['file']) == item['sha256']
+            before = json.loads((ROOT/deployment['baselineBefore']).read_text('utf-8-sig'))
+            after = json.loads((ROOT/deployment['baselineAfter']).read_text('utf-8-sig'))
+            assert before == after and len(before['game']) == 6 and len(before['existing_mods']) == 8
+        else:
+            assert '本轮仅生成本地v' + version + '构建' in overview
         assert json.loads((ROOT/'artifacts/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version'] == version
         for n in ['artifacts/KingdomGeneral/KingdomGeneral.dll', 'artifacts/KingdomGeneral/KingdomGeneral.json']:
             assert digest(ROOT/n) == card_audit['sourceSha256'][n]
@@ -196,7 +209,7 @@ def main():
                                             fix0161Cases=card_audit['smoke'].get('fix0161Cases', 0),
                                             gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else False,
                                             deploymentRetained=release.get('deployment', {}).get('keepDeployment', False) if release_path.exists() else False,
-                                            deployedThisTask=False, packagedThisTask=False)
+                                            deployedThisTask=(ROOT/f'docs/reference/deployment-v{version}.json').exists(), packagedThisTask=False)
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:

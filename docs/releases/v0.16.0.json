@@ -1,6 +1,6 @@
 {
   "version": "0.16.0",
-  "status": "accepted-deployment-retained",
+  "status": "accepted-deployment-replaced",
   "acceptedTag": "v0.16.0",
   "acceptedCommit": "1e3aedb17f0078c40b23b26479d0ee3c4fc8410e",
   "archive": "KingdomGeneral-v0.16.0-试玩版.zip",
@@ -33,7 +33,7 @@
   "implementationCommit": "0bea56a",
   "policy": "User confirmed v0.16.0 test passed and explicitly requested keeping the deployment. Preserve installed binaries and the original ZIP; do not rebuild, redeploy, remove, or extend feedback to all save/multiplayer combinations.",
   "deployment": {
-    "status": "installed-accepted-retained",
+    "status": "removed-for-version-replacement",
     "directory": "D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral",
     "baselineBefore": ".work/deployment/game-balance-0160-before.json",
     "baselineAfter": ".work/deployment/game-balance-0160-after.json",
@@ -44,7 +44,11 @@
     "installedAt": "2026-10-20T20:16:59.8087181+08:00",
     "keepDeployment": true,
     "cleanupDeferredByUser": true,
-    "retentionInstruction": "保留当前部署，除非用户后续要求清理或替换，不自动执行Remove。"
+    "retentionInstruction": "保留当前部署，除非用户后续要求清理或替换，不自动执行Remove。",
+    "supersededByVersion": "0.16.1",
+    "replacementInstruction": "2026-10-21：你部署我测试一下",
+    "cleanupBaseline": ".work/deployment/game-balance-0160-cleanup.json",
+    "archivedReceipt": ".work/deployment/KingdomGeneral-v0.16.0-replaced.json"
   },
   "localVerification": {
     "cards": 98,
