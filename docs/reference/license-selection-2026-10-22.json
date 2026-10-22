@@ -23,5 +23,8 @@
   "deployed": false,
   "published": false,
   "historyRewritten": false,
-  "acceptedTagChanged": false
+  "acceptedTagChanged": false,
+  "recordScope": "Historical snapshot; not the current license or current draft attachments.",
+  "supersededCurrentLicenseRecord": "docs/reference/license-noncommercial-2026-10-22.json",
+  "currentReleaseLicenseRecord": "docs/reference/github-license-update-2026-10-22.json"
 }

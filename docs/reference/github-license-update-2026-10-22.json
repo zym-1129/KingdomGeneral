@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-22",
+  "repository": "zym-1129/KingdomGeneral",
+  "private": true,
+  "releaseId": 420333643,
+  "draft": true,
+  "tag": "v0.16.3",
+  "tagTarget": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
+  "htmlUrl": "https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50",
+  "codeLicense": "PolyForm-Noncommercial-1.0.0",
+  "assets": [
+    {
+      "id": 665032829,
+      "name": "LICENSE",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5",
+      "serverDigestVerified": true
+    },
+    {
+      "id": 665033104,
+      "name": "NOTICE.md",
+      "bytes": 4814,
+      "sha256": "c04bf8179febac559bb6ed9dcc8fdc28096292273b3f0239e015afe39bf5a00b",
+      "serverDigestVerified": true
+    }
+  ],
+  "testedZipAndChecksumUnchanged": true,
+  "oldMitRightsNotRetroactivelyRevoked": true,
+  "published": false
+}

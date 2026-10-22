@@ -89,5 +89,8 @@
     "zip": "KingdomGeneral-v0.16.3-playtest.zip",
     "localZip": "artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip",
     "reason": "GitHub sanitizes non-ASCII asset names; only remote ZIP metadata renamed, ZIP bytes unchanged. Remote checksum names the ASCII download; original local checksum retained."
-  }
+  },
+  "recordScope": "Historical snapshot; not the current license or current draft attachments.",
+  "supersededCurrentLicenseRecord": "docs/reference/license-noncommercial-2026-10-22.json",
+  "currentReleaseLicenseRecord": "docs/reference/github-license-update-2026-10-22.json"
 }

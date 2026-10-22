@@ -52,7 +52,7 @@ def main():
             note = 'User confirms online origin and no longer remembers the original post. Visible watermark: 贴吧 @皇家守卫军吧. Live-action image composite with gem and subtitles; watermark does not establish authorship or permission. Original URL/author/license unknown.'
         elif card_id == 'GENERAL_HERO_ROTATION':
             category = 'fl-mod-game-screenshot-collage'
-            note = 'User confirms collage of screenshots from the FL modified game. Exact modification/version, contributors and added-media permission unverified.'
+            note = 'User attributes the FL modification to Tieba account 流辉一枪349. Corroborated by indexed creator-owned Bilibili description; exact installed version, upstream contributors and added-media permission remain unverified.'
         elif card_id in comic_captures:
             category = 'user-reported-game-comic-capture'
             note = 'User believes this is an in-game capture; visual review confirms a comic-panel image. Exact original game, panel binding, crop and any prior edits not independently matched.'
@@ -69,13 +69,21 @@ def main():
     result = {'date':'2026-10-22','scope':'All 98 current card portraits; shared hero files are counted once per card usage',
         'cards':98,'categories':dict(Counter(item['category'] for item in routes.values())),
         'entries':[{'id':card['id'],'name':card['name'],**routes[card['id']]} for card in cards],
+        'flSource': {'account':'流辉一枪349','platform':'Baidu Tieba (user attribution); matching creator-owned Bilibili result',
+            'creatorVideo':'https://www.bilibili.com/video/BV1LxNmeFE7q/',
+            'releasePostLinkedByCreator':'https://tieba.baidu.com/p/9480183972',
+            'version7Post':'https://tieba.baidu.com/p/10855814017?see_lz=1',
+            'verification':'Creator video description available in search index; direct Bilibili open returned 412 and Tieba open returned 403. Local installed FL version not matched.',
+            'redistributionPermissionConfirmed':False},
         'permissionReview': {
             'ironhideTerms':'https://www.ironhidegames.com/policies/termsofservice',
             'ironhideContact':'https://www.ironhidegames.com/ContactUs',
             'ironhideFanArtContest':'https://www.ironhidegames.com/News/Details/506',
             'megaCritCommunity':'https://www.megacrit.com/community/',
             'sts2Workshop':'https://steamcommunity.com/app/2868840/workshop/',
-            'finding':'Official fan-art events and host-game mod support were found, but no blanket permission covering redistribution of these extracted Kingdom Rush media in this STS2 mod was established. No contact messages sent.'},
+            'officialMediaPolicyReview':'docs/IRONHIDE_MEDIA_POLICY.md',
+            'presskitUsageStatementFound':True,
+            'finding':'Official presskit pages allow specified media/fan-site/forum uses, while Genesis presskit specifies press-related use only. Applicability to this mod\'s installation-extracted sprite/audio/music and cross-game distribution is not explicitly established. No contact messages sent.'},
         'scopeLimits':'Provenance routing and byte hashes only; not an ownership determination, grant, or comprehensive legal assessment.'}
     output = ROOT/'docs/reference/public-card-art-sources-2026-10-22.json'
     output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -93,7 +101,7 @@ def main():
     for card in result['entries']:
         rows.append('| '+card['name']+' | '+labels[card['category']]+' | `'+card['path']+'` |')
     rows += ['', '天意宝石：用户确认来自网上且不记得原帖，图上可见“贴吧 @皇家守卫军吧”水印；原作者、影视/合成底图出处、原帖URL及许可仍未知。水印不是授权证明。',
-        '', '6元3士兵、王国防空战、别再点羊了按用户说明归为游戏画面拼接；双英雄模式为FL改版截图拼接，具体改版/作者/新增素材许可未核对。其余5张用户推测来自游戏；逐图目视区分2张游戏/UI截图与3张漫画画面，原始版本、帧绑定及是否二次加工尚未独立匹配。',
+        '', '6元3士兵、王国防空战、别再点羊了按用户说明归为游戏画面拼接；双英雄模式为FL改版截图拼接，来源署名为用户提供的贴吧账号“流辉一枪349”，其作者视频简介检索结果可佐证，具体安装版本、上游贡献与新增媒体发布条件未确认。其余5张用户推测来自游戏；逐图目视区分2张游戏/UI截图与3张漫画画面，原始版本、帧绑定及是否二次加工尚未独立匹配。',
         '', '详细原作版本、绑定、哈希与核对边界见[结构化清单](reference/public-card-art-sources-2026-10-22.json)。']
     (ROOT/'docs/PUBLIC_CARD_ART.md').write_text('\n'.join(rows)+'\n',encoding='utf-8')
     print(json.dumps({'cards':98,'categories':result['categories']},ensure_ascii=False))

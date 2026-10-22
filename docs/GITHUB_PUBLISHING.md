@@ -1,6 +1,6 @@
 # 第一次上传GitHub
 
-本指南对应当前本地项目及v0.16.3。2026-10-22已确认计划为“整理好素材和历史后再公开”；用户已创建私有仓库[zym-1129/KingdomGeneral](https://github.com/zym-1129/KingdomGeneral)并提供地址，origin已配置，main和既有v0.16.3附注标签已推送，远程引用已核对。原已测ZIP、同名SHA256、LICENSE和NOTICE已上传至[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-6b5a7c80a1356cf681fe)，4件附件的大小及服务端SHA256已核对。结果见[上传记录](reference/github-upload-2026-10-22.json)。草稿未发布，公开可见性保持关闭，本地历史未重写。
+本指南对应当前本地项目及v0.16.3。2026-10-22已确认计划为“整理好素材和历史后再公开”；用户已创建私有仓库[zym-1129/KingdomGeneral](https://github.com/zym-1129/KingdomGeneral)并提供地址，origin已配置，main和既有v0.16.3附注标签已推送，远程引用已核对。原已测ZIP、同名SHA256、LICENSE和NOTICE已上传至[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)，4件附件的大小及服务端SHA256已核对。结果见[上传记录](reference/github-upload-2026-10-22.json)。草稿未发布，公开可见性保持关闭，本地历史未重写。
 
 ## 已准备的文件
 
@@ -10,12 +10,12 @@
 | [CHANGELOG.md](../CHANGELOG.md) | 已验收版本的主要变化 |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | 本地构建、验证、文档同步和贡献约定 |
 | [NOTICE.md](../NOTICE.md) | 自编代码、原作素材与依赖的来源和许可边界 |
-| [LICENSE](../LICENSE) | MIT许可证，适用范围见NOTICE |
+| [LICENSE](../LICENSE) | PolyForm Noncommercial 1.0.0许可证，适用范围见NOTICE |
 | [.gitignore](../.gitignore) | 忽略构建产物、临时文件及本机凭据 |
 | [.github/ISSUE_TEMPLATE](../.github/ISSUE_TEMPLATE) | 问题反馈与改进建议表单 |
 | [.github/PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) | 代码贡献说明模板 |
 
-用户已明确选择MIT，根目录`LICENSE`已生成，允许对适用的原创代码修改、分发及商业使用，须按条款保留版权与许可声明。原作图片、动画和音频以及其他第三方内容不因此获得重新授权；适用范围见NOTICE。[GitHub许可证说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+用户现已明确选择PolyForm Noncommercial 1.0.0，根目录LICENSE已替换为官方原文。本项目不用于商业盈利；适用原创代码的修改版和二创同样不得用于商业盈利，分发须提供条款及Required Notice。旧版MIT授权不追溯撤销；当前许可不替第三方素材授权。原作图片、动画和音频以及其他第三方内容不因此获得重新授权；适用范围见NOTICE。[GitHub许可证说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 
 ## 当前仓库检查结果
 
@@ -37,9 +37,9 @@ GitHub网页直接添加文件的上限为25MiB，普通Git拒绝超过100MiB的
 
 ## 公开准备已完成的整理
 
-[公开范围审阅](PUBLIC_PREPARATION.md)与[逐文件审计](reference/public-preparation-2026-10-22.json)现已生成：817份素材/来源文件分类，144提交/2790 blob的限定凭据扫描，完整私有bundle备份，以及319文件、单提交、无媒体的独立源码候选ZIP。原开发历史和现有私有Release不变。候选需要另行恢复461份私有运行输入，不能直接构建完整Mod；源码同步与安全恢复等10项检查通过，这些检查针对备用副本；完整素材候选的独立构建见下一段，未部署游戏。
+[公开范围审阅](PUBLIC_PREPARATION.md)与[逐文件审计](reference/public-preparation-2026-10-22.json)现已生成：817份素材/来源文件分类，144提交/2790 blob的限定凭据扫描，完整私有bundle备份，以及319文件、单提交、无媒体的独立源码候选ZIP（现已换为非商业许可候选）。原开发历史和现有私有Release不变。候选需要另行恢复461份私有运行输入，不能直接构建完整Mod；源码同步与安全恢复等10项检查通过，这些检查针对备用副本；完整素材候选的独立构建见下一段，未部署游戏。
 
-用户现已选择公开完整Mod与素材、先核对范围，无媒体源码仅为备用。另已准备含461份运行输入、782文件的完整本地源码候选，Release构建0警告0错误，不替换现装或原已测试玩ZIP；来源逐项表见[98卡图来源](PUBLIC_CARD_ART.md)，包含天意宝石原帖未知及FL改版来源等缺项。完整候选与原试玩DLL均尚未在本次核对中建立全部媒体发布依据，继续保持私有。如沿用现有地址，要另外规划私有档案迁移、远程ref/标签/草稿和旧对象处理；本轮不执行强推、删除或公开。两份历史草稿、原作媒体和网上图片不因新目录删除或MIT声明自动从旧历史消失。
+用户现已选择公开完整Mod与素材、先核对范围，无媒体源码仅为备用。另已准备含461份运行输入、783文件的现行非商业完整本地源码候选；构建相关305文件与此前成功候选逐字节一致，此前Release构建0警告0错误，本轮未重新构建，不替换现装或原已测试玩ZIP；来源逐项表见[98卡图来源](PUBLIC_CARD_ART.md)，包含天意宝石原帖未知及FL改版具体版本及媒体授权等缺项（作者已署名流辉一枪349）。完整候选与原试玩DLL均尚未在本次核对中建立全部媒体发布依据，继续保持私有。如沿用现有地址，要另外规划私有档案迁移、远程ref/标签/草稿和旧对象处理；本轮不执行强推、删除或公开。两份历史草稿、原作媒体和网上图片不因新目录删除或代码许可声明自动从旧历史消失。
 
 ## 先确定上传范围
 
@@ -47,7 +47,7 @@ GitHub网页直接添加文件的上限为25MiB，普通Git拒绝超过100MiB的
 
 1. 保留当前本地仓库、历史标签、现装v0.16.3及已测ZIP。不要为了首次上传删除 `.git`、重置已有提交或移动验收标签。
 2. 将原作提取的素材、自制/生成素材、来源记录和历史草稿分开核对。当前来源目录并不代表已经获得公开再分发许可；不能只加NOTICE后就认为授权完成。
-3. 原创代码许可证已选MIT；继续确认公开仓库是否包含原作素材及对应范围。源码使用 `Assets`中的内嵌资源，排除素材后要明确说明构建需要另行准备资源，不能声称克隆后直接生成完整Mod。
+3. 原创代码许可证现为PolyForm Noncommercial 1.0.0；继续确认公开仓库是否包含原作素材及对应范围。源码使用 `Assets`中的内嵌资源，排除素材后要明确说明构建需要另行准备资源，不能声称克隆后直接生成完整Mod。
 4. 如果完整历史不适合公开，另建一个**独立的公开源码仓库**，从经过选择的当前文件开始；原本地完整开发仓库继续保留。这个方案不需要破坏或重写本地验收历史，但公开副本需要单独核对文件、依赖及构建说明。
 5. 若先在GitHub建立私有仓库保存完整项目，之后切换公开前仍需检查所有可达历史；不能只清理最新文件夹就直接切换可见性。
 
@@ -60,7 +60,7 @@ GitHub网页直接添加文件的上限为25MiB，普通Git拒绝超过100MiB的
 - 名称可以用 `KingdomGeneral` 或 `sts2-kingdom-general`。
 - 描述可以填：`Slay the Spire 2 character mod inspired by Kingdom Rush.`
 - 按当前计划先选Private；整理完成后再评估公开。
-- **不要勾选自动创建README、.gitignore或许可证**，因为本地已经有对应文件，本地已包含MIT许可证。
+- **不要勾选自动创建README、.gitignore或许可证**，因为本地已经有对应文件，本地已包含PolyForm Noncommercial 1.0.0许可证。
 
 创建后复制自己的HTTPS仓库地址，例如 `https://github.com/YOUR_NAME/KingdomGeneral.git`。这里的 `YOUR_NAME`是示例，不能原样执行。
 
@@ -92,11 +92,11 @@ git push origin v0.16.3
 
 代码推送与试玩包上传是两个步骤。公开下载试玩包前，也需要确认包中所含素材的发布范围；DLL已经内嵌图片、动画和音频。
 
-当前[v0.16.3草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-6b5a7c80a1356cf681fe)已创建并完成附件校验，无需重复新建。保持草稿时只有相应仓库权限的账号可查看；若以后要让朋友下载，需按计划准备发布并设置其访问权限。手动创建后续版本时，在仓库Releases页面选择“Draft a new release”：
+当前[v0.16.3草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)已创建并完成附件校验，无需重复新建。保持草稿时只有相应仓库权限的账号可查看；若以后要让朋友下载，需按计划准备发布并设置其访问权限。手动创建后续版本时，在仓库Releases页面选择“Draft a new release”：
 
 1. 选择已经推送的 `v0.16.3` 标签，标题填“王国保卫战：将军 v0.16.3”。
 2. 发布说明可使用 [v0.16.3发布说明](releases/GITHUB_v0.16.3.md)。
-3. 将本机 `artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip` 和同名 `.zip.sha256`拖到附件区域，并附上适用的LICENSE及NOTICE；当前草稿的4件附件均已上传。GitHub会清理中文附件名，因此远程ZIP统一为`KingdomGeneral-v0.16.3-playtest.zip`，远程校验文件使用相同英文名；本地中文ZIP及其校验文件不变，ZIP内容逐字节一致。
+3. 将本机 `artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip` 和同名 `.zip.sha256`拖到附件区域，并附上适用的LICENSE及NOTICE；当前草稿的4件附件均已上传，LICENSE与NOTICE现按非商业版本更新，初次上传记录仅为历史快照，当前附件哈希见reference/github-license-update-2026-10-22.json。GitHub会清理中文附件名，因此远程ZIP统一为`KingdomGeneral-v0.16.3-playtest.zip`，远程校验文件使用相同英文名；本地中文ZIP及其校验文件不变，ZIP内容逐字节一致。
 4. 核对标签和附件后保存草稿，再按准备好的发布范围选择发布。代码仓库里的 `artifacts`仍保持忽略，不需要强行 `git add -f`。
 
 试玩ZIP共93,215,788字节，SHA256为：
@@ -111,4 +111,4 @@ dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100
 
 卡牌目录及对白同步检查可从源码运行。完整构建、素材提取和SmokeTests依赖本机游戏/BaseLib/素材档案；部分测试仍有固定安装路径，文档全文审计还使用本地历史及未入库的 `.work`报告。本轮没有添加“上传游戏DLL到Actions”的流程，也没有把云端无法执行的测试标成通过。
 
-本次在仓库配套文件中加入MIT许可证及适用范围说明；现装v0.16.3、试玩ZIP、已验收标签及游戏本体保持原件，旧包未因此包含新的LICENSE文件。公开发布时，源码和安装包须提供相应版权及许可声明。
+本次在仓库配套文件中加入PolyForm Noncommercial 1.0.0许可证及适用范围说明；现装v0.16.3、试玩ZIP、已验收标签及游戏本体保持原件，旧包未因此包含新的LICENSE文件。公开发布时，源码和安装包须提供相应版权及许可声明。

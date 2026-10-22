@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-22",
+  "scope": "Official Ironhide site, officially linked game presskits, creator page, contest rules and support; no outbound messages",
+  "positivePresskitStatementFound": true,
+  "sources": [
+    {"url": "https://www.ironhidegames.com/Games/kingdom-rush-frontiers", "status": "read", "finding": "Presskit assets stated usable for press, fan sites, forums, etc.; target presskit page returned 404"},
+    {"url": "https://www.ironhidegames.com/Games/kingdom-rush-vengeance", "status": "read", "finding": "Presskit usage statement; link to official Vengeance presskit"},
+    {"url": "https://www.ironhidegames.com/Games/kingdom-rush-genesis", "status": "read", "finding": "Presskit usage statement; link to official Genesis presskit"},
+    {"url": "https://www.kingdomrushgenesis.com/presskit", "status": "read", "finding": "Press-related use only; page lists brand assets, screenshots, characters, promo art and trailer; archive labelled 170MB"},
+    {"url": "https://presskit.kingdomrushvengeance.com/", "status": "read-after-initial-timeout", "finding": "Page lists logo, icon, screenshots, hero/tower spotlights and trailers; archive labelled 661MB"},
+    {"url": "https://www.kingdomrushgenesis.com/Creators/", "status": "read", "finding": "Video/streamer program; no explicit cross-game mod redistribution scope found"},
+    {"url": "https://www.ironhidegames.com/policies/termsofservice", "status": "read", "finding": "Retains content rights, describes limited personal/noncommercial use and copying/distribution restrictions"},
+    {"url": "https://www.ironhidegames.com/News/Details/506", "status": "read", "finding": "Specific fan-art contest, not a general game-media redistribution license; AI restriction belongs to this contest"},
+    {"url": "https://support.ironhidegames.com/support/solutions/articles/4000179375-how-can-i-get-in-touch-", "status": "read", "finding": "Official contact routes; no contact sent"}
+  ],
+  "presskitArchivesDownloaded": false,
+  "runtimeAssetsMatchedToPresskit": false,
+  "blanketExtractedMediaCrossGamePermissionEstablished": false,
+  "conclusion": "Positive presskit usage statements exist. Their applicability to this mod's installation-extracted sprite frames/audio/music and cross-game GitHub/DLL distribution is not explicitly established by the pages reviewed. This is a scope finding, not a legal determination.",
+  "contactMessagesSent": false,
+  "repositoryVisibilityChanged": false
+}

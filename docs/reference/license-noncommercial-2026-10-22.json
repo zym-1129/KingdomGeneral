@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-22",
+  "license": "PolyForm Noncommercial License 1.0.0",
+  "spdx": "PolyForm-Noncommercial-1.0.0",
+  "userInstruction": "公开不能用于商业盈利，二创也不可以用于商业盈利；所有现行许可换为新版，README声明项目不盈利",
+  "source": "https://raw.githubusercontent.com/polyformproject/polyform-licenses/1.0.0/PolyForm-Noncommercial-1.0.0.md",
+  "officialPage": "https://github.com/polyformproject/polyform-licenses/blob/1.0.0/PolyForm-Noncommercial-1.0.0.md",
+  "licenseSha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5",
+  "standardTextModified": false,
+  "requiredNotice": "Required Notice: Copyright (c) 2026 KingdomGeneral contributors",
+  "scope": "Maintainer-licensable original software, build scripts, tests and corresponding original documentation; third-party content and media excluded.",
+  "history": "Supersedes current MIT choice; previously granted MIT rights are not retroactively revoked. Accepted tags and tested artifacts remain byte-identical. New local publication candidates start fresh under the new license; old MIT staging commits are not imported.",
+  "thirdPartyMediaAuthorizationResolved": false,
+  "repositoryVisibilityChanged": false,
+  "releasePublished": false,
+  "previousSelectionRecord": "docs/reference/license-selection-2026-10-22.json"
+}

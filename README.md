@@ -1,5 +1,7 @@
 # 王国保卫战：将军
 
+本项目为非营利同人项目，不用于商业盈利。基于本项目的修改版和二次创作也不得用于商业盈利；具体适用范围、许可用途及例外以[LICENSE](LICENSE)和[NOTICE](NOTICE.md)为准。
+
 《杀戮尖塔2》的自定义角色Mod。将军是《王国保卫战》关卡简介中对玩家指挥官的称呼：召集英雄与士兵、修筑防御塔，并用需要冷却的法术指挥战斗。
 
 这是非官方同人项目，与Mega Crit、Ironhide Game Studio没有官方隶属关系。
@@ -27,7 +29,7 @@
 
 ## 下载与安装
 
-仓库发布后，请在GitHub页面的 **Releases** 下载 `KingdomGeneral-v0.16.3-playtest.zip`。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。源码和v0.16.3标签已上传，试玩ZIP与校验文件已存入[Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-6b5a7c80a1356cf681fe)。仓库保持私有，草稿尚未发布；玩家公开下载仍未开放，详情见[上传记录](docs/reference/github-upload-2026-10-22.json)。
+仓库发布后，请在GitHub页面的 **Releases** 下载 `KingdomGeneral-v0.16.3-playtest.zip`。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。源码和v0.16.3标签已上传，试玩ZIP与校验文件已存入[Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)。仓库保持私有，草稿尚未发布；玩家公开下载仍未开放，详情见[上传记录](docs/reference/github-upload-2026-10-22.json)。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。
@@ -81,9 +83,11 @@ python scripts/sync_dialogue_catalog.py --check
 
 ## 素材与许可
 
-维护者有权许可且未另行标注的原创软件代码采用 [MIT License](LICENSE)：允许使用、复制、修改、分发及商业使用，须按条款保留版权与许可证声明。适用范围见 [NOTICE](NOTICE.md)。
+本项目为非营利同人项目，不用于商业盈利。基于本项目的修改版和二次创作也不得用于商业盈利；具体适用范围、许可用途及例外以[LICENSE](LICENSE)和[NOTICE](NOTICE.md)为准。
 
-原作图片、动画、音频、角色、商标及其他第三方内容不因本项目的MIT声明获得重新授权。借用代码与重新使用原作素材，应分别核对各自条件。
+维护者有权许可且未另行标注的原创代码、构建脚本、测试及对应原创文档采用 [PolyForm Noncommercial License 1.0.0](LICENSE)。允许在许可范围内学习、游玩、修改和非商业分发；不得将适用内容及其修改版用于商业盈利，分发时须附许可条款及Required Notice。此为非商业源码可用许可，不是允许商业使用的MIT许可。
+
+原作图片、动画、音频、角色、商标及其他第三方内容不因本项目的新许可获得重新授权。旧版已授出的MIT权利不因本次变更追溯撤销；历史版本应核对其当时许可。借用代码与重新使用原作素材，须分别核对条件。
 
 本次许可文件加入当前源码，已验收的v0.16.3标签和试玩ZIP保持原件；当前ZIP未因本次文档变动而新增许可证附件。
 
