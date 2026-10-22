@@ -183,7 +183,7 @@
 - `generate_card_catalog.py`同步98张本地化并只创建缺失模型，不覆盖既有逻辑；Build-General.ps1先--check。对白改总览原段后运行`sync_dialogue_catalog.py`。
 - 三文档维护必须执行本文开头的优先工作守则，以及[开发文档第7.1节](docs/DEVELOPMENT.md#71-三份文档同步与完成核验)；保存、磁盘回读、差异核对和适用检查均为完成条件，不能只更新页首状态。
 - Git跟踪源码/脚本/测试/正式数据/文档，忽略.work、artifacts、bin/obj、依赖程序集、反编译材料及个人缓存。仅管理本地仓库；远程创建/推送需另有用户指示。
-- GitHub配套资料已补齐：根README（海报/机制/安装）、NOTICE、CONTRIBUTING、CHANGELOG、Issue/PR模板及docs/GITHUB_PUBLISHING.md和Release说明。已只读参考本机Hoshino的README/忽略规则/工程及跟踪清单；不照搬其忽略全部Python的规则，也不改将军DLL内嵌资源结构。用户计划整理素材和历史后公开；已按用户最新选择添加MIT LICENSE（2026 KingdomGeneral contributors），适用范围见NOTICE，未创建远程、推送、发布或重写历史。原作素材及历史归档的公开范围仍待确认，不能把本轮文件准备称为公开授权完成。
+- GitHub配套资料已补齐：根README（海报/机制/安装）、NOTICE、CONTRIBUTING、CHANGELOG、Issue/PR模板及docs/GITHUB_PUBLISHING.md和Release说明。已只读参考本机Hoshino的README/忽略规则/工程及跟踪清单；不照搬其忽略全部Python的规则，也不改将军DLL内嵌资源结构。用户计划整理素材和历史后公开；已按用户最新选择添加MIT LICENSE（2026 KingdomGeneral contributors），适用范围见NOTICE，已按用户提供地址配置origin=https://github.com/zym-1129/KingdomGeneral.git，已核实私有/空仓库/推送权限，首次推送尚在准备，未公开或重写历史；进度见docs/reference/github-upload-2026-10-22.json。原作素材及历史归档的公开范围仍待确认，不能把本轮文件准备称为公开授权完成。
 - 游戏复测通过后默认：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。若用户明确保留部署，则只读核验已测文件与原基线后保存验收，不执行Remove；v0.16.0采用此例外。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，当前用户验收版本及开发构建均为v0.16.3；纯文档整理不升游戏版本，验收标签在本轮实际提交成功后创建，不在文档预填未知提交号。
 
 ## 部署与下一步

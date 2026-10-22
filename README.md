@@ -27,7 +27,7 @@
 
 ## 下载与安装
 
-仓库发布后，请在GitHub页面的 **Releases** 下载 `KingdomGeneral-v0.16.3-试玩版.zip`。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。目前仓库发布准备已完成配套说明，尚未上传或建立在线下载地址。
+仓库发布后，请在GitHub页面的 **Releases** 下载 `KingdomGeneral-v0.16.3-试玩版.zip`。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。当前仓库保持私有，首次源码同步正在进行；玩家公开下载尚未发布，实际进度见[上传记录](docs/reference/github-upload-2026-10-22.json)。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。

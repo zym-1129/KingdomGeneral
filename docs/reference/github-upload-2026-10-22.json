@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-22",
+  "repository": "https://github.com/zym-1129/KingdomGeneral",
+  "gitRemote": "https://github.com/zym-1129/KingdomGeneral.git",
+  "remoteName": "origin",
+  "privateVerified": true,
+  "emptyRepositoryVerified": true,
+  "pushPermissionVerified": true,
+  "status": "remote-configured-first-push-pending",
+  "scope": [
+    "main branch and reachable local development history",
+    "v0.16.3 annotated tag",
+    "private Release draft with tested ZIP and supporting notices"
+  ],
+  "publicVisibilityChanged": false,
+  "historyRewritten": false,
+  "gameRebuilt": false,
+  "gameRedeployed": false,
+  "playtestArchiveModified": false,
+  "codeLicense": "MIT",
+  "sourceBeforeUpload": "afdfaf3",
+  "remoteHead": null,
+  "tagTarget": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
+  "draftRelease": null
+}
