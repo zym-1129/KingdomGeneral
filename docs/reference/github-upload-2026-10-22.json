@@ -22,7 +22,7 @@
   "tagTarget": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
   "draftRelease": {
     "id": 420333643,
-    "html_url": "https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-032c55198457fcc7d0ae",
+    "html_url": "https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-6b5a7c80a1356cf681fe",
     "draft": true,
     "prerelease": true,
     "tag_name": "v0.16.3",
@@ -35,7 +35,7 @@
         "bytes": 93215788,
         "sha256": "dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100",
         "serverDigestVerified": true,
-        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-032c55198457fcc7d0ae/KingdomGeneral-v0.16.3-playtest.zip"
+        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-6b5a7c80a1356cf681fe/KingdomGeneral-v0.16.3-playtest.zip"
       },
       {
         "id": 664769626,
@@ -45,7 +45,7 @@
         "bytes": 102,
         "sha256": "2cc0d172fcc9b24d59a5a676bc57105d97f4a9ebd176ae56eb8ee648a242744d",
         "serverDigestVerified": true,
-        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-032c55198457fcc7d0ae/KingdomGeneral-v0.16.3-playtest.zip.sha256"
+        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-6b5a7c80a1356cf681fe/KingdomGeneral-v0.16.3-playtest.zip.sha256"
       },
       {
         "id": 664763664,
@@ -55,7 +55,7 @@
         "bytes": 1084,
         "sha256": "deaba660b3c798b2cb215be7e90096b0c3a195a84640fe1b6ac75bb4ecfc7c7c",
         "serverDigestVerified": true,
-        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-032c55198457fcc7d0ae/LICENSE"
+        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-6b5a7c80a1356cf681fe/LICENSE"
       },
       {
         "id": 664763706,
@@ -65,7 +65,7 @@
         "bytes": 2757,
         "sha256": "49e26b3cd90fabbc0703efb6a5da69d97a1c368d5218762cefc7a11602962135",
         "serverDigestVerified": true,
-        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-032c55198457fcc7d0ae/NOTICE.md"
+        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-6b5a7c80a1356cf681fe/NOTICE.md"
       }
     ]
   },
@@ -80,7 +80,10 @@
     "allFourServerDigestsMatched": true,
     "credentialPersistedInProject": false,
     "gameTestsRepeated": false,
-    "followupDocumentationSync": "Evidence commit will be pushed to main and checked against local HEAD; firstPushedCommit records the initial upload only."
+    "followupDocumentationSync": "Evidence commit will be pushed to main and checked against local HEAD; firstPushedCommit records the initial upload only.",
+    "draftTagBindingReadBack": true,
+    "draftTargetCommitishReadBack": true,
+    "draftTagBindingNote": "Explicitly PATCHed tag_name=v0.16.3 after editing release body, then verified by GET; refreshed draft URL. Existing Git tag unchanged."
   },
   "remoteAssetNaming": {
     "zip": "KingdomGeneral-v0.16.3-playtest.zip",

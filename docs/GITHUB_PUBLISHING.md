@@ -1,6 +1,6 @@
 # 第一次上传GitHub
 
-本指南对应当前本地项目及v0.16.3。2026-10-22已确认计划为“整理好素材和历史后再公开”；用户已创建私有仓库[zym-1129/KingdomGeneral](https://github.com/zym-1129/KingdomGeneral)并提供地址，origin已配置，main和既有v0.16.3附注标签已推送，远程引用已核对。原已测ZIP、同名SHA256、LICENSE和NOTICE已上传至[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-032c55198457fcc7d0ae)，4件附件的大小及服务端SHA256已核对。结果见[上传记录](reference/github-upload-2026-10-22.json)。草稿未发布，公开可见性保持关闭，本地历史未重写。
+本指南对应当前本地项目及v0.16.3。2026-10-22已确认计划为“整理好素材和历史后再公开”；用户已创建私有仓库[zym-1129/KingdomGeneral](https://github.com/zym-1129/KingdomGeneral)并提供地址，origin已配置，main和既有v0.16.3附注标签已推送，远程引用已核对。原已测ZIP、同名SHA256、LICENSE和NOTICE已上传至[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-6b5a7c80a1356cf681fe)，4件附件的大小及服务端SHA256已核对。结果见[上传记录](reference/github-upload-2026-10-22.json)。草稿未发布，公开可见性保持关闭，本地历史未重写。
 
 ## 已准备的文件
 
@@ -86,7 +86,7 @@ git push origin v0.16.3
 
 代码推送与试玩包上传是两个步骤。公开下载试玩包前，也需要确认包中所含素材的发布范围；DLL已经内嵌图片、动画和音频。
 
-当前[v0.16.3草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-032c55198457fcc7d0ae)已创建并完成附件校验，无需重复新建。保持草稿时只有相应仓库权限的账号可查看；若以后要让朋友下载，需按计划准备发布并设置其访问权限。手动创建后续版本时，在仓库Releases页面选择“Draft a new release”：
+当前[v0.16.3草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-6b5a7c80a1356cf681fe)已创建并完成附件校验，无需重复新建。保持草稿时只有相应仓库权限的账号可查看；若以后要让朋友下载，需按计划准备发布并设置其访问权限。手动创建后续版本时，在仓库Releases页面选择“Draft a new release”：
 
 1. 选择已经推送的 `v0.16.3` 标签，标题填“王国保卫战：将军 v0.16.3”。
 2. 发布说明可使用 [v0.16.3发布说明](releases/GITHUB_v0.16.3.md)。
