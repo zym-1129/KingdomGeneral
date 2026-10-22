@@ -1,0 +1,107 @@
+# 第一次上传GitHub
+
+本指南对应当前本地项目及v0.16.3。2026-10-22已确认计划为“整理好素材和历史后再公开”；目前只准备文件，没有创建GitHub仓库、设置远程、推送或发布Release。
+
+## 已准备的文件
+
+| 文件 | 用途 |
+| --- | --- |
+| [README.md](../README.md) | GitHub首页：介绍、安装、版本、构建和反馈入口 |
+| [CHANGELOG.md](../CHANGELOG.md) | 已验收版本的主要变化 |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | 本地构建、验证、文档同步和贡献约定 |
+| [NOTICE.md](../NOTICE.md) | 自编代码、原作素材与依赖的来源和许可边界 |
+| [.gitignore](../.gitignore) | 忽略构建产物、临时文件及本机凭据 |
+| [.github/ISSUE_TEMPLATE](../.github/ISSUE_TEMPLATE) | 问题反馈与改进建议表单 |
+| [.github/PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) | 代码贡献说明模板 |
+
+`LICENSE`尚未生成，因为自编代码的许可选择未确认。不要在GitHub创建页面随手选MIT或GPL，然后把原作图片、动画和音频也视为被该许可证覆盖。[GitHub许可证说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+
+## 当前仓库检查结果
+
+本地已有Git仓库和 `main` 分支；准备工作开始时没有配置远程仓库。此时已跟踪1,245份文件、约340MB，其中 `src/KingdomGeneral/Assets` 有483份文件。完整可达历史的未压缩blob合计约463MB，这不等于实际网络上传大小。
+
+检查当前所有分支与标签可达的历史，没有发现超过100MiB的单个blob。最大的两份文件是动画草稿ZIP，约38MB和41MB，位于 `docs/art/general/animations`；这两份已经进入历史，后来加进 `.gitignore` 也不会使它们从历史消失。
+
+GitHub网页直接添加文件的上限为25MiB，普通Git拒绝超过100MiB的文件。该项目应通过Git或GitHub Desktop上传源码，通过Releases提供试玩ZIP。[GitHub文件大小说明](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+上述检查针对大小、文件集合及已知来源，不等于完整历史敏感信息审计或素材公开授权证明。检查摘要见[准备记录](reference/github-preparation-2026-10-22.json)。
+
+## 本机Hoshino仓库参考
+
+已只读查看用户指定的 `Takanashi Hoshino/StS2Hoshino` 本地副本：README、忽略规则、工程文件及Git跟踪清单。该副本有652份被跟踪文件，其中451份位于其资源目录；没有跟踪DLL/PCK、`.godot`、`packages`或`obj`。README采用截图、机制、卡池数量、语言支持、BaseLib及Releases入口的结构。
+
+将军README据此补充现有已认可海报及四个核心机制，保留自己的中文安装、已测环境、校验和开发说明；同样采用“源码仓库＋Release安装包”的分发方式，不因此改成Hoshino的Godot/PCK工程结构。
+
+参考仓库的 `.gitignore` 包含 `*.py`，将军项目不照搬，因为Python脚本是正式构建、导出和核验工具。本地副本的被跟踪根目录中未发现独立许可证；这仅是本机检查结果，不代表已核实其线上仓库许可，也不能据此替将军选择开源许可证或推定素材授权。
+
+## 先确定上传范围
+
+按已确认的“整理后再公开”方案：
+
+1. 保留当前本地仓库、历史标签、现装v0.16.3及已测ZIP。不要为了首次上传删除 `.git`、重置已有提交或移动验收标签。
+2. 将原作提取的素材、自制/生成素材、来源记录和历史草稿分开核对。当前来源目录并不代表已经获得公开再分发许可；不能只加NOTICE后就认为授权完成。
+3. 确定公开代码的许可证，以及公开仓库是否包含原作素材。源码使用 `Assets`中的内嵌资源，排除素材后要明确说明构建需要另行准备资源，不能声称克隆后直接生成完整Mod。
+4. 如果完整历史不适合公开，另建一个**独立的公开源码仓库**，从经过选择的当前文件开始；原本地完整开发仓库继续保留。这个方案不需要破坏或重写本地验收历史，但公开副本需要单独核对文件、依赖及构建说明。
+5. 若先在GitHub建立私有仓库保存完整项目，之后切换公开前仍需检查所有可达历史；不能只清理最新文件夹就直接切换可见性。
+
+本轮没有自动移走素材、删除历史草稿、清理Git对象或执行历史重写。公开文件集合及代码许可确认后，再决定直接上传现有历史还是准备独立公开副本。
+
+## 创建仓库
+
+准备范围确定后，在GitHub登录自己的账号，选择“New repository”：
+
+- 名称可以用 `KingdomGeneral` 或 `sts2-kingdom-general`。
+- 描述可以填：`Slay the Spire 2 character mod inspired by Kingdom Rush.`
+- 按当前计划先选Private；整理完成后再评估公开。
+- **不要勾选自动创建README、.gitignore或许可证**，因为本地已经有对应文件，许可证也需要单独确认。
+
+创建后复制自己的HTTPS仓库地址，例如 `https://github.com/YOUR_NAME/KingdomGeneral.git`。这里的 `YOUR_NAME`是示例，不能原样执行。
+
+## 第一次推送
+
+以下是供你确认仓库及文件范围后执行的命令，本轮没有运行它们。上传前查看Git提交作者信息；如希望使用GitHub提供的隐私邮箱，应先在账号设置中确认自己的地址。修改今后的提交邮箱不会改变旧提交里的作者信息。
+
+在项目根目录打开PowerShell：
+
+```powershell
+git status
+git remote -v
+git log -5 --oneline
+```
+
+如果确定要上传这个完整本地仓库，且尚无 `origin`：
+
+```powershell
+git remote add origin https://github.com/YOUR_NAME/KingdomGeneral.git
+git push -u origin main
+git push origin v0.16.3
+```
+
+有 `origin` 时先核对地址，不要重复添加或直接覆盖。第一次按GitHub或凭据管理器提示登录；不要把令牌放进远程URL、README或命令文件。不要用 `--force` 或 `--all`代替核对内容。[GitHub导入现有本地仓库指南](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+
+这组命令只适用于经过确认的完整仓库。选择“独立公开源码副本”方案时，应在那个新目录初始化和推送，不能复用这条原仓库的完整历史。
+
+## 给朋友下载：创建Release
+
+代码推送与试玩包上传是两个步骤。公开下载试玩包前，也需要确认包中所含素材的发布范围；DLL已经内嵌图片、动画和音频。
+
+在仓库Releases页面选择“Draft a new release”：
+
+1. 选择已经推送的 `v0.16.3` 标签，标题填“王国保卫战：将军 v0.16.3”。
+2. 发布说明可使用 [v0.16.3发布说明](releases/GITHUB_v0.16.3.md)。
+3. 将本机 `artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip` 和同名 `.zip.sha256`拖到附件区域。
+4. 核对标签和附件后保存草稿，再按准备好的发布范围选择发布。代码仓库里的 `artifacts`仍保持忽略，不需要强行 `git add -f`。
+
+试玩ZIP共93,215,788字节，SHA256为：
+
+```text
+dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100
+```
+
+不要让朋友下载GitHub自动生成的 `Source code (zip)`来安装游戏。它是源码归档，不是上述试玩包。[GitHub Release官方操作说明](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+
+## 本项目的检查与CI范围
+
+卡牌目录及对白同步检查可从源码运行。完整构建、素材提取和SmokeTests依赖本机游戏/BaseLib/素材档案；部分测试仍有固定安装路径，文档全文审计还使用本地历史及未入库的 `.work`报告。本轮没有添加“上传游戏DLL到Actions”的流程，也没有把云端无法执行的测试标成通过。
+
+本次仅新增仓库配套文件和发布说明；现装v0.16.3、试玩ZIP、已验收标签及游戏本体保持。

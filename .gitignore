@@ -7,3 +7,22 @@ __pycache__/
 .vs/
 *.user
 *.suo
+
+# Local credentials and signing material. Already tracked history needs separate review.
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+
+# IDE folders; retain project Python scripts and source assets.
+.idea/
+_ReSharper.Caches/
+.godot/
+packages/
+*.dll
+*.pck
+*.pdb
+*.exe

@@ -1,0 +1,41 @@
+name: 问题反馈
+description: 报告崩溃、卡住、牌效或显示问题
+title: "[问题] "
+body:
+  - type: input
+    id: mod_version
+    attributes:
+      label: 将军Mod版本
+      placeholder: 例如 v0.16.3
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 游戏版本、分支和BaseLib版本
+      placeholder: 例如 v0.111.0 public-beta / BaseLib 3.4.7
+    validations:
+      required: true
+  - type: textarea
+    id: other_mods
+    attributes:
+      label: 其他启用的Mod
+      description: 同时说明是单人还是多人游戏。
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请说明场景、相关卡牌、升级情况、Buff及操作顺序。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期效果与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图或日志
+      description: 卡顿请补充大概发生时间；上传日志前删除不想公开的个人信息。

@@ -1,0 +1,21 @@
+name: 设计或改进建议
+description: 提出平衡、美术或功能建议
+title: "[建议] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前遇到的问题或希望改善的体验
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的变化
+      description: 涉及王国保卫战内容时，请补充对应游戏、英雄、塔或技能名称。
+    validations:
+      required: true
+  - type: textarea
+    id: balance
+    attributes:
+      label: 使用场景与平衡考虑

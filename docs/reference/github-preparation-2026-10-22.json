@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-22",
+  "scope": "read-only Git inventory plus repository companion files; not a publication approval",
+  "startingCommit": "1e819e0594d5455196955f5b568917ab14d784e3",
+  "remoteConfiguredAtStart": false,
+  "visibilityPlan": "整理好素材和历史后改成公开",
+  "codeLicense": "not-selected",
+  "trackedFilesAtStart": 1245,
+  "trackedBytesAtStart": 339591753,
+  "assetFilesTrackedAtStart": 483,
+  "reachableHistoryBlobsAtStart": 2732,
+  "historyUncompressedBlobBytesAtStart": 463497326,
+  "historyBlobsAbove100MiB": [],
+  "historyFilesAbove25MiB": [
+    {
+      "path": "docs/art/general/animations/general-animation-draft-v01.zip",
+      "bytes": 38325242
+    },
+    {
+      "path": "docs/art/general/animations/general-animation-draft-v02.zip",
+      "bytes": 41202793
+    }
+  ],
+  "sensitiveHistoryAuditComplete": false,
+  "assetRedistributionPermissionConfirmed": false,
+  "historyRewritten": false,
+  "remoteAdded": false,
+  "pushed": false,
+  "githubReleasePublished": false,
+  "gameRebuilt": false,
+  "gameRedeployed": false,
+  "acceptedTagUnchanged": "v0.16.3",
+  "preservedArchive": "artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip",
+  "generatedFiles": [
+    "README.md",
+    "NOTICE.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "docs/GITHUB_PUBLISHING.md",
+    "docs/releases/GITHUB_v0.16.3.md",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
+    ".github/PULL_REQUEST_TEMPLATE.md"
+  ],
+  "updatedFile": ".gitignore",
+  "localExample": {
+    "path": "C:\\Users\\Lenovo\\Desktop\\sts2mod\\mod使用\\其他mod反编译文件\\Takanashi Hoshino\\StS2Hoshino",
+    "scope": "local working copy and tracked-file list only; not a remote licensing determination",
+    "trackedFiles": 652,
+    "trackedResourceFiles": 451,
+    "trackedDllPck": false,
+    "rootLicenseFound": false,
+    "observations": [
+      "README includes screenshots, Korean/English mechanism introductions, card counts, localization, dependency and Releases links",
+      "Gitignore excludes Godot/IDE/build/dependency caches and DLL/PCK files",
+      "Original resources are tracked; this does not establish redistribution permission for this project",
+      "Do not copy its *.py ignore rule: this project relies on Python scripts"
+    ],
+    "readFiles": [
+      {
+        "path": "README.md",
+        "sha256": "3e9b5bfca8992c33624d7fc8a50625e3183069f158cfceebea035d0bb04bcabf"
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "d5e71e44f61aa4f28f0fc61fe3768b4552912399c4cc64e1668b5526139278b2"
+      },
+      {
+        "path": "StS2Hoshino.csproj",
+        "sha256": "0aff1233f74ccd0e2f8386b49f3196265d4797fb8f05c1bd29730e91457547e4"
+      }
+    ]
+  },
+  "verification": {
+    "companionFiles": 9,
+    "relativeLinksChecked": 25,
+    "issueFormsBasicStructureChecked": 2,
+    "yamlParserUsed": false,
+    "nativeGithubFormRenderingTested": false,
+    "catalogCheck": true,
+    "dialogueCheck": true,
+    "runtimeAndZipPreserved": true,
+    "acceptedTagPreserved": true,
+    "remoteUnconfigured": true,
+    "ignoreSamplesChecked": 10,
+    "pythonScriptsAndEnvExampleRetained": true
+  }
+}

@@ -234,7 +234,8 @@ def main():
                                             fix0163Cases=card_audit['smoke'].get('fix0163Cases', 0),
                                             gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else deployment.get('gameAccepted', False),
                                             deploymentRetained=release.get('deployment', {}).get('keepDeployment', False) if release_path.exists() else deployment.get('keepDeployment', False),
-                                            deployedThisTask=False, packagedThisTask=release_path.exists())
+                                            deployedThisTask=False, packagedThisTask=False,
+                                            existingReleaseRecord=release_path.exists())
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:
