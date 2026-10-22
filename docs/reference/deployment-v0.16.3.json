@@ -27,11 +27,11 @@
   "coreFilesVerified": 6,
   "otherModFilesVerified": 8,
   "gameAccepted": true,
-  "packageUpdated": false,
+  "packageUpdated": true,
   "implementationState": "committed-and-user-accepted",
   "keepDeployment": true,
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "acceptedTag": "v0.16.3",
+  "acceptedCommit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
   "gameAcceptance": {
     "confirmed": true,
     "date": "2026-10-22",
@@ -39,6 +39,10 @@
     "scope": "用户对本轮v0.16.3部署反馈通过；不推定完整读档、全部联机或长期平衡已验收",
     "keepDeployment": true,
     "cleanupPerformed": false,
-    "tagStatus": "create-after-verified-commit"
-  }
+    "tagStatus": "created",
+    "acceptedTag": "v0.16.3",
+    "acceptedCommit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb"
+  },
+  "releaseRecord": "docs/releases/v0.16.3.json",
+  "archive": "KingdomGeneral-v0.16.3-试玩版.zip"
 }

@@ -1,0 +1,122 @@
+{
+  "version": "0.16.3",
+  "status": "accepted-deployment-retained",
+  "acceptedTag": "v0.16.3",
+  "acceptedCommit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
+  "archive": "KingdomGeneral-v0.16.3-试玩版.zip",
+  "zipTimestamp": [
+    2026,
+    10,
+    22,
+    0,
+    0,
+    0
+  ],
+  "readme": "docs/releases/PLAYTEST_README_v0.16.3_ZH.txt",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 97747456,
+      "sha256": "d89f73ccd0f8e2ed71f24cb8d8edbc1c90850eb65ef6cb0ef9af0b5701c2eec6"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 512,
+      "sha256": "b8385812cc2e350c08fa5859aee9862f4cef9f23900ade02c66d1935b40aba48"
+    }
+  ],
+  "testedEnvironment": {
+    "platform": "Windows Steam",
+    "game": "v0.111.0 public-beta Build24724944",
+    "BaseLib": "3.4.7"
+  },
+  "implementationCommit": "53ef096",
+  "policy": "User accepted v0.16.3 and requested keeping deployment, updated ZIP and version save. Package existing tested bytes; no rebuild, reinstall or cleanup.",
+  "deployment": {
+    "status": "installed-accepted-retained",
+    "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+    "baselineBefore": ".work/deployment/game-fix-0163-before.json",
+    "baselineAfter": ".work/deployment/game-fix-0163-after.json",
+    "coreFiles": 6,
+    "otherModFiles": 8,
+    "hashesAndSetsUnchanged": true,
+    "runtimeMatchesArchive": true,
+    "installedAt": "2026-10-22T00:39:16.9418999+08:00",
+    "keepDeployment": true,
+    "cleanupDeferredByUser": true,
+    "retentionInstruction": "保留当前部署，除非用户后续要求清理或替换，不自动执行Remove。"
+  },
+  "localVerification": {
+    "cards": 98,
+    "descriptions": 196,
+    "upgradePreviews": 98,
+    "newNativeComparisonCases": 30,
+    "updatedPriorFixCases": [
+      32,
+      14
+    ],
+    "newBalanceCases": 46,
+    "rebuiltThisTask": false,
+    "reference": "docs/reference/card-catalog-audit-v0.16.3.json"
+  },
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-10-22",
+    "userMessage": "没有问题，保存本地部署状态，更新压缩包并保存版本",
+    "scope": "用户对本轮v0.16.3部署反馈通过；不推定完整读档、全部联机或长期平衡已验收",
+    "keepDeployment": true,
+    "cleanupPerformed": false,
+    "tagStatus": "created",
+    "acceptedTag": "v0.16.3",
+    "acceptedCommit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb"
+  },
+  "packageVerification": {
+    "version": "0.16.3",
+    "acceptedTag": "v0.16.3",
+    "acceptedCommit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
+    "archive": "KingdomGeneral-v0.16.3-试玩版.zip",
+    "bytes": 93215788,
+    "sha256": "dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 97747456,
+        "sha256": "d89f73ccd0f8e2ed71f24cb8d8edbc1c90850eb65ef6cb0ef9af0b5701c2eec6"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 512,
+        "sha256": "b8385812cc2e350c08fa5859aee9862f4cef9f23900ade02c66d1935b40aba48"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 296,
+        "sha256": "6ae630a522ce9a0350759aacff2bcd48b2ea8b820a4d5d251a98274ffee36eaf"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 3559,
+        "sha256": "32d62ddd09d1c592532051e0571250137726135b41194ff4eb182e3fb2ba9d1a"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": true,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": false,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "installationFolderFiles": 2,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
+    "oldArchivesUnchanged": [
+      "artifacts\\releases\\KingdomGeneral-v0.14.1-正式试玩版.zip",
+      "artifacts\\releases\\KingdomGeneral-v0.14.1-试玩版.zip",
+      "artifacts\\releases\\KingdomGeneral-v0.15.1-试玩版.zip",
+      "artifacts\\releases\\KingdomGeneral-v0.15.2-试玩版.zip",
+      "artifacts\\releases\\KingdomGeneral-v0.16.0-试玩版.zip"
+    ]
+  },
+  "packageVerificationScope": "已验收v0.16.3字节打包，CRC/实际解压/逐文件SHA256/校验表/说明编码及安装目录两文件通过；保留五份历史ZIP原字节，不重复构建或部署。"
+}
