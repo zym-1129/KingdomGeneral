@@ -143,7 +143,9 @@ def audit(runtime, smoke_log):
                 for group in ('Cards', 'Powers', 'Mechanics', 'Soldiers') for p in sorted((ROOT/'src/KingdomGeneral'/group).rglob('*.cs'))]
     release_path = ROOT/f'docs/releases/v{version}.json'
     accepted = release_path.exists() and json.loads(release_path.read_text('utf-8')).get('gameAcceptance', {}).get('confirmed', False)
-    return dict(version=version, status='user-verified-deployment-retained' if accepted else 'local-verified-awaiting-game-feedback',
+    manual_removed = release_path.exists() and json.loads(release_path.read_text('utf-8')).get('currentManualDeployment', {}).get('status') == 'removed-for-workshop-test'
+    status = 'user-verified-manual-deployment-removed-awaiting-workshop-test' if manual_removed else ('user-verified-deployment-retained' if accepted else 'local-verified-awaiting-game-feedback')
+    return dict(version=version, status=status,
                 nativeStyle=native_style(), counts=dict(cards=98, solo=87, runtimeDescriptions=196, upgradePreviews=98),
                 documents=documents, sourceSha256={n:digest(ROOT/n) for n in sources},
                 smoke=smoke, runtimeReportSha256=digest(runtime), cards=rows,

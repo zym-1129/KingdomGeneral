@@ -33,7 +33,7 @@
 
 已上传至[Steam创意工坊：王国保卫战·将军](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)，并设为公开，依赖BaseLib。介绍已声明大部分内容由AI辅助生成制作、项目不用于盈利。使用工坊版时先订阅BaseLib和将军；如果已有手动版，退出游戏后将手动版移出mods目录，避免重复加载。
 
-上传与匿名条目元数据核对通过；尚未实际订阅并进游戏测试。记录见[工坊发布记录](docs/reference/steam-workshop-v0.16.3.json)，后续更新流程见[工坊指南](docs/STEAM_WORKSHOP_PUBLISHING.md)。GitHub仓库仍为私有。
+上传与匿名条目元数据核对通过；用户要求的本机手动版已清理，可订阅工坊版测试，游戏反馈待确认。记录见[工坊发布记录](docs/reference/steam-workshop-v0.16.3.json)，后续更新流程见[工坊指南](docs/STEAM_WORKSHOP_PUBLISHING.md)。GitHub仓库仍为私有。
 
 仓库发布后，请在GitHub页面的 **Releases** 下载 `KingdomGeneral-v0.16.3-playtest.zip`。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。源码和v0.16.3标签已上传，试玩ZIP与校验文件已存入[Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)。仓库保持私有，草稿尚未发布；玩家公开下载仍未开放，详情见[上传记录](docs/reference/github-upload-2026-10-22.json)。
 

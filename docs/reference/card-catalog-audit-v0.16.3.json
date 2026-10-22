@@ -1,6 +1,6 @@
 {
   "version": "0.16.3",
-  "status": "user-verified-deployment-retained",
+  "status": "user-verified-manual-deployment-removed-awaiting-workshop-test",
   "nativeStyle": {
     "source": "installed PCK: localization/zhs/cards.json",
     "sha256": "f2176b0bfbbb5f1be40dcd86aff8f5572c9c0421d048e88f02bb86d9ce6fa169",
@@ -16,20 +16,20 @@
   "documents": {
     "AGENTS.md": {
       "relativeLinksChecked": 11,
-      "sha256": "1e27625ee34533e4f7adf20aee8091acf4cac7c3d3f81eb5f827fa3b4a0e7261"
+      "sha256": "9bd944e15c9e561cb9b30ee6dbcdac956867169bbfeda0a3b224edd312ab1e2d"
     },
     "docs/DEVELOPMENT.md": {
       "relativeLinksChecked": 36,
-      "sha256": "6e402632d67c0f1fe4fd1a2d72b59cc292417254dde1babf0989c5617d607bd5"
+      "sha256": "43e8f1423c941c298ac5bc1540297da01a2802e83964bc4a50766bc7f69c9faa"
     },
     "docs/将军角色设计总览.md": {
       "relativeLinksChecked": 118,
-      "sha256": "1e8750e82864f1fa3ec09e22e0555f8fb0eac3dbe92e49a7fac56e24709337f4"
+      "sha256": "b36fe4d500596b69044d9fc74a5df4bc0581935b98d964812d69423dba703a8d"
     }
   },
   "sourceSha256": {
-    "docs/design/general-cards.json": "eae50599e9b0077836f05bf89ea18b2c11749ccb1853a3336eda5807b9eb73ad",
-    "docs/design/general-cards.csv": "5e8006c871ddfa2b96862f7e7d7d3f0e0c0e73939c5a4e43dfe8986286dca13c",
+    "docs/design/general-cards.json": "7d2a269ab0c0075d64e957c7cc484c61a10e0772d4afd03586043ae363f30e45",
+    "docs/design/general-cards.csv": "9db1aa215e829e72075ac893fe4f8f2fe64d112734eb771375de8c674679744a",
     "src/KingdomGeneral/Localization/zhs/cards.json": "a90c7349ef5ef35576d3f9efc04bdf4f8b952f5ed87336e912d14779c4dafaa1",
     "src/KingdomGeneral/Localization/zhs/powers.json": "e6824b8a732e19d4eb90eb316d48456e29afc929b67a40eff1713dbb2e1a7214",
     "src/KingdomGeneral/Localization/zhs/monsters.json": "6041a1a517f1a1a65a9bcda71c30818d588a2f414a70f88e0908e3ec9cda16a6",

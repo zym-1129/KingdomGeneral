@@ -1,0 +1,31 @@
+{
+  "version": "0.16.3",
+  "status": "removed-for-workshop-test",
+  "date": "2026-10-22",
+  "removedAt": "2026-10-22T16:35:11.8231082+08:00",
+  "userRequestedRemoval": true,
+  "userInstruction": "帮我删除本地部署，我订阅测试一下有没有问题",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "directoryAbsent": true,
+  "removedFiles": [
+    {
+      "sha256": "D89F73CCD0F8E2ED71F24CB8D8EDBC1C90850EB65EF6CB0EF9AF0B5701C2EEC6",
+      "name": "KingdomGeneral.dll"
+    },
+    {
+      "sha256": "B8385812CC2E350C08FA5859AEE9862F4CEF9F23900ADE02C66D1935B40ABA48",
+      "name": "KingdomGeneral.json"
+    }
+  ],
+  "originalBaseline": ".work/deployment/game-fix-0163-before.json",
+  "cleanupSnapshot": ".work/deployment/game-fix-0163-cleanup.json",
+  "baselineMatchesAfterCleanup": true,
+  "coreFiles": 6,
+  "otherModFiles": 8,
+  "workshopContentModified": false,
+  "workshopItemId": "3824434334",
+  "workshopSubscriptionTestConfirmed": false,
+  "gameRebuilt": false,
+  "releaseZipModified": false,
+  "acceptedTagMoved": false
+}

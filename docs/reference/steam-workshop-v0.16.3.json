@@ -114,5 +114,14 @@
     "minBranch": "public-beta",
     "maxBranch": "public-beta"
   },
-  "branchSetterWarning": false
+  "branchSetterWarning": false,
+  "localManualDeployment": {
+    "status": "removed-for-workshop-test",
+    "keepDeployment": false,
+    "removedAt": "2026-10-22T16:35:11.8231082+08:00",
+    "evidence": "docs/reference/manual-deployment-cleanup-v0.16.3.json",
+    "workshopItemId": "3824434334",
+    "workshopSubscriptionTestConfirmed": false
+  },
+  "userRequestedSubscriptionTest": true
 }

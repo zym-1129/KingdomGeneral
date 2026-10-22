@@ -44,7 +44,8 @@
     "installedAt": "2026-10-22T00:39:16.9418999+08:00",
     "keepDeployment": true,
     "cleanupDeferredByUser": true,
-    "retentionInstruction": "保留当前部署，除非用户后续要求清理或替换，不自动执行Remove。"
+    "retentionInstruction": "保留当前部署，除非用户后续要求清理或替换，不自动执行Remove。",
+    "recordScope": "Historical acceptance-time retained deployment; current state is in currentManualDeployment."
   },
   "localVerification": {
     "cards": 98,
@@ -118,5 +119,14 @@
       "artifacts\\releases\\KingdomGeneral-v0.16.0-试玩版.zip"
     ]
   },
-  "packageVerificationScope": "已验收v0.16.3字节打包，CRC/实际解压/逐文件SHA256/校验表/说明编码及安装目录两文件通过；保留五份历史ZIP原字节，不重复构建或部署。"
+  "packageVerificationScope": "已验收v0.16.3字节打包，CRC/实际解压/逐文件SHA256/校验表/说明编码及安装目录两文件通过；保留五份历史ZIP原字节，不重复构建或部署。",
+  "currentManualDeployment": {
+    "status": "removed-for-workshop-test",
+    "keepDeployment": false,
+    "removedAt": "2026-10-22T16:35:11.8231082+08:00",
+    "evidence": "docs/reference/manual-deployment-cleanup-v0.16.3.json",
+    "workshopItemId": "3824434334",
+    "workshopSubscriptionTestConfirmed": false
+  },
+  "recordScope": "Accepted package and historical acceptance-time deployment; currentManualDeployment tracks subsequent user-authorized removal for Workshop testing."
 }

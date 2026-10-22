@@ -15,7 +15,7 @@
 
 详细状态、内容哈希、条目ID及结果见[工坊发布记录](reference/steam-workshop-v0.16.3.json)。官方工具上传成功，条目[3824434334](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)已设置为公开。匿名GetPublishedFileDetails返回result=1、visibility=0、banned=0，标题与介绍逐字一致，Character标签及预览存在，BaseLib前置添加成功；mod_id.txt已保存。
 
-本次没有提示需要确认工坊协议。HTML抓取返回HTTP错误，未将其记为页面渲染检查通过；实际订阅下载并进游戏测试尚未执行，不修改作者保留的手动部署。
+本次没有提示需要确认工坊协议。HTML抓取返回HTTP错误，未将其记为页面渲染检查通过；实际订阅下载并进游戏测试尚未执行，此前上传时保留手动部署；用户随后明确要求删除以测试订阅版，现已按原回执清理手动目录，工坊文件未改。
 
 ## 声明与许可
 

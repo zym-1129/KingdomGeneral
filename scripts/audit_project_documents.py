@@ -131,12 +131,26 @@ def main():
     if release_path.exists():
         release = json.loads(release_path.read_text('utf-8'))
         accepted = release.get('gameAcceptance', {}).get('confirmed', False)
+        current_manual = release.get('currentManualDeployment', {})
+        manual_removed = current_manual.get('status') == 'removed-for-workshop-test'
         if accepted:
             assert release['status'] == 'accepted-deployment-retained'
             assert release['deployment']['status'] == 'installed-accepted-retained'
             assert release['deployment']['keepDeployment'] and release['gameAcceptance']['keepDeployment']
             receipt = json.loads((ROOT/'.work/deployment/KingdomGeneral.json').read_text('utf-8-sig'))
-            assert receipt['status'] == 'installed-accepted-retained' and receipt['keepDeployment']
+            if manual_removed:
+                assert receipt['status'] == 'removed' and not receipt['keepDeployment']
+                assert not Path(release['deployment']['directory']).exists()
+                cleanup = json.loads((ROOT/current_manual['evidence']).read_text('utf-8'))
+                assert cleanup['directoryAbsent'] and cleanup['baselineMatchesAfterCleanup']
+                assert cleanup['userRequestedRemoval'] and cleanup['workshopContentModified'] is False
+                assert cleanup['coreFiles'] == 6 and cleanup['otherModFiles'] == 8
+                before_cleanup = json.loads((ROOT/cleanup['originalBaseline']).read_text('utf-8-sig'))
+                after_cleanup = json.loads((ROOT/cleanup['cleanupSnapshot']).read_text('utf-8-sig'))
+                assert before_cleanup == after_cleanup
+                assert not current_manual['workshopSubscriptionTestConfirmed']
+            else:
+                assert receipt['status'] == 'installed-accepted-retained' and receipt['keepDeployment']
             if release['acceptedTag'] is None:
                 assert release['gameAcceptance']['tagStatus'] == 'create-after-verified-commit'
             else:
@@ -148,7 +162,8 @@ def main():
             assert release['deployment']['status'] == 'installed-awaiting-user-test'
         for item in release['runtimeFiles']:
             assert digest(ROOT/'artifacts/KingdomGeneral'/item['file']) == item['sha256']
-            assert digest(Path(release['deployment']['directory'])/item['file']) == item['sha256']
+            if not manual_removed:
+                assert digest(Path(release['deployment']['directory'])/item['file']) == item['sha256']
         if not accepted: assert release['acceptedTag'] is None
         package = release['packageVerification']
         assert digest(ROOT/'artifacts/releases'/release['archive']) == package['sha256']
@@ -233,7 +248,8 @@ def main():
                                             fix0162Cases=card_audit['smoke'].get('fix0162Cases', 0),
                                             fix0163Cases=card_audit['smoke'].get('fix0163Cases', 0),
                                             gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else deployment.get('gameAccepted', False),
-                                            deploymentRetained=release.get('deployment', {}).get('keepDeployment', False) if release_path.exists() else deployment.get('keepDeployment', False),
+                                            deploymentRetained=(not manual_removed and release.get('deployment', {}).get('keepDeployment', False)) if release_path.exists() else deployment.get('keepDeployment', False),
+                                            manualDeploymentRemovedForWorkshop=manual_removed if release_path.exists() else False,
                                             deployedThisTask=False, packagedThisTask=False,
                                             existingReleaseRecord=release_path.exists())
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'

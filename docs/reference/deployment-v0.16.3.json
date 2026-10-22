@@ -1,8 +1,8 @@
 {
   "version": "0.16.3",
-  "status": "installed-accepted-retained",
+  "status": "removed-for-workshop-test",
   "implementationCommit": "53ef096",
-  "userInstruction": "延续本轮测试：军团士兵对齐原版闪躲翻滚，打出时锁定延迟格挡",
+  "userInstruction": "帮我删除本地部署，我订阅测试一下有没有问题",
   "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
   "runtimeFiles": [
     {
@@ -29,7 +29,7 @@
   "gameAccepted": true,
   "packageUpdated": true,
   "implementationState": "committed-and-user-accepted",
-  "keepDeployment": true,
+  "keepDeployment": false,
   "acceptedTag": "v0.16.3",
   "acceptedCommit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
   "gameAcceptance": {
@@ -41,8 +41,18 @@
     "cleanupPerformed": false,
     "tagStatus": "created",
     "acceptedTag": "v0.16.3",
-    "acceptedCommit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb"
+    "acceptedCommit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
+    "recordScope": "Historical acceptance-time snapshot, not the current deployment state."
   },
   "releaseRecord": "docs/releases/v0.16.3.json",
-  "archive": "KingdomGeneral-v0.16.3-试玩版.zip"
+  "archive": "KingdomGeneral-v0.16.3-试玩版.zip",
+  "priorRetentionInstruction": "没有问题，保存本地部署状态，更新压缩包并保存版本",
+  "cleanup": {
+    "status": "removed-for-workshop-test",
+    "keepDeployment": false,
+    "removedAt": "2026-10-22T16:35:11.8231082+08:00",
+    "evidence": "docs/reference/manual-deployment-cleanup-v0.16.3.json",
+    "workshopItemId": "3824434334",
+    "workshopSubscriptionTestConfirmed": false
+  }
 }
