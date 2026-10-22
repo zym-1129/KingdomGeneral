@@ -1,7 +1,7 @@
 {
   "version": "0.16.3",
-  "status": "installed-awaiting-user-test",
-  "implementationCommit": null,
+  "status": "installed-accepted-retained",
+  "implementationCommit": "53ef096",
   "userInstruction": "延续本轮测试：军团士兵对齐原版闪躲翻滚，打出时锁定延迟格挡",
   "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
   "runtimeFiles": [
@@ -26,7 +26,19 @@
   },
   "coreFilesVerified": 6,
   "otherModFilesVerified": 8,
-  "gameAccepted": false,
+  "gameAccepted": true,
   "packageUpdated": false,
-  "implementationState": "current-worktree-built-and-verified"
+  "implementationState": "committed-and-user-accepted",
+  "keepDeployment": true,
+  "acceptedTag": null,
+  "acceptedCommit": null,
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-10-22",
+    "userMessage": "没有问题，保存本地部署状态，更新压缩包并保存版本",
+    "scope": "用户对本轮v0.16.3部署反馈通过；不推定完整读档、全部联机或长期平衡已验收",
+    "keepDeployment": true,
+    "cleanupPerformed": false,
+    "tagStatus": "create-after-verified-commit"
+  }
 }

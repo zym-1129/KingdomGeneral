@@ -126,6 +126,7 @@ def main():
         'show', 'e773ed9:docs/DEVELOPMENT.md'], cwd=ROOT).decode('utf-8').split('## 12. 工作记录\n', 1)[1]
     assert historical.endswith(original)
     history_hash = hashlib.sha256(original.encode('utf-8')).hexdigest()
+    deployment = {}
     release_path = ROOT/f'docs/releases/v{version}.json'
     if release_path.exists():
         release = json.loads(release_path.read_text('utf-8'))
@@ -160,7 +161,11 @@ def main():
         deployment_path = ROOT/f'docs/reference/deployment-v{version}.json'
         if deployment_path.exists():
             deployment = json.loads(deployment_path.read_text('utf-8'))
-            assert deployment['status'] == 'installed-awaiting-user-test' and not deployment['gameAccepted']
+            if deployment['gameAccepted']:
+                assert deployment['status'] == 'installed-accepted-retained' and deployment['keepDeployment']
+                assert deployment['gameAcceptance']['confirmed'] and not deployment['gameAcceptance']['cleanupPerformed']
+            else:
+                assert deployment['status'] == 'installed-awaiting-user-test'
             assert not deployment['packageUpdated']
             receipt = json.loads((ROOT/'.work/deployment/KingdomGeneral.json').read_text('utf-8-sig'))
             assert receipt['status'] == deployment['status']
@@ -227,9 +232,9 @@ def main():
                                             fix0161Cases=card_audit['smoke'].get('fix0161Cases', 0),
                                             fix0162Cases=card_audit['smoke'].get('fix0162Cases', 0),
                                             fix0163Cases=card_audit['smoke'].get('fix0163Cases', 0),
-                                            gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else False,
-                                            deploymentRetained=release.get('deployment', {}).get('keepDeployment', False) if release_path.exists() else False,
-                                            deployedThisTask=(ROOT/f'docs/reference/deployment-v{version}.json').exists(), packagedThisTask=False)
+                                            gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else deployment.get('gameAccepted', False),
+                                            deploymentRetained=release.get('deployment', {}).get('keepDeployment', False) if release_path.exists() else deployment.get('keepDeployment', False),
+                                            deployedThisTask=False, packagedThisTask=release_path.exists())
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:

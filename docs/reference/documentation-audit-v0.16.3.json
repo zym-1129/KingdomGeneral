@@ -3,9 +3,9 @@
   "scope": "three complete files; current facts checked against sources; historical facts retained",
   "documents": {
     "AGENTS.md": {
-      "bytes": 72224,
+      "bytes": 73041,
       "lines": 198,
-      "sha256": "41f9a74ee1768bb4738c2da5322c1c4f00ca818b164b75f752b6771d0e171056",
+      "sha256": "325a52001a78aab91a1a44b10bcd8163dbfad1093bab6d91f64fefc12ad1e99a",
       "headings": [
         {
           "line": 1,
@@ -104,9 +104,9 @@
       ]
     },
     "docs/DEVELOPMENT.md": {
-      "bytes": 387071,
+      "bytes": 388369,
       "lines": 1652,
-      "sha256": "36dcda9f5086cd9a179017afabaa970e1b655f87ecfcc9b32010934fcb47cdc5",
+      "sha256": "c6cfe7530f460a420e0c483c252611a89ff388f960d0a7acf5b6a8b8a2470137",
       "headings": [
         {
           "line": 1,
@@ -741,9 +741,9 @@
       ]
     },
     "docs/将军角色设计总览.md": {
-      "bytes": 288140,
+      "bytes": 289199,
       "lines": 3510,
-      "sha256": "8cc3a0c1bef21b6d3ea93f8694eedb9018c05b8c5390f813dc4b049da02eb70f",
+      "sha256": "cb724bc7e76654a77fb546076defa539ed3dbcd764052375aa97743faf352c90",
       "headings": [
         {
           "line": 1,
@@ -2253,9 +2253,9 @@
     "fix0161Cases": 32,
     "fix0162Cases": 14,
     "fix0163Cases": 30,
-    "gameTested": false,
-    "deploymentRetained": false,
-    "deployedThisTask": true,
+    "gameTested": true,
+    "deploymentRetained": true,
+    "deployedThisTask": false,
     "packagedThisTask": false
   }
 }
