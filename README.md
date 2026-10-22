@@ -6,6 +6,8 @@
 
 这是非官方同人项目，与Mega Crit、Ironhide Game Studio没有官方隶属关系。
 
+本Mod的大部分内容由AI辅助生成和制作，包括大部分程序代码、开发文档，以及部分原创美术和动画。角色需求、修改与试玩反馈由作者提出并确认；原作提取的头像、图标、动画和音频不属于AI原创内容。
+
 ![将军角色选择海报](src/KingdomGeneral/Assets/CharacterArt/GeneralSelectionPoster.png)
 
 ## 核心机制
@@ -28,6 +30,10 @@
 已测环境：Windows Steam版《杀戮尖塔2》v0.111.0 public-beta（Build24724944），BaseLib 3.4.7。其他游戏或前置版本的兼容性需要另外验证；完整读档、联机组合和长期平衡仍在持续验证。
 
 ## 下载与安装
+
+已上传至[Steam创意工坊：王国保卫战·将军](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)，并设为公开，依赖BaseLib。介绍已声明大部分内容由AI辅助生成制作、项目不用于盈利。使用工坊版时先订阅BaseLib和将军；如果已有手动版，退出游戏后将手动版移出mods目录，避免重复加载。
+
+上传与匿名条目元数据核对通过；尚未实际订阅并进游戏测试。记录见[工坊发布记录](docs/reference/steam-workshop-v0.16.3.json)，后续更新流程见[工坊指南](docs/STEAM_WORKSHOP_PUBLISHING.md)。GitHub仓库仍为私有。
 
 仓库发布后，请在GitHub页面的 **Releases** 下载 `KingdomGeneral-v0.16.3-playtest.zip`。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。源码和v0.16.3标签已上传，试玩ZIP与校验文件已存入[Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)。仓库保持私有，草稿尚未发布；玩家公开下载仍未开放，详情见[上传记录](docs/reference/github-upload-2026-10-22.json)。
 

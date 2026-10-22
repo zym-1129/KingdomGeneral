@@ -9271,5 +9271,15 @@
     "record": "docs/reference/license-noncommercial-2026-10-22.json",
     "previousMitRightsNotRevoked": true,
     "thirdPartyMediaExcluded": true
+  },
+  "subsequentSteamWorkshopPublication": {
+    "itemId": "3824434334",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334",
+    "public": true,
+    "userExplicitlyRequested": true,
+    "aiAndNoncommercialDisclosure": true,
+    "sourceRepositoryStillPrivate": true,
+    "thirdPartyMediaAuthorizationResolved": false,
+    "record": "docs/reference/steam-workshop-v0.16.3.json"
   }
 }

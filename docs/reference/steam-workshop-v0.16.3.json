@@ -1,0 +1,118 @@
+{
+  "version": "0.16.3",
+  "status": "uploaded-public",
+  "workspace": "artifacts/steam-workshop/KingdomGeneral",
+  "uploader": "megacrit/sts2-mod-uploader v0.2.0",
+  "title": "王国保卫战：将军 | Kingdom Rush: The General",
+  "visibilityRequested": "public",
+  "dependencyIds": [
+    3737335127
+  ],
+  "tags": [
+    "Character"
+  ],
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 97747456,
+      "sha256": "d89f73ccd0f8e2ed71f24cb8d8edbc1c90850eb65ef6cb0ef9af0b5701c2eec6"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 512,
+      "sha256": "b8385812cc2e350c08fa5859aee9862f4cef9f23900ade02c66d1935b40aba48"
+    }
+  ],
+  "previewSource": "docs/art/general/avatars/general-small-avatar-v01.png",
+  "previewBytes": 917449,
+  "previewSha256": "8d6417ef91fa2b72f3b1ebe66550a3d32dbb1d52ae2412504902f4f274a3693e",
+  "descriptionSha256": "262ed7ca4391e5bf9c55691baad472cc335454dffc84e390fd3fb0e5d46fbbb6",
+  "contentFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 97747456,
+      "sha256": "d89f73ccd0f8e2ed71f24cb8d8edbc1c90850eb65ef6cb0ef9af0b5701c2eec6"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 512,
+      "sha256": "b8385812cc2e350c08fa5859aee9862f4cef9f23900ade02c66d1935b40aba48"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+    },
+    {
+      "file": "NOTICE.md",
+      "bytes": 2112,
+      "sha256": "4faf1fc8848970bac374cb9920637c2394c27a9232cf01573efe285dc2dff029"
+    }
+  ],
+  "aiDisclosure": true,
+  "noncommercialDisclosure": true,
+  "published": true,
+  "thirdPartyMediaAuthorizationResolved": false,
+  "rebuilt": false,
+  "redeployed": false,
+  "sourceZipUnchanged": true,
+  "acceptedTagUnchanged": true,
+  "itemId": "3824434334",
+  "itemUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334",
+  "uploadRequestedByUser": true,
+  "date": "2026-10-22",
+  "officialUploader": {
+    "repository": "https://github.com/megacrit/sts2-mod-uploader",
+    "release": "v0.2.0",
+    "archiveSha256": "2b55c19cc5932235ca9dbd663ca07d04e5d5a0018402303199f9b4ec8ca06578",
+    "publishedBinaryChecksumVerified": true,
+    "sourceReviewed": [
+      "src/Program.cs",
+      "src/UploadCommand.cs",
+      "src/ModConfig.cs",
+      "template/README.md"
+    ]
+  },
+  "userPublicationRequest": "把mod上传到Steam创意工坊；介绍声明AI生成制作大部分内容、不用于盈利",
+  "stagingValidated": {
+    "runtimeMatchesAcceptedArchive": true,
+    "files": 4,
+    "previewUnder1MB": true,
+    "descriptionMatchesConfig": true,
+    "noPrivateHistoryOrDependencyBinaries": true,
+    "newGameAcceptanceClaimed": false
+  },
+  "uploadExitCode": 0,
+  "workshopAgreementPrompted": false,
+  "modIdSaved": true,
+  "gameTestedAfterSubscription": false,
+  "uploadLogSha256": "1f7ce84227da3275c6d085e26cbd05e02243f17c9675ed05d4d37f456eafed12",
+  "remoteVerification": {
+    "anonymousApiResult": 1,
+    "consumerAppId": 2868840,
+    "visibility": 0,
+    "public": true,
+    "banned": 0,
+    "titleMatches": true,
+    "descriptionExactMatch": true,
+    "aiDisclosurePresent": true,
+    "noncommercialDisclosurePresent": true,
+    "tags": [
+      "Character"
+    ],
+    "fileSize": "97754643",
+    "dependencyAddedSuccessfully": 3737335127,
+    "previewUrlPresent": true,
+    "timeUpdated": 1792657152
+  },
+  "pageVerification": {
+    "htmlRead": false,
+    "errorType": "HTTPError",
+    "anonymousApiVerificationRemainsAuthoritative": true
+  },
+  "requestedGameBranches": {
+    "minBranch": "public-beta",
+    "maxBranch": "public-beta"
+  },
+  "branchSetterWarning": false
+}

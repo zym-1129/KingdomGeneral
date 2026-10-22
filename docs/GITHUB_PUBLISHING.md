@@ -2,6 +2,8 @@
 
 本指南对应当前本地项目及v0.16.3。2026-10-22已确认计划为“整理好素材和历史后再公开”；用户已创建私有仓库[zym-1129/KingdomGeneral](https://github.com/zym-1129/KingdomGeneral)并提供地址，origin已配置，main和既有v0.16.3附注标签已推送，远程引用已核对。原已测ZIP、同名SHA256、LICENSE和NOTICE已上传至[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)，4件附件的大小及服务端SHA256已核对。结果见[上传记录](reference/github-upload-2026-10-22.json)。草稿未发布，公开可见性保持关闭，本地历史未重写。
 
+后续Steam发布：用户明确授权后，已通过官方工具将已测v0.16.3上传至[工坊条目3824434334](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)并设为公开，AI制作与非盈利声明已随介绍发布，BaseLib为必需前置。结果见[工坊记录](reference/steam-workshop-v0.16.3.json)。这不公开GitHub源码/历史，也不将此前第三方媒体范围缺项改记为已经解决。
+
 ## 已准备的文件
 
 | 文件 | 用途 |

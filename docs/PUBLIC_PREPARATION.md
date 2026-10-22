@@ -2,6 +2,8 @@
 
 核对日期：2026-10-22。基线为私有开发仓库`c535ff7`，游戏版本保持v0.16.3。用户已选择**公开完整Mod及所用素材，先继续核对发布范围**；无媒体源码仅保留作备用。已准备含运行素材的独立本地候选并构建验证，GitHub现有仓库仍为私有；未发布试玩草稿、未改写原有分支或标签、未替换游戏部署。
 
+后续Steam发布：用户明确授权后，已通过官方工具将已测v0.16.3上传至[工坊条目3824434334](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)并设为公开，AI制作与非盈利声明已随介绍发布，BaseLib为必需前置。结果见[工坊记录](reference/steam-workshop-v0.16.3.json)。这不公开GitHub源码/历史，也不将此前第三方媒体范围缺项改记为已经解决。
+
 ## 完整Mod候选
 
 [现行完整候选README](../artifacts/public-source/KingdomGeneral-full-noncommercial-candidate/README.md)与[非商业完整源码及素材ZIP](../artifacts/public-source/KingdomGeneral-full-source-v0.16.3-noncommercial-review.zip)按新许可重新准备：783文件、单提交f83e720，ZIP为94,066,118字节，SHA256为242c3d9980c23481d92cde4c64d62b0d7c4131b81c7454bdd81e89f75208ea40。216份C#、98牌正式数据、21段对白及461份运行输入保持；不导入旧MIT候选的提交。文件数、提交和ZIP哈希见[结构化审计](reference/public-preparation-2026-10-22.json)的fullCandidate及[逐文件清单](reference/public-full-candidate-files-2026-10-22.json)。
