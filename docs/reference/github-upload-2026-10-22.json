@@ -6,7 +6,7 @@
   "privateVerified": true,
   "emptyRepositoryVerified": true,
   "pushPermissionVerified": true,
-  "status": "remote-configured-first-push-pending",
+  "status": "source-tag-pushed-private-release-draft-verified",
   "scope": [
     "main branch and reachable local development history",
     "v0.16.3 annotated tag",
@@ -19,7 +19,72 @@
   "playtestArchiveModified": false,
   "codeLicense": "MIT",
   "sourceBeforeUpload": "afdfaf3",
-  "remoteHead": null,
   "tagTarget": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
-  "draftRelease": null
+  "draftRelease": {
+    "id": 420333643,
+    "html_url": "https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-032c55198457fcc7d0ae",
+    "draft": true,
+    "prerelease": true,
+    "tag_name": "v0.16.3",
+    "assets": [
+      {
+        "id": 664762450,
+        "name": "KingdomGeneral-v0.16.3-playtest.zip",
+        "label": "KingdomGeneral v0.16.3 试玩版",
+        "localPath": "artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip",
+        "bytes": 93215788,
+        "sha256": "dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100",
+        "serverDigestVerified": true,
+        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-032c55198457fcc7d0ae/KingdomGeneral-v0.16.3-playtest.zip"
+      },
+      {
+        "id": 664769626,
+        "name": "KingdomGeneral-v0.16.3-playtest.zip.sha256",
+        "label": "",
+        "localPath": ".work/github-release-assets/KingdomGeneral-v0.16.3-playtest.zip.sha256",
+        "bytes": 102,
+        "sha256": "2cc0d172fcc9b24d59a5a676bc57105d97f4a9ebd176ae56eb8ee648a242744d",
+        "serverDigestVerified": true,
+        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-032c55198457fcc7d0ae/KingdomGeneral-v0.16.3-playtest.zip.sha256"
+      },
+      {
+        "id": 664763664,
+        "name": "LICENSE",
+        "label": "",
+        "localPath": "LICENSE",
+        "bytes": 1084,
+        "sha256": "deaba660b3c798b2cb215be7e90096b0c3a195a84640fe1b6ac75bb4ecfc7c7c",
+        "serverDigestVerified": true,
+        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-032c55198457fcc7d0ae/LICENSE"
+      },
+      {
+        "id": 664763706,
+        "name": "NOTICE.md",
+        "label": "",
+        "localPath": "NOTICE.md",
+        "bytes": 2757,
+        "sha256": "49e26b3cd90fabbc0703efb6a5da69d97a1c368d5218762cefc7a11602962135",
+        "serverDigestVerified": true,
+        "downloadUrl": "https://github.com/zym-1129/KingdomGeneral/releases/download/untagged-032c55198457fcc7d0ae/NOTICE.md"
+      }
+    ]
+  },
+  "firstPushedCommit": "10789f2a3d52fc91e25a965947f5e15ce85a8970",
+  "annotatedTagObject": "29c4c33a14feb607fc0f774af18fb3daf4da9340",
+  "verification": {
+    "gitPushMainSucceeded": true,
+    "gitPushTagSucceeded": true,
+    "remoteRefsMatched": true,
+    "privateAfterAssetUpload": true,
+    "draftAfterAssetUpload": true,
+    "allFourServerDigestsMatched": true,
+    "credentialPersistedInProject": false,
+    "gameTestsRepeated": false,
+    "followupDocumentationSync": "Evidence commit will be pushed to main and checked against local HEAD; firstPushedCommit records the initial upload only."
+  },
+  "remoteAssetNaming": {
+    "zip": "KingdomGeneral-v0.16.3-playtest.zip",
+    "localZip": "artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip",
+    "reason": "GitHub sanitizes non-ASCII asset names; only remote ZIP metadata renamed, ZIP bytes unchanged. Remote checksum names the ASCII download; original local checksum retained."
+  }
 }

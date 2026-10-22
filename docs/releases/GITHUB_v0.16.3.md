@@ -6,7 +6,7 @@
 
 需要Windows Steam版《杀戮尖塔2》和单独安装的BaseLib。已测版本：游戏v0.111.0 public-beta（Build24724944）、BaseLib 3.4.7。
 
-下载本Release附件 `KingdomGeneral-v0.16.3-试玩版.zip`，完全退出游戏后，将里面的 `KingdomGeneral` 文件夹放进游戏的 `mods` 目录。启用BaseLib和将军，按提示重启。
+下载本Release附件 `KingdomGeneral-v0.16.3-playtest.zip`，完全退出游戏后，将里面的 `KingdomGeneral` 文件夹放进游戏的 `mods` 目录。启用BaseLib和将军，按提示重启。
 
 正确结构为 `mods/KingdomGeneral/KingdomGeneral.dll` 与 `KingdomGeneral.json`。不要下载下面自动生成的 `Source code (zip)`作为游戏安装包；本Mod没有PCK。
 
