@@ -1,0 +1,110 @@
+# 卡图逐项来源与发布范围核对
+
+核对当前98张卡牌的实际头像/卡图来源。共享图按卡牌用途计数；许可状态均未由现有记录确立，不将来源或用户提供文件当作授权。
+
+| 卡牌 | 来源类别 | 资源文件 |
+| --- | --- | --- |
+| 打击 | 生成插画（参考原作角色） | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_STRIKE.png` |
+| 防御 | 生成插画（参考原作角色） | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_DEFEND.png` |
+| 建设阵地 | 原作截图/素材拼图 | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_ESTABLISH_LINE.png` |
+| 杰拉尔德爵士 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Gerald.png` |
+| 动脉打击 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SWORD_THRUST.png` |
+| 双箭齐发 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ARROW_VOLLEY.png` |
+| 多重战斧 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SHIELD_BASH.png` |
+| 揭示弱点 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOCUS_FIRE.png` |
+| 远古橡木矛 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ANTI_CAVALRY.png` |
+| 王国防空战 | 原作截图/素材拼图 | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_AIR_FIRST.png` |
+| 偷袭 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOREST_AMBUSH.png` |
+| 霰弹射击 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_CLEAR_STRAGGLERS.png` |
+| 艾瑞莉雅 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Alleria.png` |
+| 阿尔里奇 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Alric.png` |
+| 天降火雨 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_RAIN_OF_FIRE.png` |
+| 闪电 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_LIGHTNING_BOLT.png` |
+| 修筑箭塔 | 原作提取 | `src/KingdomGeneral/Assets/BasicTowerPortraits/ARCHERS_1.png` |
+| 征召步兵 | 原作提取 | `src/KingdomGeneral/Assets/BasicTowerPortraits/BARRACKS_1.png` |
+| 设立法师塔 | 原作提取 | `src/KingdomGeneral/Assets/BasicTowerPortraits/MAGES_1.png` |
+| 架设炮塔 | 原作提取 | `src/KingdomGeneral/Assets/BasicTowerPortraits/ARTILLERY_1.png` |
+| 军粮 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FIELD_SUPPLIES.png` |
+| 防御姿态 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_HOLD_THE_LINE.png` |
+| 呼叫援军 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_REINFORCEMENTS.png` |
+| 团队精神 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_RALLY.png` |
+| 艾瑞丹 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Eridan.png` |
+| 阿斯拉 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Asra.png` |
+| 弹幕 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_REPEATING_CROSSBOW.png` |
+| 熔炉爆裂 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ARTILLERY_COVER.png` |
+| 剑刃乱舞 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_BRAVE_CHARGE.png` |
+| 凛冬怒咏 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_ICE_LANCE.png` |
+| 灵魂冲击 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_SOUL_IMPACT.png` |
+| 伊罗拉 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Elora.png` |
+| 马格纳斯 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Magnus.png` |
+| 天意宝石 | 网上第三方图片 | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_EMERGENCY_BUILD.png` |
+| 我的！ | 游戏漫画画面（已目视；原始帧待定位） | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_ROTATE_GUARDS.png` |
+| 驯鹰者 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SCOUT_REPORT.png` |
+| 军团士兵 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SUPPLY_LINE.png` |
+| 完美闪避 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_TACTICAL_RETREAT.png` |
+| 加速施法 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FOCUSED_MEDITATION.png` |
+| 商人行会 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_QUICK_CAST.png` |
+| 皇家号令 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_RUNE_SHIELD.png` |
+| 冰刺 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_FROZEN_FRONT.png` |
+| 传送符印 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_HOLY_AEGIS.png` |
+| 别再点羊了 | 原作截图/素材拼图 | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_STOP_CLICKING_SHEEP.png` |
+| 再来一波！ | 游戏/UI截图（已目视；原始版本待定位） | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_ANOTHER_WAVE.png` |
+| 守护圣域 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_GARRISON.png` |
+| 双英雄模式 | FL改版截图拼图（用户确认） | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_HERO_ROTATION.png` |
+| 游侠匿所 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_RANGERS_HIDEOUT.png` |
+| 神圣秩序 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_HOLY_ORDER.png` |
+| 魔法师 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_SORCERER_MAGE.png` |
+| 特斯拉X104 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_TESLA_X104.png` |
+| 黑曜石箭头 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_QUIVER_SUPPLIES.png` |
+| 精良护甲 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SHIELDWALL_DRILLS.png` |
+| 强化魔力 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_RUNE_RESONANCE.png` |
+| 月铸剑刃 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_LEGION_DISCIPLINE.png` |
+| 智能瞄准 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SMART_TARGETING.png` |
+| 闪电箭打击 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_THUNDER_STRIKE.png` |
+| 艾斯酷特 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Eiskalt.png` |
+| 波恩哈特 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Bonehart.png` |
+| 烈焰火柱 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_HELLFIRE_PILLAR.png` |
+| 完美风暴 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_DRAGON_BREATH.png` |
+| 终结一钉 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FINISHING_FIRE.png` |
+| 狂袭箭矢 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_RAIN_OF_ARROWS.png` |
+| 群簇轰炸 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOUR_FRONT_ASSAULT.png` |
+| 尼鲁 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Nyru.png` |
+| 为了王国！ | 游戏漫画画面（已目视；原始帧待定位） | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_FOR_THE_KINGDOM.png` |
+| 你能走到这里很了不起 | 游戏/UI截图（已目视；原始版本待定位） | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_WE_CAN_HOLD.png` |
+| 启动资金 | 原作提取 | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_EMERGENCY_MOBILIZATION.png` |
+| 侏儒技术 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_TIME_DISPATCH.png` |
+| 6元3士兵 | 原作截图/素材拼图 | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_REBUILD_LINE.png` |
+| 玄奥研究 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ROYAL_RESERVES.png` |
+| 火枪手要塞 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_MUSKETEER_GARRISON.png` |
+| 蛮族大殿 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_BARBARIAN_HALL.png` |
+| 放血射击 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_BATTLEFIELD_ACADEMY.png` |
+| 附魔护甲 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_KINGDOM_BANNER.png` |
+| 高效补货 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SPELL_COORDINATION.png` |
+| 联合阵线 | 游戏漫画画面（已目视；原始帧待定位） | `src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_UNITED_FRONT.png` |
+| 知识之卷 | 原作提取 | `src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ROYAL_ARSENAL.png` |
+| 鼓舞 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_JOINT_CONSTRUCTION.png` |
+| 勇气旗帜 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_SHARED_SUPPLIES.png` |
+| 黑曜庇护 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_COVER_ROTATION.png` |
+| 誓言守护者 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_BATTLEFIELD_COOPERATION.png` |
+| 建筑大师 | 原作提取 | `src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ALLIANCE_OATH.png` |
+| 杰拉尔德爵士.超越布莱克本 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Gerald.png` |
+| 背负宿命之人 | 原作提取 | `src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_GENERAL_EPIC.png` |
+| 维兹南 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Veznan.png` |
+| 电云 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Dianyun.png` |
+| 天十 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/TenShi.png` |
+| 威尔伯 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Wilbur.png` |
+| 阿什比特 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Ashbite.png` |
+| 纽维斯 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Nivus.png` |
+| 迪纳斯 | 原作提取 | `src/KingdomGeneral/Assets/HeroPortraits/Denas.png` |
+| 咏剑士殿堂 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_BLADE_SINGERS_HALL.png` |
+| T200型战斗机甲 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_BATTLE_MECHA_T200.png` |
+| 自动钻地武器平台 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_DWAARP.png` |
+| 炙热宝石 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_BLAZING_GEM.png` |
+| 死灵墓 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_SPECTERS_MAUSOLEUM.png` |
+| 奥术弓手塔 | 原作提取 | `src/KingdomGeneral/Assets/TowerPortraits/GENERAL_ARCANE_ARCHERS.png` |
+
+天意宝石：用户确认来自网上且不记得原帖，图上可见“贴吧 @皇家守卫军吧”水印；原作者、影视/合成底图出处、原帖URL及许可仍未知。水印不是授权证明。
+
+6元3士兵、王国防空战、别再点羊了按用户说明归为游戏画面拼接；双英雄模式为FL改版截图拼接，具体改版/作者/新增素材许可未核对。其余5张用户推测来自游戏；逐图目视区分2张游戏/UI截图与3张漫画画面，原始版本、帧绑定及是否二次加工尚未独立匹配。
+
+详细原作版本、绑定、哈希与核对边界见[结构化清单](reference/public-card-art-sources-2026-10-22.json)。

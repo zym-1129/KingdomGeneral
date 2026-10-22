@@ -87,4 +87,4 @@ python scripts/sync_dialogue_catalog.py --check
 
 本次许可文件加入当前源码，已验收的v0.16.3标签和试玩ZIP保持原件；当前ZIP未因本次文档变动而新增许可证附件。
 
-详见 [NOTICE.md](NOTICE.md)。公开仓库前的素材、历史与首次上传安排见 [GitHub发布指南](docs/GITHUB_PUBLISHING.md)。
+详见 [NOTICE.md](NOTICE.md)。首次私有上传安排见 [GitHub发布指南](docs/GITHUB_PUBLISHING.md)。当前另有[公开源码候选与整理结果](docs/PUBLIC_PREPARATION.md)：用户目标为公开完整Mod及素材，目前已备好含461份运行输入、可构建且不含旧历史/废弃稿的完整本地候选；无媒体源码仅作备用。完整公开范围仍在核对，现有仓库继续私有，试玩草稿未发布。

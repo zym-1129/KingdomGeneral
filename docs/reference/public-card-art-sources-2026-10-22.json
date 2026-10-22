@@ -1,0 +1,1685 @@
+{
+  "date": "2026-10-22",
+  "scope": "All 98 current card portraits; shared hero files are counted once per card usage",
+  "cards": 98,
+  "categories": {
+    "game-extracted": 85,
+    "game-screenshot-or-game-art-collage": 4,
+    "third-party-online-image": 1,
+    "user-reported-gameplay-or-ui-screenshot": 2,
+    "user-reported-game-comic-capture": 3,
+    "fl-mod-game-screenshot-collage": 1,
+    "generated-art-with-game-character-reference": 2
+  },
+  "entries": [
+    {
+      "id": "GENERAL_STRIKE",
+      "name": "打击",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_STRIKE.png",
+      "group": "SupplementalPortraits",
+      "category": "generated-art-with-game-character-reference",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "generated_basic_card"
+      },
+      "bytes": 1706684,
+      "sha256": "503cec55d38175c15c081e1407ac0e746954502288e840dd0f25d80ee8189cf1",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_DEFEND",
+      "name": "防御",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_DEFEND.png",
+      "group": "SupplementalPortraits",
+      "category": "generated-art-with-game-character-reference",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "generated_basic_card"
+      },
+      "bytes": 1695969,
+      "sha256": "5c278f369568a6adde58fafd719d4337169ccedf6b76ab9076f08f859e8d7e62",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ESTABLISH_LINE",
+      "name": "建设阵地",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_ESTABLISH_LINE.png",
+      "group": "SupplementalPortraits",
+      "category": "game-screenshot-or-game-art-collage",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "basic_tower_collage"
+      },
+      "bytes": 1839587,
+      "sha256": "5fda4effe199cec086f71e0709ed66d114d1f34c49b6e007446606c65e294669",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_GERALD",
+      "name": "杰拉尔德爵士",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Gerald.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "hero": "Gerald",
+        "frame": "heroPortrait_portraits_0002"
+      },
+      "bytes": 8877,
+      "sha256": "154457103c743368d6ec8004bcb037a1891a4f171c15ddbcef63d0595a07cb74",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SWORD_THRUST",
+      "name": "动脉打击",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SWORD_THRUST.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "动脉打击",
+        "frame": "special_icons_0026"
+      },
+      "bytes": 8090,
+      "sha256": "7cd741f118681863f7dd818bef6ca8e02ca912be6840a9890c48d4db4aadf6b1",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ARROW_VOLLEY",
+      "name": "双箭齐发",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ARROW_VOLLEY.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "双箭齐发",
+        "frame": "Upgrades_Icons_0005"
+      },
+      "bytes": 6251,
+      "sha256": "6ac6e3b82ec432cc3bd0afec54aae25c3c632855a49ba1a8ff5e9ca9a60696cb",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SHIELD_BASH",
+      "name": "多重战斧",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SHIELD_BASH.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "多重战斧",
+        "frame": "special_icons_0012"
+      },
+      "bytes": 8548,
+      "sha256": "7a5ee545a188b4a7136eda8ea3ba9e2a821a8e93732d1f682413845289d8df8a",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_FOCUS_FIRE",
+      "name": "揭示弱点",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOCUS_FIRE.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "揭示弱点",
+        "frame": "tower_archers_special_icon_03"
+      },
+      "bytes": 31197,
+      "sha256": "1005e9ba5423eb70ece6d77d83c41c80632d0e1357a28a264871caef38a2298a",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ANTI_CAVALRY",
+      "name": "远古橡木矛",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ANTI_CAVALRY.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "远古橡木矛",
+        "frame": "special_icons_0110"
+      },
+      "bytes": 6118,
+      "sha256": "a1354862caef8d8e106def8ad76b34fc29c87ff49b4ddf375c6d7cc8360a7096",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_AIR_FIRST",
+      "name": "王国防空战",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_AIR_FIRST.png",
+      "group": "SupplementalPortraits",
+      "category": "game-screenshot-or-game-art-collage",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "encyclopedia_collage"
+      },
+      "bytes": 1970096,
+      "sha256": "53d17126a385ae3e13cb8d2b873edfcbb9b813ee6de382cb02dd58204b64dde1",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_FOREST_AMBUSH",
+      "name": "偷袭",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOREST_AMBUSH.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "偷袭",
+        "frame": "special_icons_0024"
+      },
+      "bytes": 8722,
+      "sha256": "a7c8e617b4fa93e9168e799a3c9db076668a94c6ec9660505b5ebb290eab35c7",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_CLEAR_STRAGGLERS",
+      "name": "霰弹射击",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_CLEAR_STRAGGLERS.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "霰弹射击",
+        "frame": "special_icons_0005"
+      },
+      "bytes": 9218,
+      "sha256": "649d3ded00a1280371a566aec378963cf39bb0fd5c01ccffad7959f6325a5458",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ALLERIA",
+      "name": "艾瑞莉雅",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Alleria.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "hero": "Alleria",
+        "frame": "heroPortrait_portraits_0004"
+      },
+      "bytes": 8073,
+      "sha256": "1742d1170a56852150406c35b4ee3871f49e4a6d2e3331c8f3bf03cd49a198b7",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ALRIC",
+      "name": "阿尔里奇",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Alric.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "hero": "Alric",
+        "frame": "hero_portraits_0001"
+      },
+      "bytes": 9321,
+      "sha256": "340a39f3e0264dd852a22512215c6583f252c760208489ad64204dbb913a0e5a",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_RAIN_OF_FIRE",
+      "name": "天降火雨",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_RAIN_OF_FIRE.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "天降火雨",
+        "frame": "fire_0001",
+        "source_variant": "Steam original"
+      },
+      "bytes": 8722,
+      "sha256": "85197cdc62a7d5aa44a42fc680a3922af2d93a02fe4a1e86220dc4fafafaeb4f",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_LIGHTNING_BOLT",
+      "name": "闪电",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_LIGHTNING_BOLT.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "闪电",
+        "frame": "lightning_0001",
+        "source_variant": "FL local: first-game Flash lightning"
+      },
+      "bytes": 9920,
+      "sha256": "8f73a9ad7f7ffbb2dc4a6c68f1c85d1281e66d5ae1245d1d8dbabf9acfc3d53f",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BUILD_ARCHERS",
+      "name": "修筑箭塔",
+      "path": "src/KingdomGeneral/Assets/BasicTowerPortraits/ARCHERS_1.png",
+      "group": "BasicTowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/BasicTowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "弓兵塔",
+        "frame": "encyclopedia_towers_0001"
+      },
+      "bytes": 79749,
+      "sha256": "d6697c9596b782b0f0a77640c9931636aa6148a54bdc5d9fb1d69c8f06be8e2d",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BUILD_BARRACKS",
+      "name": "征召步兵",
+      "path": "src/KingdomGeneral/Assets/BasicTowerPortraits/BARRACKS_1.png",
+      "group": "BasicTowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/BasicTowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "民兵兵营",
+        "frame": "encyclopedia_towers_0002"
+      },
+      "bytes": 89242,
+      "sha256": "060532471949c32e6acbf19022d6ba9d7fd384e95be45d81219ad643cafcd3c9",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BUILD_MAGES",
+      "name": "设立法师塔",
+      "path": "src/KingdomGeneral/Assets/BasicTowerPortraits/MAGES_1.png",
+      "group": "BasicTowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/BasicTowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "法师塔",
+        "frame": "encyclopedia_towers_0003"
+      },
+      "bytes": 96402,
+      "sha256": "4e7fdf1e6d819033c848d783fffcb0886e7b9392d14fec10ed697680c465dac5",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BUILD_ARTILLERY",
+      "name": "架设炮塔",
+      "path": "src/KingdomGeneral/Assets/BasicTowerPortraits/ARTILLERY_1.png",
+      "group": "BasicTowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/BasicTowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "矮人炮塔",
+        "frame": "encyclopedia_towers_0004"
+      },
+      "bytes": 85464,
+      "sha256": "457cddb70367256c976fe62f22aba96c2ee3a2955de306c98ec192588957100e",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_FIELD_SUPPLIES",
+      "name": "军粮",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FIELD_SUPPLIES.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "军粮",
+        "frame": "upgrade_button_0007.png"
+      },
+      "bytes": 15861,
+      "sha256": "5ea5a09c24b54e6b1ec7d7501eae3e26f0f64726ac3935bf5107d18ae48a5568",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_HOLD_THE_LINE",
+      "name": "防御姿态",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_HOLD_THE_LINE.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "防御姿态",
+        "frame": "Upgrades_Icons_0006"
+      },
+      "bytes": 6102,
+      "sha256": "e1d97ccfef86db5e1640019c1fdc381de0bcbbd435afa08dcaa2ad8122a3680a",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_REINFORCEMENTS",
+      "name": "呼叫援军",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_REINFORCEMENTS.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "呼叫援军",
+        "frame": "reinforcements_0001",
+        "source_variant": "Steam original"
+      },
+      "bytes": 10327,
+      "sha256": "91a4d9aa2fd389cae6a5b9881b082c307bc574b733426847ef58f1eb88332554",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_RALLY",
+      "name": "团队精神",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_RALLY.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "团队精神",
+        "frame": "Upgrades_Icons_0008"
+      },
+      "bytes": 5841,
+      "sha256": "a4db59242a10f6383f1c84c92d61f04dc6e1e90e8052b7745b4409264a050028",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ERIDAN",
+      "name": "艾瑞丹",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Eridan.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "hero": "Eridan",
+        "frame": "hero_portraits_0001"
+      },
+      "bytes": 9548,
+      "sha256": "cc5b00eef2427bfa7dbaf30f260fd465bc5e8cdb1f333ea40d4fbf9fc97a8f10",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ASRA",
+      "name": "阿斯拉",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Asra.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "hero": "Asra",
+        "frame": "hero_portrait_0003"
+      },
+      "bytes": 11574,
+      "sha256": "c25eefcaabafc85b6c6a8dd1b4b6529c072e91a6d500b23b255a11787928fe60",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_REPEATING_CROSSBOW",
+      "name": "弹幕",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_REPEATING_CROSSBOW.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "弹幕",
+        "frame": "special_icons_0028"
+      },
+      "bytes": 9524,
+      "sha256": "33757caab877c2738dd99a69b288bfe1c395348019e47e48fe946211a7ba66ab",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ARTILLERY_COVER",
+      "name": "熔炉爆裂",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ARTILLERY_COVER.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "熔炉爆裂",
+        "frame": "special_icons_0037"
+      },
+      "bytes": 9573,
+      "sha256": "055904e3bacb36ff23a87538d4ce45571bb96297ae876c40c41d5355a4a6874e",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BRAVE_CHARGE",
+      "name": "剑刃乱舞",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_BRAVE_CHARGE.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "剑刃乱舞",
+        "frame": "special_icons_0104"
+      },
+      "bytes": 6936,
+      "sha256": "72f029c6985b1f627284e65bc6ad8dcce8baf83ca4690365e59a262083f35d05",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ICE_LANCE",
+      "name": "凛冬怒咏",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_ICE_LANCE.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "凛冬怒咏",
+        "frame": "in_game_icon_power_wintersongs_wrath",
+        "source_variant": "Steam original"
+      },
+      "bytes": 21329,
+      "sha256": "0a0351161f4a75853c2e289d1f8c3770328f5e5c88d21f958bd2eadf05d923af",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SOUL_IMPACT",
+      "name": "灵魂冲击",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_SOUL_IMPACT.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "灵魂冲击",
+        "frame": "power_reinforcement_portrait_0004.png",
+        "source_variant": "Steam original"
+      },
+      "bytes": 16713,
+      "sha256": "27e7158cb2fe79af381d95a7f60c7fc4a846c544c8988672d5e40c3ca28f64dd",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ELORA",
+      "name": "伊罗拉",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Elora.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "hero": "Elora",
+        "frame": "heroPortrait_portraits_0008"
+      },
+      "bytes": 9610,
+      "sha256": "cd22196fc4e9564f8f65e1d43406d078a6c4f65717ad7e87c12ce6be87c9dcc6",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_MAGNUS",
+      "name": "马格纳斯",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Magnus.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "hero": "Magnus",
+        "frame": "heroPortrait_portraits_0005"
+      },
+      "bytes": 9870,
+      "sha256": "db21819ec1cfc82170075ee7f86f113e1dd8535961bb2a03bca3896f57025298",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_EMERGENCY_BUILD",
+      "name": "天意宝石",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_EMERGENCY_BUILD.png",
+      "group": "SupplementalPortraits",
+      "category": "third-party-online-image",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_desktop_image",
+        "source_file": "天意宝石.jpg"
+      },
+      "bytes": 525119,
+      "sha256": "34e2f4ebe85ef75c32d0dccb41f893f03a1005107fd222f34afdd283d44daa46",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": "User confirms online origin and no longer remembers the original post. Visible watermark: 贴吧 @皇家守卫军吧. Live-action image composite with gem and subtitles; watermark does not establish authorship or permission. Original URL/author/license unknown."
+    },
+    {
+      "id": "GENERAL_ROTATE_GUARDS",
+      "name": "我的！",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_ROTATE_GUARDS.png",
+      "group": "SupplementalPortraits",
+      "category": "user-reported-game-comic-capture",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_desktop_image",
+        "source_file": "我的！.png"
+      },
+      "bytes": 303879,
+      "sha256": "cd4443b08ab8c7e8ab933a7d7d47f65e3b8e47f101091603fdcd41c874204b9d",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": "User believes this is an in-game capture; visual review confirms a comic-panel image. Exact original game, panel binding, crop and any prior edits not independently matched."
+    },
+    {
+      "id": "GENERAL_SCOUT_REPORT",
+      "name": "驯鹰者",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_SCOUT_REPORT.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "驯鹰者",
+        "frame": "special_icons_0029"
+      },
+      "bytes": 8797,
+      "sha256": "1fb73cf6fe7dd655cd4c7f3e6f5a0c372280fb87425d42884a733747b9fcf801",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SUPPLY_LINE",
+      "name": "军团士兵",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SUPPLY_LINE.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "军团士兵",
+        "frame": "Upgrades_Icons_0001"
+      },
+      "bytes": 6043,
+      "sha256": "a3fc4a266a858751d046cf4633c7ed24665e17215e5380c8bfd565952098c524",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_TACTICAL_RETREAT",
+      "name": "完美闪避",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_TACTICAL_RETREAT.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "完美闪避",
+        "frame": "special_icons_0105"
+      },
+      "bytes": 6250,
+      "sha256": "71512f34cba2e76e664e979eb0940d23377aa0b640fbf0a62fdf7ac69082c76b",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_FOCUSED_MEDITATION",
+      "name": "加速施法",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_FOCUSED_MEDITATION.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "加速施法",
+        "frame": "power_upgrade_icons_rain_of_fire_1"
+      },
+      "bytes": 18188,
+      "sha256": "81bcfd8e0981e84cb84dc155a5faf2f2909dcf3e8ec12e105b0e0e7bfe7847b2",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_QUICK_CAST",
+      "name": "商人行会",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_QUICK_CAST.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "商人行会",
+        "frame": "upgrade_button_0011.png"
+      },
+      "bytes": 11866,
+      "sha256": "0f6a2d595ceccba720e4e39b2e1626a4e6747ba1b06b19c3f9a0f2feb6099687",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_RUNE_SHIELD",
+      "name": "皇家号令",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_RUNE_SHIELD.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "皇家号令",
+        "frame": "in_game_icon_power_royal_edict",
+        "source_variant": "Steam original"
+      },
+      "bytes": 19992,
+      "sha256": "73d26c8a1e86e988c0a8d43bacf8ed427e6f76ee45f92f7fb9de4c1fefc4f61d",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_FROZEN_FRONT",
+      "name": "冰刺",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_FROZEN_FRONT.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "冰峰 I",
+        "frame": "heroroom_powers_icons_0048.png",
+        "source_variant": "Steam original"
+      },
+      "bytes": 28175,
+      "sha256": "bf8221808fb47c149b5b75ef4c03a20d7bc1ae869c11f65ba003b25005fe75b5",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_HOLY_AEGIS",
+      "name": "传送符印",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_HOLY_AEGIS.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "传送符印",
+        "frame": "in_game_icon_power_teleportation_sigil",
+        "source_variant": "Steam original"
+      },
+      "bytes": 17582,
+      "sha256": "91b66f6cf4080a6bd47b60f3efe0616c02ff84ed9e6d4bb2f8bdbe511937999c",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_STOP_CLICKING_SHEEP",
+      "name": "别再点羊了",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_STOP_CLICKING_SHEEP.png",
+      "group": "SupplementalPortraits",
+      "category": "game-screenshot-or-game-art-collage",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_download_collage"
+      },
+      "bytes": 1596174,
+      "sha256": "582c34902f8b968a67f3cb01dafb27fa9c83fbd6934e59e06abb4cb33987d92c",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ANOTHER_WAVE",
+      "name": "再来一波！",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_ANOTHER_WAVE.png",
+      "group": "SupplementalPortraits",
+      "category": "user-reported-gameplay-or-ui-screenshot",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_download_image",
+        "source_file": "再来一波.png"
+      },
+      "bytes": 94064,
+      "sha256": "af71e36389429d1c826ef94bfd34d679764aa55875b2c05e5e87eb50394581fc",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": "User believes this is an in-game capture; visual review confirms gameplay/UI screenshot format. Exact source game/build and any prior edits not independently matched."
+    },
+    {
+      "id": "GENERAL_GARRISON",
+      "name": "守护圣域",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_GARRISON.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "守护圣域",
+        "frame": "tower_light_priestess_special_icon_01"
+      },
+      "bytes": 34940,
+      "sha256": "6b5eab992f6d5698bd1b7231da57b0b6faaad5b7ba2ff22297bffc1386870e65",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_HERO_ROTATION",
+      "name": "双英雄模式",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_HERO_ROTATION.png",
+      "group": "SupplementalPortraits",
+      "category": "fl-mod-game-screenshot-collage",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_download_image",
+        "source_file": "双英雄模式.png"
+      },
+      "bytes": 31458,
+      "sha256": "a6fbc347bdc3c582486a8f118b9313dbfdce24443aff411da62d3136c8c6dae7",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": "User confirms collage of screenshots from the FL modified game. Exact modification/version, contributors and added-media permission unverified."
+    },
+    {
+      "id": "GENERAL_RANGERS_HIDEOUT",
+      "name": "游侠匿所",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_RANGERS_HIDEOUT.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "游侠匿所",
+        "frame": "encyclopedia_towers_0013"
+      },
+      "bytes": 110305,
+      "sha256": "320c158440024822a611ff94b7f639b19de3794ea1ada4222fe7e88db9acf152",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_HOLY_ORDER",
+      "name": "神圣秩序",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_HOLY_ORDER.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "神圣秩序",
+        "frame": "encyclopedia_towers_0014"
+      },
+      "bytes": 99543,
+      "sha256": "80827be938c9b02ee843114f04749d60b6f3d4b556bb5bd5fb86623892edf03c",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SORCERER_MAGE",
+      "name": "魔法师",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_SORCERER_MAGE.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "魔法师",
+        "frame": "encyclopedia_towers_0019"
+      },
+      "bytes": 124409,
+      "sha256": "b60a7513d64dd7ffa67401bb82c2ccc88a8f1dd8456b90c7149b7a1fdb9ee9c4",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_TESLA_X104",
+      "name": "特斯拉X104",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_TESLA_X104.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "特拉斯x104",
+        "frame": "encyclopedia_towers_0020"
+      },
+      "bytes": 106030,
+      "sha256": "98c2b341a3c0a8c542b09583687e9ce87b914ff2a252eef3676ff0d3cd4ab003",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_QUIVER_SUPPLIES",
+      "name": "黑曜石箭头",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_QUIVER_SUPPLIES.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "黑曜石箭头",
+        "frame": "Upgrades_Icons_0003"
+      },
+      "bytes": 5455,
+      "sha256": "8191bf9507252f691736cf738660080798f2c90f768eea5b699d6a898f5a57c5",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SHIELDWALL_DRILLS",
+      "name": "精良护甲",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SHIELDWALL_DRILLS.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "精良护甲",
+        "frame": "Upgrades_Icons_0009"
+      },
+      "bytes": 5832,
+      "sha256": "c8b7cc5eb4f110a2f85ddf42677afd52128f90ff8a98a8714d02657efdc6c5e9",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_RUNE_RESONANCE",
+      "name": "强化魔力",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_RUNE_RESONANCE.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "强化魔力",
+        "frame": "Upgrades_Icons_0021"
+      },
+      "bytes": 6010,
+      "sha256": "e442546c8713a8c79b54851d7aaecc3ccf4ed8a0689bc1a165ea2d41b47145ef",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_LEGION_DISCIPLINE",
+      "name": "月铸剑刃",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_LEGION_DISCIPLINE.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "月铸剑刃",
+        "frame": "Upgrades_Icons_0009"
+      },
+      "bytes": 6297,
+      "sha256": "efa5daf4ceceb7b260127eb6664f73c459a8ae950908798d498534cfb1bb35db",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SMART_TARGETING",
+      "name": "智能瞄准",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SMART_TARGETING.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "智能瞄准",
+        "frame": "Upgrades_Icons_0027"
+      },
+      "bytes": 5663,
+      "sha256": "c5fa0aa185dc391a4f1c6366fa62ad9b00d9183cecbfe5927bb4633de0379fd3",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_THUNDER_STRIKE",
+      "name": "闪电箭打击",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_THUNDER_STRIKE.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "闪电箭打击",
+        "frame": "power_button_icons_0017",
+        "source_variant": "Steam original"
+      },
+      "bytes": 6048,
+      "sha256": "8d185087246bc3426e49f00ffb333780edfa11a965f9e6eff9b7c4687b36f7c3",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_EISKALT",
+      "name": "艾斯酷特",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Eiskalt.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "hero": "Eiskalt",
+        "frame": "hero_portrait_0013"
+      },
+      "bytes": 11833,
+      "sha256": "d8aac86ec3e7caa9d06dd142997d483b7912cbbcb6d5d6baa5304a8401602352",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BONEHART",
+      "name": "波恩哈特",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Bonehart.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "hero": "Bonehart",
+        "frame": "hero_portraits_0016"
+      },
+      "bytes": 10425,
+      "sha256": "cd345bfbd9feea7a2450c00da4b835e4bdd7274e7a6276fda8a2b66d5b6bcc3f",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_HELLFIRE_PILLAR",
+      "name": "烈焰火柱",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_HELLFIRE_PILLAR.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 5,
+        "original_name": "烈焰火柱",
+        "frame": "special_icons_0023"
+      },
+      "bytes": 11540,
+      "sha256": "b7c969d07e7f5d1973194c1e5b2b6e367ca27a570d549fdc303a156e44ee7cd6",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_DRAGON_BREATH",
+      "name": "完美风暴",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_DRAGON_BREATH.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "完美风暴",
+        "frame": "special_icons_0058.png"
+      },
+      "bytes": 23762,
+      "sha256": "a8830521cc5f26c805871e40dd1572f8605f09934510ab4031100713e0a7b82a",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_FINISHING_FIRE",
+      "name": "终结一钉",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FINISHING_FIRE.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 5,
+        "original_name": "终结一钉",
+        "frame": "special_icons_0019"
+      },
+      "bytes": 13702,
+      "sha256": "fec2de6ddce916b8e100c305ad5bca46eb5b2506be0907fab2a21d4fb256e637",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_RAIN_OF_ARROWS",
+      "name": "狂袭箭矢",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_RAIN_OF_ARROWS.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "狂袭箭矢",
+        "frame": "tower_archers_special_icon_04"
+      },
+      "bytes": 36493,
+      "sha256": "904056bcba2a81e4ac89e7f34a9d74cf9937702fa4a22bdf1ac06bcde0a7f1ec",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_FOUR_FRONT_ASSAULT",
+      "name": "群簇轰炸",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_FOUR_FRONT_ASSAULT.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "群簇极限轰炸",
+        "frame": "special_icons_0018"
+      },
+      "bytes": 9088,
+      "sha256": "a92edae189d1abfdb068173778422d0825f16ece62785089ec64049559920faf",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_NYRU",
+      "name": "尼鲁",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Nyru.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 5,
+        "hero": "Nyru",
+        "frame": "hero_portraits_0003"
+      },
+      "bytes": 23759,
+      "sha256": "fb11f5229fd30cbd40fec9afd9f29ee4e1c73886751dc1620eaf15abda0e5392",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_FOR_THE_KINGDOM",
+      "name": "为了王国！",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_FOR_THE_KINGDOM.png",
+      "group": "SupplementalPortraits",
+      "category": "user-reported-game-comic-capture",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_download_image",
+        "source_file": "为了王国.png"
+      },
+      "bytes": 839920,
+      "sha256": "69ef1ceefe5a9a7d7282c6fb13c1cd02df634a28879cebcaf64cec6b617ff99e",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": "User believes this is an in-game capture; visual review confirms a comic-panel image. Exact original game, panel binding, crop and any prior edits not independently matched."
+    },
+    {
+      "id": "GENERAL_WE_CAN_HOLD",
+      "name": "你能走到这里很了不起",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_WE_CAN_HOLD.png",
+      "group": "SupplementalPortraits",
+      "category": "user-reported-gameplay-or-ui-screenshot",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_desktop_image",
+        "source_file": "你能走到这里很了不起！.png"
+      },
+      "bytes": 128641,
+      "sha256": "5818cd2488590702eb6c5bf543a8b904d660ccad80e0c68c7134ee39853abe61",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": "User believes this is an in-game capture; visual review confirms gameplay/UI screenshot format. Exact source game/build and any prior edits not independently matched."
+    },
+    {
+      "id": "GENERAL_EMERGENCY_MOBILIZATION",
+      "name": "启动资金",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_EMERGENCY_MOBILIZATION.png",
+      "group": "SupplementalPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "original_shop_item",
+        "game": 2
+      },
+      "bytes": 30344,
+      "sha256": "082dfb48fbd1d569f18e056bdc1d6c1d2942e2289f63743a3b2212b829a1cbd9",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_TIME_DISPATCH",
+      "name": "侏儒技术",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_TIME_DISPATCH.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "侏儒技术",
+        "frame": "Upgrades_Icons_0019"
+      },
+      "bytes": 5887,
+      "sha256": "b6b363fec80ac91d12dba42fc561a0c7a63092eed3bb13dcf7c3e9e27d69aff1",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_REBUILD_LINE",
+      "name": "6元3士兵",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_REBUILD_LINE.png",
+      "group": "SupplementalPortraits",
+      "category": "game-screenshot-or-game-art-collage",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_download_collage"
+      },
+      "bytes": 2169831,
+      "sha256": "b894997d7c895eaf9369a49950c22121230ef0105d422f956c053b685c3cdc41",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ROYAL_RESERVES",
+      "name": "玄奥研究",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ROYAL_RESERVES.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "玄奥研究",
+        "frame": "Upgrades_Icons_0020"
+      },
+      "bytes": 5835,
+      "sha256": "31530bd29444df1518a0ebaea8384b029e5372f69e392066a75f5727b9aebf5f",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_MUSKETEER_GARRISON",
+      "name": "火枪手要塞",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_MUSKETEER_GARRISON.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "火枪手要塞",
+        "frame": "encyclopedia_towers_0017"
+      },
+      "bytes": 124741,
+      "sha256": "effaef0148b3dd2684ca7ffb57b4c564d0da4249c3ab870f49dc1b77e278635e",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BARBARIAN_HALL",
+      "name": "蛮族大殿",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_BARBARIAN_HALL.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "original_name": "蛮族大殿",
+        "frame": "encyclopedia_towers_0018"
+      },
+      "bytes": 133410,
+      "sha256": "99eae751db19a828df06d6b9689126c20ffbc7cf9c81fba270bc1c39ac34fc2b",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_ACADEMY",
+      "name": "放血射击",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_BATTLEFIELD_ACADEMY.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "放血射击",
+        "frame": "Upgrades_Icons_0005"
+      },
+      "bytes": 6367,
+      "sha256": "d8abe8b4f6f6e05c70a6bdf35c7f23f017c7f938b513a77240a301c694913e9f",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_KINGDOM_BANNER",
+      "name": "附魔护甲",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_KINGDOM_BANNER.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "附魔护甲",
+        "frame": "Upgrades_Icons_0008"
+      },
+      "bytes": 6328,
+      "sha256": "5e8f5cb35bc2bb669a82bb59b3ba86763c023cb768135d5dcaebdce2fb90f35e",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SPELL_COORDINATION",
+      "name": "高效补货",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_SPELL_COORDINATION.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "高效补货",
+        "frame": "power_upgrade_icons_soaring_shop_4"
+      },
+      "bytes": 19641,
+      "sha256": "e4076f4e5bbe14d287e942670515be4a3247ae18490f9f1c21f69bb22c4e18f1",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_UNITED_FRONT",
+      "name": "联合阵线",
+      "path": "src/KingdomGeneral/Assets/SupplementalPortraits/GENERAL_UNITED_FRONT.png",
+      "group": "SupplementalPortraits",
+      "category": "user-reported-game-comic-capture",
+      "sourceManifest": "src/KingdomGeneral/Assets/SupplementalPortraits/sources.json",
+      "sourceEvidence": {
+        "kind": "user_download_image",
+        "source_file": "联合阵线.png"
+      },
+      "bytes": 1214939,
+      "sha256": "23aedab791fbd3878596c9e2ae9dc9da804c2e0c8d1ed74bc8d689079240b890",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": "User believes this is an in-game capture; visual review confirms a comic-panel image. Exact original game, panel binding, crop and any prior edits not independently matched."
+    },
+    {
+      "id": "GENERAL_ROYAL_ARSENAL",
+      "name": "知识之卷",
+      "path": "src/KingdomGeneral/Assets/TowerSkillPortraits/GENERAL_ROYAL_ARSENAL.png",
+      "group": "TowerSkillPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerSkillPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "知识之卷",
+        "frame": "tower_mage_special_icon_02"
+      },
+      "bytes": 36417,
+      "sha256": "075edba43777da7f8664314c865b524abbc93c798a09b221fdc383c78d4f186c",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_JOINT_CONSTRUCTION",
+      "name": "鼓舞",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_JOINT_CONSTRUCTION.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "英勇鼓舞 1级",
+        "frame": "hero_gerald_skill_icon_01",
+        "source_variant": "Steam original"
+      },
+      "bytes": 26541,
+      "sha256": "bc5e17c070881f7da3a528e98e246b76cab94ed197a352f382a2de2e4677a939",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SHARED_SUPPLIES",
+      "name": "勇气旗帜",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_SHARED_SUPPLIES.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "勇气旗帜 I",
+        "frame": "heroroom_powers_icons_0039.png",
+        "source_variant": "Steam original"
+      },
+      "bytes": 27548,
+      "sha256": "8da9d74f8e57932653b18641fa78df0947d7af77c91f10a0a865a72cf377b863",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_COVER_ROTATION",
+      "name": "黑曜庇护",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_COVER_ROTATION.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 5,
+        "original_name": "黑曜庇护",
+        "frame": "hero_room_skill_icons_hero_space_elf_0002",
+        "source_variant": "Steam original"
+      },
+      "bytes": 28370,
+      "sha256": "426a6167e3b1f010dce5966b2820806f1d497883acb1076dccd8f52cd6b81385",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_COOPERATION",
+      "name": "誓言守护者",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_BATTLEFIELD_COOPERATION.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "誓言守护者",
+        "frame": "heroroom_upgradeIcons0025",
+        "source_variant": "Steam original"
+      },
+      "bytes": 10031,
+      "sha256": "96b65f455ba47b62b51ccfb0df49017211a0b245efebc85b25cafeff1a347047",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ALLIANCE_OATH",
+      "name": "建筑大师",
+      "path": "src/KingdomGeneral/Assets/TechnologyPortraits/GENERAL_ALLIANCE_OATH.png",
+      "group": "TechnologyPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TechnologyPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "建筑大师",
+        "frame": "upgrade_button_0013.png"
+      },
+      "bytes": 15140,
+      "sha256": "cd7e46ed82b11c33389e953e7f56cb2827e94dd3d4d88be5c1ef9eee0e351a8a",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_KINGDOM_ATLAS",
+      "name": "杰拉尔德爵士.超越布莱克本",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Gerald.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "hero": "Gerald",
+        "frame": "heroPortrait_portraits_0002"
+      },
+      "bytes": 8877,
+      "sha256": "154457103c743368d6ec8004bcb037a1891a4f171c15ddbcef63d0595a07cb74",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_GENERAL_EPIC",
+      "name": "背负宿命之人",
+      "path": "src/KingdomGeneral/Assets/HeroSpellPortraits/GENERAL_GENERAL_EPIC.png",
+      "group": "HeroSpellPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroSpellPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 6,
+        "original_name": "背负宿命之人 1级",
+        "frame": "hero_gerald_skill_icon_03",
+        "source_variant": "Steam original"
+      },
+      "bytes": 31203,
+      "sha256": "a7a133e4a7bcfe0a12da3fb63cf47f896008dc655d37f052959a7afca7b42939",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_VEZNAN",
+      "name": "维兹南",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Veznan.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "hero": "Veznan",
+        "frame": "hero_portraits_0006"
+      },
+      "bytes": 9220,
+      "sha256": "55e720ab8f8ebaeeea4bf8c2c875dd5a8743677da88c5560620df836f26b1929",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_DIANYUN",
+      "name": "电云",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Dianyun.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "hero": "Dianyun",
+        "frame": "hero_portrait_0014"
+      },
+      "bytes": 11983,
+      "sha256": "b142ffe512e7146eb2dc3a415fde49db84a6a867604bb2d05932a338e21dcfee",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_TEN_SHI",
+      "name": "天十",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/TenShi.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 1,
+        "hero": "TenShi",
+        "frame": "heroPortrait_portraits_0013"
+      },
+      "bytes": 9736,
+      "sha256": "49bb1ee1b3555ff657fd8b03806ba9c829fcb0492d7b29d139da8901d837af19",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_WILBUR",
+      "name": "威尔伯",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Wilbur.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "hero": "Wilbur",
+        "frame": "hero_portraits_0017"
+      },
+      "bytes": 9610,
+      "sha256": "a85d72accc91786ef498f33a9185b818c2bb409c6bdbfac26cd274c71407f718",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ASHBITE",
+      "name": "阿什比特",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Ashbite.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "hero": "Ashbite",
+        "frame": "hero_portraits_0009"
+      },
+      "bytes": 9235,
+      "sha256": "0fe97269002f43ca864bdc6547f82cde247ac279291967e8d6e12d72610dab22",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_NIVUS",
+      "name": "纽维斯",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Nivus.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "hero": "Nivus",
+        "frame": "hero_portraits_0006"
+      },
+      "bytes": 9025,
+      "sha256": "c9bb725e4dc56621756e1731044821a530065024bdc30ed87e1b8a469ca60343",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_DENAS",
+      "name": "迪纳斯",
+      "path": "src/KingdomGeneral/Assets/HeroPortraits/Denas.png",
+      "group": "HeroPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/HeroPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "hero": "Denas",
+        "frame": "hero_portraits_0005"
+      },
+      "bytes": 9584,
+      "sha256": "8b434e5fc96267b0a43e58881da0a0530da425dacb30ec456dcea7cd4740cc45",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BLADE_SINGERS_HALL",
+      "name": "咏剑士殿堂",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_BLADE_SINGERS_HALL.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "咏剑士殿堂",
+        "frame": "encyclopedia_towers_0020"
+      },
+      "bytes": 71631,
+      "sha256": "e7d89f1d9b90a48712d3ba364aa3ab94d3e80c03d75a69760ea4dbcf9d0d8c0b",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BATTLE_MECHA_T200",
+      "name": "T200型战斗机甲",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_BATTLE_MECHA_T200.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "T200 型战斗机甲",
+        "frame": "encyclopedia_towers_0120"
+      },
+      "bytes": 66814,
+      "sha256": "6e042429937c960792c3599a3282404e4327610e1c11be7a0f8a37735e6b1543",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_DWAARP",
+      "name": "自动钻地武器平台",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_DWAARP.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 2,
+        "original_name": "自动钻地武器平台",
+        "frame": "encyclopedia_towers_0116"
+      },
+      "bytes": 55267,
+      "sha256": "9e54bd7c2a420cf9d9d9832e08ee6b006030a15871d4730e210c7e28d586a303",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_BLAZING_GEM",
+      "name": "炙热宝石",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_BLAZING_GEM.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "炙热宝石",
+        "frame": "encyclopedia_towers_0056.png"
+      },
+      "bytes": 117689,
+      "sha256": "16e0f32279d50edea49ce9148a460409779f944962f7df433fe316d36dcc29ea",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_SPECTERS_MAUSOLEUM",
+      "name": "死灵墓",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_SPECTERS_MAUSOLEUM.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 4,
+        "original_name": "死灵墓",
+        "frame": "encyclopedia_towers_0048.png"
+      },
+      "bytes": 124335,
+      "sha256": "0e8ff01cbe3eb382a856552abf7291551884592d24c76099b296e9f1ba68e917",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    },
+    {
+      "id": "GENERAL_ARCANE_ARCHERS",
+      "name": "奥术弓手塔",
+      "path": "src/KingdomGeneral/Assets/TowerPortraits/GENERAL_ARCANE_ARCHERS.png",
+      "group": "TowerPortraits",
+      "category": "game-extracted",
+      "sourceManifest": "src/KingdomGeneral/Assets/TowerPortraits/sources.json",
+      "sourceEvidence": {
+        "game": 3,
+        "original_name": "奥术弓手塔",
+        "frame": "encyclopedia_towers_0017"
+      },
+      "bytes": 58557,
+      "sha256": "1d4da344c6a8d1f9375b94994c17a746545a1905592d59653fd91435ec7e9fcf",
+      "redistributionPermission": "not-established-by-current-records",
+      "note": ""
+    }
+  ],
+  "permissionReview": {
+    "ironhideTerms": "https://www.ironhidegames.com/policies/termsofservice",
+    "ironhideContact": "https://www.ironhidegames.com/ContactUs",
+    "ironhideFanArtContest": "https://www.ironhidegames.com/News/Details/506",
+    "megaCritCommunity": "https://www.megacrit.com/community/",
+    "sts2Workshop": "https://steamcommunity.com/app/2868840/workshop/",
+    "finding": "Official fan-art events and host-game mod support were found, but no blanket permission covering redistribution of these extracted Kingdom Rush media in this STS2 mod was established. No contact messages sent."
+  },
+  "scopeLimits": "Provenance routing and byte hashes only; not an ownership determination, grant, or comprehensive legal assessment."
+}
