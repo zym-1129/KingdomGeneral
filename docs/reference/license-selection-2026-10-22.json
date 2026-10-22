@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-22",
+  "userPreference": "MIT，允许修改、再分发和商业使用，按条款保留版权及许可证声明",
+  "userMessage": "算了还是改成MIT吧",
+  "license": "MIT License",
+  "spdxIdentifier": "MIT",
+  "officialUrl": "https://choosealicense.com/licenses/mit/",
+  "sourceUrl": "https://raw.githubusercontent.com/github/choosealicense.com/gh-pages/_licenses/mit.txt",
+  "templateSha256": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1",
+  "sha256": "deaba660b3c798b2cb215be7e90096b0c3a195a84640fe1b6ac75bb4ecfc7c7c",
+  "bytes": 1084,
+  "templateChanges": {
+    "[year]": "2026",
+    "[fullname]": "KingdomGeneral contributors"
+  },
+  "licenseTermsModified": false,
+  "scopeNotice": "NOTICE.md",
+  "scope": "仅维护者有权许可且未另行标注的原创软件代码、原创构建脚本、测试及对应原创文档；第三方代码、引用文本、美术、动画、音频与商标按各自权利和条件处理",
+  "commercialUsePermittedForCoveredCode": true,
+  "thirdPartyRightsAuditComplete": false,
+  "existingPlaytestArchiveModified": false,
+  "gameRebuilt": false,
+  "deployed": false,
+  "published": false,
+  "historyRewritten": false,
+  "acceptedTagChanged": false
+}

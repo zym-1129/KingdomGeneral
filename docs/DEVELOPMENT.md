@@ -452,7 +452,7 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-GitHub首次发布准备（仅配套文件）：新增根README、NOTICE、CONTRIBUTING、CHANGELOG、Issue/PR模板、docs/GITHUB_PUBLISHING.md及docs/releases/GITHUB_v0.16.3.md；补充忽略本机凭据与IDE目录，保留全部正式Python脚本。只读参考本机Takanashi Hoshino/StS2Hoshino的README、.gitignore、工程和跟踪清单，其源码/资源入库、DLL/PCK与缓存排除、Releases分发模式已体现在指南；不沿用其*.py排除或改变本项目打包结构。准备记录见reference/github-preparation-2026-10-22.json：开始时1,245跟踪文件/339,591,753字节、483资源文件，可达历史2,732 blob/463,497,326未压缩字节，无超过100MiB的blob；两份历史动画草稿ZIP超过25MiB，需与原作素材一起确定公开范围。未做完整历史敏感信息审计或素材许可认定，用户计划整理后公开，代码许可证尚未选定；未创建远程/推送/发布/重写历史。本轮只运行元数据、链接和文档核验，不构建、部署或修改v0.16.3 ZIP/标签。
+GitHub首次发布准备（仅配套文件）：新增根README、NOTICE、CONTRIBUTING、CHANGELOG、Issue/PR模板、docs/GITHUB_PUBLISHING.md及docs/releases/GITHUB_v0.16.3.md；补充忽略本机凭据与IDE目录，保留全部正式Python脚本。只读参考本机Takanashi Hoshino/StS2Hoshino的README、.gitignore、工程和跟踪清单，其源码/资源入库、DLL/PCK与缓存排除、Releases分发模式已体现在指南；不沿用其*.py排除或改变本项目打包结构。准备记录见reference/github-preparation-2026-10-22.json：开始时1,245跟踪文件/339,591,753字节、483资源文件，可达历史2,732 blob/463,497,326未压缩字节，无超过100MiB的blob；两份历史动画草稿ZIP超过25MiB，需与原作素材一起确定公开范围。未做完整历史敏感信息审计或素材许可认定，用户计划整理后公开，代码许可现按用户最新选择采用MIT，原文只填写年份及KingdomGeneral contributors署名，未附加非商业限制，NOTICE将第三方内容排除在原创代码许可之外；来源及SHA256见reference/license-selection-2026-10-22.json，未创建远程/推送/发布/重写历史。本轮只运行元数据、链接和文档核验，不构建、部署或修改v0.16.3 ZIP/标签。
 
 当前测试部署为v0.16.3，见docs/reference/deployment-v0.16.3.json。v0.16.2因延迟格挡规则不符原版而被替换、未验收；旧两文件按回执核验移除，新game-fix-0163-before在目录为空时独立建立，6本体/8其他Mod哈希及完整集合一致。2026-10-22用户已反馈v0.16.3测试无问题并明确要求保留本地部署；现装两文件与53ef096构建哈希一致，原before核对6本体/8其他Mod和完整集合保持，未清理或重新部署。已创建附注标签v0.16.3（a2460b2）；同源试玩ZIP已生成，93,215,788字节，CRC/实际解压/逐文件SHA256及中文说明UTF-8 BOM/CRLF均通过，五份历史ZIP保持原字节。
 

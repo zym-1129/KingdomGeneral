@@ -10,11 +10,12 @@
 | [CHANGELOG.md](../CHANGELOG.md) | 已验收版本的主要变化 |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | 本地构建、验证、文档同步和贡献约定 |
 | [NOTICE.md](../NOTICE.md) | 自编代码、原作素材与依赖的来源和许可边界 |
+| [LICENSE](../LICENSE) | MIT许可证，适用范围见NOTICE |
 | [.gitignore](../.gitignore) | 忽略构建产物、临时文件及本机凭据 |
 | [.github/ISSUE_TEMPLATE](../.github/ISSUE_TEMPLATE) | 问题反馈与改进建议表单 |
 | [.github/PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) | 代码贡献说明模板 |
 
-`LICENSE`尚未生成，因为自编代码的许可选择未确认。不要在GitHub创建页面随手选MIT或GPL，然后把原作图片、动画和音频也视为被该许可证覆盖。[GitHub许可证说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+用户已明确选择MIT，根目录`LICENSE`已生成，允许对适用的原创代码修改、分发及商业使用，须按条款保留版权与许可声明。原作图片、动画和音频以及其他第三方内容不因此获得重新授权；适用范围见NOTICE。[GitHub许可证说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 
 ## 当前仓库检查结果
 
@@ -40,7 +41,7 @@ GitHub网页直接添加文件的上限为25MiB，普通Git拒绝超过100MiB的
 
 1. 保留当前本地仓库、历史标签、现装v0.16.3及已测ZIP。不要为了首次上传删除 `.git`、重置已有提交或移动验收标签。
 2. 将原作提取的素材、自制/生成素材、来源记录和历史草稿分开核对。当前来源目录并不代表已经获得公开再分发许可；不能只加NOTICE后就认为授权完成。
-3. 确定公开代码的许可证，以及公开仓库是否包含原作素材。源码使用 `Assets`中的内嵌资源，排除素材后要明确说明构建需要另行准备资源，不能声称克隆后直接生成完整Mod。
+3. 原创代码许可证已选MIT；继续确认公开仓库是否包含原作素材及对应范围。源码使用 `Assets`中的内嵌资源，排除素材后要明确说明构建需要另行准备资源，不能声称克隆后直接生成完整Mod。
 4. 如果完整历史不适合公开，另建一个**独立的公开源码仓库**，从经过选择的当前文件开始；原本地完整开发仓库继续保留。这个方案不需要破坏或重写本地验收历史，但公开副本需要单独核对文件、依赖及构建说明。
 5. 若先在GitHub建立私有仓库保存完整项目，之后切换公开前仍需检查所有可达历史；不能只清理最新文件夹就直接切换可见性。
 
@@ -53,7 +54,7 @@ GitHub网页直接添加文件的上限为25MiB，普通Git拒绝超过100MiB的
 - 名称可以用 `KingdomGeneral` 或 `sts2-kingdom-general`。
 - 描述可以填：`Slay the Spire 2 character mod inspired by Kingdom Rush.`
 - 按当前计划先选Private；整理完成后再评估公开。
-- **不要勾选自动创建README、.gitignore或许可证**，因为本地已经有对应文件，许可证也需要单独确认。
+- **不要勾选自动创建README、.gitignore或许可证**，因为本地已经有对应文件，本地已包含MIT许可证。
 
 创建后复制自己的HTTPS仓库地址，例如 `https://github.com/YOUR_NAME/KingdomGeneral.git`。这里的 `YOUR_NAME`是示例，不能原样执行。
 
@@ -104,4 +105,4 @@ dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100
 
 卡牌目录及对白同步检查可从源码运行。完整构建、素材提取和SmokeTests依赖本机游戏/BaseLib/素材档案；部分测试仍有固定安装路径，文档全文审计还使用本地历史及未入库的 `.work`报告。本轮没有添加“上传游戏DLL到Actions”的流程，也没有把云端无法执行的测试标成通过。
 
-本次仅新增仓库配套文件和发布说明；现装v0.16.3、试玩ZIP、已验收标签及游戏本体保持。
+本次在仓库配套文件中加入MIT许可证及适用范围说明；现装v0.16.3、试玩ZIP、已验收标签及游戏本体保持原件，旧包未因此包含新的LICENSE文件。公开发布时，源码和安装包须提供相应版权及许可声明。

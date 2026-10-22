@@ -4,7 +4,7 @@
   "startingCommit": "1e819e0594d5455196955f5b568917ab14d784e3",
   "remoteConfiguredAtStart": false,
   "visibilityPlan": "整理好素材和历史后改成公开",
-  "codeLicense": "not-selected",
+  "codeLicense": "MIT",
   "trackedFilesAtStart": 1245,
   "trackedBytesAtStart": 339591753,
   "assetFilesTrackedAtStart": 483,
@@ -40,7 +40,8 @@
     "docs/releases/GITHUB_v0.16.3.md",
     ".github/ISSUE_TEMPLATE/bug_report.yml",
     ".github/ISSUE_TEMPLATE/feature_request.yml",
-    ".github/PULL_REQUEST_TEMPLATE.md"
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "LICENSE"
   ],
   "updatedFile": ".gitignore",
   "localExample": {
@@ -84,5 +85,7 @@
     "remoteUnconfigured": true,
     "ignoreSamplesChecked": 10,
     "pythonScriptsAndEnvExampleRetained": true
-  }
+  },
+  "codeLicenseRecord": "docs/reference/license-selection-2026-10-22.json",
+  "licenseScope": "原创代码许可见LICENSE及NOTICE，第三方素材不重新授权"
 }
