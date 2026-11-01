@@ -1,0 +1,64 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "new curse status icon derived from reference artwork",
+  "status": "candidate; awaiting user approval; not integrated or deployed",
+  "prompt": "Use case: stylized-concept. Asset: one standalone CURSE debuff icon for the Kingdom General Slay the Spire 2 mod.\nCreate a new icon by transforming the golden crystal visual language in the references into a cursed sorcerer seal. Reference roles: input 1 is the ORIGINAL KINGDOM RUSH 1 SORCERER tower: use its amber-orange crystals and the distinctive three bent angular golden rune strokes on its stone pillars. Input 2 is the project's approved golden sun-gem icon: use its bold dark-brown contour, warm amber facets and simple graphic rendering as a material/style reference only. Input 3 is the approved cooldown icon: match the clean thick-outline Kingdom Rush game UI illustration style and transparent isolated silhouette.\nComposition: ONE large faceted amber-gold crystal, a compact squat diamond silhouette, with the sorcerer's recognizable bent angular rune glowing inside its front face. A small dark charcoal stone fracture at the bottom and just TWO short dark-purple hooked wisps wrapping close around the crystal suggest a harmful curse and weakened armor. Keep the orange/gold rune dominant; purple is a restrained accent. Entire object reads as a single compact curse sigil at 32px. The magic is sharp and angular, not fire, not blood, not green poison. No human characters, wizard portraits, tower buildings, weapon, bottle, skull, hands, text, letters, numerals, badge border or square frame.\nStyle: Kingdom Rush in-game inventory/status icon, hand-drawn cartoon thick deep brown outline, broad readable flat color facets, two or three hard-edged shade values. Crisp shape, asymmetrical rune, visually economical. No realism, no glossy 3D, no painterly scene, no diffuse haze. Leave modest transparent padding around the entire icon. REAL TRANSPARENT ALPHA background, no ground plane, no cast shadow, no backdrop. Output square high-resolution icon only.",
+  "transparent_background": true,
+  "referenceOrder": [
+    {
+      "order": 1,
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/src/KingdomGeneral/Assets/TowerPortraits/GENERAL_SORCERER_MAGE.png",
+      "role": "Original KR1 sorcerer tower shape, amber crystals and pillar rune",
+      "sha256": "b60a7513d64dd7ffa67401bb82c2ccc88a8f1dd8456b90c7149b7a1fdb9ee9c4"
+    },
+    {
+      "order": 2,
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/items/Candidates/sun-gem-v01.png",
+      "role": "Approved project sun-gem material and icon style; user called reference 日耀宝石; no assertion of an official name equivalence",
+      "sha256": "ef3c786d4714d59c0b68d37e01165b3e5736317ba0dbdf4eafcb404bad05ea61"
+    },
+    {
+      "order": 3,
+      "path": "C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/docs/art/general/power-icons/general-spell-cooldown-v01.png",
+      "role": "Approved cooldown icon formatting, linework and shading",
+      "sha256": "9188a35253df2e98843c549f046ab394b36c0fe17a40c12c48139e142ae99d00"
+    }
+  ],
+  "originalEvidence": {
+    "localization": "KR1 zh-Hans.lua TOWER_SORCERER_EXTRA and TOWER_SORCERER_DESCRIPTION",
+    "template": "kr1/game_templates.lua bolt_sorcerer -> mod_sorcerer_curse_dps / mod_sorcerer_curse_armor",
+    "boundary": "Artwork is an AI-designed reinterpretation; not an extracted original curse icon. No gameplay change."
+  },
+  "output": {
+    "id": "curse-v01",
+    "file": "general-curse-v01.png",
+    "sha256": "b98cdb0a402048b382feaf843d0475065e8b8da9b1b61fc7520be83c60664dbe",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "alphaBounds": [
+      41,
+      90,
+      1208,
+      1226
+    ],
+    "visibleBounds": [
+      203,
+      93,
+      1108,
+      1173
+    ],
+    "targetPower": "GeneralCursePower",
+    "userApproved": false,
+    "runtimeIntegrated": false,
+    "active": false,
+    "status": "Candidate generated 2026-11-01; awaiting user approval, not exported to runtime or deployed",
+    "completePrompt": "generation-curse-v01.json"
+  }
+}

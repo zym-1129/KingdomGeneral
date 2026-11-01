@@ -1,6 +1,6 @@
 {
   "tool": "built-in image_gen",
-  "masterCount": 7,
+  "masterCount": 8,
   "entries": [
     {
       "id": "spell-cooldown",
@@ -176,6 +176,39 @@
       ],
       "completePrompt": "generation-united-front-v04.json",
       "suppliedImageSha256": "484bcc6c15cb4f7841c6208f2ba1095d85682619e9a5af82ef8b86ed56013816"
+    },
+    {
+      "id": "curse-v01",
+      "file": "general-curse-v01.png",
+      "sha256": "b98cdb0a402048b382feaf843d0475065e8b8da9b1b61fc7520be83c60664dbe",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        41,
+        90,
+        1208,
+        1226
+      ],
+      "visibleBounds": [
+        203,
+        93,
+        1108,
+        1173
+      ],
+      "targetPower": "GeneralCursePower",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "active": false,
+      "status": "Candidate generated 2026-11-01; awaiting user approval, not exported to runtime or deployed",
+      "completePrompt": "generation-curse-v01.json",
+      "generatedSource": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-16ee9b2b-9aa3-408b-af9e-78e7edb3ae1b.png"
     }
   ],
   "referenceInputs": [

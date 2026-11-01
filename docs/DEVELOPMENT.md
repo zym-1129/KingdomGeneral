@@ -52,7 +52,7 @@ v0.16.3按用户要求对齐原版闪躲翻滚：军团士兵立即10/14、延�
 
 自创Power图标：用户先确认法术冷却蓝沙漏v01，再建议双英雄改为圣骑士＋黑暗屠杀者，并认可新v02。绘制前查看已提取四代圣骑士与六代enemy_dark_slayer百科图、原作呼叫援军/灵魂冲击/月铸剑刃技能及科技按钮；不把六代守卫骑士当圣骑士。两张定稿为1254×1254 RGBA、Alpha0—255，SHA256分别9188a35253df2e98843c549f046ab394b36c0fe17a40c12c48139e142ae99d00/b399c3a1d54d18f8cf21d1477a52a93a3e7a2a898468d8d940db49dbd411d7d6。原PNG、完整提示词/输入角色与原件哈希位于art/general/power-icons；旧骑士＋法师v01仅留历史，不入包。import_mechanism_power_icons.py整图LANCZOS导出256×256，保留Alpha，无抠裁/填底/重画，--check逐字节及像素哈希可复现。
 
-v0.13.38实现：GeneralMechanismPowerIcons当前有GeneralCooldownPower→Cooldown、GeneralDualHeroPower→DualHero、GeneralUnitedFrontPower→UnitedFront三项白名单，读取Assets/MechanismPowerIcons内嵌PNG与不可变纹理缓存；GeneralHeroPortraits的既有Icon/BigIcon前缀及CombatIcon/CombatFlashIcon共用TryGet，覆盖原生血条、闪光、大图和HoverTip。保持唯一NPower.Reload转译入口，无新增Harmony补丁/Power模型/玩法状态。卡图不替换，冷却显示数量及明细、双英雄不可叠加与替换顺序、音效不改。非英雄用途从35/41增至37/41，剩流血、灼伤、诅咒3种；这只是图标数量，不改变卡牌数；角色现余3接口，详见第11节。
+v0.13.38实现：GeneralMechanismPowerIcons当前有GeneralCooldownPower→Cooldown、GeneralDualHeroPower→DualHero、GeneralUnitedFrontPower→UnitedFront三项白名单，读取Assets/MechanismPowerIcons内嵌PNG与不可变纹理缓存；GeneralHeroPortraits的既有Icon/BigIcon前缀及CombatIcon/CombatFlashIcon共用TryGet，覆盖原生血条、闪光、大图和HoverTip。保持唯一NPower.Reload转译入口，无新增Harmony补丁/Power模型/玩法状态。卡图不替换，冷却显示数量及明细、双英雄不可叠加与替换顺序、音效不改。非英雄用途从35/41增至37/41，剩流血、灼伤、诅咒3种；这只是图标数量，不改变卡牌数；角色现余3接口，详见第11节。 2026-11-01新增诅咒v01美术候选：内置image_gen参考一代魔法师百科图（金橙水晶及塔柱折线符文）、已认可金色宝石和冷却图标格式，生成金橙晶核＋少量紫色咒纹。原作bolt_sorcerer同时施加mod_sorcerer_curse_dps及mod_sorcerer_curse_armor；当前40%/4失血仍为Mod设计。母版[general-curse-v01.png](art/general/power-icons/general-curse-v01.png)1254×1254 RGBA、Alpha0—255，SHA256 b98cdb0a402048b382feaf843d0475065e8b8da9b1b61fc7520be83c60664dbe；[完整提示词和逐输入哈希](art/general/power-icons/generation-curse-v01.json)已保存。仅归档候选，用户尚未确认、未导出256PNG、未接入/部署、不改牌效或重建游戏包；原v0.17.1部署和游戏待测状态保持。
 
 验证：Release零警告零错误；MechanismPowerIconChecks65项核对2PNG签名/尺寸/内嵌SHA256、全部具体Power白名单隔离、原生Icon/BigIcon/血条/闪光/HoverTip及mutable同缓存、唯一Reload调用；99模型、198描述、99升级预览与全部既有回归通过，五项UI27项和136遗物检查保持通过。test_mechanism_power_icons_render.py使用现装引擎独立最小PCK，在深底绘制2图×32/64/128三规格、RGBA实际解码及截图，preview.png已目视检查；不运行游戏项目/存档，不冒称实际游戏验收。仅DLL＋清单包/49原生资源路径、介绍/事件文案检查通过。检测游戏已退出后，以general-ui-baseline.py after→Remove→cleanup核验清理v0.13.37，6本体/8其他Mod及完整集合与before一致；旧五项UI未获反馈，不补验收标签，全部保留于v0.13.38。新包采用独立mechanism-power-icons-baseline.py基线，用户现反馈“没有问题”，确认无游戏进程后按本轮after→Remove→cleanup清理，两文件归属/哈希与6本体/8其他Mod及完整集合均核对通过；保存v0.13.38验收，v0.13.37无独立验收标签。
 
@@ -530,7 +530,7 @@ v0.16.0用户验收提交1e3aedb及附注标签v0.16.0已实际创建；按用�
 - [ ] v0.17.1本地候选需真实联机复测：建筑大师队友选塔、宝箱四手势/旋转、联合阵线塔牌与炮塔4/8/12命令伤害不叠加群攻牌增伤；现已完成本地部署，待用户反馈，未上传。v0.16.3仍为最近游戏验收基线，旧试玩ZIP/工坊未更新。完整读档和长期平衡单列验证。
 
 - [ ] 补齐3个角色视觉接口：地图标记、卡牌轨迹、选角转场。
-- [ ] 补齐3种非英雄Power图标：流血、灼伤、诅咒。其余37用途已接；不把隐藏宿命标记计作缺图。
+- [ ] 补齐3种非英雄Power图标：流血、灼伤、诅咒。其余37用途已接；不把隐藏宿命标记计作缺图。 其中诅咒已有v01美术候选，待用户确认和接入；不计入已完成的37种用途。
 - [ ] 按用户优先级制作将军5个声音入口、士兵攻击/事件敌人死亡音、对白配音；现有沿用音效与无配音状态明确记录，不挪作已认可原创素材。
 - [ ] 验证宽高比、随机/重复选角、费用/X角标及小图灰置；低血量/死亡/复活组合和全部动作打断。
 - [ ] 完整战斗与事件各保存节点的继续游戏、冷却副本/计数/召集实体恢复；局部序列化用例不代替真实读档。
