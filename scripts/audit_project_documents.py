@@ -204,7 +204,13 @@ def main():
                 assert digest(Path(deployment['directory'])/item['file']) == item['sha256']
             before = json.loads((ROOT/deployment['baselineBefore']).read_text('utf-8-sig'))
             after = json.loads((ROOT/deployment['baselineAfter']).read_text('utf-8-sig'))
-            assert before == after and len(before['game']) == 6 and len(before['existing_mods']) == 8
+            assert before == after and len(before['game']) == deployment['coreFilesVerified'] == 6
+            assert len(before['existing_mods']) == deployment['otherModFilesVerified']
+            if version == '0.17.0':
+                assert len(before['workshop']) == deployment['workshopFilesVerified'] == 298
+                assert len(before['game_file_set']) == deployment['gameFileSetVerified'] == 221
+                assert len(before['existing_mods']) == 0
+                assert not deployment['workshop']['modified'] and not deployment['workshop']['subscriptionChanged']
         else:
             assert '本轮仅生成本地v' + version + '构建' in overview
         assert json.loads((ROOT/'artifacts/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version'] == version
@@ -272,7 +278,7 @@ def main():
                                             gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else deployment.get('gameAccepted', False),
                                             deploymentRetained=(not manual_removed and release.get('deployment', {}).get('keepDeployment', False)) if release_path.exists() else deployment.get('keepDeployment', False),
                                             manualDeploymentRemovedForWorkshop=manual_removed if release_path.exists() else False,
-                                            deployedThisTask=False, packagedThisTask=False,
+                                            deployedThisTask=deployment.get('status') == 'installed-awaiting-user-test', packagedThisTask=False,
                                             existingReleaseRecord=release_path.exists())
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'

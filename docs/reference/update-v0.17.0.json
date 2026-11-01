@@ -1,8 +1,8 @@
 {
   "version": "0.17.0",
-  "status": "local-candidate-not-game-accepted",
+  "status": "installed-awaiting-user-test",
   "gameTested": false,
-  "deployed": false,
+  "deployed": true,
   "published": false,
   "archiveUpdated": false,
   "acceptedTag": "v0.16.3 (unchanged)",
@@ -125,11 +125,12 @@
     "artifacts/KingdomGeneral/KingdomGeneral.dll": "a37c90eab1e789c97f003c78e2e6da7f42da40cee2e7d2bec4750d028eff38ce",
     "artifacts/KingdomGeneral/KingdomGeneral.json": "3f68e9dcc41ecdf90893db8922356d76f5777322467e5f5591b8e409d2351a7f"
   },
-  "manualDeploymentExists": false,
+  "manualDeploymentExists": true,
   "preservedRelease": {
     "tag": "v0.16.3",
     "commit": "a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb",
     "archive": "artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip",
     "archiveSha256": "dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100"
-  }
+  },
+  "deploymentRecord": "docs/reference/deployment-v0.17.0.json"
 }
