@@ -26,8 +26,8 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
     public async Task Act(PlayerChoiceContext context)
     {
         if (!Owner.IsAlive || Owner.CombatState is null || GeneralTowerDamage.Enemies(Owner).Length == 0) return;
-        // Base cannon action plus its own per-hit cannon bonus, each counted once.
-        await GeneralTowerDamage.All(context, Owner, EffectAmount * 2, GeneralTowerDamage.CannonAction);
+        // A tower action is not an attack card: do not add the passive AoE-card bonus.
+        await GeneralTowerDamage.All(context, Owner, EffectAmount, GeneralTowerDamage.CannonAction);
         await GeneralTowerCmd.RecordAction(context, Owner.Player!, Kind);
     }
     public bool Affects(Creature? dealer, CardModel? card, ValueProp props) =>

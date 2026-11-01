@@ -1,6 +1,6 @@
 {
   "version": "0.17.0",
-  "status": "installed-awaiting-user-test",
+  "status": "replaced-by-v0.17.1",
   "implementationCommit": "112089a",
   "userInstruction": "你本地部署我测试一下",
   "installedAt": "2026-11-01T22:09:01.9392332+08:00",
@@ -37,5 +37,6 @@
     "managerAssemblySha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9"
   },
   "historicalReceipt": ".work/deployment/KingdomGeneral-v0.16.3-removed-archive.json",
-  "cleanupInstruction": "After test feedback and game exit, verify receipt then remove only these two files and the empty directory unless user explicitly retains deployment."
+  "cleanupInstruction": "After test feedback and game exit, verify receipt then remove only these two files and the empty directory unless user explicitly retains deployment.",
+  "supersededBy": "deployment-v0.17.1.json"
 }

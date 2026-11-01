@@ -68,7 +68,7 @@ def main():
         native = json.loads((ROOT/'docs/reference/native-delayed-block-v0.16.3.json').read_text('utf-8'))
         assert digest(Path(native['assembly'])) == native['assemblySha256']
         assert native['tests'] == 30 and not native['renderingTested']
-    if version == '0.17.0':
+    if version in ('0.17.0', '0.17.1'):
         assert card_audit['smoke']['architectChoiceCases'] == 16
         assert card_audit['smoke']['handAssetCases'] == 17
         assert card_audit['smoke']['mechanismPowerIconCases'] == 72
@@ -83,6 +83,14 @@ def main():
         approved = next(e for e in icon['entries'] if e['id'] == 'united-front-v04')
         assert approved['userApproved'] and approved['runtimeIntegrated']
         assert digest(ROOT/'docs/art/general/power-icons'/approved['file']) == approved['sha256']
+    if version == '0.17.1':
+        cannon = (ROOT/'src/KingdomGeneral/Powers/GeneralArtilleryTowerPower.cs').read_text('utf-8')
+        assert 'EffectAmount, GeneralTowerDamage.CannonAction' in cannon
+        assert 'EffectAmount * 2' not in cannon
+        assert '不叠加' in data['basic_tower_rules']['artillery_action']
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert '实际8/16/24/24' not in current and '再加一次自身炮塔增伤' not in current
     assert data['iv_tower_design_rules']['curse']['damage_multiplier'] == 1.4
     assert data['basic_tower_rules']['artillery'] == [4, 8, 12]
     assert '每次独立25%' in data['combat_effect_rules']['implementation'], 'Unrelated animation probability must stay unchanged'
@@ -206,7 +214,7 @@ def main():
             after = json.loads((ROOT/deployment['baselineAfter']).read_text('utf-8-sig'))
             assert before == after and len(before['game']) == deployment['coreFilesVerified'] == 6
             assert len(before['existing_mods']) == deployment['otherModFilesVerified']
-            if version == '0.17.0':
+            if version in ('0.17.0', '0.17.1'):
                 assert len(before['workshop']) == deployment['workshopFilesVerified'] == 298
                 assert len(before['game_file_set']) == deployment['gameFileSetVerified'] == 221
                 assert len(before['existing_mods']) == 0
@@ -260,7 +268,7 @@ def main():
         '三文档正文维护/运行时精确审计': ['## 优先工作守则', '### 7.1 三份文档', '**文档维护约定'],
         '待游戏反馈/旧部署与ZIP保持': ['## 部署与下一步', '## 10.', '### 构建、临时部署'],
     }
-    if version == '0.17.0':
+    if version in ('0.17.0', '0.17.1'):
         markers.update({
             '联合阵线3→2费/防御塔牌额外行动': ['- 联合阵线为', '联合阵线为', '联合阵线：'],
             '建筑大师独立队列/捕获战斗/异步续行': ['- 建筑大师保留', '建筑大师保留', '建筑大师：'],

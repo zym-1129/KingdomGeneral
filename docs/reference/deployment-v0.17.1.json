@@ -1,0 +1,43 @@
+{
+  "version": "0.17.1",
+  "status": "installed-awaiting-user-test",
+  "implementationCommit": null,
+  "userInstruction": "让炮塔建造/升级和触发效果伤害不再受到炮塔群体伤害增加",
+  "installedAt": "2026-11-01T23:02:28.7761483+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99143168,
+      "sha256": "f0b7b5da42e7757f550eac61a10387e3d0ef786c98018d3b9aa3f1b412d3aba5"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 437,
+      "sha256": "74811f2d17824ab10ec6b71a871f2aa0c3e4a8f725a398427994c9c2b7f7e204"
+    }
+  ],
+  "baselineBefore": ".work/deployment/game-deploy-0171-before.json",
+  "baselineAfter": ".work/deployment/game-deploy-0171-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 298,
+  "gameFileSetVerified": 221,
+  "gameAccepted": false,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "rebuildPerformed": true,
+  "acceptedTag": null,
+  "workshop": {
+    "itemId": "3824434334",
+    "installedVersion": "0.16.3",
+    "modified": false,
+    "subscriptionChanged": false,
+    "duplicatePolicy": "Installed ModManager.RemoveDisabledMods prefers higher semantic version; 0.17.0 local wins over 0.16.3 Steam if enabled.",
+    "managerAssemblySha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9"
+  },
+  "historicalReceipt": ".work/deployment/KingdomGeneral-v0.17.0-replaced.json",
+  "cleanupInstruction": "After test feedback and game exit, verify receipt then remove only these two files and the empty directory unless user explicitly retains deployment.",
+  "baseCommit": "e27194a",
+  "cleanupBaseline": ".work/deployment/game-deploy-0171-cleanup.json"
+}

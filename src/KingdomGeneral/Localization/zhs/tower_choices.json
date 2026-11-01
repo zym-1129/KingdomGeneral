@@ -13,6 +13,6 @@
   },
   "Artillery": {
     "title": "炮塔",
-    "description": "建造或升级炮塔。\n你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加{Damage}点。\n建造或升级时，对所有敌人造成{Damage}点伤害。\n此伤害受炮塔增伤和[gold]易伤[/gold]影响。"
+    "description": "建造或升级炮塔。\n你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加{Damage}点。\n建造或升级时，对所有敌人造成{Damage}点伤害。\n此伤害受[gold]易伤[/gold]影响。"
   }
 }

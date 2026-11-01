@@ -1,10 +1,10 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-11-01（Asia/Shanghai）。当前本地候选v0.17.0：新增将军联机宝箱四手势，修复建筑大师逐玩家选塔；炮塔群攻牌每段增伤及命令基础伤害改4/8/12（IV为12），命令伤害再加一次自身炮塔增伤；联合阵线改3→2费，防御塔牌结算后触发对应塔1次。用户已确认联合阵线死灵法师＋奥术法师v04图标；奥术法师无胡须，脸部按四/五/六代单位简化。v0.17.0现已按用户新指令本地部署，待游戏测试；不更新工坊或试玩ZIP；最近游戏验收与标签仍v0.16.3。
+更新日期：2026-11-01（Asia/Shanghai）。当前本地候选v0.17.1：新增将军联机宝箱四手势，修复建筑大师逐玩家选塔；炮塔群攻牌每段增伤及命令基础伤害改4/8/12（IV为12），命令伤害不叠加自身群体攻击牌增伤；联合阵线改3→2费，防御塔牌结算后触发对应塔1次。用户已确认联合阵线死灵法师＋奥术法师v04图标；奥术法师无胡须，脸部按四/五/六代单位简化。v0.17.1现已按用户新指令本地部署，待游戏测试；不更新工坊或试玩ZIP；最近游戏验收与标签仍v0.16.3。
 
 已验收基线记录（v0.16.3，仅描述当时）：v0.16.3按用户要求对齐原版闪躲翻滚：军团士兵立即10/14、延迟6/8的基础数值不变，延迟值在打出时按敏捷/脆弱/坚定不移及适用遗物锁定，Power数字与说明显示锁定值。在AfterBlockCleared以Unpowered发放，不在下回合重新应用敏捷或脆弱；融入黑暗按原版仍可修正非卡牌格挡。移除v0.16.2动态观察者及待结算CardPlay队列。30项原版对照、修订后的32/14项旧专项、46项平衡检查和全部回归通过；2026-10-22用户已验收v0.16.3，随后为工坊订阅测试明确要求删除手动部署；已按原回执核验并删除两文件及空目录，手动部署已清理，原before核对6本体/8其他Mod和完整集合保持，未改工坊下载内容，等待工坊版游戏反馈。已创建附注标签v0.16.3（a2460b2）；同源试玩ZIP已生成，93,215,788字节，CRC/实际解压/逐文件SHA256及中文说明UTF-8 BOM/CRLF均通过，五份历史ZIP保持原字节。
 
-历史v0.16.3手动版曾于2026-10-22清理以测试工坊订阅，详见reference/deployment-v0.16.3.json；本轮2026-11-01用户明确授权本地部署v0.17.0测试；已在游戏退出时将已验证DLL＋清单部署至D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral，SHA256逐文件匹配。状态installed-awaiting-user-test，尚无本轮游戏验收；不重建、不更新试玩ZIP、标签或工坊。独立game-deploy-0170-before/after核对6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合一致。旧8份其他手动Mod是历史环境，本轮按实际现状建新基线，不重用旧before。 当前证据见reference/deployment-v0.17.0.json。
+历史v0.16.3手动版曾于2026-10-22清理以测试工坊订阅，详见reference/deployment-v0.16.3.json；本轮2026-11-01用户明确授权本地部署v0.17.1测试；已在游戏退出时将已验证DLL＋清单部署至D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral，SHA256逐文件匹配。状态installed-awaiting-user-test，尚无本轮游戏验收；本轮已构建并替换测试包，不更新试玩ZIP、标签或工坊。独立game-deploy-0171-before/after核对6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合一致。旧8份其他手动Mod是历史环境，本轮按实际现状建新基线，不重用旧before。 当前证据见reference/deployment-v0.17.1.json。
 
 ## 1. 接手时先读
 
@@ -151,7 +151,7 @@ GeneralHeroSkillAudio由GeneralActionCard、GeneralMultiplayerCard及独立Gener
 
 建筑大师保留原牌效与费用。每位受益玩家使用独立BranchingPlayerChoiceContext/异步任务，选择者和行动队列归属一致；在出牌时捕获原战斗，选择恢复后用玩家所属战斗校验，不依赖能力牌已离开PlayPile后的CombatState。原生分支上下文只能切换一次受益队列，不能跨全部队友复用。四玩家及本地身份1—4、延迟选择后牌离区16项回归通过；尚待真实双客户端联机验证。
 
-炮塔平衡选择（2026-11-01）：用户选择保留群攻体系并提高至4/8/12，同时使建造/升级群伤接受自身炮塔增伤。此前A/B/C互斥草案均未采用；不新增单体自然触发或2能量自动炮击。III级完美风暴5段现在额外60；四级分支特斯拉全体6、T200随机14×2、钻地8＋3灼伤保持。
+炮塔平衡选择（2026-11-01）：用户选择保留群攻体系并提高至4/8/12；追加调整为建造/升级群伤不受自身群体攻击牌增伤。此前A/B/C互斥草案均未采用；不新增单体自然触发或2能量自动炮击。III级完美风暴5段现在额外60；四级分支特斯拉全体6、T200随机14×2、钻地8＋3灼伤保持。
 
 21张不同牌接入原作特效：动脉打击、揭示弱点、远古橡木矛、偷袭、霰弹射击、弹幕、熔炉爆裂、剑刃乱舞、守护圣域、烈焰火柱、完美风暴、终结一钉、狂袭箭矢、群簇轰炸、天降火雨、闪电、凛冬怒咏、灵魂冲击、皇家号令、传送符印、闪电箭打击。14张主动塔技能来源牌与9张法术有2张重合，按21张统计；呼叫援军除外。
 
@@ -175,7 +175,7 @@ GeneralTowerSkillAudio从GeneralActionCard及独立GeneralSwordThrust.OnPlay调�
 
 四固定塔位、I—IV成长、12种IV分支均实现。默认上限III；IV牌先保存分支/解锁IV再升一级，到IV才生效。同系互换、不同系共存，重合行动强化合并一次。非炮IV1→0费，炮系2→1费。
 
-炮塔I/II/III的群体攻击牌每段增伤为4/8/12，IV保留12；建造、实际升级及卡牌命令触发时的基础群伤为4/8/12/12，再加一次同级炮塔4/8/12/12增伤，未受其他修正时实际8/16/24/24。易伤、通用塔增伤与知识之卷照常结算；通用塔增伤只加一次，不按基础与自身贡献各加一次；不吃力量或虚弱。IV命令行动不触发特斯拉/导弹/熔炉自然附伤，不消耗首次群攻额度，同级换分支不算升级。 兵营命令召集当前兵种，保留自然补兵进度；为了王国按箭/兵/法/炮循环2轮。
+炮塔I/II/III的群体攻击牌每段增伤为4/8/12，IV保留12；建造、实际升级及卡牌命令触发时的基础群伤为4/8/12/12，不叠加自身炮塔的群体攻击牌增伤，未受其他修正时实际4/8/12/12。易伤、通用塔增伤与知识之卷照常结算；通用塔增伤只加一次；不吃力量或虚弱。IV命令行动不触发特斯拉/导弹/熔炉自然附伤，不消耗首次群攻额度，同级换分支不算升级。 兵营命令召集当前兵种，保留自然补兵进度；为了王国按箭/兵/法/炮循环2轮。
 
 箭塔单体攻击牌后随机2/3/4；法师第2技能后随机4/6/8穿透并使同目标失去1敏捷；炮塔群体攻击穿透并每段+4/8/12。升级含0→I立即召集当前兵种且保留进度；所有非蛮族兵营每3本人回合、蛮族每2回合补兵，不绑定法术。IV游侠周期-1力量、火枪手3次全体18、钻地首次群体牌8伤害/3灼伤。
 
@@ -277,7 +277,7 @@ v0.16.3延迟格挡：已从现装sts2.dll核对DodgeAndRoll.OnPlay与BlockNextT
 
 ### 5.1 当前环境
 
-- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，当前用户验收版本v0.16.3、本地待测v0.17.0；不补造更早历史。
+- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，当前用户验收版本v0.16.3、本地待测v0.17.1；不补造更早历史。
 - 项目`src/KingdomGeneral/KingdomGeneral.csproj`，C#/.NET9；已核查SDK9.0.316与PowerShell。Mod ID为KingdomGeneral，独立角色模型，Placeholder仅复用视觉。
 - 游戏`D:/steam/steamapps/common/Slay the Spire 2`，已核查v0.111.0/41cef1ea、public-beta/Build24724944；BaseLib工坊3737335127，实际3.4.7。后续若本机版本变化，重新核对而非直接沿用旧签名。
 - 用户提供sts2.beta与BaseLib3.4.5反编译、其他Mod及旧AI项目为只读参考，现装程序集优先。[接口准备](reference/2026-10-04-source-readiness.md)及[原版统计](reference/sts2-v0.111.0-card-pools.md)保存原核查依据。
@@ -396,9 +396,11 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-本轮为部署任务，复用112089a已测包，不重新构建或重复牌效测试。两文件安装后逐项SHA256一致；部署前后6本体/0其他手动Mod/298工坊文件与221项游戏文件集合一致。只读反编译现装ModManager确认同ID较高版本优先，因此无需改工坊下载或订阅；游戏反馈仍待用户提供。
+v0.17.1：先修改已有炮塔真实命令回归的期望值，在原v0.17.0 DLL上得到失败（本体1级群伤应为4，旧实现叠加成8）；再移除Act内的第二份EffectAmount。Release零警告零错误，46项平衡检查覆盖I—III实际升级、3个IV命令、易伤与通用塔增伤/知识之卷，全部SmokeTests通过。群体攻击牌与智能瞄准仍每段+4/8/12。98卡/196份实际文本/98升级预览逐条核对；卡面删除“受炮塔增伤影响”，机制悬停明确排除自身群攻牌加成。已核验旧包归属并after→Remove→cleanup→Install→after，独立0171前后6本体/0其他手动Mod/298工坊文件及221项游戏文件集合一致。原图与手势未改，不重复美术渲染测试；新包游戏反馈待用户提供，记录见reference/update-v0.17.1.json及reference/deployment-v0.17.1.json。
 
-v0.17.0本轮：Release零警告零错误；建筑大师原代码复现队列(1,1),(2,2),(2,3),(2,4)，修复后四玩家各本地身份及延迟续行16项全部通过；手势17项、机制图标72项、单人287项及全部既有回归通过。独立引擎载入4张422×1200手势与256×256图标并截图核对。98模型/196份实际文本/98升级预览导出核对，三文档审计另记录原章节与SHA256。证据见reference/update-v0.17.0.json；现已按用户新指令完成本地部署，未进行真实联机、完整房间游戏测试或发布，不创建游戏验收标签。
+本轮含平衡调整和部署，已按炮塔新要求构建v0.17.1，重跑全部牌效与描述检查后替换本地包。两文件安装后逐项SHA256一致；部署前后6本体/0其他手动Mod/298工坊文件与221项游戏文件集合一致。只读反编译现装ModManager确认同ID较高版本优先，因此无需改工坊下载或订阅；游戏反馈仍待用户提供。
+
+v0.17.0实现阶段验证（历史）：Release零警告零错误；建筑大师原代码复现队列(1,1),(2,2),(2,3),(2,4)，修复后四玩家各本地身份及延迟续行16项全部通过；手势17项、机制图标72项、单人287项及全部既有回归通过。独立引擎载入4张422×1200手势与256×256图标并截图核对。98模型/196份实际文本/98升级预览导出核对，三文档审计另记录原章节与SHA256。证据见reference/update-v0.17.0.json；现已按用户新指令完成本地部署，未进行真实联机、完整房间游戏测试或发布，不创建游戏验收标签。
 
 最新v0.16.0 Release与SmokeTests用于本轮22牌及塔机制验证；新增46项Balance0160Checks已通过，覆盖尼鲁原生清理/费用续存与消费、侏儒真实副本回收、天十跨驻场计数、炮塔I—IV建设/命令伤害和士兵临时增伤。实际运行时逐牌输出.work/card-runtime-0150.json；98模型/196正文/98升级颜色及完整既有回归分别核对。全部既有回归通过，本地模型/命令验证不代替新包游戏实测，具体结果见当前牌表审计。
 
@@ -468,31 +470,31 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-2026-11-01用户明确授权本地部署v0.17.0测试；已在游戏退出时将已验证DLL＋清单部署至D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral，SHA256逐文件匹配。状态installed-awaiting-user-test，尚无本轮游戏验收；不重建、不更新试玩ZIP、标签或工坊。独立game-deploy-0170-before/after核对6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合一致。旧8份其他手动Mod是历史环境，本轮按实际现状建新基线，不重用旧before。 现装ModManager.RemoveDisabledMods按语义版本选择同ID的较新版，本地0.17.0高于订阅0.16.3；工坊文件与订阅均保留，启用本地新版即可。测试结束且游戏退出后按本轮回执核验清理两文件及空目录；用户明确要求保留时优先保留。 当前记录见[deployment-v0.17.0.json](reference/deployment-v0.17.0.json)。
+2026-11-01用户明确授权本地部署v0.17.1测试；已在游戏退出时将已验证DLL＋清单部署至D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral，SHA256逐文件匹配。状态installed-awaiting-user-test，尚无本轮游戏验收；本轮已构建并替换测试包，不更新试玩ZIP、标签或工坊。独立game-deploy-0171-before/after核对6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合一致。旧8份其他手动Mod是历史环境，本轮按实际现状建新基线，不重用旧before。 现装ModManager.RemoveDisabledMods按语义版本选择同ID的较新版，本地0.17.0高于订阅0.16.3；工坊文件与订阅均保留，启用本地新版即可。测试结束且游戏退出后按本轮回执核验清理两文件及空目录；用户明确要求保留时优先保留。 当前记录见[deployment-v0.17.1.json](reference/deployment-v0.17.1.json)。
 
 GitHub文件准备与首次私有上传：新增根README、NOTICE、CONTRIBUTING、CHANGELOG、Issue/PR模板、docs/GITHUB_PUBLISHING.md及docs/releases/GITHUB_v0.16.3.md；补充忽略本机凭据与IDE目录，保留全部正式Python脚本。只读参考本机Takanashi Hoshino/StS2Hoshino的README、.gitignore、工程和跟踪清单，其源码/资源入库、DLL/PCK与缓存排除、Releases分发模式已体现在指南；不沿用其*.py排除或改变本项目打包结构。准备记录见reference/github-preparation-2026-10-22.json：开始时1,245跟踪文件/339,591,753字节、483资源文件，可达历史2,732 blob/463,497,326未压缩字节，无超过100MiB的blob；两份历史动画草稿ZIP超过25MiB，需与原作素材一起确定公开范围。未做完整历史敏感信息审计或素材许可认定，用户计划整理后公开，该首次上传阶段的代码许可曾按用户当时选择采用MIT，原文只填写年份及KingdomGeneral contributors署名，当时未附加非商业限制（这是历史快照；当前已改为PolyForm Noncommercial 1.0.0，见下一段），NOTICE将第三方内容排除在原创代码许可之外；来源及SHA256见reference/license-selection-2026-10-22.json，已按用户提供地址配置origin=https://github.com/zym-1129/KingdomGeneral.git并核实私有、初始空库与推送权限。系统Git Credential Manager完成登录后，git push -u origin main及git push origin v0.16.3均成功；ls-remote核对首次远程main=10789f2a3d52fc91e25a965947f5e15ce85a8970、附注标签对象=29c4c33a14feb607fc0f774af18fb3daf4da9340、解引用目标=a2460b2b9e5b7c259c52c925ad2f51d5d0b2b7bb。通过GitHub REST创建私有v0.16.3预发布草稿（ID420333643，draft=true）。最终GET发现编辑正文后标签名变为临时untagged，已显式PATCH tag_name=v0.16.3并GET回读确认tag_name、target_commitish和draft；草稿链接随之更新，以上传记录中的新链接为准。以后编辑草稿应显式携带所选tag_name并回读核验。4附件为原已测ZIP、同名SHA256、MIT LICENSE及NOTICE，逐件核对uploaded状态、字节数和服务端SHA256；ZIP仍为93,215,788字节及dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100。GitHub会剔除中文附件名，故仅将远程ZIP元数据改为KingdomGeneral-v0.16.3-playtest.zip，配套生成指向该名称的远程SHA256文件；本地中文ZIP及校验文件不动，ZIP内容和哈希不变。结果、草稿链接及附件摘要见reference/github-upload-2026-10-22.json；后续文档证据另作提交并同步main，首次远程SHA只记录上传时点。未发布草稿、未改公开可见性、未重写历史；凭据只在系统管理器和请求内存中使用，不落入脚本或记录。首次私有上传阶段只运行远程引用、API、哈希、链接和文档核验，不构建、部署或修改v0.16.3 ZIP/标签。
 
-公开范围准备以c535ff7为基线（下列c1748b5/f5215e9及两ZIP为已被新许可候选替代的历史整理快照，不是当前发布输入）：scripts/prepare_public_source.py读取全部可达ref的144提交/2790 blob，对2082个UTF-8文本、提交元数据及两ZIP内不超过2MiB的文本成员执行7类凭据规则扫描，无匹配；不等于OCR/二进制/专业熵检测或完整秘密保证。历史含1个非GitHub隐私邮箱，只记录数量。817份素材/来源文件按原作参考、生成/编辑、混合拼图、元数据和草稿分组，逐文件记录大小、SHA256及是否实际嵌入；用户补充6元3士兵/王国防空战为原作画面拼接，天意宝石来自网上、作者链接及许可未知。完整私有bundle为267971755字节、44引用，git bundle verify确认无外部先决提交；原main/标签未改写。另在artifacts/public-source/KingdomGeneral-candidate-v3建立独立codex/public-preparation仓库，1提交c1748b56db786e67bf1efe955282c63728672332，使用账号ID核实的GitHub隐私署名，不连接远程、不创建验收标签。319文件/2208632字节的源码候选保留216份C#原字节、98牌全文及21段对白；排除全部媒体/参考图/旧稿/个人主目录路径，asset-manifest.json列461份私有运行输入，构建前校验、隔离目录恢复及拒绝覆盖/越界验证通过。10项候选检查、ZIP CRC及319文件集合通过，ZIP=645611字节/SHA256 a451fd867db49fe62ce846264296da5cc9f2e601df934d64744c5a082a7f99a3。远端只读确认仍私有、1草稿4附件、Actions运行/Artifacts均0；没有重建、部署、清理或公开原试玩DLL。完整结果见[公开范围审阅](PUBLIC_PREPARATION.md)、reference/public-preparation-2026-10-22.json及reference/public-candidate-files-2026-10-22.json。上述无媒体候选仅为第一阶段备用。用户随后明确选择公开完整Mod与素材、先继续核对范围；已另在artifacts/public-source/KingdomGeneral-full-candidate整理461份实际运行输入和216份原字节C#等782文件，不含22份未嵌入SourceImages、参考漫画、废弃稿或旧历史。全部461资源哈希匹配，实际Build-General.ps1 Release成功且0警告0错误，新DLL仅在候选被忽略输出中，原项目与已测试玩包未重建替换；后续仅按用户要求清理手动部署。完整候选单提交f5215e9aff0a0eef38567e9d2848d6e0a775e9a2，ZIP=94343154字节/SHA256 8e83d54f02e203871dfaa55e1d68e812d293d76393230d307b6ca18096f3faa8；CRC、782文件及全部资源逐项哈希通过，详见reference/public-full-candidate-files-2026-10-22.json。audit_public_assets.py沿7类现有卡图路由覆盖98牌，85原作提取/4原作画面拼图/1 FL改版拼图/2游戏或UI截图/3漫画画面/2生成插画/1网上图；用户明确天意宝石不记得原帖，其他5张用户图片经目视分格式但原始版本/帧尚未独立匹配，FL具体本机版本、上游贡献及新增媒体许可仍未建立，用户现已署名作者为贴吧“流辉一枪349”。后续已找到Ironhide官网Presskit可用于粉丝网站和论坛等正面说明，但尚未建立当前安装文件提取素材跨游戏再分发的适用范围；不把活动或宿主Mod支持当作第三方授权，不作全面法律结论，未发送任何联系消息。当前等待进一步确认媒体范围及原地址历史迁移方式，仓库继续私有、草稿不发布。 可复用整理入口为prepare_public_source.py --output 新目录、audit_public_assets.py及prepare_full_candidate.py --output 新目录；两个导出入口都只接受artifacts/public-source下不存在的目标，不覆盖既有候选、不配置远程、不发布、不部署。完整候选的后续构建和单提交打包另行验证并记录，不能把导出成功当成验收。 当前用户明确要求所有现行授权说明替换为非商业版本。当前维护者有权许可的原创代码、脚本、测试及原创文档采用PolyForm Noncommercial License 1.0.0；本项目不用于商业盈利，适用的修改版和二次创作也不得用于商业盈利，分发须附条款与Required Notice。第三方媒体不纳入代码许可，非商业声明不代替其授权；旧版已授出的MIT权利不追溯撤销。 LICENSE逐字节采用PolyForm官方仓库1.0.0原文，SHA256 c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5；Required Notice留在NOTICE，来源记录为reference/license-noncommercial-2026-10-22.json。现行公开准备改用全新的非商业许可候选：artifacts/public-source/KingdomGeneral-full-noncommercial-candidate及无媒体备用KingdomGeneral-source-noncommercial-candidate，均不连接远程，历史不导入旧MIT候选提交。原MIT候选仅作本机历史档案；原私有main历史、v0.16.3标签和已测试玩包保留。新候选的216份C#及461份运行输入与已验证候选逐项比较；本轮许可/文档变化不重新构建或部署游戏。目录、提交、文件数及ZIP哈希以docs/reference/public-preparation-2026-10-22.json现行candidate/fullCandidate为准。 用户已将FL改版来源署名为贴吧“流辉一枪349”，作者视频检索正文及早期原帖链接可佐证身份，具体本机版本、上游贡献和媒体许可未确认。铁皮二/四/六代官网确有Presskit用于媒体、粉丝网站、论坛等说明；六代具体包另限新闻用途，尚未核对官方包与461输入的文件对应，未建立安装文件提取图集/动画/音频嵌入跨游戏Mod公开分发的完整范围。证据见docs/IRONHIDE_MEDIA_POLICY.md，不把来源或非盈利许可当作第三方授权。 新候选逐项比较305份构建源码/工具、216份C#、98牌全文及461资源通过；两份ZIP CRC、文件集合和逐项哈希通过。私有草稿LICENSE/NOTICE已替换，GitHub服务端SHA256与当前本地文件一致，原ZIP及SHA256附件保持；执行记录见reference/github-license-update-2026-10-22.json。三文档全文核查沿用既有审计，保留第12节历史原文；新候选只承接此前同字节代码和素材的构建证据，不冒称重新构建。 2026-10-22用户随后明确授权上传Steam创意工坊，介绍须声明大部分内容由AI辅助生成制作、项目免费且非盈利；原作素材不冒称AI原创。已按官方ModUploader v0.2.0整理独立工作目录（已测DLL/原清单/新LICENSE/工坊NOTICE共4文件），封面复用917449字节已认可头像，Character标签、BaseLib必需前置3737335127、已测public-beta分支。官方工具已成功上传，条目3824434334已设为public，匿名API核对标题/介绍全文、Character标签、预览及未封禁状态通过，BaseLib前置添加成功；HTML页面抓取返回HTTP错误，未冒称网页截图或订阅游戏验收。 以docs/reference/steam-workshop-v0.16.3.json及工坊发布指南为准。此请求不授权公开GitHub，不修改原部署、验收标签或已测ZIP；不把非盈利声明当作第三方授权。 随后用户曾要求删除v0.16.3手动部署以测试订阅版，已按原回执完成after→Remove→cleanup；2026-11-01又明确要求部署v0.17.0，现已安装待测，工坊内容不改，证据见reference/manual-deployment-cleanup-v0.16.3.json。 当前部署另见reference/deployment-v0.17.0.json。
+公开范围准备以c535ff7为基线（下列c1748b5/f5215e9及两ZIP为已被新许可候选替代的历史整理快照，不是当前发布输入）：scripts/prepare_public_source.py读取全部可达ref的144提交/2790 blob，对2082个UTF-8文本、提交元数据及两ZIP内不超过2MiB的文本成员执行7类凭据规则扫描，无匹配；不等于OCR/二进制/专业熵检测或完整秘密保证。历史含1个非GitHub隐私邮箱，只记录数量。817份素材/来源文件按原作参考、生成/编辑、混合拼图、元数据和草稿分组，逐文件记录大小、SHA256及是否实际嵌入；用户补充6元3士兵/王国防空战为原作画面拼接，天意宝石来自网上、作者链接及许可未知。完整私有bundle为267971755字节、44引用，git bundle verify确认无外部先决提交；原main/标签未改写。另在artifacts/public-source/KingdomGeneral-candidate-v3建立独立codex/public-preparation仓库，1提交c1748b56db786e67bf1efe955282c63728672332，使用账号ID核实的GitHub隐私署名，不连接远程、不创建验收标签。319文件/2208632字节的源码候选保留216份C#原字节、98牌全文及21段对白；排除全部媒体/参考图/旧稿/个人主目录路径，asset-manifest.json列461份私有运行输入，构建前校验、隔离目录恢复及拒绝覆盖/越界验证通过。10项候选检查、ZIP CRC及319文件集合通过，ZIP=645611字节/SHA256 a451fd867db49fe62ce846264296da5cc9f2e601df934d64744c5a082a7f99a3。远端只读确认仍私有、1草稿4附件、Actions运行/Artifacts均0；没有重建、部署、清理或公开原试玩DLL。完整结果见[公开范围审阅](PUBLIC_PREPARATION.md)、reference/public-preparation-2026-10-22.json及reference/public-candidate-files-2026-10-22.json。上述无媒体候选仅为第一阶段备用。用户随后明确选择公开完整Mod与素材、先继续核对范围；已另在artifacts/public-source/KingdomGeneral-full-candidate整理461份实际运行输入和216份原字节C#等782文件，不含22份未嵌入SourceImages、参考漫画、废弃稿或旧历史。全部461资源哈希匹配，实际Build-General.ps1 Release成功且0警告0错误，新DLL仅在候选被忽略输出中，原项目与已测试玩包未重建替换；后续仅按用户要求清理手动部署。完整候选单提交f5215e9aff0a0eef38567e9d2848d6e0a775e9a2，ZIP=94343154字节/SHA256 8e83d54f02e203871dfaa55e1d68e812d293d76393230d307b6ca18096f3faa8；CRC、782文件及全部资源逐项哈希通过，详见reference/public-full-candidate-files-2026-10-22.json。audit_public_assets.py沿7类现有卡图路由覆盖98牌，85原作提取/4原作画面拼图/1 FL改版拼图/2游戏或UI截图/3漫画画面/2生成插画/1网上图；用户明确天意宝石不记得原帖，其他5张用户图片经目视分格式但原始版本/帧尚未独立匹配，FL具体本机版本、上游贡献及新增媒体许可仍未建立，用户现已署名作者为贴吧“流辉一枪349”。后续已找到Ironhide官网Presskit可用于粉丝网站和论坛等正面说明，但尚未建立当前安装文件提取素材跨游戏再分发的适用范围；不把活动或宿主Mod支持当作第三方授权，不作全面法律结论，未发送任何联系消息。当前等待进一步确认媒体范围及原地址历史迁移方式，仓库继续私有、草稿不发布。 可复用整理入口为prepare_public_source.py --output 新目录、audit_public_assets.py及prepare_full_candidate.py --output 新目录；两个导出入口都只接受artifacts/public-source下不存在的目标，不覆盖既有候选、不配置远程、不发布、不部署。完整候选的后续构建和单提交打包另行验证并记录，不能把导出成功当成验收。 当前用户明确要求所有现行授权说明替换为非商业版本。当前维护者有权许可的原创代码、脚本、测试及原创文档采用PolyForm Noncommercial License 1.0.0；本项目不用于商业盈利，适用的修改版和二次创作也不得用于商业盈利，分发须附条款与Required Notice。第三方媒体不纳入代码许可，非商业声明不代替其授权；旧版已授出的MIT权利不追溯撤销。 LICENSE逐字节采用PolyForm官方仓库1.0.0原文，SHA256 c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5；Required Notice留在NOTICE，来源记录为reference/license-noncommercial-2026-10-22.json。现行公开准备改用全新的非商业许可候选：artifacts/public-source/KingdomGeneral-full-noncommercial-candidate及无媒体备用KingdomGeneral-source-noncommercial-candidate，均不连接远程，历史不导入旧MIT候选提交。原MIT候选仅作本机历史档案；原私有main历史、v0.16.3标签和已测试玩包保留。新候选的216份C#及461份运行输入与已验证候选逐项比较；本轮许可/文档变化不重新构建或部署游戏。目录、提交、文件数及ZIP哈希以docs/reference/public-preparation-2026-10-22.json现行candidate/fullCandidate为准。 用户已将FL改版来源署名为贴吧“流辉一枪349”，作者视频检索正文及早期原帖链接可佐证身份，具体本机版本、上游贡献和媒体许可未确认。铁皮二/四/六代官网确有Presskit用于媒体、粉丝网站、论坛等说明；六代具体包另限新闻用途，尚未核对官方包与461输入的文件对应，未建立安装文件提取图集/动画/音频嵌入跨游戏Mod公开分发的完整范围。证据见docs/IRONHIDE_MEDIA_POLICY.md，不把来源或非盈利许可当作第三方授权。 新候选逐项比较305份构建源码/工具、216份C#、98牌全文及461资源通过；两份ZIP CRC、文件集合和逐项哈希通过。私有草稿LICENSE/NOTICE已替换，GitHub服务端SHA256与当前本地文件一致，原ZIP及SHA256附件保持；执行记录见reference/github-license-update-2026-10-22.json。三文档全文核查沿用既有审计，保留第12节历史原文；新候选只承接此前同字节代码和素材的构建证据，不冒称重新构建。 2026-10-22用户随后明确授权上传Steam创意工坊，介绍须声明大部分内容由AI辅助生成制作、项目免费且非盈利；原作素材不冒称AI原创。已按官方ModUploader v0.2.0整理独立工作目录（已测DLL/原清单/新LICENSE/工坊NOTICE共4文件），封面复用917449字节已认可头像，Character标签、BaseLib必需前置3737335127、已测public-beta分支。官方工具已成功上传，条目3824434334已设为public，匿名API核对标题/介绍全文、Character标签、预览及未封禁状态通过，BaseLib前置添加成功；HTML页面抓取返回HTTP错误，未冒称网页截图或订阅游戏验收。 以docs/reference/steam-workshop-v0.16.3.json及工坊发布指南为准。此请求不授权公开GitHub，不修改原部署、验收标签或已测ZIP；不把非盈利声明当作第三方授权。 随后用户曾要求删除v0.16.3手动部署以测试订阅版，已按原回执完成after→Remove→cleanup；2026-11-01又明确要求部署v0.17.1，现已安装待测，工坊内容不改，证据见reference/manual-deployment-cleanup-v0.16.3.json。 当前部署另见reference/deployment-v0.17.1.json。
 
-历史v0.16.3手动版曾于2026-10-22清理以测试工坊订阅，详见reference/deployment-v0.16.3.json；本轮2026-11-01用户明确授权本地部署v0.17.0测试；已在游戏退出时将已验证DLL＋清单部署至D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral，SHA256逐文件匹配。状态installed-awaiting-user-test，尚无本轮游戏验收；不重建、不更新试玩ZIP、标签或工坊。独立game-deploy-0170-before/after核对6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合一致。旧8份其他手动Mod是历史环境，本轮按实际现状建新基线，不重用旧before。 当前证据见reference/deployment-v0.17.0.json。
+历史v0.16.3手动版曾于2026-10-22清理以测试工坊订阅，详见reference/deployment-v0.16.3.json；本轮2026-11-01用户明确授权本地部署v0.17.1测试；已在游戏退出时将已验证DLL＋清单部署至D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral，SHA256逐文件匹配。状态installed-awaiting-user-test，尚无本轮游戏验收；本轮已构建并替换测试包，不更新试玩ZIP、标签或工坊。独立game-deploy-0171-before/after核对6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合一致。旧8份其他手动Mod是历史环境，本轮按实际现状建新基线，不重用旧before。 当前证据见reference/deployment-v0.17.1.json。
 
 前序部署任务复用fce8036已验证v0.16.1构建，当时不重复构建或牌效回归；旧v0.16.0原before清理/归档、新v0.16.1独立before/after均完成。该包随后收到显示缺陷反馈，已清理归档。未生成新试玩ZIP，原v0.16.0 ZIP仍可回退；精确哈希和范围见[部署记录](reference/deployment-v0.16.1.json)。
 
 v0.16.0用户验收提交1e3aedb及附注标签v0.16.0已实际创建；按用户明确要求保留现装两文件。该保留要求已被本轮替换测试指令更新；旧部署已按原before核验清理，不移动已创建标签、不重打包已测ZIP。
 
-历史v0.16.3手动版曾于2026-10-22清理以测试工坊订阅，详见reference/deployment-v0.16.3.json；本轮2026-11-01用户明确授权本地部署v0.17.0测试；已在游戏退出时将已验证DLL＋清单部署至D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral，SHA256逐文件匹配。状态installed-awaiting-user-test，尚无本轮游戏验收；不重建、不更新试玩ZIP、标签或工坊。独立game-deploy-0170-before/after核对6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合一致。旧8份其他手动Mod是历史环境，本轮按实际现状建新基线，不重用旧before。 当前证据见reference/deployment-v0.17.0.json。
+历史v0.16.3手动版曾于2026-10-22清理以测试工坊订阅，详见reference/deployment-v0.16.3.json；本轮2026-11-01用户明确授权本地部署v0.17.1测试；已在游戏退出时将已验证DLL＋清单部署至D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral，SHA256逐文件匹配。状态installed-awaiting-user-test，尚无本轮游戏验收；本轮已构建并替换测试包，不更新试玩ZIP、标签或工坊。独立game-deploy-0171-before/after核对6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合一致。旧8份其他手动Mod是历史环境，本轮按实际现状建新基线，不重用旧before。 当前证据见reference/deployment-v0.17.1.json。
 
-唯一授权手动目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。2026-11-01按用户新要求部署v0.17.0，当前installed-awaiting-user-test；仅复制已验证的DLL/清单，不重建、不打包、不改工坊与玩家存档。原v0.16.3删除指令及其before/after/cleanup为历史，不能据其清理本轮包。测试后退出，按本轮game-deploy-0170-before与回执核验再清理；用户明确保留时跳过清理。当前部署证据见reference/deployment-v0.17.0.json。
+唯一授权手动目录为`D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。2026-11-01按用户新要求部署v0.17.1，当前installed-awaiting-user-test；已构建并复制验证后的DLL/清单，不打包、不改工坊与玩家存档。原v0.16.3删除指令及其before/after/cleanup为历史，不能据其清理本轮包。测试后退出，按本轮game-deploy-0171-before与回执核验再清理；用户明确保留时跳过清理。当前部署证据见reference/deployment-v0.17.1.json。
 
 验收默认顺序：用户反馈通过→确认退出→after/Remove/cleanup→同步三文档及正式状态→回读/差异/一致性核验→本地提交→创建新版本附注标签。用户明确保留部署时，after只读核验后跳过Remove/cleanup，记录保留指令与原基线，仍可保存验收提交/标签；本轮v0.16.0采用此例外。历史v0.14.1实现提交98fc926；文档核验后已保存验收提交69e0172及附注标签v0.14.1，再按已测字节生成正式包并保存发行记录。git show v0.14.1可复核真实提交，打包记录另作后续提交，不移动验收标签。旧v0.13.43验收提交2b21b05及标签保持，不移动旧标签，不补造.14.0失败版标签。
 
-本轮只清理手动部署并同步文档，不提高游戏版本、不重建/重部署。Git跟踪源码/脚本/测试/正式设计/文档，排除.work、构建物、游戏/依赖/反编译及个人缓存；远程操作另按用户要求。历次清理执行细节归档到第12节。
+本轮按平衡调整构建v0.17.1，完成回归后核验清理旧v0.17.0并部署新包，尚待用户游戏反馈；不创建验收标签或更新试玩ZIP。Git跟踪源码/脚本/测试/正式设计/文档，排除.work、构建物、游戏/依赖/反编译及个人缓存；远程操作另按用户要求。历次清理执行细节归档到第12节。
 
 ### 10.1 朋友试玩压缩包
 
 当前分发包为`artifacts/releases/KingdomGeneral-v0.16.3-试玩版.zip`，93,215,788字节，SHA256=dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100。复用实现提交53ef096的已测两文件，验收提交a2460b2及附注标签v0.16.3已创建；[发行记录](releases/v0.16.3.json)锁定同源二进制、用户反馈、保留部署和包验证。用户曾要求保留现装，现已按新指令清理手动版供工坊订阅测试；不重复构建或部署；五份历史ZIP在本轮打包前后SHA256一致。
 
-打包命令为`python scripts/Package-General.py --spec docs/releases/v0.16.3.json`，走已验收标签校验，无需--allow-unaccepted。包内4条目，安装目录仅DLL/清单，不含BaseLib、其他Mod、源码或存档；CRC、实际解压、逐文件SHA256、校验表和UTF-8 BOM/CRLF均通过，解压两文件与当时已验收的手动部署逐字节一致；旧v0.16.3手动部署已清理，当前同目录为待测v0.17.0。说明已按用户验收反馈更新，同时保留完整读档、联机组合及长期平衡的验证边界。
+打包命令为`python scripts/Package-General.py --spec docs/releases/v0.16.3.json`，走已验收标签校验，无需--allow-unaccepted。包内4条目，安装目录仅DLL/清单，不含BaseLib、其他Mod、源码或存档；CRC、实际解压、逐文件SHA256、校验表和UTF-8 BOM/CRLF均通过，解压两文件与当时已验收的手动部署逐字节一致；旧v0.16.3手动部署已清理，当前同目录为待测v0.17.1。说明已按用户验收反馈更新，同时保留完整读档、联机组合及长期平衡的验证边界。
 
 历史v0.14.1记录（仅描述当时）：.14.0临时包已按game-balance-before原基线清理；.14.1另按.work/deployment/game-crab-facing-before.json完成after→Remove→cleanup，两轮各自6本体/8其他Mod哈希与集合不变。验收轮receipt=removed、目标目录已清理；随后用户要求重新部署供游玩，当前安装和独立基线见第10节。正式包保留本轮已测两文件，正式ZIP为93,218,754字节，SHA256=26dd26951841d388653d2350c4eca9c601befc6bfc26f836ddc866fb31cda7e6；CRC/实际解压/逐文件哈希/UTF-8 BOM及CRLF全部通过，详细证据见发行JSON；旧验收包、失败包及待测包均保持原字节。
 
@@ -515,17 +517,17 @@ v0.16.0用户验收提交1e3aedb及附注标签v0.16.0已实际创建；按用�
 - [x] 17英雄头像、选中与驻场轮换语音；科技/塔技能/英雄技能/法术卡图及已核实音效、16塔图标、37非英雄Power显示用途。
 - [x] 8士兵/3事件敌人原作动画、魔眼居中放大/BGM、21牌99组2177帧特效；原作控制器流程及用户明确例外已记录。
 - [x] 将军剧情取材和认可造型、海报v03、7套84帧战斗动画、5项头像/能量美术、3机制图标、四种联机手势、商店/火堆24帧及资源入口修复；火堆5秒/商店2秒。
-- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43与v0.14.1转向修复均保留各自用户反馈和清理证据；当前本地v0.17.0按98牌/196实际描述同步正式数据及三文档，最近用户游戏验收为v0.16.3；手动部署已按新要求清理，待工坊订阅测试。
+- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43与v0.14.1转向修复均保留各自用户反馈和清理证据；当前本地v0.17.1按98牌/196实际描述同步正式数据及三文档，最近用户游戏验收为v0.16.3；手动部署已按新要求清理，待工坊订阅测试。
 - [x] 六代参考素材归档、媒体/图集导航与原始哈希证据；Lua严格/不完整/失败状态分离，四代原生C++未冒称完整恢复。
 - [x] 三文档当前章节、正式卡牌/兵种导出、素材/实现数量、版本及待办全面核对；历史事实保留在第12节和Git，不再占据AGENTS/总览现状区。
 
 ### 真正待办
 
-- [x] v0.16.3锁定延迟格挡及本轮包级游戏反馈通过，用户验收时曾保留本地部署并已完成同源ZIP更新及v0.16.3附注标签；该次为工坊订阅测试清理手动部署并核对归属；2026-11-01新指令已安装v0.17.0，待用户反馈，本轮未重建或打包。完整读档及联机仍单列，不扩展用户反馈范围。
+- [x] v0.16.3锁定延迟格挡及本轮包级游戏反馈通过，用户验收时曾保留本地部署并已完成同源ZIP更新及v0.16.3附注标签；该次为工坊订阅测试清理手动部署并核对归属；2026-11-01新指令已安装v0.17.1，待用户反馈，本轮已构建并替换v0.17.1，未打包。完整读档及联机仍单列，不扩展用户反馈范围。
 
 - [ ] 间歇卡顿：取得用户现场操作/时刻并关联只读进程采样；建立Buff悬停或战斗等待的真实复现反馈环。当前日志/文件核对不能替代游戏内性能测试，详见第9节性能调查。
 
-- [ ] v0.17.0本地候选需真实联机复测：建筑大师队友选塔、宝箱四手势/旋转、联合阵线塔牌与炮塔新数值；现已完成本地部署，待用户反馈，未上传。v0.16.3仍为最近游戏验收基线，旧试玩ZIP/工坊未更新。完整读档和长期平衡单列验证。
+- [ ] v0.17.1本地候选需真实联机复测：建筑大师队友选塔、宝箱四手势/旋转、联合阵线塔牌与炮塔4/8/12命令伤害不叠加群攻牌增伤；现已完成本地部署，待用户反馈，未上传。v0.16.3仍为最近游戏验收基线，旧试玩ZIP/工坊未更新。完整读档和长期平衡单列验证。
 
 - [ ] 补齐3个角色视觉接口：地图标记、卡牌轨迹、选角转场。
 - [ ] 补齐3种非英雄Power图标：流血、灼伤、诅咒。其余37用途已接；不把隐藏宿命标记计作缺图。

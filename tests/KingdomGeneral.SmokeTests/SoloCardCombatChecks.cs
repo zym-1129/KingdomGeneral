@@ -160,7 +160,7 @@ internal static class SoloCardCombatChecks
             await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
             await CreatureCmd.GainBlock(enemy, 100, ValueProp.Unpowered, null);
             await Cast(New<GeneralBuildArtillery>(upgraded));
-            Check(enemy.CurrentHp == 9962 && enemy.Block == 76 && player.Creature.GetPowerAmount<GeneralArtilleryTowerPower>() == 3,
+            Check(enemy.CurrentHp == 9974 && enemy.Block == 88 && player.Creature.GetPowerAmount<GeneralArtilleryTowerPower>() == 3,
                 "Construction attack benefits from pre-existing II cannon bonus and penetration before upgrading");
             foreach (var hero in new[] { false, true })
             {
@@ -204,10 +204,10 @@ internal static class SoloCardCombatChecks
             await Cast(New<GeneralBraveCharge>(upgraded), enemy);
             Check(enemy.CurrentHp == 10000 - (upgraded ? 18 : 12), "Blade dance repeats twice/thrice for each soldier");
             Reset(); await Cast(New<GeneralBuildArtillery>(upgraded));
-            Check(enemy.CurrentHp == 9986 && player.Creature.GetPowerAmount<GeneralArtilleryTowerPower>() == 1, "Cannon construction six attack then eight build damage");
+            Check(enemy.CurrentHp == 9990 && player.Creature.GetPowerAmount<GeneralArtilleryTowerPower>() == 1, "Cannon construction six attack then four build damage");
             Reset(); await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
             await Cast(New<GeneralArtilleryCover>(upgraded));
-            Check(enemy.CurrentHp == 9992 - (upgraded ? 20 : 16) && enemy.GetPowerAmount<GeneralBurnPower>() == (upgraded ? 9 : 6), "Furnace applies tower bonus and conditional extra burn after cannon construction");
+            Check(enemy.CurrentHp == 9996 - (upgraded ? 20 : 16) && enemy.GetPowerAmount<GeneralBurnPower>() == (upgraded ? 9 : 6), "Furnace applies tower bonus and conditional extra burn after cannon construction");
             Reset(); await Cast(New<GeneralFrozenFront>(upgraded), enemy);
             Check(enemy.CurrentHp == (upgraded ? 8500 : 9000), "Ice spike uses actual enemy maximum life percentage");
             Reset(); Fill(); await Cast(New<GeneralScoutReport>(upgraded));
@@ -273,7 +273,7 @@ internal static class SoloCardCombatChecks
         Check(GeneralSoldierCmd.Active(player).Count == 2, "United front: barracks build summons normally, then commands one current soldier");
         hpFront = enemy.CurrentHp;
         await Cast(New<GeneralBuildArtillery>());
-        Check(enemy.CurrentHp == hpFront - 6 - 8 - 8, "United front: cannon card hit, construction action and exactly one commanded action");
+        Check(enemy.CurrentHp == hpFront - 6 - 4 - 4, "United front: cannon card hit, construction action and exactly one commanded action");
         Reset(); await Cast(New<GeneralUnitedFront>());
         hpFront = enemy.CurrentHp;
         Fill(); await Cast(New<GeneralBuildMages>());
