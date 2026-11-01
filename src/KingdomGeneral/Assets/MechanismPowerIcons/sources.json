@@ -1,5 +1,5 @@
 {
-  "masterCount": 2,
+  "masterCount": 3,
   "entries": [
     {
       "key": "Cooldown",
@@ -25,6 +25,23 @@
       "sourceSha256": "b399c3a1d54d18f8cf21d1477a52a93a3e7a2a898468d8d940db49dbd411d7d6",
       "sha256": "04e15d1a26bed54d27e32d5b9e5e06cc11b0191e8fabe0669dd335813e938f63",
       "pixelSha256": "309ff322b8aa4377ffe4531074754009b139df8bed57624292e486bf7e8c282e",
+      "size": [
+        256,
+        256
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "method": "Whole approved master resized using Pillow premultiplied-alpha LANCZOS; no crop, repaint or background fill"
+    },
+    {
+      "key": "UnitedFront",
+      "file": "UnitedFront.png",
+      "source": "docs/art/general/power-icons/general-united-front-v04.png",
+      "sourceSha256": "484bcc6c15cb4f7841c6208f2ba1095d85682619e9a5af82ef8b86ed56013816",
+      "sha256": "65a44f72418b195d9d1e1cfb39a59651bef3f09a828dd0fe0cc135183738073b",
+      "pixelSha256": "8934bc8841935422d82ed49c4286aca54fd6bbe1c36c522f6e6f00a01494317d",
       "size": [
         256,
         256

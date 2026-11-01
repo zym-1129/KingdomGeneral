@@ -202,9 +202,12 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
             await attack.Execute(context);
         }
     }
-    private Task Build(PlayerChoiceContext context, GeneralTowerKind kind, bool audio) => audio
-        ? GeneralTowerCmd.BuildWithAudio(context, Owner, kind, this)
-        : GeneralTowerCmd.Build(context, Owner, kind, this);
+    private async Task Build(PlayerChoiceContext context, GeneralTowerKind kind, bool audio)
+    {
+        if (audio) await GeneralTowerCmd.BuildWithAudio(context, Owner, kind, this);
+        else await GeneralTowerCmd.Build(context, Owner, kind, this);
+        await GeneralUnitedFrontPower.Trigger(context, Owner, kind);
+    }
     private async Task Arrow(PlayerChoiceContext context, int times)
     { for (var i = 0; i < times; i++) if (Owner.Creature.GetPower<GeneralArcherTowerPower>() is { } arrow) await arrow.Act(context); }
     private static async Task Command(PlayerChoiceContext context, IEnumerable<Creature> troops, Creature? target = null, int times = 1)

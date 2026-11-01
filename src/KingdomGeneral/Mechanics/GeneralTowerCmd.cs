@@ -74,7 +74,7 @@ public static class GeneralTowerCmd
                 var damage = option.Item1 switch
                 {
                     GeneralTowerKind.Archers => new[] { 2, 3, 4, 4 }[level - 1],
-                    GeneralTowerKind.Artillery => Math.Min(level, 3) * 3,
+                    GeneralTowerKind.Artillery => Math.Min(level, 3) * 4,
                     _ => new[] { 4, 6, 8, 8 }[level - 1]
                 };
                 if (option.Item1 == GeneralTowerKind.Archers && GeneralHeroCmd.Has(player, GeneralHero.Eridan)) damage += 4;
@@ -138,7 +138,7 @@ public static class GeneralTowerCmd
     }
     public static async Task RecordAction(PlayerChoiceContext context, Player player, GeneralTowerKind kind)
     {
-        if (player.Creature.GetPower<GeneralUnitedFrontPower>() is { } united) await united.Record(context, kind);
+        await Task.CompletedTask; // Tower actions no longer grant the retired four-family reward.
     }
     public static Creature? RandomEnemy(Creature owner)
     {

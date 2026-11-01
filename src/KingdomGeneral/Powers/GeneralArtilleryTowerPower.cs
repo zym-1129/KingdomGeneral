@@ -14,7 +14,7 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
 {
     protected override string LocalizationSection => "ArtilleryTower";
     public override GeneralTowerKind Kind => GeneralTowerKind.Artillery;
-    protected override int EffectAmount => Math.Min(Level, 3) * 3;
+    protected override int EffectAmount => Math.Min(Level, 3) * 4;
     private Dictionary<CardModel, (Creature Target, int Damage)>? _splash;
     protected override void DeepCloneFields() { base.DeepCloneFields(); _splash = null; }
     public override Task BeforeHandDraw(Player player, PlayerChoiceContext context, ICombatState state)
@@ -26,7 +26,8 @@ public sealed class GeneralArtilleryTowerPower : GeneralTowerPower
     public async Task Act(PlayerChoiceContext context)
     {
         if (!Owner.IsAlive || Owner.CombatState is null || GeneralTowerDamage.Enemies(Owner).Length == 0) return;
-        await GeneralTowerDamage.All(context, Owner, Math.Min(Level, 3) * 3, GeneralTowerDamage.CannonAction);
+        // Base cannon action plus its own per-hit cannon bonus, each counted once.
+        await GeneralTowerDamage.All(context, Owner, EffectAmount * 2, GeneralTowerDamage.CannonAction);
         await GeneralTowerCmd.RecordAction(context, Owner.Player!, Kind);
     }
     public bool Affects(Creature? dealer, CardModel? card, ValueProp props) =>

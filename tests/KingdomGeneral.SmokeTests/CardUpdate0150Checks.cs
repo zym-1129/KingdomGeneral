@@ -65,8 +65,8 @@ internal static class CardUpdate0150Checks
                 await PowerCmd.Apply<StrengthPower>(context, p.Creature, 2, null, null);
                 e.GainBlockInternal(100); other.GainBlockInternal(100);
                 await Cast(card);
-                var damage = 5 * ((upgraded ? 8 : 6) + 3 + 2);
-                Check(e.CurrentHp == 997 - damage && other.CurrentHp == 997 - damage && e.Block == 100 && other.Block == 100,
+                var damage = 5 * ((upgraded ? 8 : 6) + 4 + 2);
+                Check(e.CurrentHp == 992 - damage && other.CurrentHp == 992 - damage && e.Block == 100 && other.Block == 100,
                     "Perfect storm hits every target five times, with native per-hit Strength and cannon penetration/bonus");
                 Check(((GeneralSpellCard)card).RemainingCooldown == 4, "Perfect storm retains cooldown four");
             }
@@ -106,14 +106,14 @@ internal static class CardUpdate0150Checks
             for (var i = 0; i < Math.Min(level, 3); i++) await GeneralTowerCmd.Build(context, p, GeneralTowerKind.Artillery, null);
             if (level == 4) await GeneralTowerCmd.SelectBranch(context, p, GeneralTowerBranch.BattleMecha, null);
             var strike = state.CreateCard(ModelDb.Card<GeneralStrike>(), p);
-            var bonus = Math.Min(level, 3) * 3;
+            var bonus = Math.Min(level, 3) * 4;
             e.GainBlockInternal(100);
             await CreatureCmd.Damage(context, e, 6, ValueProp.Move, p.Creature, strike, null);
-            Check(e.CurrentHp == 1000 - (level == 0 ? 0 : level == 1 ? 3 : level == 2 ? 9 : level == 3 ? 18 : 27) && e.Block == 94 - bonus, "Cannon single-target damage bonus scales with actual tower and does not pierce block");
+            Check(e.CurrentHp == 1000 - (level == 0 ? 0 : level == 1 ? 8 : level == 2 ? 24 : level == 3 ? 48 : 72) && e.Block == 94 - bonus, "Cannon single-target damage bonus scales with actual tower and does not pierce block");
             e.LoseBlockInternal(e.Block);
             var volley = state.CreateCard(ModelDb.Card<GeneralArrowVolley>(), p);
             await Cast(volley, e);
-            Check(e.CurrentHp == 1000 - (level == 0 ? 0 : level == 1 ? 3 : level == 2 ? 9 : level == 3 ? 18 : 27) - 2 * (3 + bonus), "Cannon bonus applies to each single-target hit, without triggering T200 missiles");
+            Check(e.CurrentHp == 1000 - (level == 0 ? 0 : level == 1 ? 8 : level == 2 ? 24 : level == 3 ? 48 : 72) - 2 * (3 + bonus), "Cannon bonus applies to each single-target hit, without triggering T200 missiles");
         }
         Check(!typeof(GeneralCard).Assembly.GetTypes().Any(t => t.Name is "GeneralEngineerDrills" or "GeneralArtillerySpotter" or "GeneralLogisticsPower" or "GeneralShockPower"),
             "Retired card and Power models are absent from runtime registration");

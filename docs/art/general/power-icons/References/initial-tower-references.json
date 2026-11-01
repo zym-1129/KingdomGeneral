@@ -1,0 +1,20 @@
+[
+  {
+    "file": "docs\\art\\general\\power-icons\\References\\tower_arcane_wizard-reference.png",
+    "game": 1,
+    "tower": "tower_arcane_wizard",
+    "frame": "encyclopedia_towers_0015",
+    "sourceAtlas": "encyclopedia-15.png",
+    "sourceAtlasSha256": "b7044a2060093029f2599690cf98efd8dd63979dacb444ec1886f3ab30587ca1",
+    "sha256": "924f9270e51a77d47e775fe402d82fb64009b92177a57b12fee138ac43444354"
+  },
+  {
+    "file": "docs\\art\\general\\power-icons\\References\\tower_necromancer-reference.png",
+    "game": 2,
+    "tower": "tower_necromancer",
+    "frame": "encyclopedia_towers_0119",
+    "sourceAtlas": "encyclopedia-79.png",
+    "sourceAtlasSha256": "7a88f0998a09c515d914bd5746291a4bc7dfc63705d65f9f95df0bb034d49f62",
+    "sha256": "f7015c19842da6074d229c7e4b67e80157fd571e8923fe94b6ebfb2cc539d8f3"
+  }
+]

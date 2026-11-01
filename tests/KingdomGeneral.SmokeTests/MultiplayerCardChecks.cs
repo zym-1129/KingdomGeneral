@@ -168,7 +168,7 @@ internal static class MultiplayerCardChecks
             Check(enemy.CurrentHp == hp - (upgraded ? 5 : 4), "Architect increases manual archer action damage.");
             var artillery = players[3].Creature.GetPower<GeneralArtilleryTowerPower>()!;
             var aoe = New<GeneralRainOfFire>(state, players[3]);
-            Check(artillery.ModifyDamageAdditive(enemy, 14, ValueProp.Move, players[3].Creature, aoe, null) == (upgraded ? 6 : 5), "Artillery contribution receives Architect once.");
+            Check(artillery.ModifyDamageAdditive(enemy, 14, ValueProp.Move, players[3].Creature, aoe, null) == (upgraded ? 7 : 6), "Artillery contribution receives Architect once.");
             foreach (var player in players)
                 foreach (var kind in Enum.GetValues<GeneralTowerKind>())
                     if (GeneralTowerCmd.Get(player, kind) is null) await GeneralTowerCmd.Build(context, player, kind, null);

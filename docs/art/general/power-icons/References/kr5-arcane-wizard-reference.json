@@ -1,0 +1,45 @@
+{
+  "frame": "arcane_wizard_tower_lvl4_tower_layer3_0001",
+  "metadata": "_assets/kr5-desktop/images/ipadhd_bc3/go_towers_arcane_wizard.lua",
+  "metadataSha256": "746d49caa47842603aba8be327c2c636121133d27cc11d71b505d0a936e6485d",
+  "atlas": "go_towers_arcane_wizard-1.dds",
+  "atlasSha256": "813222da09efc9fdba693aa6eb258d947a8b9abf4a19cba36814d4b79c5c4a8e",
+  "frameInfo": {
+    "a_name": "go_towers_arcane_wizard-1.dds",
+    "size": {
+      "0": null,
+      "1": 248,
+      "2": 468
+    },
+    "trim": {
+      "0": null,
+      "1": 102,
+      "2": 91,
+      "3": 100,
+      "4": 314
+    },
+    "a_size": {
+      "0": null,
+      "1": 4096,
+      "2": 1800
+    },
+    "f_quad": {
+      "0": null,
+      "1": 315,
+      "2": 695,
+      "3": 46,
+      "4": 63
+    },
+    "alias": {
+      "0": null,
+      "1": "arcane_wizard_tower_lvl4_tower_layer5_0193",
+      "2": "arcane_wizard_tower_lvl4_tower_layer5_0194",
+      "3": "arcane_wizard_tower_lvl4_tower_layer5_0238",
+      "4": "arcane_wizard_tower_lvl4_tower_layer5_0239",
+      "5": "arcane_wizard_tower_lvl4_tower_layer5_0240",
+      "6": "arcane_wizard_tower_lvl4_tower_layer5_0241"
+    }
+  },
+  "file": "docs\\art\\general\\power-icons\\References\\kr5-arcane-wizard-unit-reference.png",
+  "sha256": "b359e6f6548e2b6ffe79002d8b0bb0e89ebc3452cfec4b16278ec022f9b31b87"
+}

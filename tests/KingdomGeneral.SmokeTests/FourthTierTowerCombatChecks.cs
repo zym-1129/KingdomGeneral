@@ -203,12 +203,13 @@ internal static class FourthTierTowerCombatChecks
             Check(survivor.CurrentHp==hp-8 && survivor.Block==24,"Gem new ray target resets damage to eight");
 
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.BattleMecha);
+            e.SetMaxHpInternal(1000); e.SetCurrentHpInternal(1000);
             var artillery=p.Creature.GetPower<GeneralArtilleryTowerPower>()!;
             var rain=s.CreateCard(ModelDb.Card<GeneralRainOfFire>(),p); e.GainBlockInternal(40);
             await CreatureCmd.Damage(context,e,1,ValueProp.Move,p.Creature,rain,Play(rain));
-            Check(e.CurrentHp==63 && e.Block==40,"T200 preserves III +9 and group penetration exactly once");
+            Check(e.CurrentHp==987 && e.Block==40,"T200 preserves III +12 and group penetration exactly once");
             await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.CurrentHp==63 && e.Block==12,"Two fourteen-damage missiles respect enemy block");
+            Check(e.CurrentHp==987 && e.Block==12,"Two fourteen-damage missiles respect enemy block");
             await artillery.AfterCardPlayed(context,Play(rain));
             Check(e.Block==12,"Missiles once per owner turn");
             await Activate(p,GeneralTowerBranch.Dwaarp); await artillery.AfterCardPlayed(context,Play(rain));
@@ -216,26 +217,28 @@ internal static class FourthTierTowerCombatChecks
             await Activate(p,GeneralTowerBranch.BattleMecha); await artillery.AfterCardPlayed(context,Play(rain));
             Check(e.Block==4,"Reentering T200 does not reset first group use");
             await artillery.BeforeHandDraw(p,context,s);await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.CurrentHp==39 && e.Block==0,"Owner start resets two fourteen missiles");
+            Check(e.CurrentHp==963 && e.Block==0,"Owner start resets two fourteen missiles");
 
             (s,p,e)=New(); await Activate(p,GeneralTowerBranch.Tesla); artillery=p.Creature.GetPower<GeneralArtilleryTowerPower>()!;
+            e.SetMaxHpInternal(1000); e.SetCurrentHpInternal(1000);
             other=SpellCombatChecks.AddEnemy(s); strike=s.CreateCard(ModelDb.Card<GeneralStrike>(),p);
             e.GainBlockInternal(5);
             await CreatureCmd.Damage(context,e,6,ValueProp.Move,p.Creature,strike,Play(strike,e));
             await artillery.AfterCardPlayed(context,Play(strike,e));
-            Check(e.CurrentHp==66 && other.CurrentHp==88,"Tesla single primary six (including blocked) splashes six once plus all six");
+            Check(e.CurrentHp==993 && other.CurrentHp==88,"Tesla single primary six (including blocked) splashes six once plus all six");
             await artillery.AfterCardPlayed(context,Play(strike,e));
             Check(other.CurrentHp==82,"Tesla consumes splash results; second hook cannot replay prior hit");
             rain=s.CreateCard(ModelDb.Card<GeneralRainOfFire>(),p); hp=e.CurrentHp;
             await CreatureCmd.Damage(context,e,1,ValueProp.Move,p.Creature,rain,Play(rain));
             await artillery.AfterCardPlayed(context,Play(rain));
-            Check(e.CurrentHp==hp-16,"Tesla group primary +9 and all six, no single-target splash");
+            Check(e.CurrentHp==hp-19,"Tesla group primary +12 and all six, no single-target splash");
             (s,p,e)=New();await Activate(p,GeneralTowerBranch.Tesla);artillery=p.Creature.GetPower<GeneralArtilleryTowerPower>()!;
+            e.SetMaxHpInternal(1000); e.SetCurrentHpInternal(1000);
             other=SpellCombatChecks.AddEnemy(s);strike=s.CreateCard(ModelDb.Card<GeneralStrike>(),p);
             await CreatureCmd.Damage(context,e,2,ValueProp.Move,p.Creature,strike,Play(strike,e));
             await CreatureCmd.Damage(context,e,3,ValueProp.Move,p.Creature,strike,Play(strike,e));
             await artillery.AfterCardPlayed(context,Play(strike,e));
-            Check(e.CurrentHp==62 && other.CurrentHp==89,"Tesla aggregates multiple primary hits and splashes others once");
+            Check(e.CurrentHp==989 && other.CurrentHp==89,"Tesla aggregates multiple primary hits and splashes others once");
             e.SetCurrentHpInternal(1);other.SetCurrentHpInternal(100);
             await CreatureCmd.Damage(context,e,6,ValueProp.Move,p.Creature,strike,Play(strike,e));
             await artillery.AfterCardPlayed(context,Play(strike,e));

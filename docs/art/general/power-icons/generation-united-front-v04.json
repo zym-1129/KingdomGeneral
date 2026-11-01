@@ -1,0 +1,10 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Local surgical edit ONLY on RIGHT wizard face of reference1. User wants Kingdom Rush 4/5/6 in-level UNIT facial rendering: very minimal, indistinct, low detail under the cap, NOT a cartoon portrait. Keep exact two-character composition, left green necromancer entirely unchanged, right purple flat cylindrical cap and golden clothing edges unchanged. On right human wizard: remove large distinct black oval eyes, remove big outlined round nose, remove distinct mouth. Use a single simple warm muted skin-color face plane mostly shaded by hat brim, tiny barely-suggested short strokes at most. No drawn eyeballs, no large nose, no expressive face detail. NO BEARD OR MOUSTACHE; yellow is the gold COLLAR and purple robe trim. Facial simplification by flat small shape and cap shadow, NOT Gaussian blur over whole image. All clothing silhouette edges stay crisp and consistent with the approved Kingdom Rush buff icon art. Preserve silver skull and green magic of left necromancer, purple hat right, compact head and shoulders. Transparent alpha background. No text, no frame, no background, no realistic face. Only right face simplifies.",
+  "inputs": [
+    "general-united-front-v03.png",
+    "References/kr5-arcane-wizard-unit-reference.png"
+  ],
+  "transparent_background": true,
+  "status": "Preview candidate; not user-approved and not replacing live icon"
+}

@@ -34,6 +34,8 @@
     <EmbeddedResource Include="Assets\MechanismPowerIcons\sources.json" />
     <EmbeddedResource Include="Assets\NonCombatAnimations\*.png" />
     <EmbeddedResource Include="Assets\NonCombatAnimations\sources.json" />
+    <EmbeddedResource Include="Assets\Hands\*.png" />
+    <EmbeddedResource Include="Assets\Hands\sources.json" />
     <EmbeddedResource Include="Assets\GeneralUI\*.png" />
     <EmbeddedResource Include="Assets\GeneralUI\sources.json" />
     <EmbeddedResource Include="Assets\ItemArt\*.png" />

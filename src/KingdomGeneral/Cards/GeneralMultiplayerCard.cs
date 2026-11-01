@@ -1,5 +1,8 @@
 using KingdomGeneral.Mechanics;
 using KingdomGeneral.Powers;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Context;
+using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -72,30 +75,45 @@ public abstract class GeneralMultiplayerCard(string id) : GeneralCard(id)
             return;
         }
         GeneralHeroSkillAudio.PlayCast(this, play);
-        // Use the native combat player order on every peer. CardSelectCmd routes
-        // each choice through the recipient's NetId, as native Tutor does.
-        foreach (var player in CombatState.Players.ToArray())
+        // Each recipient needs a separate native branch. One branch cannot
+        // change owners repeatedly, and a power card may leave its combat pile
+        // while another player's choice is pending: capture the combat itself.
+        var state = CombatState;
+        foreach (var player in state.Players.ToArray())
         {
-            if (!player.Creature.IsAlive || player.Creature.CombatState != CombatState) continue;
+            if (!player.Creature.IsAlive || player.Creature.CombatState != state) continue;
             if (DesignId == "GENERAL_BATTLEFIELD_COOPERATION")
                 await GeneralSoldierCmd.Summon(context, player, 3);
             else if (DesignId == "GENERAL_ALLIANCE_OATH")
             {
-                var options = GeneralTowerCmd.Choices(player).Where(option => GeneralTowerCmd.Get(player, option.Kind) is null).ToArray();
-                if (options.Length > 0)
-                {
-                    var selected = (await CardSelectCmd.FromSimpleGrid(context, options.Select(option => option.Card).ToArray(),
-                        player, new CardSelectorPrefs(SelectionScreenPrompt, 1))).FirstOrDefault();
-                    if (selected is not null && player.Creature.IsAlive && player.Creature.CombatState == CombatState)
-                    {
-                        var kind = options.Single(option => option.Card == selected).Kind;
-                        if (GeneralTowerCmd.Get(player, kind) is null)
-                            await GeneralTowerCmd.BuildWithAudio(context, player, kind, this);
-                    }
-                }
-                if (player.Creature.IsAlive && player.Creature.CombatState == CombatState)
-                    await PowerCmd.Apply<GeneralArchitectPower>(context, player.Creature, DynamicVars["TowerDamage"].BaseValue, Owner.Creature, this);
+                var branch = new BranchingPlayerChoiceContext(this, LocalContext.NetId ?? Owner.NetId,
+                    GameActionType.Combat, context);
+                branch.PushModel(this);
+                await branch.AssignTaskAndWaitForPauseOrCompletion(BuildForPlayer(branch, player, state));
             }
         }
+    }
+    private async Task BuildForPlayer(PlayerChoiceContext context, Player player, ICombatState state)
+    {
+        var options = GeneralTowerCmd.Choices(player).Where(option => GeneralTowerCmd.Get(player, option.Kind) is null).ToArray();
+        GeneralTowerKind? selectedKind = null;
+        if (options.Length > 0)
+        {
+            var selected = (await CardSelectCmd.FromSimpleGrid(context, options.Select(option => option.Card).ToArray(),
+                player, new CardSelectorPrefs(SelectionScreenPrompt, 1))).FirstOrDefault();
+            if (selected is not null && player.Creature.IsAlive && player.Creature.CombatState == state)
+            {
+                var kind = options.Single(option => option.Card == selected).Kind;
+                if (GeneralTowerCmd.Get(player, kind) is null)
+                {
+                    await GeneralTowerCmd.BuildWithAudio(context, player, kind, this);
+                    selectedKind = kind;
+                }
+            }
+        }
+        if (!player.Creature.IsAlive || player.Creature.CombatState != state) return;
+        await PowerCmd.Apply<GeneralArchitectPower>(context, player.Creature, DynamicVars["TowerDamage"].BaseValue, Owner.Creature, this);
+        if (player == Owner && selectedKind is { } tower)
+            await GeneralUnitedFrontPower.Trigger(context, player, tower);
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Buffers.Binary;
+using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -54,7 +54,7 @@ internal static class TowerIconChecks
         }
         using (var stream = assembly.GetManifestResourceStream("KingdomGeneral.KingdomGeneral.json")!)
         using (var metadata = JsonDocument.Parse(stream))
-            Check(metadata.RootElement.GetProperty("version").GetString() == "0.16.3",
+            Check(metadata.RootElement.GetProperty("version").GetString() == "0.17.0",
                 "Startup log version comes from the embedded release manifest.");
         var reloadInstructions = PatchProcessor.GetCurrentInstructions(AccessTools.Method(typeof(NPower), "Reload"));
         Check(reloadInstructions.Any(i => i.Calls(AccessTools.Method(typeof(GeneralHeroPortraits), nameof(GeneralHeroPortraits.CombatIcon))))

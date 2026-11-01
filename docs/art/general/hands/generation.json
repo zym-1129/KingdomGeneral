@@ -1,0 +1,9 @@
+{
+  "sheetRequirements": "Four isolated upright General forearms: point, rock, paper, scissors. Brown leather gloves, silver segmented armor, gold V-shaped trims, blue sleeves. Kingdom Rush unit style. Transparent background. Native hands are format references.",
+  "sheetPromptRecord": "Requirements retained; verbatim initial prompt not recovered. Do not claim a full exact initial prompt.",
+  "scissorsPrompt": "Edit the SCISSORS gesture from the rightmost arm in input 1. Output ONLY ONE isolated tall forearm with scissors hand on real TRANSPARENT background. Keep its exact General costume: brown leather glove, silver two-layer faceted armor, gold V-shaped trims, blue sleeve; Kingdom Rush thick dark brown contours and flat shading. IMPORTANT anatomical correction: show the BACK OF THE HAND facing the viewer, like input 2. The viewer must see brown glove knuckle ridges and the dorsal surfaces of the extended index and middle fingers, with subtle nail/fingertip panels; NOT palm creases, NOT thumb across palm, NOT palm-facing hand. Index and middle form upright V. Ring and pinky curled away behind hand, thumb sits at side, as seen from back. Match input 2's dorsal hand orientation and finger folding. The arm stays vertical straight, extended fingers at top, sleeve ends at bottom. No weapon, no character body, no text, no background, no shadow. This is a production sprite replacing only the scissors pose; other three sprites are not to be redrawn. Tall portrait output with transparent side margins. Keep the silver armor and gold cuff at exactly the same proportions and visual scale as input 1.",
+  "scissorsInputs": [
+    "general-hands-v01.png",
+    "Reference/multiplayer_hand_ironclad_scissors.png"
+  ]
+}

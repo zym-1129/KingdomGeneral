@@ -22,7 +22,7 @@ public static class GeneralUIAssets
     public const string BlankPath = Prefix + "Blank.png";
     public static readonly string[] Keys = ["Selection", "SelectionLocked", "Small", "SmallOutline", "Counter", "Inline", "Cost", "Blank"];
     private static readonly Dictionary<string, Texture2D> Textures = [];
-    public static bool Owns(string path) => GeneralEventArt.Owns(path) || GeneralItemArt.Owns(path) || GeneralNonCombatAnimations.OwnsScene(path) || Keys.Any(k => path == Prefix + k + ".png");
+    public static bool Owns(string path) => GeneralHandAssets.Owns(path) || GeneralEventArt.Owns(path) || GeneralItemArt.Owns(path) || GeneralNonCombatAnimations.OwnsScene(path) || Keys.Any(k => path == Prefix + k + ".png");
     public static byte[] Read(string file)
     {
         using var stream = typeof(GeneralUIAssets).Assembly.GetManifestResourceStream("KingdomGeneral.Assets.GeneralUI." + file)
@@ -55,6 +55,7 @@ public static class GeneralUIAssets
     }
     public static void InstallPatches(Harmony harmony)
     {
+        GeneralHandAssets.InstallPatches(harmony);
         harmony.CreateClassProcessor(typeof(OwnedAsset)).Patch();
         harmony.CreateClassProcessor(typeof(PreloadOwnedAsset)).Patch();
         harmony.CreateClassProcessor(typeof(SelectPortrait)).Patch();
@@ -69,7 +70,8 @@ public static class GeneralUIAssets
         private static bool Prefix(string path, ref Resource __result)
         {
             if (!Owns(path)) return true;
-            __result = GeneralEventArt.Owns(path) ? GeneralEventArt.Texture(path)
+            __result = GeneralHandAssets.Owns(path) ? GeneralHandAssets.Texture(Path.GetFileNameWithoutExtension(path))
+                : GeneralEventArt.Owns(path) ? GeneralEventArt.Texture(path)
                 : GeneralItemArt.Owns(path) ? GeneralItemArt.Texture(path)
                 : GeneralNonCombatAnimations.OwnsScene(path) ? GeneralNonCombatAnimations.Scene(path)
                 : Texture(Path.GetFileNameWithoutExtension(path)); return false;

@@ -1,6 +1,6 @@
 {
   "tool": "built-in image_gen",
-  "masterCount": 3,
+  "masterCount": 7,
   "entries": [
     {
       "id": "spell-cooldown",
@@ -102,6 +102,80 @@
       ],
       "runtimeAsset": "DualHero.png",
       "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+    },
+    {
+      "id": "united-front-v01",
+      "file": "general-united-front-v01.png",
+      "sha256": "1f6772637d10648f28af2736e65559828c5d669c7a8bb9ae23b7eab155dada82",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "active": false,
+      "targetPower": "GeneralUnitedFrontPower",
+      "status": "Superseded per user feedback",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "united-front-v02",
+      "file": "general-united-front-v02.png",
+      "sha256": "72b4ce0dba35882634a93bccc4232db0db67c6b9e219c75fc902fd1675008cb4",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "active": false,
+      "targetPower": "GeneralUnitedFrontPower",
+      "status": "Superseded per user feedback",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "united-front-v03",
+      "file": "general-united-front-v03.png",
+      "sha256": "2140c0aad2ed22f2b6a912b67fe7dc6b66d0c5dbf5ffd080f9d446a3fa815da3",
+      "userApproved": false,
+      "runtimeIntegrated": false,
+      "active": false,
+      "targetPower": "GeneralUnitedFrontPower",
+      "status": "Superseded per user feedback",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "united-front-v04",
+      "file": "general-united-front-v04.png",
+      "sha256": "484bcc6c15cb4f7841c6208f2ba1095d85682619e9a5af82ef8b86ed56013816",
+      "userApproved": true,
+      "runtimeIntegrated": true,
+      "active": true,
+      "targetPower": "GeneralUnitedFrontPower",
+      "status": "User approved this exact artwork on 2026-11-01; runtime integrated into local candidate, pending game feedback",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "completePrompt": "generation-united-front-v04.json",
+      "suppliedImageSha256": "484bcc6c15cb4f7841c6208f2ba1095d85682619e9a5af82ef8b86ed56013816"
     }
   ],
   "referenceInputs": [

@@ -31,8 +31,8 @@ def main():
     overview = texts[NAMES[2]]
     assert not re.search(r'99(?:张|种|牌)', overview), 'Old current card count'
     assert '## 完整卡牌\n' in overview and 'v' + version in overview
-    assert '37种显示用途' not in overview and '知识之卷与14种科技' not in overview
-    assert '36种显示用途已补' in overview and '40种显示用途' in overview
+    assert '41种显示用途' not in overview and '知识之卷与14种科技' not in overview
+    assert '37种显示用途已补' in overview and '40种显示用途' in overview
     assert '未强化基础生命4、攻击2' in overview
     assert '骑士采用现行5生命/3攻击' in overview
     assert '蜂房取消士兵塞牌' not in overview
@@ -68,8 +68,23 @@ def main():
         native = json.loads((ROOT/'docs/reference/native-delayed-block-v0.16.3.json').read_text('utf-8'))
         assert digest(Path(native['assembly'])) == native['assemblySha256']
         assert native['tests'] == 30 and not native['renderingTested']
+    if version == '0.17.0':
+        assert card_audit['smoke']['architectChoiceCases'] == 16
+        assert card_audit['smoke']['handAssetCases'] == 17
+        assert card_audit['smoke']['mechanismPowerIconCases'] == 72
+        united = next(c for c in data['cards'] if c['id'] == 'GENERAL_UNITED_FRONT')
+        assert [united['cost'], united['upgraded_cost']] == [3, 2]
+        assert united['card_text'] == '每当你打出一张防御塔牌后，触发对应的防御塔效果1次。'
+        assert data['basic_tower_rules']['artillery'] == [4, 8, 12]
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert all(key in current for key in ['BranchingPlayerChoiceContext', 'GeneralHandAssets', '4/8/12', '联合阵线', '无胡须'])
+        icon = json.loads((ROOT/'docs/art/general/power-icons/sources.json').read_text('utf-8'))
+        approved = next(e for e in icon['entries'] if e['id'] == 'united-front-v04')
+        assert approved['userApproved'] and approved['runtimeIntegrated']
+        assert digest(ROOT/'docs/art/general/power-icons'/approved['file']) == approved['sha256']
     assert data['iv_tower_design_rules']['curse']['damage_multiplier'] == 1.4
-    assert data['basic_tower_rules']['artillery'] == [3, 6, 9]
+    assert data['basic_tower_rules']['artillery'] == [4, 8, 12]
     assert '每次独立25%' in data['combat_effect_rules']['implementation'], 'Unrelated animation probability must stay unchanged'
     assert '存活士兵攻击选中敌人一次' not in overview
     assert '迪纳斯首次召集新兵+4' not in texts[NAMES[1]].split('## 12. 工作记录')[0]
@@ -94,7 +109,7 @@ def main():
     asset_counts = {}
     expected = dict(HeroPortraits=17, TechnologyPortraits=18, TowerSkillPortraits=18,
                     HeroSpellPortraits=14, TowerPortraits=12, BasicTowerPortraits=12,
-                    SupplementalPortraits=14, TowerPowerIcons=16, MechanismPowerIcons=2,
+                    SupplementalPortraits=14, TowerPowerIcons=16, MechanismPowerIcons=3, Hands=4,
                     GeneralUI=8, ItemArt=27, EventArt=2, SoldierAnimations=9, CombatEffects=99)
     for folder, count in expected.items():
         paths = list((ROOT/'src/KingdomGeneral/Assets'/folder).glob('*.png'))
@@ -233,12 +248,19 @@ def main():
     markers = {
         '军团士兵按闪躲翻滚锁定延迟格挡/移除动态刷新': ['- 本轮v0.16.3验证', 'v0.16.3延迟格挡', '军团士兵立即获得10/14'],
         '22张牌与英雄即时/驻场效果': ['- v0.16.0：', '17名常规英雄＋', '## 完整卡牌'],
-        '炮塔I—IV主动行动/兵营命令/本回合士兵增伤': ['- 炮塔实际建设', '炮塔每次实际建设', '### 建设与切换规则'],
+        '炮塔I—IV主动行动/兵营命令/本回合士兵增伤': ['- 炮塔I/II/III', '炮塔I/II/III', '### 建设与切换规则'],
         '尼鲁持续至下次出牌/侏儒真实副本回收': ['- 尼鲁首次法术', '尼鲁即时10/12', '### 冷却缩减与费用规则'],
         '诅咒40%': ['- 灼伤在敌方AfterSideTurnStart', '流血在持有者方回合末', '**诅咒Debuff**'],
         '三文档正文维护/运行时精确审计': ['## 优先工作守则', '### 7.1 三份文档', '**文档维护约定'],
         '待游戏反馈/旧部署与ZIP保持': ['## 部署与下一步', '## 10.', '### 构建、临时部署'],
     }
+    if version == '0.17.0':
+        markers.update({
+            '联合阵线3→2费/防御塔牌额外行动': ['- 联合阵线为', '联合阵线为', '联合阵线：'],
+            '建筑大师独立队列/捕获战斗/异步续行': ['- 建筑大师保留', '建筑大师保留', '建筑大师：'],
+            '四种联机手势/原生格式/接口与待验范围': ['- 联机宝箱手势', '联机宝箱手势', '联机宝箱手势'],
+            '联合阵线认可图标/角色脸部简化/剩余缺图': ['- 自创机制图标', '联合阵线图标使用', '联合阵线图标使用'],
+        })
     result['changeMap'] = {
         change: {name: next(i+1 for i,l in enumerate(texts[name].splitlines()) if l.startswith(marker))
                  for name,marker in zip(NAMES, starts)} for change,starts in markers.items()

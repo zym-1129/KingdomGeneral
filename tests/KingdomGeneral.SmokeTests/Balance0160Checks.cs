@@ -105,14 +105,14 @@ internal static class Balance0160Checks
             {
                 var hp=e.CurrentHp;
                 await GeneralTowerCmd.Build(context,p,GeneralTowerKind.Artillery,null);
-                Check(e.CurrentHp==hp-level*3*3/2,"Cannon construction produces one 3/6/9 AoE, Vulnerable once, no Strength or own bonus");
+                Check(e.CurrentHp==hp-level*8*3/2,"Cannon construction produces 4/8/12 plus own bonus, Vulnerable once, no Strength");
             }
             var before=e.CurrentHp; await GeneralTowerCmd.SelectBranch(context,p,branch,null);
-            Check(e.CurrentHp==before-13,"Upgrade IV fires nine once");
+            Check(e.CurrentHp==before-36,"Upgrade IV fires twelve plus own twelve once");
             await PowerCmd.Apply<GeneralTurnTowerDamagePower>(context,p.Creature,6,null,null);
             await PowerCmd.Apply<GeneralKnowledgePower>(context,p.Creature,100,null,null);
             before=e.CurrentHp; await GeneralTowerCmd.Act(context,p,GeneralTowerKind.Artillery);
-            Check(e.CurrentHp==before-45&&!e.HasPower<GeneralBurnPower>(),"All IV commanded actions use nine plus turn bonus, Knowledge and Vulnerable, no natural branch proc");
+            Check(e.CurrentHp==before-90&&!e.HasPower<GeneralBurnPower>(),"All IV commanded actions use twelve plus own twelve plus turn bonus, Knowledge and Vulnerable, no natural branch proc");
         }
         {
             var(s,p,e)=SpellCombatChecks.MakeCombat();e.SetMaxHpInternal(1000);e.SetCurrentHpInternal(1000);
@@ -128,7 +128,7 @@ internal static class Balance0160Checks
             var b=p.Creature.GetPower<GeneralBarracksTowerPower>()!; await b.BeforeHandDraw(p,context,s);
             hp=e.CurrentHp;
             await Cast(s.CreateCard(ModelDb.Card<GeneralForTheKingdom>(),p));
-            Check(e.CurrentHp==hp-54,"For Kingdom executes two full arrow/mage/cannon rounds with bonus applied first");
+            Check(e.CurrentHp==hp-64,"For Kingdom executes two full arrow/mage/cannon rounds with bonus applied first");
             Check(GeneralSoldierCmd.Active(p).Count==3&&b.RecruitmentProgress==1,"For Kingdom commands barracks twice and preserves auto-recruitment progress");
             await GeneralTowerCmd.Build(context,p,GeneralTowerKind.Barracks,null);
             await GeneralTowerCmd.Build(context,p,GeneralTowerKind.Barracks,null);

@@ -14,7 +14,7 @@ internal static class MechanismPowerIconChecks
     public static void Setup()
     {
         var cache=(Dictionary<string,Texture2D>)AccessTools.Field(typeof(GeneralMechanismPowerIcons),"Textures").GetValue(null)!;
-        foreach(var key in new[]{"Cooldown","DualHero"})
+        foreach(var key in new[]{"Cooldown","DualHero","UnitedFront"})
         {
             var image=(ImageTexture)RuntimeHelpers.GetUninitializedObject(typeof(ImageTexture));
             GC.SuppressFinalize(image);cache[key]=image;
@@ -38,8 +38,8 @@ internal static class MechanismPowerIconChecks
         foreach(var type in assembly.GetTypes().Where(t=>!t.IsAbstract && t.IsSubclassOf(typeof(PowerModel))))
         {
             var power=(PowerModel)typeof(ModelDb).GetMethods().Single(m=>m.Name=="Power" && m.IsGenericMethodDefinition && m.GetParameters().Length==0).MakeGenericMethod(type).Invoke(null,null)!;
-            var key=power is GeneralCooldownPower?"Cooldown":power is GeneralDualHeroPower?"DualHero":null;
-            Check(GeneralMechanismPowerIcons.Source(power)==key,"Exact two-power scope: "+type.Name);
+            var key=power is GeneralCooldownPower?"Cooldown":power is GeneralDualHeroPower?"DualHero":power is GeneralUnitedFrontPower?"UnitedFront":null;
+            Check(GeneralMechanismPowerIcons.Source(power)==key,"Exact three-power scope: "+type.Name);
             if(key is null)continue;
             Check(GeneralMechanismPowerIcons.TryGet(power,out var texture),"Dedicated texture available");
             Check(ReferenceEquals(power.Icon,texture) && ReferenceEquals(power.BigIcon,texture),"Native small and big getters use approved art");

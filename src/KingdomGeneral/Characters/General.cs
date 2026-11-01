@@ -67,10 +67,10 @@ public sealed class General : PlaceholderCharacterModel
     public override string CustomEnergyCounterPath => "res://scenes/combat/energy_counters/ironclad_energy_counter.tscn";
     public override string CustomRestSiteAnimPath => GeneralNonCombatAnimations.RestPath;
     public override string CustomMerchantAnimPath => GeneralNonCombatAnimations.MerchantPath;
-    public override string CustomArmPointingTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_point.png";
-    public override string CustomArmRockTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_rock.png";
-    public override string CustomArmPaperTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_paper.png";
-    public override string CustomArmScissorsTexturePath => "res://images/ui/hands/multiplayer_hand_ironclad_scissors.png";
+    public override string CustomArmPointingTexturePath => GeneralHandAssets.Prefix + "Point.png";
+    public override string CustomArmRockTexturePath => GeneralHandAssets.Prefix + "Rock.png";
+    public override string CustomArmPaperTexturePath => GeneralHandAssets.Prefix + "Paper.png";
+    public override string CustomArmScissorsTexturePath => GeneralHandAssets.Prefix + "Scissors.png";
     // Keep a valid native preload/failure fallback. GeneralSelectionPoster replaces the instantiated
     // background after native selection (including random selection and multiplayer loading).
     public override string CustomCharacterSelectBg => "res://scenes/screens/char_select/char_select_bg_ironclad.tscn";

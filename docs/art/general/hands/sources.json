@@ -1,0 +1,72 @@
+{
+  "tool": "built-in image_gen",
+  "entries": [
+    {
+      "file": "general-hands-v01.png",
+      "sha256": "0168b07a9cb376814f02936aff42cf9df8b15ffb6adea25d581762e68cead8dc",
+      "size": [
+        1774,
+        887
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "status": "Candidate; scissors revised to dorsal view per user feedback; awaiting final in-game feedback"
+    },
+    {
+      "file": "general-scissors-v02.png",
+      "sha256": "f094b196354fb8996ca89e60ead4cd4463bc7817fcbeecee5c94ef0eaeb3b8ec",
+      "size": [
+        941,
+        1672
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "status": "Candidate; scissors revised to dorsal view per user feedback; awaiting final in-game feedback"
+    }
+  ],
+  "reference": "../animations/Reference/general-unit-approved.png",
+  "nativeReference": "Reference/multiplayer_hand_ironclad_{point,rock,paper,scissors}.png",
+  "nativeFormat": [
+    422,
+    1200
+  ],
+  "nativePivots": {
+    "point": [
+      163,
+      10
+    ],
+    "fight": [
+      197,
+      600
+    ]
+  },
+  "runtimeStatus": "local candidate; no game acceptance",
+  "generationRecord": "generation.json",
+  "nativeReferences": [
+    {
+      "file": "Reference/multiplayer_hand_ironclad_paper.png",
+      "sha256": "09b64e5e73ee3e3cb9578fe437de5447b849549b79041da0ec39c2bdee124d6c",
+      "purpose": "Native texture format/pose reference only"
+    },
+    {
+      "file": "Reference/multiplayer_hand_ironclad_point.png",
+      "sha256": "0da594d916b7a3cd6f454cd05aaba9b1e436d5eace05c02dc07308dbc5f9bc76",
+      "purpose": "Native texture format/pose reference only"
+    },
+    {
+      "file": "Reference/multiplayer_hand_ironclad_rock.png",
+      "sha256": "805e628f08db140a3b88074f3ef39b51ebdba07e56ab3c32b48d30eef5d65df1",
+      "purpose": "Native texture format/pose reference only"
+    },
+    {
+      "file": "Reference/multiplayer_hand_ironclad_scissors.png",
+      "sha256": "fca101b73098f1fed50de470cd66d2bc8f0706c55d5b93f3cf2db666b6e7ff35",
+      "purpose": "Native texture format/pose reference only"
+    }
+  ],
+  "approvedCharacterSha256": "ee31f81f2720e32c21ed1fdfae9646aeac78f404c6c0f9f2f63303c8661e92ee"
+}

@@ -114,7 +114,7 @@ internal static class TowerCombatChecks
             enemy.GainBlockInternal(20);
             var block = enemy.Block;
             await CreatureCmd.Damage(context, enemy, 2, ValueProp.Move, player.Creature, rain, Play(rain));
-            Check(enemy.CurrentHp == hp - (2 + level * 3) && enemy.Block == block, "Artillery tier bonus and penetration preserve block, level " + level);
+            Check(enemy.CurrentHp == hp - (2 + level * 4) && enemy.Block == block, "Artillery tier bonus and penetration preserve block, level " + level);
             if (level < 3) await GeneralTowerCmd.Build(context, player, GeneralTowerKind.Artillery, null);
         }
         hp = enemy.CurrentHp;
@@ -126,7 +126,7 @@ internal static class TowerCombatChecks
         await PowerCmd.Apply<VulnerablePower>(context, enemy, 3, null, null);
         hp = enemy.CurrentHp;
         await CreatureCmd.Damage(context, enemy, 1, ValueProp.Move, player.Creature, rain, Play(rain));
-        Check(enemy.CurrentHp == hp - 13, "AoE still applies native Strength/Weak/Vulnerable after additive bonus (12*.75*1.5 floors 13)");
+        Check(enemy.CurrentHp == hp - 16, "AoE still applies native Strength/Weak/Vulnerable after additive bonus (15*.75*1.5 floors 16)");
         hp = enemy.CurrentHp;
         await CreatureCmd.Damage(context, enemy, 4, ValueProp.Unpowered | ValueProp.Unblockable, player.Creature, rain, null);
         Check(enemy.CurrentHp == hp - 4, "Artillery excludes secondary HP loss even with AoE source");

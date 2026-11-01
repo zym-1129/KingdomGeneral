@@ -37,7 +37,7 @@ public abstract class GeneralPassivePower : CustomPowerModel
         "GENERAL_LEGION_DISCIPLINE" => "每当你的士兵造成伤害后，对该目标额外造成{Bonus}点伤害，无视格挡。",
         "GENERAL_BATTLEFIELD_ACADEMY" => "箭塔行动后，给予本次行动的存活目标{Bonus}层[gold]流血[/gold]。",
         "GENERAL_SPELL_COORDINATION" => "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少{Amount}，最低为0。",
-        "GENERAL_UNITED_FRONT" => "每回合，四种塔都行动过后，获得{Bonus}点能量并抽{Bonus}张牌。\n每回合仅触发一次。",
+        "GENERAL_UNITED_FRONT" => "每当你打出一张[gold]防御塔[/gold]牌后，触发对应的防御塔效果{Amount}次。",
         _ => GeneralCardCatalog.Get(CardId).BaseText
     };
     public override MegaCrit.Sts2.Core.Localization.LocString Description
@@ -155,22 +155,17 @@ public sealed class GeneralRestockPower : GeneralPassivePower
 }
 public sealed class GeneralUnitedFrontPower : GeneralPassivePower
 {
-    private HashSet<GeneralTowerKind> _actions = [];
-    private bool _used;
-    protected override void DeepCloneFields() { base.DeepCloneFields(); _actions = []; _used = false; }
     public override string CardId => "GENERAL_UNITED_FRONT";
-    public override Task BeforeSideTurnStart(PlayerChoiceContext context, CombatSide side, IReadOnlyList<Creature> participants, ICombatState state)
-    { if (side == CombatSide.Player && participants.Contains(Owner) && state == Owner.CombatState) { _actions.Clear(); _used = false; } return Task.CompletedTask; }
-    public async Task Record(PlayerChoiceContext context, GeneralTowerKind kind)
+    public static async Task Trigger(PlayerChoiceContext context, Player player, GeneralTowerKind kind)
     {
-        if (_used || !Owner.IsAlive) return;
-        _actions.Add(kind);
-        if (_actions.Count < 4) return;
-        _used = true;
-        await PlayerCmd.GainEnergy(2 * Amount, Owner.Player!);
-        await CardPileCmd.Draw(context, 2 * Amount, Owner.Player!);
+        if (player.Creature.GetPower<GeneralUnitedFrontPower>() is not { } power || !player.Creature.IsAlive) return;
+        var state = player.Creature.CombatState;
+        var count = power.Amount;
+        for (var i = 0; i < count && player.Creature.IsAlive && player.Creature.CombatState == state; i++)
+            await GeneralTowerCmd.Act(context, player, kind);
     }
 }
+
 public sealed class GeneralKnowledgePower : GeneralPassivePower
 {
     public override string CardId => "GENERAL_ROYAL_ARSENAL";

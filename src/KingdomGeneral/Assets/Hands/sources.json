@@ -1,0 +1,131 @@
+{
+  "entries": [
+    {
+      "key": "Point",
+      "file": "Point.png",
+      "sha256": "4b4fd0dd3a5bec394c881da1a89b93634f4fe89d5c80be0cbfcffff6763f3251",
+      "size": [
+        422,
+        1200
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "source": "general-hands-v01.png",
+      "crop": [
+        76,
+        41,
+        402,
+        887
+      ],
+      "mirror": true,
+      "target": [
+        41,
+        18,
+        326,
+        1182
+      ],
+      "method": "Crop, optional horizontal mirror and native-canvas resize only; no repaint; masters preserved",
+      "userApproved": false
+    },
+    {
+      "key": "Rock",
+      "file": "Rock.png",
+      "sha256": "493c940cb1bcd377b1d17a6c3de5546ba8b5020844f95d590505e60f2e707d29",
+      "size": [
+        422,
+        1200
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "source": "general-hands-v01.png",
+      "crop": [
+        519,
+        41,
+        845,
+        887
+      ],
+      "mirror": false,
+      "target": [
+        41,
+        18,
+        326,
+        1182
+      ],
+      "method": "Crop, optional horizontal mirror and native-canvas resize only; no repaint; masters preserved",
+      "userApproved": false
+    },
+    {
+      "key": "Paper",
+      "file": "Paper.png",
+      "sha256": "c2ea6997d44df1003943952c03eee305b16772253a3890a788f6185ddc2644b8",
+      "size": [
+        422,
+        1200
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "source": "general-hands-v01.png",
+      "crop": [
+        919,
+        41,
+        1263,
+        887
+      ],
+      "mirror": false,
+      "target": [
+        41,
+        18,
+        326,
+        1182
+      ],
+      "method": "Crop, optional horizontal mirror and native-canvas resize only; no repaint; masters preserved",
+      "userApproved": false
+    },
+    {
+      "key": "Scissors",
+      "file": "Scissors.png",
+      "sha256": "f0c61694ea3a367f37dc1863f8d963576b6d7480a1607c9d9cc95c09aa9cde16",
+      "size": [
+        422,
+        1200
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "source": "general-scissors-v02.png",
+      "crop": [
+        220,
+        69,
+        755,
+        1617
+      ],
+      "mirror": false,
+      "target": [
+        41,
+        18,
+        326,
+        1182
+      ],
+      "method": "Crop, optional horizontal mirror and native-canvas resize only; no repaint; masters preserved",
+      "userApproved": false
+    }
+  ],
+  "nativePivots": {
+    "point": [
+      163,
+      10
+    ],
+    "fight": [
+      197,
+      600
+    ]
+  },
+  "status": "Local candidate pending multiplayer visual test"
+}

@@ -129,7 +129,7 @@ internal static class GeneralPotionChecks
             Check(player.Creature.CurrentHp == 73 && GeneralSoldierCmd.Active(player).Single().Monster is GeneralMilitia, "Corruption pays two HP after barracks build summons militia");
             Check(other.Creature.CurrentHp == 75 && GeneralTowerCmd.Get(other, GeneralTowerKind.Archers)?.Level == 1
                 && GeneralTowerCmd.Get(other, GeneralTowerKind.Barracks) is null && GeneralSoldierCmd.Active(other).Count == 1, "Potion states isolated by holder");
-            Check(enemy.CurrentHp == 97, "Building potion triggers new I cannon construction damage once");
+            Check(enemy.CurrentHp == 92, "Building potion triggers new I cannon construction damage once");
 
             for (var level = 1; level <= 3; level++)
             {
@@ -142,7 +142,7 @@ internal static class GeneralPotionChecks
                 await Use(Potion<GeneralCorruptedPotion>());
                 Check(Enum.GetValues<GeneralTowerKind>().All(k => GeneralTowerCmd.Get(player, k)?.Level == Math.Min(level + 1, 3)), "Corruption honors locked level ceiling from " + level);
                 Check(barracks.RecruitmentProgress == 1, "Potion preserves barracks wait progress");
-                Check(player.Creature.CurrentHp == 73 && enemy.CurrentHp == (level == 1 ? 91 : 82), "Two HP even at ceiling; only actual cannon upgrades deal construction damage");
+                Check(player.Creature.CurrentHp == 73 && enemy.CurrentHp == (level == 1 ? 76 : 52), "Two HP even at ceiling; only actual cannon upgrades deal construction damage");
                 Check(level == 3 ? GeneralSoldierCmd.Active(player).Count == count :
                     GeneralSoldierCmd.Active(player).Last().Monster is GeneralSoldier soldier && soldier.GetType() == (level == 1 ? typeof(GeneralFootman) : typeof(GeneralKnight)),
                     "Only actual barracks upgrade immediately recruits its new tier");
@@ -175,7 +175,7 @@ internal static class GeneralPotionChecks
             Check(player.PlayerCombatState.Energy == beforeEnergy + 1, "Four constructions trigger Sun Gem once");
             Check(player.Creature.CurrentHp == 73 && player.Creature.Block == 20 && GeneralSoldierCmd.Active(player).Single().CurrentHp == 3,
                 "Self loss ignores block/soldiers and knowledge multiplication");
-            Check(player.Gold == gold && hammer.DisplayAmount == 0 && enemy.CurrentHp == 94 && enemy.GetPower<PoisonPower>() is null,
+            Check(player.Gold == gold && hammer.DisplayAmount == 0 && enemy.CurrentHp == 84 && enemy.GetPower<PoisonPower>() is null,
                 "Potion self-loss triggers no attack, gold or poison");
             Reset(); player.Creature.SetCurrentHpInternal(1);
             await Use(Potion<GeneralCorruptedPotion>());

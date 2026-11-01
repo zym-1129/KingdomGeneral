@@ -24,6 +24,10 @@ public sealed class GeneralEstablishLine : GeneralCard
         var selected = (await CardSelectCmd.FromSimpleGrid(context, options.Select(option => option.Card).ToArray(),
             Owner, new CardSelectorPrefs(SelectionScreenPrompt, 1))).FirstOrDefault();
         if (selected is not null)
-            await GeneralTowerCmd.BuildWithAudio(context, Owner, options.Single(option => option.Card == selected).Kind, this);
+        {
+            var kind = options.Single(option => option.Card == selected).Kind;
+            await GeneralTowerCmd.BuildWithAudio(context, Owner, kind, this);
+            await KingdomGeneral.Powers.GeneralUnitedFrontPower.Trigger(context, Owner, kind);
+        }
     }
 }
