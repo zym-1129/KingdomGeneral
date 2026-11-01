@@ -8843,7 +8843,7 @@
     "version": "v0.13.16",
     "png_files": 16,
     "covered_display_uses": 20,
-    "remaining_non_hero_power_uses": 21,
+    "remaining_non_hero_power_uses": 2,
     "basic_levels": [
       1,
       2,
@@ -9080,13 +9080,12 @@
     "validation": "251项资源读取至解码入口/真实出牌检查、完整既有回归与逐字节复现通过；无头测试不代表实际解码/听感或联机验收。临时部署待游戏反馈。 v0.13.19用户已确认本批音画没有问题，临时包已核验清理；不扩大为全部联机/读档专项。"
   },
   "card_power_icon_rules": {
-    "version": "0.13.31",
+    "version": "0.17.2",
     "technology_power_cards": [
       "GENERAL_SUPPLY_LINE",
-      "GENERAL_ENGINEER_DRILLS",
+      "GENERAL_SMART_TARGETING",
       "GENERAL_SHIELDWALL_DRILLS",
       "GENERAL_RUNE_RESONANCE",
-      "GENERAL_ARTILLERY_SPOTTER",
       "GENERAL_QUIVER_SUPPLIES",
       "GENERAL_LEGION_DISCIPLINE",
       "GENERAL_BATTLEFIELD_ACADEMY",
@@ -9099,9 +9098,9 @@
       "GENERAL_GENERAL_EPIC"
     ],
     "new_png_files": 0,
-    "remaining_nonhero_icon_uses": 6,
-    "rules": "13种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技10种为军团士兵、智能瞄准、精良护甲、强化魔力、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；其余非英雄Power余6种用途缺图。",
-    "validation": "163项图标专项及既有回归通过：真实基础/升级皇家号令出牌生成GeneralTurnTowerDamagePower，与该牌CustomPortrait为同一纹理；Icon/BigIcon、血条小图/闪光及HoverTip均路由同源图标，保持唯一Reload调用点。新增皇家测试夹具提供两张实际可抽牌，避免空牌库调用未载入的combat_messages思考气泡；不改游戏代码处理抽牌。v0.13.19原13种图标已有游戏反馈，本轮皇家图标待游戏复测；不扩大为联机/读档全部通过。",
+    "remaining_nonhero_icon_uses": 2,
+    "rules": "13种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技10种为军团士兵、智能瞄准、精良护甲、强化魔力、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；当前非英雄Power共40种显示用途、38种已接；余流血、灼伤2种用途缺图。",
+    "validation": "当前13种科技/英雄技能/法术路由154项本地专项通过；另有4张原创机制图标80项及独立引擎12规格显示检查。历史包级验收不扩大为v0.17.2新增诅咒图标的游戏验收。",
     "spell_power_cards": [
       "GENERAL_RUNE_SHIELD"
     ]
@@ -9241,5 +9240,35 @@
     "relic": "GeneralSunGem",
     "version": "0.13.37",
     "game_feedback": "v0.13.38 user package feedback passed; detailed combinations pending"
+  },
+  "card_hover_tip_rules": {
+    "version": "0.17.2",
+    "cards": 98,
+    "base_and_upgrade_variants": 196,
+    "enabled_soldier_species": 8,
+    "rules": "在原生卡牌悬浮窗合并英雄、四塔、法术/冷却、召集/兵种和实际效果涉及的状态说明，按Id去重。按当前基础/升级文本显示实际兵种，普通士兵增益牌不列出全部8兵种；8种实体悬停显示当前生命与兵种特性，保留原生意图和Power。无获得/给予格挡效果的将军牌不显示由零值BlockVar引起的格挡说明；无视格挡或检查敌人格挡不算获得格挡。保留明确由附魔/负面附魔提供的格挡词条。不修改GainsBlock、牌效、费用、正文或原版角色。"
+  },
+  "mechanism_power_icon_rules": {
+    "version": "0.17.2",
+    "masters": 4,
+    "runtime_png": 4,
+    "power_mapping": {
+      "GeneralCooldownPower": "Cooldown",
+      "GeneralDualHeroPower": "DualHero",
+      "GeneralUnitedFrontPower": "UnitedFront",
+      "GeneralCursePower": "Curse"
+    },
+    "native_size": [
+      256,
+      256
+    ],
+    "source_manifest": "docs/art/general/power-icons/sources.json",
+    "covered_nonhero_display_uses": 38,
+    "total_nonhero_display_uses": 40,
+    "remaining": [
+      "流血",
+      "灼伤"
+    ],
+    "game_feedback": "法术冷却/双英雄保留历史v0.13.38包级反馈；联合阵线/诅咒在当前本地候选中待游戏反馈。"
   }
 }

@@ -24,6 +24,9 @@ public abstract class GeneralCard : CustomCardModel
     }
 
     public string DesignId => _definition.Id;
+    // Authored current-side text, without rendering descriptions recursively.
+    internal string HoverRulesText => ConstructionChoiceDescription
+        ?? (IsUpgraded ? _definition.UpgradedText : _definition.BaseText);
     public string? ConstructionChoiceTitle { get; private set; }
     public string? ConstructionChoiceDescription { get; private set; }
     public GeneralTowerBranch ConstructionChoiceBranch { get; private set; }
@@ -51,7 +54,8 @@ public abstract class GeneralCard : CustomCardModel
         ?? GeneralTechnologyPortraits.GetPortrait(DesignId)
         ?? GeneralSupplementalPortraits.GetPortrait(DesignId) ?? base.CustomPortrait;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => ConstructionChoiceBranch == GeneralTowerBranch.None
-        ? GeneralTowerHoverTips.ForCard(DesignId) : GeneralTowerHoverTips.ForTower(ConstructionChoiceBranch.Kind(), ConstructionChoiceBranch);
+        ? GeneralTowerHoverTips.ForCard(DesignId, ConstructionChoiceLevel)
+        : GeneralTowerHoverTips.ForTower(ConstructionChoiceBranch.Kind(), ConstructionChoiceBranch, ConstructionChoiceLevel);
 
     // Presentation-only cards deliberately execute no designed combat effects.
     protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) => Task.CompletedTask;

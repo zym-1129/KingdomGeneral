@@ -2,13 +2,13 @@ extends SceneTree
 func _initialize(): call_deferred("probe")
 func probe():
     var cfg = JSON.parse_string(FileAccess.get_file_as_string("res://config.json"))
-    root.size = Vector2i(480, 260)
+    root.size = Vector2i(480, 520)
     var bg = ColorRect.new()
     bg.color = Color("292933")
-    bg.size = Vector2(480, 260)
+    bg.size = Vector2(480, 520)
     root.add_child(bg)
     var row = 0
-    for key in ["Cooldown", "DualHero"]:
+    for key in ["Cooldown", "DualHero", "UnitedFront", "Curse"]:
         var image = Image.new()
         var error = image.load_png_from_buffer(FileAccess.get_file_as_bytes("res://" + key + ".png"))
         if error != OK or image.get_format() != Image.FORMAT_RGBA8:
@@ -32,5 +32,5 @@ func probe():
     await RenderingServer.frame_post_draw
     var rendered = root.get_texture().get_image()
     rendered.save_png(cfg.output + "/preview.png")
-    print("MECHANISM_POWER_ICONS_PROBE ",JSON.stringify({"textures":2,"sizes":[32,64,128],"rgba":true,"renders":6}))
+    print("MECHANISM_POWER_ICONS_PROBE ",JSON.stringify({"textures":4,"sizes":[32,64,128],"rgba":true,"renders":12}))
     quit()

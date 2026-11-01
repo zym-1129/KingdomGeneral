@@ -12,6 +12,7 @@ public static class GeneralMechanismPowerIcons
         GeneralCooldownPower => "Cooldown",
         GeneralDualHeroPower => "DualHero",
         GeneralUnitedFrontPower => "UnitedFront",
+        GeneralCursePower => "Curse",
         _ => null
     };
     public static bool TryGet(PowerModel model, out Texture2D texture)

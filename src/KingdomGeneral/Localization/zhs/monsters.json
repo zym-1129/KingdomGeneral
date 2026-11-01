@@ -1,36 +1,52 @@
 {
   "Militia": {
     "name": "民兵",
-    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
+    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。",
+    "description": "基础生命{MaxHp}，每段基础攻击伤害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基础攻击伤害{Damage}。当前下一次攻击伤害见头顶意图；不包含目标易伤修正。"
   },
   "Footman": {
     "name": "步兵",
-    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
+    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。",
+    "description": "基础生命{MaxHp}，每段基础攻击伤害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基础攻击伤害{Damage}。当前下一次攻击伤害见头顶意图；不包含目标易伤修正。"
   },
   "Knight": {
     "name": "骑士",
-    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
+    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。",
+    "description": "基础生命{MaxHp}，每段基础攻击伤害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基础攻击伤害{Damage}。当前下一次攻击伤害见头顶意图；不包含目标易伤修正。"
   },
   "DesertWarrior": {
     "name": "沙漠勇士",
-    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。"
+    "attackIntentDescription": "此士兵将在你的回合结束时对随机敌人造成{Damage}点基础伤害。实际伤害受目标易伤影响。",
+    "description": "基础生命{MaxHp}，每段基础攻击伤害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基础攻击伤害{Damage}。当前下一次攻击伤害见头顶意图；不包含目标易伤修正。"
   },
   "Paladin": {
     "name": "圣骑士",
     "attackIntentDescription": "回合结束时，对随机敌人造成{Damage}伤害。下一次行动改为神圣打击。",
-    "holyStrikeIntentDescription": "神圣打击：回合结束时，对所有敌人造成{Damage}伤害。替代普通攻击，下一次行动恢复单体攻击。"
+    "holyStrikeIntentDescription": "神圣打击：回合结束时，对所有敌人造成{Damage}伤害。替代普通攻击，下一次行动恢复单体攻击。",
+    "description": "基础生命{MaxHp}，每段基础攻击伤害{Damage}。每个本人回合开始时回复3点生命。回合结束行动在普通攻击与对所有敌人造成4点基础伤害的神圣打击间交替，首次为普通攻击。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基础攻击伤害{Damage}。每个本人回合开始时回复3点生命。回合结束行动在普通攻击与对所有敌人造成4点基础伤害的神圣打击间交替，首次为普通攻击。当前下一次攻击伤害见头顶意图；不包含目标易伤修正。"
   },
   "Barbarian": {
     "name": "蛮族",
-    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。同时对其他敌人造成2伤害。不受虚弱影响，受易伤影响。"
+    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。同时对其他敌人造成2伤害。不受虚弱影响，受易伤影响。",
+    "description": "基础生命{MaxHp}，每段基础攻击伤害{Damage}。每次攻击后，对其他敌人造成2点基础伤害。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基础攻击伤害{Damage}。每次攻击后，对其他敌人造成2点基础伤害。当前下一次攻击伤害见头顶意图；不包含目标易伤修正。"
   },
   "BladeSinger": {
     "name": "咏剑士",
-    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。对同一目标攻击2次。代挡整次敌人攻击，溢出不伤将军。不受虚弱影响，受易伤影响。"
+    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。对同一目标攻击2次。代挡整次敌人攻击，溢出不伤将军。不受虚弱影响，受易伤影响。",
+    "description": "基础生命{MaxHp}，每段基础攻击伤害{Damage}。对同一目标攻击2次。代挡整次敌人攻击，溢出伤害不会伤及你。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基础攻击伤害{Damage}。对同一目标攻击2次。代挡整次敌人攻击，溢出伤害不会伤及你。当前下一次攻击伤害见头顶意图；不包含目标易伤修正。"
   },
   "Gargoyle": {
     "name": "守墓石像鬼",
-    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。不受虚弱影响，受易伤影响。"
+    "attackIntentDescription": "在将军回合结束时，对随机敌人造成{Damage}点伤害。不受虚弱影响，受易伤影响。",
+    "description": "基础生命{MaxHp}，每段基础攻击伤害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基础攻击伤害{Damage}。当前下一次攻击伤害见头顶意图；不包含目标易伤修正。"
   },
   "Overseer": {
     "name": "全视之魔眼",

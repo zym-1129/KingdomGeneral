@@ -203,12 +203,14 @@
         1173
       ],
       "targetPower": "GeneralCursePower",
-      "userApproved": false,
-      "runtimeIntegrated": false,
-      "active": false,
-      "status": "Candidate generated 2026-11-01; awaiting user approval, not exported to runtime or deployed",
+      "userApproved": true,
+      "runtimeIntegrated": true,
+      "active": true,
+      "status": "User approved; integrated into local v0.17.2 candidate, pending game feedback",
       "completePrompt": "generation-curse-v01.json",
-      "generatedSource": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-16ee9b2b-9aa3-408b-af9e-78e7edb3ae1b.png"
+      "generatedSource": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-16ee9b2b-9aa3-408b-af9e-78e7edb3ae1b.png",
+      "approvedUserMessage": "这个可以加入游戏，部署一下我来测试",
+      "integrationVersion": "0.17.2"
     }
   ],
   "referenceInputs": [
@@ -229,7 +231,7 @@
     }
   ],
   "completePrompts": "generation-v01.json",
-  "status": "User-approved final masters integrated; v0.13.38 user package feedback passed; temporary package cleaned and baseline verified",
-  "activeMasterCount": 2,
-  "gameFeedback": "v0.13.38 user package feedback: no issues; temporary package removed and baseline unchanged"
+  "status": "Four user-approved active masters integrated; newest Curse icon pending v0.17.2 game feedback",
+  "activeMasterCount": 4,
+  "gameFeedback": "Cooldown and DualHero: historical v0.13.38 package feedback; UnitedFront and Curse: current local candidate pending game feedback"
 }

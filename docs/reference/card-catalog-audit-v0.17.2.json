@@ -1,0 +1,1682 @@
+{
+  "version": "0.17.2",
+  "status": "local-verified-awaiting-game-feedback",
+  "nativeStyle": {
+    "source": "installed PCK: localization/zhs/cards.json",
+    "sha256": "f2176b0bfbbb5f1be40dcd86aff8f5572c9c0421d048e88f02bb86d9ce6fa169",
+    "key": "SWORD_BOOMERANG.description",
+    "text": "随机对敌人造成{Damage:diff()}点伤害{Repeat:diff()}次。"
+  },
+  "counts": {
+    "cards": 98,
+    "solo": 87,
+    "runtimeDescriptions": 196,
+    "upgradePreviews": 98
+  },
+  "documents": {
+    "AGENTS.md": {
+      "relativeLinksChecked": 11,
+      "sha256": "664dbb4c24e62cf27ff1fc9658f4e52a4dbf09da29f855956b6f2b33b6233e3e"
+    },
+    "docs/DEVELOPMENT.md": {
+      "relativeLinksChecked": 37,
+      "sha256": "757ff001be68aea67b09f26d075bdb1e13aa12205f5f3071161639c241a6f98f"
+    },
+    "docs/将军角色设计总览.md": {
+      "relativeLinksChecked": 121,
+      "sha256": "9a63f7df34b375c3a38000ee19f7f0f7241e3a85ed0e852edf501478cc5da505"
+    }
+  },
+  "sourceSha256": {
+    "docs/design/general-cards.json": "faa3c5e980420a6fc7795d1b09f26601bf7a74af3af657d3b9ec1f983fc2b21e",
+    "docs/design/general-cards.csv": "be228acc5e79dfb3eb67cbac3f480542467459f810465276fe9d9826c0f38719",
+    "src/KingdomGeneral/Localization/zhs/cards.json": "88932f630039b845c672c625c53e38925495de4e511dd9c7453cb8223a88ecda",
+    "src/KingdomGeneral/Localization/zhs/powers.json": "948dcd56e0462f0ae903c0ca93de88e381b0c08c8305ccc8b707ad4f632741b3",
+    "src/KingdomGeneral/Localization/zhs/monsters.json": "ef4dfb92e6db7b031b82664dd1367f3a84d073312e73c61ae1d78586189b4741",
+    "artifacts/KingdomGeneral/KingdomGeneral.dll": "5524e48deaf8530ad86780620ea0971b96abc39ca34998ef9dc59e715c1a4e61",
+    "artifacts/KingdomGeneral/KingdomGeneral.json": "2ffa44a12c3bd39fc852a2be031c630d4f322f9559b6b87be28714a0062488fa",
+    "src/KingdomGeneral/Cards/GeneralActionCard.cs": "a1b18538caa03a25d31380301b3f7da8873a72d36fffcd753171b2d9ec53d9a5",
+    "src/KingdomGeneral/Cards/GeneralActionSpec.cs": "0eda21b3ff2949322c25a462e6aed76029be3e1f16009d3785f92a479e1278b7",
+    "src/KingdomGeneral/Cards/GeneralCard.cs": "e1d42542819ed6e886fa856c1b7b58ffadc68746b13dba752d907f63441137d9",
+    "src/KingdomGeneral/Cards/GeneralCardCatalog.cs": "9495fe7d471fa443ee435197778ac738d8caa80fc120d0cc7666592a1c3ff5c4",
+    "src/KingdomGeneral/Cards/GeneralHeroCard.cs": "c63ffff4a36b8f7f2d9cad2d76eb3e463c65472356380e7f10b08d190ae32c1c",
+    "src/KingdomGeneral/Cards/GeneralMultiplayerCard.cs": "bf0722bcbd88b596b88c26859e8d92e87bf8d2bb6a43a1903018e567c7e5b034",
+    "src/KingdomGeneral/Cards/GeneralSpellCard.cs": "9c4fb69ea33f4b9183142a5a4d8cb41d9389a4bc9069bd59a1c93732a6fafbd4",
+    "src/KingdomGeneral/Cards/GeneralTowerCard.cs": "00f4f1772c8c7f654d6339e67eff26f51c91ba93e8d55801021e32a6b72049a6",
+    "src/KingdomGeneral/Cards/Models/GeneralAirFirst.cs": "fbf88a47b58990be420a45a802829397ff49368929a3ed6324660d8bc5ca846c",
+    "src/KingdomGeneral/Cards/Models/GeneralAlleria.cs": "55e80ae10af0b4b99708da4ca9628ed0ff246d3a70169e4bb142fa473932a86d",
+    "src/KingdomGeneral/Cards/Models/GeneralAllianceOath.cs": "f0fda989f72ce8ecea04a1f0e4ef1b104e4022eea3a24ea3ae85229b51a1c68d",
+    "src/KingdomGeneral/Cards/Models/GeneralAlric.cs": "0c2a275479bf13c0c9fa919e86db026763f831538f8e90459f6eb79d312461fd",
+    "src/KingdomGeneral/Cards/Models/GeneralAnotherWave.cs": "421d0a403554534663bc507c2b4e3bd3edb3c675590d418134bddd37670d8b97",
+    "src/KingdomGeneral/Cards/Models/GeneralAntiCavalry.cs": "c5ced80074a89ce1d0f590c925603c7687ebb040af7f5bba93ebd4f7714ac1f6",
+    "src/KingdomGeneral/Cards/Models/GeneralArcaneArchers.cs": "62bacbcc45040683cf22860b1338cded3215654983eebd68f21869c44c970178",
+    "src/KingdomGeneral/Cards/Models/GeneralArrowVolley.cs": "60eaf33f82a342cd9794c51b45a81f86dcda7e540cd31fbd348789fc65945e12",
+    "src/KingdomGeneral/Cards/Models/GeneralArtilleryCover.cs": "d537bd76e6f7a75220ffc0d20f7eb1855cacf633993bfd56bc6709e740e450ce",
+    "src/KingdomGeneral/Cards/Models/GeneralAshbite.cs": "38f0141a78a4119e4cdeb9c44087a2966e8df2bf0a865492504584714b514940",
+    "src/KingdomGeneral/Cards/Models/GeneralAsra.cs": "b659458e976011426abd8b578e3a7ae2a11b2acf05c9a38d7f2065c433d91453",
+    "src/KingdomGeneral/Cards/Models/GeneralBarbarianHall.cs": "d898241396ba428f151f3141100e35ae23256e3572bd7461c13a8ca114e82603",
+    "src/KingdomGeneral/Cards/Models/GeneralBattlefieldAcademy.cs": "42a9d3f958a7830373fc602e48ed16d85d7a508a21688426b4022262792f6717",
+    "src/KingdomGeneral/Cards/Models/GeneralBattlefieldCooperation.cs": "2128b3b394567e735e2379ccecf225213d1f1041af8b72de98b1b631cf4a8ee5",
+    "src/KingdomGeneral/Cards/Models/GeneralBattleMechaT200.cs": "0b5d1bb7cdf07c511b98113b23e24a3b3e4712db10e3f69c054dbd763b4a9435",
+    "src/KingdomGeneral/Cards/Models/GeneralBladeSingersHall.cs": "c3cac6700c51439cd2792b3c19f90fdd1dcadd942fccf4853a03971944dd2e39",
+    "src/KingdomGeneral/Cards/Models/GeneralBlazingGem.cs": "8ff3d11a6f18a2f70cda30d9f16c8c8dea51208587106c324a693c14cbfc1471",
+    "src/KingdomGeneral/Cards/Models/GeneralBonehart.cs": "7428dc8b95fddb0a3a2e0f08f669807581d2e0be5f44107d5e5f1ee1904386c1",
+    "src/KingdomGeneral/Cards/Models/GeneralBraveCharge.cs": "d954fffa4e65015c30fe88c5f5f67822c36eecd2f6367478643982796c63cd17",
+    "src/KingdomGeneral/Cards/Models/GeneralBuildArchers.cs": "b67436cf727ae0612917b398ecffb1559330b7fc4d0c1dd6697f4789d34bcf34",
+    "src/KingdomGeneral/Cards/Models/GeneralBuildArtillery.cs": "5de84e96eab7790c36840346b6427b767abc029ca3499190bc8e4b2cae99b22e",
+    "src/KingdomGeneral/Cards/Models/GeneralBuildBarracks.cs": "58d5426964a6a6b406060915994ae32bbe547062a6095c462c9faa7b0bcd890f",
+    "src/KingdomGeneral/Cards/Models/GeneralBuildMages.cs": "ab657cad242dac4cc34613c980cdadc023381e8d330ab9631b96a6b3ade6dd84",
+    "src/KingdomGeneral/Cards/Models/GeneralClearStragglers.cs": "1ca8f51d207ddddc5302620d63c03a35a3fca7fdc3fe8a2d7913f7851b5fcad7",
+    "src/KingdomGeneral/Cards/Models/GeneralCoverRotation.cs": "53c27590ca36a9f0e579bc3eff4920eb1be87df06a9160cba3b399533fc21a1d",
+    "src/KingdomGeneral/Cards/Models/GeneralDefend.cs": "362d34bcbff02f9c6290cdee52b02b049b09a7beff049a2a94d59a8e226659c8",
+    "src/KingdomGeneral/Cards/Models/GeneralDenas.cs": "34035fc4cfdb056aabd56f6c36ca9bda6e60ea0408af891116d4a2f25e947857",
+    "src/KingdomGeneral/Cards/Models/GeneralDianyun.cs": "659b2964f8d418663bc514cb8b6a3c3fbe6ab2b17618af66e386facaa5dd6529",
+    "src/KingdomGeneral/Cards/Models/GeneralDragonBreath.cs": "31e1d95607b9c538d1fa88ff0c8c7fab4540987ed26724b436ce08a4e564fffd",
+    "src/KingdomGeneral/Cards/Models/GeneralDwaarp.cs": "8e20821653affd8082f981b5d047d4e0ee5a09de7e6d186dfdab93ebf1c87f3a",
+    "src/KingdomGeneral/Cards/Models/GeneralEiskalt.cs": "853b42d9cde7e8234ead442cfb54873b24964cd8bed6bcefcc0db1a514965fcd",
+    "src/KingdomGeneral/Cards/Models/GeneralElora.cs": "0668d79580933c1c7f3bfcdf0bd327088bcf07d0b854766ff2fa03c551efe6ff",
+    "src/KingdomGeneral/Cards/Models/GeneralEmergencyBuild.cs": "5de143a71e57dcc306df883c6b7d791b45098fa9416552ee5328aa494f79dcec",
+    "src/KingdomGeneral/Cards/Models/GeneralEmergencyMobilization.cs": "290f4239972d8b7ea0c835e27f6a23600957de5b2923cf4e232b85c559f89cb7",
+    "src/KingdomGeneral/Cards/Models/GeneralEridan.cs": "624011a073d34058902c93ad3d0a52f3060c3ff5bbfd922a0af9452132c21f52",
+    "src/KingdomGeneral/Cards/Models/GeneralEstablishLine.cs": "213eb60cb142736a65d220df06ba69229ca549bf24f5b3822b8eef225b671cb5",
+    "src/KingdomGeneral/Cards/Models/GeneralFieldSupplies.cs": "2af04a2a5ce889c39b66b6760e2ced1609130e32627c72d62ac4764af85d0961",
+    "src/KingdomGeneral/Cards/Models/GeneralFinishingFire.cs": "c0caedbd78fefa36d36db66e0fec520e724bd5321b82dbbe289dafdfc2a9990f",
+    "src/KingdomGeneral/Cards/Models/GeneralFocusedMeditation.cs": "c1648921201399aac747faef940a9786b880986b68ffd6cf4a4ef14ad65bef9a",
+    "src/KingdomGeneral/Cards/Models/GeneralFocusFire.cs": "6d5e680fa263ca7a9df32f9db9a87a11644511b0d2d4396b30a8cd79abdc999e",
+    "src/KingdomGeneral/Cards/Models/GeneralForestAmbush.cs": "1bb516cd440e8e2803dcd01c981324c79e0394c36c85e68044d65f0d0a1c4b58",
+    "src/KingdomGeneral/Cards/Models/GeneralForTheKingdom.cs": "487308dea190854e5f493432538fbacc80cb834f8f7507c48f78d18c8e839154",
+    "src/KingdomGeneral/Cards/Models/GeneralFourFrontAssault.cs": "7ec258ef01d19946b58b29c8de009956e6f831bfdd2c06cbe53db6eb587f06eb",
+    "src/KingdomGeneral/Cards/Models/GeneralFrozenFront.cs": "57efb4024817b1f380079b53383cbc681a31a9023040b476bf64a6a7a733b029",
+    "src/KingdomGeneral/Cards/Models/GeneralGarrison.cs": "51ed9ad558d705df4c61d8bcbf8af43740ee03d7a72b749d77a739d1ae22a129",
+    "src/KingdomGeneral/Cards/Models/GeneralGeneralEpic.cs": "9201e1a03b2b36a2f47b1b9262788e74afccca8ef33d1cb1783f3a3d7d880e0b",
+    "src/KingdomGeneral/Cards/Models/GeneralGerald.cs": "8903ad9f2b5b35b226fb22dd30f659ec2e96e4fb5864c2b44ae5a064dc34c009",
+    "src/KingdomGeneral/Cards/Models/GeneralHellfirePillar.cs": "0d2b9e1d3b89ac475920b1764af6d5d2c871cd813aa189d05eb0f1f24cbb7b66",
+    "src/KingdomGeneral/Cards/Models/GeneralHeroRotation.cs": "708d9fc917dbb37e88508ade80782a6d37bf81efe930dbb772edab26978cffc4",
+    "src/KingdomGeneral/Cards/Models/GeneralHoldTheLine.cs": "aebbed04bbb89f4a2578ee9ba3c8513fc944c1f638086933b98c5667bea17b19",
+    "src/KingdomGeneral/Cards/Models/GeneralHolyAegis.cs": "ff18aae1ea69bad15925f3d76102e0f86df26b34a2375db1306b291f2e9353a7",
+    "src/KingdomGeneral/Cards/Models/GeneralHolyOrder.cs": "ec6f075430eaba89e5f5e5ff845f76193b19219568b6d85778127cf8545cb8a0",
+    "src/KingdomGeneral/Cards/Models/GeneralIceLance.cs": "e18b9ff1d9eb65fb1512ae3316c6077d9e54ce8cf689098aab95b9380292e848",
+    "src/KingdomGeneral/Cards/Models/GeneralJointConstruction.cs": "b0bfbe3f176171674f4d4f943956ad0fd4919f70c8b27d32624d1096c522cdce",
+    "src/KingdomGeneral/Cards/Models/GeneralKingdomAtlas.cs": "d5d0d8dbaf6c7eec0c208089b8c55dbc87ad614d0283b766e594110069c7b99d",
+    "src/KingdomGeneral/Cards/Models/GeneralKingdomBanner.cs": "a7590942a15580e1dd3201d5560a97d1da97656bb98277e24618b6f685f02190",
+    "src/KingdomGeneral/Cards/Models/GeneralLegionDiscipline.cs": "4c846df89b6132bbcdc163546d0676ab332980890c809ff4ff9d526a47e2438d",
+    "src/KingdomGeneral/Cards/Models/GeneralLightningBolt.cs": "664e542ffd9dc1cc161543c20948a52877f2cdaa09cf858d4301258c4f4dab37",
+    "src/KingdomGeneral/Cards/Models/GeneralMagnus.cs": "94692ffc5a46e33fcc008405f993b1caa9c92f9cd54552da56b6a6c6c8c09eed",
+    "src/KingdomGeneral/Cards/Models/GeneralMusketeerGarrison.cs": "d148bd4a566e51371cce0abb424c2e88d89269cc24788faddb13894d360cba4b",
+    "src/KingdomGeneral/Cards/Models/GeneralNivus.cs": "3ea732ff0f8c26cdbaca665f51d2ac59b6499053c75693ce46006a96fa547e72",
+    "src/KingdomGeneral/Cards/Models/GeneralNyru.cs": "23be28d9f8ce33c619a6eb239f664536d2a2abb5a3d02457f584920b22ba0690",
+    "src/KingdomGeneral/Cards/Models/GeneralQuickCast.cs": "ad39d374897c24e246fa11891f91955f9570b2e35a7bc2d91b0f4529455d554b",
+    "src/KingdomGeneral/Cards/Models/GeneralQuiverSupplies.cs": "5f1fa3181e2b4cf6d7824ae5aafdc9e886bf03fcb78e1d8f76e035e0364fb45c",
+    "src/KingdomGeneral/Cards/Models/GeneralRainOfArrows.cs": "85d8ceaaca0e4ac128b3bbb8afcf244a6295bab3e57e8a4472eef2d0cfcd7902",
+    "src/KingdomGeneral/Cards/Models/GeneralRainOfFire.cs": "182e7ceef49cc25db34bf7f71b223b732abe51c72d2f1c6930dd8f6b21945caa",
+    "src/KingdomGeneral/Cards/Models/GeneralRally.cs": "e4af9e3f669394e3949b99e693f940d9326550593a668594f8dbb602e3c9c013",
+    "src/KingdomGeneral/Cards/Models/GeneralRangersHideout.cs": "944da5dd89840b2bd221dc8af14eab101715414702b155dee691e3c384d1efd2",
+    "src/KingdomGeneral/Cards/Models/GeneralRebuildLine.cs": "f69ad02facbac8aa10728ea8b55e5c3c8d85ec3e210cacef466ea81c0a920104",
+    "src/KingdomGeneral/Cards/Models/GeneralReinforcements.cs": "b0fb97f624e3bfe8bcaf022c2506bedb315e1b590dcd90875fdf83ea8a8c1932",
+    "src/KingdomGeneral/Cards/Models/GeneralRepeatingCrossbow.cs": "2267cabcd7e2a6ed4b07d621e6a01c60c45b66314dc4f2d5d55bbaed5fd76f5d",
+    "src/KingdomGeneral/Cards/Models/GeneralRotateGuards.cs": "aea4e4daf40d78239254a46033404aef0dff2905aa16be6015631ad39b1c595c",
+    "src/KingdomGeneral/Cards/Models/GeneralRoyalArsenal.cs": "ba3c573cae84691820ff6e3f92a65fcdbdee52a40dc48bf404c287f585a9908c",
+    "src/KingdomGeneral/Cards/Models/GeneralRoyalReserves.cs": "f2a1390f99f137eb92316d796517763c790bcff59c766cfb6ddd6c901ae707b2",
+    "src/KingdomGeneral/Cards/Models/GeneralRuneResonance.cs": "0bdc340c3900073d2bf5dac7cd6df5bbb73b58c138c06a7115a4d0e2c553b947",
+    "src/KingdomGeneral/Cards/Models/GeneralRuneShield.cs": "bd3b41398cf114c4eba81524ac698f16979b59ae10cf0b8d6ab309e04c598e23",
+    "src/KingdomGeneral/Cards/Models/GeneralScoutReport.cs": "7705f1c270b6851bab5d2773af05fc00388fd5285777e5f18823f5a3241f6f8f",
+    "src/KingdomGeneral/Cards/Models/GeneralSharedSupplies.cs": "578b9bc517a6fcca5ff5a1657f940565a4f76ebbc687aad7cfa94c6879ea095c",
+    "src/KingdomGeneral/Cards/Models/GeneralShieldBash.cs": "90bbc3a3b27e4930017c80e7a649bffe7d420bc78f5fec47de5e63fb0ede7203",
+    "src/KingdomGeneral/Cards/Models/GeneralShieldwallDrills.cs": "f76bab93afcace1440bffd83e343cf8b00b36a98e0c689afcde8321b2e771f36",
+    "src/KingdomGeneral/Cards/Models/GeneralSmartTargeting.cs": "be7295e034ecc2e13906a7c21ae6c20c30235b1f7bca699506782e6b4f7f548b",
+    "src/KingdomGeneral/Cards/Models/GeneralSorcererMage.cs": "0e03fd27b745e5caef533de41180f557b001c3ba921eb8bd52702f692aaa7d6d",
+    "src/KingdomGeneral/Cards/Models/GeneralSoulImpact.cs": "d858dd96f7f7a8bcf131b86781ecc2cb1e5c437646848c95d9090b9688cf920d",
+    "src/KingdomGeneral/Cards/Models/GeneralSpectersMausoleum.cs": "26a4e38b1c2b343b392b9e962dcb491ec8aac55bcd4a899cc0b61a1d1265075d",
+    "src/KingdomGeneral/Cards/Models/GeneralSpellCoordination.cs": "21bf127bae886daf966189f1570fd21d8e7abf2dc2911c72bcaa078b25fe1047",
+    "src/KingdomGeneral/Cards/Models/GeneralStopClickingSheep.cs": "d030ad76a56b316615e5f25e440bcd689a00117868d49b3f52a3ad0a01d99dd1",
+    "src/KingdomGeneral/Cards/Models/GeneralStrike.cs": "d6f51e7ffe2b03b0ee44a270aa1bb0a550bee5dfc0c4015ad0bdeb96d4a708bf",
+    "src/KingdomGeneral/Cards/Models/GeneralSupplyLine.cs": "eb8d50c0628280c5e2d516776a2073953c1b4b93dfaa2c438f528cdc6528a6c8",
+    "src/KingdomGeneral/Cards/Models/GeneralSwordThrust.cs": "cb809aeb5bb54dbeda4479fc9fd992d6cc221db14d9cd171505ebb8d90fbfe85",
+    "src/KingdomGeneral/Cards/Models/GeneralTacticalRetreat.cs": "5a2d1bbd9769030d9de86f313f262d4c34e5f9ae52e9ba26030ea30239af800e",
+    "src/KingdomGeneral/Cards/Models/GeneralTenShi.cs": "5cf4fb1696808ed256660634f7ecbee086347b7a55f50afb01a57a2c0712375c",
+    "src/KingdomGeneral/Cards/Models/GeneralTeslaX104.cs": "4cdfb9380c75451d811b541eeb158ae22bb53f07616a187aabed4f8da8a4c7f6",
+    "src/KingdomGeneral/Cards/Models/GeneralThunderStrike.cs": "a4a82a69b5f2491f1bdd9c07904fa2334fd55a85fed4c0ee63d1fb0b91932eae",
+    "src/KingdomGeneral/Cards/Models/GeneralTimeDispatch.cs": "ed922869539c5c6506d6fa5f2453f5288b5c1db7c013706048b0d5db55e08015",
+    "src/KingdomGeneral/Cards/Models/GeneralUnitedFront.cs": "58c97fadf3694fb5be0ec4c8b54a48257f456c77cc4e23fe82c4e7121c412f78",
+    "src/KingdomGeneral/Cards/Models/GeneralVeznan.cs": "a98cf42add36681b29d97e50ba3a954a111a98ca7ab4720206c25d765b517ec7",
+    "src/KingdomGeneral/Cards/Models/GeneralWeCanHold.cs": "21893c3bc7d4d6797277453fa76c7447e7a7bd6dec69a3d481c017c2a4110923",
+    "src/KingdomGeneral/Cards/Models/GeneralWilbur.cs": "ed8fd795eaa10833311320805f88cf4d1270c7e2e82e45bd5f8573c0336dd946",
+    "src/KingdomGeneral/Powers/GeneralAlleriaPower.cs": "6bf9dad0e48d91d87747fcd9c3aef4a107632b15b0b1cf1054b8f7942296f4d2",
+    "src/KingdomGeneral/Powers/GeneralAlricPower.cs": "5f8e3b075c8f4770c409d45afbd6c9f42a41ffaffcbf5d1fb264ef8a9c8a3045",
+    "src/KingdomGeneral/Powers/GeneralArcherTowerPower.cs": "7dc41e3854b3255891a91d1180b9eee07393df039114502d6c5ea4807d5a27fc",
+    "src/KingdomGeneral/Powers/GeneralArtilleryTowerPower.cs": "5b08a6ac747264b4457e3be41073e122601b58165573709006f6f92168247578",
+    "src/KingdomGeneral/Powers/GeneralAshbitePower.cs": "9049e775f5325409f41a7a2df24f2ff626892ae06b239626039793813e4e458a",
+    "src/KingdomGeneral/Powers/GeneralAsraPower.cs": "1bec20c9140168efd70174baed1e0960901f8a285f1d406ffc0e96678ace89d8",
+    "src/KingdomGeneral/Powers/GeneralBarracksTowerPower.cs": "f975520a7ccb4ff80dc2551ed8977b145131b452c3e35df84ad8380d33a30acc",
+    "src/KingdomGeneral/Powers/GeneralBleedPower.cs": "aa1bbadc356d1951c5397c603c15c24f70897237c6b72f31f0067911649c59be",
+    "src/KingdomGeneral/Powers/GeneralBonehartPower.cs": "80dc1e9391966c13ea032bdb4a4796613507f4e7d265cf315559c88cde096698",
+    "src/KingdomGeneral/Powers/GeneralBurnPower.cs": "1a10389c772bc63e803e61a94a2f79f83a1a1164a629e111c75ad26d97715090",
+    "src/KingdomGeneral/Powers/GeneralCooldownPower.cs": "2a85cd6ce6a89fc113ef5dcb0c8605f83d25d23213bae03b159f87d70e7a468f",
+    "src/KingdomGeneral/Powers/GeneralCursePower.cs": "c5e7f49dd625e793321ee5c2cfa7bbebc18082725dd97f93ee65e7d2170c38bc",
+    "src/KingdomGeneral/Powers/GeneralDenasPower.cs": "62de6b80a158ae8c905e4c3efc830079d6151fc857917928eacad9ff17fd3e25",
+    "src/KingdomGeneral/Powers/GeneralDianyunPower.cs": "a82b7fb749bd6bf0b822bd68c9bbce9841a8772a35855d32417763570ff639a5",
+    "src/KingdomGeneral/Powers/GeneralEiskaltPower.cs": "2029695fcdb2e07922695448f5bde5e4dd30393a637d9da1a96518398ac93a8a",
+    "src/KingdomGeneral/Powers/GeneralEloraPower.cs": "635faee20b8973c82f9988f108991c002e50ca855f76885b0e839abda6a7d485",
+    "src/KingdomGeneral/Powers/GeneralEridanPower.cs": "f578d13fd03c8759aacc4bbe591ff22f707dc1c89b2ef84797e86e62a9571561",
+    "src/KingdomGeneral/Powers/GeneralFatePower.cs": "e7196742d18d589eb0a9785d23b2da3b4a7d3fcb5cd6f1bc1b35b0a50eab4e3b",
+    "src/KingdomGeneral/Powers/GeneralGeraldBeyondPower.cs": "5d92d162f95226f6f673da90e007c0a4373e912904841fd4e00d33667dd7f9ac",
+    "src/KingdomGeneral/Powers/GeneralGeraldPower.cs": "a2cdf0b3f0d062496dc0ba835ed12e691105ff05ee8e821bfdd60a20db596ae4",
+    "src/KingdomGeneral/Powers/GeneralHeroPower.cs": "2a561fbdc80580b6eb7917ba043b9e047039d877536940cdf33c6d8fa98753d0",
+    "src/KingdomGeneral/Powers/GeneralMageTowerPower.cs": "36b4174f36fb30bd8f8c7fcedfc0feb5e646c7040dc0e6a4d14d92cf31b7921f",
+    "src/KingdomGeneral/Powers/GeneralMagnusPower.cs": "de6083675b1eaee514df008934abcef7cce6d240c8a583e5480046fee9cc9146",
+    "src/KingdomGeneral/Powers/GeneralMultiplayerPowers.cs": "3214556c4c149d12f6a949365e81a13d297946ff5e89ff24c2daed964e81ae25",
+    "src/KingdomGeneral/Powers/GeneralNivusPower.cs": "4a897c5963678daef67661cadb0bcd65ac4ad70163edd0e1551e9bf26819b068",
+    "src/KingdomGeneral/Powers/GeneralNyruPower.cs": "8f46b2a47733cadfc5254a99e190c6fbc282b7d47a5cfdf50bbee311ee78de80",
+    "src/KingdomGeneral/Powers/GeneralPassivePower.cs": "b6245d87a81a7beb31cb220cc9e3e995de902c55b04fcd265a83e7461da66134",
+    "src/KingdomGeneral/Powers/GeneralTemporaryPowers.cs": "a0a25c690acc39af07a3e5b02a75089e7e7c372259da345ec66617941a8ca576",
+    "src/KingdomGeneral/Powers/GeneralTenShiPower.cs": "6e3124a15e8a2c744d19ade84379e4d89ddc0fd07da9357e5e9cb7eabb428b51",
+    "src/KingdomGeneral/Powers/GeneralTowerPower.cs": "46f1a137a35aa50ffd784168e887236c0c63a4fe26a6867ebadab30ec07cfd1f",
+    "src/KingdomGeneral/Powers/GeneralTowerUnlockPower.cs": "ad4f62360a0e267113bb7e1e63ee5ae7198b555cde100ce7f0b2b9f8ace13832",
+    "src/KingdomGeneral/Powers/GeneralVeznanPower.cs": "5a23e13732033d752a8502607b535195cec85972fa400727f9ba8aa1bb3c5dbd",
+    "src/KingdomGeneral/Powers/GeneralWilburPower.cs": "1c3abac8690652527726427b26daeab8981a10bafdfef727f659e35692e7e6ca",
+    "src/KingdomGeneral/Mechanics/GeneralBasicTowerAudio.cs": "b80e0a40634ba36cdf95750df476f3e306887caed892d6619a5858a9c28fd2e3",
+    "src/KingdomGeneral/Mechanics/GeneralBasicTowerPortraits.cs": "df161649db8271861a5a421dce5579ed358b6d76abd6d690fd3291e470f3276f",
+    "src/KingdomGeneral/Mechanics/GeneralCardHoverTips.cs": "19c398746d4960085f61d7117ab59085c71beae33eeb50d3e67e0af09fc9a65a",
+    "src/KingdomGeneral/Mechanics/GeneralCardPowerIcons.cs": "2ce28072d015b582587a92c4987be0e4518c5c46a22bfac293d760eea8ad353f",
+    "src/KingdomGeneral/Mechanics/GeneralCharacterAnimations.cs": "b3842b64f4f77acdee8232519b8b21c99b45245406aa636a2fab1807abb640ec",
+    "src/KingdomGeneral/Mechanics/GeneralCharacterAnimationState.cs": "bbffbb964fc4f8c7c8ed0e5e7157ff4ccb128573d743bb6978cd76b090383c65",
+    "src/KingdomGeneral/Mechanics/GeneralCombatEffects.cs": "ec930c6b2b416d650ea5dea46b699e57c74f1d0cf1e3e28d257e0828ef57b1ba",
+    "src/KingdomGeneral/Mechanics/GeneralCombatPatches.cs": "d2d404b8698e74e546675ff3b14b07645c438c6d65c68fb096817f4eb3910e21",
+    "src/KingdomGeneral/Mechanics/GeneralCooldownPile.cs": "5b238a00c03314f813a0b812629b6ef176789991001b38a23d0eae8565dc388b",
+    "src/KingdomGeneral/Mechanics/GeneralDialoguePatches.cs": "ec46b417014624125dcd9bdba8134a2376cb7011b42bc08377ac9b49b7e28a18",
+    "src/KingdomGeneral/Mechanics/GeneralEventArt.cs": "6ec047446886097703077a86b9d511b4a232b90835790da6bd26b26af68a71c6",
+    "src/KingdomGeneral/Mechanics/GeneralEventMonsterAnimations.cs": "9de08dfd4523b3a0c366430081c1aa57a081d36b88262bcba55bc129b1b8e8bc",
+    "src/KingdomGeneral/Mechanics/GeneralHandAssets.cs": "189c7a65cc0e658a1c904d55974e8ae2cc35db8bd75e1fec0cc47eabb4c1e9c0",
+    "src/KingdomGeneral/Mechanics/GeneralHeroAudio.cs": "4815fe9a0322cd3234300c05145a21db5dbe6a2c9454810e0dc86ee574aee5f1",
+    "src/KingdomGeneral/Mechanics/GeneralHeroCmd.cs": "e1b3530db8c88570d0b0d0540613bca0f1d57ced59ddcfadac8e4af542df43c5",
+    "src/KingdomGeneral/Mechanics/GeneralHeroPortraits.cs": "6a3196d7f2b04787f5ae8bf37b99cda84df12d8a8c5910a803ad837f9f585fb5",
+    "src/KingdomGeneral/Mechanics/GeneralHeroSkillAudio.cs": "ddfdbd0567cf1cc33740090eb8e57f6a210770cf7f9a653242454693410c47db",
+    "src/KingdomGeneral/Mechanics/GeneralHeroSpec.cs": "88d22478f34b9720ec72e5b23a861a82057b53b7e3be8b0694c7e08dfa6d3ed5",
+    "src/KingdomGeneral/Mechanics/GeneralHeroSpellPortraits.cs": "8f1a8489f1a12da1c6a1d2693adaba326c7ec618ca24c85f1d913d868c73cbdf",
+    "src/KingdomGeneral/Mechanics/GeneralItemArt.cs": "0c689ed2c11f2005e8be3f7f33f37a82dc00e642a331cd107dbc567345d54d34",
+    "src/KingdomGeneral/Mechanics/GeneralMechanismPowerIcons.cs": "25e4659e13a3159fe56a1d8d7ba1c653ec10288b8913a3970d402d894526c5de",
+    "src/KingdomGeneral/Mechanics/GeneralNonCombatAnimations.cs": "ab655ee34ade6891cdc4ee36a3de0814bff1226cb033a104c149f44f69fdbed4",
+    "src/KingdomGeneral/Mechanics/GeneralOverseerPresentation.cs": "dcad8713a626ce331fe8d7459265f2ed21716ab8dfee21267c8fb883447bd2d7",
+    "src/KingdomGeneral/Mechanics/GeneralPotionCatalogPatches.cs": "7e10eae81d8ebc6965b000f8ecd91d047d8ef08b7547bb3be70efffb519a3016",
+    "src/KingdomGeneral/Mechanics/GeneralSelectionPoster.cs": "6409adebc5af582691e482c19baa05672f12188d4e693d39c74465d41a6d4439",
+    "src/KingdomGeneral/Mechanics/GeneralSoldierAnimations.cs": "a47ff936400f669962c13bc47cf36bd027cd2110142db6dc5e68dd59a1226287",
+    "src/KingdomGeneral/Mechanics/GeneralSoldierCmd.cs": "9abe66285983f969278218b6360aa6e65af4a117e93c6e9facb3e5a029b9f191",
+    "src/KingdomGeneral/Mechanics/GeneralSoldierDamagePatches.cs": "88f46fc31c7584cfc73218d6d96af1ca3fe9a0571dee41c72845e524ecdebb64",
+    "src/KingdomGeneral/Mechanics/GeneralSoldierHoverTips.cs": "9e33219e9bb63ae7819804d9481ad2d670d55cde2f65b9d8511acbb696ad4b68",
+    "src/KingdomGeneral/Mechanics/GeneralSoldierPresentation.cs": "9c229ed5f4bacb16f14a029f0dd9e9434df992b3f2755e94def6e9838ce71dc6",
+    "src/KingdomGeneral/Mechanics/GeneralSoulImpactEffects.cs": "1f7cf5e1485aaf90f69a85d496091e852428b5ddeddb71eed02f920cf669f574",
+    "src/KingdomGeneral/Mechanics/GeneralSpellAudio.cs": "0488e96b0a01b615af2dc434adbe36c516c3e214bb4d95b6f646b5ecf2e02b82",
+    "src/KingdomGeneral/Mechanics/GeneralSpellKeywords.cs": "97b16f816bd149899b1f6b2d203100e73b04de8a3d9739b5808af7168991f527",
+    "src/KingdomGeneral/Mechanics/GeneralSupplementalPortraits.cs": "a6ec6f330175cb9620f969bd1ee9fa0d85c050634ab19d9969efd69cedf3ac3d",
+    "src/KingdomGeneral/Mechanics/GeneralTechnologyPortraits.cs": "b5bf644439f42a5f8ea24be661f604d8d90cf951947982e45cd99a014811b925",
+    "src/KingdomGeneral/Mechanics/GeneralTowerAudio.cs": "d78a2c7995872f29e01a70721852ccc48ded28df3042ce0f81497d10f257c799",
+    "src/KingdomGeneral/Mechanics/GeneralTowerBranch.cs": "e5b2a91f8728123c444f9ffb1d748efb7d3fc84f49c13f0a3962475b50d87fc8",
+    "src/KingdomGeneral/Mechanics/GeneralTowerCmd.cs": "c602178e96b00b017ec74e339c65ddd6ca787a05c25c00eea73b12be12202d20",
+    "src/KingdomGeneral/Mechanics/GeneralTowerDamage.cs": "61e6804d490e8f06132c191cc9b3771f7b284ee402329688f7d6602ad3c54c8e",
+    "src/KingdomGeneral/Mechanics/GeneralTowerHoverTips.cs": "a871ac1b1efb60b888926a37df1cfdbb491929cdea5a07e37d2dd4a48440a9a1",
+    "src/KingdomGeneral/Mechanics/GeneralTowerIcons.cs": "1b5ad70cd684693fa10a8cad2bcd50b2e72de50ee9d7ef7f3c587d68517289df",
+    "src/KingdomGeneral/Mechanics/GeneralTowerPortraits.cs": "d85f2d467d4f09d54ce473d9b707a75f72c3de81c8c60d49a13bd4d75a0ff258",
+    "src/KingdomGeneral/Mechanics/GeneralTowerSkillAudio.cs": "5c9c5f743d7891a6ffc3225ec6606f6966f45566d4b9b2579331bb664d08e206",
+    "src/KingdomGeneral/Mechanics/GeneralTowerSkillPortraits.cs": "428e2641510fff63b5f020fb02988c234135dce26e3de855a04132f44cb7d572",
+    "src/KingdomGeneral/Mechanics/GeneralUIAssets.cs": "1f7304aed92cd32c8a3ab6b27d4200a0cb923ab78b7253928f54f61ebcae43dc",
+    "src/KingdomGeneral/Soldiers/GeneralBarbarian.cs": "21233ba872bee9006b0a30946e91499771d920f2b5216759643fc235a888f839",
+    "src/KingdomGeneral/Soldiers/GeneralBladeSinger.cs": "de068f7d9eefaca10f1a906f7e5f33935613cf75aea2f0708f047509dead7e60",
+    "src/KingdomGeneral/Soldiers/GeneralDesertWarrior.cs": "06ae95ab818f727caaa6b2d5a441577acc95b7ba345bcb7fc3d110364b9d1270",
+    "src/KingdomGeneral/Soldiers/GeneralFootman.cs": "841c01e16dc90f686fb2928a6b72a8362a9ee169a5f1908046bc30d7e4025635",
+    "src/KingdomGeneral/Soldiers/GeneralGargoyle.cs": "6ccc61d650c200d6b877dd39edfeb1d6a4d39251b434f3a24987c221906e714e",
+    "src/KingdomGeneral/Soldiers/GeneralKnight.cs": "3b0d8fabcb926bebd0acf41c9663ad3050032b21aacbc282c9c711d4cbff3807",
+    "src/KingdomGeneral/Soldiers/GeneralMilitia.cs": "f29e31c83147bf5512d9f0389044e3abb55857d5b30319b24b6eca80cab40ab9",
+    "src/KingdomGeneral/Soldiers/GeneralPaladin.cs": "8a9843ce3c094f27daf2d3d95272b0d35ff1899a1bc6e7e884c1822976b43c7a",
+    "src/KingdomGeneral/Soldiers/GeneralSoldier.cs": "da6e9f1ae63b44573958141e6caafccdaba84b0898f6b928f19f07ab4dd968bc",
+    "src/KingdomGeneral/Soldiers/GeneralSoldierAttackIntent.cs": "e07bb0f258cfcd2c91a9646e17070a79978148d967d3dff84e084ab118128258",
+    "src/KingdomGeneral/Soldiers/GeneralSoldierMultiAttackIntent.cs": "1a57dd8a1f82e8c66801f6fe32bf257722e70f62d4edc3f3684ad3075d9816ad"
+  },
+  "smoke": {
+    "cardUpdate0150Cases": 49,
+    "generalHoverTipCases": 888,
+    "architectChoiceCases": 16,
+    "handAssetCases": 17,
+    "balance0160Cases": 46,
+    "fix0161Cases": 32,
+    "fix0162Cases": 14,
+    "fix0163Cases": 30,
+    "eventArtCases": 23,
+    "itemArtCases": 140,
+    "nonCombatAnimationCases": 44,
+    "mechanismPowerIconCases": 80,
+    "generalUICases": 27,
+    "characterAnimationCases": 162,
+    "modelConstruction": true,
+    "baselibRegistration": true,
+    "embeddedLocalization": true,
+    "startingDeck": 10,
+    "cards": 98,
+    "renderedDescriptions": 196,
+    "upgradeHighlightCases": 98,
+    "vanillaTagBonusCases": 8,
+    "bleedCombatCases": 17,
+    "pools": 3,
+    "nativeRenderingTested": false,
+    "selectionPosterCases": 7,
+    "eventCases": 144,
+    "turnStartDamageCases": 22,
+    "ancientCardCases": 50,
+    "multiplayerCardCases": 100,
+    "relicCases": 136,
+    "relicFeedbackCases": 30,
+    "potionCases": 145,
+    "potionCatalogCases": 9,
+    "exclusivityCases": 115,
+    "dialogueCases": 418,
+    "soloCardCombatCases": 287,
+    "spellCombatCases": 41,
+    "crabFacingCases": 8,
+    "heroCombatCases": 238,
+    "balanceCombatCases": 42,
+    "heroPortraitCases": 134,
+    "technologyPortraitCases": 287,
+    "towerSkillPortraitCases": 287,
+    "heroSpellPortraitCases": 267,
+    "towerPortraitCases": 257,
+    "basicTowerPortraitCases": 95,
+    "supplementalPortraitCases": 271,
+    "basicTowerAudioCases": 240,
+    "spellAudioCases": 354,
+    "towerSkillAudioCases": 657,
+    "towerSkillIconCases": 59,
+    "heroSkillAudioCases": 250,
+    "cardPowerIconCases": 154,
+    "towerIconCases": 581,
+    "portraitBackdropCases": 419,
+    "heroAudioCases": 1129,
+    "towerAudioCases": 747,
+    "towerCombatCases": 45,
+    "soldierRetaliationCases": 89,
+    "soldierHiveCases": 112,
+    "towerPresentationCases": 37,
+    "soldierAnimationCases": 448,
+    "eventMonsterAnimationCases": 834,
+    "combatEffectCases": 5196,
+    "overseerPresentationCases": 17,
+    "fourthTierTowerCases": 160,
+    "towerFeedbackCases": 121,
+    "testCardId": "KINGDOMGENERAL-GENERAL_RAIN_OF_FIRE",
+    "bleedPowerId": "KINGDOMGENERAL-GENERAL_BLEED_POWER"
+  },
+  "runtimeReportSha256": "af41bc1a7d6c1c7a107eafa095b2e335e324946cd7d597273b2e609bc19be4ac",
+  "cards": [
+    {
+      "id": "GENERAL_STRIKE",
+      "name": "打击",
+      "type": "Attack",
+      "rarity": "Basic",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成6点伤害。",
+      "upgraded": "造成9点伤害。"
+    },
+    {
+      "id": "GENERAL_DEFEND",
+      "name": "防御",
+      "type": "Skill",
+      "rarity": "Basic",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得5点格挡。",
+      "upgraded": "获得8点格挡。"
+    },
+    {
+      "id": "GENERAL_ESTABLISH_LINE",
+      "name": "建设阵地",
+      "type": "Skill",
+      "rarity": "Basic",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。\n防御塔。",
+      "upgraded": "获得4点格挡。\n选择一个塔系，建造或升级其防御塔。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_GERALD",
+      "name": "杰拉尔德爵士",
+      "type": "Skill",
+      "rarity": "Basic",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得8点格挡。\n切换为英雄：杰拉尔德爵士。\n将你格挡掉的敌人攻击伤害反弹给攻击者。\n英雄。",
+      "upgraded": "获得10点格挡。\n切换为英雄：杰拉尔德爵士。\n将你格挡掉的敌人攻击伤害反弹给攻击者。\n英雄。"
+    },
+    {
+      "id": "GENERAL_SWORD_THRUST",
+      "name": "动脉打击",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成8点伤害。\n给予3层流血。",
+      "upgraded": "造成11点伤害。\n给予4层流血。"
+    },
+    {
+      "id": "GENERAL_ARROW_VOLLEY",
+      "name": "双箭齐发",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成3点伤害2次。\n额外触发1次箭塔效果。",
+      "upgraded": "造成4点伤害2次。\n额外触发2次箭塔效果。"
+    },
+    {
+      "id": "GENERAL_SHIELD_BASH",
+      "name": "多重战斧",
+      "type": "Skill",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "你的所有士兵获得3点力量。",
+      "upgraded": "你的所有士兵获得4点力量。"
+    },
+    {
+      "id": "GENERAL_FOCUS_FIRE",
+      "name": "揭示弱点",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成7点伤害。\n给予2层易伤。",
+      "upgraded": "造成10点伤害。\n给予3层易伤。"
+    },
+    {
+      "id": "GENERAL_ANTI_CAVALRY",
+      "name": "远古橡木矛",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成8点伤害2次。\n你的所有士兵立即攻击1次。",
+      "upgraded": "造成10点伤害2次。\n你的所有士兵立即攻击1次。"
+    },
+    {
+      "id": "GENERAL_AIR_FIRST",
+      "name": "王国防空战",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        0,
+        0
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成4点伤害。\n触发1次法师塔效果。",
+      "upgraded": "造成6点伤害。\n触发1次法师塔效果。"
+    },
+    {
+      "id": "GENERAL_FOREST_AMBUSH",
+      "name": "偷袭",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成9点伤害。\n如果敌人的意图不是攻击，额外造成6点伤害。",
+      "upgraded": "造成12点伤害。\n如果敌人的意图不是攻击，额外造成8点伤害。"
+    },
+    {
+      "id": "GENERAL_CLEAR_STRAGGLERS",
+      "name": "霰弹射击",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        3,
+        3
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成24点伤害。",
+      "upgraded": "对所有敌人造成32点伤害。"
+    },
+    {
+      "id": "GENERAL_ALLERIA",
+      "name": "艾瑞莉雅",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成9点伤害。\n切换为英雄：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。\n英雄。",
+      "upgraded": "造成12点伤害。\n切换为英雄：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。\n英雄。"
+    },
+    {
+      "id": "GENERAL_ALRIC",
+      "name": "阿尔里奇",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成7点伤害。\n获得7点格挡。\n切换为英雄：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，召集1名沙漠勇士。每回合仅触发一次，每次驻场最多召集3名。\n英雄。",
+      "upgraded": "造成7点伤害。\n获得7点格挡。\n切换为英雄：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，召集1名沙漠勇士。每回合仅触发一次，每次驻场最多召集3名。\n英雄。"
+    },
+    {
+      "id": "GENERAL_RAIN_OF_FIRE",
+      "name": "天降火雨",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": 3,
+      "base": "对所有敌人造成16点伤害。\n给予所有敌人4层灼伤。\n法术。\n冷却3。",
+      "upgraded": "对所有敌人造成20点伤害。\n给予所有敌人6层灼伤。\n法术。\n冷却3。"
+    },
+    {
+      "id": "GENERAL_LIGHTNING_BOLT",
+      "name": "闪电",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": 2,
+      "base": "造成14点伤害。\n法术。\n冷却2。",
+      "upgraded": "造成18点伤害。\n法术。\n冷却2。"
+    },
+    {
+      "id": "GENERAL_BUILD_ARCHERS",
+      "name": "修筑箭塔",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "RandomEnemy",
+      "cooldown": null,
+      "base": "对随机敌人造成3点伤害2次。\n建造或升级箭塔。\n防御塔。",
+      "upgraded": "对随机敌人造成3点伤害2次。\n建造或升级箭塔。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_BUILD_BARRACKS",
+      "name": "征召步兵",
+      "type": "Skill",
+      "rarity": "Common",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得4点格挡。\n建造或升级兵营。\n防御塔。",
+      "upgraded": "获得4点格挡。\n建造或升级兵营。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_BUILD_MAGES",
+      "name": "设立法师塔",
+      "type": "Skill",
+      "rarity": "Common",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "抽1张牌。\n建造或升级法师塔。\n防御塔。",
+      "upgraded": "抽1张牌。\n建造或升级法师塔。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_BUILD_ARTILLERY",
+      "name": "架设炮塔",
+      "type": "Attack",
+      "rarity": "Common",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成6点伤害。\n建造或升级炮塔。\n防御塔。",
+      "upgraded": "对所有敌人造成6点伤害。\n建造或升级炮塔。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_FIELD_SUPPLIES",
+      "name": "军粮",
+      "type": "Skill",
+      "rarity": "Common",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得6点格挡。\n每名存活士兵使你获得[能量]。",
+      "upgraded": "获得9点格挡。\n每名存活士兵使你获得[能量]。"
+    },
+    {
+      "id": "GENERAL_HOLD_THE_LINE",
+      "name": "防御姿态",
+      "type": "Skill",
+      "rarity": "Common",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得3点格挡1次。\n每有一名士兵，额外获得3点格挡1次。",
+      "upgraded": "获得3点格挡1次。\n每有一名士兵，额外获得3点格挡1次。"
+    },
+    {
+      "id": "GENERAL_REINFORCEMENTS",
+      "name": "呼叫援军",
+      "type": "Skill",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": 1,
+      "base": "获得4点格挡。\n召集1名民兵。\n法术。\n冷却1。",
+      "upgraded": "获得4点格挡。\n召集2名民兵。\n法术。\n冷却1。"
+    },
+    {
+      "id": "GENERAL_RALLY",
+      "name": "团队精神",
+      "type": "Skill",
+      "rarity": "Common",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "令你的所有士兵攻击该敌人2次。\n如果你有驻场英雄，抽1张牌。",
+      "upgraded": "令你的所有士兵攻击该敌人2次。\n如果你有驻场英雄，抽2张牌。"
+    },
+    {
+      "id": "GENERAL_ERIDAN",
+      "name": "艾瑞丹",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成6点伤害2次。\n切换为英雄：艾瑞丹。\n箭塔造成的伤害增加4点。\n英雄。",
+      "upgraded": "造成8点伤害2次。\n切换为英雄：艾瑞丹。\n箭塔造成的伤害增加4点。\n英雄。"
+    },
+    {
+      "id": "GENERAL_ASRA",
+      "name": "阿斯拉",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成10点伤害。\n给予3层中毒。\n切换为英雄：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标4层中毒。\n英雄。",
+      "upgraded": "造成12点伤害。\n给予4层中毒。\n切换为英雄：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标4层中毒。\n英雄。"
+    },
+    {
+      "id": "GENERAL_REPEATING_CROSSBOW",
+      "name": "弹幕",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成2点伤害5次。",
+      "upgraded": "造成2点伤害6次。"
+    },
+    {
+      "id": "GENERAL_ARTILLERY_COVER",
+      "name": "熔炉爆裂",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成12点伤害。\n给予所有敌人4层灼伤。\n如果你有炮塔，额外给予2层灼伤。",
+      "upgraded": "对所有敌人造成16点伤害。\n给予所有敌人6层灼伤。\n如果你有炮塔，额外给予3层灼伤。"
+    },
+    {
+      "id": "GENERAL_BRAVE_CHARGE",
+      "name": "剑刃乱舞",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "每有一名士兵，造成3点伤害2次。",
+      "upgraded": "每有一名士兵，造成3点伤害3次。"
+    },
+    {
+      "id": "GENERAL_ICE_LANCE",
+      "name": "凛冬怒咏",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": 2,
+      "base": "造成10点伤害。\n给予2层虚弱。\n法术。\n冷却2。",
+      "upgraded": "造成14点伤害。\n给予2层虚弱。\n法术。\n冷却2。"
+    },
+    {
+      "id": "GENERAL_SOUL_IMPACT",
+      "name": "灵魂冲击",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": 3,
+      "base": "对所有敌人造成7点伤害2次。\n所有敌人失去1点力量。\n法术。\n冷却3。",
+      "upgraded": "对所有敌人造成10点伤害2次。\n所有敌人失去2点力量。\n法术。\n冷却3。"
+    },
+    {
+      "id": "GENERAL_ELORA",
+      "name": "伊罗拉",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得7点格挡。\n给予所有敌人1层虚弱。\n切换为英雄：伊罗拉。\n每回合首次施放法术后，给予所有敌人2层虚弱。\n英雄。",
+      "upgraded": "获得10点格挡。\n给予所有敌人2层虚弱。\n切换为英雄：伊罗拉。\n每回合首次施放法术后，给予所有敌人2层虚弱。\n英雄。"
+    },
+    {
+      "id": "GENERAL_MAGNUS",
+      "name": "马格纳斯",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "抽2张牌。\n切换为英雄：马格纳斯。\n每回合首次施放法术后，对所有敌人造成18点伤害。\n英雄。",
+      "upgraded": "抽3张牌。\n切换为英雄：马格纳斯。\n每回合首次施放法术后，对所有敌人造成18点伤害。\n英雄。"
+    },
+    {
+      "id": "GENERAL_EMERGENCY_BUILD",
+      "name": "天意宝石",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "你的所有士兵的最大生命值增加6。\n抽2张牌。",
+      "upgraded": "你的所有士兵的最大生命值增加8。\n抽2张牌。"
+    },
+    {
+      "id": "GENERAL_ROTATE_GUARDS",
+      "name": "我的！",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        0,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "保留。\n选择弃牌堆中的最多1张牌，加入手牌。\n消耗。",
+      "upgraded": "保留。\n选择弃牌堆中的最多2张牌，加入手牌。\n消耗。"
+    },
+    {
+      "id": "GENERAL_SCOUT_REPORT",
+      "name": "驯鹰者",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "抽3张牌。\n获得2点活力。",
+      "upgraded": "抽4张牌。\n获得3点活力。"
+    },
+    {
+      "id": "GENERAL_SUPPLY_LINE",
+      "name": "军团士兵",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得10点格挡。\n下回合开始时，获得6点格挡。",
+      "upgraded": "获得14点格挡。\n下回合开始时，获得8点格挡。"
+    },
+    {
+      "id": "GENERAL_TACTICAL_RETREAT",
+      "name": "完美闪避",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得10点格挡。\n抽2张牌。\n丢弃2张牌。",
+      "upgraded": "获得14点格挡。\n抽2张牌。\n丢弃2张牌。"
+    },
+    {
+      "id": "GENERAL_FOCUSED_MEDITATION",
+      "name": "加速施法",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        0,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "选择一张冷却中的法术，冷却减少1回合，最低为1回合。\n抽2张牌。",
+      "upgraded": "选择一张冷却中的法术，冷却减少2回合，最低为1回合。\n抽2张牌。"
+    },
+    {
+      "id": "GENERAL_QUICK_CAST",
+      "name": "商人行会",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "每有一种已建防御塔，获得[能量]并抽1张牌。",
+      "upgraded": "每有一种已建防御塔，获得[能量]并抽1张牌。\n抽1张牌。"
+    },
+    {
+      "id": "GENERAL_RUNE_SHIELD",
+      "name": "皇家号令",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": 2,
+      "base": "本回合，所有塔行动和你的士兵造成的伤害增加4点。\n抽2张牌。\n法术。\n冷却2。",
+      "upgraded": "本回合，所有塔行动和你的士兵造成的伤害增加6点。\n抽2张牌。\n法术。\n冷却2。"
+    },
+    {
+      "id": "GENERAL_FROZEN_FRONT",
+      "name": "冰刺",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成等同于该敌人最大生命值10%的伤害。\n消耗。",
+      "upgraded": "造成等同于该敌人最大生命值15%的伤害。\n消耗。"
+    },
+    {
+      "id": "GENERAL_HOLY_AEGIS",
+      "name": "传送符印",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": 3,
+      "base": "给予所有敌人2层虚弱。\n获得14点格挡。\n法术。\n冷却3。",
+      "upgraded": "给予所有敌人3层虚弱。\n获得20点格挡。\n法术。\n冷却3。"
+    },
+    {
+      "id": "GENERAL_STOP_CLICKING_SHEEP",
+      "name": "别再点羊了",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        0,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "失去2点生命。\n抽3张牌。",
+      "upgraded": "失去2点生命。\n抽4张牌。"
+    },
+    {
+      "id": "GENERAL_ANOTHER_WAVE",
+      "name": "再来一波！",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        0,
+        0
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "获得[能量][能量]。\n所有敌人获得1点力量。",
+      "upgraded": "获得[能量][能量][能量]。\n所有敌人获得1点力量。"
+    },
+    {
+      "id": "GENERAL_GARRISON",
+      "name": "守护圣域",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "保留。\n获得8点格挡。\n你的所有士兵回复3点生命并获得3点格挡。",
+      "upgraded": "保留。\n获得10点格挡。\n你的所有士兵回复5点生命并获得5点格挡。"
+    },
+    {
+      "id": "GENERAL_HERO_ROTATION",
+      "name": "双英雄模式",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "你可以同时驻场两名不同的英雄。\n切换英雄时，优先替换最早驻场的英雄。",
+      "upgraded": "你可以同时驻场两名不同的英雄。\n切换英雄时，优先替换最早驻场的英雄。"
+    },
+    {
+      "id": "GENERAL_RANGERS_HIDEOUT",
+      "name": "游侠匿所",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层中毒。\n每2回合开始时，所有敌人失去1点力量。\n防御塔。",
+      "upgraded": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层中毒。\n每2回合开始时，所有敌人失去1点力量。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_HOLY_ORDER",
+      "name": "神圣秩序",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每3回合开始时，召集1名圣骑士。\n圣骑士在你的回合开始时回复3点生命，回合结束时交替进行单体3点伤害的攻击与全体4点伤害的神圣打击。\n防御塔。",
+      "upgraded": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每3回合开始时，召集1名圣骑士。\n圣骑士在你的回合开始时回复3点生命，回合结束时交替进行单体3点伤害的攻击与全体4点伤害的神圣打击。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_SORCERER_MAGE",
+      "name": "魔法师",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，使其失去1点敏捷并给予1回合诅咒。\n防御塔。",
+      "upgraded": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，使其失去1点敏捷并给予1回合诅咒。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_TESLA_X104",
+      "name": "特斯拉X104",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的炮塔等级上限提高至IV级，并升级1级。\n建造、升级或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视格挡，每段伤害增加12点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。\n防御塔。",
+      "upgraded": "将你的炮塔等级上限提高至IV级，并升级1级。\n建造、升级或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视格挡，每段伤害增加12点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_QUIVER_SUPPLIES",
+      "name": "黑曜石箭头",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "箭塔对没有格挡的敌人造成的伤害增加4点。",
+      "upgraded": "箭塔对没有格挡的敌人造成的伤害增加4点。"
+    },
+    {
+      "id": "GENERAL_SHIELDWALL_DRILLS",
+      "name": "精良护甲",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "此后召集的士兵最大生命值增加3。\n在你的回合开始时，你的所有士兵获得3点格挡。",
+      "upgraded": "此后召集的士兵最大生命值增加4。\n在你的回合开始时，你的所有士兵获得4点格挡。"
+    },
+    {
+      "id": "GENERAL_RUNE_RESONANCE",
+      "name": "强化魔力",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "法师塔行动和你的法术牌造成的伤害增加8点。",
+      "upgraded": "法师塔行动和你的法术牌造成的伤害增加8点。"
+    },
+    {
+      "id": "GENERAL_LEGION_DISCIPLINE",
+      "name": "月铸剑刃",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "每当你的士兵造成伤害后，对该目标额外造成3点伤害，无视格挡。",
+      "upgraded": "每当你的士兵造成伤害后，对该目标额外造成4点伤害，无视格挡。"
+    },
+    {
+      "id": "GENERAL_SMART_TARGETING",
+      "name": "智能瞄准",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        3,
+        2
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "炮塔的增伤效果对单体攻击牌也生效。",
+      "upgraded": "炮塔的增伤效果对单体攻击牌也生效。"
+    },
+    {
+      "id": "GENERAL_THUNDER_STRIKE",
+      "name": "闪电箭打击",
+      "type": "Attack",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "RandomEnemy",
+      "cooldown": 3,
+      "base": "随机对敌人造成8点伤害3次。\n法术。\n冷却3。",
+      "upgraded": "随机对敌人造成9点伤害4次。\n法术。\n冷却3。"
+    },
+    {
+      "id": "GENERAL_EISKALT",
+      "name": "艾斯酷特",
+      "type": "Attack",
+      "rarity": "Rare",
+      "cost": [
+        3,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成24点伤害。\n切换为英雄：艾斯酷特。\n本次驻场中累计花费4[能量]后，击晕所有敌人1回合。每次驻场仅触发一次。\n英雄。",
+      "upgraded": "对所有敌人造成24点伤害。\n切换为英雄：艾斯酷特。\n本次驻场中累计花费4[能量]后，击晕所有敌人1回合。每次驻场仅触发一次。\n英雄。"
+    },
+    {
+      "id": "GENERAL_BONEHART",
+      "name": "波恩哈特",
+      "type": "Attack",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成20点伤害。\n切换为英雄：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层中毒。\n每当一个敌人死亡时，对所有敌人造成20点伤害。\n英雄。",
+      "upgraded": "对所有敌人造成28点伤害。\n切换为英雄：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层中毒。\n每当一个敌人死亡时，对所有敌人造成20点伤害。\n英雄。"
+    },
+    {
+      "id": "GENERAL_HELLFIRE_PILLAR",
+      "name": "烈焰火柱",
+      "type": "Attack",
+      "rarity": "Rare",
+      "cost": [
+        3,
+        3
+      ],
+      "target": "AllEnemies",
+      "cooldown": 3,
+      "base": "对所有敌人造成26点伤害。\n给予所有敌人2层虚弱和4层灼伤。\n法术。\n冷却3。",
+      "upgraded": "对所有敌人造成32点伤害。\n给予所有敌人3层虚弱和6层灼伤。\n法术。\n冷却3。"
+    },
+    {
+      "id": "GENERAL_DRAGON_BREATH",
+      "name": "完美风暴",
+      "type": "Attack",
+      "rarity": "Rare",
+      "cost": [
+        3,
+        3
+      ],
+      "target": "AllEnemies",
+      "cooldown": 4,
+      "base": "对所有敌人造成6点伤害5次。\n法术。\n冷却4。",
+      "upgraded": "对所有敌人造成8点伤害5次。\n法术。\n冷却4。"
+    },
+    {
+      "id": "GENERAL_FINISHING_FIRE",
+      "name": "终结一钉",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "触发4次箭塔效果。\n给予所有敌人2层虚弱。",
+      "upgraded": "触发5次箭塔效果。\n给予所有敌人3层虚弱。"
+    },
+    {
+      "id": "GENERAL_RAIN_OF_ARROWS",
+      "name": "狂袭箭矢",
+      "type": "Attack",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "你的箭塔每有1级，造成10点伤害1次。",
+      "upgraded": "你的箭塔每有1级，造成14点伤害1次。"
+    },
+    {
+      "id": "GENERAL_FOUR_FRONT_ASSAULT",
+      "name": "群簇轰炸",
+      "type": "Attack",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成6点伤害3次。",
+      "upgraded": "对所有敌人造成8点伤害3次。"
+    },
+    {
+      "id": "GENERAL_NYRU",
+      "name": "尼鲁",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得10点格挡。\n抽1张牌。\n切换为英雄：尼鲁。\n每回合首次施放法术后，选择一张冷却中的法术，使其冷却减少1回合，最低为1回合，且下次打出前费用减少1，最低为0。\n英雄。",
+      "upgraded": "获得12点格挡。\n抽2张牌。\n切换为英雄：尼鲁。\n每回合首次施放法术后，选择一张冷却中的法术，使其冷却减少1回合，最低为1回合，且下次打出前费用减少1，最低为0。\n英雄。"
+    },
+    {
+      "id": "GENERAL_FOR_THE_KINGDOM",
+      "name": "为了王国！",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        3,
+        3
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得18点格挡。\n本回合，所有塔行动和你的士兵造成的伤害增加6点。\n立即触发所有防御塔的效果2次。\n消耗。",
+      "upgraded": "获得22点格挡。\n本回合，所有塔行动和你的士兵造成的伤害增加8点。\n立即触发所有防御塔的效果2次。\n消耗。"
+    },
+    {
+      "id": "GENERAL_WE_CAN_HOLD",
+      "name": "你能走到这里很了不起",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        3,
+        2
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得3点力量和3点敏捷。\n立即令兵营召集3次士兵。\n你的所有士兵攻击2次。\n消耗。",
+      "upgraded": "获得3点力量和3点敏捷。\n立即令兵营召集3次士兵。\n你的所有士兵攻击2次。\n消耗。"
+    },
+    {
+      "id": "GENERAL_EMERGENCY_MOBILIZATION",
+      "name": "启动资金",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "从抽牌堆中选择攻击、技能、能力牌各最多一张，加入手牌。\n消耗。",
+      "upgraded": "从抽牌堆中选择攻击、技能、能力牌各最多一张，加入手牌。\n消耗。"
+    },
+    {
+      "id": "GENERAL_TIME_DISPATCH",
+      "name": "侏儒技术",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将抽牌堆、弃牌堆和冷却中的所有法术加入手牌。\n它们本回合的费用减少1，最低为0。\n消耗。",
+      "upgraded": "将抽牌堆、弃牌堆和冷却中的所有法术加入手牌。\n它们本回合的费用减少2，最低为0。\n消耗。"
+    },
+    {
+      "id": "GENERAL_REBUILD_LINE",
+      "name": "6元3士兵",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        0,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "失去6金币。\n召集3名民兵。",
+      "upgraded": "失去6金币。\n召集3名步兵。"
+    },
+    {
+      "id": "GENERAL_ROYAL_RESERVES",
+      "name": "玄奥研究",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "保留。\n选择一张手牌中的法术牌。\n本场战斗中，使其费用变为0，冷却减少1，最低为1。\n消耗。",
+      "upgraded": "保留。\n选择一张手牌中的法术牌。\n本场战斗中，使其费用变为0，冷却减少1，最低为1。\n消耗。"
+    },
+    {
+      "id": "GENERAL_MUSKETEER_GARRISON",
+      "name": "火枪手要塞",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成18点伤害。\n防御塔。",
+      "upgraded": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成18点伤害。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_BARBARIAN_HALL",
+      "name": "蛮族大殿",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。\n防御塔。",
+      "upgraded": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每2回合开始时，召集1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_ACADEMY",
+      "name": "放血射击",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "箭塔行动后，给予本次行动的存活目标2层流血。",
+      "upgraded": "箭塔行动后，给予本次行动的存活目标2层流血。"
+    },
+    {
+      "id": "GENERAL_KINGDOM_BANNER",
+      "name": "附魔护甲",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "在你的回合开始时，每名士兵使你获得3点格挡。",
+      "upgraded": "在你的回合开始时，每名士兵使你获得4点格挡。"
+    },
+    {
+      "id": "GENERAL_SPELL_COORDINATION",
+      "name": "高效补货",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "每次施放法术后，使其在本场战斗的费用减少1，最低为0。",
+      "upgraded": "每次施放法术后，使其在本场战斗的费用减少1，最低为0。"
+    },
+    {
+      "id": "GENERAL_UNITED_FRONT",
+      "name": "联合阵线",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        3,
+        2
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "每当你打出一张防御塔牌后，触发对应的防御塔效果1次。",
+      "upgraded": "每当你打出一张防御塔牌后，触发对应的防御塔效果1次。"
+    },
+    {
+      "id": "GENERAL_ROYAL_ARSENAL",
+      "name": "知识之卷",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        3,
+        3
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "你造成的伤害增加50%。不可叠加。",
+      "upgraded": "你造成的伤害增加100%。不可叠加。"
+    },
+    {
+      "id": "GENERAL_JOINT_CONSTRUCTION",
+      "name": "鼓舞",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyAlly",
+      "cooldown": null,
+      "base": "给予另一名玩家2点力量。\n你的所有士兵获得1点力量。",
+      "upgraded": "给予另一名玩家3点力量。\n你的所有士兵获得1点力量。"
+    },
+    {
+      "id": "GENERAL_SHARED_SUPPLIES",
+      "name": "勇气旗帜",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyAlly",
+      "cooldown": null,
+      "base": "你和另一名玩家各回复3点生命。\n你的所有士兵回复3点生命。\n消耗。",
+      "upgraded": "你和另一名玩家各回复5点生命。\n你的所有士兵回复5点生命。\n消耗。"
+    },
+    {
+      "id": "GENERAL_COVER_ROTATION",
+      "name": "黑曜庇护",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyAlly",
+      "cooldown": null,
+      "base": "给予另一名玩家12点格挡。\n其格挡被敌人击破或下回合开始时，对所有敌人造成8点伤害。",
+      "upgraded": "给予另一名玩家16点格挡。\n其格挡被敌人击破或下回合开始时，对所有敌人造成12点伤害。"
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_COOPERATION",
+      "name": "誓言守护者",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "AllAllies",
+      "cooldown": null,
+      "base": "所有玩家各召集1名骑士。",
+      "upgraded": "所有玩家各召集1名骑士。"
+    },
+    {
+      "id": "GENERAL_ALLIANCE_OATH",
+      "name": "建筑大师",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllAllies",
+      "cooldown": null,
+      "base": "所有玩家各选择建造1座I级防御塔。\n所有玩家的防御塔行动造成的伤害增加2点。\n防御塔。",
+      "upgraded": "所有玩家各选择建造1座I级防御塔。\n所有玩家的防御塔行动造成的伤害增加3点。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_KINGDOM_ATLAS",
+      "name": "杰拉尔德爵士.超越布莱克本",
+      "type": "Skill",
+      "rarity": "Ancient",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得12点格挡。\n切换为英雄：杰拉尔德爵士.超越布莱克本。\n每当你受到敌人的攻击，对攻击者造成等于本次格挡抵消伤害两倍的伤害。\n每当你打出一张攻击牌，所有士兵获得1点格挡和1点力量。\n英雄。",
+      "upgraded": "获得15点格挡。\n切换为英雄：杰拉尔德爵士.超越布莱克本。\n每当你受到敌人的攻击，对攻击者造成等于本次格挡抵消伤害两倍的伤害。\n每当你打出一张攻击牌，所有士兵获得1点格挡和1点力量。\n英雄。"
+    },
+    {
+      "id": "GENERAL_GENERAL_EPIC",
+      "name": "背负宿命之人",
+      "type": "Power",
+      "rarity": "Ancient",
+      "cost": [
+        3,
+        3
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "本场战斗中，首次受到致命伤害时，防止此次伤害，并将生命恢复至最大生命的50%。\n不可叠加。",
+      "upgraded": "本场战斗中，首次受到致命伤害时，防止此次伤害，并将生命恢复至最大生命的70%。\n不可叠加。"
+    },
+    {
+      "id": "GENERAL_VEZNAN",
+      "name": "维兹南",
+      "type": "Attack",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成20点伤害，无视格挡。\n切换为英雄：维兹南。\n每回合首次施放法术或触发法师塔效果后，使生命最低的敌人失去13点生命。若击杀，获得[能量]。\n英雄。",
+      "upgraded": "对所有敌人造成28点伤害，无视格挡。\n切换为英雄：维兹南。\n每回合首次施放法术或触发法师塔效果后，使生命最低的敌人失去13点生命。若击杀，获得[能量]。\n英雄。"
+    },
+    {
+      "id": "GENERAL_DIANYUN",
+      "name": "电云",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得7点格挡。\n你的所有士兵回复3点生命并获得1点力量。\n切换为英雄：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。\n英雄。",
+      "upgraded": "获得10点格挡。\n你的所有士兵回复4点生命并获得2点力量。\n切换为英雄：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。\n英雄。"
+    },
+    {
+      "id": "GENERAL_TEN_SHI",
+      "name": "天十",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成8点伤害。\n给予所有敌人4层灼伤。\n切换为英雄：天十。\n每回合打出第3张牌后，获得1点力量和1点敏捷。\n英雄。",
+      "upgraded": "对所有敌人造成10点伤害。\n给予所有敌人5层灼伤。\n切换为英雄：天十。\n每回合打出第3张牌后，获得1点力量和1点敏捷。\n英雄。"
+    },
+    {
+      "id": "GENERAL_WILBUR",
+      "name": "威尔伯",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "AnyEnemy",
+      "cooldown": null,
+      "base": "造成3点伤害4次。\n切换为英雄：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害4次。\n英雄。",
+      "upgraded": "造成4点伤害4次。\n切换为英雄：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害4次。\n英雄。"
+    },
+    {
+      "id": "GENERAL_ASHBITE",
+      "name": "阿什比特",
+      "type": "Attack",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "AllEnemies",
+      "cooldown": null,
+      "base": "对所有敌人造成12点伤害。\n给予所有敌人4层灼伤。\n切换为英雄：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人3层灼伤。\n英雄。",
+      "upgraded": "对所有敌人造成16点伤害。\n给予所有敌人6层灼伤。\n切换为英雄：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人3层灼伤。\n英雄。"
+    },
+    {
+      "id": "GENERAL_NIVUS",
+      "name": "纽维斯",
+      "type": "Skill",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "抽2张牌。\n切换为英雄：纽维斯。\n你的法术牌和法师塔每段伤害增加6点。\n英雄。",
+      "upgraded": "抽3张牌。\n切换为英雄：纽维斯。\n你的法术牌和法师塔每段伤害增加6点。\n英雄。"
+    },
+    {
+      "id": "GENERAL_DENAS",
+      "name": "迪纳斯",
+      "type": "Skill",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        2
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "获得12点格挡。\n召集1名骑士。\n切换为英雄：迪纳斯。\n每回合首次召集的士兵最大生命值和当前生命值增加6，并获得3点力量。\n英雄。",
+      "upgraded": "获得16点格挡。\n召集1名骑士。\n切换为英雄：迪纳斯。\n每回合首次召集的士兵最大生命值和当前生命值增加6，并获得3点力量。\n英雄。"
+    },
+    {
+      "id": "GENERAL_BLADE_SINGERS_HALL",
+      "name": "咏剑士殿堂",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每3回合开始时，召集1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。\n防御塔。",
+      "upgraded": "将你的兵营等级上限提高至IV级，并升级1级。\nIV级：每3回合开始时，召集1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_BATTLE_MECHA_T200",
+      "name": "T200型战斗机甲",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的炮塔等级上限提高至IV级，并升级1级。\n建造、升级或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视格挡，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。\n防御塔。",
+      "upgraded": "将你的炮塔等级上限提高至IV级，并升级1级。\n建造、升级或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视格挡，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_DWAARP",
+      "name": "自动钻地武器平台",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        2,
+        1
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的炮塔等级上限提高至IV级，并升级1级。\n建造、升级或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视格挡，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层灼伤。\n防御塔。",
+      "upgraded": "将你的炮塔等级上限提高至IV级，并升级1级。\n建造、升级或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视格挡，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层灼伤。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_BLAZING_GEM",
+      "name": "炙热宝石",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。\n防御塔。",
+      "upgraded": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_SPECTERS_MAUSOLEUM",
+      "name": "死灵墓",
+      "type": "Power",
+      "rarity": "Uncommon",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n每触发2次，召集1名守墓石像鬼。\n防御塔。",
+      "upgraded": "将你的法师塔等级上限提高至IV级，并升级1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视格挡，并使其失去1点敏捷。\n每触发2次，召集1名守墓石像鬼。\n防御塔。"
+    },
+    {
+      "id": "GENERAL_ARCANE_ARCHERS",
+      "name": "奥术弓手塔",
+      "type": "Power",
+      "rarity": "Rare",
+      "cost": [
+        1,
+        0
+      ],
+      "target": "Self",
+      "cooldown": null,
+      "base": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视格挡。\n每触发2次，对所有敌人造成8点伤害，无视格挡，并对随机敌人给予1层虚弱。\n防御塔。",
+      "upgraded": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视格挡。\n每触发2次，对所有敌人造成8点伤害，无视格挡，并对随机敌人给予1层虚弱。\n防御塔。"
+    }
+  ],
+  "limitation": "本地真实模型/命令/格式化验证；未代替v0.17.2用户游戏实测、完整读档或全部联机组合。"
+}

@@ -84,7 +84,7 @@
     "mechanic.title": "兵营",
     "mechanic.description": "I/II/III级分别[gold]召集[/gold]民兵、步兵、骑士。\n升级时，立即[gold]召集[/gold][blue]1[/blue]名。每[blue]3[/blue]回合开始时，[gold]召集[/gold][blue]1[/blue]名当前兵种。",
     "summon.title": "召集",
-    "summon.description": "[gold]召集[/gold]一名拥有独立生命的士兵，最多[blue]3[/blue]名。满员时，最早[gold]召集[/gold]的士兵退场。\n士兵在你的回合结束时攻击随机敌人。攻击不受[gold]虚弱[/gold]影响，受[gold]易伤[/gold]影响。\n敌人攻击先结算你的[gold]格挡[/gold]，再由最早[gold]召集[/gold]的士兵承担伤害。溢出伤害伤及你。"
+    "summon.description": "[gold]召集[/gold]一名拥有独立生命的士兵，最多[blue]3[/blue]名。满员时，最早[gold]召集[/gold]的士兵退场。\n士兵在你的回合结束时攻击随机敌人。攻击不受[gold]虚弱[/gold]影响，受[gold]易伤[/gold]影响。\n敌人攻击先结算你的[gold]格挡[/gold]，再由最早[gold]召集[/gold]的士兵承担伤害。溢出伤害伤及你。\n士兵不继承你的力量，受自身力量、知识之卷和本回合塔增伤影响。攻击会触发荆棘与人体蜂房。咏剑士承受整次攻击，溢出不会伤及你。"
   },
   "Gerald": {
     "title": "英雄：杰拉尔德爵士",

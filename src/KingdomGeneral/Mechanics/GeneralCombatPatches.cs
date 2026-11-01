@@ -35,6 +35,7 @@ public static class GeneralCombatPatches
         GeneralTowerIcons.Register(harmony);
         GeneralTechnologyPortraits.Register(harmony);
         GeneralSoldierPresentation.Register(harmony);
+        GeneralCardHoverTips.Register(harmony);
         GeneralSoldierAnimations.Register(harmony);
         GeneralEventMonsterAnimations.Register(harmony);
         GeneralCharacterAnimations.Register(harmony);

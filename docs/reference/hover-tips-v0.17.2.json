@@ -1,0 +1,1884 @@
+{
+  "version": "0.17.2",
+  "checks": 888,
+  "cards": 98,
+  "variants": 196,
+  "blockCards": 21,
+  "blockVariants": 42,
+  "noBlockVariants": 154,
+  "soldierSpecies": 8,
+  "runtimeReportSha256": "b541a57fb19d9381ade6ce1976b6cbb4e7c8e7cc5ed2376b77bfbea9fc0d5bf1",
+  "cardDescriptionReportSha256": "af41bc1a7d6c1c7a107eafa095b2e335e324946cd7d597273b2e609bc19be4ac",
+  "gameplayGainsBlockUnchanged": true,
+  "randomStreamsUnchanged": true,
+  "cardDescriptionsUnchanged": true,
+  "nativeRoomTested": false,
+  "cardsAndUpgrades": [
+    {
+      "id": "GENERAL_AIR_FIRST",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法师塔"
+      ]
+    },
+    {
+      "id": "GENERAL_AIR_FIRST",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法师塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ALLERIA",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：艾瑞莉雅",
+        "英雄"
+      ]
+    },
+    {
+      "id": "GENERAL_ALLERIA",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：艾瑞莉雅",
+        "英雄"
+      ]
+    },
+    {
+      "id": "GENERAL_ALLIANCE_OATH",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ALLIANCE_OATH",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ALRIC",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "英雄：阿尔里奇",
+        "格挡",
+        "英雄",
+        "召集",
+        "沙漠勇士"
+      ]
+    },
+    {
+      "id": "GENERAL_ALRIC",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "英雄：阿尔里奇",
+        "格挡",
+        "英雄",
+        "召集",
+        "沙漠勇士"
+      ]
+    },
+    {
+      "id": "GENERAL_ANOTHER_WAVE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "力量"
+      ]
+    },
+    {
+      "id": "GENERAL_ANOTHER_WAVE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "力量"
+      ]
+    },
+    {
+      "id": "GENERAL_ANTI_CAVALRY",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_ANTI_CAVALRY",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_ARCANE_ARCHERS",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "箭塔",
+        "奥术弓手塔",
+        "虚弱",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ARCANE_ARCHERS",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "箭塔",
+        "奥术弓手塔",
+        "虚弱",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ARROW_VOLLEY",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ARROW_VOLLEY",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ARTILLERY_COVER",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "灼伤",
+        "炮塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ARTILLERY_COVER",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "灼伤",
+        "炮塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ASHBITE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：阿什比特",
+        "英雄",
+        "灼伤"
+      ]
+    },
+    {
+      "id": "GENERAL_ASHBITE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：阿什比特",
+        "英雄",
+        "灼伤"
+      ]
+    },
+    {
+      "id": "GENERAL_ASRA",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：阿斯拉",
+        "英雄",
+        "中毒"
+      ]
+    },
+    {
+      "id": "GENERAL_ASRA",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：阿斯拉",
+        "英雄",
+        "中毒"
+      ]
+    },
+    {
+      "id": "GENERAL_BARBARIAN_HALL",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "兵营",
+        "蛮族大殿",
+        "召集",
+        "蛮族",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BARBARIAN_HALL",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "兵营",
+        "蛮族大殿",
+        "召集",
+        "蛮族",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_ACADEMY",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "流血",
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_ACADEMY",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "流血",
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_COOPERATION",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "召集",
+        "骑士"
+      ]
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_COOPERATION",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "召集",
+        "骑士"
+      ]
+    },
+    {
+      "id": "GENERAL_BATTLE_MECHA_T200",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "炮塔",
+        "T200型战斗机甲",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BATTLE_MECHA_T200",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "炮塔",
+        "T200型战斗机甲",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BLADE_SINGERS_HALL",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "兵营",
+        "咏剑士殿堂",
+        "召集",
+        "咏剑士",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BLADE_SINGERS_HALL",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "兵营",
+        "咏剑士殿堂",
+        "召集",
+        "咏剑士",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BLAZING_GEM",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法师塔",
+        "炙热宝石",
+        "防御塔",
+        "敏捷"
+      ]
+    },
+    {
+      "id": "GENERAL_BLAZING_GEM",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法师塔",
+        "炙热宝石",
+        "防御塔",
+        "敏捷"
+      ]
+    },
+    {
+      "id": "GENERAL_BONEHART",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：波恩哈特",
+        "英雄",
+        "中毒"
+      ]
+    },
+    {
+      "id": "GENERAL_BONEHART",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：波恩哈特",
+        "英雄",
+        "中毒"
+      ]
+    },
+    {
+      "id": "GENERAL_BRAVE_CHARGE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_BRAVE_CHARGE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_ARCHERS",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "箭塔",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_ARCHERS",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "箭塔",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_ARTILLERY",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "炮塔",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_ARTILLERY",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "炮塔",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_BARRACKS",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "兵营",
+        "召集",
+        "民兵",
+        "步兵",
+        "骑士",
+        "格挡",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_BARRACKS",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "兵营",
+        "召集",
+        "民兵",
+        "步兵",
+        "骑士",
+        "格挡",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_MAGES",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法师塔",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_MAGES",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法师塔",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_CLEAR_STRAGGLERS",
+      "upgraded": false,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_CLEAR_STRAGGLERS",
+      "upgraded": true,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_COVER_ROTATION",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡"
+      ]
+    },
+    {
+      "id": "GENERAL_COVER_ROTATION",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡"
+      ]
+    },
+    {
+      "id": "GENERAL_DEFEND",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡"
+      ]
+    },
+    {
+      "id": "GENERAL_DEFEND",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡"
+      ]
+    },
+    {
+      "id": "GENERAL_DENAS",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "英雄：迪纳斯",
+        "格挡",
+        "英雄",
+        "力量",
+        "召集",
+        "骑士"
+      ]
+    },
+    {
+      "id": "GENERAL_DENAS",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "英雄：迪纳斯",
+        "格挡",
+        "英雄",
+        "力量",
+        "召集",
+        "骑士"
+      ]
+    },
+    {
+      "id": "GENERAL_DIANYUN",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "英雄：电云",
+        "格挡",
+        "英雄",
+        "力量",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_DIANYUN",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "英雄：电云",
+        "格挡",
+        "英雄",
+        "力量",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_DRAGON_BREATH",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却4"
+      ]
+    },
+    {
+      "id": "GENERAL_DRAGON_BREATH",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却4"
+      ]
+    },
+    {
+      "id": "GENERAL_DWAARP",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "炮塔",
+        "自动钻地武器平台",
+        "灼伤",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_DWAARP",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "炮塔",
+        "自动钻地武器平台",
+        "灼伤",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_EISKALT",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：艾斯酷特",
+        "英雄",
+        "击晕"
+      ]
+    },
+    {
+      "id": "GENERAL_EISKALT",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：艾斯酷特",
+        "英雄",
+        "击晕"
+      ]
+    },
+    {
+      "id": "GENERAL_ELORA",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "英雄：伊罗拉",
+        "格挡",
+        "英雄",
+        "虚弱",
+        "法术"
+      ]
+    },
+    {
+      "id": "GENERAL_ELORA",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "英雄：伊罗拉",
+        "格挡",
+        "英雄",
+        "虚弱",
+        "法术"
+      ]
+    },
+    {
+      "id": "GENERAL_EMERGENCY_BUILD",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_EMERGENCY_BUILD",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_EMERGENCY_MOBILIZATION",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "消耗"
+      ]
+    },
+    {
+      "id": "GENERAL_EMERGENCY_MOBILIZATION",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "消耗"
+      ]
+    },
+    {
+      "id": "GENERAL_ERIDAN",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：艾瑞丹",
+        "英雄",
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ERIDAN",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：艾瑞丹",
+        "英雄",
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ESTABLISH_LINE",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "箭塔",
+        "兵营",
+        "召集",
+        "民兵",
+        "步兵",
+        "骑士",
+        "法师塔",
+        "炮塔",
+        "格挡",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ESTABLISH_LINE",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "箭塔",
+        "兵营",
+        "召集",
+        "民兵",
+        "步兵",
+        "骑士",
+        "法师塔",
+        "炮塔",
+        "格挡",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_FIELD_SUPPLIES",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_FIELD_SUPPLIES",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_FINISHING_FIRE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "虚弱",
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_FINISHING_FIRE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "虚弱",
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_FOCUSED_MEDITATION",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却"
+      ]
+    },
+    {
+      "id": "GENERAL_FOCUSED_MEDITATION",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却"
+      ]
+    },
+    {
+      "id": "GENERAL_FOCUS_FIRE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "易伤"
+      ]
+    },
+    {
+      "id": "GENERAL_FOCUS_FIRE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "易伤"
+      ]
+    },
+    {
+      "id": "GENERAL_FOREST_AMBUSH",
+      "upgraded": false,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_FOREST_AMBUSH",
+      "upgraded": true,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_FOR_THE_KINGDOM",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡",
+        "消耗",
+        "防御塔",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_FOR_THE_KINGDOM",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡",
+        "消耗",
+        "防御塔",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_FOUR_FRONT_ASSAULT",
+      "upgraded": false,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_FOUR_FRONT_ASSAULT",
+      "upgraded": true,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_FROZEN_FRONT",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "消耗"
+      ]
+    },
+    {
+      "id": "GENERAL_FROZEN_FRONT",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "消耗"
+      ]
+    },
+    {
+      "id": "GENERAL_GARRISON",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡",
+        "保留",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_GARRISON",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡",
+        "保留",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_GENERAL_EPIC",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "背负宿命之人"
+      ]
+    },
+    {
+      "id": "GENERAL_GENERAL_EPIC",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "背负宿命之人"
+      ]
+    },
+    {
+      "id": "GENERAL_GERALD",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "英雄：杰拉尔德爵士",
+        "格挡",
+        "英雄"
+      ]
+    },
+    {
+      "id": "GENERAL_GERALD",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "英雄：杰拉尔德爵士",
+        "格挡",
+        "英雄"
+      ]
+    },
+    {
+      "id": "GENERAL_HELLFIRE_PILLAR",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却3",
+        "虚弱",
+        "灼伤"
+      ]
+    },
+    {
+      "id": "GENERAL_HELLFIRE_PILLAR",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却3",
+        "虚弱",
+        "灼伤"
+      ]
+    },
+    {
+      "id": "GENERAL_HERO_ROTATION",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄"
+      ]
+    },
+    {
+      "id": "GENERAL_HERO_ROTATION",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄"
+      ]
+    },
+    {
+      "id": "GENERAL_HOLD_THE_LINE",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_HOLD_THE_LINE",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_HOLY_AEGIS",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡",
+        "法术",
+        "冷却3",
+        "虚弱"
+      ]
+    },
+    {
+      "id": "GENERAL_HOLY_AEGIS",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡",
+        "法术",
+        "冷却3",
+        "虚弱"
+      ]
+    },
+    {
+      "id": "GENERAL_HOLY_ORDER",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "兵营",
+        "神圣秩序",
+        "召集",
+        "圣骑士",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_HOLY_ORDER",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "兵营",
+        "神圣秩序",
+        "召集",
+        "圣骑士",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_ICE_LANCE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却2",
+        "虚弱"
+      ]
+    },
+    {
+      "id": "GENERAL_ICE_LANCE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却2",
+        "虚弱"
+      ]
+    },
+    {
+      "id": "GENERAL_JOINT_CONSTRUCTION",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "力量",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_JOINT_CONSTRUCTION",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "力量",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_KINGDOM_ATLAS",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "英雄：杰拉尔德爵士.超越布莱克本",
+        "格挡",
+        "英雄",
+        "力量",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_KINGDOM_ATLAS",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "英雄：杰拉尔德爵士.超越布莱克本",
+        "格挡",
+        "英雄",
+        "力量",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_KINGDOM_BANNER",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_KINGDOM_BANNER",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_LEGION_DISCIPLINE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_LEGION_DISCIPLINE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_LIGHTNING_BOLT",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却2"
+      ]
+    },
+    {
+      "id": "GENERAL_LIGHTNING_BOLT",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却2"
+      ]
+    },
+    {
+      "id": "GENERAL_MAGNUS",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：马格纳斯",
+        "英雄",
+        "法术"
+      ]
+    },
+    {
+      "id": "GENERAL_MAGNUS",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：马格纳斯",
+        "英雄",
+        "法术"
+      ]
+    },
+    {
+      "id": "GENERAL_MUSKETEER_GARRISON",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "箭塔",
+        "火枪手要塞",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_MUSKETEER_GARRISON",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "箭塔",
+        "火枪手要塞",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_NIVUS",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：纽维斯",
+        "英雄",
+        "法术",
+        "法师塔"
+      ]
+    },
+    {
+      "id": "GENERAL_NIVUS",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：纽维斯",
+        "英雄",
+        "法术",
+        "法师塔"
+      ]
+    },
+    {
+      "id": "GENERAL_NYRU",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "英雄：尼鲁",
+        "格挡",
+        "英雄",
+        "法术",
+        "冷却"
+      ]
+    },
+    {
+      "id": "GENERAL_NYRU",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "英雄：尼鲁",
+        "格挡",
+        "英雄",
+        "法术",
+        "冷却"
+      ]
+    },
+    {
+      "id": "GENERAL_QUICK_CAST",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_QUICK_CAST",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_QUIVER_SUPPLIES",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_QUIVER_SUPPLIES",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_RAIN_OF_ARROWS",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_RAIN_OF_ARROWS",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "箭塔"
+      ]
+    },
+    {
+      "id": "GENERAL_RAIN_OF_FIRE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "灼伤",
+        "法术",
+        "冷却3"
+      ]
+    },
+    {
+      "id": "GENERAL_RAIN_OF_FIRE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "灼伤",
+        "法术",
+        "冷却3"
+      ]
+    },
+    {
+      "id": "GENERAL_RALLY",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_RALLY",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_RANGERS_HIDEOUT",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "箭塔",
+        "游侠匿所",
+        "中毒",
+        "防御塔",
+        "力量"
+      ]
+    },
+    {
+      "id": "GENERAL_RANGERS_HIDEOUT",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "箭塔",
+        "游侠匿所",
+        "中毒",
+        "防御塔",
+        "力量"
+      ]
+    },
+    {
+      "id": "GENERAL_REBUILD_LINE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "召集",
+        "民兵"
+      ]
+    },
+    {
+      "id": "GENERAL_REBUILD_LINE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "召集",
+        "步兵"
+      ]
+    },
+    {
+      "id": "GENERAL_REINFORCEMENTS",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡",
+        "法术",
+        "冷却1",
+        "召集",
+        "民兵"
+      ]
+    },
+    {
+      "id": "GENERAL_REINFORCEMENTS",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡",
+        "法术",
+        "冷却1",
+        "召集",
+        "民兵"
+      ]
+    },
+    {
+      "id": "GENERAL_REPEATING_CROSSBOW",
+      "upgraded": false,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_REPEATING_CROSSBOW",
+      "upgraded": true,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_ROTATE_GUARDS",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "消耗",
+        "保留"
+      ]
+    },
+    {
+      "id": "GENERAL_ROTATE_GUARDS",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "消耗",
+        "保留"
+      ]
+    },
+    {
+      "id": "GENERAL_ROYAL_ARSENAL",
+      "upgraded": false,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_ROYAL_ARSENAL",
+      "upgraded": true,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_ROYAL_RESERVES",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "保留",
+        "消耗",
+        "法术",
+        "冷却"
+      ]
+    },
+    {
+      "id": "GENERAL_ROYAL_RESERVES",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "保留",
+        "消耗",
+        "法术",
+        "冷却"
+      ]
+    },
+    {
+      "id": "GENERAL_RUNE_RESONANCE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "法师塔"
+      ]
+    },
+    {
+      "id": "GENERAL_RUNE_RESONANCE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "法师塔"
+      ]
+    },
+    {
+      "id": "GENERAL_RUNE_SHIELD",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却2",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_RUNE_SHIELD",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却2",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_SCOUT_REPORT",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "活力"
+      ]
+    },
+    {
+      "id": "GENERAL_SCOUT_REPORT",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "活力"
+      ]
+    },
+    {
+      "id": "GENERAL_SHARED_SUPPLIES",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "消耗",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_SHARED_SUPPLIES",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "消耗",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_SHIELD_BASH",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "力量",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_SHIELD_BASH",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "力量",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_SHIELDWALL_DRILLS",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_SHIELDWALL_DRILLS",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡",
+        "召集"
+      ]
+    },
+    {
+      "id": "GENERAL_SMART_TARGETING",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "炮塔"
+      ]
+    },
+    {
+      "id": "GENERAL_SMART_TARGETING",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "炮塔"
+      ]
+    },
+    {
+      "id": "GENERAL_SORCERER_MAGE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法师塔",
+        "魔法师",
+        "诅咒",
+        "防御塔",
+        "敏捷"
+      ]
+    },
+    {
+      "id": "GENERAL_SORCERER_MAGE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法师塔",
+        "魔法师",
+        "诅咒",
+        "防御塔",
+        "敏捷"
+      ]
+    },
+    {
+      "id": "GENERAL_SOUL_IMPACT",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却3",
+        "力量"
+      ]
+    },
+    {
+      "id": "GENERAL_SOUL_IMPACT",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却3",
+        "力量"
+      ]
+    },
+    {
+      "id": "GENERAL_SPECTERS_MAUSOLEUM",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法师塔",
+        "死灵墓",
+        "召集",
+        "守墓石像鬼",
+        "防御塔",
+        "敏捷"
+      ]
+    },
+    {
+      "id": "GENERAL_SPECTERS_MAUSOLEUM",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法师塔",
+        "死灵墓",
+        "召集",
+        "守墓石像鬼",
+        "防御塔",
+        "敏捷"
+      ]
+    },
+    {
+      "id": "GENERAL_SPELL_COORDINATION",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术"
+      ]
+    },
+    {
+      "id": "GENERAL_SPELL_COORDINATION",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术"
+      ]
+    },
+    {
+      "id": "GENERAL_STOP_CLICKING_SHEEP",
+      "upgraded": false,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_STOP_CLICKING_SHEEP",
+      "upgraded": true,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_STRIKE",
+      "upgraded": false,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_STRIKE",
+      "upgraded": true,
+      "block": false,
+      "titles": []
+    },
+    {
+      "id": "GENERAL_SUPPLY_LINE",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡"
+      ]
+    },
+    {
+      "id": "GENERAL_SUPPLY_LINE",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡"
+      ]
+    },
+    {
+      "id": "GENERAL_SWORD_THRUST",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "流血"
+      ]
+    },
+    {
+      "id": "GENERAL_SWORD_THRUST",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "流血"
+      ]
+    },
+    {
+      "id": "GENERAL_TACTICAL_RETREAT",
+      "upgraded": false,
+      "block": true,
+      "titles": [
+        "格挡"
+      ]
+    },
+    {
+      "id": "GENERAL_TACTICAL_RETREAT",
+      "upgraded": true,
+      "block": true,
+      "titles": [
+        "格挡"
+      ]
+    },
+    {
+      "id": "GENERAL_TEN_SHI",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：天十",
+        "英雄",
+        "力量",
+        "敏捷",
+        "灼伤"
+      ]
+    },
+    {
+      "id": "GENERAL_TEN_SHI",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：天十",
+        "英雄",
+        "力量",
+        "敏捷",
+        "灼伤"
+      ]
+    },
+    {
+      "id": "GENERAL_TESLA_X104",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "炮塔",
+        "特斯拉X104",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_TESLA_X104",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "炮塔",
+        "特斯拉X104",
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_THUNDER_STRIKE",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却3"
+      ]
+    },
+    {
+      "id": "GENERAL_THUNDER_STRIKE",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "法术",
+        "冷却3"
+      ]
+    },
+    {
+      "id": "GENERAL_TIME_DISPATCH",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "消耗",
+        "法术",
+        "冷却"
+      ]
+    },
+    {
+      "id": "GENERAL_TIME_DISPATCH",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "消耗",
+        "法术",
+        "冷却"
+      ]
+    },
+    {
+      "id": "GENERAL_UNITED_FRONT",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_UNITED_FRONT",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "防御塔"
+      ]
+    },
+    {
+      "id": "GENERAL_VEZNAN",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：维兹南",
+        "英雄",
+        "法术",
+        "法师塔"
+      ]
+    },
+    {
+      "id": "GENERAL_VEZNAN",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：维兹南",
+        "英雄",
+        "法术",
+        "法师塔"
+      ]
+    },
+    {
+      "id": "GENERAL_WE_CAN_HOLD",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "消耗",
+        "力量",
+        "敏捷",
+        "兵营",
+        "召集",
+        "民兵",
+        "步兵",
+        "骑士"
+      ]
+    },
+    {
+      "id": "GENERAL_WE_CAN_HOLD",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "消耗",
+        "力量",
+        "敏捷",
+        "兵营",
+        "召集",
+        "民兵",
+        "步兵",
+        "骑士"
+      ]
+    },
+    {
+      "id": "GENERAL_WILBUR",
+      "upgraded": false,
+      "block": false,
+      "titles": [
+        "英雄：威尔伯",
+        "英雄"
+      ]
+    },
+    {
+      "id": "GENERAL_WILBUR",
+      "upgraded": true,
+      "block": false,
+      "titles": [
+        "英雄：威尔伯",
+        "英雄"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "masterCount": 3,
+  "masterCount": 4,
   "entries": [
     {
       "key": "Cooldown",
@@ -42,6 +42,23 @@
       "sourceSha256": "484bcc6c15cb4f7841c6208f2ba1095d85682619e9a5af82ef8b86ed56013816",
       "sha256": "65a44f72418b195d9d1e1cfb39a59651bef3f09a828dd0fe0cc135183738073b",
       "pixelSha256": "8934bc8841935422d82ed49c4286aca54fd6bbe1c36c522f6e6f00a01494317d",
+      "size": [
+        256,
+        256
+      ],
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "method": "Whole approved master resized using Pillow premultiplied-alpha LANCZOS; no crop, repaint or background fill"
+    },
+    {
+      "key": "Curse",
+      "file": "Curse.png",
+      "source": "docs/art/general/power-icons/general-curse-v01.png",
+      "sourceSha256": "b98cdb0a402048b382feaf843d0475065e8b8da9b1b61fc7520be83c60664dbe",
+      "sha256": "c3d7096aa1ccc773209c8ebb5930b934346339d268c155f60cd0c3e1b848a087",
+      "pixelSha256": "ceab29e9349903c15cba52e3bf50db28683afe71ebef0f70751eeab497e197d7",
       "size": [
         256,
         256

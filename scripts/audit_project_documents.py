@@ -32,7 +32,7 @@ def main():
     assert not re.search(r'99(?:张|种|牌)', overview), 'Old current card count'
     assert '## 完整卡牌\n' in overview and 'v' + version in overview
     assert '41种显示用途' not in overview and '知识之卷与14种科技' not in overview
-    assert '37种显示用途已补' in overview and '40种显示用途' in overview
+    assert '38种显示用途已补' in overview and '40种显示用途' in overview
     assert '未强化基础生命4、攻击2' in overview
     assert '骑士采用现行5生命/3攻击' in overview
     assert '蜂房取消士兵塞牌' not in overview
@@ -68,10 +68,10 @@ def main():
         native = json.loads((ROOT/'docs/reference/native-delayed-block-v0.16.3.json').read_text('utf-8'))
         assert digest(Path(native['assembly'])) == native['assemblySha256']
         assert native['tests'] == 30 and not native['renderingTested']
-    if version in ('0.17.0', '0.17.1'):
+    if version in ('0.17.0', '0.17.1', '0.17.2'):
         assert card_audit['smoke']['architectChoiceCases'] == 16
         assert card_audit['smoke']['handAssetCases'] == 17
-        assert card_audit['smoke']['mechanismPowerIconCases'] == 72
+        assert card_audit['smoke']['mechanismPowerIconCases'] == (80 if version == '0.17.2' else 72)
         united = next(c for c in data['cards'] if c['id'] == 'GENERAL_UNITED_FRONT')
         assert [united['cost'], united['upgraded_cost']] == [3, 2]
         assert united['card_text'] == '每当你打出一张防御塔牌后，触发对应的防御塔效果1次。'
@@ -83,7 +83,7 @@ def main():
         approved = next(e for e in icon['entries'] if e['id'] == 'united-front-v04')
         assert approved['userApproved'] and approved['runtimeIntegrated']
         assert digest(ROOT/'docs/art/general/power-icons'/approved['file']) == approved['sha256']
-    if version == '0.17.1':
+    if version in ('0.17.1', '0.17.2'):
         cannon = (ROOT/'src/KingdomGeneral/Powers/GeneralArtilleryTowerPower.cs').read_text('utf-8')
         assert 'EffectAmount, GeneralTowerDamage.CannonAction' in cannon
         assert 'EffectAmount * 2' not in cannon
@@ -91,6 +91,18 @@ def main():
         for name in NAMES:
             current = texts[name].split('## 12. 工作记录')[0]
             assert '实际8/16/24/24' not in current and '再加一次自身炮塔增伤' not in current
+    if version == '0.17.2':
+        assert card_audit['smoke']['generalHoverTipCases'] == 888
+        icons = json.loads((ROOT/'docs/art/general/power-icons/sources.json').read_text('utf-8'))
+        assert icons['activeMasterCount'] == 4
+        curse = next(e for e in icons['entries'] if e['id'] == 'curse-v01')
+        assert curse['userApproved'] and curse['runtimeIntegrated'] and curse['active']
+        assert digest(ROOT/'docs/art/general/power-icons'/curse['file']) == curse['sha256']
+        assert data['card_hover_tip_rules']['base_and_upgrade_variants'] == 196
+        assert data['mechanism_power_icon_rules']['covered_nonhero_display_uses'] == 38
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert all(k in current for k in ['卡牌悬浮词条', '士兵悬浮词条', 'GeneralCardHoverTips', '零值BlockVar'])
     assert data['iv_tower_design_rules']['curse']['damage_multiplier'] == 1.4
     assert data['basic_tower_rules']['artillery'] == [4, 8, 12]
     assert '每次独立25%' in data['combat_effect_rules']['implementation'], 'Unrelated animation probability must stay unchanged'
@@ -117,7 +129,7 @@ def main():
     asset_counts = {}
     expected = dict(HeroPortraits=17, TechnologyPortraits=18, TowerSkillPortraits=18,
                     HeroSpellPortraits=14, TowerPortraits=12, BasicTowerPortraits=12,
-                    SupplementalPortraits=14, TowerPowerIcons=16, MechanismPowerIcons=3, Hands=4,
+                    SupplementalPortraits=14, TowerPowerIcons=16, MechanismPowerIcons=4, Hands=4,
                     GeneralUI=8, ItemArt=27, EventArt=2, SoldierAnimations=9, CombatEffects=99)
     for folder, count in expected.items():
         paths = list((ROOT/'src/KingdomGeneral/Assets'/folder).glob('*.png'))
@@ -214,7 +226,7 @@ def main():
             after = json.loads((ROOT/deployment['baselineAfter']).read_text('utf-8-sig'))
             assert before == after and len(before['game']) == deployment['coreFilesVerified'] == 6
             assert len(before['existing_mods']) == deployment['otherModFilesVerified']
-            if version in ('0.17.0', '0.17.1'):
+            if version in ('0.17.0', '0.17.1', '0.17.2'):
                 assert len(before['workshop']) == deployment['workshopFilesVerified'] == 298
                 assert len(before['game_file_set']) == deployment['gameFileSetVerified'] == 221
                 assert len(before['existing_mods']) == 0
@@ -268,12 +280,18 @@ def main():
         '三文档正文维护/运行时精确审计': ['## 优先工作守则', '### 7.1 三份文档', '**文档维护约定'],
         '待游戏反馈/旧部署与ZIP保持': ['## 部署与下一步', '## 10.', '### 构建、临时部署'],
     }
-    if version in ('0.17.0', '0.17.1'):
+    if version in ('0.17.0', '0.17.1', '0.17.2'):
         markers.update({
             '联合阵线3→2费/防御塔牌额外行动': ['- 联合阵线为', '联合阵线为', '联合阵线：'],
             '建筑大师独立队列/捕获战斗/异步续行': ['- 建筑大师保留', '建筑大师保留', '建筑大师：'],
             '四种联机手势/原生格式/接口与待验范围': ['- 联机宝箱手势', '联机宝箱手势', '联机宝箱手势'],
             '联合阵线认可图标/角色脸部简化/剩余缺图': ['- 自创机制图标', '联合阵线图标使用', '联合阵线图标使用'],
+        })
+    if version == '0.17.2':
+        markers.update({
+            '无格挡牌过滤/98牌基础升级状态与词条': ['- 卡牌悬浮词条', '卡牌悬浮词条', '卡牌悬浮词条'],
+            '8兵种卡牌及实体介绍/当前生命/升级兵种': ['- 士兵悬浮词条', '士兵悬浮词条', '士兵悬浮词条'],
+            '诅咒定稿接入/4图80项/38用途与2缺口': ['- 自创机制图标', '机制图标当前实现', '### 非英雄Power图标'],
         })
     result['changeMap'] = {
         change: {name: next(i+1 for i,l in enumerate(texts[name].splitlines()) if l.startswith(marker))
