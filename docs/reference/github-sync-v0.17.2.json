@@ -1,0 +1,20 @@
+{
+  "version": "0.17.2",
+  "status": "prepared-awaiting-push",
+  "repository": "zym-1129/KingdomGeneral",
+  "repositoryUrl": "https://github.com/zym-1129/KingdomGeneral",
+  "privateBefore": true,
+  "visibilityChangeRequested": false,
+  "defaultBranch": "main",
+  "tag": "v0.17.2",
+  "acceptedCommit": null,
+  "mainPushed": false,
+  "tagPushed": false,
+  "privateAfter": null,
+  "newReleaseCreated": false,
+  "zipUpdated": false,
+  "existingDraftReleaseId": 420333643,
+  "credentialStoredInProject": false,
+  "date": "2026-11-03",
+  "note": "Only sync existing private main and the accepted annotated version tag; do not publish the old draft or change repository visibility."
+}

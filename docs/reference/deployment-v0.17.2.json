@@ -1,6 +1,6 @@
 {
   "version": "0.17.2",
-  "status": "installed-awaiting-user-test",
+  "status": "removed-after-user-acceptance",
   "implementationCommit": null,
   "userInstruction": "接入认可诅咒图标并部署测试；补齐悬浮词条、8兵种介绍，无格挡牌不显示格挡说明",
   "installedAt": "2026-11-02T00:16:33.8913435+08:00",
@@ -23,7 +23,7 @@
   "otherModFilesVerified": 0,
   "workshopFilesVerified": 298,
   "gameFileSetVerified": 221,
-  "gameAccepted": false,
+  "gameAccepted": true,
   "keepDeployment": false,
   "packageUpdated": false,
   "rebuildPerformed": true,
@@ -34,10 +34,24 @@
     "modified": false,
     "subscriptionChanged": false,
     "duplicatePolicy": "Installed ModManager.RemoveDisabledMods prefers higher semantic version; enabled 0.17.2 local wins over 0.16.3 Steam.",
-    "managerAssemblySha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9"
+    "managerAssemblySha256": "0861bfa1df347538d932f22d580e75420f08082792eb914e53b4882764acdbe9",
+    "remoteUpdateRecord": "docs/reference/steam-workshop-v0.17.2.json",
+    "localContentDirectlyModified": false
   },
   "historicalReceipt": ".work/deployment/KingdomGeneral-v0.17.1-replaced.json",
-  "cleanupInstruction": "After test feedback and game exit, verify receipt then remove only these two files and the empty directory unless user explicitly retains deployment.",
+  "cleanupInstruction": "User requested removal after successful test; only the owned two files and empty directory were removed. Do not redeploy without a new request.",
   "baseCommit": "c5d337c",
-  "cleanupBaseline": ".work/deployment/game-deploy-0172-cleanup.json"
+  "cleanupBaseline": ".work/deployment/game-accept-0172-cleanup.json",
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-11-03",
+    "userMessage": "目前测试没有问题，可以同步更新git版本，github仓库和Steam创意工坊了，创意工坊记得要写改动说明，去掉本地部署",
+    "scope": "用户确认当前本地v0.17.2测试无问题；不外推全部联机、完整读档或长期平衡",
+    "cleanupPerformed": true,
+    "keepDeployment": false,
+    "tagStatus": "create-after-verified-commit"
+  },
+  "removedAt": "2026-11-03",
+  "acceptanceRecord": "docs/reference/acceptance-v0.17.2.json",
+  "cleanupBefore": ".work/deployment/game-accept-0172-before.json"
 }

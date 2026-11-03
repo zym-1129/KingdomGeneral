@@ -1,9 +1,9 @@
 {
   "version": "0.17.2",
-  "status": "installed-awaiting-user-test",
-  "gameTested": false,
-  "deployed": true,
-  "published": false,
+  "status": "user-accepted-deployment-removed",
+  "gameTested": true,
+  "deployed": false,
+  "published": true,
   "archiveUpdated": false,
   "redRegression": "Prior 0.17.1 DLL, actual GeneralForestAmbush.HoverTips: Hover regression: 偷袭没有格挡效果，却显示格挡说明。",
   "rootCause": "BaseLib.CustomCardModel.GainsBlock checks existence of BlockVar regardless of value. Shared action/hero card variables include zero-valued BlockVar. Display filtering leaves gameplay property unchanged.",
@@ -110,5 +110,7 @@
   "artChanged": true,
   "cardBodiesChanged": false,
   "gameplayChanged": false,
-  "limitation": "独立模型/命令和4图12规格引擎预览；不替代当前游戏、完整读档或联机实测。"
+  "limitation": "已有本地模型/命令、独立引擎预览和用户本轮包级反馈；不推定全部联机、完整读档或订阅更新后的再次游戏验收。",
+  "acceptanceRecord": "docs/reference/acceptance-v0.17.2.json",
+  "workshopRecord": "docs/reference/steam-workshop-v0.17.2.json"
 }

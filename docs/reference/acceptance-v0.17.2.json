@@ -1,0 +1,57 @@
+{
+  "version": "0.17.2",
+  "status": "user-accepted-manual-deployment-removed",
+  "implementationCommit": "5490060",
+  "acceptedTag": null,
+  "acceptedCommit": null,
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-11-03",
+    "userMessage": "目前测试没有问题，可以同步更新git版本，github仓库和Steam创意工坊了，创意工坊记得要写改动说明，去掉本地部署",
+    "scope": "用户确认当前本地v0.17.2测试无问题；不外推全部联机、完整读档或长期平衡",
+    "cleanupPerformed": true,
+    "keepDeployment": false,
+    "tagStatus": "create-after-verified-commit"
+  },
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99219968,
+      "sha256": "5524e48deaf8530ad86780620ea0971b96abc39ca34998ef9dc59e715c1a4e61"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 455,
+      "sha256": "2ffa44a12c3bd39fc852a2be031c630d4f322f9559b6b87be28714a0062488fa"
+    }
+  ],
+  "manualCleanup": {
+    "status": "removed",
+    "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+    "before": ".work/deployment/game-accept-0172-before.json",
+    "after": ".work/deployment/game-accept-0172-cleanup.json",
+    "originalTestBaseline": ".work/deployment/game-deploy-0172-before.json",
+    "coreFiles": 6,
+    "otherManualModFiles": 0,
+    "workshopFiles": 298,
+    "gameFileSet": 221,
+    "immediateBaselineUnchanged": true,
+    "originalBaselineDifferences": {
+      "workshopFilesModifiedExternally": [
+        "3784364146/newsanguo.dll",
+        "3784364146/newsanguo.json",
+        "3784364146/newsanguo.pck",
+        "3827078973/Luluka.dll",
+        "3827078973/Luluka.json",
+        "3827078973/Luluka.pck"
+      ],
+      "coreAndOtherManualModsUnchanged": true,
+      "note": "测试期间两个其他工坊Mod共6文件由外部更新；仅记录差异，不恢复或修改这些文件。清理前新快照与清理后逐项一致。"
+    }
+  },
+  "rebuildPerformed": false,
+  "zipUpdated": false,
+  "workshopUpdateAuthorized": true,
+  "githubSyncAuthorized": true,
+  "githubVisibilityChangeAuthorized": false
+}

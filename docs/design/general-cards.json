@@ -9100,7 +9100,7 @@
     "new_png_files": 0,
     "remaining_nonhero_icon_uses": 2,
     "rules": "13种Power图标复用现有科技、英雄技能或法术PNG，不新增图片：科技10种为军团士兵、智能瞄准、精良护甲、强化魔力、黑曜石箭头、月铸剑刃、放血射击、附魔护甲、高效补货、建筑大师；英雄技能2种为黑曜庇护、背负宿命之人；法术1种为皇家号令。GeneralTurnTowerDamagePower按GENERAL_RUNE_SHIELD复用六代原作法术PNG，皇家号令与为了王国！共用这一个Power和图标，不新增图片。GeneralCardPowerIcons严格按实际Power类型/CardId路由至GeneralTechnologyPortraits或GeneralHeroSpellPortraits缓存，沿用GeneralHeroPortraits既有Icon/BigIcon及唯一NPower.Reload小图/闪光调用点，覆盖血条下图标与悬停大图/HoverTip。原版力量/活力等状态不替换，也不因技能牌有图而新建Power。宿命消耗后的隐藏标记保持隐藏；当前非英雄Power共40种显示用途、38种已接；余流血、灼伤2种用途缺图。",
-    "validation": "当前13种科技/英雄技能/法术路由154项本地专项通过；另有4张原创机制图标80项及独立引擎12规格显示检查。历史包级验收不扩大为v0.17.2新增诅咒图标的游戏验收。",
+    "validation": "13种科技/英雄技能/法术路由154项、4张原创机制图标80项及独立引擎12规格检查通过。v0.17.2用户包级反馈通过，不推定所有联机或读档组合。",
     "spell_power_cards": [
       "GENERAL_RUNE_SHIELD"
     ]
@@ -9269,6 +9269,6 @@
       "流血",
       "灼伤"
     ],
-    "game_feedback": "法术冷却/双英雄保留历史v0.13.38包级反馈；联合阵线/诅咒在当前本地候选中待游戏反馈。"
+    "game_feedback": "v0.17.2用户本轮包级反馈通过（2026-11-03），本地手动部署已清理；完整联机/读档组合另行验证。"
   }
 }

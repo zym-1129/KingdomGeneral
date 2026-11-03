@@ -165,7 +165,7 @@
       "runtimeIntegrated": true,
       "active": true,
       "targetPower": "GeneralUnitedFrontPower",
-      "status": "User approved this exact artwork on 2026-11-01; runtime integrated into local candidate, pending game feedback",
+      "status": "User-approved art integrated; v0.17.2 user package feedback passed 2026-11-03; not a claim about every multiplayer/save combination",
       "size": [
         1254,
         1254
@@ -175,7 +175,8 @@
         255
       ],
       "completePrompt": "generation-united-front-v04.json",
-      "suppliedImageSha256": "484bcc6c15cb4f7841c6208f2ba1095d85682619e9a5af82ef8b86ed56013816"
+      "suppliedImageSha256": "484bcc6c15cb4f7841c6208f2ba1095d85682619e9a5af82ef8b86ed56013816",
+      "gameFeedback": "v0.17.2 package feedback passed 2026-11-03"
     },
     {
       "id": "curse-v01",
@@ -206,11 +207,12 @@
       "userApproved": true,
       "runtimeIntegrated": true,
       "active": true,
-      "status": "User approved; integrated into local v0.17.2 candidate, pending game feedback",
+      "status": "User-approved art integrated; v0.17.2 user package feedback passed 2026-11-03; not a claim about every multiplayer/save combination",
       "completePrompt": "generation-curse-v01.json",
       "generatedSource": "C:/Users/Lenovo/.codex/generated_images/01a10290-3383-7910-af3c-96093ca8bb9e/exec-16ee9b2b-9aa3-408b-af9e-78e7edb3ae1b.png",
       "approvedUserMessage": "这个可以加入游戏，部署一下我来测试",
-      "integrationVersion": "0.17.2"
+      "integrationVersion": "0.17.2",
+      "gameFeedback": "v0.17.2 package feedback passed 2026-11-03"
     }
   ],
   "referenceInputs": [
@@ -231,7 +233,7 @@
     }
   ],
   "completePrompts": "generation-v01.json",
-  "status": "Four user-approved active masters integrated; newest Curse icon pending v0.17.2 game feedback",
+  "status": "Four user-approved masters integrated; v0.17.2 user package feedback passed; manual deployment removed",
   "activeMasterCount": 4,
-  "gameFeedback": "Cooldown and DualHero: historical v0.13.38 package feedback; UnitedFront and Curse: current local candidate pending game feedback"
+  "gameFeedback": "v0.17.2 user package feedback passed 2026-11-03; original historical feedback retained in Git and development notes"
 }

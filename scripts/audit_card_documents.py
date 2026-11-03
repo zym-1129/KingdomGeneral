@@ -144,12 +144,20 @@ def audit(runtime, smoke_log):
     release_path = ROOT/f'docs/releases/v{version}.json'
     accepted = release_path.exists() and json.loads(release_path.read_text('utf-8')).get('gameAcceptance', {}).get('confirmed', False)
     manual_removed = release_path.exists() and json.loads(release_path.read_text('utf-8')).get('currentManualDeployment', {}).get('status') == 'removed-for-workshop-test'
-    status = 'user-verified-manual-deployment-removed-awaiting-workshop-test' if manual_removed else ('user-verified-deployment-retained' if accepted else 'local-verified-awaiting-game-feedback')
+    acceptance_path = ROOT/f'docs/reference/acceptance-v{version}.json'
+    acceptance = json.loads(acceptance_path.read_text('utf-8')) if acceptance_path.exists() else {}
+    current_accepted = acceptance.get('gameAcceptance', {}).get('confirmed', False)
+    current_removed = current_accepted and acceptance['gameAcceptance'].get('cleanupPerformed', False)
+    accepted = accepted or current_accepted
+    status = ('user-verified-manual-deployment-removed' if current_removed else
+              'user-verified-manual-deployment-removed-awaiting-workshop-test' if manual_removed else
+              'user-verified-deployment-retained' if accepted else 'local-verified-awaiting-game-feedback')
     return dict(version=version, status=status,
                 nativeStyle=native_style(), counts=dict(cards=98, solo=87, runtimeDescriptions=196, upgradePreviews=98),
                 documents=documents, sourceSha256={n:digest(ROOT/n) for n in sources},
                 smoke=smoke, runtimeReportSha256=digest(runtime), cards=rows,
-                limitation=f'本地真实模型/命令/格式化验证；未代替v{version}用户游戏实测、完整读档或全部联机组合。')
+                limitation=(f'v{version}本地模型/命令/格式化验证及用户本轮反馈通过；不推定完整读档或全部联机组合。' if accepted
+                            else f'本地真实模型/命令/格式化验证；未代替v{version}用户游戏实测、完整读档或全部联机组合。'))
 
 
 if __name__ == '__main__':

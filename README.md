@@ -19,7 +19,7 @@
 
 ## 当前版本
 
-**v0.16.3**，2026-10-22用户试玩反馈通过。当前包含：
+**v0.17.2**，2026-11-03用户试玩反馈通过。当前包含：
 
 - 98种卡牌：87张常规、4张基础、5张多人、2张先古牌。
 - 英雄驻场与双英雄模式、四系防御塔及12种四级分支。
@@ -33,9 +33,9 @@
 
 已上传至[Steam创意工坊：王国保卫战·将军](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)，并设为公开，依赖BaseLib。介绍已声明大部分内容由AI辅助生成制作、项目不用于盈利。使用工坊版时先订阅BaseLib和将军；如果已有手动版，退出游戏后将手动版移出mods目录，避免重复加载。
 
-上传与匿名条目元数据核对通过；用户要求的本机手动版已清理，可订阅工坊版测试，游戏反馈待确认。记录见[工坊发布记录](docs/reference/steam-workshop-v0.16.3.json)，后续更新流程见[工坊指南](docs/STEAM_WORKSHOP_PUBLISHING.md)。GitHub仓库仍为私有。
+v0.17.2已更新至原工坊条目，完整改动说明、版本介绍、内容总大小与BaseLib前置已从远端核对。作者已测的本地手动部署已清理；订阅下载后的再次游戏测试与本轮手动版验收分别记录。见[工坊发布记录](docs/reference/steam-workshop-v0.17.2.json)及[变更记录](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)。
 
-仓库发布后，请在GitHub页面的 **Releases** 下载 `KingdomGeneral-v0.16.3-playtest.zip`。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。源码和v0.16.3标签已上传，试玩ZIP与校验文件已存入[Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)。仓库保持私有，草稿尚未发布；玩家公开下载仍未开放，详情见[上传记录](docs/reference/github-upload-2026-10-22.json)。
+GitHub现有仓库保持私有，本轮同步main及v0.17.2验收标签，待推送；不改变可见性，不发布旧v0.16.3草稿，也不重新生成试玩ZIP。当前v0.17.2安装更新请使用Steam创意工坊。旧[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)及v0.16.3安装包作为历史保留。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。见[GitHub同步记录](docs/reference/github-sync-v0.17.2.json)。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。
@@ -54,7 +54,7 @@ Slay the Spire 2/
 
 没有将军PCK；不用把中文说明、校验表或源码复制进 `mods`。升级时先退出游戏并备份旧版本，避免同时放入两份将军DLL。试玩包内图片、动画和音频已嵌入DLL。
 
-v0.16.3试玩ZIP的SHA256：
+历史v0.16.3试玩ZIP的SHA256（本轮不更新）：
 
 ```text
 dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100
@@ -64,7 +64,8 @@ dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100
 
 - [角色、机制及完整卡牌设计](docs/将军角色设计总览.md)
 - [更新记录](CHANGELOG.md)
-- [v0.16.3发行记录](docs/releases/v0.16.3.json)
+- [v0.17.2验收与清理记录](docs/reference/acceptance-v0.17.2.json)
+- [历史v0.16.3发行记录](docs/releases/v0.16.3.json)
 - [v0.16.3安装说明](docs/releases/PLAYTEST_README_v0.16.3_ZH.txt)
 
 ## 从源码开发

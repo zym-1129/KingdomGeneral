@@ -211,17 +211,30 @@ def main():
         deployment_path = ROOT/f'docs/reference/deployment-v{version}.json'
         if deployment_path.exists():
             deployment = json.loads(deployment_path.read_text('utf-8'))
+            removed = deployment['status'] == 'removed-after-user-acceptance'
             if deployment['gameAccepted']:
-                assert deployment['status'] == 'installed-accepted-retained' and deployment['keepDeployment']
-                assert deployment['gameAcceptance']['confirmed'] and not deployment['gameAcceptance']['cleanupPerformed']
+                assert deployment['gameAcceptance']['confirmed']
+                if removed:
+                    assert not deployment['keepDeployment'] and deployment['gameAcceptance']['cleanupPerformed']
+                    acceptance = json.loads((ROOT/f'docs/reference/acceptance-v{version}.json').read_text('utf-8'))
+                    cleanup = acceptance['manualCleanup']
+                    assert json.loads((ROOT/cleanup['before']).read_text('utf-8')) == json.loads((ROOT/cleanup['after']).read_text('utf-8'))
+                    assert not Path(deployment['directory']).exists()
+                    if acceptance['acceptedTag'] is not None:
+                        tagged = subprocess.check_output(['git', 'rev-parse', acceptance['acceptedTag']+'^{}'], cwd=ROOT).decode().strip()
+                        assert tagged == acceptance['acceptedCommit']
+                else:
+                    assert deployment['status'] == 'installed-accepted-retained' and deployment['keepDeployment']
+                    assert not deployment['gameAcceptance']['cleanupPerformed']
             else:
                 assert deployment['status'] == 'installed-awaiting-user-test'
             assert not deployment['packageUpdated']
             receipt = json.loads((ROOT/'.work/deployment/KingdomGeneral.json').read_text('utf-8-sig'))
-            assert receipt['status'] == deployment['status']
+            assert receipt['status'] == ('removed' if removed else deployment['status'])
             for item in deployment['runtimeFiles']:
                 assert digest(ROOT/'artifacts/KingdomGeneral'/item['file']) == item['sha256']
-                assert digest(Path(deployment['directory'])/item['file']) == item['sha256']
+                if not removed:
+                    assert digest(Path(deployment['directory'])/item['file']) == item['sha256']
             before = json.loads((ROOT/deployment['baselineBefore']).read_text('utf-8-sig'))
             after = json.loads((ROOT/deployment['baselineAfter']).read_text('utf-8-sig'))
             assert before == after and len(before['game']) == deployment['coreFilesVerified'] == 6
@@ -278,7 +291,7 @@ def main():
         '尼鲁持续至下次出牌/侏儒真实副本回收': ['- 尼鲁首次法术', '尼鲁即时10/12', '### 冷却缩减与费用规则'],
         '诅咒40%': ['- 灼伤在敌方AfterSideTurnStart', '流血在持有者方回合末', '**诅咒Debuff**'],
         '三文档正文维护/运行时精确审计': ['## 优先工作守则', '### 7.1 三份文档', '**文档维护约定'],
-        '待游戏反馈/旧部署与ZIP保持': ['## 部署与下一步', '## 10.', '### 构建、临时部署'],
+        '验收/发布/部署清理与旧ZIP保持': ['## 部署与下一步', '## 10.', '### 构建、临时部署'],
     }
     if version in ('0.17.0', '0.17.1', '0.17.2'):
         markers.update({
@@ -293,6 +306,13 @@ def main():
             '8兵种卡牌及实体介绍/当前生命/升级兵种': ['- 士兵悬浮词条', '士兵悬浮词条', '士兵悬浮词条'],
             '诅咒定稿接入/4图80项/38用途与2缺口': ['- 自创机制图标', '机制图标当前实现', '### 非英雄Power图标'],
         })
+    acceptance_record = ROOT/f'docs/reference/acceptance-v{version}.json'
+    if acceptance_record.exists():
+        markers['用户验收/Steam更新说明/GitHub同步/本地清理'] = ['- 发布与验收状态', '发布与验收状态', '发布与验收状态']
+        accepted_state = json.loads(acceptance_record.read_text('utf-8'))
+        assert accepted_state['gameAcceptance']['confirmed']
+        for name in NAMES:
+            assert '本地部署已清理' in texts[name] and '2026-11-03' in texts[name]
     result['changeMap'] = {
         change: {name: next(i+1 for i,l in enumerate(texts[name].splitlines()) if l.startswith(marker))
                  for name,marker in zip(NAMES, starts)} for change,starts in markers.items()
@@ -305,7 +325,8 @@ def main():
                                             deploymentRetained=(not manual_removed and release.get('deployment', {}).get('keepDeployment', False)) if release_path.exists() else deployment.get('keepDeployment', False),
                                             manualDeploymentRemovedForWorkshop=manual_removed if release_path.exists() else False,
                                             deployedThisTask=deployment.get('status') == 'installed-awaiting-user-test', packagedThisTask=False,
-                                            existingReleaseRecord=release_path.exists())
+                                            existingReleaseRecord=release_path.exists(),
+                                            manualDeploymentRemovedAfterAcceptance=deployment.get('status') == 'removed-after-user-acceptance')
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:
