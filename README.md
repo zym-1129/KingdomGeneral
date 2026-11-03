@@ -35,7 +35,7 @@
 
 v0.17.2已更新至原工坊条目，完整改动说明、版本介绍、内容总大小与BaseLib前置已从远端核对。作者已测的本地手动部署已清理；订阅下载后的再次游戏测试与本轮手动版验收分别记录。见[工坊发布记录](docs/reference/steam-workshop-v0.17.2.json)及[变更记录](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)。
 
-GitHub现有仓库保持私有，本轮同步main及v0.17.2验收标签，待推送；不改变可见性，不发布旧v0.16.3草稿，也不重新生成试玩ZIP。当前v0.17.2安装更新请使用Steam创意工坊。旧[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)及v0.16.3安装包作为历史保留。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。见[GitHub同步记录](docs/reference/github-sync-v0.17.2.json)。
+GitHub现有仓库保持私有，本轮同步main及v0.17.2验收标签，已同步；不改变可见性，不发布旧v0.16.3草稿，也不重新生成试玩ZIP。当前v0.17.2安装更新请使用Steam创意工坊。旧[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)及v0.16.3安装包作为历史保留。GitHub自动生成的 **Source code (zip)** 是源码归档，不能直接当Mod安装。见[GitHub同步记录](docs/reference/github-sync-v0.17.2.json)。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。

@@ -2,8 +2,8 @@
   "version": "0.17.2",
   "status": "user-accepted-manual-deployment-removed",
   "implementationCommit": "5490060",
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "acceptedTag": "v0.17.2",
+  "acceptedCommit": "8e94afc563623ee75afee6daa3227ad2e4e0b33a",
   "gameAcceptance": {
     "confirmed": true,
     "date": "2026-11-03",
@@ -11,7 +11,9 @@
     "scope": "用户确认当前本地v0.17.2测试无问题；不外推全部联机、完整读档或长期平衡",
     "cleanupPerformed": true,
     "keepDeployment": false,
-    "tagStatus": "create-after-verified-commit"
+    "tagStatus": "created",
+    "acceptedTag": "v0.17.2",
+    "acceptedCommit": "8e94afc563623ee75afee6daa3227ad2e4e0b33a"
   },
   "runtimeFiles": [
     {

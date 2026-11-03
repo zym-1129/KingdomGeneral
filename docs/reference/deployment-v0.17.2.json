@@ -27,7 +27,7 @@
   "keepDeployment": false,
   "packageUpdated": false,
   "rebuildPerformed": true,
-  "acceptedTag": null,
+  "acceptedTag": "v0.17.2",
   "workshop": {
     "itemId": "3824434334",
     "installedVersion": "0.16.3",
@@ -49,9 +49,12 @@
     "scope": "用户确认当前本地v0.17.2测试无问题；不外推全部联机、完整读档或长期平衡",
     "cleanupPerformed": true,
     "keepDeployment": false,
-    "tagStatus": "create-after-verified-commit"
+    "tagStatus": "created",
+    "acceptedTag": "v0.17.2",
+    "acceptedCommit": "8e94afc563623ee75afee6daa3227ad2e4e0b33a"
   },
   "removedAt": "2026-11-03",
   "acceptanceRecord": "docs/reference/acceptance-v0.17.2.json",
-  "cleanupBefore": ".work/deployment/game-accept-0172-before.json"
+  "cleanupBefore": ".work/deployment/game-accept-0172-before.json",
+  "acceptedCommit": "8e94afc563623ee75afee6daa3227ad2e4e0b33a"
 }

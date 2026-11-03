@@ -311,6 +311,10 @@ def main():
         markers['用户验收/Steam更新说明/GitHub同步/本地清理'] = ['- 发布与验收状态', '发布与验收状态', '发布与验收状态']
         accepted_state = json.loads(acceptance_record.read_text('utf-8'))
         assert accepted_state['gameAcceptance']['confirmed']
+        for text in texts.values():
+            current = text.split('## 12. 工作记录')[0]
+            assert '本地待测v0.17.2' not in current and '现已安装待测' not in current
+            assert '当前用户验收版本v0.16.3' not in current
         for name in NAMES:
             assert '本地部署已清理' in texts[name] and '2026-11-03' in texts[name]
     result['changeMap'] = {
