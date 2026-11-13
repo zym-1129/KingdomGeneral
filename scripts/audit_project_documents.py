@@ -317,6 +317,25 @@ def main():
         assert compat['validation']['userGameTested'] == deployment.get('gameAccepted', False)
         if not deployment.get('gameAccepted', False):
             assert not compat['publication']['updated']
+        if deployment.get('gameAccepted', False):
+            for text in texts.values():
+                current = text.split('## 12. 工作记录')[0]
+                assert '尚未获本轮游戏反馈' not in current
+                assert '等待本轮游戏反馈' not in current
+                assert 'v0.17.3兼容候选' not in current
+            if compat['publication']['updated']:
+                published = json.loads((ROOT/'docs/reference/steam-workshop-v0.17.3.json').read_text('utf-8'))
+                config = json.loads((ROOT/'docs/releases/workshop.json').read_text('utf-8'))
+                assert published['published'] and published['existingItemIdPreserved']
+                assert published['remoteVerification']['descriptionExactMatch']
+                assert published['remoteVerification']['changelogFullTextNormalizedMatch']
+                assert published['remoteVerification']['baseLibDependencyVerifiedInPage'] == 3737335127
+                assert config['changeNote'] == (ROOT/'docs/releases/WORKSHOP_CHANGELOG_v0.17.3_ZH.txt').read_text('utf-8')
+                assert config['description'] == (ROOT/'docs/releases/WORKSHOP_DESCRIPTION_ZH.txt').read_text('utf-8')
+                assert config['dependencies'] == [3737335127] and config['visibility'] == 'public'
+                assert published['runtimeFiles'] == deployment['runtimeFiles']
+                for row in published['contentFiles']:
+                    assert digest(ROOT/published['workspace']/'content'/row['file']) == row['sha256']
         assert card_audit['smoke']['selectionPosterCases'] == 7
         assert card_audit['smoke']['soldierRetaliationCases'] == 89
         for name in NAMES:
@@ -340,7 +359,7 @@ def main():
             assert '本地待测v0.17.2' not in current and '现已安装待测' not in current
             assert '当前用户验收版本v0.16.3' not in current
         for name in NAMES:
-            assert '本地部署已清理' in texts[name] and '2026-11-03' in texts[name]
+            assert '本地部署已清理' in texts[name] and accepted_state['gameAcceptance']['date'] in texts[name]
     result['changeMap'] = {
         change: {name: next(i+1 for i,l in enumerate(texts[name].splitlines()) if l.startswith(marker))
                  for name,marker in zip(NAMES, starts)} for change,starts in markers.items()

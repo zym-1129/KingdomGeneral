@@ -1,6 +1,6 @@
 {
   "version": "0.17.3",
-  "status": "local-verified-awaiting-game-feedback",
+  "status": "user-verified-manual-deployment-removed",
   "nativeStyle": {
     "source": "installed PCK: localization/zhs/cards.json",
     "sha256": "53af6594288881a2389cea8322cc7adeaa849c1c3871cec81eb7efab984970d9",
@@ -16,19 +16,19 @@
   "documents": {
     "AGENTS.md": {
       "relativeLinksChecked": 11,
-      "sha256": "bd85c9a4df2233649204325106a87bdbef85215a20e809ffdf6b1b8afc200167"
+      "sha256": "5229538a51f85ef84167a45860b680fa69be0aeb9a1667a77657cf38ce5f422e"
     },
     "docs/DEVELOPMENT.md": {
-      "relativeLinksChecked": 38,
-      "sha256": "1bef518dbfa1834b4d27d087ecb40f9c88c1308fb5586bbf538e41de96cabccc"
+      "relativeLinksChecked": 39,
+      "sha256": "5a0dc08cda34aa397b55d88349f69cabaf62e5f981c0b348ec3ab14c8c304d5a"
     },
     "docs/将军角色设计总览.md": {
       "relativeLinksChecked": 121,
-      "sha256": "984107cce8d42a0e5a8938bcfc904a60cdcfee11baee3e041bef9919f39c7729"
+      "sha256": "b23715422889f3d8dc5236a4c1a28af09d2d5a20a611479e0920ee6413fce618"
     }
   },
   "sourceSha256": {
-    "docs/design/general-cards.json": "f53a5f36313af83df709a6ea9cefc3d653a9f9f93f22cede530f0e6330c5f35f",
+    "docs/design/general-cards.json": "7dcf2b5acb9c4973c024874b75264f54f1794aa8ceec39a8fd997564bb30821c",
     "docs/design/general-cards.csv": "be228acc5e79dfb3eb67cbac3f480542467459f810465276fe9d9826c0f38719",
     "src/KingdomGeneral/Localization/zhs/cards.json": "88932f630039b845c672c625c53e38925495de4e511dd9c7453cb8223a88ecda",
     "src/KingdomGeneral/Localization/zhs/powers.json": "948dcd56e0462f0ae903c0ca93de88e381b0c08c8305ccc8b707ad4f632741b3",
@@ -1678,5 +1678,5 @@
       "upgraded": "将你的箭塔等级上限提高至IV级，并升级1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视格挡。\n每触发2次，对所有敌人造成8点伤害，无视格挡，并对随机敌人给予1层虚弱。\n防御塔。"
     }
   ],
-  "limitation": "本地真实模型/命令/格式化验证；未代替v0.17.3用户游戏实测、完整读档或全部联机组合。"
+  "limitation": "v0.17.3本地模型/命令/格式化验证及用户本轮反馈通过；不推定完整读档或全部联机组合。"
 }

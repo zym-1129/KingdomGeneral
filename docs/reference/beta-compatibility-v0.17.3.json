@@ -1,7 +1,7 @@
 {
   "version": "0.17.3",
   "date": "2026-11-13",
-  "status": "locally-verified-deployed-awaiting-user-test",
+  "status": "user-accepted-manual-deployment-removed",
   "game": {
     "version": "0.113.0",
     "build": "26625880",
@@ -185,10 +185,11 @@
       "restLoopSeconds": 5,
       "uniqueInteractionNodes": 8
     },
-    "userGameTested": false,
+    "userGameTested": true,
     "fullSaveMigrationTested": false,
     "realTwoClientMultiplayerTested": false,
-    "previousGameVersionSupported": false
+    "previousGameVersionSupported": false,
+    "gameAcceptanceRecord": "docs/reference/acceptance-v0.17.3.json"
   },
   "runtimeFiles": [
     {
@@ -221,16 +222,19 @@
   },
   "deployment": {
     "record": "docs/reference/deployment-v0.17.3.json",
-    "userAuthorized": true
+    "userAuthorized": true,
+    "status": "removed-after-user-acceptance",
+    "cleanupVerified": true
   },
   "publication": {
-    "updated": false,
-    "steamPublishedVersion": "0.17.2",
+    "updated": true,
+    "steamPublishedVersion": "0.17.3",
     "githubPushed": false,
     "zipUpdated": false,
-    "acceptanceTagCreated": false
+    "acceptanceTagCreated": false,
+    "steamRecord": "docs/reference/steam-workshop-v0.17.3.json"
   },
-  "limitation": "本地真实模型/命令和独立原生引擎探针不代替新版游戏实测、完整旧存档迁移或双端联机。未改游戏本体、工坊文件、其他Mod或存档。",
+  "limitation": "用户确认当前v0.17.3包试玩无问题；完整旧存档迁移和所有双端联机组合未因此视作专项验收。发布阶段复用已测字节，不重新构建。",
   "evidence": {
     "initialRedBuild": ".work/compat-20261113/build-red.log",
     "finalBuild": ".work/compat-20261113/build-final.log",

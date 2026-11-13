@@ -3,9 +3,9 @@
   "scope": "three complete files; current facts checked against sources; historical facts retained",
   "documents": {
     "AGENTS.md": {
-      "bytes": 89908,
+      "bytes": 89827,
       "lines": 227,
-      "sha256": "bd85c9a4df2233649204325106a87bdbef85215a20e809ffdf6b1b8afc200167",
+      "sha256": "5229538a51f85ef84167a45860b680fa69be0aeb9a1667a77657cf38ce5f422e",
       "headings": [
         {
           "line": 1,
@@ -112,9 +112,9 @@
       ]
     },
     "docs/DEVELOPMENT.md": {
-      "bytes": 414242,
+      "bytes": 414158,
       "lines": 1703,
-      "sha256": "1bef518dbfa1834b4d27d087ecb40f9c88c1308fb5586bbf538e41de96cabccc",
+      "sha256": "5a0dc08cda34aa397b55d88349f69cabaf62e5f981c0b348ec3ab14c8c304d5a",
       "headings": [
         {
           "line": 1,
@@ -753,9 +753,9 @@
       ]
     },
     "docs/将军角色设计总览.md": {
-      "bytes": 300770,
+      "bytes": 300549,
       "lines": 3540,
-      "sha256": "984107cce8d42a0e5a8938bcfc904a60cdcfee11baee3e041bef9919f39c7729",
+      "sha256": "b23715422889f3d8dc5236a4c1a28af09d2d5a20a611479e0920ee6413fce618",
       "headings": [
         {
           "line": 1,
@@ -2318,6 +2318,11 @@
       "AGENTS.md": 46,
       "docs/DEVELOPMENT.md": 411,
       "docs/将军角色设计总览.md": 205
+    },
+    "用户验收/Steam更新说明/GitHub同步/本地清理": {
+      "AGENTS.md": 212,
+      "docs/DEVELOPMENT.md": 494,
+      "docs/将军角色设计总览.md": 221
     }
   },
   "currentBuildVerification": {
@@ -2328,12 +2333,12 @@
     "fix0161Cases": 32,
     "fix0162Cases": 14,
     "fix0163Cases": 30,
-    "gameTested": false,
+    "gameTested": true,
     "deploymentRetained": false,
     "manualDeploymentRemovedForWorkshop": false,
-    "deployedThisTask": true,
+    "deployedThisTask": false,
     "packagedThisTask": false,
     "existingReleaseRecord": false,
-    "manualDeploymentRemovedAfterAcceptance": false
+    "manualDeploymentRemovedAfterAcceptance": true
   }
 }

@@ -72,7 +72,7 @@ def main():
         previewSha256=sha(preview.read_bytes()), descriptionSha256=sha(description.encode('utf-8')), changeNoteSha256=sha(note.encode('utf-8')),
         changeNoteFile=f'docs/releases/WORKSHOP_CHANGELOG_v{version}_ZH.txt',
         contentFiles=[dict(file=n, bytes=len(raw), sha256=sha(raw)) for n,raw in sorted(payload.items())],
-        aiDisclosure=True, noncommercialDisclosure=True, published=False, date='2026-11-03',
+        aiDisclosure=True, noncommercialDisclosure=True, published=False, date=accepted['gameAcceptance']['date'],
         thirdPartyMediaAuthorizationResolved=False, rebuilt=False, redeployed=False,
         previousVersion=current_version, existingItemIdPreserved=True, gameTestedAfterSubscription=False)
     report.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n','utf-8')

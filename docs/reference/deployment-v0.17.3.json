@@ -1,7 +1,7 @@
 {
   "version": "0.17.3",
-  "status": "installed-awaiting-user-test",
-  "implementationCommit": null,
+  "status": "removed-after-user-acceptance",
+  "implementationCommit": "598a39544ea0739cb4ab55f0b1c3b375e8a69bec",
   "userInstruction": "临时部署，我来测试",
   "installedAt": "2026-11-13T12:49:12.6690224+08:00",
   "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
@@ -23,7 +23,7 @@
   "otherModFilesVerified": 0,
   "workshopFilesVerified": 318,
   "gameFileSetVerified": 225,
-  "gameAccepted": false,
+  "gameAccepted": true,
   "keepDeployment": false,
   "packageUpdated": false,
   "rebuildPerformed": true,
@@ -37,8 +37,18 @@
   },
   "compatibilityRecord": "docs/reference/beta-compatibility-v0.17.3.json",
   "gameAcceptance": {
-    "confirmed": false,
-    "cleanupPerformed": false
+    "confirmed": true,
+    "date": "2026-11-13",
+    "userMessage": "没有问题，可以更新工坊版本和github仓库并保存本地仓库了，工坊别忘了写改动说明",
+    "scope": "用户确认v0.17.3新版beta适配包试玩无问题；不外推所有旧存档迁移、双端联机或长期平衡",
+    "cleanupPerformed": true,
+    "keepDeployment": false,
+    "tagStatus": "create-after-verified-commit",
+    "acceptedTag": null,
+    "acceptedCommit": null
   },
-  "cleanupInstruction": "用户测试结束并退出游戏后，核验本轮回执、执行Remove并核对cleanup基线；收到明确保留部署指令时跳过清理。"
+  "cleanupInstruction": "用户测试结束并退出游戏后，核验本轮回执、执行Remove并核对cleanup基线；收到明确保留部署指令时跳过清理。",
+  "removedAt": "2026-11-13",
+  "cleanupBaseline": ".work/deployment/game-deploy-0173-cleanup.json",
+  "acceptanceRecord": "docs/reference/acceptance-v0.17.3.json"
 }
