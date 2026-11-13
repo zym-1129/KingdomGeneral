@@ -25,6 +25,7 @@ internal static class AncientCardChecks
     {
         var cases = 0;
         void Check(bool ok, string why) { if (!ok) throw new InvalidOperationException(why); cases++; }
+        var nativeTranscendence = ArchaicTooth.TranscendenceCards.ToArray();
         var harmony = new Harmony("KingdomGeneral.HeadlessAncientCards");
         foreach (var name in new[] { "ArchaicToothTranscendenceUpgradesPatch", "DustyTomePatch" })
             harmony.CreateClassProcessor(typeof(ITomeCard).Assembly.GetType("BaseLib.Patches.Content." + name, true)!).Patch();
@@ -45,7 +46,7 @@ internal static class AncientCardChecks
                 "Fate has an explicit General-only DustyTome character.");
             Check(ArchaicTooth.TranscendenceCards.Contains(ModelDb.Card<GeneralKingdomAtlas>())
                 && !ArchaicTooth.TranscendenceCards.Contains(ModelDb.Card<GeneralGeneralEpic>())
-                && ArchaicTooth.TranscendenceCards.Count == 6, "Native transcendence set retains five vanilla mappings and adds only Gerald.");
+                && ArchaicTooth.TranscendenceCards.ToHashSet().SetEquals(nativeTranscendence.Append(ModelDb.Card<GeneralKingdomAtlas>())), "Native transcendence set preserves every installed vanilla mapping and adds only Gerald.");
             foreach (var upgraded in new[] { false, true })
             {
                 var player = SpellCombatChecks.MakePlayer(190);

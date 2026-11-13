@@ -24,7 +24,7 @@ internal static class TowerSkillAudioChecks
     public static async Task<int> Run()
     {
         var count = 0;
-        using var selector = CardSelectCmd.PushSelector(new Selector());
+        using var selector = MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector());
         var assembly = typeof(GeneralTowerSkillAudio).Assembly;
         using var source = assembly.GetManifestResourceStream("KingdomGeneral.Assets.TowerSkillAudio.sources.json")!;
         using var document = JsonDocument.Parse(source);

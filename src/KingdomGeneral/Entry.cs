@@ -23,6 +23,6 @@ public static class Entry
         GeneralSelectionPoster.Register();
         using var manifest = typeof(Entry).Assembly.GetManifestResourceStream("KingdomGeneral.KingdomGeneral.json")!;
         using var metadata = JsonDocument.Parse(manifest);
-        GD.Print($"[KingdomGeneral] {metadata.RootElement.GetProperty("version").GetString()} loaded: original tower construction icons enabled; BaseLib required.");
+        GD.Print($"[KingdomGeneral] {metadata.RootElement.GetProperty("version").GetString()} loaded: STS2 v0.113.0 beta; BaseLib >= 3.4.8 required.");
     }
 }

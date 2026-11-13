@@ -24,7 +24,7 @@ internal static class Fix0161Checks
     {
         var count=0;
         var context=new ThrowingPlayerChoiceContext();
-        using var selector=CardSelectCmd.PushSelector(new FirstSelector());
+        using var selector=MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new FirstSelector());
         void Check(bool ok,string reason){if(!ok)throw new InvalidOperationException("0.16.1: "+reason);count++;}
         async Task Cast(CardModel card,Creature? target=null)
         {

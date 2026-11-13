@@ -20,7 +20,7 @@ def digest(path):
 
 def plain(text):
     text = re.sub(r'\{energyPrefix:energyIcons\((\d+)\)\}',
-                  lambda m: '[能量]' * int(m[1]) if int(m[1]) <= 3 else m[1] + '[能量]', text)
+                  lambda m: '[能量]' * int(m[1]) if int(m[1]) <= 4 else m[1] + '[能量]', text)
     text = re.sub(r'\[img\]res://KingdomGeneral/ui/Inline.png\[/img\]', '[能量]', text)
     return re.sub(r'\[(?!能量\])[^\]]+\]', '', text)
 
@@ -45,7 +45,7 @@ def native_style():
             raw = f.read(size)
             assert hashlib.md5(raw).digest() == md5
             data = json.loads(raw)
-            assert data['SWORD_BOOMERANG.description'] == '随机对敌人造成{Damage:diff()}点伤害{Repeat:diff()}次。'
+            assert data['SWORD_BOOMERANG.description'] == '随机对敌人造成{Damage:diff()}点伤害{HitCount:diff()}次。'
             return dict(source='installed PCK: localization/zhs/cards.json',
                         sha256=hashlib.sha256(raw).hexdigest(),
                         key='SWORD_BOOMERANG.description', text=data['SWORD_BOOMERANG.description'])

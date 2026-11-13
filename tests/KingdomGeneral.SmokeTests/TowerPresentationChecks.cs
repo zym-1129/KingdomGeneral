@@ -20,21 +20,21 @@ internal static class TowerPresentationChecks
         var soldier = await GeneralSoldierCmd.Summon(new ThrowingPlayerChoiceContext(), player, 1);
         var node = (NCreature)RuntimeHelpers.GetUninitializedObject(typeof(NCreature));
         typeof(NCreature).GetField("<Entity>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(node, soldier);
-        var method = AccessTools.Method(typeof(NCreature), nameof(NCreature.ToggleIsInteractable));
+        var method = AccessTools.Method(typeof(NCreature), "SetIsInteractableInternal");
         var harmony = new Harmony("KingdomGeneral.HeadlessSoldierUiProbe");
         // Run real production prefixes; intercept only the Godot-native body.
-        // Native AddCreature calls ToggleIsInteractable(false) for every pet.
+        // Native UpdateInteractability hides remote pets through SetIsInteractableInternal.
         harmony.Patch(method, prefix: new HarmonyMethod(typeof(TowerPresentationChecks), nameof(CaptureInteraction)) { priority = Priority.Last });
         try
         {
-            node.ToggleIsInteractable(false);
+            method.Invoke(node, [false, true]);
             Check(_lastInteractable, "Native pet setup must keep soldier HP and damage VFX enabled");
             Check(new GeneralSoldierAttackIntent((GeneralSoldier)soldier!.Monster!).GetIntentLabel(Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), soldier).GetFormattedText() == "1", "Native single attack format shows militia damage");
             soldier.LoseHpInternal(100, ValueProp.Unpowered);
-            node.ToggleIsInteractable(false);
+            method.Invoke(node, [false, true]);
             Check(!_lastInteractable, "Dead soldiers retain native hiding behavior");
             typeof(NCreature).GetField("<Entity>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(node, player.Creature);
-            node.ToggleIsInteractable(false);
+            method.Invoke(node, [false, true]);
             Check(!_lastInteractable, "Normal general/player interaction is unchanged");
         }
         finally { harmony.Unpatch(method, HarmonyPatchType.All, harmony.Id); }

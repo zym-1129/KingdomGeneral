@@ -24,7 +24,7 @@ internal static class HeroSkillAudioChecks
     public static async Task<int> Run()
     {
         var count = 0;
-        using var selector = CardSelectCmd.PushSelector(new Selector());
+        using var selector = MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector());
         var assembly = typeof(GeneralHeroSkillAudio).Assembly;
         using var source = assembly.GetManifestResourceStream("KingdomGeneral.Assets.HeroSkillAudio.sources.json")!;
         using var document = JsonDocument.Parse(source);

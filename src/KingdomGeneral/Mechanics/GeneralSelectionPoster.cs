@@ -4,6 +4,7 @@ using HarmonyLib;
 using KingdomGeneral.Characters;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 
@@ -33,18 +34,18 @@ public static class GeneralSelectionPoster
         return _texture = ImageTexture.CreateFromImage(image);
     }
 
-    private static void ReplaceBackground(Control container, string entry)
+    private static void ReplaceBackground(Control container, string entry, bool requireNamed = true)
     {
         // Native code creates and names this last child for the character actually selected.
         // Check it even in the load screen, so other characters and locked/random entries are untouched.
         if (container.GetChildren().LastOrDefault() is not Control previous
-            || previous.Name != entry + "_bg" || previous.HasMeta("GeneralSelectionPoster")) return;
+            || requireNamed && previous.Name != entry + "_bg" || previous.HasMeta("GeneralSelectionPoster")) return;
         try
         {
             var texture = Texture(); // Decode before touching the existing fallback.
             var poster = new TextureRect
             {
-                Name = previous.Name,
+                Name = entry + "_bg",
                 Texture = texture,
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
@@ -68,21 +69,27 @@ public static class GeneralSelectionPoster
     {
         var harmony = new Harmony("KingdomGeneral.SelectionPoster");
         harmony.CreateClassProcessor(typeof(SelectionChanged)).Patch();
+        harmony.CreateClassProcessor(typeof(RandomSelectionChanged)).Patch();
         harmony.CreateClassProcessor(typeof(MultiplayerLoaded)).Patch();
     }
 
-    [HarmonyPatch]
+    [HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter))]
     private static class SelectionChanged
     {
-        private static IEnumerable<MethodBase> TargetMethods() =>
-        [
-            AccessTools.Method(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter)),
-            AccessTools.Method(typeof(NCharacterSelectScreen), "OnLocalCharacterChangedForRandom")
-        ];
-
-        private static void Postfix(CharacterModel characterModel, Control ____bgContainer)
+        private static void Postfix(NCharacterSelectButton charSelectButton, Control ____bgContainer)
         {
-            if (characterModel is General) ReplaceBackground(____bgContainer, characterModel.Id.Entry);
+            if (charSelectButton.Character is General character) ReplaceBackground(____bgContainer, character.Id.Entry);
+        }
+    }
+
+    [HarmonyPatch(typeof(NCharacterSelectScreen), "DoRandomCharacterChange")]
+    private static class RandomSelectionChanged
+    {
+        // The native async method adds its unnamed background before its first
+        // wait. Resolve the actual randomized player, not the random button.
+        private static void Postfix(Player player, Control ____bgContainer)
+        {
+            if (player.Character is General character) ReplaceBackground(____bgContainer, character.Id.Entry, requireNamed: false);
         }
     }
 

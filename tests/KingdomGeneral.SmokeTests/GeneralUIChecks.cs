@@ -18,6 +18,10 @@ public static class GeneralUIChecks
         var cases = 0;
         void Check(bool value, string label) { if (!value) throw new Exception("General UI: " + label); cases++; }
         var harmony = new Harmony("KingdomGeneral.Tests.UI");
+        // v0.113 probes an atlas before its loose PNG fallback. Only the
+        // filesystem probe needs an engine; retain the resolver and BaseLib hook.
+        harmony.Patch(AccessTools.Method(typeof(EnergyIconHelper), nameof(EnergyIconHelper.GetPath), [typeof(string)]),
+            transpiler: new HarmonyMethod(typeof(GeneralUIChecks), nameof(HeadlessAtlasProbe)));
         var patches = baseLib.GetType("BaseLib.Patches.UI.CustomEnergyIconPatches", true)!;
         foreach (var child in patches.GetNestedTypes(BindingFlags.NonPublic)) harmony.CreateClassProcessor(child).Patch();
         GeneralUIAssets.InstallPatches(harmony);
@@ -49,5 +53,17 @@ public static class GeneralUIChecks
         Check(!preview.Contains('{'), "no unresolved SmartFormat");
         return cases;
     }
+
+    private static IEnumerable<CodeInstruction> HeadlessAtlasProbe(IEnumerable<CodeInstruction> instructions)
+    {
+        foreach (var instruction in instructions)
+        {
+            if (instruction.operand is MethodInfo method && method.DeclaringType == typeof(Godot.ResourceLoader)
+                && method.Name == nameof(Godot.ResourceLoader.Exists))
+                instruction.operand = AccessTools.Method(typeof(GeneralUIChecks), nameof(NoAtlas));
+            yield return instruction;
+        }
+    }
+    private static bool NoAtlas(string path, string typeHint) => false;
 }
 

@@ -203,7 +203,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
         StunUsed = true;
         foreach (var enemy in Enemies()) await CreatureCmd.Stun(enemy);
     }
-    public override async Task AfterDeath(PlayerChoiceContext context, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+    public override async Task AfterDeath(PlayerChoiceContext context, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
     {
         if (!IsActive || Hero != GeneralHero.Bonehart || wasRemovalPrevented || creature.Side != CombatSide.Enemy
             || creature.CombatState != Owner.CombatState || !_exploded.Add(creature)) return;

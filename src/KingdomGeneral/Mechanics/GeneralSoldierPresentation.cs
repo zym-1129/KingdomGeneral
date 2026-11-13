@@ -60,7 +60,7 @@ public static class GeneralSoldierPresentation
             {
                 var node = soldiers[i];
                 node.Position = ownerNode.Position + offsets[i];
-                node.ToggleIsInteractable(true);
+                node.SetIsInteractable(true, changeVisibilityImmediately: true);
                 TaskHelper.RunSafely(node.UpdateIntent(Array.Empty<Creature>()));
                 // The original hover area assumes a full-sized creature.
                 var hpHover = node.GetNode<NCreatureStateDisplay>("%HealthBar").GetNode<Control>("%HpBarHitbox");
@@ -105,7 +105,9 @@ public static class GeneralSoldierPresentation
         }
     }
 
-    [HarmonyPatch(typeof(NCreature), nameof(NCreature.ToggleIsInteractable))]
+    // v0.113 splits the public request from the final visibility decision.
+    // Patch the latter so the native remote-pet check cannot hide soldier HP.
+    [HarmonyPatch(typeof(NCreature), "SetIsInteractableInternal")]
     private static class KeepSoldierVisible
     {
         private static void Prefix(NCreature __instance, ref bool on)

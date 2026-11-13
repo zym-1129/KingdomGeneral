@@ -19,7 +19,7 @@ internal static class GeneralExclusivityChecks
         var cases = 0;
         void Check(bool ok, string why) { if (!ok) throw new InvalidOperationException(why); cases++; }
         var characters = ModelDb.AllCharacters.ToArray();
-        Check(characters.Length == 6, "Audit General plus all five native characters.");
+        Check(characters.Length == 7, "Audit General plus all six native character models, including Fool.");
         var generalRelics = ModelDb.RelicPool<GeneralRelicPool>().AllRelics.ToHashSet();
         var generalPotions = ModelDb.PotionPool<GeneralPotionPool>().AllPotions.ToHashSet();
         Check(!ModelDb.RelicPool<GeneralRelicPool>().IsShared && !ModelDb.PotionPool<GeneralPotionPool>().IsShared,

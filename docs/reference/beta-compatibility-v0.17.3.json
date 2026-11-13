@@ -1,0 +1,240 @@
+{
+  "version": "0.17.3",
+  "date": "2026-11-13",
+  "status": "locally-verified-deployed-awaiting-user-test",
+  "game": {
+    "version": "0.113.0",
+    "build": "26625880",
+    "branch": "public-beta",
+    "commit": "16ac0fe3",
+    "coreSha256": {
+      "SlayTheSpire2.exe": "8602c26bffd2937e3841835fd8360ef8e974624a543e05977229fd3d062be231",
+      "SlayTheSpire2.pck": "583939113311f99f42b44cf1b5cfd3a644bc5f6a19c20e04350806d24e2aac1c",
+      "release_info.json": "11f45a10ff1975dd6d6e2d520baa53a3c686da0ca9a2dbc14265135b47adf573",
+      "data_sts2_windows_x86_64/sts2.dll": "a6cc282c52b96ad2e01d5692b1144b33aa8e3ba4e969582f648ecb13b2f751d7",
+      "data_sts2_windows_x86_64/GodotSharp.dll": "0e4897ecdfb31456a97c7d8028dfb8d7dbdc632e2f73fc9b438d7b266a139289",
+      "data_sts2_windows_x86_64/0Harmony.dll": "ef1898322c9f5c86dc1b0758b272a9c440823b4a41ca9a0b82a3aa6b3d206387"
+    }
+  },
+  "baseLib": {
+    "version": "3.4.8",
+    "helperVersion": "v0.0.0",
+    "dependencyManifest": [
+      {
+        "id": "BaseLibCompatibilityHelper",
+        "min_version": "0.0.0"
+      }
+    ],
+    "files": [
+      {
+        "file": "BaseLib.dll",
+        "bytes": 1137664,
+        "sha256": "91fcd9e9d1c9ad2dc45ac270c85e9fc46c584ac3168ca0e648d597fb174dbdf2"
+      },
+      {
+        "file": "BaseLib.json",
+        "bytes": 339,
+        "sha256": "25f1af4756a10c8a989f727b6292a494f80aa8fc33bdc638b4d1b2d23a189a40"
+      },
+      {
+        "file": "BaseLib.pck",
+        "bytes": 138164,
+        "sha256": "6a1e46c53fd5d8c0e01c2b00f0e9ab7e2d407c0c8064b1b0b1a5ab23bd6111ac"
+      },
+      {
+        "file": "BaseLibCompatibilityHelper.dll",
+        "bytes": 5120,
+        "sha256": "aeaed51bfdf69b26a8e803218a16425bc65cfcfe5bb4c5d5c02b4e38157b389e"
+      },
+      {
+        "file": "BaseLibCompatibilityHelper.json",
+        "bytes": 319,
+        "sha256": "9dad4cdc47c66d94de8e3e28c203d4d1ecbeb07d04938d7dae48d532acbb0961"
+      }
+    ],
+    "officialNotes": "https://github.com/Alchyr/BaseLib-StS2/releases/tag/v3.4.8",
+    "bundledInGeneral": false,
+    "otherCompatibilityModsRequired": false
+  },
+  "failures": {
+    "initialCompileErrors": 5,
+    "secondCompileErrors": 3,
+    "runtimePatches": [
+      "ArtilleryPenetration: old Damage overload absent",
+      "SelectionChanged: old random-selection method absent"
+    ]
+  },
+  "migration": {
+    "death": "AfterDeath(PlayerChoiceContext, Creature, CardModel?, bool, float)",
+    "damage": "Damage(PlayerChoiceContext, IEnumerable<DamageTargetData>, decimal, ValueProp, Creature?, CardModel?, CardPlay?, ModifyDamageHookType)",
+    "soldierBlock": "Patch new async damage core; replace exactly one PetOwner block-owner lookup for GeneralSoldier only",
+    "interaction": "SetIsInteractableInternal final visibility decision; arrange with SetIsInteractable(true,true)",
+    "choices": "Three-argument BranchingPlayerChoiceContext inherits action type from original context",
+    "scene": "Override native ScenePath; remove obsolete BaseLib CustomScenePath override",
+    "selection": "SelectCharacter(NCharacterSelectButton), DoRandomCharacterChange(Player), AfterMultiplayerStarted",
+    "energyFormatter": "Follow native 1–4 repeated icons; >=5 number and icon",
+    "testFixtures": "Native CardSelectorStack.SetTestSelector; RunModels and current native character/transcendence collections; headless engine-boundary audio/probe stubs only"
+  },
+  "validation": {
+    "fullSmokePassed": true,
+    "smoke": {
+      "cardUpdate0150Cases": 49,
+      "generalHoverTipCases": 888,
+      "architectChoiceCases": 16,
+      "handAssetCases": 17,
+      "balance0160Cases": 46,
+      "fix0161Cases": 32,
+      "fix0162Cases": 14,
+      "fix0163Cases": 30,
+      "eventArtCases": 23,
+      "itemArtCases": 140,
+      "nonCombatAnimationCases": 44,
+      "mechanismPowerIconCases": 80,
+      "generalUICases": 27,
+      "characterAnimationCases": 162,
+      "modelConstruction": true,
+      "baselibRegistration": true,
+      "embeddedLocalization": true,
+      "startingDeck": 10,
+      "cards": 98,
+      "renderedDescriptions": 196,
+      "upgradeHighlightCases": 98,
+      "vanillaTagBonusCases": 8,
+      "bleedCombatCases": 17,
+      "pools": 3,
+      "nativeRenderingTested": false,
+      "selectionPosterCases": 7,
+      "eventCases": 150,
+      "turnStartDamageCases": 22,
+      "ancientCardCases": 50,
+      "multiplayerCardCases": 100,
+      "relicCases": 136,
+      "relicFeedbackCases": 30,
+      "potionCases": 145,
+      "potionCatalogCases": 9,
+      "exclusivityCases": 133,
+      "dialogueCases": 418,
+      "soloCardCombatCases": 287,
+      "spellCombatCases": 41,
+      "crabFacingCases": 8,
+      "heroCombatCases": 238,
+      "balanceCombatCases": 42,
+      "heroPortraitCases": 134,
+      "technologyPortraitCases": 287,
+      "towerSkillPortraitCases": 287,
+      "heroSpellPortraitCases": 267,
+      "towerPortraitCases": 257,
+      "basicTowerPortraitCases": 95,
+      "supplementalPortraitCases": 271,
+      "basicTowerAudioCases": 240,
+      "spellAudioCases": 354,
+      "towerSkillAudioCases": 657,
+      "towerSkillIconCases": 59,
+      "heroSkillAudioCases": 250,
+      "cardPowerIconCases": 154,
+      "towerIconCases": 581,
+      "portraitBackdropCases": 419,
+      "heroAudioCases": 1129,
+      "towerAudioCases": 747,
+      "towerCombatCases": 45,
+      "soldierRetaliationCases": 89,
+      "soldierHiveCases": 112,
+      "towerPresentationCases": 37,
+      "soldierAnimationCases": 448,
+      "eventMonsterAnimationCases": 834,
+      "combatEffectCases": 5196,
+      "overseerPresentationCases": 17,
+      "fourthTierTowerCases": 160,
+      "towerFeedbackCases": 121,
+      "testCardId": "KINGDOMGENERAL-GENERAL_RAIN_OF_FIRE",
+      "bleedPowerId": "KINGDOMGENERAL-GENERAL_BLEED_POWER"
+    },
+    "gameplayDataUnchanged": true,
+    "comparisonBaseCommit": "460087456f8321750568177a47e362b5195d49a6",
+    "nativeResourcePaths": 40,
+    "ui": {
+      "hudTextStates": 3,
+      "inlineRichText": true,
+      "pinnedAfterNodeFree": true,
+      "virtualResources": 8
+    },
+    "character": {
+      "cleanup": true,
+      "clips": 7,
+      "fastImpact": true,
+      "framesObserved": 84,
+      "fullGameUi": false,
+      "nativeSpritePlayback": true,
+      "timings": [
+        0.0,
+        0.0,
+        0.608678,
+        0.75895,
+        0.508733,
+        1.209652,
+        0.0
+      ]
+    },
+    "noncombat": {
+      "actAliases": 3,
+      "cleanup": true,
+      "frames": 24,
+      "merchantLoopSeconds": 2,
+      "mirror": true,
+      "packedScenes": 2,
+      "restLoopSeconds": 5,
+      "uniqueInteractionNodes": 8
+    },
+    "userGameTested": false,
+    "fullSaveMigrationTested": false,
+    "realTwoClientMultiplayerTested": false,
+    "previousGameVersionSupported": false
+  },
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99220480,
+      "sha256": "58095755c7968e79f67ec9bd700e6de40310ad09ce51fd4db5c80c58ce03bb0c"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 438,
+      "sha256": "3ea22a54b09aebbebda36d6016fea920db651be8f90fee385673a473175c5da9"
+    }
+  ],
+  "acceptedBackup": {
+    "version": "0.17.2",
+    "directory": ".work/compat-20261113/accepted-v0.17.2",
+    "verifiedAgainst": "docs/reference/deployment-v0.17.2.json",
+    "files": [
+      {
+        "file": "KingdomGeneral.dll",
+        "bytes": 99219968,
+        "sha256": "5524e48deaf8530ad86780620ea0971b96abc39ca34998ef9dc59e715c1a4e61"
+      },
+      {
+        "file": "KingdomGeneral.json",
+        "bytes": 455,
+        "sha256": "2ffa44a12c3bd39fc852a2be031c630d4f322f9559b6b87be28714a0062488fa"
+      }
+    ]
+  },
+  "deployment": {
+    "record": "docs/reference/deployment-v0.17.3.json",
+    "userAuthorized": true
+  },
+  "publication": {
+    "updated": false,
+    "steamPublishedVersion": "0.17.2",
+    "githubPushed": false,
+    "zipUpdated": false,
+    "acceptanceTagCreated": false
+  },
+  "limitation": "本地真实模型/命令和独立原生引擎探针不代替新版游戏实测、完整旧存档迁移或双端联机。未改游戏本体、工坊文件、其他Mod或存档。",
+  "evidence": {
+    "initialRedBuild": ".work/compat-20261113/build-red.log",
+    "finalBuild": ".work/compat-20261113/build-final.log",
+    "finalSmoke": ".work/update-0173-smoke.log",
+    "additionalFailureEvidence": "第二轮3处编译错误与两处补丁失败已在本轮工具返回中捕获；中间复用日志文件，未将后续绿灯日志冒称原始红灯。"
+  }
+}

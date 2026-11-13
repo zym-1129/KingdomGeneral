@@ -100,8 +100,8 @@ public static class GeneralCombatPatches
     private static class ArtilleryPenetration
     {
         private static MethodBase TargetMethod() => AccessTools.Method(typeof(CreatureCmd), nameof(CreatureCmd.Damage),
-            [typeof(PlayerChoiceContext), typeof(IEnumerable<Creature>), typeof(decimal), typeof(ValueProp),
-                typeof(Creature), typeof(CardModel), typeof(CardPlay)]);
+            [typeof(PlayerChoiceContext), typeof(IEnumerable<DamageTargetData>), typeof(decimal), typeof(ValueProp),
+                typeof(Creature), typeof(CardModel), typeof(CardPlay), typeof(ModifyDamageHookType)]);
         private static void Prefix(ref ValueProp props, Creature? dealer, CardModel? cardSource)
         {
             if (dealer?.GetPower<GeneralArtilleryTowerPower>()?.Affects(dealer, cardSource, props) == true

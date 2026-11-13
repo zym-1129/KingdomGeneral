@@ -35,7 +35,7 @@ public sealed class GeneralBlackAegisPower : GeneralTemporaryPower
         if (side == CombatSide.Player && state == Owner.CombatState && participants.Contains(Owner))
             await Explode(new ThrowingPlayerChoiceContext());
     }
-    public override async Task AfterDeath(PlayerChoiceContext context, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+    public override async Task AfterDeath(PlayerChoiceContext context, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
     {
         if (creature == Owner && !Owner.IsAlive && Owner.Powers.Contains(this)) await PowerCmd.Remove(this);
     }

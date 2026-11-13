@@ -27,7 +27,7 @@ internal static class TowerCombatChecks
         Check(initialChoices.Count == 4 && initialChoices[0].Card.Title == "箭塔 I"
             && initialChoices[0].Card.GetDescriptionForPile(PileType.None).Contains("2点伤害")
             && !initialChoices[0].Card.GetDescriptionForPile(PileType.None).Contains("抽"), "Choice cards show tower-specific effects without unrelated scaffold rewards");
-        using (CardSelectCmd.PushSelector(new Selector(typeof(GeneralBuildBarracks))))
+        using (MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector(typeof(GeneralBuildBarracks))))
             await Cast(build);
         Check(player.Creature.Block == 4, "Actual construction grants four block");
         Check(player.Creature.GetPowerAmount<GeneralBarracksTowerPower>() == 1, "Actual four-option selector builds requested I barracks");

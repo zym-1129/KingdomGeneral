@@ -37,6 +37,7 @@ internal static class ArchitectChoiceChecks
     private sealed class OwnedContext(ulong owner) : PlayerChoiceContext
     {
         public override ulong? OwnerId => owner;
+        public override GameActionType? GameActionType => MegaCrit.Sts2.Core.Entities.Multiplayer.GameActionType.Combat;
         public override Task SignalPlayerChoiceBegun(Player chooser, PlayerChoiceOptions options)
         { Choices.Add((OwnerId, chooser.NetId)); return Task.CompletedTask; }
         public override Task SignalPlayerChoiceEnded() => Task.CompletedTask;
@@ -67,7 +68,7 @@ internal static class ArchitectChoiceChecks
                 Choices.Clear(); Pending.Clear(); Gate = delayed ? new TaskCompletionSource() : null;
                 var card = state.CreateCard(ModelDb.Card<GeneralAllianceOath>(), caster);
                 caster.PlayerCombatState!.PlayPile.AddInternal(card);
-                var outer = new BranchingPlayerChoiceContext(card, local, GameActionType.Combat, new OwnedContext(caster.NetId));
+                var outer = new BranchingPlayerChoiceContext(card, local, new OwnedContext(caster.NetId));
                 var play = new CardPlay { Card = card, Player = caster, Target = null, Resources = default, IsAutoPlay = false, PlayIndex = 0, PlayCount = 1, ResultPile = PileType.Discard };
                 var task = (Task)typeof(GeneralMultiplayerCard).GetMethod("OnPlay", BindingFlags.NonPublic | BindingFlags.Instance)!
                     .Invoke(card, [outer, play])!;

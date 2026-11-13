@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-11-03（Asia/Shanghai）。v0.17.2用户反馈通过：诅咒与联合阵线图标、98牌196面悬浮词条、8兵种介绍及无格挡牌提示修复均保留；继承炮塔4/8/12和联合阵线3→2费重做。已按要求核验清理本地部署。Steam原条目3824434334已更新并核对完整改动说明、介绍、文件总大小和BaseLib前置；GitHub现有私有仓库main及v0.17.2标签已同步，不改可见性、不重建游戏包、不更新旧ZIP或发布旧Release草稿。
+更新日期：2026-11-13（Asia/Shanghai）。2026-11-13：v0.17.3适配本机beta v0.113.0（Build26625880／16ac0fe3）和BaseLib 3.4.8；本地构建及逻辑回归通过，已按用户要求临时部署，尚未获本轮游戏反馈。最新用户验收仍为v0.17.2；工坊、GitHub、旧ZIP及旧标签保持原发布状态。
 
 已验收基线记录（v0.16.3，仅描述当时）：v0.16.3按用户要求对齐原版闪躲翻滚：军团士兵立即10/14、延迟6/8的基础数值不变，延迟值在打出时按敏捷/脆弱/坚定不移及适用遗物锁定，Power数字与说明显示锁定值。在AfterBlockCleared以Unpowered发放，不在下回合重新应用敏捷或脆弱；融入黑暗按原版仍可修正非卡牌格挡。移除v0.16.2动态观察者及待结算CardPlay队列。30项原版对照、修订后的32/14项旧专项、46项平衡检查和全部回归通过；2026-10-22用户已验收v0.16.3，随后为工坊订阅测试明确要求删除手动部署；已按原回执核验并删除两文件及空目录，手动部署已清理，原before核对6本体/8其他Mod和完整集合保持，未改工坊下载内容，等待工坊版游戏反馈。已创建附注标签v0.16.3（a2460b2）；同源试玩ZIP已生成，93,215,788字节，CRC/实际解压/逐文件SHA256及中文说明UTF-8 BOM/CRLF均通过，五份历史ZIP保持原字节。
 
@@ -60,7 +60,7 @@ v0.16.3按用户要求对齐原版闪躲翻滚：军团士兵立即10/14、延�
 
 v0.13.40实现（两套动画始于v0.13.39）：GeneralNonCombatAnimations从内嵌2图集/配置创建不可变SpriteFrames与三幕别名。通过专属res://KingdomGeneral/noncombat/merchant/rest路径克隆原生场景，仅移除人物SpineSprite，新增AnimatedSprite2D并保留原生根C#类型/脚本、Owner与UniqueName、ControlRoot/Hitbox/SelectionReticle/左右ThoughtBubble及环境。火堆按所有24帧中对应12帧边界和统一缩放计算交互框/气泡；人物Scale1.4、脚底(60,240)，保留根0.760006缩放；商店Scale0.9、脚底0。这些是当前显示适配值，实际房间尺寸/位置已获本轮用户反馈通过。Native Ready原逻辑继续执行，只在火堆Ready后缀启动当前幕别名；FlipX保留原UI镜像并后缀镜像人物。商店原Ready/Play只对带标记的将军根接管，其他角色原逻辑不变；原生游戏结束PlayAnimation(die)复用已验收战斗死亡12帧，停末帧。静态仅不可变资源，播放分别附着节点，无新随机流/存档字段。
 
-资源生命周期与火堆修复：用户实测v0.13.39商店正常、火堆未替换。现装日志明确出现RitsuLib的CustomRestSiteAnimPath未解析为PackedScene/Texture2D及fallback ironclad；并非静态图无法播放动画，原版火堆本身使用三幕Spine循环。只读核对当前环境STS2-RitsuLib.Runtime.dll的CharacterRestSiteAnimPathPatch、NRestSiteCharacterCreateProceduralPatch、CharacterWorldScenePathFactoryHelper及GodotResourcePath：全局Create前缀直接调用ResourceLoader.Exists→Load并尝试回退，不走我们的AssetCache首次读取入口。原.39仅在GetAsset时懒构建Scene，路径验证发生时尚无内存资源，因此落回原生铁甲场景。这是与共存工厂的初始化顺序遗漏，正式Mod依赖仍仅BaseLib3.4.7，不修改或要求新增RitsuLib。
+资源生命周期与火堆修复：用户实测v0.13.39商店正常、火堆未替换。现装日志明确出现RitsuLib的CustomRestSiteAnimPath未解析为PackedScene/Texture2D及fallback ironclad；并非静态图无法播放动画，原版火堆本身使用三幕Spine循环。只读核对当前环境STS2-RitsuLib.Runtime.dll的CharacterRestSiteAnimPathPatch、NRestSiteCharacterCreateProceduralPatch、CharacterWorldScenePathFactoryHelper及GodotResourcePath：全局Create前缀直接调用ResourceLoader.Exists→Load并尝试回退，不走我们的AssetCache首次读取入口。原.39仅在GetAsset时懒构建Scene，路径验证发生时尚无内存资源，因此落回原生铁甲场景。这是与共存工厂的初始化顺序遗漏，该次正式Mod依赖为BaseLib3.4.7；现行适配最低3.4.8，不修改或要求新增RitsuLib。
 
 v0.13.40的Entry.Initialize在注册自身补丁后调用PrepareScenes，先Scene(RestPath)/Scene(MerchantPath)，强引用缓存两PackedScene并TakeOverPath发布。之后直接Godot校验也能识别，既有AssetCache绕开Dispose/线程预加载仍保留；不全局拦截ResourceLoader，不改其他Mod、不替换已认可贴图或商店行为。Godot资源Exists确认缓存优先，不需要新增PCK或磁盘场景文件。BaseLib对目标类型正确的实例不重建，场景元数据/交互节点保持。用户已确认实际火堆修复通过；按独立回执after→Remove→cleanup完成清理，本体及其他Mod文件哈希与完整集合一致，保存v0.13.40验收。
 
@@ -234,7 +234,7 @@ v0.13.41只改变非战斗配置中的火堆fps=2.4，12帧/5秒；商店fps=6�
 
 事件插画v0.13.43：两张v01经用户确认后原样接入。先按现行初始正文确定尚未作出选择的场面，再查二代LEVEL_15_HISTORY/安布拉与暗影元素百科、comic04/Stage15/finalBoss_0001，五代LEVEL_8/11/12/16_HISTORY/教徒百科、comic04—05/Stage11及魔眼、教徒单位。共10张身份/环境/画风参考；原始文本字节与精确图集裁切只读核对，漫画使用既有可见层静态组图，不冒称完整原生播放。安布拉保持原实体青色眼睛；封印裂隙、将军再遇魔眼与军队布阵为Mod叙述加工。generation-v01.json保存完整提示词、有序输入角色与用户批准；sources.json保存母版SHA256、初始正文快照和接入状态。两张1774×887 RGB无透明边、不重画不裁切；import_general_event_art.py原样复制为Assets/EventArt的两PNG及来源JSON，--check共54项核对原作文本/绑定/图集像素、全部输入及运行时字节。
 
-实现路径：只读反编译现装BaseLib3.4.7 CustomEventModel/InitialPortraitPath与sts2v0.111.0 EventModel/NEventLayout/NEventRoom。GeneralEvent.CustomInitialPortraitPath按稳定DesignId指向GeneralEventArt精确两路径；Entry.Initialize提前ImageTexture/TakeOverPath发布，沿用GeneralUIAssets唯一GetAsset与CreateSession过滤自有路径，防止AssetCache跨菜单释放/线程预载。原生CreateInitialPortrait返回Texture2D，不需类型替换或NEvent布局补丁。现装default_event_layout.tscn Portrait为2560×1200、scale1.04、expand1/stretch5，保持原生等比居中完整显示；SetEventFinished/RefreshEventState只改文字/选项，六结局保留主图；魔眼战斗返回EventRoom.Resume重建布局，重新走同一路由。无新状态/存档字段、玩法随机、奖励或事件出现限制修改。
+当时实现路径：只读反编译BaseLib3.4.7 CustomEventModel/InitialPortraitPath与sts2v0.111.0 EventModel/NEventLayout/NEventRoom。GeneralEvent.CustomInitialPortraitPath按稳定DesignId指向GeneralEventArt精确两路径；Entry.Initialize提前ImageTexture/TakeOverPath发布，沿用GeneralUIAssets唯一GetAsset与CreateSession过滤自有路径，防止AssetCache跨菜单释放/线程预载。原生CreateInitialPortrait返回Texture2D，不需类型替换或NEvent布局补丁。现装default_event_layout.tscn Portrait为2560×1200、scale1.04、expand1/stretch5，保持原生等比居中完整显示；SetEventFinished/RefreshEventState只改文字/选项，六结局保留主图；魔眼战斗返回EventRoom.Resume重建布局，重新走同一路由。无新状态/存档字段、玩法随机、奖励或事件出现限制修改。
 
 验证证据：EventArtChecks23项覆盖实际编译入口、两内嵌SHA/尺寸/所有权、BaseLib真实canonical/mutable路径、六结局、原生预载/初始化/刷新调用及其他事件隔离。既有144事件、140物品美术及99牌/198描述等全部回归通过，Release零警告零错误。test_general_event_art_render.py只读验证现装场景参数，在独立最小PCK实际解码两PNG、TakeOverPath→Exists/Load同纹理并按原生宽高比绘制，已查看Previews/native-layout.png；这是独立引擎显示；随后用户确认v0.13.43包没有问题，仍不扩大为每个结局/完整读档点专项验收。runtime-evidence.json保存范围/结果/反编译文本SHA及布局SHA；参考输入与开发记录不内嵌，运行时只含两定稿及来源配置。已建event-art独立基线，Install前确认游戏退出；指定mods/KingdomGeneral仅DLL/清单，before/after核对6本体/8其他Mod哈希及完整集合一致，当时event-art验收receipt已变为removed，目录已清理；当前v0.16.0部署另见第10节。本轮用户反馈通过且游戏已退出，event-art after→Remove→cleanup完成；6本体/8其他Mod及完整集合一致。当时完成三文档核验后已保存v0.13.43验收提交与附注标签，不移动旧标签。
 
@@ -262,6 +262,12 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 
 ## 4. 已实现的关键结算与版本适配
 
+新版beta适配：死亡回调AfterDeath增加CardModel? source；炮塔穿透和士兵独立格挡改接CreatureCmd.Damage的IEnumerable<DamageTargetData>＋ModifyDamageHookType入口，后者仍只替换唯一PetOwner格挡归属读取；士兵显示改接SetIsInteractableInternal，重排使用SetIsInteractable(true, true)。建筑大师的BranchingPlayerChoiceContext改为三参数，从原上下文继承GameActionType，每位队友仍独立排队。魔眼事件直接覆盖原生ScenePath，不再覆盖BaseLib已废弃的CustomScenePath。选角海报分别接收新版SelectCharacter的按钮参数、DoRandomCharacterChange的实际玩家及联机读档入口；随机背景在原生首次等待前替换，保持将军以外角色的流程。
+
+BaseLib关联：正式直接前置为BaseLib≥3.4.8；该版本自己的BaseLibCompatibilityHelper也必须完整安装，保留BaseLib的DLL/PCK/JSON及助手DLL/JSON共5个文件。助手属于BaseLib的依赖，不内嵌、不复制进将军包；不新增RitsuLib或CrossVersionCompat依赖，也不靠它们修复将军。依据现装清单与[BaseLib v3.4.8官方说明](https://github.com/Alchyr/BaseLib-StS2/releases/tag/v3.4.8)。
+
+本轮源码不新增存档字段，不改变伤害数值、召集限制、冷却及随机流；新版原生命令新增的伤害修正类型保持原生默认All。测试选牌迁移至CardSelectorStack.SetTestSelector；联机测试的原始上下文显式携带Combat类型。模型集合包含新增原生模型，先古映射按原生集合完整保留再增加杰拉尔德核对，不依赖旧数量。无头测试只替换引擎资源存在探测和抽牌的调试音频请求，牌效及抽牌命令仍走真实实现。
+
 v0.16.3延迟格挡：已从现装sts2.dll核对DodgeAndRoll.OnPlay与BlockNextTurnPower.AfterBlockCleared，来源/程序集哈希见reference/native-delayed-block-v0.16.3.json。原版将GainBlock返回值存入Power.Amount，清除旧格挡后用Unpowered/null发放。军团士兵即时/延迟基础值不同，故在即时GainBlock前用同一CardPlay和Hook.ModifyBlock计算6/8延迟值，避免即时格挡的历史记录或次数消耗影响同张牌的第二个基础值；即时10/14仍由真实GainBlock处理加成及次数。专用NextTurnBlock BlockVar负责手牌预览及升级局部着色，升级只把该变量6改8。GeneralNextTurnBlockPower只存已修正的Amount，复用原版AfterBlockCleared→GainBlock(Unpowered,null)→Remove。已移除GeneralNextTurnBlockDisplay及其NPower生命周期补丁、动态Hook预览和_pending CardPlay队列；图标仍复用军团士兵科技图。坚定不移只在打出时计入卡牌格挡，延迟发放不占下一回合额度；融入黑暗原版对Unpowered仍生效，保留该行为。
 
 军团士兵立即获得10/14格挡，下回合基础获得6/8格挡，费用仍1。参照原版闪躲翻滚，打出时按敏捷、脆弱、坚定不移及适用遗物计算并锁定延迟值；例如打出时无加成锁定6，之后才获得脆弱，下回合仍为6，打出时已有脆弱则锁定4，即使之后移除脆弱仍为4。Buff数字和悬停显示锁定值，后续敏捷/脆弱变化不改数字。下回合沿原版AfterBlockCleared清除旧格挡后，以Unpowered及无CardPlay来源发放合计值，不再次计入敏捷/脆弱/坚定不移或消耗卡牌次数。融入黑暗的原版倍率不检查Move，若发放时仍存在，也会修正这次非卡牌格挡；此例外严格沿用原版。多张牌各在打出时计算后累加到Power.Amount，不保留真实CardPlay队列、不做未来动态预览。 不新增静态战斗状态；完整保存恢复仍须游戏验证。
@@ -279,7 +285,7 @@ v0.16.3延迟格挡：已从现装sts2.dll核对DodgeAndRoll.OnPlay与BlockNextT
 
 - 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，当前用户验收版本v0.17.2，手动部署已清理，附注标签已推送；不补造更早历史。
 - 项目`src/KingdomGeneral/KingdomGeneral.csproj`，C#/.NET9；已核查SDK9.0.316与PowerShell。Mod ID为KingdomGeneral，独立角色模型，Placeholder仅复用视觉。
-- 游戏`D:/steam/steamapps/common/Slay the Spire 2`，已核查v0.111.0/41cef1ea、public-beta/Build24724944；BaseLib工坊3737335127，实际3.4.7。后续若本机版本变化，重新核对而非直接沿用旧签名。
+- 游戏`D:/steam/steamapps/common/Slay the Spire 2`，2026-11-13已核查v0.113.0/16ac0fe3、public-beta/Build26625880；BaseLib工坊3737335127，实际3.4.8及其BaseLibCompatibilityHelper0.0.0，5文件齐全。v0.111.0/Build24724944＋BaseLib3.4.7保留为v0.17.2历史验收环境；新构建最低版本0.113.0/3.4.8，旧版兼容不作推定。
 - 用户提供sts2.beta与BaseLib3.4.5反编译、其他Mod及旧AI项目为只读参考，现装程序集优先。[接口准备](reference/2026-10-04-source-readiness.md)及[原版统计](reference/sts2-v0.111.0-card-pools.md)保存原核查依据。
 - 产物仅KingdomGeneral.dll/KingdomGeneral.json，has_pck=false；PNG/Ogg及中文表内嵌。当前不需要为此安装导出工具、复制游戏依赖或改PCK。
 
@@ -323,7 +329,7 @@ v0.16.3延迟格挡：已从现装sts2.dll核对DodgeAndRoll.OnPlay与BlockNextT
 
 1. 先合并用户在总览的手改，更新原章节和JSON正式条目；角色/机制/物品/事件/对白同理。不把未确认建议当作实现。
 2. 卡牌记录稳定ID、池/稀有度/类型/费用/目标/关键词、基础/升级完整规则与独立牌面card_text/upgraded_card_text；数值与逻辑一起核对。
-3. 先只读对照现装中文卡牌本地化：SWORD_BOOMERANG使用“随机对敌人造成{Damage:diff()}点伤害{Repeat:diff()}次”，固定多段次数写2次/3次等阿拉伯数字；治疗使用“回复…点生命”，能量采用energyIcons并按效果分行。逐次选敌、顺序不限等判定留机制文档。英雄治疗的动态变量生成同时识别“恢复/回复”，避免升级数值仍显示基础治疗。自身费用不写正文，标准消耗/保留/固有/虚无由CardKeyword追加；伤害/格挡动态变量用diff()，静态变化只局部IfUpgraded:show，共同文字放在分支外；仅降费正文不变绿。
+3. 先只读对照现装中文卡牌本地化：SWORD_BOOMERANG使用“随机对敌人造成{Damage:diff()}点伤害{HitCount:diff()}次”，固定多段次数写2次/3次等阿拉伯数字；治疗使用“回复…点生命”，能量采用energyIcons并按效果分行。逐次选敌、顺序不限等判定留机制文档。英雄治疗的动态变量生成同时识别“恢复/回复”，避免升级数值仍显示基础治疗。自身费用不写正文，标准消耗/保留/固有/虚无由CardKeyword追加；伤害/格挡动态变量用diff()，静态变化只局部IfUpgraded:show，共同文字放在分支外；仅降费正文不变绿。
 4. 运行`python scripts/export_design_cards.py --runtime .work/card-runtime-0150.json`逐项验证真实模型后同步总览卡牌/兵种标记段及CSV，再`python scripts/generate_card_catalog.py`同步嵌入牌面。生成器只创建缺失模型，不覆盖已有逻辑。
 5. 专属对话改总览原段后运行`python scripts/sync_dialogue_catalog.py`；保留用户指定原话及原生WinRun/Both收尾。
 6. 修改资源记录来源、文件、用途、占位/正式状态和哈希；美术缺口只维护总览原清单。每轮核对三个入口正文、待办、数量和引用，不能只更新页首版本号。
@@ -402,6 +408,10 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
+适配验证：零警告构建及完整SmokeTests通过，98牌196份实际文本与98份升级预览、888项卡牌悬浮、16项联机选塔、89项士兵反伤、112项蜂房、162项角色动画、30项原版延迟格挡对照均保留；新版原生内容集合按实际模型比较。原生引擎独立检查通过40条游戏资源、8张UI、7套84帧角色动画、2套24帧非战斗动画（商店2秒／火堆5秒）。这些不代替真实开局、旧存档迁移、联机双端或完整通关验收。
+
+红灯证据位于.work/compat-20261113：初次构建5处接口错误；修正首批后再出现LoseMaxHp、分支上下文及旧士兵交互调用3处错误；加载回归进一步捕获炮塔伤害目标为空和随机选角旧方法不存在。修复后正式构建及完整回归通过。归档[兼容记录](reference/beta-compatibility-v0.17.3.json)包含当前依赖SHA256、接口变化及验证边界；原版能量格式阈值改为1—4图标、≥5数字加图标，同步运行时文本核验。
+
 v0.17.2：先在原v0.17.1 DLL上直接读取偷袭.HoverTips，复现“无格挡效果却显示格挡”的失败；确认BaseLib.GainsBlock仅检查是否存在BlockVar，零值也触发。修复只过滤显示，不改GainsBlock与附魔资格。GeneralHoverTipChecks通过888项，覆盖98牌×基础/升级196面、21种真实格挡牌、状态与自动关键词/具名英雄保留、8兵种与当前生命、民兵/步兵升级区别和原版隔离。完整SmokeTests通过，Release零警告零错误；4图80项与独立引擎12规格预览通过。98卡196正文/元数据和升级高亮保持不变。实现阶段独立0172基线核验旧v0.17.1归属，再Remove→cleanup→Install→after，只替换授权mods/KingdomGeneral两文件；6本体/0其他手动Mod/298工坊文件及221项游戏文件集合一致。2026-11-03用户本轮反馈通过；现已清理部署并更新工坊，GitHub及标签已同步，ZIP未更新。见reference/update-v0.17.2.json与reference/deployment-v0.17.2.json。
 
 v0.17.1实现阶段验证（历史）：先修改已有炮塔真实命令回归的期望值，在原v0.17.0 DLL上得到失败（本体1级群伤应为4，旧实现叠加成8）；再移除Act内的第二份EffectAmount。Release零警告零错误，46项平衡检查覆盖I—III实际升级、3个IV命令、易伤与通用塔增伤/知识之卷，全部SmokeTests通过。群体攻击牌与智能瞄准仍每段+4/8/12。98卡/196份实际文本/98升级预览逐条核对；卡面删除“受炮塔增伤影响”，机制悬停明确排除自身群攻牌加成。已核验旧包归属并after→Remove→cleanup→Install→after，独立0171前后6本体/0其他手动Mod/298工坊文件及221项游戏文件集合一致。原图与手势未改，不重复美术渲染测试；新包游戏反馈待用户提供，记录见reference/update-v0.17.1.json及reference/deployment-v0.17.1.json。
@@ -479,6 +489,8 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
+本轮生成本地v0.17.3构建（artifacts/KingdomGeneral），用户明确回复“临时部署，我来测试”后已安装至指定mods/KingdomGeneral，等待本轮游戏反馈。部署前后核对6个本体文件、0份其他手动Mod文件、318份工坊文件及225项游戏文件集合一致；仅新增将军DLL/JSON。工坊仍为0.17.2，原生ModManager对同ID选较高语义版本，本地0.17.3优先；需在Mod列表确认本地来源已启用。未上传工坊或GitHub，未更新历史ZIP或验收标签；旧v0.17.2两文件已在.work/compat-20261113/accepted-v0.17.2独立保留。测试结束并退出游戏后按本轮回执核验清理；用户明确保留时跳过清理。
+
 发布与验收状态：2026-11-03用户明确确认v0.17.2测试没有问题，并授权同步Git、GitHub和Steam，要求工坊改动说明与清理本地部署。本地部署已清理；DLL与清单先按回执和已测构建核对，再删除两文件及空目录。6本体/0其他手动Mod/298工坊文件和221项游戏文件集合相对清理前快照一致。相对11月2日原测试基线，仅其他两个工坊Mod共6文件曾外部更新，未恢复或修改，见acceptance-v0.17.2.json。Steam更新到原条目3824434334；官方上传器最终回执超时，但API显示v0.17.2完整介绍和99,227,098字节内容，实际变更记录页全文匹配本轮改动说明，未重复上传。保留AI制作、非盈利、Character标签和BaseLib前置。GitHub私有main和v0.17.2标签已同步；不更改可见性、不发布旧Release草稿、不生成新ZIP。记录见reference/acceptance-v0.17.2.json、reference/steam-workshop-v0.17.2.json与reference/github-sync-v0.17.2.json。 附注标签v0.17.2已实际创建并推送，目标提交8e94afc；原v0.16.3等旧标签不移动，后续发布证据提交只同步main。
 
 2026-11-02曾部署v0.17.2供测试；2026-11-03用户反馈通过并要求清理，现已核验回执与已测99,219,968字节DLL/455字节清单后删除两文件和空目录。6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合与本轮清理前快照一致；两个其他工坊Mod相对原测试基线的6处外部更新已单列记录，不回滚未知内容。工坊已更新v0.17.2及改动说明，GitHub私有仓库已同步；不重建或更新旧ZIP。
@@ -534,7 +546,11 @@ v0.16.0用户验收提交1e3aedb及附注标签v0.16.0已实际创建；按用�
 
 ### 真正待办
 
-- [x] v0.16.3锁定延迟格挡及本轮包级游戏反馈通过，用户验收时曾保留本地部署并已完成同源ZIP更新及v0.16.3附注标签；该次为工坊订阅测试清理手动部署并核对归属；2026-11-02安装v0.17.2测试后，2026-11-03用户反馈通过，现已清理手动部署并更新工坊；本轮不重建、不打包。完整读档及联机仍单列，不扩展用户反馈范围。
+当前临时部署回执见[新版部署记录](reference/deployment-v0.17.3.json)，兼容候选不可冒称用户验收版。
+
+- [ ] v0.17.3新版beta真实开局/选角与随机选角、士兵血条和反伤、冷却与事件死亡、商店/火堆、旧存档继续及双端联机复测；当前仅本地回归与独立原生探针通过，不新增游戏验收标签或自动发布。
+
+- [x] v0.16.3锁定延迟格挡及本轮包级游戏反馈通过，用户验收时曾保留本地部署并已完成同源ZIP更新及v0.16.3附注标签；该次为工坊订阅测试清理手动部署并核对归属；2026-11-02安装v0.17.2测试后，2026-11-03用户反馈通过，现已清理手动部署并更新工坊；v0.17.2发布时不重建、不打包。完整读档及联机仍单列，不扩展用户反馈范围。
 
 - [ ] 间歇卡顿：取得用户现场操作/时刻并关联只读进程采样；建立Buff悬停或战斗等待的真实复现反馈环。当前日志/文件核对不能替代游戏内性能测试，详见第9节性能调查。
 

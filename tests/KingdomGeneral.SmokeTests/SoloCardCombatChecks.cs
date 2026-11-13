@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using KingdomGeneral.Cards;
 using KingdomGeneral.Cards.Models;
 using KingdomGeneral.Mechanics;
@@ -23,7 +23,7 @@ internal static class SoloCardCombatChecks
     {
         var cases = 0;
         var context = new ThrowingPlayerChoiceContext();
-        using var selector = CardSelectCmd.PushSelector(new Selector());
+        using var selector = MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector());
         var (state, player, enemy) = SpellCombatChecks.MakeCombat();
         T New<T>(bool upgraded = false) where T : CardModel
         {

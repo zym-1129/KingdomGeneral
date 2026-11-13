@@ -33,7 +33,7 @@ public static class SelectionPosterChecks
         foreach (var (type, name) in new[]
         {
             (typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter)),
-            (typeof(NCharacterSelectScreen), "OnLocalCharacterChangedForRandom"),
+            (typeof(NCharacterSelectScreen), "DoRandomCharacterChange"),
             (typeof(NMultiplayerLoadGameScreen), "AfterMultiplayerStarted")
         })
         {

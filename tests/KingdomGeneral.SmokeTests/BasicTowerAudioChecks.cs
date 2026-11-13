@@ -96,7 +96,7 @@ internal static class BasicTowerAudioChecks
                     Check(Requests.Count == 1 && GeneralTowerCmd.Get(player,kind)?.Level == 2, "Replay keeps effects and suppresses duplicate audio");
                     var construction = state.CreateCard(ModelDb.Card<GeneralEstablishLine>(),player);
                     player.PlayerCombatState.PlayPile.AddInternal(construction);
-                    using (CardSelectCmd.PushSelector(new Selector(kind))) await Cast(construction,null);
+                    using (MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector(kind))) await Cast(construction,null);
                     Check(Requests.SequenceEqual(Expected(variants[0]).Concat(Expected(variants[1]))), "Confirmed III choice continues ordinary-card sequence, plays once");
                 }
                 {
@@ -108,7 +108,7 @@ internal static class BasicTowerAudioChecks
                         Requests.Clear(); var choices = GeneralTowerCmd.Choices(player);
                         _ = choices.Single(c => c.Kind == kind).Card.Title;
                         Check(Requests.Count == 0, "Opening/inspecting choice cards stays silent");
-                        using (CardSelectCmd.PushSelector(new Selector(kind))) await Cast(construction,null);
+                        using (MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector(kind))) await Cast(construction,null);
                         Check(Requests.SequenceEqual(Expected(variants[level-1])) && GeneralTowerCmd.Get(player,kind)?.Level == level, "Actual I-III selector sound on confirmed construction");
                     }
                 }
@@ -116,7 +116,7 @@ internal static class BasicTowerAudioChecks
                     var (state,player,_) = SpellCombatChecks.MakeCombat();
                     var relic = (GeneralElynieTear)ModelDb.Relic<GeneralElynieTear>().ToMutable(); player.AddRelicInternal(relic);
                     Requests.Clear();
-                    using (CardSelectCmd.PushSelector(new Selector(kind)))
+                    using (MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector(kind)))
                         await relic.BeforeSideTurnStart(context,CombatSide.Player,[player.Creature],state);
                     Check(Requests.SequenceEqual(Expected(variants[0])), "Starter's actual I choice plays the same original event");
                 }

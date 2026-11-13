@@ -68,10 +68,10 @@ def main():
         native = json.loads((ROOT/'docs/reference/native-delayed-block-v0.16.3.json').read_text('utf-8'))
         assert digest(Path(native['assembly'])) == native['assemblySha256']
         assert native['tests'] == 30 and not native['renderingTested']
-    if version in ('0.17.0', '0.17.1', '0.17.2'):
+    if version in ('0.17.0', '0.17.1', '0.17.2', '0.17.3'):
         assert card_audit['smoke']['architectChoiceCases'] == 16
         assert card_audit['smoke']['handAssetCases'] == 17
-        assert card_audit['smoke']['mechanismPowerIconCases'] == (80 if version == '0.17.2' else 72)
+        assert card_audit['smoke']['mechanismPowerIconCases'] == (80 if version in ('0.17.2', '0.17.3') else 72)
         united = next(c for c in data['cards'] if c['id'] == 'GENERAL_UNITED_FRONT')
         assert [united['cost'], united['upgraded_cost']] == [3, 2]
         assert united['card_text'] == '每当你打出一张防御塔牌后，触发对应的防御塔效果1次。'
@@ -83,7 +83,7 @@ def main():
         approved = next(e for e in icon['entries'] if e['id'] == 'united-front-v04')
         assert approved['userApproved'] and approved['runtimeIntegrated']
         assert digest(ROOT/'docs/art/general/power-icons'/approved['file']) == approved['sha256']
-    if version in ('0.17.1', '0.17.2'):
+    if version in ('0.17.1', '0.17.2', '0.17.3'):
         cannon = (ROOT/'src/KingdomGeneral/Powers/GeneralArtilleryTowerPower.cs').read_text('utf-8')
         assert 'EffectAmount, GeneralTowerDamage.CannonAction' in cannon
         assert 'EffectAmount * 2' not in cannon
@@ -91,7 +91,7 @@ def main():
         for name in NAMES:
             current = texts[name].split('## 12. 工作记录')[0]
             assert '实际8/16/24/24' not in current and '再加一次自身炮塔增伤' not in current
-    if version == '0.17.2':
+    if version in ('0.17.2', '0.17.3'):
         assert card_audit['smoke']['generalHoverTipCases'] == 888
         icons = json.loads((ROOT/'docs/art/general/power-icons/sources.json').read_text('utf-8'))
         assert icons['activeMasterCount'] == 4
@@ -293,18 +293,42 @@ def main():
         '三文档正文维护/运行时精确审计': ['## 优先工作守则', '### 7.1 三份文档', '**文档维护约定'],
         '验收/发布/部署清理与旧ZIP保持': ['## 部署与下一步', '## 10.', '### 构建、临时部署'],
     }
-    if version in ('0.17.0', '0.17.1', '0.17.2'):
+    if version in ('0.17.0', '0.17.1', '0.17.2', '0.17.3'):
         markers.update({
             '联合阵线3→2费/防御塔牌额外行动': ['- 联合阵线为', '联合阵线为', '联合阵线：'],
             '建筑大师独立队列/捕获战斗/异步续行': ['- 建筑大师保留', '建筑大师保留', '建筑大师：'],
             '四种联机手势/原生格式/接口与待验范围': ['- 联机宝箱手势', '联机宝箱手势', '联机宝箱手势'],
             '联合阵线认可图标/角色脸部简化/剩余缺图': ['- 自创机制图标', '联合阵线图标使用', '联合阵线图标使用'],
         })
-    if version == '0.17.2':
+    if version in ('0.17.2', '0.17.3'):
         markers.update({
             '无格挡牌过滤/98牌基础升级状态与词条': ['- 卡牌悬浮词条', '卡牌悬浮词条', '卡牌悬浮词条'],
             '8兵种卡牌及实体介绍/当前生命/升级兵种': ['- 士兵悬浮词条', '士兵悬浮词条', '士兵悬浮词条'],
             '诅咒定稿接入/4图80项/38用途与2缺口': ['- 自创机制图标', '机制图标当前实现', '### 非英雄Power图标'],
+        })
+    if version == '0.17.3':
+        compat = json.loads((ROOT/'docs/reference/beta-compatibility-v0.17.3.json').read_text('utf-8'))
+        manifest = json.loads((ROOT/'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))
+        assert manifest['min_game_version'] == compat['game']['version'] == '0.113.0'
+        assert manifest['dependencies'] == [{'id': 'BaseLib', 'min_version': '3.4.8'}]
+        assert compat['baseLib']['version'] == '3.4.8' and len(compat['baseLib']['files']) == 5
+        assert compat['game']['build'] == '26625880' and compat['game']['commit'] == '16ac0fe3'
+        assert compat['validation']['fullSmokePassed'] and compat['validation']['gameplayDataUnchanged']
+        assert compat['validation']['userGameTested'] == deployment.get('gameAccepted', False)
+        if not deployment.get('gameAccepted', False):
+            assert not compat['publication']['updated']
+        assert card_audit['smoke']['selectionPosterCases'] == 7
+        assert card_audit['smoke']['soldierRetaliationCases'] == 89
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert all(k in current for k in ['DamageTargetData', 'SetIsInteractableInternal',
+                'DoRandomCharacterChange', 'BaseLibCompatibilityHelper', '0.113.0', '3.4.8'])
+            assert '1—3重复图标、≥4数字加图标' not in current
+            assert '1—3重复符号、≥4数字加符号' not in current
+        markers.update({
+            '新版beta死亡/伤害/士兵显示/选择及海报入口': ['- 新版beta适配', '新版beta适配', '新版beta适配'],
+            'BaseLib3.4.8及兼容助手完整安装与依赖边界': ['- BaseLib关联', 'BaseLib关联', 'BaseLib关联'],
+            '新版回归/原生探针/用户实测及发布边界': ['- 适配验证', '适配验证', '适配验证'],
         })
     acceptance_record = ROOT/f'docs/reference/acceptance-v{version}.json'
     if acceptance_record.exists():

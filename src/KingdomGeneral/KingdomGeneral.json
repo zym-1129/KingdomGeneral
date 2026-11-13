@@ -2,16 +2,16 @@
   "id": "KingdomGeneral",
   "name": "王国保卫战：将军",
   "author": "KingdomGeneral Mod Project",
-  "description": "补齐卡牌与士兵的悬浮词条，隐藏无格挡牌的格挡说明，接入诅咒图标。",
-  "version": "0.17.2",
-  "min_game_version": "0.111.0",
+  "description": "适配杀戮尖塔2 v0.113.0 beta与BaseLib 3.4.8，保留将军现有玩法。",
+  "version": "0.17.3",
+  "min_game_version": "0.113.0",
   "has_pck": false,
   "has_dll": true,
   "affects_gameplay": true,
   "dependencies": [
     {
       "id": "BaseLib",
-      "min_version": "3.4.7"
+      "min_version": "3.4.8"
     }
   ]
 }

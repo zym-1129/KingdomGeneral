@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Reflection;
 using System.Runtime.Loader;
 using System.Runtime.CompilerServices;
@@ -40,11 +40,11 @@ var names = new[]
     "Characters.Ironclad", "Cards.StrikeIronclad", "Cards.DefendIronclad", "Cards.Bash", "Cards.Decay", "Cards.Burn", "Cards.DodgeAndRoll", "Powers.BlockNextTurnPower",
     "Cards.Break", "Cards.Neutralize", "Cards.Suppress", "Cards.Unleash", "Cards.Protector", "Cards.FallingStar", "Cards.MeteorShower", "Cards.Dualcast", "Cards.Quadcast", "Cards.Doubt",
     "Relics.BurningBlood", "Relics.StrikeDummy", "Relics.TouchOfOrobas", "Powers.FastenPower",
-    "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
+    "Characters.Fool", "Characters.Silent", "Characters.Defect", "Characters.Necrobinder", "Characters.Regent",
     "Events.Neow", "Events.Darv", "Events.Tezcatara", "Events.Orobas", "Events.Pael", "Events.Nonupeipe", "Events.Tanx", "Events.Vakuu", "Events.TheArchitect",
     "CardPools.IroncladCardPool", "CardPools.ColorlessCardPool", "RelicPools.IroncladRelicPool", "PotionPools.IroncladPotionPool",
     "Powers.VulnerablePower", "Powers.StrengthPower", "Powers.WeakPower", "Powers.ArtifactPower", "Powers.DexterityPower", "Powers.PoisonPower", "Powers.VigorPower", "Powers.AccelerantPower", "Powers.MinionPower", "Powers.ThornsPower", "Powers.PersonalHivePower", "Powers.BackAttackLeftPower", "Powers.BackAttackRightPower", "Powers.SurroundedPower", "Powers.FrailPower", "Powers.ShadowmeldPower", "Powers.UnmovablePower", "Monsters.TwigSlimeS", "Monsters.Osty", "Powers.DieForYouPower", "Enchantments.Instinct", "Enchantments.Nimble",
-    "Acts.Overgrowth", "Acts.Hive", "Acts.Glory", "Singleton.MultiplayerScalingModel"
+    "Acts.Overgrowth", "Acts.Hive", "Acts.Glory", "MultiplayerScalingModel"
 };
 var abstractModel = game.GetType("MegaCrit.Sts2.Core.Models.AbstractModel", throwOnError: true)!;
 var customModels = mod.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)).ToArray();
@@ -317,7 +317,7 @@ void CheckDescription(object card, JsonElement definition, bool upgraded)
         Require(Regex.Matches(StripTags(rendered), "法术").Count == 1 && Regex.Matches(StripTags(rendered), "冷却3").Count == 1,
             "Spell and Cooldown3 append exactly once through keyword attributes.");
     }
-    Require(StripTags(rendered).Contains(StripTags(expected)), "Displayed current effect: " + Read(card, "DesignId"));
+    Require(StripTags(rendered).Contains(StripTags(expected)), "Displayed current effect: " + Read(card, "DesignId") + " expected=" + expected + " actual=" + rendered);
     foreach (var keyword in definition.GetProperty("standardKeywords").EnumerateArray())
     {
         var word = keyword.GetString() == "Exhaust" ? "消耗" : "保留";
@@ -396,7 +396,7 @@ Dictionary<string, string> ReadPckTranslations(string path)
 
 static string StripTags(string text)
 {
-    text = Regex.Replace(text, @"\{energyPrefix:energyIcons\((\d+)\)\}", m => int.Parse(m.Groups[1].Value) >= 4 ? m.Groups[1].Value : "");
+    text = Regex.Replace(text, @"\{energyPrefix:energyIcons\((\d+)\)\}", m => int.Parse(m.Groups[1].Value) >= 5 ? m.Groups[1].Value : "");
     text = Regex.Replace(text, @"\[img[^\]]*\].*?\[/img\]", "");
     return Regex.Replace(text, "\\[.*?\\]", "");
 }

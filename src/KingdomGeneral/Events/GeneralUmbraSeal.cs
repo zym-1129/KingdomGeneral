@@ -35,7 +35,7 @@ public sealed class GeneralUmbraSeal : GeneralEvent
             SetEventState(InitialDescription, GenerateInitialOptions());
             return;
         }
-        await CreatureCmd.LoseMaxHp(new BlockingPlayerChoiceContext(), Owner.Creature, 6, false);
+        await CreatureCmd.LoseMaxHp(new BlockingPlayerChoiceContext(), Owner.Creature, 6, null);
         await CardPileCmd.RemoveFromDeck(selected);
         Finish("SEAL");
     }

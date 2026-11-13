@@ -25,12 +25,28 @@ internal static class SpellCombatChecks
     {
         var harmony = new Harmony("KingdomGeneral.HeadlessSpellChecks");
         EnableHeadlessLogging();
+        var draw = AccessTools.Method(typeof(CardPileCmd), "DrawInternal");
+        harmony.Patch(AccessTools.Method(draw.GetCustomAttribute<System.Runtime.CompilerServices.AsyncStateMachineAttribute>()!.StateMachineType, "MoveNext"),
+            transpiler: new HarmonyMethod(typeof(SpellCombatChecks), nameof(NoNativeDebugAudio)));
         harmony.Patch(AccessTools.PropertyGetter(typeof(MegaCrit.Sts2.Core.Saves.SaveManager), "Instance"),
             prefix: new HarmonyMethod(typeof(SpellCombatChecks), nameof(NoTestSaveManager)));
         GeneralCooldownPile.Register();
         GeneralSpellKeywords.Register();
         GeneralCombatPatches.Register();
         SetupLocalizationAndPiles(harmony);
+    }
+
+    private static IEnumerable<CodeInstruction> NoNativeDebugAudio(IEnumerable<CodeInstruction> instructions)
+    {
+        foreach (var instruction in instructions)
+        {
+            // This debug-only singleton now initializes Godot StringName even
+            // in TestMode. Suppress only the sound request, never the draw.
+            if (instruction.operand is MethodInfo method && method.Name == "get_Instance"
+                && method.DeclaringType?.FullName == "MegaCrit.Sts2.Core.Audio.Debug.NDebugAudioManager")
+            { instruction.opcode = System.Reflection.Emit.OpCodes.Ldnull; instruction.operand = null; }
+            yield return instruction;
+        }
     }
 
     public static void EnableHeadlessLogging()
@@ -237,9 +253,9 @@ internal static class SpellCombatChecks
         // with an unused null unlock fixture, keeping the test ModelDb minimal.
         var constructor = typeof(Player).GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic)
             .Single(c => c.GetParameters().Length == 15);
-        return (Player)constructor.Invoke(new object?[] { character ?? ModelDb.Character<General>(), id,
+        return TestPlayerCollection.Register((Player)constructor.Invoke(new object?[] { character ?? ModelDb.Character<General>(), id,
             75, 75, 3, 99, 3, 0, new MegaCrit.Sts2.Core.Runs.RelicGrabBag(), null,
-            null, null, null, null, null });
+            null, null, null, null, null }));
     }
 
     internal static void SetTurnState(object? value) => typeof(CombatManager)

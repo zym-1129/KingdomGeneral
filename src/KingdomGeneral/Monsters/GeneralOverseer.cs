@@ -3,6 +3,7 @@ using KingdomGeneral.Encounters;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -36,7 +37,7 @@ public sealed class GeneralOverseer : GeneralEventMonster
         }
         await animation.Finish();
     }
-    public override Task AfterDeath(PlayerChoiceContext context, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+    public override Task AfterDeath(PlayerChoiceContext context, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
     {
         if (creature == Creature && !wasRemovalPrevented && !Creature.IsAlive
             && CombatState.Encounter is GeneralOverseerEncounter encounter) encounter.MarkDefeated();

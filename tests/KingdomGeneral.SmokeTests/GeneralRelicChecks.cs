@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using BaseLib.Abstracts;
 using HarmonyLib;
 using KingdomGeneral.Cards;
@@ -85,7 +85,7 @@ internal static class GeneralRelicChecks
         { Card = card, Player = player, Target = null, IsAutoPlay = false, ResultPile = pile ?? PileType.Discard, PlayIndex = index, PlayCount = count, Resources = default };
         T Card<T>() where T : CardModel => (T)state.CreateCard(ModelDb.Card<T>(), player);
 
-        using var selector = CardSelectCmd.PushSelector(new Selector());
+        using var selector = MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector());
         foreach (var kind in Enum.GetValues<GeneralTowerKind>())
         {
             Reset(); Selector.Index = (int)kind;

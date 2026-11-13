@@ -154,7 +154,7 @@ internal static class MultiplayerCardChecks
             var players = new[] { caster, Add(state, 2, ModelDb.Character<Ironclad>()), Add(state, 3, ModelDb.Character<Necrobinder>()), Add(state, 4, ModelDb.Character<Regent>()) };
             var choices = new TowerSelector();
             var card = New<GeneralAllianceOath>(state, caster, upgraded);
-            using (CardSelectCmd.PushSelector(choices)) await Cast(card);
+            using (MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(choices)) await Cast(card);
             Check(choices.Owners.SequenceEqual(players), "Four independent native selection menus are owned by their respective recipients.");
             for (var i = 0; i < players.Length; i++)
             {
@@ -172,7 +172,7 @@ internal static class MultiplayerCardChecks
             foreach (var player in players)
                 foreach (var kind in Enum.GetValues<GeneralTowerKind>())
                     if (GeneralTowerCmd.Get(player, kind) is null) await GeneralTowerCmd.Build(context, player, kind, null);
-            using (CardSelectCmd.PushSelector(new RejectSelector())) await Cast(card);
+            using (MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new RejectSelector())) await Cast(card);
             Check(players.All(p => p.Creature.GetPowerAmount<GeneralArchitectPower>() == (upgraded ? 6 : 4))
                 && players.All(p => Enum.GetValues<GeneralTowerKind>().All(k => GeneralTowerCmd.Get(p, k)!.Level == 1)), "Full tower slots skip selection/build but stack permanent damage, never upgrade existing towers.");
             foreach (var player in players)
@@ -184,7 +184,7 @@ internal static class MultiplayerCardChecks
             var ally = Add(state, 2, ModelDb.Character<Defect>()); var dead = Add(state, 3); dead.Creature.SetCurrentHpInternal(0);
             await GeneralTowerCmd.Build(context, caster, GeneralTowerKind.Archers, null);
             await GeneralTowerCmd.Build(context, ally, GeneralTowerKind.Barracks, null);
-            using (CardSelectCmd.PushSelector(new FirstEmptySelector())) await Cast(New<GeneralAllianceOath>(state, caster));
+            using (MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new FirstEmptySelector())) await Cast(New<GeneralAllianceOath>(state, caster));
             Check(caster.Creature.GetPower<GeneralArcherTowerPower>()!.Level == 1 && caster.Creature.HasPower<GeneralBarracksTowerPower>()
                 && ally.Creature.HasPower<GeneralArcherTowerPower>() && ally.Creature.GetPower<GeneralBarracksTowerPower>()!.Level == 1,
                 "Partly occupied tower menus contain only empty slots; existing I towers stay I.");

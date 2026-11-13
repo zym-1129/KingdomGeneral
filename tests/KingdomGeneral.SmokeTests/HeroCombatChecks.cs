@@ -31,7 +31,7 @@ internal static class HeroCombatChecks
     {
         var cases = 0;
         var context = new ThrowingPlayerChoiceContext();
-        using var selection = CardSelectCmd.PushSelector(new FirstSelector());
+        using var selection = MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new FirstSelector());
         // Independent instant-effect oracle, not read from the implementation.
         var expected = new[] {
             (GeneralHero.Gerald,0,0,1,8,10,0,0,0,0,0,0),
@@ -154,7 +154,7 @@ internal static class HeroCombatChecks
         enemy.LoseBlockInternal(enemy.Block); var first=SpellCombatChecks.AddEnemy(state,1);var second=SpellCombatChecks.AddEnemy(state,15);hp=enemy.CurrentHp;
         await CreatureCmd.Damage(context,first,2,ValueProp.Move,player.Creature,strike,null);
         Check(second.IsDead && enemy.CurrentHp==hp-40 && enemy.GetPowerAmount<PoisonPower>()==4,$"Bonehart death explosions chain once per enemy without poison recursion: secondDead={second.IsDead}, hp={enemy.CurrentHp}, before={hp}, poison={enemy.GetPowerAmount<PoisonPower>()}");
-        await GeneralHeroCmd.Active(player)!.AfterDeath(context,first,false,0);
+        await GeneralHeroCmd.Active(player)!.AfterDeath(context,first,null,false,0);
         Check(enemy.CurrentHp==hp-40,"Duplicate death event cannot explode again");
 
         // NullRunState has no local audio/UI player. Gold logic and modifier

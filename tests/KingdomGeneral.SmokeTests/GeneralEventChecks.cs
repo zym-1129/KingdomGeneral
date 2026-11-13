@@ -20,7 +20,6 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.Models.Singleton;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
@@ -56,12 +55,11 @@ internal static class GeneralEventChecks
             prefix: new HarmonyLib.HarmonyMethod(typeof(GeneralEventChecks), nameof(CaptureAnimation)));
         foreach (var name in new[] { "InitialPortraitPath", "VisualsPath" })
             assetRoutes.CreateClassProcessor(typeof(CustomEventModel).Assembly.GetType("BaseLib.Abstracts." + name, true)!).Patch();
-        assetRoutes.CreateClassProcessor(typeof(CustomEncounterModel).GetNestedType("ScenePathPatch", BindingFlags.NonPublic)!).Patch();
         foreach (var e in events)
             Check((string)typeof(EventModel).GetProperty("InitialPortraitPath", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(e)!
                 == e.CustomInitialPortraitPath, "Actual native portrait getter routes to the approved event illustration.");
         Check((string)typeof(EncounterModel).GetProperty("ScenePath", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(canonicalEncounter)!
-            == canonicalEncounter.CustomScenePath,
+            == "res://scenes/encounters/exoskeletons_weak.tscn",
             "Actual native encounter getter routes to the verified three-slot scene.");
         foreach (var m in models.OfType<GeneralEventMonster>())
             Check(m.CustomVisualPath is null && !m.AssetPaths.Any(p => p.Contains("creature_visuals/")),
@@ -97,7 +95,7 @@ internal static class GeneralEventChecks
         new HarmonyLib.Harmony("KingdomGeneral.HeadlessEventRewards").Patch(
             typeof(CardRewardAlternative).GetMethod("Generate")!,
             prefix: new HarmonyLib.HarmonyMethod(typeof(GeneralEventChecks), nameof(NoControllerAlternatives)));
-        using var selector = CardSelectCmd.PushSelector(new Selector());
+        using var selector = MegaCrit.Sts2.Core.CardSelection.CardSelectorStack.SetTestSelector(new Selector());
         async Task<(GeneralUmbraSeal Event, Player Player)> Seal(int hp = 75, int max = 75)
         {
             var player = SpellCombatChecks.MakePlayer(100);
@@ -324,15 +322,15 @@ internal static class GeneralEventChecks
     {
         foreach (var player in players) GeneralFeedbackChecks.InitializeUnlocks(player, true);
         var rng = new RunRngSet("GENERAL-EVENT-TEST");
-        var ctor = typeof(RunState).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance).Single(c => c.GetParameters().Length == 9);
+        var ctor = typeof(RunState).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance).Single(c => c.GetParameters().Length == 10);
         var run = (RunState)ctor.Invoke([players,
             new ActModel[] { ModelDb.Act<Overgrowth>().ToMutable(), ModelDb.Act<Hive>().ToMutable(), ModelDb.Act<Glory>().ToMutable() },
-            Array.Empty<ModifierModel>(), MegaCrit.Sts2.Core.Runs.GameMode.Standard, 0,
+            Array.Empty<ModifierModel>(), MegaCrit.Sts2.Core.Runs.GameMode.Standard, false, 0,
             rng, new MegaCrit.Sts2.Core.Odds.RunOddsSet(rng.UnknownMapPoint), new RelicGrabBag(), 0]);
         typeof(RunState).GetProperty("BadgeModels")!.SetValue(run, Array.Empty<BadgeModel>());
-        var scaling = (MultiplayerScalingModel)ModelDb.Singleton<MultiplayerScalingModel>().MutableClone();
-        scaling.Initialize(run);
-        typeof(RunState).GetProperty("MultiplayerScalingModel")!.SetValue(run, scaling);
+        var scaling = (MultiplayerScalingModel)ModelDb.RunModel<MultiplayerScalingModel>().MutableClone();
+        scaling.OnRunCreated(run);
+        typeof(RunState).GetProperty("RunModels")!.SetValue(run, new RunModel[] { scaling });
         foreach (var player in players)
         {
             typeof(Player).GetProperty("RunState")!.SetValue(player, run);

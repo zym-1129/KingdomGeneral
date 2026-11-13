@@ -1,0 +1,44 @@
+{
+  "version": "0.17.3",
+  "status": "installed-awaiting-user-test",
+  "implementationCommit": null,
+  "userInstruction": "临时部署，我来测试",
+  "installedAt": "2026-11-13T12:49:12.6690224+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99220480,
+      "sha256": "58095755c7968e79f67ec9bd700e6de40310ad09ce51fd4db5c80c58ce03bb0c"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 438,
+      "sha256": "3ea22a54b09aebbebda36d6016fea920db651be8f90fee385673a473175c5da9"
+    }
+  ],
+  "baselineBefore": ".work/deployment/game-deploy-0173-before.json",
+  "baselineAfter": ".work/deployment/game-deploy-0173-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 318,
+  "gameFileSetVerified": 225,
+  "gameAccepted": false,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "rebuildPerformed": true,
+  "acceptedTag": null,
+  "workshop": {
+    "itemId": "3824434334",
+    "installedVersion": "0.17.2",
+    "modified": false,
+    "subscriptionChanged": false,
+    "duplicatePolicy": "Native ModManager chooses the higher semantic version for duplicate IDs; local 0.17.3 over workshop 0.17.2"
+  },
+  "compatibilityRecord": "docs/reference/beta-compatibility-v0.17.3.json",
+  "gameAcceptance": {
+    "confirmed": false,
+    "cleanupPerformed": false
+  },
+  "cleanupInstruction": "用户测试结束并退出游戏后，核验本轮回执、执行Remove并核对cleanup基线；收到明确保留部署指令时跳过清理。"
+}

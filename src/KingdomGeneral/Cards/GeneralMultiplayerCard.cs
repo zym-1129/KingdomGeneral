@@ -86,8 +86,7 @@ public abstract class GeneralMultiplayerCard(string id) : GeneralCard(id)
                 await GeneralSoldierCmd.Summon(context, player, 3);
             else if (DesignId == "GENERAL_ALLIANCE_OATH")
             {
-                var branch = new BranchingPlayerChoiceContext(this, LocalContext.NetId ?? Owner.NetId,
-                    GameActionType.Combat, context);
+                var branch = new BranchingPlayerChoiceContext(this, LocalContext.NetId ?? Owner.NetId, context);
                 branch.PushModel(this);
                 await branch.AssignTaskAndWaitForPauseOrCompletion(BuildForPlayer(branch, player, state));
             }

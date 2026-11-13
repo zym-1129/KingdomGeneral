@@ -17,7 +17,7 @@ public sealed class GeneralOverseerEncounter : CustomEncounterModel, ILocalizati
     public override bool IsValidForAct(ActModel act) => false;
     public override bool ShouldGiveRewards => false;
     public override string CustomBgm => GeneralOverseerPresentation.MusicId;
-    public override string CustomScenePath => "res://scenes/encounters/exoskeletons_weak.tscn";
+    protected override string ScenePath => "res://scenes/encounters/exoskeletons_weak.tscn";
     public override bool HasScene => true;
     public override IReadOnlyList<string> Slots => ["first", "second", "third"];
     public override string CustomRunHistoryIconPath => "res://images/powers/missing_power.png";
