@@ -229,10 +229,11 @@
   "publication": {
     "updated": true,
     "steamPublishedVersion": "0.17.3",
-    "githubPushed": false,
+    "githubPushed": true,
     "zipUpdated": false,
-    "acceptanceTagCreated": false,
-    "steamRecord": "docs/reference/steam-workshop-v0.17.3.json"
+    "acceptanceTagCreated": true,
+    "steamRecord": "docs/reference/steam-workshop-v0.17.3.json",
+    "githubRecord": "docs/reference/github-sync-v0.17.3.json"
   },
   "limitation": "用户确认当前v0.17.3包试玩无问题；完整旧存档迁移和所有双端联机组合未因此视作专项验收。发布阶段复用已测字节，不重新构建。",
   "evidence": {

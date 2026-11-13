@@ -323,6 +323,7 @@ def main():
                 assert '尚未获本轮游戏反馈' not in current
                 assert '等待本轮游戏反馈' not in current
                 assert 'v0.17.3兼容候选' not in current
+                assert '当前v0.17.2' not in current and '当前本地兼容候选v0.17.3' not in current
             if compat['publication']['updated']:
                 published = json.loads((ROOT/'docs/reference/steam-workshop-v0.17.3.json').read_text('utf-8'))
                 config = json.loads((ROOT/'docs/releases/workshop.json').read_text('utf-8'))

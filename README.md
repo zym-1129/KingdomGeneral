@@ -37,7 +37,7 @@ v0.17.3已更新到原Steam工坊条目，适配beta v0.113.0与BaseLib3.4.8。B
 
 v0.17.3的完整改动说明、介绍、内容总大小及BaseLib前置均已从远端核对。本地手动部署已清理；订阅下载后的再次游戏测试与本次手动版验收分别记录。见[工坊发布记录](docs/reference/steam-workshop-v0.17.3.json)及[变更记录](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)。
 
-GitHub现有私有main及v0.17.3附注标签待本轮提交后同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP。当前v0.17.3请通过Steam工坊安装，GitHub自动生成的Source code ZIP是源码归档。见[GitHub同步记录](docs/reference/github-sync-v0.17.3.json)。
+GitHub现有私有main及v0.17.3附注标签已同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP。当前v0.17.3请通过Steam工坊安装，GitHub自动生成的Source code ZIP是源码归档。见[GitHub同步记录](docs/reference/github-sync-v0.17.3.json)。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。

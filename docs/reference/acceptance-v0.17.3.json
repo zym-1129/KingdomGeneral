@@ -2,8 +2,8 @@
   "version": "0.17.3",
   "status": "user-accepted-manual-deployment-removed",
   "implementationCommit": "598a39544ea0739cb4ab55f0b1c3b375e8a69bec",
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "acceptedTag": "v0.17.3",
+  "acceptedCommit": "82136ba7dc4ae05fc97f8275a3e98e0118e8c1f3",
   "gameAcceptance": {
     "confirmed": true,
     "date": "2026-11-13",
@@ -11,9 +11,9 @@
     "scope": "用户确认v0.17.3新版beta适配包试玩无问题；不外推所有旧存档迁移、双端联机或长期平衡",
     "cleanupPerformed": true,
     "keepDeployment": false,
-    "tagStatus": "create-after-verified-commit",
-    "acceptedTag": null,
-    "acceptedCommit": null
+    "tagStatus": "created",
+    "acceptedTag": "v0.17.3",
+    "acceptedCommit": "82136ba7dc4ae05fc97f8275a3e98e0118e8c1f3"
   },
   "runtimeFiles": [
     {

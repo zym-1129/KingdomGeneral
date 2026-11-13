@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "2026-11-13用户确认v0.17.3新版beta适配包试玩无问题；游戏v0.113.0（Build26625880／16ac0fe3）、BaseLib3.4.8及其兼容助手。本地部署已清理，Steam原条目3824434334已更新且完整改动说明已核对；GitHub现有私有main及v0.17.3附注标签待本轮提交后同步。不重建已测DLL、不生成新ZIP、不更改仓库可见性，旧标签和Release草稿保留。",
+  "status": "2026-11-13用户确认v0.17.3新版beta适配包试玩无问题；游戏v0.113.0（Build26625880／16ac0fe3）、BaseLib3.4.8及其兼容助手。本地部署已清理，Steam原条目3824434334已更新且完整改动说明已核对；GitHub现有私有main及v0.17.3附注标签已同步。不重建已测DLL、不生成新ZIP、不更改仓库可见性，旧标签和Release草稿保留。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
