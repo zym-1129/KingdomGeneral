@@ -37,7 +37,7 @@ v0.17.4已验收，修复极速、恐惧模式的将军选角海报和恐惧顶�
 
 v0.17.4发布核验：Steam原条目3824434334已更新且完整改动说明已核对；本地手动部署已清理。订阅下载后的再次测试与本次手动包验收分别记录。见[工坊发布记录](docs/reference/steam-workshop-v0.17.4.json)及[变更记录](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)。
 
-GitHub现有私有main及v0.17.4附注标签待同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP。GitHub自动生成的Source code ZIP是源码归档。见[GitHub同步记录](docs/reference/github-sync-v0.17.4.json)。
+GitHub现有私有main及v0.17.4附注标签已同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP。GitHub自动生成的Source code ZIP是源码归档。见[GitHub同步记录](docs/reference/github-sync-v0.17.4.json)。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。

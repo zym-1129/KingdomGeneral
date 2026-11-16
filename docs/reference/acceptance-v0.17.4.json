@@ -2,8 +2,8 @@
   "version": "0.17.4",
   "status": "user-accepted-manual-deployment-removed",
   "implementationCommit": "008173ee0c4330124b55ed904207cae2dcdce27b",
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "acceptedTag": "v0.17.4",
+  "acceptedCommit": "0975f1342fc7956604d90c0dfc345c092666f958",
   "gameAcceptance": {
     "confirmed": true,
     "date": "2026-11-16",
@@ -11,9 +11,9 @@
     "scope": "用户确认本轮v0.17.4选角修复包测试无问题；不外推全部双端联机、轮换组合和旧存档迁移",
     "cleanupPerformed": true,
     "keepDeployment": false,
-    "tagStatus": "create-after-verified-commit",
-    "acceptedTag": null,
-    "acceptedCommit": null
+    "tagStatus": "created",
+    "acceptedTag": "v0.17.4",
+    "acceptedCommit": "0975f1342fc7956604d90c0dfc345c092666f958"
   },
   "runtimeFiles": [
     {

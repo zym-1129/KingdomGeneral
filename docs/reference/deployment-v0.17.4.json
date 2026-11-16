@@ -27,7 +27,7 @@
   "keepDeployment": false,
   "packageUpdated": false,
   "rebuildPerformed": true,
-  "acceptedTag": null,
+  "acceptedTag": "v0.17.4",
   "workshop": {
     "itemId": "3824434334",
     "installedVersion": "0.17.3",
@@ -44,11 +44,12 @@
     "scope": "用户确认本轮v0.17.4选角修复包测试无问题；不外推全部双端联机、轮换组合和旧存档迁移",
     "cleanupPerformed": true,
     "keepDeployment": false,
-    "tagStatus": "create-after-verified-commit",
-    "acceptedTag": null,
-    "acceptedCommit": null
+    "tagStatus": "created",
+    "acceptedTag": "v0.17.4",
+    "acceptedCommit": "0975f1342fc7956604d90c0dfc345c092666f958"
   },
   "removedAt": "2026-11-16",
   "cleanupBaseline": ".work/deployment/game-deploy-0174-cleanup.json",
-  "acceptanceRecord": "docs/reference/acceptance-v0.17.4.json"
+  "acceptanceRecord": "docs/reference/acceptance-v0.17.4.json",
+  "acceptedCommit": "0975f1342fc7956604d90c0dfc345c092666f958"
 }

@@ -3,9 +3,9 @@
   "scope": "three complete files; current facts checked against sources; historical facts retained",
   "documents": {
     "AGENTS.md": {
-      "bytes": 91277,
+      "bytes": 91261,
       "lines": 227,
-      "sha256": "d0a46833445ca222d3cecf59a704b83fd138a272cc2cdc653d0a26f67eef3800",
+      "sha256": "6c6fcd0c9239767094b4326a9919938586b022872b8939bb77fa89f33192ffdb",
       "headings": [
         {
           "line": 1,
@@ -112,9 +112,9 @@
       ]
     },
     "docs/DEVELOPMENT.md": {
-      "bytes": 416547,
+      "bytes": 416523,
       "lines": 1705,
-      "sha256": "2c0a3546fc5f392c05836355382f695ec2273decca7264c03281bf3d7c4778d4",
+      "sha256": "cadcc4e77018f26dad6f3c22d23c2b599a9e6e7b796bc72110c408b1cf90ae69",
       "headings": [
         {
           "line": 1,
@@ -753,9 +753,9 @@
       ]
     },
     "docs/将军角色设计总览.md": {
-      "bytes": 301896,
+      "bytes": 301872,
       "lines": 3540,
-      "sha256": "f99f8b40def62226faf2482c7bc87fd5645caf091c5ae8ce798d92d73afddec7",
+      "sha256": "d740577a7605f8332122e890ac62a6945e0e99088924e2b931def5fe3451dc7c",
       "headings": [
         {
           "line": 1,

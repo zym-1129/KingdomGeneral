@@ -141,11 +141,14 @@
   "publication": {
     "updated": true,
     "newZip": false,
-    "acceptedTag": null,
+    "acceptedTag": "v0.17.4",
     "latestAccepted": "v0.17.4",
     "workshopAuthorized": true,
     "githubAuthorized": true,
-    "workshopRecord": "docs/reference/steam-workshop-v0.17.4.json"
+    "workshopRecord": "docs/reference/steam-workshop-v0.17.4.json",
+    "githubPushed": true,
+    "acceptanceTagCreated": true,
+    "githubRecord": "docs/reference/github-sync-v0.17.4.json"
   },
   "sourceSha256": {
     "src/KingdomGeneral/Mechanics/GeneralSelectionPoster.cs": "57d2f823ff9d8ae7a4c460a57c888e464fdce4639a6d7bd11d57173ec9fc57b9",
