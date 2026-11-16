@@ -1,0 +1,19 @@
+{
+  "version": "0.17.4",
+  "status": "authorized-pending-push",
+  "repository": "zym-1129/KingdomGeneral",
+  "repositoryUrl": "https://github.com/zym-1129/KingdomGeneral",
+  "privateBefore": true,
+  "visibilityChangeRequested": false,
+  "defaultBranch": "main",
+  "tag": "v0.17.4",
+  "acceptedCommit": null,
+  "mainPushed": false,
+  "tagPushed": false,
+  "newReleaseCreated": false,
+  "zipUpdated": false,
+  "existingDraftReleaseId": 420333643,
+  "credentialStoredInProject": false,
+  "date": "2026-11-16",
+  "implementationCommit": "008173ee0c4330124b55ed904207cae2dcdce27b"
+}

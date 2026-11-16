@@ -1,7 +1,7 @@
 {
   "version": "0.17.4",
   "status": "removed-after-user-acceptance",
-  "implementationCommit": null,
+  "implementationCommit": "008173ee0c4330124b55ed904207cae2dcdce27b",
   "userInstruction": "临时部署，我来测试",
   "installedAt": "2026-11-16T11:33:05.4931062+08:00",
   "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",

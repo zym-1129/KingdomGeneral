@@ -31,11 +31,11 @@
 
 ## 下载与安装
 
-v0.17.4已验收，修复极速、恐惧模式的将军选角海报和恐惧顶部角色名称；Steam原条目3824434334及本版改动说明待上传核验。已测环境为beta v0.113.1与BaseLib3.4.8，最低要求仍0.113.0/3.4.8。BaseLib需完整安装自身DLL/PCK/JSON及BaseLibCompatibilityHelper的DLL/JSON，共5文件；将军包只含自己的DLL/JSON。不需要RitsuLib或CrossVersionCompat。
+v0.17.4已验收，修复极速、恐惧模式的将军选角海报和恐惧顶部角色名称；Steam原条目3824434334已更新且完整改动说明已核对。已测环境为beta v0.113.1与BaseLib3.4.8，最低要求仍0.113.0/3.4.8。BaseLib需完整安装自身DLL/PCK/JSON及BaseLibCompatibilityHelper的DLL/JSON，共5文件；将军包只含自己的DLL/JSON。不需要RitsuLib或CrossVersionCompat。
 
 已上传至[Steam创意工坊：王国保卫战·将军](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)，并设为公开，依赖BaseLib。介绍已声明大部分内容由AI辅助生成制作、项目不用于盈利。使用工坊版时先订阅BaseLib和将军；如果已有手动版，退出游戏后将手动版移出mods目录，避免重复加载。
 
-v0.17.4发布核验：Steam原条目3824434334及本版改动说明待上传核验；本地手动部署已清理。订阅下载后的再次测试与本次手动包验收分别记录。见[工坊发布记录](docs/reference/steam-workshop-v0.17.4.json)及[变更记录](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)。
+v0.17.4发布核验：Steam原条目3824434334已更新且完整改动说明已核对；本地手动部署已清理。订阅下载后的再次测试与本次手动包验收分别记录。见[工坊发布记录](docs/reference/steam-workshop-v0.17.4.json)及[变更记录](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)。
 
 GitHub现有私有main及v0.17.4附注标签待同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP。GitHub自动生成的Source code ZIP是源码归档。见[GitHub同步记录](docs/reference/github-sync-v0.17.4.json)。
 
