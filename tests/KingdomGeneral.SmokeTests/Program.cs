@@ -81,7 +81,7 @@ Require(deck.Count(card => card.GetType().Name == "GeneralStrike") == 4 && deck.
 Require(((IEnumerable)Get("StartingRelics")).Cast<object>().Single().GetType().Name == "GeneralElynieTear", "General starts with the Tear of Elynie.");
 foreach (var property in new[] { "CardPool", "RelicPool", "PotionPool" }) Require(Get(property) is not null, "Pool lookup: " + property);
 var loc = ((IEnumerable)Get("Localization")).Cast<object>().ToArray();
-Require(loc.Length == 14, "Embedded localization loads from the actual assembly.");
+Require(loc.Length == 15, "Embedded localization loads from the actual assembly, including the Dread shortTitle.");
 var customCharacters = (IEnumerable)baseLib.GetType("BaseLib.Patches.Content.CustomContentDictionary", throwOnError: true)!.GetField("CustomCharacters")!.GetValue(null)!;
 Require(customCharacters.Cast<object>().Contains(model), "The actual BaseLib constructor registers the character.");
 var pool = Get("CardPool");
@@ -117,6 +117,12 @@ InitializeTestLocalization(translations);
 SpellCombatChecks.Setup();
 var generalUICases = GeneralUIChecks.Setup(baseLib);
 MechanismPowerIconChecks.Setup();
+if (Environment.GetEnvironmentVariable("KG_MODE_SELECTION_ONLY") == "1")
+{
+    Console.WriteLine("Mode selection checks: " + Assembly.GetExecutingAssembly().GetType("ModeSelectionChecks", true)!
+        .GetMethod("Run")!.Invoke(null, null));
+    return;
+}
 if (Environment.GetEnvironmentVariable("KG_HOVER_ONLY") == "1")
 {
     GeneralHoverTipChecks.SetupCaches();
@@ -214,11 +220,13 @@ var multiplayerCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetT
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var selectionPosterCases = (int)Assembly.GetExecutingAssembly().GetType("SelectionPosterChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
+var modeSelectionCases = (int)Assembly.GetExecutingAssembly().GetType("ModeSelectionChecks", true)!
+    .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("CharacterAnimationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, generalHoverTipCases, architectChoiceCases, handAssetCases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    modeSelectionCases, selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -361,7 +369,11 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     // ancient table omits common PROCEED keys required by the ending option.
     tables.Add("relics", Activator.CreateInstance(locTable, new object?[] { "relics", ReadPckTranslations("localization/zhs/relics.json"), null })!);
     tables.Add("potions", Activator.CreateInstance(locTable, new object?[] { "potions", ReadPckTranslations("localization/zhs/potions.json"), null })!);
-    foreach (var table in new[] { "events", "encounters", "card_selection", "gameplay_ui", "characters", "enchantments" })
+    var characters = ReadPckTranslations("localization/zhs/characters.json");
+    foreach (var value in loc.Cast<ITuple>())
+        characters[(string)Read(Read(model, "Id"), "Entry") + "." + value[0]] = (string)value[1]!;
+    tables.Add("characters", Activator.CreateInstance(locTable, new object?[] { "characters", characters, null })!);
+    foreach (var table in new[] { "events", "encounters", "card_selection", "gameplay_ui", "enchantments" })
         tables.Add(table, Activator.CreateInstance(locTable, new object?[] { table, ReadPckTranslations("localization/zhs/" + table + ".json"), null })!);
     var ancientFallback = Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/eng/ancients.json"), null })!;
     tables.Add("ancients", Activator.CreateInstance(locTable, new object?[] { "ancients", ReadPckTranslations("localization/zhs/ancients.json"), ancientFallback })!);

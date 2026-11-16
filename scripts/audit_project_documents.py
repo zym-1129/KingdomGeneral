@@ -68,10 +68,10 @@ def main():
         native = json.loads((ROOT/'docs/reference/native-delayed-block-v0.16.3.json').read_text('utf-8'))
         assert digest(Path(native['assembly'])) == native['assemblySha256']
         assert native['tests'] == 30 and not native['renderingTested']
-    if version in ('0.17.0', '0.17.1', '0.17.2', '0.17.3'):
+    if version in ('0.17.0', '0.17.1', '0.17.2', '0.17.3', '0.17.4'):
         assert card_audit['smoke']['architectChoiceCases'] == 16
         assert card_audit['smoke']['handAssetCases'] == 17
-        assert card_audit['smoke']['mechanismPowerIconCases'] == (80 if version in ('0.17.2', '0.17.3') else 72)
+        assert card_audit['smoke']['mechanismPowerIconCases'] == (80 if version in ('0.17.2', '0.17.3', '0.17.4') else 72)
         united = next(c for c in data['cards'] if c['id'] == 'GENERAL_UNITED_FRONT')
         assert [united['cost'], united['upgraded_cost']] == [3, 2]
         assert united['card_text'] == '每当你打出一张防御塔牌后，触发对应的防御塔效果1次。'
@@ -83,7 +83,7 @@ def main():
         approved = next(e for e in icon['entries'] if e['id'] == 'united-front-v04')
         assert approved['userApproved'] and approved['runtimeIntegrated']
         assert digest(ROOT/'docs/art/general/power-icons'/approved['file']) == approved['sha256']
-    if version in ('0.17.1', '0.17.2', '0.17.3'):
+    if version in ('0.17.1', '0.17.2', '0.17.3', '0.17.4'):
         cannon = (ROOT/'src/KingdomGeneral/Powers/GeneralArtilleryTowerPower.cs').read_text('utf-8')
         assert 'EffectAmount, GeneralTowerDamage.CannonAction' in cannon
         assert 'EffectAmount * 2' not in cannon
@@ -91,7 +91,7 @@ def main():
         for name in NAMES:
             current = texts[name].split('## 12. 工作记录')[0]
             assert '实际8/16/24/24' not in current and '再加一次自身炮塔增伤' not in current
-    if version in ('0.17.2', '0.17.3'):
+    if version in ('0.17.2', '0.17.3', '0.17.4'):
         assert card_audit['smoke']['generalHoverTipCases'] == 888
         icons = json.loads((ROOT/'docs/art/general/power-icons/sources.json').read_text('utf-8'))
         assert icons['activeMasterCount'] == 4
@@ -293,14 +293,14 @@ def main():
         '三文档正文维护/运行时精确审计': ['## 优先工作守则', '### 7.1 三份文档', '**文档维护约定'],
         '验收/发布/部署清理与旧ZIP保持': ['## 部署与下一步', '## 10.', '### 构建、临时部署'],
     }
-    if version in ('0.17.0', '0.17.1', '0.17.2', '0.17.3'):
+    if version in ('0.17.0', '0.17.1', '0.17.2', '0.17.3', '0.17.4'):
         markers.update({
             '联合阵线3→2费/防御塔牌额外行动': ['- 联合阵线为', '联合阵线为', '联合阵线：'],
             '建筑大师独立队列/捕获战斗/异步续行': ['- 建筑大师保留', '建筑大师保留', '建筑大师：'],
             '四种联机手势/原生格式/接口与待验范围': ['- 联机宝箱手势', '联机宝箱手势', '联机宝箱手势'],
             '联合阵线认可图标/角色脸部简化/剩余缺图': ['- 自创机制图标', '联合阵线图标使用', '联合阵线图标使用'],
         })
-    if version in ('0.17.2', '0.17.3'):
+    if version in ('0.17.2', '0.17.3', '0.17.4'):
         markers.update({
             '无格挡牌过滤/98牌基础升级状态与词条': ['- 卡牌悬浮词条', '卡牌悬浮词条', '卡牌悬浮词条'],
             '8兵种卡牌及实体介绍/当前生命/升级兵种': ['- 士兵悬浮词条', '士兵悬浮词条', '士兵悬浮词条'],
@@ -349,6 +349,45 @@ def main():
             '新版beta死亡/伤害/士兵显示/选择及海报入口': ['- 新版beta适配', '新版beta适配', '新版beta适配'],
             'BaseLib3.4.8及兼容助手完整安装与依赖边界': ['- BaseLib关联', 'BaseLib关联', 'BaseLib关联'],
             '新版回归/原生探针/用户实测及发布边界': ['- 适配验证', '适配验证', '适配验证'],
+        })
+    if version == '0.17.4':
+        mode = json.loads((ROOT/'docs/reference/mode-selection-v0.17.4.json').read_text('utf-8'))
+        assert card_audit['smoke']['modeSelectionCases'] == mode['validation']['modeSelectionCases'] == 16
+        assert card_audit['smoke']['selectionPosterCases'] == mode['validation']['selectionPosterCases'] == 10
+        assert mode['validation']['fullSmokePassed'] and mode['validation']['gameplayDataUnchanged']
+        assert characters['shortTitle'] == characters['title'] == '将军' and len(characters) == 15
+        assert mode['game']['version'] == '0.113.1' and mode['game']['build'] == '26660232'
+        assert mode['baseLib']['version'] == '3.4.8' and len(mode['baseLib']['files']) == 5
+        assert len(mode['nativeMethods']) == 6
+        assert len(mode['validation']['renderProbe']['cases']) == 4
+        assert not mode['validation']['renderProbe']['fullScreenUiTested']
+        assert mode['runtimeFiles'] == deployment['runtimeFiles']
+        assert mode['validation']['userGameTested'] == deployment.get('gameAccepted', False)
+        if deployment.get('gameAccepted', False):
+            for text in texts.values():
+                current = text.split('## 12. 工作记录')[0]
+                assert '本地待测v0.17.4' not in current and '等待本轮游戏反馈' not in current
+                assert '本地部署已清理' in current
+        if mode['publication']['updated']:
+            published = json.loads((ROOT/'docs/reference/steam-workshop-v0.17.4.json').read_text('utf-8'))
+            config = json.loads((ROOT/'docs/releases/workshop.json').read_text('utf-8'))
+            assert published['published'] and published['existingItemIdPreserved']
+            assert published['runtimeFiles'] == deployment['runtimeFiles']
+            assert published['remoteVerification']['descriptionExactMatch']
+            assert published['remoteVerification']['changelogFullTextNormalizedMatch']
+            assert config['changeNote'] == (ROOT/'docs/releases/WORKSHOP_CHANGELOG_v0.17.4_ZH.txt').read_text('utf-8')
+            assert config['description'] == (ROOT/'docs/releases/WORKSHOP_DESCRIPTION_ZH.txt').read_text('utf-8')
+            assert config['dependencies'] == [3737335127] and config['visibility'] == 'public'
+            for row in published['contentFiles']:
+                assert digest(ROOT/published['workspace']/'content'/row['file']) == row['sha256']
+        for path, expected in mode['sourceSha256'].items():
+            assert digest(ROOT/path) == expected, path
+        for text in texts.values():
+            current = text.split('## 12. 工作记录')[0]
+            assert all(k in current for k in ['NBlitzScreen', 'NDreadScreen', 'shortTitle', '16项', '10项', '0.113.1', '26660232'])
+        markers.update({
+            '普通/极速/恐惧六入口海报与原生角色名称': ['- 新版beta适配', '新版beta适配', '新版beta适配'],
+            '定稿海报/16项路由名称/4组原生布局边界': ['- 将军人物取材', '选角定稿接入', '**选角海报（v03'],
         })
     acceptance_record = ROOT/f'docs/reference/acceptance-v{version}.json'
     if acceptance_record.exists():

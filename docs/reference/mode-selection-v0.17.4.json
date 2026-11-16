@@ -1,0 +1,156 @@
+{
+  "version": "0.17.4",
+  "date": "2026-11-16",
+  "scope": "Blitz/Dread character selection images and localized names only",
+  "game": {
+    "version": "0.113.1",
+    "build": "26660232",
+    "commit": "d09d48e5",
+    "branch": "public-beta",
+    "files": [
+      {
+        "file": "data_sts2_windows_x86_64/sts2.dll",
+        "sha256": "62ecbe91093e1fa862de4329aac865209dcb297804caf0f0520d92d8c0b4a9c3"
+      },
+      {
+        "file": "data_sts2_windows_x86_64/GodotSharp.dll",
+        "sha256": "0e4897ecdfb31456a97c7d8028dfb8d7dbdc632e2f73fc9b438d7b266a139289"
+      },
+      {
+        "file": "data_sts2_windows_x86_64/0Harmony.dll",
+        "sha256": "ef1898322c9f5c86dc1b0758b272a9c440823b4a41ca9a0b82a3aa6b3d206387"
+      },
+      {
+        "file": "release_info.json",
+        "sha256": "8157f563549c40a03ac60487954b3d3fd6c1177a089d0d4097105d525e776ae6"
+      }
+    ]
+  },
+  "baseLib": {
+    "version": "3.4.8",
+    "files": [
+      {
+        "file": "BaseLib.dll",
+        "sha256": "91fcd9e9d1c9ad2dc45ac270c85e9fc46c584ac3168ca0e648d597fb174dbdf2"
+      },
+      {
+        "file": "BaseLib.json",
+        "sha256": "25f1af4756a10c8a989f727b6292a494f80aa8fc33bdc638b4d1b2d23a189a40"
+      },
+      {
+        "file": "BaseLib.pck",
+        "sha256": "6a1e46c53fd5d8c0e01c2b00f0e9ab7e2d407c0c8064b1b0b1a5ab23bd6111ac"
+      },
+      {
+        "file": "BaseLibCompatibilityHelper.dll",
+        "sha256": "aeaed51bfdf69b26a8e803218a16425bc65cfcfe5bb4c5d5c02b4e38157b389e"
+      },
+      {
+        "file": "BaseLibCompatibilityHelper.json",
+        "sha256": "9dad4cdc47c66d94de8e3e28c203d4d1ecbeb07d04938d7dae48d532acbb0961"
+      }
+    ]
+  },
+  "nativeMethods": [
+    "NCharacterSelectScreen.SelectCharacter",
+    "NCharacterSelectScreen.DoRandomCharacterChange",
+    "NMultiplayerLoadGameScreen.AfterMultiplayerStarted",
+    "NBlitzScreen.SelectCharacter",
+    "NBlitzScreen.DoRandomCharacterChange",
+    "NDreadScreen.SetSelectedCharacterVisuals"
+  ],
+  "rootCause": [
+    "Existing poster postfixes did not cover the independent Blitz and Dread screen classes",
+    "Dread uses CharacterModel.ShortTitle, but the custom character localization lacked shortTitle"
+  ],
+  "localization": {
+    "table": "characters",
+    "key": "KINGDOMGENERAL-GENERAL.shortTitle",
+    "value": "将军",
+    "entries": 15,
+    "registration": "BaseLib ModelLocPatch; no new name label"
+  },
+  "validation": {
+    "redLog": ".work/mode-selection-20261116/red.log",
+    "greenLog": ".work/mode-selection-20261116/green.log",
+    "fullSmokeLog": ".work/update-0174-smoke.log",
+    "fullSmokePassed": true,
+    "modeSelectionCases": 16,
+    "selectionPosterCases": 10,
+    "renderProbe": {
+      "approvedPngLoaded": true,
+      "cases": [
+        {
+          "fillsContainer": true,
+          "mode": "blitz",
+          "parentTransformPreserved": true,
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "fillsContainer": true,
+          "mode": "blitz",
+          "parentTransformPreserved": true,
+          "viewport": [
+            1024,
+            768
+          ]
+        },
+        {
+          "fillsContainer": true,
+          "mode": "dread",
+          "parentTransformPreserved": true,
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "fillsContainer": true,
+          "mode": "dread",
+          "parentTransformPreserved": true,
+          "viewport": [
+            1024,
+            768
+          ]
+        }
+      ],
+      "fullScreenUiTested": false
+    },
+    "gameplayDataUnchanged": true,
+    "userGameTested": true,
+    "limitation": "Local wrapper and layout probes are scoped separately. User accepted the v0.17.4 test package; full multiplayer/rotation combinations and save migration are not separately certified.",
+    "userGameFeedbackDate": "2026-11-16",
+    "userGameFeedbackScope": "用户确认本轮v0.17.4选角修复包测试无问题；不外推全部双端联机、轮换组合和旧存档迁移"
+  },
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99221504,
+      "sha256": "eac597123fd3923d57ae83d15169bb9deeb3f3d03f5b409716ffea06f3ee0dd0"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 466,
+      "sha256": "1cf14aeda67525d7245bcb2261f05fa966a0dd06c8aae51630d7fd9a87cff82d"
+    }
+  ],
+  "deploymentRecord": "docs/reference/deployment-v0.17.4.json",
+  "publication": {
+    "updated": false,
+    "newZip": false,
+    "acceptedTag": null,
+    "latestAccepted": "v0.17.4",
+    "workshopAuthorized": true,
+    "githubAuthorized": true
+  },
+  "sourceSha256": {
+    "src/KingdomGeneral/Mechanics/GeneralSelectionPoster.cs": "57d2f823ff9d8ae7a4c460a57c888e464fdce4639a6d7bd11d57173ec9fc57b9",
+    "src/KingdomGeneral/Localization/zhs/characters.json": "81a54a7e9c23d15791d7e968ac4cb36725d9223ad1b91fc4c1e05b27e90b88ff",
+    "tests/KingdomGeneral.SmokeTests/ModeSelectionChecks.cs": "709c3cc117cff76b1230fbbd9ccc3ac1bc52433fffd797b13064dde5366f9957",
+    "scripts/test_mode_selection_poster_render.py": "aa462313d26f893c1669cea50b10e6faa51a310a4204eb7121e5ae016bc8b3f0",
+    "tests/native/mode_selection_poster_probe.gd": "e010d9fcdb71da22ce590098f2b85472e16fbe8adf61f934781aef4faec93357"
+  }
+}

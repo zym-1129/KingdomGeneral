@@ -19,7 +19,7 @@
 
 ## 当前版本
 
-**v0.17.3**，2026-11-13用户试玩反馈通过。当前包含：
+**v0.17.4**，2026-11-16用户试玩反馈通过。当前包含：
 
 - 98种卡牌：87张常规、4张基础、5张多人、2张先古牌。
 - 英雄驻场与双英雄模式、四系防御塔及12种四级分支。
@@ -27,17 +27,17 @@
 - 6件专属遗物、3种专属药水、2个专属事件。
 - 角色、士兵和事件敌人动画，以及对应卡图、图标和音效。
 
-当前适配环境：Windows Steam版《杀戮尖塔2》v0.113.0 public-beta（Build26625880），BaseLib 3.4.8及其兼容助手；最低要求为0.113.0/3.4.8。v0.111.0＋BaseLib3.4.7仅为v0.17.2历史已测环境，新构建未验证旧版兼容。其他游戏或前置版本的兼容性需要另外验证；完整读档、联机组合和长期平衡仍在持续验证。
+当前适配环境：Windows Steam版《杀戮尖塔2》v0.113.1 public-beta（Build26660232），BaseLib 3.4.8及其兼容助手；最低要求为0.113.0/3.4.8。v0.111.0＋BaseLib3.4.7仅为v0.17.2历史已测环境，新构建未验证旧版兼容。其他游戏或前置版本的兼容性需要另外验证；完整读档、联机组合和长期平衡仍在持续验证。
 
 ## 下载与安装
 
-v0.17.3已更新到原Steam工坊条目，适配beta v0.113.0与BaseLib3.4.8。BaseLib需完整安装自身DLL/PCK/JSON及BaseLibCompatibilityHelper的DLL/JSON，共5文件；将军包只含自己的DLL/JSON。不需要RitsuLib或CrossVersionCompat。
+v0.17.4已验收，修复极速、恐惧模式的将军选角海报和恐惧顶部角色名称；Steam原条目3824434334及本版改动说明待上传核验。已测环境为beta v0.113.1与BaseLib3.4.8，最低要求仍0.113.0/3.4.8。BaseLib需完整安装自身DLL/PCK/JSON及BaseLibCompatibilityHelper的DLL/JSON，共5文件；将军包只含自己的DLL/JSON。不需要RitsuLib或CrossVersionCompat。
 
 已上传至[Steam创意工坊：王国保卫战·将军](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)，并设为公开，依赖BaseLib。介绍已声明大部分内容由AI辅助生成制作、项目不用于盈利。使用工坊版时先订阅BaseLib和将军；如果已有手动版，退出游戏后将手动版移出mods目录，避免重复加载。
 
-v0.17.3的完整改动说明、介绍、内容总大小及BaseLib前置均已从远端核对。本地手动部署已清理；订阅下载后的再次游戏测试与本次手动版验收分别记录。见[工坊发布记录](docs/reference/steam-workshop-v0.17.3.json)及[变更记录](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)。
+v0.17.4发布核验：Steam原条目3824434334及本版改动说明待上传核验；本地手动部署已清理。订阅下载后的再次测试与本次手动包验收分别记录。见[工坊发布记录](docs/reference/steam-workshop-v0.17.4.json)及[变更记录](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)。
 
-GitHub现有私有main及v0.17.3附注标签已同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP。当前v0.17.3请通过Steam工坊安装，GitHub自动生成的Source code ZIP是源码归档。见[GitHub同步记录](docs/reference/github-sync-v0.17.3.json)。
+GitHub现有私有main及v0.17.4附注标签待同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP。GitHub自动生成的Source code ZIP是源码归档。见[GitHub同步记录](docs/reference/github-sync-v0.17.4.json)。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。
@@ -66,7 +66,7 @@ dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100
 
 - [角色、机制及完整卡牌设计](docs/将军角色设计总览.md)
 - [更新记录](CHANGELOG.md)
-- [v0.17.3验收与清理记录](docs/reference/acceptance-v0.17.3.json)
+- [v0.17.4验收与清理记录](docs/reference/acceptance-v0.17.4.json)
 - [历史v0.16.3发行记录](docs/releases/v0.16.3.json)
 - [v0.16.3安装说明](docs/releases/PLAYTEST_README_v0.16.3_ZH.txt)
 

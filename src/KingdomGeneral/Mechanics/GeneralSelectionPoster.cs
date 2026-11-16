@@ -4,9 +4,12 @@ using HarmonyLib;
 using KingdomGeneral.Characters;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
+using MegaCrit.Sts2.Core.Nodes.Screens.Blitz;
+using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
 
 namespace KingdomGeneral.Mechanics;
 
@@ -71,6 +74,9 @@ public static class GeneralSelectionPoster
         harmony.CreateClassProcessor(typeof(SelectionChanged)).Patch();
         harmony.CreateClassProcessor(typeof(RandomSelectionChanged)).Patch();
         harmony.CreateClassProcessor(typeof(MultiplayerLoaded)).Patch();
+        harmony.CreateClassProcessor(typeof(BlitzSelectionChanged)).Patch();
+        harmony.CreateClassProcessor(typeof(BlitzRandomSelectionChanged)).Patch();
+        harmony.CreateClassProcessor(typeof(DreadSelectionChanged)).Patch();
     }
 
     [HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter))]
@@ -98,5 +104,38 @@ public static class GeneralSelectionPoster
     {
         private static void Postfix(Control ____bgContainer) =>
             ReplaceBackground(____bgContainer, ModelDb.Character<General>().Id.Entry);
+    }
+
+    [HarmonyPatch(typeof(NBlitzScreen), nameof(NBlitzScreen.SelectCharacter))]
+    private static class BlitzSelectionChanged
+    {
+        private static void Postfix(NCharacterSelectButton charSelectButton, Control ____bgContainer)
+        {
+            if (charSelectButton.Character is General character) ReplaceBackground(____bgContainer, character.Id.Entry);
+        }
+    }
+
+    [HarmonyPatch(typeof(NBlitzScreen), "DoRandomCharacterChange")]
+    private static class BlitzRandomSelectionChanged
+    {
+        private static void Postfix(Player player, Control ____bgContainer)
+        {
+            if (player.Character is General character) ReplaceBackground(____bgContainer, character.Id.Entry, requireNamed: false);
+        }
+    }
+
+    [HarmonyPatch(typeof(NDreadScreen), "SetSelectedCharacterVisuals")]
+    private static class DreadSelectionChanged
+    {
+        private static void Postfix(CharacterModel characterModel, Control ____bgContainer,
+            CharacterModel? ____rotatingDisplayCharacterOverride, CharacterModel? ____rotatingCharacter)
+        {
+            // Match the native rotation's display priority, including its intermediate animation.
+            // Dread does not name its background child; retain the parent shader and name banner.
+            var displayed = characterModel is RotatingCharacter
+                ? ____rotatingDisplayCharacterOverride ?? ____rotatingCharacter ?? characterModel
+                : characterModel;
+            if (displayed is General character) ReplaceBackground(____bgContainer, character.Id.Entry, requireNamed: false);
+        }
     }
 }

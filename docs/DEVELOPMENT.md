@@ -1,6 +1,6 @@
 # 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档
 
-更新日期：2026-11-13（Asia/Shanghai）。2026-11-13用户确认v0.17.3新版beta适配包试玩无问题；游戏v0.113.0（Build26625880／16ac0fe3）、BaseLib3.4.8及其兼容助手。本地部署已清理，Steam原条目3824434334已更新且完整改动说明已核对；GitHub现有私有main及v0.17.3附注标签已同步。不重建已测DLL、不生成新ZIP、不更改仓库可见性，旧标签和Release草稿保留。
+更新日期：2026-11-16（Asia/Shanghai）。2026-11-16用户确认v0.17.4选角修复包测试无问题；已核查游戏v0.113.1（Build26660232／d09d48e5）、BaseLib3.4.8及其兼容助手。本地部署已清理；Steam原条目3824434334及本版改动说明待上传核验；GitHub现有私有main及v0.17.4附注标签待同步。复用已测DLL和清单，不重建、不生成新ZIP、不改变仓库可见性，旧标签及Release草稿保留。
 
 已验收基线记录（v0.16.3，仅描述当时）：v0.16.3按用户要求对齐原版闪躲翻滚：军团士兵立即10/14、延迟6/8的基础数值不变，延迟值在打出时按敏捷/脆弱/坚定不移及适用遗物锁定，Power数字与说明显示锁定值。在AfterBlockCleared以Unpowered发放，不在下回合重新应用敏捷或脆弱；融入黑暗按原版仍可修正非卡牌格挡。移除v0.16.2动态观察者及待结算CardPlay队列。30项原版对照、修订后的32/14项旧专项、46项平衡检查和全部回归通过；2026-10-22用户已验收v0.16.3，随后为工坊订阅测试明确要求删除手动部署；已按原回执核验并删除两文件及空目录，手动部署已清理，原before核对6本体/8其他Mod和完整集合保持，未改工坊下载内容，等待工坊版游戏反馈。已创建附注标签v0.16.3（a2460b2）；同源试玩ZIP已生成，93,215,788字节，CRC/实际解压/逐文件SHA256及中文说明UTF-8 BOM/CRLF均通过，五份历史ZIP保持原字节。
 
@@ -101,9 +101,9 @@ GeneralCharacterAnimationState是节点专属表现状态：Idle按当前生命�
 
 历史证据（v0.13.36人物阶段）：当时三份文档原条目与正式总状态同步，回读磁盘及git diff核验；4张原创成品与工具原件SHA256一致，5项海报参考和加载图集来源核验，99牌与兵种逐项不变，CSV导出无内容差异、部署目录不存在。人物v01保留开发参考；海报v03于v0.13.35接入、随v0.13.36获包级反馈；所有宽高比等专项不扩大认定，该阶段验收版本为v0.13.36；现行版本/部署见第10节。
 
-选角定稿接入：用户明确“这版可以当选择角色时的海报”，锁定v03原PNG（1672×941，SHA256 d87a060bc2fbec74827d1749612f47a9d086bf50231495bb8f2b006036ff48ba），复制到Assets/CharacterArt/GeneralSelectionPoster.png并内嵌DLL；仅该定稿及sources.json入包，人物/参考/中间版本留docs/art/general。使用DOTNET_ROLL_FORWARD=Major运行已有ilspycmd只读核对现装sts2.dll，确认SelectCharacter、OnLocalCharacterChangedForRandom、AfterMultiplayerStarted都在AnimatedBg下按真实角色Id.Entry命名背景，且_bgContainer为Control。BaseLib现有CustomCharacterSelectBg只提供场景路径，因此保留原生可预加载场景作后备，新增GeneralSelectionPoster后缀只替换当前将军背景，不复制原生UI/大厅逻辑、不改本体或PCK。TextureRect为FullRect、IgnoreSize、KeepAspectCovered、MouseFilter.Ignore；保持比例居中铺满，非原图比例窗口允许裁边，不拉伸。战斗角色现另由v0.13.36接入，其余3角色视觉接口继续占位。
+选角定稿接入（初次v0.13.35，现行六入口见第4节）：用户明确“这版可以当选择角色时的海报”，锁定v03原PNG（1672×941，SHA256 d87a060bc2fbec74827d1749612f47a9d086bf50231495bb8f2b006036ff48ba），复制到Assets/CharacterArt/GeneralSelectionPoster.png并内嵌DLL；仅该定稿及sources.json入包，人物/参考/中间版本留docs/art/general。初次使用已有ilspycmd只读核对当时sts2.dll；旧OnLocalCharacterChangedForRandom已由v0.17.3的DoRandomCharacterChange替代。现装普通/极速选择会命名背景，随机及恐惧背景未命名，须按各自入口判定；_bgContainer仍为Control。BaseLib现有CustomCharacterSelectBg只提供场景路径，因此保留原生可预加载场景作后备，新增GeneralSelectionPoster后缀只替换当前将军背景，不复制原生UI/大厅逻辑、不改本体或PCK。TextureRect为FullRect、IgnoreSize、KeepAspectCovered、MouseFilter.Ignore；保持比例居中铺满，非原图比例窗口允许裁边，不拉伸。战斗角色现另由v0.13.36接入，其余3角色视觉接口继续占位。
 
-验证：Build-General.ps1及SmokeTests Release零警告零错误；新增7项检查从真实DLL读取PNG核对定稿SHA256/签名/尺寸/内嵌来源清单，并实际安装三个Harmony后缀，验证现装私有字段参数绑定，随后仅撤销测试补丁。99模型、198描述、卡牌/对白目录及既有全部回归通过，含5196特效检查；没有把无Godot的模型/补丁检查称为真实画面测试。初次构建缺Helpers命名空间、测试清理误用当前Harmony没有的UnpatchSelf及旧测试版本断言均已修正，最终重跑通过。verify_character_assets.py核对51资源路径、介绍/事件正文及仅DLL/清单包通过；三文档回读、4原创图/参考哈希、99牌与兵种不变及git diff --check通过。海报实现版本为0.13.35，现随0.13.36包获用户整体游戏反馈并已清理；仅DLL/清单，未改存档或本体，不补造v0.13.35游戏验收标签。宽高比/重复切换等专项仍可继续，用户定稿PNG不得自行重画。
+历史验证（v0.13.35/36，现行10项＋16项见第9.2节）：Build-General.ps1及SmokeTests Release零警告零错误；当时新增7项检查从真实DLL读取PNG核对定稿SHA256/签名/尺寸/内嵌来源清单，并实际安装三个Harmony后缀，验证现装私有字段参数绑定，随后仅撤销测试补丁。99模型、198描述、卡牌/对白目录及既有全部回归通过，含5196特效检查；没有把无Godot的模型/补丁检查称为真实画面测试。初次构建缺Helpers命名空间、测试清理误用当前Harmony没有的UnpatchSelf及旧测试版本断言均已修正，最终重跑通过。verify_character_assets.py核对51资源路径、介绍/事件正文及仅DLL/清单包通过；三文档回读、4原创图/参考哈希、99牌与兵种不变及git diff --check通过。海报实现版本为0.13.35，现随0.13.36包获用户整体游戏反馈并已清理；仅DLL/清单，未改存档或本体，不补造v0.13.35游戏验收标签。宽高比/重复切换等专项仍可继续，用户定稿PNG不得自行重画。
 
 历史证据（v0.13.34后的剧情讨论）：当时文档核验通过，从磁盘回读三份修改正文，核对6份本地化来源及71套漫画定义SHA256、175/462覆盖计数；已确认角色介绍、99牌逐项记录及兵种数据与验收提交相同。正式JSON仅同步过期的总状态，export_design_cards.py通过且CSV无内容差异；git diff --check通过，临时部署目录不存在。剧情讨论文档单独提交，不移动v0.13.34标签。
 
@@ -262,7 +262,7 @@ extract_event_monster_animations.py只读现装五代原件；kr_literal_tables.
 
 ## 4. 已实现的关键结算与版本适配
 
-新版beta适配：死亡回调AfterDeath增加CardModel? source；炮塔穿透和士兵独立格挡改接CreatureCmd.Damage的IEnumerable<DamageTargetData>＋ModifyDamageHookType入口，后者仍只替换唯一PetOwner格挡归属读取；士兵显示改接SetIsInteractableInternal，重排使用SetIsInteractable(true, true)。建筑大师的BranchingPlayerChoiceContext改为三参数，从原上下文继承GameActionType，每位队友仍独立排队。魔眼事件直接覆盖原生ScenePath，不再覆盖BaseLib已废弃的CustomScenePath。选角海报分别接收新版SelectCharacter的按钮参数、DoRandomCharacterChange的实际玩家及联机读档入口；随机背景在原生首次等待前替换，保持将军以外角色的流程。
+新版beta适配：死亡回调AfterDeath增加CardModel? source；炮塔穿透和士兵独立格挡改接CreatureCmd.Damage的IEnumerable<DamageTargetData>＋ModifyDamageHookType入口，后者仍只替换唯一PetOwner格挡归属读取；士兵显示改接SetIsInteractableInternal，重排使用SetIsInteractable(true, true)。建筑大师的BranchingPlayerChoiceContext改为三参数，从原上下文继承GameActionType，每位队友仍独立排队。魔眼事件直接覆盖原生ScenePath，不再覆盖BaseLib已废弃的CustomScenePath。选角海报分别接收新版SelectCharacter的按钮参数、DoRandomCharacterChange的实际玩家及联机读档入口；随机背景在原生首次等待前替换，保持将军以外角色的流程。 模式选角修复：v0.17.4沿用已认可v03海报与头像，不生成新图。GeneralSelectionPoster共六个入口：普通SelectCharacter／DoRandomCharacterChange、联机AfterMultiplayerStarted、极速NBlitzScreen.SelectCharacter／DoRandomCharacterChange、恐惧NDreadScreen.SetSelectedCharacterVisuals。恐惧按临时显示覆盖→当前轮换角色→传入角色解析真实画面，保持原生名称横幅、灰度层及轮换/大厅流程；其背景未命名，使用不要求名称的替换。characters新增shortTitle=将军，由BaseLib原生模型本地化注册；极速沿用已有title=将军，不覆盖其他角色或原生模式标题。
 
 BaseLib关联：正式直接前置为BaseLib≥3.4.8；该版本自己的BaseLibCompatibilityHelper也必须完整安装，保留BaseLib的DLL/PCK/JSON及助手DLL/JSON共5个文件。助手属于BaseLib的依赖，不内嵌、不复制进将军包；不新增RitsuLib或CrossVersionCompat依赖，也不靠它们修复将军。依据现装清单与[BaseLib v3.4.8官方说明](https://github.com/Alchyr/BaseLib-StS2/releases/tag/v3.4.8)。
 
@@ -283,9 +283,9 @@ v0.16.3延迟格挡：已从现装sts2.dll核对DodgeAndRoll.OnPlay与BlockNextT
 
 ### 5.1 当前环境
 
-- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，当前用户验收版本v0.17.3，手动部署已清理，附注标签状态见本轮发布记录；不补造更早历史。
+- 工作目录`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`，已有本地Git仓库，首个验收基线v0.2.1，当前用户验收版本v0.17.4（本轮手动部署已清理），标签及发布状态见第10节；不补造更早历史。
 - 项目`src/KingdomGeneral/KingdomGeneral.csproj`，C#/.NET9；已核查SDK9.0.316与PowerShell。Mod ID为KingdomGeneral，独立角色模型，Placeholder仅复用视觉。
-- 游戏`D:/steam/steamapps/common/Slay the Spire 2`，2026-11-13已核查v0.113.0/16ac0fe3、public-beta/Build26625880；BaseLib工坊3737335127，实际3.4.8及其BaseLibCompatibilityHelper0.0.0，5文件齐全。v0.111.0/Build24724944＋BaseLib3.4.7保留为v0.17.2历史验收环境；新构建最低版本0.113.0/3.4.8，旧版兼容不作推定。
+- 游戏`D:/steam/steamapps/common/Slay the Spire 2`，2026-11-16核查v0.113.1/d09d48e5、public-beta/Build26660232；v0.113.0/16ac0fe3/Build26625880为v0.17.3历史验收环境；BaseLib工坊3737335127，实际3.4.8及其BaseLibCompatibilityHelper0.0.0，5文件齐全。v0.111.0/Build24724944＋BaseLib3.4.7保留为v0.17.2历史验收环境；新构建最低版本0.113.0/3.4.8，旧版兼容不作推定。
 - 用户提供sts2.beta与BaseLib3.4.5反编译、其他Mod及旧AI项目为只读参考，现装程序集优先。[接口准备](reference/2026-10-04-source-readiness.md)及[原版统计](reference/sts2-v0.111.0-card-pools.md)保存原核查依据。
 - 产物仅KingdomGeneral.dll/KingdomGeneral.json，has_pck=false；PNG/Ogg及中文表内嵌。当前不需要为此安装导出工具、复制游戏依赖或改PCK。
 
@@ -309,7 +309,7 @@ v0.16.3延迟格挡：已从现装sts2.dll核对DodgeAndRoll.OnPlay与BlockNextT
 
 - `Mechanics/GeneralCombatEffects.cs`：21牌及魔眼原作攻击特效；共享GeneralActionCard及独立动脉打击/天降火雨入口，随机闪电在原生选敌后播放。`scripts/extract_combat_effects.py`＋`kr_plain_literal.py`负责只读提取，`combat_effect_sequences.py`维护阶段时间线，`check_combat_effect_completeness.py`锁定缺阶段回归，`check_combat_effect_presentation.py`锁定尺寸/时长反馈；`test_combat_effect_render.py`及--timeline以两种独立原生探针验证单素材与组合序列、清理。
 
-- `GeneralCharacterAnimations`、`GeneralSelectionPoster`：7套84帧战斗动画及已确认选角海报；`GeneralUIAssets`：头像/能量8PNG及唯一资源缓存归属补丁；`GeneralNonCombatAnimations`：商店2秒/火堆5秒、两PackedScene提前发布；`GeneralMechanismPowerIcons`：冷却/双英雄/联合阵线图标；`GeneralHandAssets`：4张宝箱手势和原生纹理getter。
+- `GeneralCharacterAnimations`、`GeneralSelectionPoster`：7套84帧战斗动画及普通/极速/恐惧/联机读档六入口选角海报；`GeneralUIAssets`：头像/能量8PNG及唯一资源缓存归属补丁；`GeneralNonCombatAnimations`：商店2秒/火堆5秒、两PackedScene提前发布；`GeneralMechanismPowerIcons`：冷却/双英雄/联合阵线图标；`GeneralHandAssets`：4张宝箱手势和原生纹理getter。
 - `GeneralItemArt`与`GeneralEventArt`：27件物品尺寸纹理和2张事件插画，稳定DesignId→精确虚拟路径→提前TakeOverPath；仅扩展既有缓存白名单，不修改原生全局图片或游戏PCK。开发母版、提示词、来源与技术证据分别位于docs/art/general的items/events等子目录，参考原件不内嵌。
 - `Entry.cs`、`Characters/General.cs`与CardPools/RelicPools/PotionPools：注册、角色起始配置和独立内容池。
 - `Cards/Models`：98个卡牌模型；`GeneralCard`/`GeneralHeroCard`/`GeneralSpellCard`负责共享描述、头像、英雄语音及冷却入口；`GeneralTowerCard`/`GeneralTowerAudio`负责IV牌建造音效；`GeneralSpellAudio`从`GeneralActionCard`与独立`GeneralRainOfFire`入口播放原作法术音效；`GeneralTowerSkillAudio`从`GeneralActionCard`与独立`GeneralSwordThrust`播放技能升级声；`GeneralTowerSkillPortraits`复用知识之卷Power图标；`GeneralHeroSkillAudio`负责6种技能声音，`GeneralCardPowerIcons`复用13种科技/英雄技能/法术Power图标。
@@ -408,9 +408,11 @@ dotnet run --project tests/KingdomGeneral.SmokeTests -c Release -p:MSBuildEnable
 
 ### 9.2 最近已有验证证据
 
-适配验证：零警告构建及完整SmokeTests通过，98牌196份实际文本与98份升级预览、888项卡牌悬浮、16项联机选塔、89项士兵反伤、112项蜂房、162项角色动画、30项原版延迟格挡对照均保留；新版原生内容集合按实际模型比较。原生引擎独立检查通过40条游戏资源、8张UI、7套84帧角色动画、2套24帧非战斗动画（商店2秒／火堆5秒）。2026-11-13用户本轮包级试玩反馈通过；不将此扩大为所有旧存档迁移、双端联机或完整通关专项验收。
+本轮红绿证据：KG_MODE_SELECTION_ONLY=1运行SmokeTests旧v0.17.3包，复现极速/恐惧未请求海报以及KINGDOMGENERAL-GENERAL.shortTitle缺失（.work/mode-selection-20261116/red.log）；修复后16项通过，完整SmokeTests在.work/update-0174-smoke.log。名称复用原生NDreadNameText和BaseLib模型注册，不手写另一套顶部标签。局部绘制拦截仅限测试；原生布局探针另运行python scripts/test_mode_selection_poster_render.py，4组截图已目视检查。详细边界和源码/程序集哈希见reference/mode-selection-v0.17.4.json。
 
-红灯证据位于.work/compat-20261113：初次构建5处接口错误；修正首批后再出现LoseMaxHp、分支上下文及旧士兵交互调用3处错误；加载回归进一步捕获炮塔伤害目标为空和随机选角旧方法不存在。修复后正式构建及完整回归通过。归档[兼容记录](reference/beta-compatibility-v0.17.3.json)包含当前依赖SHA256、接口变化及验证边界；原版能量格式阈值改为1—4图标、≥5数字加图标，同步运行时文本核验。
+适配验证：本轮v0.17.4在v0.113.1／BaseLib3.4.8完整SmokeTests通过：98牌196份实际正文、98份升级预览、888项悬浮、16项联机选塔、89项士兵反伤、112项蜂房、162项角色动画、30项延迟格挡均保留。新增16项模式选角回归执行实际Harmony屏幕包装器（仅拦截原生绘制/大厅主体及最终纹理请求）和原生恐惧名称方法；海报检查由7项增至10项，安装全部六处后缀。独立引擎按现装极速/恐惧AnimatedBg变换在1280×720、1024×768共4组核对原图、铺满、父变换与鼠标穿透；不代表完整选角画面或真实轮换/联机验收。v0.17.3的40条资源、8张UI、84战斗帧及24非战斗帧原生检查保留为前版证据；2026-11-16用户确认本轮包测试无问题，本地部署已清理；包级反馈与上述局部探针分别记录，不外推完整联机/轮换组合。
+
+前版v0.17.3红灯证据位于.work/compat-20261113：初次构建5处接口错误；修正首批后再出现LoseMaxHp、分支上下文及旧士兵交互调用3处错误；加载回归进一步捕获炮塔伤害目标为空和随机选角旧方法不存在。修复后正式构建及完整回归通过。归档[兼容记录](reference/beta-compatibility-v0.17.3.json)保存当时依赖SHA256、接口变化及验证边界；原版能量格式阈值改为1—4图标、≥5数字加图标，同步运行时文本核验。
 
 v0.17.2：先在原v0.17.1 DLL上直接读取偷袭.HoverTips，复现“无格挡效果却显示格挡”的失败；确认BaseLib.GainsBlock仅检查是否存在BlockVar，零值也触发。修复只过滤显示，不改GainsBlock与附魔资格。GeneralHoverTipChecks通过888项，覆盖98牌×基础/升级196面、21种真实格挡牌、状态与自动关键词/具名英雄保留、8兵种与当前生命、民兵/步兵升级区别和原版隔离。完整SmokeTests通过，Release零警告零错误；4图80项与独立引擎12规格预览通过。98卡196正文/元数据和升级高亮保持不变。实现阶段独立0172基线核验旧v0.17.1归属，再Remove→cleanup→Install→after，只替换授权mods/KingdomGeneral两文件；6本体/0其他手动Mod/298工坊文件及221项游戏文件集合一致。2026-11-03用户本轮反馈通过；现已清理部署并更新工坊，GitHub及标签已同步，ZIP未更新。见reference/update-v0.17.2.json与reference/deployment-v0.17.2.json。
 
@@ -489,9 +491,9 @@ v0.13.13 Release零警告零错误，SmokeTests新增399项通过：调用真实
 
 ## 10. 临时部署、清理与Git保存
 
-本轮v0.17.3已获用户包级试玩反馈通过。发布复用artifacts/KingdomGeneral中已测两文件，不重新构建；本地部署已按回执清理，6本体/0其他手动Mod/318工坊文件和225项游戏文件集合一致。工坊原条目已更新v0.17.3和完整改动说明；GitHub现有私有main及v0.17.3附注标签已同步。验收附注标签v0.17.3已创建，指向82136ba。旧v0.17.2两文件保存在.work/compat-20261113/accepted-v0.17.2；历史ZIP不更新，不改游戏本体、其他Mod、工坊下载或存档。
+当前v0.17.4已获用户本轮包级反馈通过，本地部署已清理：核验99,221,504字节DLL、466字节清单及回执后，只删除本轮两文件与空目录。6个本体文件、0份其他手动Mod、323份工坊文件及225项游戏文件集合与清理前及原测试基线一致。发布复用artifacts中已测两文件；Steam原条目3824434334及本版改动说明待上传核验；GitHub现有私有main及v0.17.4附注标签待同步；附注标签v0.17.4待本轮核验及提交后创建。原v0.17.3已测字节保留于.work/mode-selection-20261116/accepted-v0.17.3，不移动旧标签、不更新旧ZIP、不改本体、其他Mod、工坊下载或存档。部署清理见reference/deployment-v0.17.4.json。
 
-发布与验收状态：2026-11-13用户确认v0.17.3测试无问题，并授权工坊、GitHub及本地Git更新。本地部署已清理：按本轮回执核对99,220,480字节DLL与438字节清单后，仅删除两文件及空目录；6本体/0其他手动Mod/318工坊文件和225项游戏文件集合与清理前、原测试基线均一致。Steam原条目3824434334已更新为v0.17.3；官方上传器最终回执超时，匿名API已显示正确介绍及99,227,593字节内容，实际变更记录页全文匹配本轮改动说明，BaseLib依赖仍存在，未重复上传。AI制作、非盈利、素材来源、Character标签保持。GitHub现有私有main及v0.17.3附注标签已同步；验收附注标签v0.17.3已创建，指向82136ba；旧标签、旧ZIP及未发布Release草稿不变。记录见reference/acceptance-v0.17.3.json、reference/steam-workshop-v0.17.3.json与reference/github-sync-v0.17.3.json。
+发布与验收状态：2026-11-16用户确认v0.17.4测试无问题，并授权保存本地版本、更新三文档、GitHub及工坊（含改动说明）。本地部署已清理，6本体/0其他手动Mod/323工坊文件/225项游戏文件集合核验一致；Steam原条目3824434334及本版改动说明待上传核验；GitHub现有私有main及v0.17.4附注标签待同步；附注标签v0.17.4待本轮核验及提交后创建。不扩大包级反馈为全部轮换、双端联机或旧存档专项验收。AI制作、非盈利、来源与BaseLib前置声明保持；GitHub继续私有，旧标签、历史ZIP及Release草稿不变。记录见reference/acceptance-v0.17.4.json、reference/mode-selection-v0.17.4.json。
 
 2026-11-02曾部署v0.17.2供测试；2026-11-03用户反馈通过并要求清理，现已核验回执与已测99,219,968字节DLL/455字节清单后删除两文件和空目录。6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合与本轮清理前快照一致；两个其他工坊Mod相对原测试基线的6处外部更新已单列记录，不回滚未知内容。工坊已更新v0.17.2及改动说明，GitHub私有仓库已同步；不重建或更新旧ZIP。
 
@@ -540,13 +542,13 @@ v0.16.0用户验收提交1e3aedb及附注标签v0.16.0已实际创建；按用�
 - [x] 17英雄头像、选中与驻场轮换语音；科技/塔技能/英雄技能/法术卡图及已核实音效、16塔图标、38非英雄Power显示用途。
 - [x] 8士兵/3事件敌人原作动画、魔眼居中放大/BGM、21牌99组2177帧特效；原作控制器流程及用户明确例外已记录。
 - [x] 将军剧情取材和认可造型、海报v03、7套84帧战斗动画、5项头像/能量美术、4机制图标、四种联机手势、商店/火堆24帧及资源入口修复；火堆5秒/商店2秒。
-- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43与v0.14.1转向修复均保留各自用户反馈和清理证据；当前本地v0.17.3按98牌/196实际描述同步正式数据及三文档，最近用户游戏验收为v0.17.3；旧v0.16.3手动部署曾为工坊测试清理；当前v0.17.3已验收并清理手动部署。
+- [x] 六遗物/三药水美术v0.13.42、两事件插画v0.13.43与v0.14.1转向修复均保留各自用户反馈和清理证据；当前本地v0.17.4按98牌/196实际描述同步正式数据及三文档，最近用户游戏验收为v0.17.4；旧v0.16.3手动部署曾为工坊测试清理；当前v0.17.4已验收并清理手动部署。
 - [x] 六代参考素材归档、媒体/图集导航与原始哈希证据；Lua严格/不完整/失败状态分离，四代原生C++未冒称完整恢复。
 - [x] 三文档当前章节、正式卡牌/兵种导出、素材/实现数量、版本及待办全面核对；历史事实保留在第12节和Git，不再占据AGENTS/总览现状区。
 
 ### 真正待办
 
-当前v0.17.3已获用户反馈通过并清理手动部署，见[验收记录](reference/acceptance-v0.17.3.json)及[部署清理记录](reference/deployment-v0.17.3.json)；不扩大包级反馈范围。
+当前v0.17.4已获用户反馈通过并清理手动部署，见[验收记录](reference/acceptance-v0.17.4.json)及[部署清理记录](reference/deployment-v0.17.4.json)；不扩大包级反馈范围。
 
 - [x] v0.17.3新版beta整包已获2026-11-13用户反馈通过，临时部署已清理，并获授权发布；旧存档迁移、所有双端联机及逐场景专项仍需单列证据，不由整包反馈自动完成。
 
