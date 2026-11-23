@@ -319,18 +319,26 @@ internal static class GeneralEventChecks
     }
 
     internal static RunState MakeRun(params Player[] players)
+        => MakeRunForMode(GameMode.Standard, players);
+    internal static RunState MakeRunForMode(GameMode mode, params Player[] players)
     {
         foreach (var player in players) GeneralFeedbackChecks.InitializeUnlocks(player, true);
         var rng = new RunRngSet("GENERAL-EVENT-TEST");
         var ctor = typeof(RunState).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance).Single(c => c.GetParameters().Length == 10);
         var run = (RunState)ctor.Invoke([players,
             new ActModel[] { ModelDb.Act<Overgrowth>().ToMutable(), ModelDb.Act<Hive>().ToMutable(), ModelDb.Act<Glory>().ToMutable() },
-            Array.Empty<ModifierModel>(), MegaCrit.Sts2.Core.Runs.GameMode.Standard, false, 0,
+            Array.Empty<ModifierModel>(), mode, false, 0,
             rng, new MegaCrit.Sts2.Core.Odds.RunOddsSet(rng.UnknownMapPoint), new RelicGrabBag(), 0]);
         typeof(RunState).GetProperty("BadgeModels")!.SetValue(run, Array.Empty<BadgeModel>());
         var scaling = (MultiplayerScalingModel)ModelDb.RunModel<MultiplayerScalingModel>().MutableClone();
         scaling.OnRunCreated(run);
-        typeof(RunState).GetProperty("RunModels")!.SetValue(run, new RunModel[] { scaling });
+        var runModels = new List<RunModel> { scaling };
+        if (mode == GameMode.Dread)
+        {
+            var dread = (RunModel)ModelDb.RunModel<MegaCrit.Sts2.Core.Models.Dread.DreadRunModel>().MutableClone();
+            dread.OnRunCreated(run); runModels.Add(dread);
+        }
+        typeof(RunState).GetProperty("RunModels")!.SetValue(run, runModels.ToArray());
         foreach (var player in players)
         {
             typeof(Player).GetProperty("RunState")!.SetValue(player, run);

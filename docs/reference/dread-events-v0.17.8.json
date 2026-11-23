@@ -1,0 +1,150 @@
+{
+  "checks": 79,
+  "dominions": [
+    {
+      "dominion": "AeonglassDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "CeremonialBeastDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "InsatiableDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "KaiserCrabDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "KinDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "KnowledgeDemonDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "LagavulinMatriarchDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "QueenDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "SoulFyshDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "TestSubjectDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "VantomDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    },
+    {
+      "dominion": "WaterfallGiantDominion",
+      "enemyCount": 3,
+      "roomEntryApplied": true,
+      "retained": true
+    }
+  ],
+  "nativeRenderingTested": false,
+  "date": "2026-11-23",
+  "modVersion": "0.17.8",
+  "gameVersion": "v0.113.1",
+  "gameAssemblySha256": "62ecbe91093e1fa862de4329aac865209dcb297804caf0f0520d92d8c0b4a9c3",
+  "baseLibVersion": "3.4.8",
+  "baseLibAssemblySha256": "91fcd9e9d1c9ad2dc45ac270c85e9fc46c584ac3168ca0e648d597fb174dbdf2",
+  "existingEventChecks": 150,
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99226624,
+      "sha256": "16d7ce1abacbb719051c8d25c58640f3d26f6207516702d3dac7338ecd542714"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 503,
+      "sha256": "8d6ffdab6f5015660b96f99bdfaba8997dd92198e21365d0ff6b121a3bd69308"
+    }
+  ],
+  "runtimeUnchanged": true,
+  "installedWorkshopMatchesAccepted": true,
+  "recompiledMod": false,
+  "deployed": false,
+  "published": false,
+  "newGameAcceptance": false,
+  "nativeSourceSha256": {
+    ".work/dread-event-audit/BaseLib.Patches.Content.ActPatch.decompiled.cs": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/dread-event-audit/BaseLib.Patches.Content.CustomSharedEvents.decompiled.cs": "9cacdb94e5097053593ad05e9c0c9289432bdbe5aff478ea418a0fa075f6f604",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Combat.CombatState.decompiled.cs": "534b0c8bcd2becc37e5f8e20cba19cc5070a7b060219f6ec1fc7405cf0e7f2ee",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.ActModel.decompiled.cs": "912daf66816dac3f0693319e07c698dc1a65b234e891d74b079466061b5ef5e1",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Cards.Sloth.decompiled.cs": "aeb89049ba6cc48ff5c6c6a0a8e3e0b00a8c01b40c709876056ba6ec67845959",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.DominionModel.decompiled.cs": "25e187b11a2cdcafc7be136fe550b0d386ea76adad08ee03fdc7f4b68de22a64",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.AeonglassDominion.decompiled.cs": "2d21a6b36d5661be208c45c7ba6cc5b65125c31ee87398754f2d12cedba094e6",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.CeremonialBeastDominion.decompiled.cs": "b29f2baf4919d46f716e8481b2e3c4a403aeabe896ce4f786875f46ffa12bdc3",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.InsatiableDominion.decompiled.cs": "0f226863ad6bf407373ba3d40abe044214f5f2ccb80af41939d41359e9c8c679",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.KaiserCrabDominion.decompiled.cs": "db79d77b93331c38c2fad9679c2352715757b448de4deb0bf04d12d7deeed2f2",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.KinDominion.decompiled.cs": "db32508d8275ee64042a15b491bb45833421ef3657c7e592e18a72ad7bcca672",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.KnowledgeDemonDominion.decompiled.cs": "d732e00dfcb7774705380f22d9d5e5dce69494d473b9159b603c58b898ed9850",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.LagavulinMatriarchDominion.decompiled.cs": "68aa0f78be2d8f7438c476b309a42313ef4d31c871a269d2092ac3f98222da56",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.QueenDominion.decompiled.cs": "b2698759615d65945fcc474b792949964cebbf6b6fcc2779f1164de30d596064",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.SoulFyshDominion.decompiled.cs": "3e48c871db28befe3dc9a1243657d7a7e13f5607461b4f47148722a367c864c2",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.TestSubjectDominion.decompiled.cs": "068a403591f519e7cd8c6580cd9c01aea3ce55227ebb4c5848a3d3659c75f42a",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.VantomDominion.decompiled.cs": "50214e028a70006ce27c36df68a9141488e20b06e095e2082130d1b7ac0892b5",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.Dominions.WaterfallGiantDominion.decompiled.cs": "e0a83c585df72349caed4a3815fff50dbe8dd551113d0f4de2646262722f6bae",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.Dread.DreadRunModel.decompiled.cs": "00d82797ecc0ab389556c0f97f72c88c91f21b4291947837f2437680fb0f570a",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.EventModel.decompiled.cs": "d56cc9e1bae53fbe11d342e95c978ccbecd9503c5841f758def9c9061f28468f",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Models.RunModel.decompiled.cs": "5eb154f9e8f3d285f476722b0a55ea66e7722af69e80788bba9f2d3228449753",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Rooms.CombatRoom.decompiled.cs": "f3fbf3e6cd62e2ac06228114dd0aa7580912804e410548461d0867551b20ee7a",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Rooms.EventRoom.decompiled.cs": "385560a6c4115308caf5c305e0c7bbc27e973dacdbef81e7f53400ed559c769d",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Runs.RunManager.decompiled.cs": "2edfd0c3a7526ab5dde7fbff1656f80f6bbc210e738f663a11ca7ae1a1025d45",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.Runs.RunState.decompiled.cs": "f72c3bae7b73840b219dbf8ba38116ece7b55fbe9220dbd02aaf91b07fa9e363",
+    ".work/dread-event-audit/MegaCrit.Sts2.Core.TestSupport.ICardSelector.decompiled.cs": "06186db4dab090f717ee2c0f88340d3867f0ebcb67a1210df65f6214f0421d40"
+  },
+  "testSourceSha256": {
+    "tests/KingdomGeneral.SmokeTests/DreadEventChecks.cs": "461dde07c0d6ba9871275d85e974c053d65ebf97252ef8a76d6ba5db3b9f982d",
+    "tests/KingdomGeneral.SmokeTests/GeneralEventChecks.cs": "8d6c3ec482eff5c24fc8abb885f2531b79ac190317530c7bc2b7aea9bb3a58d5",
+    "tests/KingdomGeneral.SmokeTests/Program.cs": "e765935c598d9addbfa04c98d87359cf88d995c7417cc21a03b390225c3053dd"
+  },
+  "fullSmokeLog": ".work/dread-event-full-smoke.log",
+  "fullSmokeLogSha256": "ebc00a33adf3a4728dbd86a87fd764886bbad652781653c71da4048455b860c7",
+  "conclusions": [
+    "Both custom events remain eligible in single-player Dread under their existing act restrictions, with room ID serialization resolving.",
+    "Umbra Seal has no combat; combat-only dominion hooks do not fire on the event page.",
+    "Overseer event CombatRoom inherits the existing act Boss Dominion, remains RoomType.Monster and does not remove/replace that Dominion.",
+    "All 12 native Dominion room-entry hooks execute through Hook.AfterRoomEntered; SoulFysh BeforeCombatStart and KnowledgeDemon BeforeHandDraw actual effects also verified.",
+    "Overseer has no custom Dominion and is not added to native map Boss rotation."
+  ],
+  "limitations": [
+    "Headless real models/commands/hook execution, not a full Godot room rendering or in-game manual test.",
+    "All 12 types forced into the audit independently; not all can naturally occur in act I.",
+    "Full run-load reconstruction and dynamic enemy-spawn dominion effects were traced in native source but not specifically simulated in this probe."
+  ]
+}

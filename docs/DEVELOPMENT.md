@@ -240,6 +240,8 @@ v0.13.41只改变非战斗配置中的火堆fps=2.4，12帧/5秒；商店fps=6�
 
 21段57句对白覆盖8先古之民与建筑师，保留原生首遇/访问/胜利/通关流程，用户已确认能正常通关。两事件与魔眼/仆从/触手已实现：魔眼仅第一幕未知房，封印第二幕以后，各局至多一次；事件当前为单人将军范围。
 
+恐惧事件核查（2026-11-23，v0.17.8运行时未改）：GeneralEvent.IsAllowed不排除GameMode.Dread，BaseLib CustomSharedEvents并入ModelDb.AllSharedEvents，ActModel.GenerateRooms对Dread不另行过滤；仍须单人将军、对应幕数和每局未访问。安布拉没有战斗，只保留剧情选择。魔眼由EventModel.EnterCombatWithoutExitingEvent转入原生CombatRoom，构造函数将runState.Dominion交给CombatState；RunManager进入子房间执行Hook.BeforeRoomEntered，CombatRoom.StartCombat执行Hook.AfterRoomEntered。DreadRunModel只在进入本幕实际Boss/第二Boss且RoomType.Boss时移除支配，故魔眼的Monster类型保留并执行本幕支配；Boss稀有牌奖励不改变房间类型，也不产生魔眼专属支配。
+
 全视之魔眼、邪教仆从、仆从触手现使用五代原作本体和动画：魔眼使用overseerDef与overseer_backDef主体/背部触须两层，按原偏移(20,620)和部件旋转、缩放、透明度离线合成；仆从使用acolyte_enemy逐帧图，触手使用acolyte_tentacle逐帧图。3种本体、8张透明PNG图集、769帧、14段动作，共28211191字节；不再借用TwigSlimeS。
 
 魔眼待机idle2、凝视marktower2、连击marktower3、召唤swaptowers1、死亡death，是原作动作到Mod回合行动的展示映射，不新增攻击次数。仆从普通攻击后按原sacrifice献祭动作退场，再由触手播放raise钻出；触手两种原攻击按自身节点顺序轮换。动作结束返回待机，献祭/死亡保持末帧；死亡使用原生等待和淡出，背部触须在魔眼死亡期间渐隐。保留160/18/18生命、16/8×2/6/9伤害、2虚弱、召唤槽位/新怪下回合行动及全部事件奖励。
@@ -387,6 +389,8 @@ v0.17.7宿命与Power补查（以下为该轮证据，修复保留至v0.17.8）�
 v0.17.8范围修复：前轮真实命令复现III箭塔对诅咒敌人仍4、1攻击民兵在2层建筑大师下仍1；用户已确认按说明修正。GeneralCursePower移除FixedArrow排除，并在直接失血保护条件中识别FixedArrow，确保奥术弓手Unpowered＋Unblockable的穿透攻击与分支群伤也吃40%，不误增流血/中毒/灼伤/诅咒自身失血。GeneralArchitectPower新增仅对本人同战斗士兵的原生ModifyDamageAdditive，每段加Amount；箭/炮/法师仍走GeneralTowerDamage.Flat，不重复加成。AfterApplied刷新士兵意图，GeneralSoldier.PreviewAttackDamage加入持续增伤并在知识之卷倍率前相加；不改变易伤不进随机目标预览的既有规则。Power和建筑大师牌面明确“防御塔行动和士兵”。
 
 PowerScopeChecks共85项：真实CreatureCmd/塔Act/士兵Attack覆盖8兵种、2/3持续增伤、叠加＋1、力量/临时塔增伤/知识之卷组合、咏剑士两段、圣骑士普通/神圣打击、蛮族群伤、队友/其他战斗隔离及将军直攻排除；三种IV箭塔含穿透与奥术额外群伤的诅咒/易伤乘算、直接失血不放大。红测.work/power-scope-red.log明确4应5、1应3，KG_SCOPE_ONLY=1可复跑。第四级既有回归改为游侠4×1.5×1.4取整8，移除目标诅咒后继续原分支计数测试；未用旧例外断言掩盖新范围。完整98牌196正文/98升级、896卡面、188说明、85范围、56先古等通过；日志.work/update-0178-smoke.log及reference/power-scope-v0.17.8.json。独立引擎/完整图鉴与双客户端组合仍需用户验证。
+
+恐惧事件专项：DreadEventChecks新增79项，KG_DREAD_EVENTS_ONLY=1同时运行原150项GeneralEventChecks。以真实Dread RunState/事件房序列化、CombatRoom构造、Hook.BeforeRoomEntered/AfterRoomEntered验证12种原版Dominion保留与实际施加：仪式1、实验体力量3、帝王蟹覆甲7、三敌人爆炸3、滑溜1，以及对应玩家Debuff；灵魂鱼另执行BeforeCombatStart确认真实抽牌堆加入Beckon且不重复，知识恶魔执行首轮BeforeHandDraw并真实选择Sloth获得3层。新测试所需原生Dominion/Power补入隔离ModelDb，标准事件夹具默认模式不变。完整SmokeTests仍98牌/196正文并新增dreadEventCases=79；证据reference/dread-events-v0.17.8.json与.work/dread-event-full-smoke.log。两事件加载与房间存续在本地通过，但未运行Godot完整房间、真实随机遇见或本轮玩家画面验收；12支配为逐一强制测试，不意味着第一幕会自然出现全部12种。存档完整重建与新增敌人支配继承未在本专项模拟，只追踪原生入口。本次只构建测试程序，不构建/部署Mod，不改安装目录、工坊、存档或现有验收标签。
 
 ### 间歇卡顿的当前调查
 

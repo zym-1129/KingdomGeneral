@@ -55,8 +55,12 @@ var nativePotionModels = game.GetTypes().Where(type => !type.IsAbstract && abstr
         || type.Namespace == "MegaCrit.Sts2.Core.Models.PotionPools"));
 var nativeCardModels = game.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)
     && type.Namespace is "MegaCrit.Sts2.Core.Models.Cards" or "MegaCrit.Sts2.Core.Models.CardPools");
+var nativeDreadModels = game.GetTypes().Where(type => !type.IsAbstract && abstractModel.IsAssignableFrom(type)
+    && (type.Namespace is "MegaCrit.Sts2.Core.Models.Dread" or "MegaCrit.Sts2.Core.Models.Dread.Dominions"
+        || type.Namespace == "MegaCrit.Sts2.Core.Models.Powers" && new[] { "AeonglassDominionPower", "InsatiableDominionPower",
+            "LagavulinMatriarchDominionPower", "YouAreMinePower", "RitualPower", "PlatingPower", "SlipperyPower", "ExplosivePower", "SlothPower" }.Contains(type.Name)));
 var models = names.Select(name => game.GetType("MegaCrit.Sts2.Core.Models." + name, throwOnError: true)!)
-    .Concat(nativeRelicModels).Concat(nativePotionModels).Concat(nativeCardModels).Concat(customModels).Distinct().ToArray();
+    .Concat(nativeRelicModels).Concat(nativePotionModels).Concat(nativeCardModels).Concat(nativeDreadModels).Concat(customModels).Distinct().ToArray();
 // Match BaseLib's runtime namespace. The old fixture skipped this patch and
 // therefore could not detect hardcoded, unprefixed localization keys.
 var prefixPatch = baseLib.GetType("BaseLib.Patches.Content.PrefixIdPatch", true)!;
@@ -117,6 +121,14 @@ InitializeTestLocalization(translations);
 SpellCombatChecks.Setup();
 var generalUICases = GeneralUIChecks.Setup(baseLib);
 MechanismPowerIconChecks.Setup();
+if (Environment.GetEnvironmentVariable("KG_DREAD_EVENTS_ONLY") == "1")
+{
+    Console.WriteLine("Existing event checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+        .GetType("GeneralEventChecks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    Console.WriteLine("Dread event checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+        .GetType("DreadEventChecks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    return;
+}
 if (Environment.GetEnvironmentVariable("KG_SCOPE_ONLY") == "1")
 {
     Console.WriteLine("Power scope checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
@@ -248,6 +260,8 @@ var relicFeedbackCases = GeneralFeedbackChecks.Run();
 var potionCases = await GeneralPotionChecks.Run();
 var exclusivityCases = GeneralExclusivityChecks.Run();
 var eventCases = await GeneralEventChecks.Run();
+var dreadEventCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("DreadEventChecks", true)!
+    .GetMethod("Run")!.Invoke(null, null)!;
 var turnStartDamageCases = await TurnStartDamageChecks.Run();
 // Resolve this generic-helper fixture after the native dependency resolver is installed.
 var ancientCardCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("AncientCardChecks", true)!
@@ -264,7 +278,7 @@ var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("Char
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, cardPresentationCases, powerDescriptionCases, powerScopeCases, generalHoverTipCases, architectChoiceCases, handAssetCases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    modeSelectionCases, selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    modeSelectionCases, selectionPosterCases, eventCases, dreadEventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
