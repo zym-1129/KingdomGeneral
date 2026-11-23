@@ -2,7 +2,7 @@
 
 ## 当前同步（2026-11-23）
 
-v0.17.8已获用户本轮确认保存发布，手动部署已核验清理。用户授权同步现有私有仓库main和新验收标签；不变更可见性、不强推、不删除历史、不公开旧Release草稿或重新生成ZIP。Steam原条目已更新，完整改动说明已回读核验；GitHub同步状态以[版本验收](reference/acceptance-v0.17.8.json)及[工坊更新](reference/steam-workshop-v0.17.8.json)记录为准。原v0.16.3草稿及旧标签保留。
+v0.17.8已获用户本轮确认保存发布，手动部署已核验清理。用户授权同步现有私有仓库main和新验收标签；不变更可见性、不强推、不删除历史、不公开旧Release草稿或重新生成ZIP。Steam原条目已更新，完整改动说明已回读核验；GitHub私有main和v0.17.8附注标签均已推送并回读远端核对；见[GitHub同步](reference/github-sync-v0.17.8.json)、[版本验收](reference/acceptance-v0.17.8.json)及[工坊更新](reference/steam-workshop-v0.17.8.json)。原v0.16.3草稿及旧标签保留。
 
 本机GitHub访问需沿用Windows已配置代理；用户全局Git配置含空credential.helper，覆盖了系统manager。仅本次Git进程显式使用`-c credential.helper=manager`，凭据通过系统管理器在内存中使用，不保存到项目，不改全局Git设置。
 

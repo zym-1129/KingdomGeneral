@@ -1,6 +1,6 @@
 {
   "version": "0.17.8",
-  "status": "authorized-awaiting-push",
+  "status": "synced-private-main-and-annotated-tag",
   "repository": "zym-1129/KingdomGeneral",
   "repositoryUrl": "https://github.com/zym-1129/KingdomGeneral",
   "privateBefore": true,
@@ -8,12 +8,20 @@
   "defaultBranch": "main",
   "tag": "v0.17.8",
   "implementationCommit": "e8b493e922e826a59e08f9eac68089390c784da3",
-  "acceptedCommit": null,
-  "mainPushed": false,
-  "tagPushed": false,
+  "acceptedCommit": "b274559565ba753ac818c92c3f66f3a6c18992ee",
+  "mainPushed": true,
+  "tagPushed": true,
   "newReleaseCreated": false,
   "zipUpdated": false,
   "existingDraftReleaseId": 420333643,
   "credentialStoredInProject": false,
-  "date": "2026-11-23"
+  "date": "2026-11-23",
+  "privateAfter": true,
+  "mainAtInitialPush": "b274559565ba753ac818c92c3f66f3a6c18992ee",
+  "tagObject": "34abdcd7064b9f971ead5192d91ab15391df2e1c",
+  "remoteTagTarget": "b274559565ba753ac818c92c3f66f3a6c18992ee",
+  "remoteRefsVerified": true,
+  "mainPushExitCode": 0,
+  "verificationMethod": "Authenticated repository/main/annotated-tag/old-tag/draft API queries",
+  "recordScope": "Initial push. Final evidence/docs follow-up is pushed to main and verified separately; tag stays pinned."
 }

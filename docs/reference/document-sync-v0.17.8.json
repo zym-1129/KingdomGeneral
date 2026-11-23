@@ -1,0 +1,178 @@
+{
+  "version": "0.17.8",
+  "documents": {
+    "AGENTS.md": {
+      "sha256": "901bc74914c3a9b84c2e6978103beb2dd408fa6ca2a758848c64bf1672a83c2e",
+      "lines": 233
+    },
+    "docs/DEVELOPMENT.md": {
+      "sha256": "b47e61caa6c605a11c60608951fa02aff411e9d3509dc64d4c8fd6a86dce7588",
+      "lines": 1733
+    },
+    "docs/将军角色设计总览.md": {
+      "sha256": "3a22c5daa209ba83d9c399636bd78d40d7af40a7eed1b8dfe6b5c1d59cad68de",
+      "lines": 3547
+    }
+  },
+  "changes": [
+    {
+      "change": "动态数值与图鉴升级着色",
+      "originalSections": {
+        "AGENTS.md": [
+          {
+            "line": 17,
+            "text": "3. 牌效变更同步正式JSON并导出CSV和总览标记段，回复复述修改牌的基础与升级效果供用户核对；角色、机制、遗物、药水、事件、对白及美术也同步各自原条目。卡牌正文先对照现装原版中文本地化：不写自身费用、升级说明或重复自动词条，效果分行，固定重复伤害次数用2次/3次等阿拉伯数字（现装飞剑回旋镖使用HitCount:diff()，格式仍为阿拉伯数字＋次），治疗"
+          },
+          {
+            "line": 130,
+            "text": "- 防御姿态费用1→0，获得3格挡1次，每有一名存活士兵额外获得3格挡1次；每次分别结算敏捷和触发。两处格挡数字必须复用{Block:diff()}，不能把士兵追加格挡写成固定数字；灵巧附魔、敏捷和脆弱的预览与每次实际结算一致。v0.17.6已用64项专项复现修复，修复保留至本轮已获用户确认的v0.17.8。"
+          }
+        ],
+        "docs/DEVELOPMENT.md": [
+          {
+            "line": 367,
+            "text": "防御姿态费用1→0、每段3格挡及1＋存活士兵数的独立结算不变。问题源于generate_card_catalog.py只替换首个格挡数字，第二行仍写死3；原生Nimble.EnchantBlockAdditive已正确进入实际GainBlock结算。现使第二行也引用同一{Block:diff()}，保持原生附魔、敏捷、脆弱和其余格挡修正，不手算或重复附魔。D"
+          },
+          {
+            "line": 371,
+            "text": "图鉴升级着色补查（2026-11-23）：用户明确举例军团士兵。旧98项升级检查只用UpgradeInternal后未Finalize的副本，未覆盖已升级副本再进入详情页。现装NInspectCardScreen.UpdateCardDisplay对已升级输入只MutableClone，不再次升级；DynamicVar的diff着色读取WasJustUpgr"
+          },
+          {
+            "line": 379,
+            "text": "GeneralCard新增仅用于显示的IsTextUpgradePending，在基类OnUpgrade设置，原生FinalizeUpgradeInternal的将军专用后缀清除。GeneralUpgradePreview.RefreshText仅适配CardModel私有GetDescriptionForPile内唯一IfUpgradedVar构造：对将军"
+          }
+        ],
+        "docs/将军角色设计总览.md": [
+          {
+            "line": 223,
+            "text": "本轮已测v0.17.8：防御姿态两处格挡值共享原版动态变量，灵巧2附魔时均显示5；敏捷和脆弱照常修正，每段分别结算，牌效仍为3格挡1次、每名士兵再获得3格挡1次。896项卡面检查覆盖全98牌刚升级与已升级再预览、升级后的普通刷新、五组战斗数值修正及队友格挡，另有64项预览/实际结算专项通过；艾瑞莉雅即时9/12、驻场每回合首次攻击牌后全体12。用户本轮确认保"
+          },
+          {
+            "line": 1781,
+            "text": "#### 防御姿态"
+          },
+          {
+            "line": 2121,
+            "text": "#### 军团士兵"
+          }
+        ]
+      }
+    },
+    {
+      "change": "宿命50/70悬停与47种Power",
+      "originalSections": {
+        "AGENTS.md": [
+          {
+            "line": 54,
+            "text": "- Power悬停预览须显式传入牌效实际参数：原生PowerModel的原型GetDumbHoverTip默认Amount为1；百分比/伤害等非层数参数不能省略。背负宿命之人通过HealPercent为卡牌悬停传入50/70，实际Power继续读取自身Amount；不以通用1层预览替代具体牌效。47种Power的原型/实例说明检查与行为回归证据见docs/r"
+          }
+        ],
+        "docs/DEVELOPMENT.md": [
+          {
+            "line": 383,
+            "text": "v0.17.7宿命与Power补查（以下为该轮证据，修复保留至v0.17.8）：截图问题已在v0.17.6旧DLL复现，图鉴与战斗卡牌悬停均显示1%。GeneralGeneralEpic.ExtraHoverTips此前调用FromPower<GeneralFatePower>()未提供amountOverride；现装PowerModel.AddDumbV"
+          },
+          {
+            "line": 385,
+            "text": "同时从源文件逐项核对47种具体Power，新增PowerDescriptionChecks：每种核对原型与两个参数实例，共188项验证所有可见说明无未解析占位，并逐类核对Amount/Bonus/伤害/百分比。直接实例使用真实PowerCmd.Apply后从目标Power列表取实际实例；渲染检查的applier为null以避开无头进程的平台玩家名依赖，真实来"
+          }
+        ],
+        "docs/将军角色设计总览.md": [
+          {
+            "line": 221,
+            "text": "本轮v0.17.8保留背负宿命之人的卡牌附带Buff说明修复：基础50%、升级70%，图鉴与战斗悬停随本牌读取，实际Buff比例与致命保护效果保持。47种Power的原型/实际实例说明经188项检查；英雄、塔、士兵支援、持续状态、冷却与先古保护既有行为回归通过。诅咒已覆盖箭塔及其穿透/分支群伤，建筑大师已覆盖本人全部士兵的每段伤害；85项范围实结算回归通过，"
+          },
+          {
+            "line": 3510,
+            "text": "#### 背负宿命之人"
+          }
+        ]
+      }
+    },
+    {
+      "change": "诅咒与建筑大师范围/士兵预览",
+      "originalSections": {
+        "AGENTS.md": [
+          {
+            "line": 132,
+            "text": "- 箭塔每张单体攻击后随机2/3/4伤害，所有等级及四级分支的伤害受目标易伤和诅咒40%影响，不受本人力量或虚弱影响；炮塔全部群体攻击穿透且每段+4/8/12；法师每本人回合第2张技能后随机4/6/8穿透、同一存活目标-1敏捷。不绑定法术。"
+          },
+          {
+            "line": 135,
+            "text": "- 通用塔增伤覆盖箭/炮/法师及IV所有行动、命令行动、导弹/射线/闪电/爆炸；炮塔仅增加其对群体牌的附加贡献，不重复增加整张牌本体。建筑大师持续增伤与本回合增伤均覆盖本人全部士兵逐段伤害（含英雄/死灵墓召集、圣击和蛮族群伤），不提高月铸附伤。强化魔力对法师塔行动与法术直接伤害每段+8，纽维斯+6。"
+          }
+        ],
+        "docs/DEVELOPMENT.md": [
+          {
+            "line": 387,
+            "text": "v0.17.8范围修复：前轮真实命令复现III箭塔对诅咒敌人仍4、1攻击民兵在2层建筑大师下仍1；用户已确认按说明修正。GeneralCursePower移除FixedArrow排除，并在直接失血保护条件中识别FixedArrow，确保奥术弓手Unpowered＋Unblockable的穿透攻击与分支群伤也吃40%，不误增流血/中毒/灼伤/诅咒自身失血。Ge"
+          },
+          {
+            "line": 389,
+            "text": "PowerScopeChecks共85项：真实CreatureCmd/塔Act/士兵Attack覆盖8兵种、2/3持续增伤、叠加＋1、力量/临时塔增伤/知识之卷组合、咏剑士两段、圣骑士普通/神圣打击、蛮族群伤、队友/其他战斗隔离及将军直攻排除；三种IV箭塔含穿透与奥术额外群伤的诅咒/易伤乘算、直接失血不放大。红测.work/power-scope-red.l"
+          }
+        ],
+        "docs/将军角色设计总览.md": [
+          {
+            "line": 997,
+            "text": "**诅咒Debuff**（与诅咒牌型分开）：受到的伤害增加40%，每回合受到4伤害；重复施加只增加持续回合，增伤仍40%、失血仍4。用户选择敌方回合开始直接失血、忽略格挡；技术结算接AfterSideTurnStart，在原生清空格挡之后、敌人行动之前，避免致死中断后续敌人的回合。敌方回合结束时减少持续回合，降到0移除。因此施加1回合后，当前本人回合余下攻击"
+          },
+          {
+            "line": 1282,
+            "text": "### 5. 建筑大师（稀有·能力）"
+          },
+          {
+            "line": 3460,
+            "text": "#### 建筑大师"
+          }
+        ]
+      }
+    },
+    {
+      "change": "验收/部署清理/发布",
+      "originalSections": {
+        "AGENTS.md": [
+          {
+            "line": 212,
+            "text": "## 部署与下一步"
+          },
+          {
+            "line": 218,
+            "text": "- 发布与验收状态：2026-11-23用户在v0.17.8临时测试后要求保存版本、更新三文档、GitHub和Steam工坊及改动说明。Steam原条目3824434334及完整改动说明已上传并核对；GitHub现有私有main和v0.17.8附注标签已同步；附注标签v0.17.8已创建，指向b274559。手动部署已清理，已测文件及原基线核对通过；GitH"
+          }
+        ],
+        "docs/DEVELOPMENT.md": [
+          {
+            "line": 520,
+            "text": "## 10. 临时部署、清理与Git保存"
+          },
+          {
+            "line": 524,
+            "text": "发布与验收状态：2026-11-23用户在v0.17.8临时测试后要求保存版本、更新三文档、GitHub和Steam工坊及改动说明。Steam原条目3824434334及完整改动说明已上传并核对；GitHub现有私有main和v0.17.8附注标签已同步；附注标签v0.17.8已创建，指向b274559。手动部署已清理，已测文件及原基线核对通过；GitHub"
+          },
+          {
+            "line": 546,
+            "text": "### 10.1 朋友试玩压缩包"
+          }
+        ],
+        "docs/将军角色设计总览.md": [
+          {
+            "line": 225,
+            "text": "发布与验收状态：2026-11-23用户在v0.17.8临时测试后要求保存版本、更新三文档、GitHub和Steam工坊及改动说明。Steam原条目3824434334及完整改动说明已上传并核对；GitHub现有私有main和v0.17.8附注标签已同步；附注标签v0.17.8已创建，指向b274559。手动部署已清理，已测文件及原基线核对通过；GitHub"
+          },
+          {
+            "line": 3547,
+            "text": "当前已验收v0.17.8已按98牌、196份实际正文与效果代码核对，动态卡面/升级局部标绿、宿命50%/70%说明及诅咒/建筑大师范围修复已保留；艾瑞莉雅驻场群伤12。用户本轮确认保存发布，本地手动部署已清理，GitHub私有main和v0.17.8附注标签、Steam原条目及完整改动说明已同步。v0.16.3等历史试玩ZIP、旧标签和旧验收记录保留；全部双"
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    "98 original entries and 196 exact runtime descriptions",
+    "3 complete documents/354 headings, current source facts and historical section preservation",
+    "disk readback and git diff checked"
+  ],
+  "acceptedTag": "v0.17.8",
+  "acceptedCommit": "b274559565ba753ac818c92c3f66f3a6c18992ee"
+}

@@ -37,7 +37,7 @@ v0.17.8已验收：修复图鉴升级局部标绿、防御姿态动态格挡和�
 
 v0.17.8发布核验：Steam原条目3824434334及完整改动说明已上传并核对；本地手动部署已清理，工坊订阅后测试另计。见[验收记录](docs/reference/acceptance-v0.17.8.json)及[完整改动说明](docs/releases/WORKSHOP_CHANGELOG_v0.17.8_ZH.txt)。
 
-GitHub现有私有main和v0.17.8附注标签待同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP；GitHub的Source code ZIP为源码归档。
+GitHub现有私有main和v0.17.8附注标签已同步；不改变可见性，不发布旧Release草稿，不重新生成试玩ZIP；GitHub的Source code ZIP为源码归档。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。

@@ -51,7 +51,11 @@
     "scope": "用户在本轮临时测试后要求保存发布；不外推全部双客户端联机、完整读档与长期平衡",
     "cleanupPerformed": true,
     "keepDeployment": false,
-    "tagStatus": "pending-local-commit"
+    "tagStatus": "created",
+    "acceptedTag": "v0.17.8",
+    "acceptedCommit": "b274559565ba753ac818c92c3f66f3a6c18992ee"
   },
-  "publicationRecord": "docs/reference/steam-workshop-v0.17.8.json"
+  "publicationRecord": "docs/reference/steam-workshop-v0.17.8.json",
+  "acceptedTag": "v0.17.8",
+  "acceptedCommit": "b274559565ba753ac818c92c3f66f3a6c18992ee"
 }
