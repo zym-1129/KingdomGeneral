@@ -21,8 +21,8 @@ public sealed class GeneralCursePower : CustomPowerModel
     public override string CustomBigIconPath => "res://images/powers/inferno_power.png";
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? play) => target == Owner && Owner.Side == CombatSide.Enemy
-        && !props.HasFlag(GeneralTowerDamage.FixedArrow)
-        && (!(props.HasFlag(ValueProp.Unpowered) && props.HasFlag(ValueProp.Unblockable)) || props.HasFlag(GeneralTowerDamage.TowerEffect)) ? 1.4m : 1m;
+        && (!(props.HasFlag(ValueProp.Unpowered) && props.HasFlag(ValueProp.Unblockable))
+            || props.HasFlag(GeneralTowerDamage.TowerEffect) || props.HasFlag(GeneralTowerDamage.FixedArrow)) ? 1.4m : 1m;
     public override async Task AfterSideTurnStart(CombatSide side,
         IReadOnlyList<Creature> participants, ICombatState state)
     {

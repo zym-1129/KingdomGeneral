@@ -1,0 +1,35 @@
+{
+  "version": "0.17.8",
+  "date": "2026-11-23",
+  "decision": "User approved: Curse includes arrows; Architect includes all owned soldiers",
+  "scopeCases": 85,
+  "powerDescriptionCases": 188,
+  "gameAccepted": true,
+  "published": false,
+  "deployed": true,
+  "candidate": {
+    "KingdomGeneral.dll": "16d7ce1abacbb719051c8d25c58640f3d26f6207516702d3dac7338ecd542714",
+    "KingdomGeneral.json": "8d6ffdab6f5015660b96f99bdfaba8997dd92198e21365d0ff6b121a3bd69308"
+  },
+  "sourceSha256": {
+    "src/KingdomGeneral/Powers/GeneralCursePower.cs": "1a764adf159978651cd673f185825df9d1b35e7e66a7c4656fd7cd22c14b1f4b",
+    "src/KingdomGeneral/Powers/GeneralMultiplayerPowers.cs": "e63286c86b26d08d16a0d9d3ccff4986e3abf225ae5872c09b9fcb6eae875ced",
+    "src/KingdomGeneral/Soldiers/GeneralSoldier.cs": "dfefbe44a5d30e35373daed6568d2725d255c8f98cd8b9f9e53ccbca1ed1b6a6",
+    "tests/KingdomGeneral.SmokeTests/PowerScopeChecks.cs": "e3c2a0babf13228f48050ddf3f7c62403c3f0b882eb32267aa35615fe9f371c5"
+  },
+  "redLog": ".work/power-scope-red.log",
+  "greenLog": ".work/power-scope-green.log",
+  "fullSmokeLog": ".work/update-0178-smoke.log",
+  "fullSmokeLogSha256": "b31c6aae933df1bbe927441c819779e24e3f62618fc3a7c6faa04d5bd4df0ab1",
+  "before": {
+    "curseArrow": 4,
+    "architectMilitia": 1
+  },
+  "after": {
+    "curseArrow": 5,
+    "architectMilitia": 3
+  },
+  "limitations": "Headless native commands and descriptions only; actual game feedback and full multiplayer still pending",
+  "deploymentRecord": "docs/reference/deployment-v0.17.8.json",
+  "acceptanceRecord": "docs/reference/acceptance-v0.17.8.json"
+}

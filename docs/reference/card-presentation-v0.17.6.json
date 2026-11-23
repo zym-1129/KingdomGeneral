@@ -1,0 +1,1686 @@
+{
+  "count": 896,
+  "failures": [],
+  "report": [
+    {
+      "id": "GENERAL_AIR_FIRST",
+      "upgrade": "造成[green]6[/green]点伤害。\n触发1次法师塔效果。",
+      "green": [
+        "6"
+      ],
+      "expected": [
+        "6"
+      ],
+      "library": "造成[green]6[/green]点伤害。\n触发1次法师塔效果。",
+      "libraryGreen": [
+        "6"
+      ],
+      "refresh": "造成[green]6[/green]点伤害。\n触发1次法师塔效果。",
+      "refreshGreen": [
+        "6"
+      ]
+    },
+    {
+      "id": "GENERAL_ALLERIA",
+      "upgrade": "造成[green]12[/green]点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成12点伤害。\n[gold]英雄[/gold]。",
+      "green": [
+        "12"
+      ],
+      "expected": [
+        "12"
+      ],
+      "library": "造成[green]12[/green]点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成12点伤害。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "12"
+      ],
+      "refresh": "造成[green]12[/green]点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成12点伤害。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "12"
+      ]
+    },
+    {
+      "id": "GENERAL_ALLIANCE_OATH",
+      "upgrade": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加[green]3[/green]点。\n[gold]防御塔[/gold]。",
+      "green": [
+        "3"
+      ],
+      "expected": [
+        "3"
+      ],
+      "library": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加[green]3[/green]点。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [
+        "3"
+      ],
+      "refresh": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加[green]3[/green]点。\n[gold]防御塔[/gold]。",
+      "refreshGreen": [
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_ALRIC",
+      "upgrade": "造成7点伤害。\n获得7点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，[gold]召集[/gold]1名沙漠勇士。每回合仅触发一次，每次驻场最多[gold]召集[/gold]3名。\n[gold]英雄[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "造成7点伤害。\n获得7点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，[gold]召集[/gold]1名沙漠勇士。每回合仅触发一次，每次驻场最多[gold]召集[/gold]3名。\n[gold]英雄[/gold]。",
+      "libraryGreen": [],
+      "refresh": "造成7点伤害。\n获得7点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：阿尔里奇。\n每回合打出一张攻击牌和一张技能牌后，[gold]召集[/gold]1名沙漠勇士。每回合仅触发一次，每次驻场最多[gold]召集[/gold]3名。\n[gold]英雄[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_ANOTHER_WAVE",
+      "upgrade": "获得[img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][green][img]res://KingdomGeneral/ui/Inline.png[/img][/green]。\n所有敌人获得1点[gold]力量[/gold]。",
+      "green": [
+        "res://KingdomGeneral/ui/Inline.png"
+      ],
+      "expected": [
+        "res://KingdomGeneral/ui/Inline.png"
+      ],
+      "library": "获得[img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][green][img]res://KingdomGeneral/ui/Inline.png[/img][/green]。\n所有敌人获得1点[gold]力量[/gold]。",
+      "libraryGreen": [
+        "res://KingdomGeneral/ui/Inline.png"
+      ],
+      "refresh": "获得[img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][green][img]res://KingdomGeneral/ui/Inline.png[/img][/green]。\n所有敌人获得1点[gold]力量[/gold]。",
+      "refreshGreen": [
+        "res://KingdomGeneral/ui/Inline.png"
+      ]
+    },
+    {
+      "id": "GENERAL_ANTI_CAVALRY",
+      "upgrade": "造成[green]10[/green]点伤害2次。\n你的所有士兵立即攻击1次。",
+      "green": [
+        "10"
+      ],
+      "expected": [
+        "10"
+      ],
+      "library": "造成[green]10[/green]点伤害2次。\n你的所有士兵立即攻击1次。",
+      "libraryGreen": [
+        "10"
+      ],
+      "refresh": "造成[green]10[/green]点伤害2次。\n你的所有士兵立即攻击1次。",
+      "refreshGreen": [
+        "10"
+      ]
+    },
+    {
+      "id": "GENERAL_ARCANE_ARCHERS",
+      "upgrade": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视[gold]格挡[/gold]。\n每触发2次，对所有敌人造成8点伤害，无视[gold]格挡[/gold]，并对随机敌人给予1层[gold]虚弱[/gold]。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视[gold]格挡[/gold]。\n每触发2次，对所有敌人造成8点伤害，无视[gold]格挡[/gold]，并对随机敌人给予1层[gold]虚弱[/gold]。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害，无视[gold]格挡[/gold]。\n每触发2次，对所有敌人造成8点伤害，无视[gold]格挡[/gold]，并对随机敌人给予1层[gold]虚弱[/gold]。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_ARROW_VOLLEY",
+      "upgrade": "造成[green]4[/green]点伤害2次。\n额外触发[green]2[/green]次箭塔效果。",
+      "green": [
+        "4",
+        "2"
+      ],
+      "expected": [
+        "4",
+        "2"
+      ],
+      "library": "造成[green]4[/green]点伤害2次。\n额外触发[green]2[/green]次箭塔效果。",
+      "libraryGreen": [
+        "4",
+        "2"
+      ],
+      "refresh": "造成[green]4[/green]点伤害2次。\n额外触发[green]2[/green]次箭塔效果。",
+      "refreshGreen": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_ARTILLERY_COVER",
+      "upgrade": "对所有敌人造成[green]16[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予[green]3[/green]层[gold]灼伤[/gold]。",
+      "green": [
+        "16",
+        "6",
+        "3"
+      ],
+      "expected": [
+        "16",
+        "6",
+        "3"
+      ],
+      "library": "对所有敌人造成[green]16[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予[green]3[/green]层[gold]灼伤[/gold]。",
+      "libraryGreen": [
+        "16",
+        "6",
+        "3"
+      ],
+      "refresh": "对所有敌人造成[green]16[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n如果你有炮塔，额外给予[green]3[/green]层[gold]灼伤[/gold]。",
+      "refreshGreen": [
+        "16",
+        "6",
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_ASHBITE",
+      "upgrade": "对所有敌人造成[green]16[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人3层[gold]灼伤[/gold]。\n[gold]英雄[/gold]。",
+      "green": [
+        "16",
+        "6"
+      ],
+      "expected": [
+        "16",
+        "6"
+      ],
+      "library": "对所有敌人造成[green]16[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人3层[gold]灼伤[/gold]。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "16",
+        "6"
+      ],
+      "refresh": "对所有敌人造成[green]16[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：阿什比特。\n每回合首次打出攻击牌后，给予所有敌人3层[gold]灼伤[/gold]。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "16",
+        "6"
+      ]
+    },
+    {
+      "id": "GENERAL_ASRA",
+      "upgrade": "造成[green]12[/green]点伤害。\n给予[green]4[/green]层[gold]中毒[/gold]。\n切换为[gold]英雄[/gold]：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标4层[gold]中毒[/gold]。\n[gold]英雄[/gold]。",
+      "green": [
+        "12",
+        "4"
+      ],
+      "expected": [
+        "12",
+        "4"
+      ],
+      "library": "造成[green]12[/green]点伤害。\n给予[green]4[/green]层[gold]中毒[/gold]。\n切换为[gold]英雄[/gold]：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标4层[gold]中毒[/gold]。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "12",
+        "4"
+      ],
+      "refresh": "造成[green]12[/green]点伤害。\n给予[green]4[/green]层[gold]中毒[/gold]。\n切换为[gold]英雄[/gold]：阿斯拉。\n每回合首次打出攻击牌后，给予该牌目标4层[gold]中毒[/gold]。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "12",
+        "4"
+      ]
+    },
+    {
+      "id": "GENERAL_BARBARIAN_HALL",
+      "upgrade": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每2回合开始时，[gold]召集[/gold]1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每2回合开始时，[gold]召集[/gold]1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每2回合开始时，[gold]召集[/gold]1名蛮族。\n蛮族攻击后，对所有其他敌人造成2点伤害。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_ACADEMY",
+      "upgrade": "箭塔行动后，给予本次行动的存活目标2层[gold]流血[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "箭塔行动后，给予本次行动的存活目标2层[gold]流血[/gold]。",
+      "libraryGreen": [],
+      "refresh": "箭塔行动后，给予本次行动的存活目标2层[gold]流血[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BATTLEFIELD_COOPERATION",
+      "upgrade": "所有玩家各[gold]召集[/gold]1名骑士。",
+      "green": [],
+      "expected": [],
+      "library": "所有玩家各[gold]召集[/gold]1名骑士。",
+      "libraryGreen": [],
+      "refresh": "所有玩家各[gold]召集[/gold]1名骑士。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BATTLE_MECHA_T200",
+      "upgrade": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对随机敌人造成14点伤害2次。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BLADE_SINGERS_HALL",
+      "upgrade": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每3回合开始时，[gold]召集[/gold]1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每3回合开始时，[gold]召集[/gold]1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每3回合开始时，[gold]召集[/gold]1名咏剑士。\n咏剑士攻击2次，并承担整次敌人攻击，溢出伤害不会伤及你。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BLAZING_GEM",
+      "upgrade": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，并使其失去1点[gold]敏捷[/gold]。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，并使其失去1点[gold]敏捷[/gold]。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，并使其失去1点[gold]敏捷[/gold]。\n连续攻击同一敌人时，伤害增加6点，最多26点。击杀时，对所有其他敌人造成6点伤害。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BONEHART",
+      "upgrade": "对所有敌人造成[green]28[/green]点伤害。\n切换为[gold]英雄[/gold]：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层[gold]中毒[/gold]。\n每当一个敌人死亡时，对所有敌人造成20点伤害。\n[gold]英雄[/gold]。",
+      "green": [
+        "28"
+      ],
+      "expected": [
+        "28"
+      ],
+      "library": "对所有敌人造成[green]28[/green]点伤害。\n切换为[gold]英雄[/gold]：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层[gold]中毒[/gold]。\n每当一个敌人死亡时，对所有敌人造成20点伤害。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "28"
+      ],
+      "refresh": "对所有敌人造成[green]28[/green]点伤害。\n切换为[gold]英雄[/gold]：波恩哈特。\n每当你的攻击牌对敌人造成直接伤害时，给予该敌人2层[gold]中毒[/gold]。\n每当一个敌人死亡时，对所有敌人造成20点伤害。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "28"
+      ]
+    },
+    {
+      "id": "GENERAL_BRAVE_CHARGE",
+      "upgrade": "每有一名士兵，造成3点伤害[green]3[/green]次。",
+      "green": [
+        "3"
+      ],
+      "expected": [
+        "3"
+      ],
+      "library": "每有一名士兵，造成3点伤害[green]3[/green]次。",
+      "libraryGreen": [
+        "3"
+      ],
+      "refresh": "每有一名士兵，造成3点伤害[green]3[/green]次。",
+      "refreshGreen": [
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_BUILD_ARCHERS",
+      "upgrade": "对随机敌人造成3点伤害2次。\n建造或[gold]升级[/gold]箭塔。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "对随机敌人造成3点伤害2次。\n建造或[gold]升级[/gold]箭塔。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "对随机敌人造成3点伤害2次。\n建造或[gold]升级[/gold]箭塔。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BUILD_ARTILLERY",
+      "upgrade": "对所有敌人造成6点伤害。\n建造或[gold]升级[/gold]炮塔。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "对所有敌人造成6点伤害。\n建造或[gold]升级[/gold]炮塔。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "对所有敌人造成6点伤害。\n建造或[gold]升级[/gold]炮塔。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BUILD_BARRACKS",
+      "upgrade": "获得4点[gold]格挡[/gold]。\n建造或[gold]升级[/gold]兵营。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "获得4点[gold]格挡[/gold]。\n建造或[gold]升级[/gold]兵营。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "获得4点[gold]格挡[/gold]。\n建造或[gold]升级[/gold]兵营。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_BUILD_MAGES",
+      "upgrade": "抽1张牌。\n建造或[gold]升级[/gold]法师塔。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "抽1张牌。\n建造或[gold]升级[/gold]法师塔。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "抽1张牌。\n建造或[gold]升级[/gold]法师塔。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_CLEAR_STRAGGLERS",
+      "upgrade": "对所有敌人造成[green]32[/green]点伤害。",
+      "green": [
+        "32"
+      ],
+      "expected": [
+        "32"
+      ],
+      "library": "对所有敌人造成[green]32[/green]点伤害。",
+      "libraryGreen": [
+        "32"
+      ],
+      "refresh": "对所有敌人造成[green]32[/green]点伤害。",
+      "refreshGreen": [
+        "32"
+      ]
+    },
+    {
+      "id": "GENERAL_COVER_ROTATION",
+      "upgrade": "给予另一名玩家[green]16[/green]点[gold]格挡[/gold]。\n其[gold]格挡[/gold]被敌人击破或下回合开始时，对所有敌人造成[green]12[/green]点伤害。",
+      "green": [
+        "16",
+        "12"
+      ],
+      "expected": [
+        "16",
+        "12"
+      ],
+      "library": "给予另一名玩家[green]16[/green]点[gold]格挡[/gold]。\n其[gold]格挡[/gold]被敌人击破或下回合开始时，对所有敌人造成[green]12[/green]点伤害。",
+      "libraryGreen": [
+        "16",
+        "12"
+      ],
+      "refresh": "给予另一名玩家[green]16[/green]点[gold]格挡[/gold]。\n其[gold]格挡[/gold]被敌人击破或下回合开始时，对所有敌人造成[green]12[/green]点伤害。",
+      "refreshGreen": [
+        "16",
+        "12"
+      ]
+    },
+    {
+      "id": "GENERAL_DEFEND",
+      "upgrade": "获得[green]8[/green]点[gold]格挡[/gold]。",
+      "green": [
+        "8"
+      ],
+      "expected": [
+        "8"
+      ],
+      "library": "获得[green]8[/green]点[gold]格挡[/gold]。",
+      "libraryGreen": [
+        "8"
+      ],
+      "refresh": "获得[green]8[/green]点[gold]格挡[/gold]。",
+      "refreshGreen": [
+        "8"
+      ]
+    },
+    {
+      "id": "GENERAL_DENAS",
+      "upgrade": "获得[green]16[/green]点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命值和当前生命值增加6，并获得3点[gold]力量[/gold]。\n[gold]英雄[/gold]。",
+      "green": [
+        "16"
+      ],
+      "expected": [
+        "16"
+      ],
+      "library": "获得[green]16[/green]点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命值和当前生命值增加6，并获得3点[gold]力量[/gold]。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "16"
+      ],
+      "refresh": "获得[green]16[/green]点[gold]格挡[/gold]。\n[gold]召集[/gold]1名骑士。\n切换为[gold]英雄[/gold]：迪纳斯。\n每回合首次[gold]召集[/gold]的士兵最大生命值和当前生命值增加6，并获得3点[gold]力量[/gold]。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "16"
+      ]
+    },
+    {
+      "id": "GENERAL_DIANYUN",
+      "upgrade": "获得[green]10[/green]点[gold]格挡[/gold]。\n你的所有士兵回复[green]4[/green]点生命并获得[green]2[/green]点[gold]力量[/gold]。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。\n[gold]英雄[/gold]。",
+      "green": [
+        "10",
+        "4",
+        "2"
+      ],
+      "expected": [
+        "10",
+        "4",
+        "2"
+      ],
+      "library": "获得[green]10[/green]点[gold]格挡[/gold]。\n你的所有士兵回复[green]4[/green]点生命并获得[green]2[/green]点[gold]力量[/gold]。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "10",
+        "4",
+        "2"
+      ],
+      "refresh": "获得[green]10[/green]点[gold]格挡[/gold]。\n你的所有士兵回复[green]4[/green]点生命并获得[green]2[/green]点[gold]力量[/gold]。\n切换为[gold]英雄[/gold]：电云。\n每回合首次对敌人造成直接攻击伤害时，获得7金币。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "10",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_DRAGON_BREATH",
+      "upgrade": "对所有敌人造成[green]8[/green]点伤害5次。\n[gold]法术[/gold]。\n[gold]冷却4[/gold]。",
+      "green": [
+        "8"
+      ],
+      "expected": [
+        "8"
+      ],
+      "library": "对所有敌人造成[green]8[/green]点伤害5次。\n[gold]法术[/gold]。\n[gold]冷却4[/gold]。",
+      "libraryGreen": [
+        "8"
+      ],
+      "refresh": "对所有敌人造成[green]8[/green]点伤害5次。\n[gold]法术[/gold]。\n[gold]冷却4[/gold]。",
+      "refreshGreen": [
+        "8"
+      ]
+    },
+    {
+      "id": "GENERAL_DWAARP",
+      "upgrade": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n每回合首次打出群体攻击牌后，对所有敌人造成8点伤害并给予3层[gold]灼伤[/gold]。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_EISKALT",
+      "upgrade": "对所有敌人造成24点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费[img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img]后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。\n[gold]英雄[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "对所有敌人造成24点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费[img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img]后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。\n[gold]英雄[/gold]。",
+      "libraryGreen": [],
+      "refresh": "对所有敌人造成24点伤害。\n切换为[gold]英雄[/gold]：艾斯酷特。\n本次驻场中累计花费[img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img][img]res://KingdomGeneral/ui/Inline.png[/img]后，[gold]击晕[/gold]所有敌人1回合。每次驻场仅触发一次。\n[gold]英雄[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_ELORA",
+      "upgrade": "获得[green]10[/green]点[gold]格挡[/gold]。\n给予所有敌人[green]2[/green]层[gold]虚弱[/gold]。\n切换为[gold]英雄[/gold]：伊罗拉。\n每回合首次施放[gold]法术[/gold]后，给予所有敌人2层[gold]虚弱[/gold]。\n[gold]英雄[/gold]。",
+      "green": [
+        "10",
+        "2"
+      ],
+      "expected": [
+        "10",
+        "2"
+      ],
+      "library": "获得[green]10[/green]点[gold]格挡[/gold]。\n给予所有敌人[green]2[/green]层[gold]虚弱[/gold]。\n切换为[gold]英雄[/gold]：伊罗拉。\n每回合首次施放[gold]法术[/gold]后，给予所有敌人2层[gold]虚弱[/gold]。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "10",
+        "2"
+      ],
+      "refresh": "获得[green]10[/green]点[gold]格挡[/gold]。\n给予所有敌人[green]2[/green]层[gold]虚弱[/gold]。\n切换为[gold]英雄[/gold]：伊罗拉。\n每回合首次施放[gold]法术[/gold]后，给予所有敌人2层[gold]虚弱[/gold]。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "10",
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_EMERGENCY_BUILD",
+      "upgrade": "你的所有士兵的最大生命值增加[green]8[/green]。\n抽2张牌。",
+      "green": [
+        "8"
+      ],
+      "expected": [
+        "8"
+      ],
+      "library": "你的所有士兵的最大生命值增加[green]8[/green]。\n抽2张牌。",
+      "libraryGreen": [
+        "8"
+      ],
+      "refresh": "你的所有士兵的最大生命值增加[green]8[/green]。\n抽2张牌。",
+      "refreshGreen": [
+        "8"
+      ]
+    },
+    {
+      "id": "GENERAL_EMERGENCY_MOBILIZATION",
+      "upgrade": "从[gold]抽牌堆[/gold]中选择攻击、技能、能力牌各最多一张，加入[gold]手牌[/gold]。\n[gold]消耗[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "从[gold]抽牌堆[/gold]中选择攻击、技能、能力牌各最多一张，加入[gold]手牌[/gold]。\n[gold]消耗[/gold]。",
+      "libraryGreen": [],
+      "refresh": "从[gold]抽牌堆[/gold]中选择攻击、技能、能力牌各最多一张，加入[gold]手牌[/gold]。\n[gold]消耗[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_ERIDAN",
+      "upgrade": "造成[green]8[/green]点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加4点。\n[gold]英雄[/gold]。",
+      "green": [
+        "8"
+      ],
+      "expected": [
+        "8"
+      ],
+      "library": "造成[green]8[/green]点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加4点。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "8"
+      ],
+      "refresh": "造成[green]8[/green]点伤害2次。\n切换为[gold]英雄[/gold]：艾瑞丹。\n箭塔造成的伤害增加4点。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "8"
+      ]
+    },
+    {
+      "id": "GENERAL_ESTABLISH_LINE",
+      "upgrade": "获得4点[gold]格挡[/gold]。\n选择一个塔系，建造或[gold]升级[/gold]其[gold]防御塔[/gold]。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "获得4点[gold]格挡[/gold]。\n选择一个塔系，建造或[gold]升级[/gold]其[gold]防御塔[/gold]。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "获得4点[gold]格挡[/gold]。\n选择一个塔系，建造或[gold]升级[/gold]其[gold]防御塔[/gold]。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_FIELD_SUPPLIES",
+      "upgrade": "获得[green]9[/green]点[gold]格挡[/gold]。\n每名存活士兵使你获得[img]res://KingdomGeneral/ui/Inline.png[/img]。",
+      "green": [
+        "9"
+      ],
+      "expected": [
+        "9"
+      ],
+      "library": "获得[green]9[/green]点[gold]格挡[/gold]。\n每名存活士兵使你获得[img]res://KingdomGeneral/ui/Inline.png[/img]。",
+      "libraryGreen": [
+        "9"
+      ],
+      "refresh": "获得[green]9[/green]点[gold]格挡[/gold]。\n每名存活士兵使你获得[img]res://KingdomGeneral/ui/Inline.png[/img]。",
+      "refreshGreen": [
+        "9"
+      ]
+    },
+    {
+      "id": "GENERAL_FINISHING_FIRE",
+      "upgrade": "触发[green]5[/green]次箭塔效果。\n给予所有敌人[green]3[/green]层[gold]虚弱[/gold]。",
+      "green": [
+        "5",
+        "3"
+      ],
+      "expected": [
+        "5",
+        "3"
+      ],
+      "library": "触发[green]5[/green]次箭塔效果。\n给予所有敌人[green]3[/green]层[gold]虚弱[/gold]。",
+      "libraryGreen": [
+        "5",
+        "3"
+      ],
+      "refresh": "触发[green]5[/green]次箭塔效果。\n给予所有敌人[green]3[/green]层[gold]虚弱[/gold]。",
+      "refreshGreen": [
+        "5",
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_FOCUSED_MEDITATION",
+      "upgrade": "选择一张冷却中的[gold]法术[/gold]，冷却减少[green]2[/green]回合，最低为1回合。\n抽2张牌。",
+      "green": [
+        "2"
+      ],
+      "expected": [
+        "2"
+      ],
+      "library": "选择一张冷却中的[gold]法术[/gold]，冷却减少[green]2[/green]回合，最低为1回合。\n抽2张牌。",
+      "libraryGreen": [
+        "2"
+      ],
+      "refresh": "选择一张冷却中的[gold]法术[/gold]，冷却减少[green]2[/green]回合，最低为1回合。\n抽2张牌。",
+      "refreshGreen": [
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_FOCUS_FIRE",
+      "upgrade": "造成[green]10[/green]点伤害。\n给予[green]3[/green]层[gold]易伤[/gold]。",
+      "green": [
+        "10",
+        "3"
+      ],
+      "expected": [
+        "10",
+        "3"
+      ],
+      "library": "造成[green]10[/green]点伤害。\n给予[green]3[/green]层[gold]易伤[/gold]。",
+      "libraryGreen": [
+        "10",
+        "3"
+      ],
+      "refresh": "造成[green]10[/green]点伤害。\n给予[green]3[/green]层[gold]易伤[/gold]。",
+      "refreshGreen": [
+        "10",
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_FOREST_AMBUSH",
+      "upgrade": "造成[green]12[/green]点伤害。\n如果敌人的意图不是攻击，额外造成[green]8[/green]点伤害。",
+      "green": [
+        "12",
+        "8"
+      ],
+      "expected": [
+        "12",
+        "8"
+      ],
+      "library": "造成[green]12[/green]点伤害。\n如果敌人的意图不是攻击，额外造成[green]8[/green]点伤害。",
+      "libraryGreen": [
+        "12",
+        "8"
+      ],
+      "refresh": "造成[green]12[/green]点伤害。\n如果敌人的意图不是攻击，额外造成[green]8[/green]点伤害。",
+      "refreshGreen": [
+        "12",
+        "8"
+      ]
+    },
+    {
+      "id": "GENERAL_FOR_THE_KINGDOM",
+      "upgrade": "获得[green]22[/green]点[gold]格挡[/gold]。\n本回合，所有塔行动和你的士兵造成的伤害增加[green]8[/green]点。\n立即触发所有[gold]防御塔[/gold]的效果2次。\n[gold]消耗[/gold]。",
+      "green": [
+        "22",
+        "8"
+      ],
+      "expected": [
+        "22",
+        "8"
+      ],
+      "library": "获得[green]22[/green]点[gold]格挡[/gold]。\n本回合，所有塔行动和你的士兵造成的伤害增加[green]8[/green]点。\n立即触发所有[gold]防御塔[/gold]的效果2次。\n[gold]消耗[/gold]。",
+      "libraryGreen": [
+        "22",
+        "8"
+      ],
+      "refresh": "获得[green]22[/green]点[gold]格挡[/gold]。\n本回合，所有塔行动和你的士兵造成的伤害增加[green]8[/green]点。\n立即触发所有[gold]防御塔[/gold]的效果2次。\n[gold]消耗[/gold]。",
+      "refreshGreen": [
+        "22",
+        "8"
+      ]
+    },
+    {
+      "id": "GENERAL_FOUR_FRONT_ASSAULT",
+      "upgrade": "对所有敌人造成[green]8[/green]点伤害3次。",
+      "green": [
+        "8"
+      ],
+      "expected": [
+        "8"
+      ],
+      "library": "对所有敌人造成[green]8[/green]点伤害3次。",
+      "libraryGreen": [
+        "8"
+      ],
+      "refresh": "对所有敌人造成[green]8[/green]点伤害3次。",
+      "refreshGreen": [
+        "8"
+      ]
+    },
+    {
+      "id": "GENERAL_FROZEN_FRONT",
+      "upgrade": "造成等同于该敌人最大生命值[green]15[/green]%的伤害。\n[gold]消耗[/gold]。",
+      "green": [
+        "15"
+      ],
+      "expected": [
+        "15"
+      ],
+      "library": "造成等同于该敌人最大生命值[green]15[/green]%的伤害。\n[gold]消耗[/gold]。",
+      "libraryGreen": [
+        "15"
+      ],
+      "refresh": "造成等同于该敌人最大生命值[green]15[/green]%的伤害。\n[gold]消耗[/gold]。",
+      "refreshGreen": [
+        "15"
+      ]
+    },
+    {
+      "id": "GENERAL_GARRISON",
+      "upgrade": "[gold]保留[/gold]。\n获得[green]10[/green]点[gold]格挡[/gold]。\n你的所有士兵回复[green]5[/green]点生命并获得[green]5[/green]点[gold]格挡[/gold]。",
+      "green": [
+        "10",
+        "5",
+        "5"
+      ],
+      "expected": [
+        "10",
+        "5",
+        "5"
+      ],
+      "library": "[gold]保留[/gold]。\n获得[green]10[/green]点[gold]格挡[/gold]。\n你的所有士兵回复[green]5[/green]点生命并获得[green]5[/green]点[gold]格挡[/gold]。",
+      "libraryGreen": [
+        "10",
+        "5",
+        "5"
+      ],
+      "refresh": "[gold]保留[/gold]。\n获得[green]10[/green]点[gold]格挡[/gold]。\n你的所有士兵回复[green]5[/green]点生命并获得[green]5[/green]点[gold]格挡[/gold]。",
+      "refreshGreen": [
+        "10",
+        "5",
+        "5"
+      ]
+    },
+    {
+      "id": "GENERAL_GENERAL_EPIC",
+      "upgrade": "本场战斗中，首次受到致命伤害时，防止此次伤害，并将生命恢复至最大生命的[green]70[/green]%。\n不可叠加。",
+      "green": [
+        "70"
+      ],
+      "expected": [
+        "70"
+      ],
+      "library": "本场战斗中，首次受到致命伤害时，防止此次伤害，并将生命恢复至最大生命的[green]70[/green]%。\n不可叠加。",
+      "libraryGreen": [
+        "70"
+      ],
+      "refresh": "本场战斗中，首次受到致命伤害时，防止此次伤害，并将生命恢复至最大生命的[green]70[/green]%。\n不可叠加。",
+      "refreshGreen": [
+        "70"
+      ]
+    },
+    {
+      "id": "GENERAL_GERALD",
+      "upgrade": "获得[green]10[/green]点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：杰拉尔德爵士。\n将你[gold]格挡[/gold]掉的敌人攻击伤害反弹给攻击者。\n[gold]英雄[/gold]。",
+      "green": [
+        "10"
+      ],
+      "expected": [
+        "10"
+      ],
+      "library": "获得[green]10[/green]点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：杰拉尔德爵士。\n将你[gold]格挡[/gold]掉的敌人攻击伤害反弹给攻击者。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "10"
+      ],
+      "refresh": "获得[green]10[/green]点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：杰拉尔德爵士。\n将你[gold]格挡[/gold]掉的敌人攻击伤害反弹给攻击者。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "10"
+      ]
+    },
+    {
+      "id": "GENERAL_HELLFIRE_PILLAR",
+      "upgrade": "对所有敌人造成[green]32[/green]点伤害。\n给予所有敌人[green]3[/green]层[gold]虚弱[/gold]和[green]6[/green]层[gold]灼伤[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "green": [
+        "32",
+        "3",
+        "6"
+      ],
+      "expected": [
+        "32",
+        "3",
+        "6"
+      ],
+      "library": "对所有敌人造成[green]32[/green]点伤害。\n给予所有敌人[green]3[/green]层[gold]虚弱[/gold]和[green]6[/green]层[gold]灼伤[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "libraryGreen": [
+        "32",
+        "3",
+        "6"
+      ],
+      "refresh": "对所有敌人造成[green]32[/green]点伤害。\n给予所有敌人[green]3[/green]层[gold]虚弱[/gold]和[green]6[/green]层[gold]灼伤[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "refreshGreen": [
+        "32",
+        "3",
+        "6"
+      ]
+    },
+    {
+      "id": "GENERAL_HERO_ROTATION",
+      "upgrade": "你可以同时驻场两名不同的[gold]英雄[/gold]。\n切换[gold]英雄[/gold]时，优先替换最早驻场的[gold]英雄[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "你可以同时驻场两名不同的[gold]英雄[/gold]。\n切换[gold]英雄[/gold]时，优先替换最早驻场的[gold]英雄[/gold]。",
+      "libraryGreen": [],
+      "refresh": "你可以同时驻场两名不同的[gold]英雄[/gold]。\n切换[gold]英雄[/gold]时，优先替换最早驻场的[gold]英雄[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_HOLD_THE_LINE",
+      "upgrade": "获得3点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
+      "green": [],
+      "expected": [],
+      "library": "获得3点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
+      "libraryGreen": [],
+      "refresh": "获得3点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_HOLY_AEGIS",
+      "upgrade": "给予所有敌人[green]3[/green]层[gold]虚弱[/gold]。\n获得[green]20[/green]点[gold]格挡[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "green": [
+        "3",
+        "20"
+      ],
+      "expected": [
+        "3",
+        "20"
+      ],
+      "library": "给予所有敌人[green]3[/green]层[gold]虚弱[/gold]。\n获得[green]20[/green]点[gold]格挡[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "libraryGreen": [
+        "3",
+        "20"
+      ],
+      "refresh": "给予所有敌人[green]3[/green]层[gold]虚弱[/gold]。\n获得[green]20[/green]点[gold]格挡[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "refreshGreen": [
+        "3",
+        "20"
+      ]
+    },
+    {
+      "id": "GENERAL_HOLY_ORDER",
+      "upgrade": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每3回合开始时，[gold]召集[/gold]1名圣骑士。\n圣骑士在你的回合开始时回复3点生命，回合结束时交替进行单体3点伤害的攻击与全体4点伤害的神圣打击。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每3回合开始时，[gold]召集[/gold]1名圣骑士。\n圣骑士在你的回合开始时回复3点生命，回合结束时交替进行单体3点伤害的攻击与全体4点伤害的神圣打击。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的兵营等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每3回合开始时，[gold]召集[/gold]1名圣骑士。\n圣骑士在你的回合开始时回复3点生命，回合结束时交替进行单体3点伤害的攻击与全体4点伤害的神圣打击。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_ICE_LANCE",
+      "upgrade": "造成[green]14[/green]点伤害。\n给予2层[gold]虚弱[/gold]。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "green": [
+        "14"
+      ],
+      "expected": [
+        "14"
+      ],
+      "library": "造成[green]14[/green]点伤害。\n给予2层[gold]虚弱[/gold]。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "libraryGreen": [
+        "14"
+      ],
+      "refresh": "造成[green]14[/green]点伤害。\n给予2层[gold]虚弱[/gold]。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "refreshGreen": [
+        "14"
+      ]
+    },
+    {
+      "id": "GENERAL_JOINT_CONSTRUCTION",
+      "upgrade": "给予另一名玩家[green]3[/green]点[gold]力量[/gold]。\n你的所有士兵获得1点[gold]力量[/gold]。",
+      "green": [
+        "3"
+      ],
+      "expected": [
+        "3"
+      ],
+      "library": "给予另一名玩家[green]3[/green]点[gold]力量[/gold]。\n你的所有士兵获得1点[gold]力量[/gold]。",
+      "libraryGreen": [
+        "3"
+      ],
+      "refresh": "给予另一名玩家[green]3[/green]点[gold]力量[/gold]。\n你的所有士兵获得1点[gold]力量[/gold]。",
+      "refreshGreen": [
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_KINGDOM_ATLAS",
+      "upgrade": "获得[green]15[/green]点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：杰拉尔德爵士.超越布莱克本。\n每当你受到敌人的攻击，对攻击者造成等于本次[gold]格挡[/gold]抵消伤害两倍的伤害。\n每当你打出一张攻击牌，所有士兵获得1点[gold]格挡[/gold]和1点[gold]力量[/gold]。\n[gold]英雄[/gold]。",
+      "green": [
+        "15"
+      ],
+      "expected": [
+        "15"
+      ],
+      "library": "获得[green]15[/green]点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：杰拉尔德爵士.超越布莱克本。\n每当你受到敌人的攻击，对攻击者造成等于本次[gold]格挡[/gold]抵消伤害两倍的伤害。\n每当你打出一张攻击牌，所有士兵获得1点[gold]格挡[/gold]和1点[gold]力量[/gold]。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "15"
+      ],
+      "refresh": "获得[green]15[/green]点[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：杰拉尔德爵士.超越布莱克本。\n每当你受到敌人的攻击，对攻击者造成等于本次[gold]格挡[/gold]抵消伤害两倍的伤害。\n每当你打出一张攻击牌，所有士兵获得1点[gold]格挡[/gold]和1点[gold]力量[/gold]。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "15"
+      ]
+    },
+    {
+      "id": "GENERAL_KINGDOM_BANNER",
+      "upgrade": "在你的回合开始时，每名士兵使你获得[green]4[/green]点[gold]格挡[/gold]。",
+      "green": [
+        "4"
+      ],
+      "expected": [
+        "4"
+      ],
+      "library": "在你的回合开始时，每名士兵使你获得[green]4[/green]点[gold]格挡[/gold]。",
+      "libraryGreen": [
+        "4"
+      ],
+      "refresh": "在你的回合开始时，每名士兵使你获得[green]4[/green]点[gold]格挡[/gold]。",
+      "refreshGreen": [
+        "4"
+      ]
+    },
+    {
+      "id": "GENERAL_LEGION_DISCIPLINE",
+      "upgrade": "每当你的士兵造成伤害后，对该目标额外造成[green]4[/green]点伤害，无视[gold]格挡[/gold]。",
+      "green": [
+        "4"
+      ],
+      "expected": [
+        "4"
+      ],
+      "library": "每当你的士兵造成伤害后，对该目标额外造成[green]4[/green]点伤害，无视[gold]格挡[/gold]。",
+      "libraryGreen": [
+        "4"
+      ],
+      "refresh": "每当你的士兵造成伤害后，对该目标额外造成[green]4[/green]点伤害，无视[gold]格挡[/gold]。",
+      "refreshGreen": [
+        "4"
+      ]
+    },
+    {
+      "id": "GENERAL_LIGHTNING_BOLT",
+      "upgrade": "造成[green]18[/green]点伤害。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "green": [
+        "18"
+      ],
+      "expected": [
+        "18"
+      ],
+      "library": "造成[green]18[/green]点伤害。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "libraryGreen": [
+        "18"
+      ],
+      "refresh": "造成[green]18[/green]点伤害。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "refreshGreen": [
+        "18"
+      ]
+    },
+    {
+      "id": "GENERAL_MAGNUS",
+      "upgrade": "抽[green]3[/green]张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成18点伤害。\n[gold]英雄[/gold]。",
+      "green": [
+        "3"
+      ],
+      "expected": [
+        "3"
+      ],
+      "library": "抽[green]3[/green]张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成18点伤害。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "3"
+      ],
+      "refresh": "抽[green]3[/green]张牌。\n切换为[gold]英雄[/gold]：马格纳斯。\n每回合首次施放[gold]法术[/gold]后，对所有敌人造成18点伤害。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_MUSKETEER_GARRISON",
+      "upgrade": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成18点伤害。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成18点伤害。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害。\n每触发3次，对所有敌人造成18点伤害。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_NIVUS",
+      "upgrade": "抽[green]3[/green]张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加6点。\n[gold]英雄[/gold]。",
+      "green": [
+        "3"
+      ],
+      "expected": [
+        "3"
+      ],
+      "library": "抽[green]3[/green]张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加6点。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "3"
+      ],
+      "refresh": "抽[green]3[/green]张牌。\n切换为[gold]英雄[/gold]：纽维斯。\n你的[gold]法术[/gold]牌和法师塔每段伤害增加6点。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_NYRU",
+      "upgrade": "获得[green]12[/green]点[gold]格挡[/gold]。\n抽[green]2[/green]张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，使其冷却减少1回合，最低为1回合，且下次打出前费用减少1，最低为0。\n[gold]英雄[/gold]。",
+      "green": [
+        "12",
+        "2"
+      ],
+      "expected": [
+        "12",
+        "2"
+      ],
+      "library": "获得[green]12[/green]点[gold]格挡[/gold]。\n抽[green]2[/green]张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，使其冷却减少1回合，最低为1回合，且下次打出前费用减少1，最低为0。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "12",
+        "2"
+      ],
+      "refresh": "获得[green]12[/green]点[gold]格挡[/gold]。\n抽[green]2[/green]张牌。\n切换为[gold]英雄[/gold]：尼鲁。\n每回合首次施放[gold]法术[/gold]后，选择一张冷却中的[gold]法术[/gold]，使其冷却减少1回合，最低为1回合，且下次打出前费用减少1，最低为0。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "12",
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_QUICK_CAST",
+      "upgrade": "每有一种已建[gold]防御塔[/gold]，获得[img]res://KingdomGeneral/ui/Inline.png[/img]并抽1张牌。[green]\n抽1张牌。[/green]",
+      "green": [
+        "\n抽1张牌。"
+      ],
+      "expected": [
+        "\n抽1张牌。"
+      ],
+      "library": "每有一种已建[gold]防御塔[/gold]，获得[img]res://KingdomGeneral/ui/Inline.png[/img]并抽1张牌。[green]\n抽1张牌。[/green]",
+      "libraryGreen": [
+        "\n抽1张牌。"
+      ],
+      "refresh": "每有一种已建[gold]防御塔[/gold]，获得[img]res://KingdomGeneral/ui/Inline.png[/img]并抽1张牌。[green]\n抽1张牌。[/green]",
+      "refreshGreen": [
+        "\n抽1张牌。"
+      ]
+    },
+    {
+      "id": "GENERAL_QUIVER_SUPPLIES",
+      "upgrade": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加4点。",
+      "green": [],
+      "expected": [],
+      "library": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加4点。",
+      "libraryGreen": [],
+      "refresh": "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加4点。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_RAIN_OF_ARROWS",
+      "upgrade": "你的箭塔每有1级，造成[green]14[/green]点伤害1次。",
+      "green": [
+        "14"
+      ],
+      "expected": [
+        "14"
+      ],
+      "library": "你的箭塔每有1级，造成[green]14[/green]点伤害1次。",
+      "libraryGreen": [
+        "14"
+      ],
+      "refresh": "你的箭塔每有1级，造成[green]14[/green]点伤害1次。",
+      "refreshGreen": [
+        "14"
+      ]
+    },
+    {
+      "id": "GENERAL_RAIN_OF_FIRE",
+      "upgrade": "对所有敌人造成[green]20[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "green": [
+        "20",
+        "6"
+      ],
+      "expected": [
+        "20",
+        "6"
+      ],
+      "library": "对所有敌人造成[green]20[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "libraryGreen": [
+        "20",
+        "6"
+      ],
+      "refresh": "对所有敌人造成[green]20[/green]点伤害。\n给予所有敌人[green]6[/green]层[gold]灼伤[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "refreshGreen": [
+        "20",
+        "6"
+      ]
+    },
+    {
+      "id": "GENERAL_RALLY",
+      "upgrade": "令你的所有士兵攻击该敌人2次。\n如果你有驻场[gold]英雄[/gold]，抽[green]2[/green]张牌。",
+      "green": [
+        "2"
+      ],
+      "expected": [
+        "2"
+      ],
+      "library": "令你的所有士兵攻击该敌人2次。\n如果你有驻场[gold]英雄[/gold]，抽[green]2[/green]张牌。",
+      "libraryGreen": [
+        "2"
+      ],
+      "refresh": "令你的所有士兵攻击该敌人2次。\n如果你有驻场[gold]英雄[/gold]，抽[green]2[/green]张牌。",
+      "refreshGreen": [
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_RANGERS_HIDEOUT",
+      "upgrade": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层[gold]中毒[/gold]。\n每2回合开始时，所有敌人失去1点[gold]力量[/gold]。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层[gold]中毒[/gold]。\n每2回合开始时，所有敌人失去1点[gold]力量[/gold]。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的箭塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每当你打出一张单体攻击牌后，对随机敌人造成4点伤害并给予1层[gold]中毒[/gold]。\n每2回合开始时，所有敌人失去1点[gold]力量[/gold]。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_REBUILD_LINE",
+      "upgrade": "失去6金币。\n[gold]召集[/gold]3名[green]步[/green]兵。",
+      "green": [
+        "步"
+      ],
+      "expected": [
+        "步"
+      ],
+      "library": "失去6金币。\n[gold]召集[/gold]3名[green]步[/green]兵。",
+      "libraryGreen": [
+        "步"
+      ],
+      "refresh": "失去6金币。\n[gold]召集[/gold]3名[green]步[/green]兵。",
+      "refreshGreen": [
+        "步"
+      ]
+    },
+    {
+      "id": "GENERAL_REINFORCEMENTS",
+      "upgrade": "获得4点[gold]格挡[/gold]。\n[gold]召集[/gold][green]2[/green]名民兵。\n[gold]法术[/gold]。\n[gold]冷却1[/gold]。",
+      "green": [
+        "2"
+      ],
+      "expected": [
+        "2"
+      ],
+      "library": "获得4点[gold]格挡[/gold]。\n[gold]召集[/gold][green]2[/green]名民兵。\n[gold]法术[/gold]。\n[gold]冷却1[/gold]。",
+      "libraryGreen": [
+        "2"
+      ],
+      "refresh": "获得4点[gold]格挡[/gold]。\n[gold]召集[/gold][green]2[/green]名民兵。\n[gold]法术[/gold]。\n[gold]冷却1[/gold]。",
+      "refreshGreen": [
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_REPEATING_CROSSBOW",
+      "upgrade": "造成2点伤害[green]6[/green]次。",
+      "green": [
+        "6"
+      ],
+      "expected": [
+        "6"
+      ],
+      "library": "造成2点伤害[green]6[/green]次。",
+      "libraryGreen": [
+        "6"
+      ],
+      "refresh": "造成2点伤害[green]6[/green]次。",
+      "refreshGreen": [
+        "6"
+      ]
+    },
+    {
+      "id": "GENERAL_ROTATE_GUARDS",
+      "upgrade": "[gold]保留[/gold]。\n选择[gold]弃牌堆[/gold]中的最多[green]2[/green]张牌，加入[gold]手牌[/gold]。\n[gold]消耗[/gold]。",
+      "green": [
+        "2"
+      ],
+      "expected": [
+        "2"
+      ],
+      "library": "[gold]保留[/gold]。\n选择[gold]弃牌堆[/gold]中的最多[green]2[/green]张牌，加入[gold]手牌[/gold]。\n[gold]消耗[/gold]。",
+      "libraryGreen": [
+        "2"
+      ],
+      "refresh": "[gold]保留[/gold]。\n选择[gold]弃牌堆[/gold]中的最多[green]2[/green]张牌，加入[gold]手牌[/gold]。\n[gold]消耗[/gold]。",
+      "refreshGreen": [
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_ROYAL_ARSENAL",
+      "upgrade": "你造成的伤害增加[green]100[/green]%。不可叠加。",
+      "green": [
+        "100"
+      ],
+      "expected": [
+        "100"
+      ],
+      "library": "你造成的伤害增加[green]100[/green]%。不可叠加。",
+      "libraryGreen": [
+        "100"
+      ],
+      "refresh": "你造成的伤害增加[green]100[/green]%。不可叠加。",
+      "refreshGreen": [
+        "100"
+      ]
+    },
+    {
+      "id": "GENERAL_ROYAL_RESERVES",
+      "upgrade": "[gold]保留[/gold]。\n选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌。\n本场战斗中，使其费用变为0，冷却减少1，最低为1。\n[gold]消耗[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "[gold]保留[/gold]。\n选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌。\n本场战斗中，使其费用变为0，冷却减少1，最低为1。\n[gold]消耗[/gold]。",
+      "libraryGreen": [],
+      "refresh": "[gold]保留[/gold]。\n选择一张[gold]手牌[/gold]中的[gold]法术[/gold]牌。\n本场战斗中，使其费用变为0，冷却减少1，最低为1。\n[gold]消耗[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_RUNE_RESONANCE",
+      "upgrade": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加8点。",
+      "green": [],
+      "expected": [],
+      "library": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加8点。",
+      "libraryGreen": [],
+      "refresh": "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加8点。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_RUNE_SHIELD",
+      "upgrade": "本回合，所有塔行动和你的士兵造成的伤害增加[green]6[/green]点。\n抽2张牌。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "green": [
+        "6"
+      ],
+      "expected": [
+        "6"
+      ],
+      "library": "本回合，所有塔行动和你的士兵造成的伤害增加[green]6[/green]点。\n抽2张牌。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "libraryGreen": [
+        "6"
+      ],
+      "refresh": "本回合，所有塔行动和你的士兵造成的伤害增加[green]6[/green]点。\n抽2张牌。\n[gold]法术[/gold]。\n[gold]冷却2[/gold]。",
+      "refreshGreen": [
+        "6"
+      ]
+    },
+    {
+      "id": "GENERAL_SCOUT_REPORT",
+      "upgrade": "抽[green]4[/green]张牌。\n获得[green]3[/green]点活力。",
+      "green": [
+        "4",
+        "3"
+      ],
+      "expected": [
+        "4",
+        "3"
+      ],
+      "library": "抽[green]4[/green]张牌。\n获得[green]3[/green]点活力。",
+      "libraryGreen": [
+        "4",
+        "3"
+      ],
+      "refresh": "抽[green]4[/green]张牌。\n获得[green]3[/green]点活力。",
+      "refreshGreen": [
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "GENERAL_SHARED_SUPPLIES",
+      "upgrade": "你和另一名玩家各回复[green]5[/green]点生命。\n你的所有士兵回复[green]5[/green]点生命。\n[gold]消耗[/gold]。",
+      "green": [
+        "5",
+        "5"
+      ],
+      "expected": [
+        "5",
+        "5"
+      ],
+      "library": "你和另一名玩家各回复[green]5[/green]点生命。\n你的所有士兵回复[green]5[/green]点生命。\n[gold]消耗[/gold]。",
+      "libraryGreen": [
+        "5",
+        "5"
+      ],
+      "refresh": "你和另一名玩家各回复[green]5[/green]点生命。\n你的所有士兵回复[green]5[/green]点生命。\n[gold]消耗[/gold]。",
+      "refreshGreen": [
+        "5",
+        "5"
+      ]
+    },
+    {
+      "id": "GENERAL_SHIELD_BASH",
+      "upgrade": "你的所有士兵获得[green]4[/green]点[gold]力量[/gold]。",
+      "green": [
+        "4"
+      ],
+      "expected": [
+        "4"
+      ],
+      "library": "你的所有士兵获得[green]4[/green]点[gold]力量[/gold]。",
+      "libraryGreen": [
+        "4"
+      ],
+      "refresh": "你的所有士兵获得[green]4[/green]点[gold]力量[/gold]。",
+      "refreshGreen": [
+        "4"
+      ]
+    },
+    {
+      "id": "GENERAL_SHIELDWALL_DRILLS",
+      "upgrade": "此后[gold]召集[/gold]的士兵最大生命值增加[green]4[/green]。\n在你的回合开始时，你的所有士兵获得[green]4[/green]点[gold]格挡[/gold]。",
+      "green": [
+        "4",
+        "4"
+      ],
+      "expected": [
+        "4",
+        "4"
+      ],
+      "library": "此后[gold]召集[/gold]的士兵最大生命值增加[green]4[/green]。\n在你的回合开始时，你的所有士兵获得[green]4[/green]点[gold]格挡[/gold]。",
+      "libraryGreen": [
+        "4",
+        "4"
+      ],
+      "refresh": "此后[gold]召集[/gold]的士兵最大生命值增加[green]4[/green]。\n在你的回合开始时，你的所有士兵获得[green]4[/green]点[gold]格挡[/gold]。",
+      "refreshGreen": [
+        "4",
+        "4"
+      ]
+    },
+    {
+      "id": "GENERAL_SMART_TARGETING",
+      "upgrade": "炮塔的增伤效果对单体攻击牌也生效。",
+      "green": [],
+      "expected": [],
+      "library": "炮塔的增伤效果对单体攻击牌也生效。",
+      "libraryGreen": [],
+      "refresh": "炮塔的增伤效果对单体攻击牌也生效。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_SORCERER_MAGE",
+      "upgrade": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，使其失去1点[gold]敏捷[/gold]并给予1回合[gold]诅咒[/gold]。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，使其失去1点[gold]敏捷[/gold]并给予1回合[gold]诅咒[/gold]。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，使其失去1点[gold]敏捷[/gold]并给予1回合[gold]诅咒[/gold]。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_SOUL_IMPACT",
+      "upgrade": "对所有敌人造成[green]10[/green]点伤害2次。\n所有敌人失去[green]2[/green]点[gold]力量[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "green": [
+        "10",
+        "2"
+      ],
+      "expected": [
+        "10",
+        "2"
+      ],
+      "library": "对所有敌人造成[green]10[/green]点伤害2次。\n所有敌人失去[green]2[/green]点[gold]力量[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "libraryGreen": [
+        "10",
+        "2"
+      ],
+      "refresh": "对所有敌人造成[green]10[/green]点伤害2次。\n所有敌人失去[green]2[/green]点[gold]力量[/gold]。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "refreshGreen": [
+        "10",
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_SPECTERS_MAUSOLEUM",
+      "upgrade": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，并使其失去1点[gold]敏捷[/gold]。\n每触发2次，[gold]召集[/gold]1名守墓石像鬼。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，并使其失去1点[gold]敏捷[/gold]。\n每触发2次，[gold]召集[/gold]1名守墓石像鬼。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的法师塔等级上限提高至IV级，并[gold]升级[/gold]1级。\nIV级：每回合打出第2张技能牌后，对随机敌人造成8点伤害，无视[gold]格挡[/gold]，并使其失去1点[gold]敏捷[/gold]。\n每触发2次，[gold]召集[/gold]1名守墓石像鬼。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_SPELL_COORDINATION",
+      "upgrade": "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少1，最低为0。",
+      "green": [],
+      "expected": [],
+      "library": "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少1，最低为0。",
+      "libraryGreen": [],
+      "refresh": "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少1，最低为0。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_STOP_CLICKING_SHEEP",
+      "upgrade": "失去2点生命。\n抽[green]4[/green]张牌。",
+      "green": [
+        "4"
+      ],
+      "expected": [
+        "4"
+      ],
+      "library": "失去2点生命。\n抽[green]4[/green]张牌。",
+      "libraryGreen": [
+        "4"
+      ],
+      "refresh": "失去2点生命。\n抽[green]4[/green]张牌。",
+      "refreshGreen": [
+        "4"
+      ]
+    },
+    {
+      "id": "GENERAL_STRIKE",
+      "upgrade": "造成[green]9[/green]点伤害。",
+      "green": [
+        "9"
+      ],
+      "expected": [
+        "9"
+      ],
+      "library": "造成[green]9[/green]点伤害。",
+      "libraryGreen": [
+        "9"
+      ],
+      "refresh": "造成[green]9[/green]点伤害。",
+      "refreshGreen": [
+        "9"
+      ]
+    },
+    {
+      "id": "GENERAL_SUPPLY_LINE",
+      "upgrade": "获得[green]14[/green]点[gold]格挡[/gold]。\n下回合开始时，获得[green]8[/green]点[gold]格挡[/gold]。",
+      "green": [
+        "14",
+        "8"
+      ],
+      "expected": [
+        "14",
+        "8"
+      ],
+      "library": "获得[green]14[/green]点[gold]格挡[/gold]。\n下回合开始时，获得[green]8[/green]点[gold]格挡[/gold]。",
+      "libraryGreen": [
+        "14",
+        "8"
+      ],
+      "refresh": "获得[green]14[/green]点[gold]格挡[/gold]。\n下回合开始时，获得[green]8[/green]点[gold]格挡[/gold]。",
+      "refreshGreen": [
+        "14",
+        "8"
+      ]
+    },
+    {
+      "id": "GENERAL_SWORD_THRUST",
+      "upgrade": "造成[green]11[/green]点伤害。\n给予[green]4[/green]层[gold]流血[/gold]。",
+      "green": [
+        "11",
+        "4"
+      ],
+      "expected": [
+        "11",
+        "4"
+      ],
+      "library": "造成[green]11[/green]点伤害。\n给予[green]4[/green]层[gold]流血[/gold]。",
+      "libraryGreen": [
+        "11",
+        "4"
+      ],
+      "refresh": "造成[green]11[/green]点伤害。\n给予[green]4[/green]层[gold]流血[/gold]。",
+      "refreshGreen": [
+        "11",
+        "4"
+      ]
+    },
+    {
+      "id": "GENERAL_TACTICAL_RETREAT",
+      "upgrade": "获得[green]14[/green]点[gold]格挡[/gold]。\n抽2张牌。\n丢弃2张牌。",
+      "green": [
+        "14"
+      ],
+      "expected": [
+        "14"
+      ],
+      "library": "获得[green]14[/green]点[gold]格挡[/gold]。\n抽2张牌。\n丢弃2张牌。",
+      "libraryGreen": [
+        "14"
+      ],
+      "refresh": "获得[green]14[/green]点[gold]格挡[/gold]。\n抽2张牌。\n丢弃2张牌。",
+      "refreshGreen": [
+        "14"
+      ]
+    },
+    {
+      "id": "GENERAL_TEN_SHI",
+      "upgrade": "对所有敌人造成[green]10[/green]点伤害。\n给予所有敌人[green]5[/green]层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第3张牌后，获得1点[gold]力量[/gold]和1点[gold]敏捷[/gold]。\n[gold]英雄[/gold]。",
+      "green": [
+        "10",
+        "5"
+      ],
+      "expected": [
+        "10",
+        "5"
+      ],
+      "library": "对所有敌人造成[green]10[/green]点伤害。\n给予所有敌人[green]5[/green]层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第3张牌后，获得1点[gold]力量[/gold]和1点[gold]敏捷[/gold]。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "10",
+        "5"
+      ],
+      "refresh": "对所有敌人造成[green]10[/green]点伤害。\n给予所有敌人[green]5[/green]层[gold]灼伤[/gold]。\n切换为[gold]英雄[/gold]：天十。\n每回合打出第3张牌后，获得1点[gold]力量[/gold]和1点[gold]敏捷[/gold]。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "10",
+        "5"
+      ]
+    },
+    {
+      "id": "GENERAL_TESLA_X104",
+      "upgrade": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。\n[gold]防御塔[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。\n[gold]防御塔[/gold]。",
+      "libraryGreen": [],
+      "refresh": "将你的炮塔等级上限提高至IV级，并[gold]升级[/gold]1级。\n建造、[gold]升级[/gold]或触发炮塔效果时，对所有敌人造成4/8/12/12点伤害。\nIV级：你的群体攻击牌无视[gold]格挡[/gold]，每段伤害增加12点。\n你的单体攻击牌对所有其他敌人造成等量的伤害。\n每当你打出一张攻击牌后，对所有敌人造成6点伤害。\n[gold]防御塔[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_THUNDER_STRIKE",
+      "upgrade": "随机对敌人造成[green]9[/green]点伤害[green]4[/green]次。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "green": [
+        "9",
+        "4"
+      ],
+      "expected": [
+        "9",
+        "4"
+      ],
+      "library": "随机对敌人造成[green]9[/green]点伤害[green]4[/green]次。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "libraryGreen": [
+        "9",
+        "4"
+      ],
+      "refresh": "随机对敌人造成[green]9[/green]点伤害[green]4[/green]次。\n[gold]法术[/gold]。\n[gold]冷却3[/gold]。",
+      "refreshGreen": [
+        "9",
+        "4"
+      ]
+    },
+    {
+      "id": "GENERAL_TIME_DISPATCH",
+      "upgrade": "将[gold]抽牌堆[/gold]、[gold]弃牌堆[/gold]和冷却中的所有[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少[green]2[/green]，最低为0。\n[gold]消耗[/gold]。",
+      "green": [
+        "2"
+      ],
+      "expected": [
+        "2"
+      ],
+      "library": "将[gold]抽牌堆[/gold]、[gold]弃牌堆[/gold]和冷却中的所有[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少[green]2[/green]，最低为0。\n[gold]消耗[/gold]。",
+      "libraryGreen": [
+        "2"
+      ],
+      "refresh": "将[gold]抽牌堆[/gold]、[gold]弃牌堆[/gold]和冷却中的所有[gold]法术[/gold]加入[gold]手牌[/gold]。\n它们本回合的费用减少[green]2[/green]，最低为0。\n[gold]消耗[/gold]。",
+      "refreshGreen": [
+        "2"
+      ]
+    },
+    {
+      "id": "GENERAL_UNITED_FRONT",
+      "upgrade": "每当你打出一张[gold]防御塔[/gold]牌后，触发对应的[gold]防御塔[/gold]效果1次。",
+      "green": [],
+      "expected": [],
+      "library": "每当你打出一张[gold]防御塔[/gold]牌后，触发对应的[gold]防御塔[/gold]效果1次。",
+      "libraryGreen": [],
+      "refresh": "每当你打出一张[gold]防御塔[/gold]牌后，触发对应的[gold]防御塔[/gold]效果1次。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_VEZNAN",
+      "upgrade": "对所有敌人造成[green]28[/green]点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]或触发法师塔效果后，使生命最低的敌人失去13点生命。若击杀，获得[img]res://KingdomGeneral/ui/Inline.png[/img]。\n[gold]英雄[/gold]。",
+      "green": [
+        "28"
+      ],
+      "expected": [
+        "28"
+      ],
+      "library": "对所有敌人造成[green]28[/green]点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]或触发法师塔效果后，使生命最低的敌人失去13点生命。若击杀，获得[img]res://KingdomGeneral/ui/Inline.png[/img]。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "28"
+      ],
+      "refresh": "对所有敌人造成[green]28[/green]点伤害，无视[gold]格挡[/gold]。\n切换为[gold]英雄[/gold]：维兹南。\n每回合首次施放[gold]法术[/gold]或触发法师塔效果后，使生命最低的敌人失去13点生命。若击杀，获得[img]res://KingdomGeneral/ui/Inline.png[/img]。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "28"
+      ]
+    },
+    {
+      "id": "GENERAL_WE_CAN_HOLD",
+      "upgrade": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。\n立即令兵营[gold]召集[/gold]3次士兵。\n你的所有士兵攻击2次。\n[gold]消耗[/gold]。",
+      "green": [],
+      "expected": [],
+      "library": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。\n立即令兵营[gold]召集[/gold]3次士兵。\n你的所有士兵攻击2次。\n[gold]消耗[/gold]。",
+      "libraryGreen": [],
+      "refresh": "获得3点[gold]力量[/gold]和3点[gold]敏捷[/gold]。\n立即令兵营[gold]召集[/gold]3次士兵。\n你的所有士兵攻击2次。\n[gold]消耗[/gold]。",
+      "refreshGreen": []
+    },
+    {
+      "id": "GENERAL_WILBUR",
+      "upgrade": "造成[green]4[/green]点伤害4次。\n切换为[gold]英雄[/gold]：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害4次。\n[gold]英雄[/gold]。",
+      "green": [
+        "4"
+      ],
+      "expected": [
+        "4"
+      ],
+      "library": "造成[green]4[/green]点伤害4次。\n切换为[gold]英雄[/gold]：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害4次。\n[gold]英雄[/gold]。",
+      "libraryGreen": [
+        "4"
+      ],
+      "refresh": "造成[green]4[/green]点伤害4次。\n切换为[gold]英雄[/gold]：威尔伯。\n在你的回合结束时，对随机敌人造成3点伤害4次。\n[gold]英雄[/gold]。",
+      "refreshGreen": [
+        "4"
+      ]
+    }
+  ],
+  "version": "0.17.6",
+  "date": "2026-11-23",
+  "game": "v0.113.1",
+  "baseLib": "3.4.8",
+  "scope": "Native model clear/update/format pipeline plus Normal refresh after library upgrade toggle; not a live Godot UI recording",
+  "reproducedRefreshAffectedCards": [
+    "GENERAL_ANOTHER_WAVE",
+    "GENERAL_ARROW_VOLLEY",
+    "GENERAL_ARTILLERY_COVER",
+    "GENERAL_BRAVE_CHARGE",
+    "GENERAL_EMERGENCY_BUILD",
+    "GENERAL_FINISHING_FIRE",
+    "GENERAL_FOCUSED_MEDITATION",
+    "GENERAL_FOCUS_FIRE",
+    "GENERAL_FOREST_AMBUSH",
+    "GENERAL_FOR_THE_KINGDOM",
+    "GENERAL_FROZEN_FRONT",
+    "GENERAL_GARRISON",
+    "GENERAL_HELLFIRE_PILLAR",
+    "GENERAL_HOLY_AEGIS",
+    "GENERAL_KINGDOM_BANNER",
+    "GENERAL_LEGION_DISCIPLINE",
+    "GENERAL_QUICK_CAST",
+    "GENERAL_RALLY",
+    "GENERAL_REBUILD_LINE",
+    "GENERAL_REINFORCEMENTS",
+    "GENERAL_REPEATING_CROSSBOW",
+    "GENERAL_ROTATE_GUARDS",
+    "GENERAL_ROYAL_ARSENAL",
+    "GENERAL_RUNE_SHIELD",
+    "GENERAL_SCOUT_REPORT",
+    "GENERAL_SHIELD_BASH",
+    "GENERAL_SHIELDWALL_DRILLS",
+    "GENERAL_SOUL_IMPACT",
+    "GENERAL_THUNDER_STRIKE",
+    "GENERAL_TIME_DISPATCH"
+  ],
+  "gameTested": false,
+  "deployed": true,
+  "published": false,
+  "candidate": {
+    "KingdomGeneral.dll": "f14a615e18d396e2f7b1a4c0d6e5b9bfb4ccdbbe8a4aaffe9acd77459a0511db",
+    "KingdomGeneral.json": "abcfabec1f3cd971779d59fe2752574b03219f8eb5857404199fb292296d66f4"
+  },
+  "sourceSha256": {
+    "src/KingdomGeneral/Cards/GeneralCard.cs": "98db2f3a60cb01443f9b6c585e9550162339fc0d99d7a1f4fbaa55b73e8ae38c",
+    "src/KingdomGeneral/Mechanics/GeneralUpgradePreview.cs": "3138008f04df61b6280dbf12a5b2074c765c6de244940cc331adcd97ded92075",
+    "src/KingdomGeneral/Mechanics/GeneralCombatPatches.cs": "d56b483758157300cc9601a6132ce23fd58af99fed621e9e08f2ce93203b33e8",
+    "tests/KingdomGeneral.SmokeTests/CardPresentationChecks.cs": "585951909c70541e4468a0726dedf6d7fdce46a77a4c371738ad9aeef1375a5d"
+  },
+  "deploymentRecord": "docs/reference/deployment-v0.17.6.json",
+  "fullSmokeLogSha256": "4f6f90d637cfbb80ad2265ab4eb79d2ddea64883d21f58390b51b98c67dce5b2"
+}

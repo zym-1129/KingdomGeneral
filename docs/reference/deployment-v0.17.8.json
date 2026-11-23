@@ -1,0 +1,56 @@
+{
+  "version": "0.17.8",
+  "status": "removed-after-user-acceptance",
+  "userInstruction": "用户确认诅咒增强箭塔、建筑大师增强本人全部士兵；沿用本轮临时测试部署授权",
+  "installedAt": "2026-11-23T14:55:24.1156228+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99226624,
+      "sha256": "16d7ce1abacbb719051c8d25c58640f3d26f6207516702d3dac7338ecd542714"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 503,
+      "sha256": "8d6ffdab6f5015660b96f99bdfaba8997dd92198e21365d0ff6b121a3bd69308"
+    }
+  ],
+  "baselineBefore": ".work/deployment/game-deploy-0178-before.json",
+  "baselineAfter": ".work/deployment/game-deploy-0178-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 322,
+  "gameFileSetVerified": 225,
+  "gameAccepted": true,
+  "published": false,
+  "packageUpdated": false,
+  "tests": {
+    "powerScope": 85,
+    "powerDescriptions": 188,
+    "cards": 98,
+    "ancient": 56
+  },
+  "previousDeployment": "docs/reference/deployment-v0.17.7.json",
+  "keepDeployment": false,
+  "workshop": {
+    "itemId": "3824434334",
+    "installedVersion": "0.17.4",
+    "modified": false,
+    "subscriptionChanged": false
+  },
+  "testChecklist": [
+    "诅咒目标的箭塔伤害含穿透与分支群伤提高40%，仍不吃力量",
+    "建筑大师基础/升级持续使本人全部士兵每段伤害＋2/3，头顶意图同步",
+    "宿命50%/70%悬停与升级标绿保留"
+  ],
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-11-23",
+    "userMessage": "保存版本，更新3个文档，把更新上传到github仓库和创意工坊，创意工坊记得写改动说明4",
+    "scope": "用户在本轮临时测试后要求保存发布；不外推全部双客户端联机、完整读档与长期平衡",
+    "cleanupPerformed": true,
+    "keepDeployment": false,
+    "tagStatus": "pending-local-commit"
+  }
+}

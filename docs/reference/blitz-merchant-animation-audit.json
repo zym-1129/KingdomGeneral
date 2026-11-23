@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-16",
+  "modVersion": "0.17.4",
+  "gameVersion": "0.113.1",
+  "result": "Existing General merchant animation is reached by the inherited Blitz merchant path; no additional clip required by the native room.",
+  "route": [
+    "NBlitzMerchantRoom._Ready -> NMerchantRoom._Ready",
+    "NMerchantRoom.AfterRoomIsLoaded -> player.Character.MerchantAnimPath",
+    "BaseLib.Abstracts.MerchantAnimPath.Custom -> CustomMerchantAnimPath",
+    "General.CustomMerchantAnimPath -> res://KingdomGeneral/noncombat/merchant.tscn",
+    "GeneralNonCombatAnimations.MerchantReady -> relaxed_loop"
+  ],
+  "animation": {
+    "id": "merchant",
+    "frames": 12,
+    "fps": 6,
+    "loopSeconds": 2,
+    "loop": true,
+    "art": "查看卷轴"
+  },
+  "topBarMap": "NBlitzTopBarMap creates map points and paths; it does not load player character animation.",
+  "nativeMerchantVfx": "NBlitzMerchantVfx is the shopkeeper effect, not the player animation.",
+  "sourceSha256": {
+    "src/KingdomGeneral/Characters/General.cs": "76c90596b35ac00dae6895dd1218b131745c2c20a0435f3a5693a8a1668cf6dc",
+    "src/KingdomGeneral/Mechanics/GeneralNonCombatAnimations.cs": "ab655ee34ade6891cdc4ee36a3de0814bff1226cb033a104c149f44f69fdbed4",
+    "src/KingdomGeneral/Assets/NonCombatAnimations/sources.json": "cca9b971ea962681ac242ba935614a131a8cb2aa0c1a6e1341eb2bb3e45eeb1e"
+  },
+  "assemblies": {
+    "game": "62ecbe91093e1fa862de4329aac865209dcb297804caf0f0520d92d8c0b4a9c3",
+    "baseLib": "91fcd9e9d1c9ad2dc45ac270c85e9fc46c584ac3168ca0e648d597fb174dbdf2",
+    "acceptedMod": "eac597123fd3923d57ae83d15169bb9deeb3f3d03f5b409716ffea06f3ee0dd0"
+  },
+  "gameTestedThisTask": false,
+  "rebuilt": false,
+  "deployed": false,
+  "published": false,
+  "limitation": "Read-only installed-code and embedded-resource inspection. Existing normal merchant feedback and package-level acceptance do not constitute a dedicated Blitz merchant visual test."
+}

@@ -117,6 +117,36 @@ InitializeTestLocalization(translations);
 SpellCombatChecks.Setup();
 var generalUICases = GeneralUIChecks.Setup(baseLib);
 MechanismPowerIconChecks.Setup();
+if (Environment.GetEnvironmentVariable("KG_SCOPE_ONLY") == "1")
+{
+    Console.WriteLine("Power scope checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+        .GetType("PowerScopeChecks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    return;
+}
+if (Environment.GetEnvironmentVariable("KG_POWER_ONLY") == "1")
+{
+    Console.WriteLine("Power description checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+        .GetType("PowerDescriptionChecks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    return;
+}
+if (Environment.GetEnvironmentVariable("KG_ANCIENT_ONLY") == "1")
+{
+    Console.WriteLine("Ancient checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+        .GetType("AncientCardChecks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    return;
+}
+if (Environment.GetEnvironmentVariable("KG_PRESENTATION_ONLY") == "1")
+{
+    Console.WriteLine("Presentation checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+        .GetType("CardPresentationChecks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    return;
+}
+if (Environment.GetEnvironmentVariable("KG_STANCE_ONLY") == "1")
+{
+    Console.WriteLine("Defensive stance checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+        .GetType("DefensiveStanceChecks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    return;
+}
 if (Environment.GetEnvironmentVariable("KG_MODE_SELECTION_ONLY") == "1")
 {
     Console.WriteLine("Mode selection checks: " + Assembly.GetExecutingAssembly().GetType("ModeSelectionChecks", true)!
@@ -204,6 +234,14 @@ var generalHoverTipCases = await GeneralHoverTipChecks.Run();
 var towerFeedbackCases = await TowerFeedbackChecks.Run();
 var fourthTierTowerCases = await FourthTierTowerCombatChecks.Run();
 var soloCardCombatCases = await SoloCardCombatChecks.Run();
+var powerDescriptionCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("PowerDescriptionChecks", true)!
+    .GetMethod("Run")!.Invoke(null, null)!;
+var powerScopeCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("PowerScopeChecks", true)!
+    .GetMethod("Run")!.Invoke(null, null)!;
+var cardPresentationCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("CardPresentationChecks", true)!
+    .GetMethod("Run")!.Invoke(null, null)!;
+Console.WriteLine("Defensive stance checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+    .GetType("DefensiveStanceChecks", true)!.GetMethod("Run")!.Invoke(null, null)!);
 var dialogueCases = GeneralDialogueChecks.Run();
 var relicCases = await GeneralRelicChecks.Run();
 var relicFeedbackCases = GeneralFeedbackChecks.Run();
@@ -225,7 +263,7 @@ var modeSelectionCases = (int)Assembly.GetExecutingAssembly().GetType("ModeSelec
 var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("CharacterAnimationChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
-Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, generalHoverTipCases, architectChoiceCases, handAssetCases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
+Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, cardPresentationCases, powerDescriptionCases, powerScopeCases, generalHoverTipCases, architectChoiceCases, handAssetCases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
     modeSelectionCases, selectionPosterCases, eventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!

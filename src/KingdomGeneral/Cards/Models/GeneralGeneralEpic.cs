@@ -15,7 +15,8 @@ public sealed class GeneralGeneralEpic : GeneralCard, ITomeCard
     public GeneralGeneralEpic() : base("GENERAL_GENERAL_EPIC") { }
     public CharacterModel TomeCharacter => ModelDb.Character<General>();
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("HealPercent", 50)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GeneralFatePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<GeneralFatePower>(DynamicVars["HealPercent"].IntValue)];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         if (!Owner.Creature.IsAlive) return;

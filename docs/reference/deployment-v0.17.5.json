@@ -1,0 +1,45 @@
+{
+  "version": "0.17.5",
+  "status": "replaced-after-user-bug-report",
+  "userInstruction": "你部署我测试一下",
+  "installedAt": "2026-11-23T00:29:13.8711535+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99222528,
+      "sha256": "957f7fdd49c04bb59feafcecc1d5157d88efde67da36a1f3a621aa97660c1e9e"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 460,
+      "sha256": "9d0d327f8a7058ab57946a915021def022f71396840642d0fa16c5291f241a81"
+    }
+  ],
+  "baselineBefore": ".work/deployment/game-deploy-0175-before.json",
+  "baselineAfter": ".work/deployment/game-deploy-0175-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 322,
+  "gameFileSetVerified": 225,
+  "gameAccepted": false,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "rebuildPerformed": false,
+  "workshop": {
+    "itemId": "3824434334",
+    "installedVersion": "0.17.4",
+    "modified": false,
+    "subscriptionChanged": false,
+    "duplicatePolicy": "原版按同ID版本处理重复条目，临时本地0.17.5高于工坊0.17.4；不改工坊内容"
+  },
+  "cleanupInstruction": "用户测试结束并退出游戏后核验本回执；仅移除归属相同的两文件，再核对本轮before。用户明确保留时优先保留。",
+  "testChecklist": [
+    "图鉴军团士兵升级对比仅14和8标绿",
+    "防御姿态灵巧附魔后两处格挡数字同步变化",
+    "战斗力量/敏捷下直接攻击与格挡数字更新",
+    "艾瑞莉雅驻场首次攻击后全体12伤害"
+  ],
+  "userFeedback": "还有许多牌的图鉴升级后易伤，伤害次数变化没有标绿",
+  "replacedBy": "docs/reference/deployment-v0.17.6.json"
+}

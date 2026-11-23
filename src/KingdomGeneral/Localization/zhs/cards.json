@@ -202,9 +202,9 @@
     "cost": 1,
     "upgradedCost": 1,
     "standardKeywords": [],
-    "description": "造成{Damage:diff()}点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。",
-    "baseText": "造成9点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。",
-    "upgradedText": "造成12点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成6点伤害。",
+    "description": "造成{Damage:diff()}点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成12点伤害。",
+    "baseText": "造成9点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成12点伤害。",
+    "upgradedText": "造成12点伤害。\n切换为[gold]英雄[/gold]：艾瑞莉雅。\n每回合首次打出攻击牌后，对所有敌人造成12点伤害。",
     "implemented": true
   },
   {
@@ -346,7 +346,7 @@
     "cost": 1,
     "upgradedCost": 0,
     "standardKeywords": [],
-    "description": "获得{Block:diff()}点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
+    "description": "获得{Block:diff()}点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得{Block:diff()}点[gold]格挡[/gold]1次。",
     "baseText": "获得3点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
     "upgradedText": "获得3点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得3点[gold]格挡[/gold]1次。",
     "implemented": true
@@ -1342,9 +1342,9 @@
     "cost": 2,
     "upgradedCost": 2,
     "standardKeywords": [],
-    "description": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加{TowerDamage:diff()}点。",
-    "baseText": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加2点。",
-    "upgradedText": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加3点。",
+    "description": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动和士兵造成的伤害增加{TowerDamage:diff()}点。",
+    "baseText": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动和士兵造成的伤害增加2点。",
+    "upgradedText": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动和士兵造成的伤害增加3点。",
     "implemented": true
   },
   {

@@ -13,6 +13,9 @@ namespace KingdomGeneral.Cards;
 public abstract class GeneralCard : CustomCardModel
 {
     private readonly CardDefinition _definition;
+    // Like DynamicVar.WasJustUpgraded, but also covers changes authored as
+    // IfUpgraded text (debuff amounts, hit counts, and newly added effects).
+    internal bool IsTextUpgradePending { get; set; }
 
     protected GeneralCard(string id) : this(GeneralCardCatalog.Get(id)) { }
 
@@ -62,6 +65,7 @@ public abstract class GeneralCard : CustomCardModel
 
     protected override void OnUpgrade()
     {
+        IsTextUpgradePending = true;
         var difference = _definition.UpgradedCost - _definition.Cost;
         if (difference != 0) EnergyCost.UpgradeBy(difference);
     }

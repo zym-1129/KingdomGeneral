@@ -1,0 +1,31 @@
+{
+  "version": "0.17.7",
+  "date": "2026-11-23",
+  "issue": "背负宿命之人卡牌悬停的Buff说明错误为1%",
+  "cause": "ExtraHoverTips omitted amountOverride; native PowerModel.AddDumbVariablesToDescription defaults canonical Amount to 1",
+  "fix": "Pass DynamicVars[HealPercent].IntValue to HoverTipFactory.FromPower; no healing mechanics changed",
+  "expectedPercentages": [
+    50,
+    70
+  ],
+  "newChecks": 6,
+  "ancientChecks": 56,
+  "deployed": true,
+  "gameAccepted": false,
+  "published": false,
+  "candidate": {
+    "KingdomGeneral.dll": "d1dcae2fe1ecd2f35b935e4f86031c601b8f4a1478973c5981d661a5bc2a8676",
+    "KingdomGeneral.json": "0f90d80ed92f5a39d43d3ea3385bb8ae3391ac5e7bf8ef81bdbc8d23fd328f65"
+  },
+  "sourceSha256": {
+    "src/KingdomGeneral/Cards/Models/GeneralGeneralEpic.cs": "5fdea137309c3f0ddef6ca598231bce20bd4171ae7824b8bbf04df9646d7b69a",
+    "tests/KingdomGeneral.SmokeTests/AncientCardChecks.cs": "4892e9f249f6358d66c9171ff1fc2077d55da5e88222fcd84dc54be5ba3f20b6"
+  },
+  "redLog": ".work/fate-hover-red.log",
+  "greenLog": ".work/fate-hover-green.log",
+  "nativePowerModelSha256": "f7d0cfbc0c3cb76823d3c783d94a9bfb35be7d9e8543cb90bf58fdbd833ef29f",
+  "fullSmokeLogSha256": "214fec704abf23229907957345c654965eb232361e5bbe7a019fea56454ecf2e",
+  "scopeReview": "Two gameplay-scope mismatches require user decision; current effects retained",
+  "deploymentRecord": "docs/reference/deployment-v0.17.7.json",
+  "powerAudit": "docs/reference/power-audit-v0.17.7.json"
+}

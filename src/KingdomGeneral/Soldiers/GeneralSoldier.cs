@@ -48,6 +48,7 @@ public abstract class GeneralSoldier : CustomMonsterModel, ILocalizationProvider
             if (!IsMutable) return damage;
             damage += Creature.GetPowerAmount<StrengthPower>();
             damage += Creature.PetOwner?.Creature.GetPowerAmount<GeneralTurnTowerDamagePower>() ?? 0;
+            damage += Creature.PetOwner?.Creature.GetPowerAmount<GeneralArchitectPower>() ?? 0;
             var multiplier = 1m + (Creature.PetOwner?.Creature.GetPowerAmount<GeneralKnowledgePower>() ?? 0) / 100m;
             return (int)Math.Max(0, damage * multiplier);
         }

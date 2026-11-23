@@ -71,7 +71,7 @@ internal static class FourthTierTowerCombatChecks
             await PowerCmd.Apply<VulnerablePower>(context,e,3,null,null);
             await PowerCmd.Apply<GeneralCursePower>(context,e,3,null,null);
             await archer.AfterCardPlayed(context,Play(strike));
-            Check(e.CurrentHp == 94 && e.GetPowerAmount<PoisonPower>() == 1, "Rangers merges III shot once, four plus Vulnerable and one poison, Strength/Weak ignored");
+            Check(e.CurrentHp == 92 && e.GetPowerAmount<PoisonPower>() == 1, "Rangers merges III shot once, four plus Vulnerable/Curse and one poison, Strength/Weak ignored");
             var other = SpellCombatChecks.AddEnemy(s);
             await archer.BeforeHandDraw(p,context,s);
             Check(e.GetPowerAmount<StrengthPower>() == 0, "Rangers first owner start waits");
@@ -79,6 +79,7 @@ internal static class FourthTierTowerCombatChecks
             Check(e.GetPowerAmount<StrengthPower>() == -1 && other.GetPowerAmount<StrengthPower>() == -1, "Second start debuffs all living enemies");
             await PowerCmd.Remove(p.Creature.GetPower<StrengthPower>()!);
             await PowerCmd.Remove(e.GetPower<VulnerablePower>()!);
+            await PowerCmd.Remove(e.GetPower<GeneralCursePower>()!);
             await Activate(p,GeneralTowerBranch.Musketeers);
             // Remove other target so the exact random single shot is deterministic.
             await CreatureCmd.Escape(other);

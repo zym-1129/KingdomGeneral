@@ -1,0 +1,48 @@
+{
+  "version": "0.17.7",
+  "status": "replaced-after-approved-scope-fix",
+  "userInstruction": "继续已授权临时测试流程，修复宿命说明并核查其他Power",
+  "installedAt": "2026-11-23T14:11:28.2631081+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99225600,
+      "sha256": "d1dcae2fe1ecd2f35b935e4f86031c601b8f4a1478973c5981d661a5bc2a8676"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 473,
+      "sha256": "0f90d80ed92f5a39d43d3ea3385bb8ae3391ac5e7bf8ef81bdbc8d23fd328f65"
+    }
+  ],
+  "baselineBefore": ".work/deployment/game-deploy-0177-before.json",
+  "baselineAfter": ".work/deployment/game-deploy-0177-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 322,
+  "gameFileSetVerified": 225,
+  "gameAccepted": false,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "rebuildPerformed": false,
+  "workshop": {
+    "itemId": "3824434334",
+    "installedVersion": "0.17.4",
+    "modified": false,
+    "subscriptionChanged": false,
+    "duplicatePolicy": "原版按同ID版本处理重复条目，临时本地0.17.5高于工坊0.17.4；不改工坊内容"
+  },
+  "cleanupInstruction": "用户测试结束并退出游戏后核验本回执；仅移除归属相同的两文件，再核对本轮before。用户明确保留时优先保留。",
+  "testChecklist": [
+    "背负宿命之人基础卡牌悬停Buff说明50%，升级70%",
+    "战斗实际宿命Power说明与所用卡牌一致",
+    "图鉴易伤层数、次数和军团士兵升级着色保持"
+  ],
+  "previousDeployment": "docs/reference/deployment-v0.17.6.json",
+  "pendingDecision": [
+    "诅咒是否扩大至箭塔",
+    "建筑大师是否扩大至士兵"
+  ],
+  "replacedBy": "docs/reference/deployment-v0.17.8.json"
+}

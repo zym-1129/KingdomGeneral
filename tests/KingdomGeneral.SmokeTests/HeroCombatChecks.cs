@@ -88,11 +88,11 @@ internal static class HeroCombatChecks
         await PowerCmd.Apply<VulnerablePower>(context,enemy,2,null,null);
         enemy.GainBlockInternal(2);
         await Played(New<GeneralStrike>());
-        Check(enemy.CurrentHp==93 && enemy.Block==0,"Alleria passive ignores strength/weak, accepts vulnerable and block");
-        await Played(New<GeneralStrike>()); Check(enemy.CurrentHp==93,"Alleria once per turn");
+        Check(enemy.CurrentHp==84 && enemy.Block==0,"Alleria passive ignores strength/weak, accepts vulnerable and block");
+        await Played(New<GeneralStrike>()); Check(enemy.CurrentHp==84,"Alleria once per turn");
         await Set(GeneralHero.Magnus); await Set(GeneralHero.Alleria); await Played(New<GeneralStrike>());
-        Check(enemy.CurrentHp==93,"Returning hero does not refresh once per turn");
-        await Start(); await Played(New<GeneralStrike>()); Check(enemy.CurrentHp==84,"Owner start resets hero turn history");
+        Check(enemy.CurrentHp==84,"Returning hero does not refresh once per turn");
+        await Start(); await Played(New<GeneralStrike>()); Check(enemy.CurrentHp==66,"Owner start resets hero turn history");
         await Set(GeneralHero.Alric); await Played(New<GeneralDefend>()); await Set(GeneralHero.Magnus);
         await Played(New<GeneralStrike>()); await Set(GeneralHero.Alric);
         Check(GeneralSoldierCmd.Active(player).Count==0,"Inactive Alric does not count attacks");

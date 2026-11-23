@@ -99,7 +99,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
                     await PowerCmd.Apply<StrengthPower>(context, soldier, 1, Owner, null);
                 }
             if (Hero == GeneralHero.Alleria && !turn.Fired)
-            { turn.Fired = true; await DamageAll(context, 6); }
+            { turn.Fired = true; await DamageAll(context, 12); }
             if (Hero == GeneralHero.Asra && !turn.Fired)
             {
                 turn.Fired = true;

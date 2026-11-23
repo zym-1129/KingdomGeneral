@@ -22,6 +22,9 @@ public static class GeneralCombatPatches
     public static void Register()
     {
         var harmony = new Harmony("KingdomGeneral.BasicTowers");
+        harmony.CreateClassProcessor(typeof(GeneralUpgradePreview)).Patch();
+        harmony.CreateClassProcessor(typeof(GeneralUpgradePreview.RefreshText)).Patch();
+        harmony.CreateClassProcessor(typeof(GeneralUpgradePreview.FinalizeText)).Patch();
         harmony.CreateClassProcessor(typeof(ArtilleryPenetration)).Patch();
         harmony.CreateClassProcessor(typeof(SoldierIgnoresWeak)).Patch();
         harmony.CreateClassProcessor(typeof(GeneralSoldierDamagePatches)).Patch();

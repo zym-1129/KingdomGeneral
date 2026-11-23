@@ -153,9 +153,11 @@ def export_card(card):
         "GENERAL_JOINT_CONSTRUCTION": "给予另一名玩家{Strength:diff()}点[gold]力量[/gold]。\n你的所有士兵获得1点[gold]力量[/gold]。",
         "GENERAL_COVER_ROTATION": "给予另一名玩家{Block:diff()}点[gold]格挡[/gold]。\n其[gold]格挡[/gold]被敌人击破或下回合开始时，对所有敌人造成{Blast:diff()}点伤害。",
         "GENERAL_SHARED_SUPPLIES": "你和另一名玩家各回复{Heal:diff()}点生命。\n你的所有士兵回复{Heal:diff()}点生命。",
-        "GENERAL_ALLIANCE_OATH": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动造成的伤害增加{TowerDamage:diff()}点。",
+        "GENERAL_ALLIANCE_OATH": "所有玩家各选择建造1座I级[gold]防御塔[/gold]。\n所有玩家的[gold]防御塔[/gold]行动和士兵造成的伤害增加{TowerDamage:diff()}点。",
     }
     description = multiplayer_text.get(card["id"], description)
+    if card['id'] == 'GENERAL_HOLD_THE_LINE':
+        description = "获得{Block:diff()}点[gold]格挡[/gold]1次。\n每有一名士兵，额外获得{Block:diff()}点[gold]格挡[/gold]1次。"
     if card['id'] == 'GENERAL_SUPPLY_LINE':
         description = "获得{Block:diff()}点[gold]格挡[/gold]。\n下回合开始时，获得{NextTurnBlock:diff()}点[gold]格挡[/gold]。"
     targets = {"另一名存活玩家": "AnyAlly", "自己": "Self", "一个敌人": "AnyEnemy", "所有敌人": "AllEnemies", "随机敌人": "RandomEnemy", "自己及一名队友": "AnyAlly", "所有存活玩家": "AllAllies"}

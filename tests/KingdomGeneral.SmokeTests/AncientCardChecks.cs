@@ -1,4 +1,5 @@
 using System.Reflection;
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Abstracts;
 using HarmonyLib;
 using KingdomGeneral.Cards.Models;
@@ -107,6 +108,17 @@ internal static class AncientCardChecks
                 var (state, player, enemy) = SpellCombatChecks.MakeCombat(); LocalContext.NetId = player.NetId;
                 var card = New<GeneralGeneralEpic>(state, player, upgraded); await Cast(card); await Cast(card);
                 var power = player.Creature.GetPower<GeneralFatePower>()!;
+                var percent = upgraded ? 70 : 50;
+                var library = ModelDb.Card<GeneralGeneralEpic>().ToMutable();
+                if (upgraded) { library.UpgradeInternal(); library.FinalizeUpgradeInternal(); }
+                foreach (var shown in new CardModel[] { library, card })
+                {
+                    var tip = shown.HoverTips.OfType<HoverTip>().Single(t => t.Title == "背负宿命之人");
+                    Check(System.Text.RegularExpressions.Regex.Replace(tip.Description, @"\[[^\]]*\]", "").Contains(percent + "%"),
+                        "Fate card hover must show " + percent + "% in library and combat: " + tip.Description);
+                }
+                Check(power.HoverTips.OfType<HoverTip>().Single(t => t.Title == "背负宿命之人").Description.Contains(percent + "%"),
+                    "Live Fate buff shows actual healing percentage.");
                 Check(power.Amount == (upgraded ? 70 : 50) && player.Creature.Powers.OfType<GeneralFatePower>().Count() == 1
                     && card.EnergyCost.GetWithModifiers(CostModifiers.All) == 3, "Repeated Fate neither stacks nor changes three-energy cost.");
                 player.Creature.SetCurrentHpInternal(10);

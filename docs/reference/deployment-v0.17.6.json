@@ -1,0 +1,47 @@
+{
+  "version": "0.17.6",
+  "status": "replaced-after-user-bug-report",
+  "userInstruction": "沿用户已授权临时测试流程，修复反馈的图鉴易伤/次数漏绿后替换",
+  "installedAt": "2026-11-23T00:40:57.7286343+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99225600,
+      "sha256": "f14a615e18d396e2f7b1a4c0d6e5b9bfb4ccdbbe8a4aaffe9acd77459a0511db"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 491,
+      "sha256": "abcfabec1f3cd971779d59fe2752574b03219f8eb5857404199fb292296d66f4"
+    }
+  ],
+  "baselineBefore": ".work/deployment/game-deploy-0176-before.json",
+  "baselineAfter": ".work/deployment/game-deploy-0176-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 322,
+  "gameFileSetVerified": 225,
+  "gameAccepted": false,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "rebuildPerformed": false,
+  "workshop": {
+    "itemId": "3824434334",
+    "installedVersion": "0.17.4",
+    "modified": false,
+    "subscriptionChanged": false,
+    "duplicatePolicy": "原版按同ID版本处理重复条目，临时本地0.17.5高于工坊0.17.4；不改工坊内容"
+  },
+  "cleanupInstruction": "用户测试结束并退出游戏后核验本回执；仅移除归属相同的两文件，再核对本轮before。用户明确保留时优先保留。",
+  "testChecklist": [
+    "图鉴揭示弱点升级：10伤害与3层易伤均标绿",
+    "图鉴弹幕升级：仅6次标绿，伤害2不绿",
+    "闪电箭打击升级：9伤害与4次均标绿",
+    "军团士兵升级14与8标绿，刷新/悬停后保持",
+    "战斗普通手牌的力量/敏捷等红绿显示保持"
+  ],
+  "previousDeployment": "docs/reference/deployment-v0.17.5.json",
+  "userFeedback": "背负宿命之人悬浮Buff说明在图鉴和战斗中显示异常",
+  "replacedBy": "docs/reference/deployment-v0.17.7.json"
+}

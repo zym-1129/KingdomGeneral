@@ -5,13 +5,28 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using KingdomGeneral.Mechanics;
+using KingdomGeneral.Soldiers;
+using MegaCrit.Sts2.Core.Entities.Cards;
 
 namespace KingdomGeneral.Powers;
 
 public sealed class GeneralArchitectPower : GeneralTemporaryPower
 {
     public override List<(string, string)> Localization =>
-        [("title", "建筑大师"), ("description", "箭塔、炮塔和法师塔行动造成的伤害增加{Amount}点。")];
+        [("title", "建筑大师"), ("description", "你的所有防御塔行动和士兵造成的伤害增加{Amount}点。")];
+    // Tower actions already receive this bonus through GeneralTowerDamage.Flat.
+    // Only owned soldiers need the native additive hook, once per damage hit.
+    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource, CardPlay? play) =>
+        Owner.IsAlive && dealer?.Monster is GeneralSoldier && dealer.PetOwner?.Creature == Owner
+        && dealer.CombatState == Owner.CombatState && (target is null || target.Side == CombatSide.Enemy && target.CombatState == Owner.CombatState)
+        ? Amount : 0;
+    public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        foreach (var soldier in GeneralSoldierCmd.Active(Owner.Player!))
+            await GeneralSoldierPresentation.RefreshAttackIntent(soldier);
+    }
 }
 
 public sealed class GeneralBlackAegisPower : GeneralTemporaryPower

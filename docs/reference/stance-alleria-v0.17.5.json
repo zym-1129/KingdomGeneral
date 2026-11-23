@@ -1,0 +1,36 @@
+{
+  "version": "0.17.5",
+  "date": "2026-11-22",
+  "game": "v0.113.1",
+  "baseLib": "3.4.8",
+  "status": "local-verified-awaiting-game-feedback",
+  "defensiveStance": {
+    "before": "Nimble 2: first line 5, extra per soldier 3 (reproduced on accepted DLL)",
+    "after": "Both lines share Block:diff(); 64 checks preview and real GainBlock, upgrade x soldiers 0..3 x normal/Nimble/Dexterity/Frail",
+    "tests": 64
+  },
+  "alleria": {
+    "damage": [
+      9,
+      12
+    ],
+    "passiveDamage": 12,
+    "heroChecks": 238
+  },
+  "fullSmokeLog": ".work/update-0175-smoke.log",
+  "fullSmokeSha256": "52035975510f0eb1a3690fa61958a6306f1675c268faf844fdc0497250d2b21c",
+  "candidate": {
+    "KingdomGeneral.dll": "957f7fdd49c04bb59feafcecc1d5157d88efde67da36a1f3a621aa97660c1e9e",
+    "KingdomGeneral.json": "9d0d327f8a7058ab57946a915021def022f71396840642d0fa16c5291f241a81"
+  },
+  "previousAcceptedBackup": {
+    "KingdomGeneral.dll": "eac597123fd3923d57ae83d15169bb9deeb3f3d03f5b409716ffea06f3ee0dd0",
+    "KingdomGeneral.json": "1cf14aeda67525d7245bcb2261f05fa966a0dd06c8aae51630d7fd9a87cff82d"
+  },
+  "gameTested": false,
+  "deployed": true,
+  "published": false,
+  "gitCommitted": false,
+  "subsequentPresentationAudit": "docs/reference/card-presentation-v0.17.5.json",
+  "deploymentRecord": "docs/reference/deployment-v0.17.5.json"
+}
