@@ -5,7 +5,7 @@
   "scopeCases": 85,
   "powerDescriptionCases": 188,
   "gameAccepted": true,
-  "published": false,
+  "published": true,
   "deployed": true,
   "candidate": {
     "KingdomGeneral.dll": "16d7ce1abacbb719051c8d25c58640f3d26f6207516702d3dac7338ecd542714",

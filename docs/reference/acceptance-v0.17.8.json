@@ -1,7 +1,7 @@
 {
   "version": "0.17.8",
   "status": "user-accepted-manual-deployment-removed",
-  "implementationCommit": null,
+  "implementationCommit": "e8b493e922e826a59e08f9eac68089390c784da3",
   "acceptedTag": null,
   "acceptedCommit": null,
   "gameAcceptance": {

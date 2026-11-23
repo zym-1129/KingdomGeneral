@@ -23,7 +23,7 @@
   "workshopFilesVerified": 322,
   "gameFileSetVerified": 225,
   "gameAccepted": true,
-  "published": false,
+  "published": true,
   "packageUpdated": false,
   "tests": {
     "powerScope": 85,
@@ -52,5 +52,6 @@
     "cleanupPerformed": true,
     "keepDeployment": false,
     "tagStatus": "pending-local-commit"
-  }
+  },
+  "publicationRecord": "docs/reference/steam-workshop-v0.17.8.json"
 }
