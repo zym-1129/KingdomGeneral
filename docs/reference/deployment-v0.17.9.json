@@ -25,7 +25,7 @@
   "gameAccepted": true,
   "keepDeployment": false,
   "packageUpdated": false,
-  "published": false,
+  "published": true,
   "previousAcceptedVersion": "0.17.8",
   "workshop": {
     "itemId": "3824434334",
@@ -52,5 +52,13 @@
     "acceptedTag": "v0.17.9",
     "acceptedCommit": "b6bf466ca782102ac54d56dfe42d9bb3bb699df0"
   },
-  "cleanupEvidence": "docs/reference/acceptance-v0.17.9.json"
+  "cleanupEvidence": "docs/reference/acceptance-v0.17.9.json",
+  "publication": {
+    "githubMainAndTagSynced": true,
+    "workshopRemoteMetadataVerified": true,
+    "workshopChangeNoteSubmitted": true,
+    "workshopChangeNoteReadbackVerified": false,
+    "githubRecord": "docs/reference/github-sync-v0.17.9.json",
+    "workshopRecord": "docs/reference/steam-workshop-v0.17.9.json"
+  }
 }

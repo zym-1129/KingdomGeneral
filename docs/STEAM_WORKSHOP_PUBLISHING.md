@@ -1,6 +1,6 @@
 # Steam创意工坊发布
 
-当前版本v0.17.9，2026-11-25用户反馈通过。Steam原条目3824434334及完整改动说明待上传核验。原条目[3824434334](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)保持；[完整改动说明](releases/WORKSHOP_CHANGELOG_v0.17.9_ZH.txt)已准备。验收及清理见[记录](reference/acceptance-v0.17.9.json)。
+当前版本v0.17.9，2026-11-25用户反馈通过。Steam原条目3824434334的新版介绍与文件大小已回读核对，改动说明已提交；变更记录页暂返回Steam错误，全文展示未核验。原条目[3824434334](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)保持；[完整改动说明](releases/WORKSHOP_CHANGELOG_v0.17.9_ZH.txt)已准备。验收及清理见[记录](reference/acceptance-v0.17.9.json)。
 
 ## 上传材料与同条目更新
 
@@ -22,6 +22,8 @@
 ```
 
 历史v0.17.8上传经验（仅描述当时）：v0.17.8实际上传内容后，工具等待最终回执超时并返回k_EResultTimeout。未盲目重试：匿名GetPublishedFileDetails已显示完整v0.17.8介绍、正确标题、public/未封禁、Character标签和99,233,802字节内容；实际工坊变更记录页全文规范化比较匹配改动说明，主页面确认BaseLib依赖仍存在。故远端更新已独立核实，不将工具退出码伪记为0，也没有重复上传。尚未把订阅下载后的再次进游戏记为完成。
+
+本轮v0.17.9实际提交：官方工具最终回执k_EResultTimeout、退出1；未重复上传。匿名接口确认条目3824434334为public/未封禁，v0.17.9介绍逐字一致、Character标签与99,233,758字节内容匹配。完整改动说明随SubmitItemUpdate提交，文本与配置SHA256一致；主页面返回HTTP500，变更页返回Steam错误，尚未独立核验改动说明可见全文。BaseLib依赖配置未改，工具上传前读到1项既有依赖；当前页面依赖ID未重新读到，不写成已核验。记录见reference/steam-workshop-v0.17.9.json；工坊订阅后的游戏测试另计。
 
 今后遇到回执超时，先读取远端条目及变更记录，确认是否已提交再决定重试；不得删除mod_id.txt重建。若Steam提示需要接受工坊协议，交给用户阅读确认。上传与远端元数据核对不等于新版本游戏验收。
 

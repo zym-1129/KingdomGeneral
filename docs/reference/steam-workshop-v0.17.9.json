@@ -1,6 +1,6 @@
 {
   "version": "0.17.9",
-  "status": "prepared-not-uploaded",
+  "status": "uploaded-public-metadata-verified-changelog-page-unavailable",
   "workspace": "artifacts/steam-workshop/KingdomGeneral",
   "uploader": "megacrit/sts2-mod-uploader v0.2.0",
   "itemId": "3824434334",
@@ -55,12 +55,42 @@
   ],
   "aiDisclosure": true,
   "noncommercialDisclosure": true,
-  "published": false,
+  "published": true,
   "date": "2026-11-25",
   "thirdPartyMediaAuthorizationResolved": false,
   "rebuilt": false,
   "redeployed": false,
   "previousVersion": "0.17.8",
   "existingItemIdPreserved": true,
-  "gameTestedAfterSubscription": false
+  "gameTestedAfterSubscription": false,
+  "changeNoteSubmitted": true,
+  "changeNoteReadbackVerified": false,
+  "uploadExitCode": 1,
+  "uploadClientResult": "k_EResultTimeout during final callback; new exact remote metadata and file size independently verified; no retry",
+  "uploadLogSha256": "8045e6b812b9a2e8648b36ab00ad9883609e755a2b3e05f2a31c1a3c17f8bade",
+  "workshopAgreementPrompted": false,
+  "remoteVerification": {
+    "anonymousApiResult": 1,
+    "consumerAppId": 2868840,
+    "visibility": 0,
+    "public": true,
+    "banned": 0,
+    "titleMatches": true,
+    "descriptionExactMatch": true,
+    "fileSize": "99233758",
+    "fileSizeMatchesStagedFourFiles": true,
+    "timeUpdated": 1795597696,
+    "tags": [
+      "Character"
+    ],
+    "requestedDependencyId": 3737335127,
+    "existingDependencyCountReadByUploader": 1,
+    "baseLibDependencyVerifiedInPage": null,
+    "changelogFullTextNormalizedMatch": false,
+    "changelogUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334",
+    "htmlPageRead": false,
+    "pageHttpError": 500,
+    "changelogPageResult": "Steam Community Error: That item does not exist; BaseLib public item page remains available"
+  },
+  "note": "Official uploader submitted exact staged changeNote. Remote API confirms v0.17.9 description, title, public/unbanned status and exact staged size. Main item HTML currently returns HTTP500; changelog returns Steam error page. New change note visible text and current dependency ID cannot be independently re-read. Existing dependency count is 1; unchanged config requests BaseLib3737335127. No duplicate upload or item, no modification to subscription downloads."
 }

@@ -33,13 +33,13 @@ v0.17.9已获2026-11-25用户游戏反馈并授权发布，适配beta v0.114.0�
 
 ## 下载与安装
 
-v0.17.9已验收：修复新版原生伤害流程变更造成的DLL加载失败，以及士兵独立格挡结算；保留卡牌与平衡数值。Steam原条目3824434334及完整改动说明待上传核验。
+v0.17.9已验收：修复新版原生伤害流程变更造成的DLL加载失败，以及士兵独立格挡结算；保留卡牌与平衡数值。Steam原条目3824434334的新版介绍与文件大小已回读核对，改动说明已提交；变更记录页暂返回Steam错误，全文展示未核验。
 
 已上传至[Steam创意工坊：王国保卫战·将军](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)，并设为公开，依赖BaseLib。介绍已声明大部分内容由AI辅助生成制作、项目不用于盈利。使用工坊版时先订阅BaseLib和将军；如果已有手动版，退出游戏后将手动版移出mods目录，避免重复加载。
 
-v0.17.9发布核验：Steam原条目3824434334及完整改动说明待上传核验；手动部署已清理。见[验收记录](docs/reference/acceptance-v0.17.9.json)和[完整改动说明](docs/releases/WORKSHOP_CHANGELOG_v0.17.9_ZH.txt)。工坊订阅后的再次游戏测试另计。
+v0.17.9发布核验：Steam原条目3824434334的新版介绍与文件大小已回读核对，改动说明已提交；变更记录页暂返回Steam错误，全文展示未核验；手动部署已清理。见[验收记录](docs/reference/acceptance-v0.17.9.json)和[完整改动说明](docs/releases/WORKSHOP_CHANGELOG_v0.17.9_ZH.txt)。工坊订阅后的再次游戏测试另计。
 
-GitHub现有私有main和v0.17.9附注标签待同步；仓库可见性、旧Release草稿及历史ZIP保持。
+GitHub现有私有main和v0.17.9附注标签已同步；仓库可见性、旧Release草稿及历史ZIP保持。
 
 1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
 2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。

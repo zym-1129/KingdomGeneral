@@ -1,8 +1,10 @@
 # 第一次上传GitHub
 
-## 当前同步（2026-11-23）
+## 当前同步（2026-11-25）
 
-v0.17.8已获用户本轮确认保存发布，手动部署已核验清理。用户授权同步现有私有仓库main和新验收标签；不变更可见性、不强推、不删除历史、不公开旧Release草稿或重新生成ZIP。Steam原条目已更新，完整改动说明已回读核验；GitHub私有main和v0.17.8附注标签均已推送并回读远端核对；见[GitHub同步](reference/github-sync-v0.17.8.json)、[版本验收](reference/acceptance-v0.17.8.json)及[工坊更新](reference/steam-workshop-v0.17.8.json)。原v0.16.3草稿及旧标签保留。
+v0.17.9已获用户本轮游戏反馈并授权保存发布。已清理临时部署，复用已测DLL和清单；现有私有main及附注标签v0.17.9已推送并回读确认，标签指向b6bf466。原v0.17.8标签、历史ZIP及Release草稿420333643保持，仓库继续私有。见[GitHub同步](reference/github-sync-v0.17.9.json)与[验收记录](reference/acceptance-v0.17.9.json)。
+
+Steam原条目已提交v0.17.9与完整改动说明，匿名接口确认新版介绍和准确文件大小；工坊主页面暂返回HTTP500、变更记录页返回Steam错误，因此不将说明全文展示记为核验通过。上传超时及回读边界见[工坊记录](reference/steam-workshop-v0.17.9.json)；未重复上传或重建条目。文档与证据的后续提交继续同步main，验收标签固定不移动。
 
 本机GitHub访问需沿用Windows已配置代理；用户全局Git配置含空credential.helper，覆盖了系统manager。仅本次Git进程显式使用`-c credential.helper=manager`，凭据通过系统管理器在内存中使用，不保存到项目，不改全局Git设置。
 

@@ -44,5 +44,13 @@
   "zipUpdated": false,
   "workshopUpdateAuthorized": true,
   "githubSyncAuthorized": true,
-  "githubVisibilityChangeAuthorized": false
+  "githubVisibilityChangeAuthorized": false,
+  "publication": {
+    "githubMainAndTagSynced": true,
+    "workshopRemoteMetadataVerified": true,
+    "workshopChangeNoteSubmitted": true,
+    "workshopChangeNoteReadbackVerified": false,
+    "githubRecord": "docs/reference/github-sync-v0.17.9.json",
+    "workshopRecord": "docs/reference/steam-workshop-v0.17.9.json"
+  }
 }
