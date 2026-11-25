@@ -1,0 +1,66 @@
+{
+  "version": "0.17.9",
+  "status": "prepared-not-uploaded",
+  "workspace": "artifacts/steam-workshop/KingdomGeneral",
+  "uploader": "megacrit/sts2-mod-uploader v0.2.0",
+  "itemId": "3824434334",
+  "itemUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334",
+  "title": "王国保卫战：将军 | Kingdom Rush: The General",
+  "visibilityRequested": "public",
+  "dependencyIds": [
+    3737335127
+  ],
+  "tags": [
+    "Character"
+  ],
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99226624,
+      "sha256": "04f254ca5a6545b7a67cee348e58c6a3b077663996a43030cb2c1b5b62388771"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 459,
+      "sha256": "79a25a2ae462bdfb43a57fb580e4bb3f4fc61fa3acc93ca722be112c80d7ff11"
+    }
+  ],
+  "previewSource": "docs/art/general/avatars/general-small-avatar-v01.png",
+  "previewBytes": 917449,
+  "previewSha256": "8d6417ef91fa2b72f3b1ebe66550a3d32dbb1d52ae2412504902f4f274a3693e",
+  "descriptionSha256": "a538fd50476aae22646776f2759ac605321051c92b4d2981df465eab34ef8ed3",
+  "changeNoteSha256": "ca806fadd86158d9f18cc9f5a136ee233f681aeacff0f8f7d62d8cad41390075",
+  "changeNoteFile": "docs/releases/WORKSHOP_CHANGELOG_v0.17.9_ZH.txt",
+  "contentFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99226624,
+      "sha256": "04f254ca5a6545b7a67cee348e58c6a3b077663996a43030cb2c1b5b62388771"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 459,
+      "sha256": "79a25a2ae462bdfb43a57fb580e4bb3f4fc61fa3acc93ca722be112c80d7ff11"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+    },
+    {
+      "file": "NOTICE.md",
+      "bytes": 2112,
+      "sha256": "4faf1fc8848970bac374cb9920637c2394c27a9232cf01573efe285dc2dff029"
+    }
+  ],
+  "aiDisclosure": true,
+  "noncommercialDisclosure": true,
+  "published": false,
+  "date": "2026-11-25",
+  "thirdPartyMediaAuthorizationResolved": false,
+  "rebuilt": false,
+  "redeployed": false,
+  "previousVersion": "0.17.8",
+  "existingItemIdPreserved": true,
+  "gameTestedAfterSubscription": false
+}

@@ -1,9 +1,9 @@
 {
   "version": "0.17.9",
   "status": "user-accepted-manual-deployment-removed",
-  "implementationCommit": null,
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "implementationCommit": "b6bf466ca782102ac54d56dfe42d9bb3bb699df0",
+  "acceptedTag": "v0.17.9",
+  "acceptedCommit": "b6bf466ca782102ac54d56dfe42d9bb3bb699df0",
   "gameAcceptance": {
     "confirmed": true,
     "date": "2026-11-25",
@@ -11,7 +11,9 @@
     "scope": "本轮v0.114.0适配包的用户游戏反馈；不外推全部双客户端联机、完整读档与其他Mod组合",
     "cleanupPerformed": true,
     "keepDeployment": false,
-    "tagStatus": "pending"
+    "tagStatus": "created",
+    "acceptedTag": "v0.17.9",
+    "acceptedCommit": "b6bf466ca782102ac54d56dfe42d9bb3bb699df0"
   },
   "runtimeFiles": [
     {

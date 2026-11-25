@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "2026-11-25已验收v0.17.9：适配游戏v0.114.0/a7b9a9c0/public-beta/Build26909018及现装BaseLib3.4.8与兼容助手；将独立格挡查询迁至GetDamageResults，并修复ApplyDamageResults前多目标计算清除士兵待扣格挡的问题。93项新版检查含54个Harmony补丁类和39项伤害/预览、98牌196正文及完整回归通过；40条资源、84帧动画和162项转向检查通过。用户确认保存发布，手动部署已核验清理；Steam原条目3824434334及完整改动说明待上传核验；GitHub现有私有main和v0.17.9附注标签待同步；v0.17.9附注标签待本地提交后创建。复用已测两文件，玩法数值、旧标签、历史ZIP及Release草稿保持。",
+  "status": "2026-11-25已验收v0.17.9：适配游戏v0.114.0/a7b9a9c0/public-beta/Build26909018及现装BaseLib3.4.8与兼容助手；将独立格挡查询迁至GetDamageResults，并修复ApplyDamageResults前多目标计算清除士兵待扣格挡的问题。93项新版检查含54个Harmony补丁类和39项伤害/预览、98牌196正文及完整回归通过；40条资源、84帧动画和162项转向检查通过。用户确认保存发布，手动部署已核验清理；Steam原条目3824434334及完整改动说明待上传核验；GitHub现有私有main和v0.17.9附注标签待同步；附注标签v0.17.9已创建，指向b6bf466。复用已测两文件，玩法数值、旧标签、历史ZIP及Release草稿保持。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",

@@ -77,7 +77,7 @@
   "gameAccepted": true,
   "published": false,
   "zipUpdated": false,
-  "acceptanceTagCreated": false,
+  "acceptanceTagCreated": true,
   "previousAcceptedVersion": "0.17.8",
   "limitations": "用户确认本轮临时部署包测试无问题；既有回归与隔离引擎探针范围分别保留，不外推全部联机、完整读档或BaseLib设置UI及所有第三方Mod组合。",
   "deploymentRecord": "docs/reference/deployment-v0.17.9.json",
