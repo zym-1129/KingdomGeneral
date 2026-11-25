@@ -30,7 +30,7 @@ internal static class TowerPresentationChecks
             method.Invoke(node, [false, true]);
             Check(_lastInteractable, "Native pet setup must keep soldier HP and damage VFX enabled");
             Check(new GeneralSoldierAttackIntent((GeneralSoldier)soldier!.Monster!).GetIntentLabel(Array.Empty<MegaCrit.Sts2.Core.Entities.Creatures.Creature>(), soldier).GetFormattedText() == "1", "Native single attack format shows militia damage");
-            soldier.LoseHpInternal(100, ValueProp.Unpowered);
+            soldier.LoseHpInternal(100);
             method.Invoke(node, [false, true]);
             Check(!_lastInteractable, "Dead soldiers retain native hiding behavior");
             typeof(NCreature).GetField("<Entity>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(node, player.Creature);

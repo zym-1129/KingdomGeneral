@@ -24,8 +24,11 @@ public abstract class GeneralSoldier : CustomMonsterModel, ILocalizationProvider
     private bool _redirected;
     public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
+        // v0.114 calculates every redirected receiver before applying callbacks.
+        // The later calculation for the owner must not erase this soldier's shield.
+        if (target != Creature) return amount;
         _pendingBlock = 0;
-        if (!_redirected || target != Creature || dealer?.Side != CombatSide.Enemy || !props.IsPoweredAttack() || props.HasFlag(ValueProp.Unblockable)) return amount;
+        if (!_redirected || dealer?.Side != CombatSide.Enemy || !props.IsPoweredAttack() || props.HasFlag(ValueProp.Unblockable)) return amount;
         _pendingBlock = Math.Min(amount, Creature.Block);
         return amount - _pendingBlock;
     }

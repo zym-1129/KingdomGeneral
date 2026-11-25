@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-11-23（Asia/Shanghai）。2026-11-23已验收v0.17.8：修复防御姿态追加格挡动态数字、图鉴升级数值/易伤层数/次数漏绿及宿命50%/70%悬停；艾瑞莉雅驻场群伤12，诅咒覆盖箭塔，建筑大师覆盖本人全部士兵及意图。98牌196正文、896卡面、64格挡、188 Power说明、85范围及完整回归通过。用户本轮确认保存发布，手动部署已清理；Steam原条目3824434334及完整改动说明已上传并核对；GitHub现有私有main和v0.17.8附注标签已同步；附注标签v0.17.8已创建，指向b274559。复用已测字节，旧标签、历史ZIP和Release草稿保持。
+更新日期：2026-11-25（Asia/Shanghai）。2026-11-25已验收v0.17.9：适配游戏v0.114.0/a7b9a9c0/public-beta/Build26909018及现装BaseLib3.4.8与兼容助手；将独立格挡查询迁至GetDamageResults，并修复ApplyDamageResults前多目标计算清除士兵待扣格挡的问题。93项新版检查含54个Harmony补丁类和39项伤害/预览、98牌196正文及完整回归通过；40条资源、84帧动画和162项转向检查通过。用户确认保存发布，手动部署已核验清理；Steam原条目3824434334及完整改动说明待上传核验；GitHub现有私有main和v0.17.9附注标签待同步；v0.17.9附注标签待本地提交后创建。复用已测两文件，玩法数值、旧标签、历史ZIP及Release草稿保持。
 
 已验收基线记录（v0.16.3，仅描述当时）：v0.16.3按用户要求对齐原版闪躲翻滚：军团士兵立即10/14、延迟6/8的基础数值不变，延迟值在打出时按敏捷/脆弱/坚定不移及适用遗物锁定，Power数字与说明显示锁定值。在AfterBlockCleared以Unpowered发放，不在下回合重新应用敏捷或脆弱；融入黑暗按原版仍可修正非卡牌格挡。移除v0.16.2动态观察者及待结算CardPlay队列。30项原版对照、修订后的32/14项旧专项、46项平衡检查和全部回归通过；2026-10-22用户已验收v0.16.3，随后为工坊订阅测试明确要求删除手动部署；已按原回执核验并删除两文件及空目录，手动部署已清理，原before核对6本体/8其他Mod和完整集合保持，未改工坊下载内容，等待工坊版游戏反馈。已创建附注标签v0.16.3（a2460b2）；同源试玩ZIP已生成，93,215,788字节，CRC/实际解压/逐文件SHA256及中文说明UTF-8 BOM/CRLF均通过，五份历史ZIP保持原字节。
 
@@ -40,8 +40,10 @@
 ## 环境与源码边界
 
 - 工作目录：`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`；项目：`src/KingdomGeneral/KingdomGeneral.csproj`；C#/.NET9，Mod ID为KingdomGeneral。角色运行时Entry由Id生成，当前为KINGDOMGENERAL-GENERAL，不硬编码裸GENERAL作本地化键。
-- 已核对环境：游戏`D:/steam/steamapps/common/Slay the Spire 2`，v0.113.1／d09d48e5／public-beta／Build26660232（2026-11-16核查）；v0.113.0／16ac0fe3／Build26625880为v0.17.3历史验收环境；BaseLib3.4.8及BaseLibCompatibilityHelper位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`。旧v0.111.0/Build24724944和BaseLib3.4.7仅为v0.17.2历史验收环境；不得将新包宣称兼容旧版，每次环境变化后重新核对实际程序集。
-- 新版beta适配：死亡回调AfterDeath增加CardModel? source；炮塔穿透和士兵独立格挡改接CreatureCmd.Damage的IEnumerable<DamageTargetData>＋ModifyDamageHookType入口，后者仍只替换唯一PetOwner格挡归属读取；士兵显示改接SetIsInteractableInternal，重排使用SetIsInteractable(true, true)。建筑大师的BranchingPlayerChoiceContext改为三参数，从原上下文继承GameActionType，每位队友仍独立排队。魔眼事件直接覆盖原生ScenePath，不再覆盖BaseLib已废弃的CustomScenePath。选角海报分别接收新版SelectCharacter的按钮参数、DoRandomCharacterChange的实际玩家及联机读档入口；随机背景在原生首次等待前替换，保持将军以外角色的流程。 模式选角修复：v0.17.4沿用已认可v03海报与头像，不生成新图。GeneralSelectionPoster共六个入口：普通SelectCharacter／DoRandomCharacterChange、联机AfterMultiplayerStarted、极速NBlitzScreen.SelectCharacter／DoRandomCharacterChange、恐惧NDreadScreen.SetSelectedCharacterVisuals。恐惧按临时显示覆盖→当前轮换角色→传入角色解析真实画面，保持原生名称横幅、灰度层及轮换/大厅流程；其背景未命名，使用不要求名称的替换。characters新增shortTitle=将军，由BaseLib原生模型本地化注册；极速沿用已有title=将军，不覆盖其他角色或原生模式标题。
+- 已核对环境：2026-11-25游戏`D:/steam/steamapps/common/Slay the Spire 2`为v0.114.0/a7b9a9c0/public-beta/Build26909018；BaseLib3.4.8及BaseLibCompatibilityHelper0.0.0位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`，5文件保持。v0.113.1/d09d48e5/Build26660232是v0.17.8历史已测环境，v0.113.0和v0.111.0分别为更早验收环境。v0.17.9最低游戏0.114.0，不宣称兼容旧版；准确API以现装DLL为准。
+- v0.114.0适配：CreatureCmd将伤害分为GetDamageResults纯计算与ApplyDamageResults应用；GeneralSoldierDamagePatches改接8参数GetDamageResults，只替换其中唯一PetOwner格挡归属读取，保留真实归属、奥斯蒂及全部原生伤害钩子。GeneralSoldier.ModifyHpLostAfterOsty只在target为本士兵时重置待扣格挡，避免随后计算主人溢出结果时清空。实际扣格挡仍在AfterModifyingHpLostAfterOsty，伤害预览不扣生命/格挡。按当前DLL重编译UpgradeInternal(bool silent=false)、DamageBlockInternal(...,bool dryRun=false)调用；测试反射传false，LoseHpInternal移除旧ValueProp参数。炮塔穿透仍用原生Damage入口，不重写总伤害流程。
+
+- v0.113系列适配（历史迁移、其余规则沿用）：死亡回调AfterDeath增加CardModel? source；炮塔穿透沿用CreatureCmd.Damage的IEnumerable<DamageTargetData>＋ModifyDamageHookType入口；士兵独立格挡在v0.114已迁至GetDamageResults，仍只替换唯一PetOwner格挡归属读取；士兵显示改接SetIsInteractableInternal，重排使用SetIsInteractable(true, true)。建筑大师的BranchingPlayerChoiceContext改为三参数，从原上下文继承GameActionType，每位队友仍独立排队。魔眼事件直接覆盖原生ScenePath，不再覆盖BaseLib已废弃的CustomScenePath。选角海报分别接收新版SelectCharacter的按钮参数、DoRandomCharacterChange的实际玩家及联机读档入口；随机背景在原生首次等待前替换，保持将军以外角色的流程。 模式选角修复：v0.17.4沿用已认可v03海报与头像，不生成新图。GeneralSelectionPoster共六个入口：普通SelectCharacter／DoRandomCharacterChange、联机AfterMultiplayerStarted、极速NBlitzScreen.SelectCharacter／DoRandomCharacterChange、恐惧NDreadScreen.SetSelectedCharacterVisuals。恐惧按临时显示覆盖→当前轮换角色→传入角色解析真实画面，保持原生名称横幅、灰度层及轮换/大厅流程；其背景未命名，使用不要求名称的替换。characters新增shortTitle=将军，由BaseLib原生模型本地化注册；极速沿用已有title=将军，不覆盖其他角色或原生模式标题。
 - BaseLib关联：正式直接前置为BaseLib≥3.4.8；该版本自己的BaseLibCompatibilityHelper也必须完整安装，保留BaseLib的DLL/PCK/JSON及助手DLL/JSON共5个文件。助手属于BaseLib的依赖，不内嵌、不复制进将军包；不新增RitsuLib或CrossVersionCompat依赖，也不靠它们修复将军。依据现装清单与[BaseLib v3.4.8官方说明](https://github.com/Alchyr/BaseLib-StS2/releases/tag/v3.4.8)。
 - v0.17.4适配验证（沿用该轮证据）：在v0.113.1／BaseLib3.4.8完整SmokeTests通过：98牌196份实际正文、98份升级预览、888项悬浮、16项联机选塔、89项士兵反伤、112项蜂房、162项角色动画、30项延迟格挡均保留。新增16项模式选角回归执行实际Harmony屏幕包装器（仅拦截原生绘制/大厅主体及最终纹理请求）和原生恐惧名称方法；海报检查由7项增至10项，安装全部六处后缀。独立引擎按现装极速/恐惧AnimatedBg变换在1280×720、1024×768共4组核对原图、铺满、父变换与鼠标穿透；不代表完整选角画面或真实轮换/联机验收。v0.17.3的40条资源、8张UI、84战斗帧及24非战斗帧原生检查保留为前版证据；2026-11-16用户确认本轮包测试无问题，本地部署已清理；包级反馈与上述局部探针分别记录，不外推完整联机/轮换组合。
 - 用户提供的sts2.beta与BaseLib3.4.5反编译仅作参考，准确API以现装DLL为准。[源码准备记录](docs/reference/2026-10-04-source-readiness.md)是历史调查。不得套用一代Java API。
@@ -65,7 +67,7 @@
 
 - 建筑大师保留原牌效与费用。每位受益玩家使用独立BranchingPlayerChoiceContext/异步任务，选择者和行动队列归属一致；在出牌时捕获原战斗，选择恢复后用玩家所属战斗校验，不依赖能力牌已离开PlayPile后的CombatState。原生分支上下文只能切换一次受益队列，不能跨全部队友复用。四玩家及本地身份1—4、延迟选择后牌离区16项回归通过；尚待真实双客户端联机验证。
 
-- 艾瑞莉雅当前v0.17.8：1费攻击，造成9/12点伤害，切换英雄；每回合首次打出攻击牌后，对所有敌人造成12点伤害。被动仍每回合仅一次，切换不刷新当回合额度，自伤状态/诅咒不触发。
+- 艾瑞莉雅现行效果（v0.17.9沿用v0.17.8）：1费攻击，造成9/12点伤害，切换英雄；每回合首次打出攻击牌后，对所有敌人造成12点伤害。被动仍每回合仅一次，切换不刷新当回合额度，自伤状态/诅咒不触发。
 
 - v0.16.0：天十统计本人本回合所有完成的牌，第3张后+1力量/+1敏捷，创建其自身的出牌不触发；维兹南法术与法师塔共用每回合首次额度，最低生命敌人失去13、击杀回1能量；马格纳斯首次法术全体18，艾瑞丹箭塔+4，阿什比特首次攻击全体3灼伤。即时数值及本轮22牌改动以总览原卡条目为准。
 
@@ -143,7 +145,7 @@
 - 敌方攻击先结算受益玩家格挡，再由其最早召集的存活士兵承受剩余攻击；普通士兵溢出直达主人、不接力。咏剑士承受整次、溢出不伤主人，仅限敌人攻击，不代付生命或承担状态失血。
 - 民兵3/1、步兵4/2、骑士5/3、圣骑士8/3、蛮族6/4、沙漠勇士4/1、咏剑士6/2×2、守墓石像鬼5/2（生命/攻击）。不吃将军力量/虚弱及士兵虚弱，受士兵自身力量和目标易伤；正常受格挡。
 - 圣骑士每本人回合开始自疗3，回合末独立交替单体3/全体4神圣打击；圣击由本人发动并替代普通攻击。咏剑士同目标两段、目标死亡停止；蛮族主攻击后其他敌人2伤害。候选特性与沙躯仍未启用。
-- 直接攻击士兵的荆棘等反伤先扣该士兵自身格挡/生命，不消耗主人格挡、不转前排、致死溢出不伤主人。GeneralSoldierDamagePatches仅替换原生Damage异步体中一次格挡归属查询，要求精确匹配一处，不改真实PetOwner或奥斯蒂行为。
+- 直接攻击士兵的荆棘等反伤先扣该士兵自身格挡/生命，不消耗主人格挡、不转前排、致死溢出不伤主人。GeneralSoldierDamagePatches仅替换原生GetDamageResults中一次格挡归属查询，要求精确匹配一处，不改真实PetOwner或奥斯蒂行为。
 - 士兵攻击正常触发原生人体蜂巢和荆棘。SoldierPersonalHiveRecipient仅把原生PersonalHivePower.AfterDamageReceived的局部dealer参数映射到士兵所属玩家以生成Dazed；不改真实伤害来源、PetOwner、原生塞牌流程或时序。包括多段、群攻、完全格挡、反伤致死及队友士兵；状态牌归该士兵持有者，荆棘仍由实际攻击士兵承担。
 - 士兵固定间距、独立原生血条、伤害跳字、头顶原版攻击意图图标已实现；预览按自身力量、本回合塔增伤和知识之卷更新；按用户新确认不显示目标易伤，不提前选敌、不消费随机流、不发起攻击。圣骑士神圣打击悬停同样显示修正后的每段数值。8种士兵本体已替换为原作逐帧图：民兵/步兵/骑士使用一代I—III兵营单位，圣骑士/蛮族使用一代各自四级兵营单位，咏剑士使用三代soldier_blade，沙漠勇士使用二代soldier_sand_warrior，守墓石像鬼使用四代fallen_ones_gargoyle。每种均有待机、普通攻击和死亡动作；圣骑士额外使用一代soldier_paladin_holystrike（31—59帧）及decal_paladin_holystrike（1—12帧），自然第二次攻击的全体4伤害由本人发动，卡牌命令仍为普通攻击、不推进圣击周期。现有动画素材与时序保持，玩法按v0.14.0当前数值及蜂巢规则。
 - GeneralSoldierAnimations通过BaseLib CreateCustomVisuals创建原生NCreatureVisuals＋AnimatedSprite2D/SpriteFrames，不新增PCK或Spine依赖；按真实兵种选择图片，攻击非循环、结束回待机，死亡保持末帧并沿原生死亡等待/淡出。保留%Visuals/%Bounds/%IntentPos/%CenterPos/%OrbPos/%TalkPos唯一节点、原生血条/跳字/意图及固定阵型；AssetPaths剔除未存在的默认场景，仅保留原生意图资源，不再预加载铁甲场景。图片/帧数据仅缓存不可变资源，播放与普通攻击轮换存于各自节点；不占玩法随机流、不新增战斗存档资源。将军/原版奥斯蒂与事件敌人不走士兵动画入口。
@@ -207,21 +209,21 @@
 - 三文档维护必须执行本文开头的优先工作守则，以及[开发文档第7.1节](docs/DEVELOPMENT.md#71-三份文档同步与完成核验)；保存、磁盘回读、差异核对和适用检查均为完成条件，不能只更新页首状态。
 - Git跟踪源码/脚本/测试/正式数据/文档，忽略.work、artifacts、bin/obj、依赖程序集、反编译材料及个人缓存。仅管理本地仓库；远程创建/推送需另有用户指示。
 - GitHub配套资料已补齐：README、LICENSE、NOTICE、CONTRIBUTING、CHANGELOG、Issue/PR模板、上传及Release指南。首次私有上传时使用MIT，main及既有v0.16.3标签已推送；私有草稿ID420333643及原93,215,788字节已测ZIP保留，当前草稿许可附件和说明按新要求同步。私有草稿新LICENSE/NOTICE已上传并核对服务端SHA256，记录见docs/reference/github-license-update-2026-10-22.json；原ZIP及校验附件保持。当前维护者有权许可的原创代码、脚本、测试及原创文档采用PolyForm Noncommercial License 1.0.0；本项目不用于商业盈利，适用的修改版和二次创作也不得用于商业盈利，分发须附条款与Required Notice。第三方媒体不纳入代码许可，非商业声明不代替其授权；旧版已授出的MIT权利不追溯撤销。现行公开准备改用全新的非商业许可候选：artifacts/public-source/KingdomGeneral-full-noncommercial-candidate及无媒体备用KingdomGeneral-source-noncommercial-candidate，均不连接远程，历史不导入旧MIT候选提交。原MIT候选仅作本机历史档案；原私有main历史、v0.16.3标签和已测试玩包保留。新候选的216份C#及461份运行输入与已验证候选逐项比较；本轮许可/文档变化不重新构建或部署游戏。目录、提交、文件数及ZIP哈希以docs/reference/public-preparation-2026-10-22.json现行candidate/fullCandidate为准。 已按c535ff7基线完成817份素材/来源清单、144提交/2790 blob限定凭据扫描、267971755字节完整私有bundle核验；此前含素材候选实际Release构建0警告0错误，不扩大为新游戏验收。98卡图来源为85原作提取、4原作画面拼图、1 FL拼图、2游戏/UI截图、3漫画画面、2生成插画、1网上图；天意宝石原帖未知。用户已将FL改版来源署名为贴吧“流辉一枪349”，作者视频检索正文及早期原帖链接可佐证身份，具体本机版本、上游贡献和媒体许可未确认。铁皮二/四/六代官网确有Presskit用于媒体、粉丝网站、论坛等说明；六代具体包另限新闻用途，尚未核对官方包与461输入的文件对应，未建立安装文件提取图集/动画/音频嵌入跨游戏Mod公开分发的完整范围。证据见docs/IRONHIDE_MEDIA_POLICY.md，不把来源或非盈利许可当作第三方授权。 原库仍私有、草稿未发布、旧ref未重写、未对外发送询问；见docs/PUBLIC_PREPARATION.md及许可和来源结构化记录。 2026-10-22用户随后明确授权上传Steam创意工坊，介绍须声明大部分内容由AI辅助生成制作、项目免费且非盈利；原作素材不冒称AI原创。已按官方ModUploader v0.2.0整理独立工作目录（已测DLL/原清单/新LICENSE/工坊NOTICE共4文件），封面复用917449字节已认可头像，Character标签、BaseLib必需前置3737335127、已测public-beta分支。官方工具已成功上传，条目3824434334已设为public，匿名API核对标题/介绍全文、Character标签、预览及未封禁状态通过，BaseLib前置添加成功；HTML页面抓取返回HTTP错误，未冒称网页截图或订阅游戏验收。 以docs/reference/steam-workshop-v0.16.3.json及工坊发布指南为准。此请求不授权公开GitHub，不修改原部署、验收标签或已测ZIP；不把非盈利声明当作第三方授权。 随后用户曾要求删除v0.16.3手动部署以测试订阅版，已按原回执完成after→Remove→cleanup；2026-11-01再次授权本地测试，11月2日曾部署v0.17.2，11月3日用户反馈通过后已清理手动目录并更新工坊，证据见docs/reference/manual-deployment-cleanup-v0.16.3.json。 当前部署另见docs/reference/deployment-v0.17.2.json。
-- 游戏复测通过后默认：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。若用户明确保留部署，则只读核验已测文件与原基线后保存验收，不执行Remove；v0.16.0采用此例外。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，当前用户验收版本为v0.17.8，已测本地部署已按要求清理；纯文档整理不升游戏版本，验收标签在本轮实际提交成功后创建，不在文档预填未知提交号。
+- 游戏复测通过后默认：确认退出→本轮文件归属核验→Remove→原before哈希/完整集合核对→同步文档→提交→创建新v版本附注标签。若用户明确保留部署，则只读核验已测文件与原基线后保存验收，不执行Remove；v0.16.0采用此例外。不得为失败/未测版本造验收标签或强制覆盖旧标签。首次基线v0.2.1，当前用户验收版本为v0.17.9，已测本地部署已按要求清理；纯文档整理不升游戏版本，验收标签在本轮实际提交成功后创建，不在文档预填未知提交号。
 
 ## 部署与下一步
 
-当前v0.17.8已获用户本轮包级反馈并授权保存发布，游戏已退出、手动部署已清理：核验99,226,624字节DLL和503字节清单，仅删除归属相同的两文件与空目录；6本体/0其他手动Mod/322工坊文件/225项游戏集合与清理前和原测试基线一致。Steam原条目3824434334及完整改动说明已上传并核对；GitHub现有私有main和v0.17.8附注标签已同步；附注标签v0.17.8已创建，指向b274559。复用已测artifacts两文件，不重建或更新ZIP；v0.17.4及更早标签和包保持原字节。记录见docs/reference/acceptance-v0.17.8.json与docs/reference/deployment-v0.17.8.json。
+当前v0.17.9已获2026-11-25用户游戏反馈并授权保存发布。游戏已退出，按本轮回执核验99,226,624字节DLL及459字节清单后，仅删除两文件及空目录。6本体/0其他手动Mod/321工坊文件/225项游戏集合与清理前及原测试基线一致；BaseLib3.4.8及助手5文件保持。复用已测artifacts两文件，不重建或更新ZIP，不改工坊下载和存档；Steam原条目3824434334及完整改动说明待上传核验；GitHub现有私有main和v0.17.9附注标签待同步；v0.17.9附注标签待本地提交后创建。原v0.17.8字节、标签与历史记录保持。记录见docs/reference/acceptance-v0.17.9.json和docs/reference/deployment-v0.17.9.json。
 
-- 当前v0.17.8已获用户本轮包级反馈并授权保存发布，游戏已退出、手动部署已清理：核验99,226,624字节DLL和503字节清单，仅删除归属相同的两文件与空目录；6本体/0其他手动Mod/322工坊文件/225项游戏集合与清理前和原测试基线一致。Steam原条目3824434334及完整改动说明已上传并核对；GitHub现有私有main和v0.17.8附注标签已同步；附注标签v0.17.8已创建，指向b274559。复用已测artifacts两文件，不重建或更新ZIP；v0.17.4及更早标签和包保持原字节。记录见docs/reference/acceptance-v0.17.8.json与docs/reference/deployment-v0.17.8.json。
+- 当前v0.17.9已获2026-11-25用户游戏反馈并授权保存发布。游戏已退出，按本轮回执核验99,226,624字节DLL及459字节清单后，仅删除两文件及空目录。6本体/0其他手动Mod/321工坊文件/225项游戏集合与清理前及原测试基线一致；BaseLib3.4.8及助手5文件保持。复用已测artifacts两文件，不重建或更新ZIP，不改工坊下载和存档；Steam原条目3824434334及完整改动说明待上传核验；GitHub现有私有main和v0.17.9附注标签待同步；v0.17.9附注标签待本地提交后创建。原v0.17.8字节、标签与历史记录保持。记录见docs/reference/acceptance-v0.17.9.json和docs/reference/deployment-v0.17.9.json。
 
-- 发布与验收状态：2026-11-23用户在v0.17.8临时测试后要求保存版本、更新三文档、GitHub和Steam工坊及改动说明。Steam原条目3824434334及完整改动说明已上传并核对；GitHub现有私有main和v0.17.8附注标签已同步；附注标签v0.17.8已创建，指向b274559。手动部署已清理，已测文件及原基线核对通过；GitHub继续私有，AI制作、非盈利、素材来源与BaseLib前置声明保留。完整双客户端联机、读档和长期平衡仍按专项验证。记录见docs/reference/acceptance-v0.17.8.json、docs/reference/steam-workshop-v0.17.8.json及docs/reference/github-sync-v0.17.8.json。
+- 发布与验收状态：2026-11-25用户确认v0.17.9测试无问题，授权保存版本、更新三文档、GitHub及Steam工坊（含改动说明）。Steam原条目3824434334及完整改动说明待上传核验；GitHub现有私有main和v0.17.9附注标签待同步；v0.17.9附注标签待本地提交后创建。手动部署已清理；最低游戏0.114.0，直接前置BaseLib≥3.4.8及其助手。GitHub继续私有、工坊原条目与AI/非盈利/素材来源声明保持，不发布旧Release草稿或改历史ZIP和标签。记录见docs/reference/acceptance-v0.17.9.json；完整联机、读档与其他Mod组合仍按专项验证。
 
 - v0.17.2本轮修正悬浮词条并接入诅咒图标，牌效保持；沿用此前炮塔建造/升级与命令行动：基础4/8/12/12，不叠加群攻牌增伤；群体攻击牌仍逐段+4/8/12，易伤与通用塔增伤/知识之卷保持。旧v0.17.1未获游戏验收，已按本轮回执核验清理并替换；新包已获2026-11-03用户反馈通过，手动部署已清理。
 
 - 2026-11-02曾部署v0.17.2供测试；2026-11-03用户反馈通过并要求清理，现已核验回执与已测99,219,968字节DLL/455字节清单后删除两文件和空目录。6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合与本轮清理前快照一致；两个其他工坊Mod相对原测试基线的6处外部更新已单列记录，不回滚未知内容。工坊已更新v0.17.2及改动说明，GitHub私有仓库已同步；不重建或更新旧ZIP。
 
-- **当前用户指令优先**：2026-11-23用户确认本轮v0.17.8并要求保存版本、同步三文档、GitHub及工坊（含改动说明）。本地手动部署已核验清理，复用已测字节发布；不改变GitHub可见性、不发布旧Release草稿、不重建ZIP、不移动旧标签。
+- **当前用户指令优先**：2026-11-25用户确认v0.17.9测试无问题，要求保存版本、更新三份全文、GitHub及工坊和改动说明。已按回执清理临时部署，复用已测字节发布；不改变仓库可见性、不改其他Mod/前置/本体，不重建ZIP或移动旧标签。
 
 - 历史v0.16.3手动版曾于2026-10-22为工坊测试清理，其记录保留；2026-11-02曾部署v0.17.2供测试；2026-11-03用户反馈通过并要求清理，现已核验回执与已测99,219,968字节DLL/455字节清单后删除两文件和空目录。6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合与本轮清理前快照一致；两个其他工坊Mod相对原测试基线的6处外部更新已单列记录，不回滚未知内容。工坊已更新v0.17.2及改动说明，GitHub私有仓库已同步；不重建或更新旧ZIP。
 - 朋友试玩分发：KingdomGeneral-v0.16.3-试玩版.zip按docs/releases/v0.16.3.json锁定已验收两文件；93,215,788字节，4条目含中文说明和校验表，BaseLib单独安装。CRC/实际解压/逐文件SHA256与UTF-8 BOM/CRLF均通过，五份历史ZIP原字节保留。附注标签v0.16.3=a2460b2已创建，此前v0.16.3手动部署已清理；既有v0.17.3已获反馈并清理；已发布基线v0.17.4也已获反馈并清理临时部署，历史试玩ZIP未重建。

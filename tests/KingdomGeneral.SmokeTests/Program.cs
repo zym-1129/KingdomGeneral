@@ -121,6 +121,12 @@ InitializeTestLocalization(translations);
 SpellCombatChecks.Setup();
 var generalUICases = GeneralUIChecks.Setup(baseLib);
 MechanismPowerIconChecks.Setup();
+if (Environment.GetEnvironmentVariable("KG_BETA114_ONLY") == "1")
+{
+    Console.WriteLine("Beta 0.114 checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
+        .GetType("Beta114Checks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    return;
+}
 if (Environment.GetEnvironmentVariable("KG_DREAD_EVENTS_ONLY") == "1")
 {
     Console.WriteLine("Existing event checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
@@ -186,7 +192,7 @@ foreach (var card in cards)
     Require((string)Read(card, "Title") == definition.GetProperty("name").GetString(), "Localized title: " + Read(card, "DesignId"));
     var mutable = cardModel.GetMethod("ToMutable")!.Invoke(card, null)!;
     CheckDescription(mutable, definition, false);
-    cardModel.GetMethod("UpgradeInternal")!.Invoke(mutable, null);
+    cardModel.GetMethod("UpgradeInternal")!.Invoke(mutable, new object[] { false });
     cardModel.GetMethod("FinalizeUpgradeInternal")!.Invoke(mutable, null);
     CheckDescription(mutable, definition, true);
     // Cloning/upgrading must not mutate canonical prototypes or sibling card copies.
@@ -260,6 +266,8 @@ var relicFeedbackCases = GeneralFeedbackChecks.Run();
 var potionCases = await GeneralPotionChecks.Run();
 var exclusivityCases = GeneralExclusivityChecks.Run();
 var eventCases = await GeneralEventChecks.Run();
+var beta114Cases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("Beta114Checks", true)!
+    .GetMethod("Run")!.Invoke(null, null)!;
 var dreadEventCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("DreadEventChecks", true)!
     .GetMethod("Run")!.Invoke(null, null)!;
 var turnStartDamageCases = await TurnStartDamageChecks.Run();
@@ -278,7 +286,7 @@ var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("Char
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
 Console.WriteLine(JsonSerializer.Serialize(new { cardUpdate0150Cases, cardPresentationCases, powerDescriptionCases, powerScopeCases, generalHoverTipCases, architectChoiceCases, handAssetCases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    modeSelectionCases, selectionPosterCases, eventCases, dreadEventCases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    modeSelectionCases, selectionPosterCases, eventCases, dreadEventCases, beta114Cases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -309,7 +317,7 @@ void CheckVanillaTagBonuses()
         {
             var canonical = cards.Single(card => card.GetType().Name == cardName);
             var card = cardModel.GetMethod("ToMutable")!.Invoke(canonical, null)!;
-            if (upgraded) cardModel.GetMethod("UpgradeInternal")!.Invoke(card, null);
+            if (upgraded) cardModel.GetMethod("UpgradeInternal")!.Invoke(card, new object[] { false });
             cardModel.GetProperty("Owner")!.SetValue(card, player);
             var damageBonus = (decimal)dummyType.GetMethod("ModifyDamageAdditive")!.Invoke(dummy, new[] { null, (object)6m, move, creature, card, null })!;
             var blockBonus = (decimal)powerType.GetMethod("ModifyBlockAdditive")!.Invoke(power, new[] { creature, (object)5m, move, card, null })!;
@@ -326,7 +334,7 @@ void CheckUpgradeHighlight()
         var id = (string)Read(canonical, "DesignId");
         var definition = catalog[id];
         var preview = cardModel.GetMethod("ToMutable")!.Invoke(canonical, null)!;
-        cardModel.GetMethod("UpgradeInternal")!.Invoke(preview, null);
+        cardModel.GetMethod("UpgradeInternal")!.Invoke(preview, new object[] { false });
         var rendered = (string)cardModel.GetMethod("GetDescriptionForUpgradePreview")!.Invoke(preview, null)!;
         var greenParts = Regex.Matches(rendered, @"\[green\](.*?)\[/green\]", RegexOptions.Singleline)
             .Cast<Match>().Select(match => StripTags(match.Groups[1].Value)).Where(value => value.Length > 0).ToArray();

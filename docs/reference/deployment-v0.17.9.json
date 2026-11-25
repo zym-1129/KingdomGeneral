@@ -1,0 +1,54 @@
+{
+  "version": "0.17.9",
+  "status": "removed-after-user-acceptance",
+  "userInstruction": "适配2026-11-25新版游戏并临时部署测试；另要求仔细检查伤害流程",
+  "installedAt": "2026-11-25T16:48:35.0199876+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99226624,
+      "sha256": "04f254ca5a6545b7a67cee348e58c6a3b077663996a43030cb2c1b5b62388771"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 459,
+      "sha256": "79a25a2ae462bdfb43a57fb580e4bb3f4fc61fa3acc93ca722be112c80d7ff11"
+    }
+  ],
+  "baselineBefore": ".work/deployment/game-deploy-0179-before.json",
+  "baselineAfter": ".work/deployment/game-deploy-0179-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 321,
+  "gameFileSetVerified": 225,
+  "gameAccepted": true,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "published": false,
+  "previousAcceptedVersion": "0.17.8",
+  "workshop": {
+    "itemId": "3824434334",
+    "installedVersion": "0.17.8",
+    "modified": false,
+    "subscriptionChanged": false
+  },
+  "testChecklist": [
+    "重新启动，确认将军不再报DLL初始化失败",
+    "普通/极速/恐惧选角、开局与战斗",
+    "玩家格挡后士兵独立格挡、承伤溢出与咏剑士整次代挡",
+    "士兵攻击荆棘/人体蜂房、持续伤害致死后其余敌人行动",
+    "军团士兵/图鉴升级局部标绿及宿命50%/70%保护"
+  ],
+  "cleanupInstruction": "用户测试完并退出游戏后，仅按本回执删除两文件及空目录，再比对本轮before；明确保留部署时优先保留。",
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-11-25",
+    "userMessage": "没有问题，保存版本，更新3个文档和github仓库和创意工坊版本，记得创意工坊写改动说明",
+    "scope": "本轮v0.114.0适配包的用户游戏反馈；不外推全部双客户端联机、完整读档与其他Mod组合",
+    "cleanupPerformed": true,
+    "keepDeployment": false,
+    "tagStatus": "pending"
+  },
+  "cleanupEvidence": "docs/reference/acceptance-v0.17.9.json"
+}

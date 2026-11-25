@@ -1,0 +1,92 @@
+{
+  "version": "0.17.9",
+  "date": "2026-11-25",
+  "status": "user-accepted-awaiting-publication",
+  "game": {
+    "version": "0.114.0",
+    "commit": "a7b9a9c0",
+    "branch": "public-beta",
+    "build": "26909018",
+    "assemblySha256": "ddceb87905b6096deb7be975922e24a53992453675df26df545b1c46b1826c5d",
+    "releaseInfoSha256": "3a41b8d7982cd800a93b7363e5b3c11043d8acb0a0979ae717547675d17dfce1"
+  },
+  "baseLib": {
+    "version": "3.4.8",
+    "helperVersion": "0.0.0",
+    "files": {
+      "BaseLib.dll": "91fcd9e9d1c9ad2dc45ac270c85e9fc46c584ac3168ca0e648d597fb174dbdf2",
+      "BaseLib.json": "25f1af4756a10c8a989f727b6292a494f80aa8fc33bdc638b4d1b2d23a189a40",
+      "BaseLib.pck": "6a1e46c53fd5d8c0e01c2b00f0e9ab7e2d407c0c8064b1b0b1a5ab23bd6111ac",
+      "BaseLibCompatibilityHelper.dll": "aeaed51bfdf69b26a8e803218a16425bc65cfcfe5bb4c5d5c02b4e38157b389e",
+      "BaseLibCompatibilityHelper.json": "9dad4cdc47c66d94de8e3e28c203d4d1ecbeb07d04938d7dae48d532acbb0961"
+    },
+    "modified": false,
+    "required": true
+  },
+  "candidate": {
+    "KingdomGeneral.dll": "04f254ca5a6545b7a67cee348e58c6a3b077663996a43030cb2c1b5b62388771",
+    "KingdomGeneral.json": "79a25a2ae462bdfb43a57fb580e4bb3f4fc61fa3acc93ca722be112c80d7ff11"
+  },
+  "rootCause": "CreatureCmd.Damage no longer contains PetOwner lookup; extracted GetDamageResults has the single owner-block lookup. Old initialization failed fast while transpiling Damage.MoveNext.",
+  "fixes": [
+    "Move GeneralSoldierDamagePatches to exact native GetDamageResults signature; alter only the single PetOwner lookup for GeneralSoldier, preserve actual ownership and Osty.",
+    "Keep pending soldier block when calculating other receivers before apply callbacks; prevents owner result from erasing soldier shield.",
+    "Recompile against native UpgradeInternal(bool silent=false), DamageBlockInternal(decimal,ValueProp,bool dryRun=false); adapt test reflection and LoseHpInternal dryRun signature."
+  ],
+  "tests": {
+    "beta114": 93,
+    "harmonyPatchClasses": 54,
+    "previewAndDamage": 39,
+    "cards": 98,
+    "descriptions": 196,
+    "upgradePreviews": 98,
+    "cardPresentation": 896,
+    "soldierRetaliation": 89,
+    "soldierHive": 112,
+    "ancientCards": 56,
+    "turnStartDamage": 22,
+    "modeSelection": 16,
+    "dreadEvents": 79
+  },
+  "sourceSha256": {
+    "src/KingdomGeneral/Mechanics/GeneralSoldierDamagePatches.cs": "a38672d7878b9553a72b2833cd6372b3bddf8c85dabd1d90487886908b9cf16f",
+    "src/KingdomGeneral/Soldiers/GeneralSoldier.cs": "dd7c895febcb9968274e0f41047d21dcb9bf8b3f305f31b0489a16f4f03863d2",
+    "tests/KingdomGeneral.SmokeTests/Beta114Checks.cs": "e751c884c86ce6ddd9931c22b15db35292a4a638acea874d6582eed674a11516"
+  },
+  "nativeSourceSha256": {
+    "MegaCrit.Sts2.Core.Commands.CreatureCmd.decompiled.cs": "c2904a2c9c427c23b999774d740ffcad58abe6c9419f5bc1c099c3b0f4fc4311",
+    "MegaCrit.Sts2.Core.Entities.Creatures.Creature.decompiled.cs": "d8b2704d0570d7871491ad0a90ba402b8fe8f80f72ac9ba926db7a81665ba152",
+    "MegaCrit.Sts2.Core.Models.CardModel.decompiled.cs": "cbdf5e30117a27fdf9a1bb66618bd95853a5f628204afd35dda771fdc881fa50"
+  },
+  "logs": {
+    ".work/beta-20261125/load-red.log": "7f2258f0bbd5c9682cde9220f50023954438d3bdd59ec927718572d411fab9be",
+    ".work/beta-20261125/full-next.log": "0c1ba141a33a29be6cb5d49d0e4d9f98ed3c74e090aa1f44a092780519e0bf0c",
+    ".work/beta-20261125/patch-audit.log": "65f48af6df74dc3d7f7c5ef3a44b0cc23f2af221935b6161dc7085334abd74bf",
+    ".work/update-0179-smoke.log": "476b40f35096e8099212c5cb3cc2c8eba9727b23d6747d11144aaf12b120cb98",
+    ".work/beta-20261125/asset-check.log": "574502e76afcce4d1b2b604cf214be9014bdca69c8d68d31120669d0c8461581",
+    ".work/beta-20261125/character-native.log": "6c3a29531df0c016cfaf43fa8ae5fcf91ad0d2a09b3198a34960a9a49c29b605",
+    ".work/beta-20261125/facing-native.log": "67908ecb533cfd01b5b6d6a4d874069d7a9cd9d8c5f3738074b0bf4ac95bac84"
+  },
+  "nativeProbes": {
+    "resourcePaths": 40,
+    "characterFrames": 84,
+    "facingChecks": 162,
+    "fullGameTested": false
+  },
+  "deployed": true,
+  "gameAccepted": true,
+  "published": false,
+  "zipUpdated": false,
+  "acceptanceTagCreated": false,
+  "previousAcceptedVersion": "0.17.8",
+  "limitations": "用户确认本轮临时部署包测试无问题；既有回归与隔离引擎探针范围分别保留，不外推全部联机、完整读档或BaseLib设置UI及所有第三方Mod组合。",
+  "deploymentRecord": "docs/reference/deployment-v0.17.9.json",
+  "validation": {
+    "gameplayDataUnchanged": true,
+    "fullSmokePassed": true,
+    "userGameTested": true,
+    "allHarmonyPatchClasses": 54,
+    "nativeGameFilesUnchanged": true
+  },
+  "currentManualDeployment": "removed-after-user-acceptance"
+}

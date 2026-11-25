@@ -306,6 +306,24 @@ def main():
             '8兵种卡牌及实体介绍/当前生命/升级兵种': ['- 士兵悬浮词条', '士兵悬浮词条', '士兵悬浮词条'],
             '诅咒定稿接入/4图80项/38用途与2缺口': ['- 自创机制图标', '机制图标当前实现', '### 非英雄Power图标'],
         })
+    if version == '0.17.9':
+        compat = json.loads((ROOT/'docs/reference/beta-compatibility-v0.17.9.json').read_text('utf-8'))
+        manifest = json.loads((ROOT/'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))
+        assert manifest['min_game_version'] == compat['game']['version'] == '0.114.0'
+        assert compat['game']['build'] == '26909018' and compat['game']['commit'] == 'a7b9a9c0'
+        assert manifest['dependencies'] == [{'id': 'BaseLib', 'min_version': '3.4.8'}]
+        assert compat['baseLib']['version'] == '3.4.8' and len(compat['baseLib']['files']) == 5
+        assert card_audit['smoke']['beta114Cases'] == compat['tests']['beta114'] == 93
+        assert compat['tests']['harmonyPatchClasses'] == 54 and compat['tests']['previewAndDamage'] == 39
+        assert card_audit['smoke']['soldierRetaliationCases'] == 89
+        assert card_audit['smoke']['ancientCardCases'] == 56 and card_audit['smoke']['modeSelectionCases'] == 16
+        for name, value in compat['candidate'].items():
+            assert digest(ROOT/'artifacts/KingdomGeneral'/name) == value
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert all(key in current for key in ['GetDamageResults', 'ApplyDamageResults', '0.114.0', '26909018', '93项', '54', '39项'])
+        markers.update({'v0.114伤害结果计算/独立格挡/预览隔离':
+                        ['- v0.114.0适配：', '### v0.114.0加载与伤害流程适配', 'v0.114.0适配：']})
     if version == '0.17.3':
         compat = json.loads((ROOT/'docs/reference/beta-compatibility-v0.17.3.json').read_text('utf-8'))
         manifest = json.loads((ROOT/'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))

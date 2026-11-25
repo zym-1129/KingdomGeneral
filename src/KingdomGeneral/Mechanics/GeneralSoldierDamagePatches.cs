@@ -1,6 +1,5 @@
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 using KingdomGeneral.Soldiers;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,20 +10,24 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Runs;
 
 namespace KingdomGeneral.Mechanics;
 
 // Native pet damage spends the owner's block (designed for Osty). Soldiers
-// have their own block: change only the lookup inside the native damage body.
+// have their own block: change only the lookup in the native result calculation.
 [HarmonyPatch]
 internal static class GeneralSoldierDamagePatches
 {
     private static MethodBase TargetMethod()
     {
-        var damage = AccessTools.Method(typeof(CreatureCmd), nameof(CreatureCmd.Damage),
-            [typeof(PlayerChoiceContext), typeof(IEnumerable<DamageTargetData>), typeof(decimal), typeof(ValueProp),
-                typeof(Creature), typeof(CardModel), typeof(CardPlay), typeof(ModifyDamageHookType)]);
-        return AccessTools.Method(damage.GetCustomAttribute<AsyncStateMachineAttribute>()!.StateMachineType, "MoveNext");
+        // v0.114 separates pure damage calculation (also used for previews)
+        // from applying its results. The owner-block lookup now lives here.
+        return AccessTools.Method(typeof(CreatureCmd), "GetDamageResults",
+            [typeof(IRunState), typeof(ICombatState), typeof(Creature), typeof(decimal), typeof(ValueProp),
+                typeof(Creature), typeof(CardModel), typeof(CardPlay)])
+            ?? throw new MissingMethodException("CreatureCmd.GetDamageResults v0.114 signature changed.");
     }
 
     private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
