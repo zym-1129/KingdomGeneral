@@ -51,6 +51,9 @@
     "workshopChangeNoteSubmitted": true,
     "workshopChangeNoteReadbackVerified": false,
     "githubRecord": "docs/reference/github-sync-v0.17.9.json",
-    "workshopRecord": "docs/reference/steam-workshop-v0.17.9.json"
+    "workshopRecord": "docs/reference/steam-workshop-v0.17.9.json",
+    "workshopFullPublicationConfirmed": false,
+    "retryRecord": "docs/reference/steam-workshop-retry-v0.17.9-2026-11-28.json",
+    "githubSyncScope": "Code and tag synced 2026-11-25; 2026-11-28 retry evidence/docs local only"
   }
 }

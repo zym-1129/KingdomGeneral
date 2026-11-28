@@ -1,6 +1,6 @@
 {
   "version": "0.17.9",
-  "status": "uploaded-public-metadata-verified-changelog-page-unavailable",
+  "status": "metadata-verified-full-publication-unconfirmed",
   "workspace": "artifacts/steam-workshop/KingdomGeneral",
   "uploader": "megacrit/sts2-mod-uploader v0.2.0",
   "itemId": "3824434334",
@@ -55,7 +55,7 @@
   ],
   "aiDisclosure": true,
   "noncommercialDisclosure": true,
-  "published": true,
+  "published": false,
   "date": "2026-11-25",
   "thirdPartyMediaAuthorizationResolved": false,
   "rebuilt": false,
@@ -92,5 +92,9 @@
     "pageHttpError": 500,
     "changelogPageResult": "Steam Community Error: That item does not exist; BaseLib public item page remains available"
   },
-  "note": "Official uploader submitted exact staged changeNote. Remote API confirms v0.17.9 description, title, public/unbanned status and exact staged size. Main item HTML currently returns HTTP500; changelog returns Steam error page. New change note visible text and current dependency ID cannot be independently re-read. Existing dependency count is 1; unchanged config requests BaseLib3737335127. No duplicate upload or item, no modification to subscription downloads."
+  "note": "Official uploader submitted exact staged changeNote. Remote API confirms v0.17.9 description, title, public/unbanned status and exact staged size. Main item HTML currently returns HTTP500; changelog returns Steam error page. New change note visible text and current dependency ID cannot be independently re-read. Existing dependency count is 1; unchanged config requests BaseLib3737335127. No duplicate upload or item, no modification to subscription downloads.",
+  "metadataAvailable": true,
+  "fullPublicationConfirmed": false,
+  "publishedFlagCorrection": "2026-11-28: prior true indicated metadata only, not confirmed publication or review. First upload log/remote snapshot retained.",
+  "retryRecord": "docs/reference/steam-workshop-retry-v0.17.9-2026-11-28.json"
 }

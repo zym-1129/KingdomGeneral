@@ -1,0 +1,94 @@
+{
+  "version": "0.17.9",
+  "date": "2026-11-28",
+  "userInstruction": "那么你现在再按照我们目前的新版文件再上传一次",
+  "itemId": "3824434334",
+  "attemptsThisTurn": 1,
+  "existingItemPreserved": true,
+  "acceptedTag": "v0.17.9",
+  "acceptedCommit": "b6bf466ca782102ac54d56dfe42d9bb3bb699df0",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99226624,
+      "sha256": "04f254ca5a6545b7a67cee348e58c6a3b077663996a43030cb2c1b5b62388771"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 459,
+      "sha256": "79a25a2ae462bdfb43a57fb580e4bb3f4fc61fa3acc93ca722be112c80d7ff11"
+    }
+  ],
+  "contentFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99226624,
+      "sha256": "04f254ca5a6545b7a67cee348e58c6a3b077663996a43030cb2c1b5b62388771"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 459,
+      "sha256": "79a25a2ae462bdfb43a57fb580e4bb3f4fc61fa3acc93ca722be112c80d7ff11"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+    },
+    {
+      "file": "NOTICE.md",
+      "bytes": 2112,
+      "sha256": "4faf1fc8848970bac374cb9920637c2394c27a9232cf01573efe285dc2dff029"
+    }
+  ],
+  "changeNoteFile": "docs/releases/WORKSHOP_CHANGELOG_v0.17.9_ZH.txt",
+  "changeNoteSha256": "ca806fadd86158d9f18cc9f5a136ee233f681aeacff0f8f7d62d8cad41390075",
+  "changeNoteSubmitted": true,
+  "dependencyIds": [
+    3737335127
+  ],
+  "uploaderExitCode": 1,
+  "uploaderResult": "k_EResultTimeout",
+  "uploadLogSha256": "ab57357142ab8cf0a61198641d2edc095e3f94bffb8ee9b19d829c2fb99fd39f",
+  "uploadLog": ".work/workshop-retry-20261128/upload.log",
+  "remoteChecks": [
+    {
+      "part": "api",
+      "result": 1,
+      "itemId": "3824434334",
+      "visibility": 0,
+      "banned": 0,
+      "banReason": "",
+      "timeUpdated": 1795597696,
+      "manifestId": "6254140488409960986",
+      "bytes": "99233758",
+      "descriptionExact": true,
+      "titleExact": true
+    },
+    {
+      "part": "page",
+      "error": "HTTPError",
+      "httpStatus": 500
+    },
+    {
+      "part": "changelog",
+      "title": "Steam Community :: Error",
+      "fullChangeNote": false,
+      "dependencyVerified": false,
+      "errorPage": true
+    }
+  ],
+  "metadataVerified": true,
+  "serverTimestampChanged": false,
+  "changeNoteReadbackVerified": false,
+  "fullPublicationConfirmed": false,
+  "gameTestedAfterSubscription": false,
+  "rebuilt": false,
+  "redeployed": false,
+  "zipUpdated": false,
+  "codeChanged": false,
+  "githubPushedThisTurn": false,
+  "existingTagMoved": false,
+  "status": "retry-submitted-final-callback-not-successful",
+  "serverUpdatedAtShanghai": "2026-11-25T17:08:16+08:00"
+}

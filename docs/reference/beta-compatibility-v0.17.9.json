@@ -1,7 +1,7 @@
 {
   "version": "0.17.9",
   "date": "2026-11-25",
-  "status": "user-accepted-published",
+  "status": "user-accepted-workshop-publication-unconfirmed",
   "game": {
     "version": "0.114.0",
     "commit": "a7b9a9c0",
@@ -75,7 +75,7 @@
   },
   "deployed": true,
   "gameAccepted": true,
-  "published": true,
+  "published": false,
   "zipUpdated": false,
   "acceptanceTagCreated": true,
   "previousAcceptedVersion": "0.17.8",
@@ -88,5 +88,6 @@
     "allHarmonyPatchClasses": 54,
     "nativeGameFilesUnchanged": true
   },
-  "currentManualDeployment": "removed-after-user-acceptance"
+  "currentManualDeployment": "removed-after-user-acceptance",
+  "workshopRetryRecord": "docs/reference/steam-workshop-retry-v0.17.9-2026-11-28.json"
 }
