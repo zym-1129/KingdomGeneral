@@ -1,0 +1,17 @@
+{
+  "title": "The General",
+  "shortTitle": "General",
+  "titleObject": "the General",
+  "description": "The player commander of Kingdom Rush. Defender of Linirea, sealer of Umbra, and Vez'nan's most trusted general.\nSummon heroes and soldiers, build your defenses, and lead the kingdom's armies into the Spire.",
+  "pronounObject": "him",
+  "pronounSubject": "he",
+  "pronounPossessive": "his",
+  "possessiveAdjective": "his",
+  "aromaPrinciple": "discipline",
+  "banter.alive.endTurnPing": "All troops, ready!",
+  "banter.dead.endTurnPing": "...",
+  "eventDeathPrevention": "The General still holds the line.",
+  "goldMonologue": "The next line of defense needs funding.",
+  "cardsModifierTitle": "General Deck",
+  "cardsModifierDescription": "Use the General's deck."
+}

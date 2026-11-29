@@ -1,0 +1,190 @@
+{
+  "Bleed": {
+    "title": "Bleed",
+    "description": "At the end of the turn, lose {Amount} HP, ignoring [gold]Block[/gold]. Bleed does not decrease. If at least 12 Bleed remains when this resolves and the bearer survives, apply 1 [gold]Vulnerable[/gold].",
+    "smartDescription": "At the end of the bearer's side's turn, lose HP equal to Bleed, ignoring [gold]Block[/gold]. Bleed does not decrease. Each time this resolves with at least 12 Bleed and the bearer survives, apply 1 [gold]Vulnerable[/gold]."
+  },
+  "Burn": {
+    "title": "Burn",
+    "description": "At the start of the enemy turn, lose {Amount} HP, ignoring [gold]Block[/gold]. Lasts {Duration} more enemy turns without decreasing. Reapplying adds stacks and refreshes the duration to 2 turns."
+  },
+  "Cooldown": {
+    "title": "Spell Cooldown",
+    "description": "At the start of each of your turns, before drawing, reduce cooldowns by 1. Shuffle cards with no cooldown remaining into your Draw Pile.\n{Cards}"
+  },
+  "ArcherTower": {
+    "title": "Archer Tower",
+    "description": "After you play a single-target Attack, deal [blue]{Damage}[/blue] damage to a random enemy.\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold].",
+    "Rangers.title": "Rangers Hideout",
+    "Rangers.description": "After you play a single-target Attack, deal [blue]{Damage}[/blue] damage and apply [blue]1[/blue] [gold]Poison[/gold] to a random enemy.\nAt the start of every [blue]2[/blue] turns, ALL enemies lose [blue]1[/blue] [gold]Strength[/gold].\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold].",
+    "Rangers.mechanic.title": "Rangers Hideout",
+    "Rangers.mechanic.description": "After you play a single-target Attack, deal [blue]4[/blue] damage and apply [blue]1[/blue] [gold]Poison[/gold] to a random enemy.\nAt the start of every [blue]2[/blue] turns, ALL enemies lose [blue]1[/blue] [gold]Strength[/gold].\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold].",
+    "Musketeers.title": "Musketeer Garrison",
+    "Musketeers.description": "After you play a single-target Attack, deal [blue]{Damage}[/blue] damage to a random enemy.\nEvery [blue]3[/blue] activations, deal [blue]18[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold].",
+    "Musketeers.mechanic.title": "Musketeer Garrison",
+    "Musketeers.mechanic.description": "After you play a single-target Attack, deal [blue]4[/blue] damage to a random enemy.\nEvery [blue]3[/blue] activations, deal [blue]18[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold].",
+    "ArcaneArchers.title": "Arcane Archers",
+    "ArcaneArchers.description": "After you play a single-target Attack, deal [blue]{Damage}[/blue] damage to a random enemy, ignoring [gold]Block[/gold].\nEvery [blue]2[/blue] activations, deal [blue]8[/blue] damage to ALL enemies, ignoring [gold]Block[/gold], and apply [blue]1[/blue] [gold]Weak[/gold] to a random enemy.\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold].",
+    "ArcaneArchers.mechanic.title": "Arcane Archers",
+    "ArcaneArchers.mechanic.description": "After you play a single-target Attack, deal [blue]4[/blue] damage to a random enemy, ignoring [gold]Block[/gold].\nEvery [blue]2[/blue] activations, deal [blue]8[/blue] damage to ALL enemies, ignoring [gold]Block[/gold], and apply [blue]1[/blue] [gold]Weak[/gold] to a random enemy.\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold].",
+    "mechanic.title": "Archer Tower",
+    "mechanic.description": "I/II/III: After you play a single-target Attack, deal [blue]2[/blue]/[blue]3[/blue]/[blue]4[/blue] damage to a random enemy.\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold]."
+  },
+  "ArtilleryTower": {
+    "title": "Artillery Tower",
+    "description": "Your multi-target Attacks ignore [gold]Block[/gold] and deal [blue]{Damage}[/blue] additional damage per hit.\nWhen built, [gold]upgraded[/gold], or activated, deal [blue]{Damage}[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold].",
+    "Tesla.title": "Tesla x104",
+    "Tesla.description": "Your multi-target Attacks ignore [gold]Block[/gold] and deal [blue]12[/blue] additional damage per hit.\nYour single-target Attacks deal the same damage to ALL other enemies.\nAfter you play an Attack, deal [blue]6[/blue] damage to ALL enemies.\nWhen built, [gold]upgraded[/gold], or activated, deal [blue]12[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold].",
+    "Tesla.mechanic.title": "Tesla x104",
+    "Tesla.mechanic.description": "Your single-target Attacks deal damage to ALL other enemies equal to the total Attack damage dealt to the main target.\nThis damage is unaffected by [gold]Strength[/gold], [gold]Weak[/gold], or [gold]Vulnerable[/gold].\nAfter you play an Attack, deal [blue]6[/blue] damage to ALL enemies.\nWhen built, [gold]upgraded[/gold], or activated, deal [blue]12[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold].",
+    "BattleMecha.title": "Battle-Mecha T200",
+    "BattleMecha.description": "Your multi-target Attacks ignore [gold]Block[/gold] and deal [blue]12[/blue] additional damage per hit.\nAfter you play your first multi-target Attack each turn, deal [blue]14[/blue] damage to a random enemy [blue]2[/blue] times.\nWhen built, [gold]upgraded[/gold], or activated, deal [blue]12[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold].",
+    "BattleMecha.mechanic.title": "Battle-Mecha T200",
+    "BattleMecha.mechanic.description": "Your multi-target Attacks ignore [gold]Block[/gold] and deal [blue]12[/blue] additional damage per hit.\nAfter you play your first multi-target Attack each turn, deal [blue]14[/blue] damage to a random enemy [blue]2[/blue] times. Choose a new target for each hit.\nWhen built, [gold]upgraded[/gold], or activated, deal [blue]12[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold].",
+    "Dwaarp.title": "DWAARP",
+    "Dwaarp.description": "Your multi-target Attacks ignore [gold]Block[/gold] and deal [blue]12[/blue] additional damage per hit.\nAfter you play your first multi-target Attack each turn, deal [blue]8[/blue] damage and apply [blue]3[/blue] [gold]Burn[/gold] to ALL enemies.\nWhen built, [gold]upgraded[/gold], or activated, deal [blue]12[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold].",
+    "Dwaarp.mechanic.title": "DWAARP",
+    "Dwaarp.mechanic.description": "Your multi-target Attacks ignore [gold]Block[/gold] and deal [blue]12[/blue] additional damage per hit.\nAfter you play your first multi-target Attack each turn, deal [blue]8[/blue] damage and apply [blue]3[/blue] [gold]Burn[/gold] to ALL enemies.\nWhen built, [gold]upgraded[/gold], or activated, deal [blue]12[/blue] damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold].",
+    "mechanic.title": "Artillery Tower",
+    "mechanic.description": "I/II/III: Your multi-target Attacks ignore [gold]Block[/gold] and deal [blue]4[/blue]/[blue]8[/blue]/[blue]12[/blue] additional damage per hit.\nWhen built, [gold]upgraded[/gold], or activated, deal [blue]4[/blue]/[blue]8[/blue]/[blue]12[/blue] damage to ALL enemies. At level IV, deal [blue]12[/blue] damage.\nThis damage is affected by [gold]Vulnerable[/gold].\nThis damage does not receive the Artillery Tower's bonus for multi-target Attacks."
+  },
+  "MageTower": {
+    "title": "Mage Tower",
+    "description": "After you play your [blue]2[/blue]nd Skill each turn, deal [blue]{Damage}[/blue] damage to a random enemy, ignoring [gold]Block[/gold], and it loses [blue]1[/blue] [gold]Dexterity[/gold].",
+    "Sorcerer.title": "Sorcerer Mage",
+    "Sorcerer.description": "After you play your [blue]2[/blue]nd Skill each turn, deal [blue]8[/blue] damage to a random enemy, ignoring [gold]Block[/gold]. It loses [blue]1[/blue] [gold]Dexterity[/gold] and gains [blue]1[/blue] turn of [gold]Curse[/gold].",
+    "Sorcerer.mechanic.title": "Sorcerer Mage",
+    "Sorcerer.mechanic.description": "After you play your [blue]2[/blue]nd Skill each turn, deal [blue]8[/blue] damage to a random enemy, ignoring [gold]Block[/gold]. It loses [blue]1[/blue] [gold]Dexterity[/gold] and gains [blue]1[/blue] turn of [gold]Curse[/gold].",
+    "BlazingGem.title": "Blazing Gem",
+    "BlazingGem.description": "After you play your [blue]2[/blue]nd Skill each turn, deal [blue]8[/blue] damage to a random enemy, ignoring [gold]Block[/gold], and it loses [blue]1[/blue] [gold]Dexterity[/gold].\nConsecutive attacks on the same enemy deal [blue]6[/blue] additional damage, up to [blue]26[/blue]. On a kill, deal [blue]6[/blue] damage to ALL other enemies.",
+    "BlazingGem.mechanic.title": "Blazing Gem",
+    "BlazingGem.mechanic.description": "After you play your [blue]2[/blue]nd Skill each turn, deal [blue]8[/blue] damage to a random enemy, ignoring [gold]Block[/gold], and it loses [blue]1[/blue] [gold]Dexterity[/gold].\nConsecutive attacks on the same enemy deal [blue]6[/blue] additional damage, up to [blue]26[/blue]; changing targets resets damage to [blue]8[/blue].\nOn a kill, deal [blue]6[/blue] damage to ALL other enemies.",
+    "Mausoleum.title": "Specters Mausoleum",
+    "Mausoleum.description": "After you play your [blue]2[/blue]nd Skill each turn, deal [blue]8[/blue] damage to a random enemy, ignoring [gold]Block[/gold], and it loses [blue]1[/blue] [gold]Dexterity[/gold].\nEvery [blue]2[/blue] activations, [gold]Summon[/gold] [blue]1[/blue] Guardian Gargoyle.",
+    "Mausoleum.mechanic.title": "Specters Mausoleum",
+    "Mausoleum.mechanic.description": "Every [blue]2[/blue] Mage Tower attacks, [gold]Summon[/gold] [blue]1[/blue] Guardian Gargoyle.\nGuardian Gargoyle: [blue]5[/blue] HP, [blue]2[/blue] attack damage.",
+    "mechanic.title": "Mage Tower",
+    "mechanic.description": "I/II/III: After you play your [blue]2[/blue]nd Skill each turn, deal [blue]4[/blue]/[blue]6[/blue]/[blue]8[/blue] damage to a random enemy, ignoring [gold]Block[/gold], and it loses [blue]1[/blue] [gold]Dexterity[/gold]."
+  },
+  "BarracksTower": {
+    "title": "Barracks",
+    "description": "When upgraded, immediately [gold]Summon[/gold] [blue]1[/blue] {Soldier}.\nAt the start of every [blue]3[/blue] turns, [gold]Summon[/gold] [blue]1[/blue].",
+    "HolyOrder.title": "Holy Order",
+    "HolyOrder.description": "At the start of every [blue]3[/blue] turns, [gold]Summon[/gold] [blue]1[/blue] Paladin.\nPaladins heal [blue]3[/blue] HP at the start of your turn. At the end of your turn, alternate between an attack dealing [blue]3[/blue] damage to a single enemy and Holy Strike dealing [blue]4[/blue] damage to ALL enemies.",
+    "HolyOrder.mechanic.title": "Holy Order",
+    "HolyOrder.mechanic.description": "Paladin: [blue]8[/blue] HP, [blue]3[/blue] attack damage.\nAt the start of your turn, heal [blue]3[/blue] HP.\nAt the end of your turn, alternate between attacking a random enemy and dealing [blue]4[/blue] damage to ALL enemies, starting with a single-target attack.",
+    "Barbarians.title": "Barbarian Hall",
+    "Barbarians.description": "At the start of every [blue]2[/blue] turns, [gold]Summon[/gold] [blue]1[/blue] Barbarian.\nAfter a Barbarian attacks, it deals [blue]2[/blue] damage to ALL other enemies.",
+    "Barbarians.mechanic.title": "Barbarian Hall",
+    "Barbarians.mechanic.description": "Barbarian: [blue]6[/blue] HP, [blue]4[/blue] attack damage.\nAfter attacking, deal [blue]2[/blue] damage to ALL other enemies.",
+    "BladeSingers.title": "Bladesinger Hall",
+    "BladeSingers.description": "At the start of every [blue]3[/blue] turns, [gold]Summon[/gold] [blue]1[/blue] Bladesinger.\nBladesingers attack [blue]2[/blue] times and absorb an entire enemy attack. Excess damage does not hurt you.",
+    "BladeSingers.mechanic.title": "Bladesinger Hall",
+    "BladeSingers.mechanic.description": "Bladesinger: [blue]6[/blue] HP, [blue]2[/blue] attack damage.\nAttack the same enemy [blue]2[/blue] times. Absorb an entire enemy attack; excess damage does not hurt you.",
+    "mechanic.title": "Barracks",
+    "mechanic.description": "I/II/III [gold]Summon[/gold] Militia, Footmen, and Knights respectively.\nWhen upgraded, immediately [gold]Summon[/gold] [blue]1[/blue]. At the start of every [blue]3[/blue] turns, [gold]Summon[/gold] [blue]1[/blue] of the current soldier type.",
+    "summon.title": "Summon",
+    "summon.description": "[gold]Summon[/gold] a soldier with its own HP. Maximum [blue]3[/blue] soldiers; at capacity, the oldest [gold]Summoned[/gold] soldier leaves.\nSoldiers attack a random enemy at the end of your turn. Their attacks are unaffected by [gold]Weak[/gold] but affected by [gold]Vulnerable[/gold].\nEnemy attacks use your [gold]Block[/gold] first, then damage your oldest [gold]Summoned[/gold] soldier. Excess damage hurts you.\nSoldiers do not inherit your Strength. Their own Strength, SCROLL OF KNOWLEDGE, and temporary tower damage bonuses apply. Attacks trigger Thorns and Personal Hive. Bladesingers absorb an entire attack without excess damage hurting you."
+  },
+  "Gerald": {
+    "title": "Hero: Sir Gerald",
+    "description": "Whenever an enemy attacks you, deal damage to the attacker equal to the damage prevented by your Block."
+  },
+  "Alleria": {
+    "title": "Hero: Alleria Swiftwind",
+    "description": "After you play your first Attack each turn, deal 12 damage to ALL enemies."
+  },
+  "Alric": {
+    "title": "Hero: Alric",
+    "description": "After you play both an Attack and a Skill in a turn, [gold]Summon[/gold] 1 Sand Warrior. Once per turn, up to 3 summons per deployment."
+  },
+  "Eridan": {
+    "title": "Hero: Eridan",
+    "description": "Your Archer Tower deals 4 additional damage."
+  },
+  "Asra": {
+    "title": "Hero: Asra",
+    "description": "After you play your first Attack each turn, apply 4 [gold]Poison[/gold] to its target."
+  },
+  "Elora": {
+    "title": "Hero: Elora Wintersong",
+    "description": "After you cast your first [gold]Spell[/gold] each turn, apply 2 [gold]Weak[/gold] to ALL enemies."
+  },
+  "Magnus": {
+    "title": "Hero: Magnus Spellbane",
+    "description": "After you cast your first [gold]Spell[/gold] each turn, deal 18 damage to ALL enemies."
+  },
+  "Eiskalt": {
+    "title": "Hero: Eiskalt",
+    "description": "After spending a total of 4 Energy, Stun ALL enemies for 1 turn. Triggers 1 time per deployment.\nEnergy spent: {Energy}/4; this deployment: {StunState}."
+  },
+  "Bonehart": {
+    "title": "Hero: Bonehart",
+    "description": "Whenever your Attacks deal direct damage to an enemy, apply 2 [gold]Poison[/gold] to it.\nWhenever an enemy dies, deal 20 damage to ALL living enemies."
+  },
+  "Nyru": {
+    "title": "Hero: Nyru",
+    "description": "After you cast your first [gold]Spell[/gold] each turn, choose a [gold]Spell[/gold] on cooldown. Reduce its cooldown by 1 turn, to a minimum of 1, and its cost by 1 until played, to a minimum of 0.",
+    "selectionScreenPrompt": "Choose a Spell on cooldown to reduce its remaining cooldown by 1."
+  },
+  "Veznan": {
+    "title": "Hero: Vez'nan",
+    "description": "After you cast a Spell or activate your Mage Tower for the first time each turn, the enemy with the lowest HP loses 13 HP. If it dies, gain {energyPrefix:energyIcons(1)}."
+  },
+  "Dianyun": {
+    "title": "Hero: Dianyun",
+    "description": "The first time you deal direct Attack damage to an enemy each turn, gain 7 Gold."
+  },
+  "TenShi": {
+    "title": "Hero: Ten'Shí",
+    "description": "After you play your 3rd card each turn, gain 1 [gold]Strength[/gold] and 1 [gold]Dexterity[/gold]."
+  },
+  "Wilbur": {
+    "title": "Hero: Wilbur",
+    "description": "At the end of your turn, deal 3 damage to a random enemy 4 times."
+  },
+  "Ashbite": {
+    "title": "Hero: Ashbite",
+    "description": "After you play your first Attack each turn, apply 3 [gold]Burn[/gold] to ALL enemies."
+  },
+  "Nivus": {
+    "title": "Hero: Nivus",
+    "description": "Your [gold]Spells[/gold] and Mage Tower deal 6 additional damage per hit."
+  },
+  "Denas": {
+    "title": "Hero: King Denas",
+    "description": "The first soldier you [gold]Summon[/gold] each turn gains 6 Max HP and current HP and 3 [gold]Strength[/gold]."
+  },
+  "TowerCurse": {
+    "title": "Curse",
+    "description": "Take 40% more damage. At the start of the enemy turn, lose 4 HP, ignoring Block. Lasts {Amount} more turns; reapplying only increases the duration."
+  },
+  "GeraldBeyond": {
+    "title": "Hero: Sir Gerald: Beyond Blackburn",
+    "description": "Whenever an enemy attacks you, deal damage to the attacker equal to [blue]twice[/blue] the damage prevented by your [gold]Block[/gold].\nWhenever you play an Attack, ALL soldiers gain [blue]1[/blue] [gold]Block[/gold] and [blue]1[/blue] [gold]Strength[/gold]."
+  },
+  "Fate": {
+    "title": "Bearer of Fate",
+    "description": "The first time you would take lethal damage this combat, prevent it and heal to [blue]{Amount}%[/blue] of your Max HP.\nDoes not stack."
+  },
+  "FateSpent": {
+    "title": "Fate Fulfilled",
+    "description": "Bearer of Fate's protection has been used this combat."
+  },
+  "ArcherUnlock": {
+    "title": "Archer Tower IV Unlocked",
+    "description": "Your Archer Tower level cap is raised to IV."
+  },
+  "BarracksUnlock": {
+    "title": "Barracks IV Unlocked",
+    "description": "Your Barracks level cap is raised to IV."
+  },
+  "MageUnlock": {
+    "title": "Mage Tower IV Unlocked",
+    "description": "Your Mage Tower level cap is raised to IV."
+  },
+  "ArtilleryUnlock": {
+    "title": "Artillery Tower IV Unlocked",
+    "description": "Your Artillery Tower level cap is raised to IV."
+  }
+}

@@ -1,9 +1,9 @@
 {
   "version": "0.18.0",
   "status": "user-accepted-manual-deployment-removed",
-  "implementationCommit": null,
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "implementationCommit": "f9cd35d45c3194b638b0d0a5a3aedcbf80e7e543",
+  "acceptedTag": "v0.18.0",
+  "acceptedCommit": "f9cd35d45c3194b638b0d0a5a3aedcbf80e7e543",
   "gameAcceptance": {
     "confirmed": true,
     "date": "2026-11-29",

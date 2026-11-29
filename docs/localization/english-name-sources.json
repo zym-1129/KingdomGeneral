@@ -1,0 +1,1226 @@
+{
+  "locales": [
+    "zhs",
+    "zht",
+    "eng"
+  ],
+  "sourceFiles": {
+    "1": {
+      "path": "王国保卫战1/反编译脚本/_assets/kr1-desktop/strings/en.lua",
+      "sha256": "134989cfd678b897119f980931958809bcffda8b8db1d68719d76e2330427468",
+      "entries": 1797
+    },
+    "2": {
+      "path": "王国保卫战2/反编译脚本/_assets/kr2-desktop/strings/en.lua",
+      "sha256": "7c04940d92c243ffaee9bd56f373e9fb37b16f24dc7a5f0934293a09915dbb28",
+      "entries": 2793
+    },
+    "3": {
+      "path": "王国保卫战3/反编译脚本/_assets/kr3-desktop/strings/en.lua",
+      "sha256": "6c98bf39144d43dd340cf82bf49f8c9e87c1fb94995a2dacb6b1d1efba44c52d",
+      "entries": 2246
+    },
+    "4": {
+      "path": "王国保卫战4/可读文本/KR4/Localization/Localized_en.txt",
+      "sha256": "8013c5acf8a5593e42303a61a85723b0bc83904b3b9a626ca90e392f61c84b51",
+      "entries": 3267
+    },
+    "5": {
+      "path": "王国保卫战5/反编译脚本/_assets/kr5-desktop/strings/en.lua",
+      "sha256": "64943f3a8688d38f3ea31482a522a8c7134f04e83c513dbcd98ea4da6db7c2b3",
+      "entries": 3304
+    },
+    "6": {
+      "path": "王国保卫战6/反编译脚本/_assets/kr6-desktop/strings/en.lua",
+      "sha256": "484ca30421be4b1805b084cd438ca6f8304329d4feb5d01ac3a9d64a21c7c07c",
+      "entries": 2564
+    }
+  },
+  "names": {
+    "card.GERALD": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "HERO_PALADIN_NAME",
+      "raw": "Sir Gerald",
+      "english": "Sir Gerald",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ALLERIA": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "HERO_ARCHER_NAME",
+      "raw": "Alleria Swiftwind",
+      "english": "Alleria Swiftwind",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ELORA": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "HERO_FROST_SORCERER_NAME",
+      "raw": "Elora Wintersong",
+      "english": "Elora Wintersong",
+      "adaptation": "trim whitespace only"
+    },
+    "card.MAGNUS": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "HERO_MAGE_NAME",
+      "raw": "Magnus Spellbane",
+      "english": "Magnus Spellbane",
+      "adaptation": "trim whitespace only"
+    },
+    "card.DENAS": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "HERO_DENAS_NAME",
+      "raw": "King Denas",
+      "english": "King Denas",
+      "adaptation": "trim whitespace only"
+    },
+    "card.TEN_SHI": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "HERO_10YR_NAME",
+      "raw": "Ten'Shí",
+      "english": "Ten'Shí",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ALRIC": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "HERO_ALRIC_NAME",
+      "raw": "Alric",
+      "english": "Alric",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ASHBITE": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "HERO_DRAGON_NAME",
+      "raw": "Ashbite",
+      "english": "Ashbite",
+      "adaptation": "trim whitespace only"
+    },
+    "card.NIVUS": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "HERO_WIZARD_NAME",
+      "raw": "Nivus",
+      "english": "Nivus",
+      "adaptation": "trim whitespace only"
+    },
+    "card.BONEHART": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "HERO_DRACOLICH_NAME",
+      "raw": "Bonehart",
+      "english": "Bonehart",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ERIDAN": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "HERO_ELVES_ARCHER_NAME",
+      "raw": "Eridan",
+      "english": "Eridan",
+      "adaptation": "trim whitespace only"
+    },
+    "card.WILBUR": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "HERO_ELVES_GYRO_NAME",
+      "raw": "Wilbur",
+      "english": "Wilbur",
+      "adaptation": "trim whitespace only"
+    },
+    "card.VEZNAN": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "HERO_ELVES_VEZNAN_NAME",
+      "raw": "Vez'nan",
+      "english": "Vez'nan",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ASRA": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "HERO_ASRA_NAME",
+      "raw": "Asra",
+      "english": "Asra",
+      "adaptation": "trim whitespace only"
+    },
+    "card.DIANYUN": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "HERO_DIANYUN_NAME",
+      "raw": "Dianyun",
+      "english": "Dianyun",
+      "adaptation": "trim whitespace only"
+    },
+    "card.EISKALT": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "HERO_EISKALT_NAME",
+      "raw": "Eiskalt",
+      "english": "Eiskalt",
+      "adaptation": "trim whitespace only"
+    },
+    "card.NYRU": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "HERO_MUYRN_NAME",
+      "raw": "Nyru",
+      "english": "Nyru",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SWORD_THRUST": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "TOWER_TEMPLAR_ARTERIAL_NAME",
+      "raw": "Arterial Strike",
+      "english": "Arterial Strike",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ARROW_VOLLEY": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "UPGRADE_ARCHER_SV_TWIN_SHOT_NAME",
+      "raw": "Twin shot",
+      "english": "Twin shot",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SHIELD_BASH": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_BARBARIANS_DOUBLE_AXE_NAME",
+      "raw": "More Axes",
+      "english": "More Axes",
+      "adaptation": "trim whitespace only"
+    },
+    "card.FOCUS_FIRE": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "TOWER_ARCHERS_4_SKILL_A_NAME",
+      "raw": "SPOT WEAKNESS",
+      "english": "SPOT WEAKNESS",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ANTI_CAVALRY": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "TOWER_FOREST_KEEPERS_OAK_NAME",
+      "raw": "Ancient Oak Spear",
+      "english": "Ancient Oak Spear",
+      "adaptation": "trim whitespace only"
+    },
+    "card.FOREST_AMBUSH": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "TOWER_ASSASSIN_SNEAK_NAME",
+      "raw": "Sneak Attack",
+      "english": "Sneak Attack",
+      "adaptation": "trim whitespace only"
+    },
+    "card.CLEAR_STRAGGLERS": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_MUSKETEERS_SHRAPNEL_NAME",
+      "raw": "Shrapnel Shot",
+      "english": "Shrapnel Shot",
+      "adaptation": "trim whitespace only"
+    },
+    "card.RAIN_OF_FIRE": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "POWER_FIREBALL_NAME",
+      "raw": "Rain of Fire",
+      "english": "Rain of Fire",
+      "adaptation": "trim whitespace only"
+    },
+    "card.LIGHTNING_BOLT": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "POWER_LIGHTNING_NAME",
+      "raw": "Lightning Bolt",
+      "english": "Lightning Bolt",
+      "adaptation": "trim whitespace only"
+    },
+    "card.FIELD_SUPPLIES": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "KR4_UPGRADE_TACTICIAN_WAR_RATIONS_TITLE",
+      "raw": "WAR RATIONS",
+      "english": "WAR RATIONS",
+      "adaptation": "trim whitespace only"
+    },
+    "card.HOLD_THE_LINE": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "UPGRADE_BARRACK_SV_DEFENSIVE_TECHNIQUES_NAME",
+      "raw": "Defensive Stance",
+      "english": "Defensive Stance",
+      "adaptation": "trim whitespace only"
+    },
+    "card.RALLY": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "UPGRADE_BARRACK_SV_ESPRIT_DE_CORPS_NAME",
+      "raw": "Esprit de Corps",
+      "english": "Esprit de Corps",
+      "adaptation": "trim whitespace only"
+    },
+    "card.REPEATING_CROSSBOW": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "TOWER_CROSSBOW_BARRAGE_NAME",
+      "raw": "Barrage",
+      "english": "Barrage",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ARTILLERY_COVER": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "TOWER_DWAARP_BLAST_NAME",
+      "raw": "Furnace Blast",
+      "english": "Furnace Blast",
+      "adaptation": "trim whitespace only"
+    },
+    "card.BRAVE_CHARGE": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "TOWER_BLADE_BLADE_DANCE_NAME",
+      "raw": "Blade Dance",
+      "english": "Blade Dance",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ICE_LANCE": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "POWER_WINTERSONGS_WRATH_NAME",
+      "raw": "WINTERSONG'S WRATH",
+      "english": "WINTERSONG'S WRATH",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SOUL_IMPACT": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "POWER_SOUL_IMPACT_NAME",
+      "raw": "Soul Impact",
+      "english": "Soul Impact",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SCOUT_REPORT": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "TOWER_CROSSBOW_FALCONER_NAME",
+      "raw": "Falconer",
+      "english": "Falconer",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SUPPLY_LINE": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "UPGRADE_REINFORCEMENTLEVEL4_NAME",
+      "raw": "Legionnaires",
+      "english": "Legionnaires",
+      "adaptation": "trim whitespace only"
+    },
+    "card.TACTICAL_RETREAT": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "TOWER_BLADE_PERFECT_PARRY_NAME",
+      "raw": "Perfect Parry",
+      "english": "Perfect Parry",
+      "adaptation": "trim whitespace only"
+    },
+    "card.FOCUSED_MEDITATION": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "POWER_RAIN_OF_FIRE_L2A_NAME",
+      "raw": "HASTY SPELLCASTING",
+      "english": "HASTY SPELLCASTING",
+      "adaptation": "trim whitespace only"
+    },
+    "card.QUICK_CAST": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "KR4_UPGRADE_TACTICIAN_MERCHANT_TITLE",
+      "raw": "GUILD OF MERCHANTS",
+      "english": "GUILD OF MERCHANTS",
+      "adaptation": "trim whitespace only"
+    },
+    "card.RUNE_SHIELD": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "POWER_ROYAL_EDICT_NAME",
+      "raw": "Royal Edict",
+      "english": "Royal Edict",
+      "adaptation": "trim whitespace only"
+    },
+    "card.HOLY_AEGIS": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "POWER_TELEPORTATION_SIGIL_NAME",
+      "raw": "TELEPORTATION SIGIL",
+      "english": "TELEPORTATION SIGIL",
+      "adaptation": "trim whitespace only"
+    },
+    "card.GARRISON": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "TOWER_PRIESTESS_4_SKILL_A_NAME",
+      "raw": "SANCTUARY ",
+      "english": "SANCTUARY",
+      "adaptation": "trim whitespace only"
+    },
+    "card.QUIVER_SUPPLIES": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "UPGRADE_ARCHER_EL_OBSIDIAN_HEADS_NAME",
+      "raw": "Obsidian Heads",
+      "english": "Obsidian Heads",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SHIELDWALL_DRILLS": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "UPGRADE_BARRACKSUPBETTERARMOR_NAME",
+      "raw": "Better Armor",
+      "english": "Better Armor",
+      "adaptation": "trim whitespace only"
+    },
+    "card.RUNE_RESONANCE": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "UPGRADE_MAGESUPEMPOWEREDMAGIC_NAME",
+      "raw": "Empowered Magic",
+      "english": "Empowered Magic",
+      "adaptation": "trim whitespace only"
+    },
+    "card.LEGION_DISCIPLINE": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "UPGRADE_BARRACK_EL_MOON_FORGED_BLADES_NAME",
+      "raw": "Moon Forged Blades",
+      "english": "Moon Forged Blades",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SMART_TARGETING": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "UPGRADE_ENGINEERSUPEFFICIENCY_NAME",
+      "raw": "Smart Targeting",
+      "english": "Smart Targeting",
+      "adaptation": "trim whitespace only"
+    },
+    "card.THUNDER_STRIKE": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "POWER_THUNDER_NAME",
+      "raw": "Strike of Thunderbolt",
+      "english": "Strike of Thunderbolt",
+      "adaptation": "trim whitespace only"
+    },
+    "card.HELLFIRE_PILLAR": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "TOWER_FLAMESPITTER_4_SKILL_COLUMNS_1_NAME",
+      "raw": "SCORCHING TORCHES",
+      "english": "SCORCHING TORCHES",
+      "adaptation": "trim whitespace only"
+    },
+    "card.DRAGON_BREATH": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "TOWER_DEEP_DEVILS_LEVEL4_STORM_TITLE_1",
+      "raw": "PERFECT STORM",
+      "english": "PERFECT STORM",
+      "adaptation": "trim whitespace only"
+    },
+    "card.FINISHING_FIRE": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "TOWER_BALLISTA_4_SKILL_FINAL_SHOT_1_NAME",
+      "raw": "FINAL NAIL",
+      "english": "FINAL NAIL",
+      "adaptation": "trim whitespace only"
+    },
+    "card.RAIN_OF_ARROWS": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "TOWER_ARCHERS_4_ULT_NAME",
+      "raw": "ARROW FRENZY",
+      "english": "ARROW FRENZY",
+      "adaptation": "trim whitespace only"
+    },
+    "card.FOUR_FRONT_ASSAULT": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_BFG_CLUSTER_NAME",
+      "raw": "Cluster Launcher Xtreme",
+      "english": "Cluster Launcher Xtreme",
+      "adaptation": "trim whitespace only"
+    },
+    "card.TIME_DISPATCH": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "UPGRADE_ENGINEER_SV_GNOMISH_TINKERING_NAME",
+      "raw": "Gnomish Tinkering",
+      "english": "Gnomish Tinkering",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ROYAL_RESERVES": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "UPGRADE_MAGESUPHERMETICSTUDY_NAME",
+      "raw": "Hermetic Study",
+      "english": "Hermetic Study",
+      "adaptation": "trim whitespace only"
+    },
+    "card.BATTLEFIELD_ACADEMY": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "UPGRADE_ARCHER_EL_BLOODLETTING_SHOOT_NAME",
+      "raw": "Bloodletting Shot",
+      "english": "Bloodletting Shot",
+      "adaptation": "trim whitespace only"
+    },
+    "card.KINGDOM_BANNER": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "UPGRADE_BARRACK_EL_ENCHANTED_ARMOR_NAME",
+      "raw": "Enchanted Armor",
+      "english": "Enchanted Armor",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SPELL_COORDINATION": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "POWER_SOARING_SHOP_L2B_NAME",
+      "raw": "QUICK RESTOCKING",
+      "english": "QUICK RESTOCKING",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ROYAL_ARSENAL": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "TOWER_WIZARD_4_SKILL_B_NAME",
+      "raw": "SCROLL OF KNOWLEDGE",
+      "english": "SCROLL OF KNOWLEDGE",
+      "adaptation": "trim whitespace only"
+    },
+    "card.COVER_ROTATION": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "HERO_SPACE_ELF_BLACK_AEGIS_TITLE",
+      "raw": "BLACK AEGIS",
+      "english": "BLACK AEGIS",
+      "adaptation": "trim whitespace only"
+    },
+    "card.BATTLEFIELD_COOPERATION": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "HERO_ELVES_DENAS_DEFENDER_TITLE",
+      "raw": "Sworn Defenders",
+      "english": "Sworn Defenders",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ALLIANCE_OATH": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "KR4_UPGRADE_TACTICIAN_SUPREME_ARCHITECTS_TITLE",
+      "raw": "MASTER ARCHITECTS",
+      "english": "MASTER ARCHITECTS",
+      "adaptation": "trim whitespace only"
+    },
+    "card.RANGERS_HIDEOUT": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_RANGERS_NAME",
+      "raw": "Rangers Hideout",
+      "english": "Rangers Hideout",
+      "adaptation": "trim whitespace only"
+    },
+    "card.HOLY_ORDER": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_PALADINS_NAME",
+      "raw": "Holy Order",
+      "english": "Holy Order",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SORCERER_MAGE": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_SORCERER_NAME",
+      "raw": "Sorcerer Mage",
+      "english": "Sorcerer Mage",
+      "adaptation": "trim whitespace only"
+    },
+    "card.TESLA_X104": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_TESLA_NAME",
+      "raw": "Tesla x104",
+      "english": "Tesla x104",
+      "adaptation": "trim whitespace only"
+    },
+    "card.MUSKETEER_GARRISON": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_MUSKETEERS_NAME",
+      "raw": "Musketeer Garrison",
+      "english": "Musketeer Garrison",
+      "adaptation": "trim whitespace only"
+    },
+    "card.BARBARIAN_HALL": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "TOWER_BARBARIANS_NAME",
+      "raw": "Barbarian Hall",
+      "english": "Barbarian Hall",
+      "adaptation": "trim whitespace only"
+    },
+    "card.BLADE_SINGERS_HALL": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "TOWER_BARRACKS_BLADE_NAME",
+      "raw": "Bladesinger Hall",
+      "english": "Bladesinger Hall",
+      "adaptation": "trim whitespace only"
+    },
+    "card.BATTLE_MECHA_T200": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "TOWER_MECH_NAME",
+      "raw": "Battle-Mecha T200",
+      "english": "Battle-Mecha T200",
+      "adaptation": "trim whitespace only"
+    },
+    "card.DWAARP": {
+      "kind": "Kingdom Rush original",
+      "game": 2,
+      "key": "TOWER_DWAARP_NAME",
+      "raw": "DWAARP",
+      "english": "DWAARP",
+      "adaptation": "trim whitespace only"
+    },
+    "card.BLAZING_GEM": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "TOWER_DARK_ARMY_BLAZING_WATCHER_MENU_TITLE",
+      "raw": "Blazing Gem",
+      "english": "Blazing Gem",
+      "adaptation": "trim whitespace only"
+    },
+    "card.SPECTERS_MAUSOLEUM": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "TOWER_FALLEN_ONES_SPIRITS_MENU_TITLE",
+      "raw": "Specters Mausoleum",
+      "english": "Specters Mausoleum",
+      "adaptation": "trim whitespace only"
+    },
+    "card.ARCANE_ARCHERS": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "TOWER_ARCANE_NAME",
+      "raw": "Arcane Archers",
+      "english": "Arcane Archers",
+      "adaptation": "trim whitespace only"
+    },
+    "card.WE_CAN_HOLD": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "VEZNAN_TAUNT_0001",
+      "raw": "It is good you made it this far!",
+      "english": "It is good you made it this far!",
+      "adaptation": "trim whitespace only"
+    },
+    "card.FROZEN_FRONT": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "HERO_EISKALT_SKILL_ICE_PEAKS_1_NAME",
+      "raw": "Ice Peaks I",
+      "english": "Ice Peaks",
+      "adaptation": "remove skill rank I"
+    },
+    "card.JOINT_CONSTRUCTION": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "HERO_PALADIN_SPECIAL",
+      "raw": "Courage, Shield of Retribution",
+      "english": "Courage",
+      "adaptation": "selected noun phrase"
+    },
+    "card.SHARED_SUPPLIES": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "HERO_NAGA_SKILL_BANNER_ALLIES_1_NAME",
+      "raw": "Banner of Courage I",
+      "english": "Banner of Courage",
+      "adaptation": "remove skill rank I"
+    },
+    "card.STRIKE": {
+      "kind": "Mod-authored",
+      "english": "Strike",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.DEFEND": {
+      "kind": "Mod-authored",
+      "english": "Defend",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.ESTABLISH_LINE": {
+      "kind": "Mod-authored",
+      "english": "Establish the Line",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.AIR_FIRST": {
+      "kind": "Mod-authored",
+      "english": "Kingdom Air Defense",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.BUILD_ARCHERS": {
+      "kind": "Mod-authored",
+      "english": "Build an Archer Tower",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.BUILD_BARRACKS": {
+      "kind": "Mod-authored",
+      "english": "Build Barracks",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.BUILD_MAGES": {
+      "kind": "Mod-authored",
+      "english": "Build a Mage Tower",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.BUILD_ARTILLERY": {
+      "kind": "Mod-authored",
+      "english": "Build an Artillery Tower",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.REINFORCEMENTS": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "POWER_REINFORCEMENTS_NAME",
+      "raw": "Call Reinforcements",
+      "english": "Call Reinforcements",
+      "adaptation": "trim whitespace only"
+    },
+    "card.EMERGENCY_BUILD": {
+      "kind": "Mod-authored",
+      "english": "Providence Gem",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.ROTATE_GUARDS": {
+      "kind": "Mod-authored",
+      "english": "Mine!",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.STOP_CLICKING_SHEEP": {
+      "kind": "Mod-authored",
+      "english": "Stop Clicking the Sheep!",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.ANOTHER_WAVE": {
+      "kind": "Mod-authored",
+      "english": "Another Wave!",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.HERO_ROTATION": {
+      "kind": "Mod-authored",
+      "english": "Dual Heroes",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.FOR_THE_KINGDOM": {
+      "kind": "Mod-authored",
+      "english": "For the Kingdom!",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.EMERGENCY_MOBILIZATION": {
+      "kind": "Mod-authored",
+      "english": "Seed Money",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.REBUILD_LINE": {
+      "kind": "Mod-authored",
+      "english": "6 Gold, 3 Soldiers",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.UNITED_FRONT": {
+      "kind": "Mod-authored",
+      "english": "United Front",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.KINGDOM_ATLAS": {
+      "kind": "Mod-authored",
+      "english": "Sir Gerald: Beyond Blackburn",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "card.GENERAL_EPIC": {
+      "kind": "Mod-authored",
+      "english": "Bearer of Fate",
+      "note": "Mod-authored name; not presented as an original Kingdom Rush label"
+    },
+    "soldier.Militia": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "SOLDIER_MILITIA_NAME",
+      "raw": "Militia",
+      "english": "Militia",
+      "adaptation": "trim whitespace only"
+    },
+    "soldier.Footman": {
+      "kind": "Mod-authored",
+      "english": "Footman",
+      "note": "Singular of Footmen in the original level-II barracks label."
+    },
+    "soldier.Knight": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "SOLDIER_KNIGHT_NAME",
+      "raw": "Knight",
+      "english": "Knight",
+      "adaptation": "trim whitespace only"
+    },
+    "soldier.DesertWarrior": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "ENEMY_ALRIC_SANDWARRIOR_NAME",
+      "raw": "Sand Warrior",
+      "english": "Sand Warrior",
+      "adaptation": "trim whitespace only"
+    },
+    "soldier.Paladin": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "SOLDIER_PALADIN_NAME",
+      "raw": "Paladin",
+      "english": "Paladin",
+      "adaptation": "trim whitespace only"
+    },
+    "soldier.Barbarian": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "SOLDIER_BARBARIAN_NAME",
+      "raw": "Barbarian",
+      "english": "Barbarian",
+      "adaptation": "trim whitespace only"
+    },
+    "soldier.BladeSinger": {
+      "kind": "Mod-authored",
+      "english": "Bladesinger",
+      "note": "Singular unit noun from original Bladesinger Hall."
+    },
+    "soldier.Gargoyle": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "TOWER_FALLEN_ONES_SPIRITS_LEVEL4_GARGOYLES_TITLE_1",
+      "raw": "GUARDIAN GARGOYLES",
+      "english": "Guardian Gargoyle",
+      "adaptation": "singular unit noun; title case"
+    },
+    "enemy.Overseer": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "ENEMY_BOSS_OVERSEER_NAME",
+      "raw": "The Overseer",
+      "english": "The Overseer",
+      "adaptation": "trim whitespace only"
+    },
+    "enemy.Acolyte": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "ENEMY_ACOLYTE_NAME",
+      "raw": "Cult Acolyte",
+      "english": "Cult Acolyte",
+      "adaptation": "trim whitespace only"
+    },
+    "enemy.AcolyteTentacle": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "ENEMY_ACOLYTE_TENTACLE_NAME",
+      "raw": "Acolyte Tentacle",
+      "english": "Acolyte Tentacle",
+      "adaptation": "trim whitespace only"
+    },
+    "relic.Tear": {
+      "kind": "Kingdom Rush original",
+      "game": 3,
+      "key": "LEVEL_15_HISTORY",
+      "raw": "\nGeneral, enemy armies have been deployed around our goddess' statue. While we speak, Mactans and Malicia unleash their power to take possession of the powerful Tear of Elynie. The place is brimming with the ancient power that gave birth to our race giving our tired soldiers renewed strength.\n\nWe are ready to face this last battle, the fate of our goddess and our race depends on our victory.\n\nFor the Light! For Elynie!",
+      "english": "Tear of Elynie",
+      "adaptation": "selected noun phrase"
+    },
+    "relic.CorruptedTear": {
+      "kind": "Mod-authored",
+      "english": "Corrupted Tear of Elynie",
+      "note": "Corrupted modifier is Mod-authored; original Tear of Elynie from KR3 LEVEL_15_HISTORY."
+    },
+    "relic.Sword": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "COMIC_3_2_KR5",
+      "raw": "The mighty sword of Elynie!",
+      "english": "sword of Elynie",
+      "adaptation": "selected noun phrase"
+    },
+    "relic.Hammer": {
+      "kind": "Kingdom Rush original",
+      "game": 4,
+      "key": "ENEMY_MALIK_PRE_FIGHT_TAUNT_1",
+      "raw": "Enough! I wield the Hammer of Ages.",
+      "english": "Hammer of Ages",
+      "adaptation": "selected noun phrase"
+    },
+    "relic.Crystal": {
+      "kind": "Mod-authored",
+      "english": "Anurian Crystal",
+      "note": "KR4 STAGE_17_DESCRIPTION identifies Anurians and their crystals; no standalone item label found."
+    },
+    "relic.SunGem": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "HERO_RHODES_DESC",
+      "raw": "Originally a simple elemental, Rhodes gained a will of its own thanks to the Stormcloud Sorcerers that put a Sun Gem in its chest as a magical experiment, granting it protective powers.",
+      "english": "Sun Gem",
+      "adaptation": "selected noun phrase"
+    },
+    "potion.Elixir": {
+      "kind": "Kingdom Rush original",
+      "game": 5,
+      "key": "TOWER_BARREL_4_SKILL_WARRIOR_1_NAME",
+      "raw": "ELIXIR OF MIGHT",
+      "english": "ELIXIR OF MIGHT",
+      "adaptation": "trim whitespace only"
+    },
+    "potion.Frozotov": {
+      "kind": "Kingdom Rush original",
+      "game": 1,
+      "key": "INAPP_NAME_freeze",
+      "raw": "Frozotov",
+      "english": "Frozotov",
+      "adaptation": "trim whitespace only"
+    },
+    "potion.Corrupted": {
+      "kind": "Kingdom Rush original",
+      "game": 6,
+      "key": "TAUNT_STAGE_15_MID_0002",
+      "raw": "Ah! My corrupted potion is working!",
+      "english": "corrupted potion",
+      "adaptation": "selected noun phrase"
+    },
+    "power.Gerald": {
+      "kind": "card name reference",
+      "card": "GENERAL_GERALD",
+      "english": "Hero: Sir Gerald"
+    },
+    "power.Alleria": {
+      "kind": "card name reference",
+      "card": "GENERAL_ALLERIA",
+      "english": "Hero: Alleria Swiftwind"
+    },
+    "power.Alric": {
+      "kind": "card name reference",
+      "card": "GENERAL_ALRIC",
+      "english": "Hero: Alric"
+    },
+    "power.Eridan": {
+      "kind": "card name reference",
+      "card": "GENERAL_ERIDAN",
+      "english": "Hero: Eridan"
+    },
+    "power.Asra": {
+      "kind": "card name reference",
+      "card": "GENERAL_ASRA",
+      "english": "Hero: Asra"
+    },
+    "power.Elora": {
+      "kind": "card name reference",
+      "card": "GENERAL_ELORA",
+      "english": "Hero: Elora Wintersong"
+    },
+    "power.Magnus": {
+      "kind": "card name reference",
+      "card": "GENERAL_MAGNUS",
+      "english": "Hero: Magnus Spellbane"
+    },
+    "power.Eiskalt": {
+      "kind": "card name reference",
+      "card": "GENERAL_EISKALT",
+      "english": "Hero: Eiskalt"
+    },
+    "power.Bonehart": {
+      "kind": "card name reference",
+      "card": "GENERAL_BONEHART",
+      "english": "Hero: Bonehart"
+    },
+    "power.Nyru": {
+      "kind": "card name reference",
+      "card": "GENERAL_NYRU",
+      "english": "Hero: Nyru"
+    },
+    "power.Veznan": {
+      "kind": "card name reference",
+      "card": "GENERAL_VEZNAN",
+      "english": "Hero: Vez'nan"
+    },
+    "power.Dianyun": {
+      "kind": "card name reference",
+      "card": "GENERAL_DIANYUN",
+      "english": "Hero: Dianyun"
+    },
+    "power.TenShi": {
+      "kind": "card name reference",
+      "card": "GENERAL_TEN_SHI",
+      "english": "Hero: Ten'Shí"
+    },
+    "power.Wilbur": {
+      "kind": "card name reference",
+      "card": "GENERAL_WILBUR",
+      "english": "Hero: Wilbur"
+    },
+    "power.Ashbite": {
+      "kind": "card name reference",
+      "card": "GENERAL_ASHBITE",
+      "english": "Hero: Ashbite"
+    },
+    "power.Nivus": {
+      "kind": "card name reference",
+      "card": "GENERAL_NIVUS",
+      "english": "Hero: Nivus"
+    },
+    "power.Denas": {
+      "kind": "card name reference",
+      "card": "GENERAL_DENAS",
+      "english": "Hero: King Denas"
+    },
+    "power.GeraldBeyond": {
+      "kind": "card name reference",
+      "card": "GENERAL_KINGDOM_ATLAS",
+      "english": "Hero: Sir Gerald: Beyond Blackburn"
+    },
+    "power.ArcherTower.Rangers": {
+      "kind": "card name reference",
+      "card": "GENERAL_RANGERS_HIDEOUT",
+      "english": "Rangers Hideout"
+    },
+    "power.ArcherTower.Musketeers": {
+      "kind": "card name reference",
+      "card": "GENERAL_MUSKETEER_GARRISON",
+      "english": "Musketeer Garrison"
+    },
+    "power.ArcherTower.ArcaneArchers": {
+      "kind": "card name reference",
+      "card": "GENERAL_ARCANE_ARCHERS",
+      "english": "Arcane Archers"
+    },
+    "power.ArtilleryTower.Tesla": {
+      "kind": "card name reference",
+      "card": "GENERAL_TESLA_X104",
+      "english": "Tesla x104"
+    },
+    "power.ArtilleryTower.BattleMecha": {
+      "kind": "card name reference",
+      "card": "GENERAL_BATTLE_MECHA_T200",
+      "english": "Battle-Mecha T200"
+    },
+    "power.ArtilleryTower.Dwaarp": {
+      "kind": "card name reference",
+      "card": "GENERAL_DWAARP",
+      "english": "DWAARP"
+    },
+    "power.MageTower.Sorcerer": {
+      "kind": "card name reference",
+      "card": "GENERAL_SORCERER_MAGE",
+      "english": "Sorcerer Mage"
+    },
+    "power.MageTower.BlazingGem": {
+      "kind": "card name reference",
+      "card": "GENERAL_BLAZING_GEM",
+      "english": "Blazing Gem"
+    },
+    "power.MageTower.Mausoleum": {
+      "kind": "card name reference",
+      "card": "GENERAL_SPECTERS_MAUSOLEUM",
+      "english": "Specters Mausoleum"
+    },
+    "power.BarracksTower.HolyOrder": {
+      "kind": "card name reference",
+      "card": "GENERAL_HOLY_ORDER",
+      "english": "Holy Order"
+    },
+    "power.BarracksTower.Barbarians": {
+      "kind": "card name reference",
+      "card": "GENERAL_BARBARIAN_HALL",
+      "english": "Barbarian Hall"
+    },
+    "power.BarracksTower.BladeSingers": {
+      "kind": "card name reference",
+      "card": "GENERAL_BLADE_SINGERS_HALL",
+      "english": "Bladesinger Hall"
+    },
+    "passive.GENERAL_HERO_ROTATION": {
+      "kind": "card name reference",
+      "card": "GENERAL_HERO_ROTATION",
+      "english": "Dual Heroes"
+    },
+    "passive.GENERAL_RANGERS_HIDEOUT": {
+      "kind": "card name reference",
+      "card": "GENERAL_RANGERS_HIDEOUT",
+      "english": "Rangers Hideout"
+    },
+    "passive.GENERAL_HOLY_ORDER": {
+      "kind": "card name reference",
+      "card": "GENERAL_HOLY_ORDER",
+      "english": "Holy Order"
+    },
+    "passive.GENERAL_SORCERER_MAGE": {
+      "kind": "card name reference",
+      "card": "GENERAL_SORCERER_MAGE",
+      "english": "Sorcerer Mage"
+    },
+    "passive.GENERAL_TESLA_X104": {
+      "kind": "card name reference",
+      "card": "GENERAL_TESLA_X104",
+      "english": "Tesla x104"
+    },
+    "passive.GENERAL_QUIVER_SUPPLIES": {
+      "kind": "card name reference",
+      "card": "GENERAL_QUIVER_SUPPLIES",
+      "english": "Obsidian Heads"
+    },
+    "passive.GENERAL_SHIELDWALL_DRILLS": {
+      "kind": "card name reference",
+      "card": "GENERAL_SHIELDWALL_DRILLS",
+      "english": "Better Armor"
+    },
+    "passive.GENERAL_RUNE_RESONANCE": {
+      "kind": "card name reference",
+      "card": "GENERAL_RUNE_RESONANCE",
+      "english": "Empowered Magic"
+    },
+    "passive.GENERAL_LEGION_DISCIPLINE": {
+      "kind": "card name reference",
+      "card": "GENERAL_LEGION_DISCIPLINE",
+      "english": "Moon Forged Blades"
+    },
+    "passive.GENERAL_SMART_TARGETING": {
+      "kind": "card name reference",
+      "card": "GENERAL_SMART_TARGETING",
+      "english": "Smart Targeting"
+    },
+    "passive.GENERAL_MUSKETEER_GARRISON": {
+      "kind": "card name reference",
+      "card": "GENERAL_MUSKETEER_GARRISON",
+      "english": "Musketeer Garrison"
+    },
+    "passive.GENERAL_BARBARIAN_HALL": {
+      "kind": "card name reference",
+      "card": "GENERAL_BARBARIAN_HALL",
+      "english": "Barbarian Hall"
+    },
+    "passive.GENERAL_BATTLEFIELD_ACADEMY": {
+      "kind": "card name reference",
+      "card": "GENERAL_BATTLEFIELD_ACADEMY",
+      "english": "Bloodletting Shot"
+    },
+    "passive.GENERAL_KINGDOM_BANNER": {
+      "kind": "card name reference",
+      "card": "GENERAL_KINGDOM_BANNER",
+      "english": "Enchanted Armor"
+    },
+    "passive.GENERAL_SPELL_COORDINATION": {
+      "kind": "card name reference",
+      "card": "GENERAL_SPELL_COORDINATION",
+      "english": "QUICK RESTOCKING"
+    },
+    "passive.GENERAL_UNITED_FRONT": {
+      "kind": "card name reference",
+      "card": "GENERAL_UNITED_FRONT",
+      "english": "United Front"
+    },
+    "passive.GENERAL_ROYAL_ARSENAL": {
+      "kind": "card name reference",
+      "card": "GENERAL_ROYAL_ARSENAL",
+      "english": "SCROLL OF KNOWLEDGE"
+    },
+    "passive.GENERAL_ALLIANCE_OATH": {
+      "kind": "card name reference",
+      "card": "GENERAL_ALLIANCE_OATH",
+      "english": "MASTER ARCHITECTS"
+    },
+    "passive.GENERAL_GENERAL_EPIC": {
+      "kind": "card name reference",
+      "card": "GENERAL_GENERAL_EPIC",
+      "english": "Bearer of Fate"
+    },
+    "passive.GENERAL_BLADE_SINGERS_HALL": {
+      "kind": "card name reference",
+      "card": "GENERAL_BLADE_SINGERS_HALL",
+      "english": "Bladesinger Hall"
+    },
+    "passive.GENERAL_BATTLE_MECHA_T200": {
+      "kind": "card name reference",
+      "card": "GENERAL_BATTLE_MECHA_T200",
+      "english": "Battle-Mecha T200"
+    },
+    "passive.GENERAL_DWAARP": {
+      "kind": "card name reference",
+      "card": "GENERAL_DWAARP",
+      "english": "DWAARP"
+    },
+    "passive.GENERAL_BLAZING_GEM": {
+      "kind": "card name reference",
+      "card": "GENERAL_BLAZING_GEM",
+      "english": "Blazing Gem"
+    },
+    "passive.GENERAL_SPECTERS_MAUSOLEUM": {
+      "kind": "card name reference",
+      "card": "GENERAL_SPECTERS_MAUSOLEUM",
+      "english": "Specters Mausoleum"
+    },
+    "passive.GENERAL_ARCANE_ARCHERS": {
+      "kind": "card name reference",
+      "card": "GENERAL_ARCANE_ARCHERS",
+      "english": "Arcane Archers"
+    },
+    "power.Architect": {
+      "kind": "card name reference",
+      "card": "GENERAL_ALLIANCE_OATH",
+      "english": "MASTER ARCHITECTS"
+    },
+    "power.Aegis": {
+      "kind": "card name reference",
+      "card": "GENERAL_COVER_ROTATION",
+      "english": "BLACK AEGIS"
+    },
+    "power.TowerDamage": {
+      "kind": "card name reference",
+      "card": "GENERAL_RUNE_SHIELD",
+      "english": "Royal Edict"
+    },
+    "power.NextBlock": {
+      "kind": "card name reference",
+      "card": "GENERAL_SUPPLY_LINE",
+      "english": "Legionnaires"
+    }
+  },
+  "nativeStyle": {
+    "STRIKE_IRONCLAD.description": "Deal {Damage:diff()} damage.",
+    "DEFEND_IRONCLAD.description": "Gain {Block:diff()} [gold]Block[/gold].",
+    "TWIN_STRIKE.description": "Deal {Damage:diff()} damage {HitCount:choose(2):twice|{HitCount:diff()} times}.",
+    "SWORD_BOOMERANG.description": "Deal {Damage:diff()} damage to a random enemy {HitCount:diff()} times.",
+    "DODGE_AND_ROLL.description": "Gain {Block:diff()} [gold]Block[/gold].\nNext turn, gain {Block:diff()} [gold]Block[/gold].",
+    "PIERCING_WAIL.description": "ALL enemies lose {StrengthLoss:diff()} [gold]Strength[/gold] this turn.",
+    "BACKFLIP.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw 2 cards.",
+    "SECOND_WIND.description": "[gold]Exhaust[/gold] all non-Attack cards in your [gold]Hand[/gold]. Gain {Block:diff()} [gold]Block[/gold] for each card [gold]Exhausted[/gold].",
+    "ARMAMENTS.description": "Gain {Block:diff()} [gold]Block[/gold].\n[gold]Upgrade[/gold] {IfUpgraded:show:ALL cards|a card} in your [gold]Hand[/gold].",
+    "SHRUG_IT_OFF.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} card.",
+    "HEADBUTT.description": "Deal {Damage:diff()} damage.\nPut a card from your [gold]Discard Pile[/gold] on top of your [gold]Draw Pile[/gold].",
+    "RIP_AND_TEAR.description": "Deal {Damage:diff()} damage to a random enemy {HitCount:choose(2):twice|{HitCount:diff()} times}."
+  },
+  "policy": "Original English labels retain source spelling and casing; only documented noun extraction, trimming and skill-rank removal are allowed. Effects describe this Mod, not original Kingdom Rush mechanics."
+}

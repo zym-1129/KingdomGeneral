@@ -19,7 +19,11 @@ internal static class GeneralCardCatalog
     private static readonly Lazy<FrozenDictionary<string, CardDefinition>> Traditional = new(() =>
         GeneralLocalization.Read("cards", "zht").Deserialize<CardDefinition[]>(new JsonSerializerOptions
             { PropertyNameCaseInsensitive = true })!.ToFrozenDictionary(card => card.Id));
-    public static CardDefinition GetLocalized(string id) => GeneralLocalization.Language == "zht" ? Traditional.Value[id] : Definitions[id];
+    private static readonly Lazy<FrozenDictionary<string, CardDefinition>> English = new(() =>
+        GeneralLocalization.Read("cards", "eng").Deserialize<CardDefinition[]>(new JsonSerializerOptions
+            { PropertyNameCaseInsensitive = true })!.ToFrozenDictionary(card => card.Id));
+    public static CardDefinition GetLocalized(string id) => GeneralLocalization.Language switch
+        { "zht" => Traditional.Value[id], "eng" => English.Value[id], _ => Definitions[id] };
 
     private static FrozenDictionary<string, CardDefinition> Load()
     {

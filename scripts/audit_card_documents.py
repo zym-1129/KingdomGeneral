@@ -64,6 +64,7 @@ def audit(runtime, smoke_log):
     assert smoke['cardUpdate0150Cases'] >= 41 and smoke['upgradeHighlightCases'] == 98
     report = {(r['id'], r['upgraded']): r for r in runtime_rows}
     definitions = {c['id']: c for c in catalog}
+    english_names = {c['id']:c['name'] for c in json.loads((ROOT/'src/KingdomGeneral/Localization/eng/cards.json').read_text('utf-8'))}
     retired = {'GENERAL_ENGINEER_DRILLS', 'GENERAL_ARTILLERY_SPOTTER'}
     assert not retired.intersection(definitions)
     assert len(list((ROOT/'src/KingdomGeneral/Cards/Models').glob('*.cs'))) == 98
@@ -77,6 +78,7 @@ def audit(runtime, smoke_log):
         assert c['name'] == d['name'] and c['type'] == d['type'] and c['rarity'] == d['rarity']
         assert (ROOT/f"src/KingdomGeneral/Cards/Models/{d['className']}.cs").exists()
         shown = sections[c['name']]
+        assert re.findall(r'^- \*\*英文名\*\*：(.*)$', shown, re.M) == [english_names[c['id']]], c['id']
         assert f"费用：{c['cost']}→{c['upgraded_cost']}" in shown
         assert f"目标：{c['target']}" in shown
         labels = {'Attack': '攻击', 'Skill': '技能', 'Power': '能力'}

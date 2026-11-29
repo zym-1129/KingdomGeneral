@@ -1,0 +1,32 @@
+{
+  "GENERAL_EVENT_UMBRA_SEAL": {
+    "title": "Umbra's Seal",
+    "pages.INITIAL.description": "Beyond the stone door, there is no light, only a shadow that does not move with you. Broken runes surround it, still struggling to obey some ancient command.\n\nYou know this darkness. During that expedition far beyond the kingdom's borders, a dark ritual nearly cost the world everything. Your army pursued it all the way to Umbra.\n\nNow a crack slowly opens in the seal. You could bind it once more, or draw out a fraction of its power. The way behind you is still clear. This time, no king need make the decision.",
+    "pages.SEAL.description": "The final rune flares, and the shadow stops spreading. You lighten your army's burden, knowing the seal has also claimed a part of your life. \"You will not pass. Not this time either.\"",
+    "pages.SHADOW.description": "You take only a sliver of darkness, then close the stone door. It obeys your command, but clings to your shadow. This is no gift. It is an order with its price plainly written.",
+    "pages.LEAVE.description": "You leave a warning on the door and order your troops around the shadow. A general need not answer every challenge, especially with another line of defense waiting ahead.",
+    "pages.INITIAL.options.SEAL.title": "Renew the Seal",
+    "pages.INITIAL.options.SEAL.description": "Lose 6 Max HP. Remove 1 card.",
+    "pages.INITIAL.options.SEAL_LOCKED.title": "Renew the Seal",
+    "pages.INITIAL.options.SEAL_LOCKED.description": "Requires more than 6 Max HP and a removable card.",
+    "pages.INITIAL.options.SHADOW.title": "Borrow the Shadow",
+    "pages.INITIAL.options.SHADOW.description": "Obtain Soul Impact+. Obtain the Curse: Decay.",
+    "pages.INITIAL.options.LEAVE.title": "Mark the Ruins and March On",
+    "pages.INITIAL.options.LEAVE.description": "Leave."
+  },
+  "GENERAL_EVENT_OVERSEER_BATTLE": {
+    "title": "Showdown with the Overseer",
+    "pages.INITIAL.description": "A portal studded with crystals stands at the center of the hall. Beyond it, the sky resembles an eye slowly opening. The cultists kneel beneath its gaze.\n\nYou once led the armies of light and darkness side by side, rescued Denas, and crossed the gate to another world. That final battle taught you this: before the Overseer, a divided army is merely a sacrifice.\n\nNow the Spire sets that same battle before you. You grip your command sword and look across the gathered banners.\n\n\"We settle old scores after the war. Alliance, assemble!\"",
+    "pages.VICTORY.description": "The Overseer's gaze finally fades. The portal collapses amid shattering crystals. You order the wounded evacuated before counting the spoils. \"Our banners may differ, but today's victory belongs to everyone who held the line.\"",
+    "pages.CRYSTAL.description": "You destroy the crystals powering the portal rather than enter the Overseer's domain. Fragments scrape your armor as the army withdraws through the chaos. The recovered funds will pay for your next line of defense.",
+    "pages.LEAVE.description": "You still your sword hand and order everyone to march around. Having defeated it once does not mean you must lead a weary army through that war again today.",
+    "pages.INITIAL.options.FIGHT.title": "Alliance, Assemble!",
+    "pages.INITIAL.options.FIGHT.description": "Fight the Overseer and 2 Cult Acolytes. On victory, gain 100 Gold, 2 Relics, and 1 Rare card.",
+    "pages.INITIAL.options.CRYSTAL.title": "Shatter the Crystals and Withdraw",
+    "pages.INITIAL.options.CRYSTAL.description": "Lose 10 HP. Gain 150 Gold.",
+    "pages.INITIAL.options.CRYSTAL_LOCKED.title": "Shatter the Crystals and Withdraw",
+    "pages.INITIAL.options.CRYSTAL_LOCKED.description": "Requires more than 10 HP.",
+    "pages.INITIAL.options.LEAVE.title": "Choose Your Battles",
+    "pages.INITIAL.options.LEAVE.description": "Leave."
+  }
+}

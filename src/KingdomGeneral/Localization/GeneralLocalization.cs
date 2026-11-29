@@ -2,12 +2,16 @@ using System.Reflection;
 using System.Text.Json;
 using System.Collections.Concurrent;
 using System.Collections.Frozen;
+using System.Text.RegularExpressions;
 using BaseLib.Abstracts;
 using BaseLib.Patches.Localization;
 using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.HoverTips;
+using KingdomGeneral.Mechanics;
 
 namespace KingdomGeneral.Localization;
 
@@ -18,7 +22,7 @@ internal static class GeneralLocalization
     private static FrozenDictionary<string, FrozenDictionary<string, FrozenDictionary<string, string>>>? _modelTables;
     [ThreadStatic] private static string? _requestedLanguage;
     internal static string Language => _requestedLanguage ?? SelectLanguage(LocManager.Instance?.Language);
-    internal static string SelectLanguage(string? language) => language == "zht" ? "zht" : "zhs";
+    internal static string SelectLanguage(string? language) => language is "zht" or "eng" ? language : "zhs";
     internal static IDisposable UseLanguage(string language) => new LanguageScope(SelectLanguage(language));
     private sealed class LanguageScope : IDisposable
     {
@@ -49,20 +53,31 @@ internal static class GeneralLocalization
         return content.TryGetProperty(key, out var text) ? text.GetString()! : Read("ui", "zhs").GetProperty(key).GetString()!;
     }
     public static string SoldierSummary(int level) => Text("soldierSummary." + Math.Clamp(level, 1, 4));
-    private static readonly Lazy<(string Traditional, string Simplified)[]> RuleTerms = new(() =>
+    private static readonly Lazy<(Regex Pattern, Dictionary<string, string> Terms)> RuleTerms = new(() =>
     {
-        var pairs = new List<(string, string)>();
-        foreach (var item in Read("ui", "zhs").EnumerateObject().Where(item => item.Name.StartsWith("term.", StringComparison.Ordinal)))
-            pairs.Add((Read("ui", "zht").GetProperty(item.Name).GetString()!, item.Value.GetString()!));
-        foreach (var item in Read("monsters", "zhs").EnumerateObject())
-            if (item.Value.TryGetProperty("name", out var name)) pairs.Add((Read("monsters", "zht").GetProperty(item.Name).GetProperty("name").GetString()!, name.GetString()!));
-        return pairs.Where(pair => pair.Item1 != pair.Item2).OrderByDescending(pair => pair.Item1.Length).ToArray();
+        var terms = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var language in new[] { "zht", "eng" })
+        {
+            foreach (var item in Read("ui", "zhs").EnumerateObject().Where(item => item.Name.StartsWith("term.", StringComparison.Ordinal)))
+                terms[Read("ui", language).GetProperty(item.Name).GetString()!] = item.Value.GetString()!;
+            foreach (var item in Read("monsters", "zhs").EnumerateObject())
+                if (item.Value.TryGetProperty("name", out var name)) terms[Read("monsters", language).GetProperty(item.Name).GetProperty("name").GetString()!] = name.GetString()!;
+        }
+        // English inflections are presentation only. Match whole words in one
+        // pass, so "Archer Tower" cannot become an unrelated generic Tower.
+        foreach (var (singular, plural) in new[] { ("Hero", "Heroes"), ("Spell", "Spells"), ("Tower", "Towers"),
+            ("soldier", "soldiers"), ("Summon", "Summoned"), ("Footman", "Footmen"), ("Knight", "Knights"),
+            ("Paladin", "Paladins"), ("Barbarian", "Barbarians"), ("Bladesinger", "Bladesingers"), ("Guardian Gargoyle", "Guardian Gargoyles") })
+            terms[plural] = terms[singular];
+        var alternatives = terms.Keys.OrderByDescending(key => key.Length).Select(key =>
+            Regex.IsMatch(key, "^[A-Za-z]") ? @"\b" + Regex.Escape(key) + @"\b" : Regex.Escape(key));
+        return (new Regex(string.Join("|", alternatives), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant), terms);
     });
     // Semantic hover matching uses the unchanged source wording, never display text.
     internal static string SimplifyRules(string text)
     {
-        foreach (var (traditional, simplified) in RuleTerms.Value) text = text.Replace(traditional, simplified, StringComparison.Ordinal);
-        return text;
+        var (pattern, terms) = RuleTerms.Value;
+        return pattern.Replace(text, match => terms[match.Value]);
     }
 
     public static void Register()
@@ -75,7 +90,7 @@ internal static class GeneralLocalization
     {
         var owned = models.Where(model => model.GetType().Namespace?.StartsWith("KingdomGeneral.", StringComparison.Ordinal) == true
             && model is ILocalizationProvider).ToArray();
-        _modelTables = new[] { "zhs", "zht" }.ToFrozenDictionary(language => language, language =>
+        _modelTables = new[] { "zhs", "zht", "eng" }.ToFrozenDictionary(language => language, language =>
         {
             using var scope = UseLanguage(language);
             var tables = new Dictionary<string, Dictionary<string, string>>();
@@ -99,6 +114,15 @@ internal static class GeneralLocalization
         if (_modelTables is null) return;
         foreach (var (name, values) in _modelTables[SelectLanguage(language)])
             if (tables.TryGetValue(name, out var table)) table.MergeWith(values.ToDictionary(pair => pair.Key, pair => pair.Value));
+        // Native HoverTipFactory caches formatted strings, not LocStrings. Drop
+        // only our entries before UI callbacks; leave all other Mods untouched.
+        var keywords = (Dictionary<CardKeyword, HoverTip>)AccessTools.Field(typeof(HoverTipFactory), "_keywordHoverTips").GetValue(null)!;
+        foreach (var keyword in new[] { GeneralSpellKeywords.Spell, GeneralSpellKeywords.Cooldown1, GeneralSpellKeywords.Cooldown2,
+            GeneralSpellKeywords.Cooldown3, GeneralSpellKeywords.Cooldown4, GeneralSpellKeywords.Tower, GeneralSpellKeywords.Hero })
+            keywords.Remove(keyword);
+        var potions = (Dictionary<ModelId, HoverTip>)AccessTools.Field(typeof(HoverTipFactory), "_potionHoverTips").GetValue(null)!;
+        foreach (var id in potions.Keys.Where(id => id.Entry.StartsWith("KINGDOMGENERAL-", StringComparison.Ordinal)).ToArray())
+            potions.Remove(id);
     }
     [HarmonyPatch(typeof(ModelDb), "Init")]
     private static class ModelsReady

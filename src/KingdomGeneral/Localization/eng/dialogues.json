@@ -1,0 +1,398 @@
+[
+  {
+    "id": "GENERAL_DIALOGUE_NEOW_FIRST",
+    "ancient": "NEOW",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "...commander... can you... go on...?"
+      },
+      {
+        "speaker": "char",
+        "text": "While the banner stands, there is another line to hold."
+      },
+      {
+        "speaker": "ancient",
+        "text": "...then... summon them... climb..."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_NEOW_REPEAT",
+    "ancient": "NEOW",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "...your... war... is not over..."
+      },
+      {
+        "speaker": "char",
+        "text": "For the kingdom. All troops, regroup."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_DARV_FIRST",
+    "ancient": "DARV",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "General! I have swords, armor, and... things that smoke!"
+      },
+      {
+        "speaker": "char",
+        "text": "Give them to the engineers first. Take what works; use the rest to fortify the line."
+      },
+      {
+        "speaker": "ancient",
+        "text": "Ha! Even my scrap gets to see battle!"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_DARV_REPEAT",
+    "ancient": "DARV",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "Still need weapons? Help yourself to that pile!"
+      },
+      {
+        "speaker": "char",
+        "text": "Bring me a hammer. It's hammer time!"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_TEZCATARA_FIRST",
+    "ancient": "TEZCATARA",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "Darling, your banner is all scorched! Shall I burn it clean?"
+      },
+      {
+        "speaker": "char",
+        "text": "Leave the banner. You may burn the enemies ahead."
+      },
+      {
+        "speaker": "ancient",
+        "text": "Hehe. Such a particular little general."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_TEZCATARA_REPEAT",
+    "ancient": "TEZCATARA",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "What troubles have you brought me today, darling?"
+      },
+      {
+        "speaker": "char",
+        "text": "Need a light? The artillery first. Leave the banner alone."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_OROBAS_FIRST",
+    "ancient": "OROBAS",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "Armies! So many armies!! Humans, elves, dark knights! Who takes orders from whom?!"
+      },
+      {
+        "speaker": "char",
+        "text": "They all answer to me. Old enemies can hold the same line."
+      },
+      {
+        "speaker": "ancient",
+        "text": "Then I want orders too! Tell me! Tell me!!"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_OROBAS_REPEAT",
+    "ancient": "OROBAS",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "What did you learn this time?! Tell me!!"
+      },
+      {
+        "speaker": "char",
+        "text": "Knowledge is power. Give me the intelligence. Leave the firepower to the artillery."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_PAEL_FIRST",
+    "ancient": "PAEL",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "General... footsteps always follow you... aren't you tired...?"
+      },
+      {
+        "speaker": "char",
+        "text": "From Linirea to the desert, someone is always waiting for my orders."
+      },
+      {
+        "speaker": "ancient",
+        "text": "Then... let a part of me... share your burden..."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_PAEL_REPEAT",
+    "ancient": "PAEL",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "You have... crossed so many battlefields... again..."
+      },
+      {
+        "speaker": "char",
+        "text": "I will hold this stretch. Rest."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_NONUPEIPE_FIRST",
+    "ancient": "NONUPEIPE",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "Are those patches medals in your kingdom too?"
+      },
+      {
+        "speaker": "char",
+        "text": "Linirea's mud, desert sand, and smoke from the Dark Army."
+      },
+      {
+        "speaker": "ancient",
+        "text": "Interesting. Your next outfit should be visible to an entire army."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_NONUPEIPE_REPEAT",
+    "ancient": "NONUPEIPE",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "How would you like to be remembered, General?"
+      },
+      {
+        "speaker": "char",
+        "text": "Let them remember that we came home together."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_TANX_FIRST",
+    "ancient": "TANX",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "General!! Where are your weapons?!"
+      },
+      {
+        "speaker": "char",
+        "text": "Arrows, spells, artillery. Which would you like to try first?"
+      },
+      {
+        "speaker": "ancient",
+        "text": "All of them!! Make the battlefield roar!!"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_TANX_REPEAT",
+    "ancient": "TANX",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "No hiding behind your army this time!!"
+      },
+      {
+        "speaker": "char",
+        "text": "I have no fear. After all, I don't want to live forever."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_VAKUU_FIRST",
+    "ancient": "VAKUU",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "Defending a king, campaigning for a dark wizard... you know how to choose your masters."
+      },
+      {
+        "speaker": "char",
+        "text": "Vez'nan gave me the hardest battlefields. You had better explain the mission first too."
+      },
+      {
+        "speaker": "ancient",
+        "text": "The mission is simple. The price deserves more discussion."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_VAKUU_REPEAT",
+    "ancient": "VAKUU",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "Want my power again? You know the price."
+      },
+      {
+        "speaker": "char",
+        "text": "Magic is never free. Tell me. What do you want this time?"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_VAKUU_DEMONS",
+    "ancient": "VAKUU",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "Moloch and Oloch have told me about you, defender of Linirea."
+      },
+      {
+        "speaker": "char",
+        "text": "Then you should know I will not be deceived by demons."
+      },
+      {
+        "speaker": "ancient",
+        "text": "Then how about a deal?"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_ARCHITECT_FIRST",
+    "ancient": "THE_ARCHITECT",
+    "visitIndex": 0,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "It is good you made it this far!"
+      },
+      {
+        "speaker": "char",
+        "text": "Vez'nan welcomed me that way too."
+      },
+      {
+        "speaker": "ancient",
+        "text": "Do you need tactical advice?"
+      },
+      {
+        "speaker": "char",
+        "text": "I held Linirea and sealed Umbra. Now it is your line's turn."
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_ARCHITECT_SECOND",
+    "ancient": "THE_ARCHITECT",
+    "visitIndex": 1,
+    "repeating": false,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "We meet face to face again."
+      },
+      {
+        "speaker": "char",
+        "text": "I defended Linirea and led armies to its capital. I know both sides of a siege."
+      },
+      {
+        "speaker": "ancient",
+        "text": "Where are your siege weapons?"
+      },
+      {
+        "speaker": "char",
+        "text": "Archers, take aim. Artillery, load. Prepare for glory!"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_ARCHITECT_THIRD",
+    "ancient": "THE_ARCHITECT",
+    "visitIndex": 2,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "I have heard of your great deeds, General."
+      },
+      {
+        "speaker": "char",
+        "text": "Linirea's walls, Umbra's seal, Vez'nan's banners. Which campaign shall we discuss first?"
+      },
+      {
+        "speaker": "ancient",
+        "text": "I never interrupt an enemy when they are making a mistake."
+      },
+      {
+        "speaker": "char",
+        "text": "Good. Then do not interrupt my orders. All troops, attack!"
+      }
+    ]
+  },
+  {
+    "id": "GENERAL_DIALOGUE_ARCHITECT_REPEAT",
+    "ancient": "THE_ARCHITECT",
+    "visitIndex": null,
+    "repeating": true,
+    "lines": [
+      {
+        "speaker": "ancient",
+        "text": "Sorry, we are closed. Come back another day."
+      },
+      {
+        "speaker": "char",
+        "text": "Artillery, knock for me."
+      }
+    ]
+  }
+]

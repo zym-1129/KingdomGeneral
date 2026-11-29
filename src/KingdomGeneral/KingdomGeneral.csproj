@@ -67,6 +67,7 @@
     <EmbeddedResource Include="Localization\zhs\encounters.json" />
     <EmbeddedResource Include="Localization\zhs\ui.json" />
     <EmbeddedResource Include="Localization\zht\*.json" />
+    <EmbeddedResource Include="Localization\eng\*.json" />
     <EmbeddedResource Include="Assets\HeroPortraits\*.png" />
     <EmbeddedResource Include="Assets\HeroPortraits\sources.json" />
     <EmbeddedResource Include="Assets\TechnologyPortraits\*.png" />

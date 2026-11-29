@@ -121,6 +121,11 @@ InitializeTestLocalization(translations);
 SpellCombatChecks.Setup();
 var generalUICases = GeneralUIChecks.Setup(baseLib);
 MechanismPowerIconChecks.Setup();
+if (Environment.GetEnvironmentVariable("KG_INSPECT_PORTRAIT_ONLY") == "1")
+{
+    Console.WriteLine("Inspect portrait checks: " + InspectPortraitChecks.Run());
+    return;
+}
 if (Environment.GetEnvironmentVariable("KG_BETA114_ONLY") == "1")
 {
     Console.WriteLine("Beta 0.114 checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
@@ -248,6 +253,7 @@ var towerSkillAudioCases = await TowerSkillAudioChecks.Run();
 var heroSkillAudioCases = await HeroSkillAudioChecks.Run();
 var portraitBackdropCases = (int)Assembly.GetExecutingAssembly().GetType("PortraitBackdropChecks", true)!
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
+var inspectPortraitCases = InspectPortraitChecks.Run();
 var generalHoverTipCases = await GeneralHoverTipChecks.Run();
 var towerFeedbackCases = await TowerFeedbackChecks.Run();
 var fourthTierTowerCases = await FourthTierTowerCombatChecks.Run();
@@ -286,8 +292,9 @@ var characterAnimationCases = (int)Assembly.GetExecutingAssembly().GetType("Char
     .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
 var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
 var traditionalChineseCases = TraditionalChineseChecks.Run(ReadPckTranslations);
-Console.WriteLine(JsonSerializer.Serialize(new { traditionalChineseCases, cardUpdate0150Cases, cardPresentationCases, powerDescriptionCases, powerScopeCases, generalHoverTipCases, architectChoiceCases, handAssetCases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    modeSelectionCases, selectionPosterCases, eventCases, dreadEventCases, beta114Cases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+var englishLocalizationCases = await EnglishLocalizationChecks.Run(ReadPckTranslations);
+Console.WriteLine(JsonSerializer.Serialize(new { englishLocalizationCases, traditionalChineseCases, cardUpdate0150Cases, cardPresentationCases, powerDescriptionCases, powerScopeCases, generalHoverTipCases, architectChoiceCases, handAssetCases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
+    modeSelectionCases, selectionPosterCases, eventCases, dreadEventCases, beta114Cases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, inspectPortraitCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));

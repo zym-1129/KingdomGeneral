@@ -1,0 +1,34 @@
+{
+  "GENERAL_RELIC_HAMMER_OF_AGES": {
+    "title": "Tear of Elynie",
+    "description": "At the start of each combat, choose a tower type and build a level I tower.",
+    "flavor": "The kingdom's hope, held in a single tear.",
+    "selectionScreenPrompt": "Choose a tower to build."
+  },
+  "GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED": {
+    "title": "Corrupted Tear of Elynie",
+    "description": "At the start of each combat, choose two different tower types and build a level I tower of each type.",
+    "flavor": "Ancient divine power now answers a different command.",
+    "selectionScreenPrompt": "Choose a tower to build."
+  },
+  "GENERAL_RELIC_MJOLNIR": {
+    "title": "sword of Elynie",
+    "description": "Prevent lethal damage once and heal to [blue]70%[/blue] of your Max HP.",
+    "flavor": "The bearer of fate has yet to fight their last battle."
+  },
+  "GENERAL_RELIC_TEAR_OF_ELYNIE": {
+    "title": "Hammer of Ages",
+    "description": "Every [blue]3[/blue] Attacks you play, deal [blue]6[/blue] damage and apply [blue]1[/blue] [gold]Weak[/gold] to ALL enemies.",
+    "flavor": "It's hammer time!"
+  },
+  "GENERAL_RELIC_ANURIAN_CRYSTAL": {
+    "title": "Anurian Crystal",
+    "description": "The first time you cast a Spell with a cooldown of at least [blue]2[/blue] each turn, reduce that cooldown by [blue]1[/blue].",
+    "flavor": "The secrets of the Anurians still glimmer within."
+  },
+  "GENERAL_RELIC_SUN_GEM": {
+    "title": "Sun Gem",
+    "description": "The first time you build or upgrade a tower each turn, gain {energyPrefix:energyIcons(1)}.",
+    "flavor": "Sunlight pierces the clouds, and the enemy line."
+  }
+}

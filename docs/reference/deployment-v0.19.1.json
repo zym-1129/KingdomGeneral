@@ -1,0 +1,50 @@
+{
+  "version": "0.19.1",
+  "status": "removed-after-user-acceptance",
+  "userInstruction": "继续修复图鉴详情卡图消失，沿用当前测试部署替换修复包",
+  "installedAt": "2026-11-29T17:52:54.7139483+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "a3a0bd2ce72934f9272c418120e2fd165f2ce83265e387cc777b64804f7ef30b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 446,
+      "sha256": "6c3fbdbd222521ee5fe3c585683f1cca2f59744b34cc92577cb29196175528d6"
+    }
+  ],
+  "baselineBefore": ".work\\deployment\\game-deploy-0191-before.json",
+  "baselineAfter": ".work\\deployment\\game-deploy-0191-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 330,
+  "gameFileSetVerified": 225,
+  "gameAccepted": true,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "published": false,
+  "baseAcceptedVersion": "0.18.0",
+  "workshop": {
+    "itemId": "3824434334",
+    "modified": false,
+    "subscriptionChanged": false
+  },
+  "testChecklist": [
+    "在不切换语言的情况下打开将军图鉴，再点击卡牌详情，确认卡图保留",
+    "详情中切换升级预览、左右浏览不同卡牌、关闭后重开，多次重复",
+    "抽查英雄牌、基础牌、四级塔牌与先古牌；简体、繁体、英语都检查",
+    "确认原版角色的卡牌详情仍正常"
+  ],
+  "cleanupInstruction": "用户测试完退出后，按本回执只删除两文件及空目录，再核对before；用户明确保留时优先保留",
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-11-29",
+    "userMessage": "没有问题，保存版本，更新3个文档，更新github仓库和创意工坊，创意工坊记得写改动说明",
+    "scope": "英语翻译及图鉴详情卡图修复包的本轮用户反馈，不外推全部多人/读档或所有语言切换组合",
+    "cleanupPerformed": true,
+    "keepDeployment": false
+  }
+}

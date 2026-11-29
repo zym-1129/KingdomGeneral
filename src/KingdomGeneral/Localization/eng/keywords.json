@@ -1,0 +1,20 @@
+{
+  "spell.title": "Spell",
+  "spell.description": "After casting, enters cooldown. When cooldown ends, shuffle it into your Draw Pile.",
+  "tower.title": "Tower",
+  "tower.description": "Build a tower at level I in an empty slot, or increase an existing tower's level by 1. The default cap is III. A level IV tower card unlocks level IV for its type and selects a branch; branch effects begin at level IV.",
+  "hero.title": "Hero",
+  "hero.description": "After resolving its immediate effects, switch your active Hero. Normally 1 Hero may be active; Dual Heroes allows 2 different Heroes. At capacity, replace the oldest active Hero. Replaying the same Hero does not restart its deployment.",
+  "stun.title": "Stun",
+  "stun.description": "The enemy skips its next 1 action.",
+  "cooldown.title": "Cooldown",
+  "cooldown.description": "Spells enter cooldown after casting. At the start of each of your turns, before drawing, reduce cooldown by 1 turn. At zero, shuffle the card into your Draw Pile. Cards on cooldown cannot be drawn or shuffled.",
+  "cooldown1.title": "Cooldown 1",
+  "cooldown1.description": "After casting, enters cooldown for 1 of your turns. At the start of each of your turns, before drawing, reduce cooldown by 1. At zero, shuffle it into your Draw Pile. Cards on cooldown cannot be drawn or shuffled.",
+  "cooldown2.title": "Cooldown 2",
+  "cooldown2.description": "After casting, enters cooldown for 2 of your turns. At the start of each of your turns, before drawing, reduce cooldown by 1. At zero, shuffle it into your Draw Pile. Cards on cooldown cannot be drawn or shuffled.",
+  "cooldown3.title": "Cooldown 3",
+  "cooldown3.description": "After casting, enters cooldown for 3 of your turns. At the start of each of your turns, before drawing, reduce cooldown by 1. At zero, shuffle it into your Draw Pile. Cards on cooldown cannot be drawn or shuffled.",
+  "cooldown4.title": "Cooldown 4",
+  "cooldown4.description": "After casting, enters cooldown for 4 of your turns. At the start of each of your turns, before drawing, reduce cooldown by 1. At zero, shuffle it into your Draw Pile. Cards on cooldown cannot be drawn or shuffled."
+}

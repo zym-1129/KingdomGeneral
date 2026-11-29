@@ -1,0 +1,14 @@
+{
+  "GENERAL_POTION_ELIXIR_OF_MIGHT": {
+    "title": "ELIXIR OF MIGHT",
+    "description": "[gold]Summon[/gold] [blue]{Summon}[/blue] Footmen."
+  },
+  "GENERAL_POTION_FROZOTOV": {
+    "title": "Frozotov",
+    "description": "Apply [blue]{WeakPower}[/blue] [gold]Weak[/gold] to ALL enemies.\nGain [blue]{Block}[/blue] [gold]Block[/gold]."
+  },
+  "GENERAL_POTION_CORRUPTED_POTION": {
+    "title": "corrupted potion",
+    "description": "Build or upgrade ALL [gold]Towers[/gold] by [blue]{Levels}[/blue] level.\nLose [blue]{HpLoss}[/blue] HP."
+  }
+}

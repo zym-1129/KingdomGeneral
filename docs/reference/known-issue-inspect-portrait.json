@@ -1,0 +1,68 @@
+{
+  "id": "GENERAL-INSPECT-PORTRAIT-001",
+  "date": "2026-11-29",
+  "status": "user-accepted-manual-deployment-removed",
+  "version": "0.19.0",
+  "userReports": [
+    "图鉴列表中卡图正常，点击卡牌详情后卡图消失；英语下所有将军牌均观察到。",
+    "没有切换语言时偶尔也会出现，用户要求先记录以后再改。",
+    "用户明确要求继续修复；本轮恢复实现并部署修复候选。"
+  ],
+  "scope": "图鉴详情显示；不得归因为英语翻译或语言切换专属问题。",
+  "evidence": {
+    "nativeCall": "NInspectCardScreen -> NCard.SetPortraitTexture(cardModel.BigPortrait)",
+    "minimized": "Actual installed CardModel.BigPortrait and NCard.SetPortraitTexture, BaseLib portrait hooks; native resource and shader boundaries stubbed.",
+    "before": "List=General; detail=lost; nativeLoad=res://images/atlases/card_atlas.sprites/beta.tres",
+    "sourcePackageFailure": "GENERAL_AIR_FIRST/zhs/base",
+    "limitation": "Headless texture-identity replay; not a full in-game render or a proof that every intermittent disappearance has one cause.",
+    "failedLogs": {
+      ".work/deferred-inspect-portrait/inspect-portrait-before.log": "85720328a9a048e8b315ddefc920807f8dcd700de67156af4518a970cf58d944",
+      ".work/deferred-inspect-portrait/inspect-portrait-original-full.log": "214fd4e05e26d520574e930254ab4dcbc6f6515bb575020709a7a0989ebd5a3c"
+    },
+    "savedRepro": ".work/deferred-inspect-portrait/InspectPortraitChecks.cs",
+    "reproSha256": "b270f48a1b215872ca4814b3e0257945d17bb239cb74cf04906da36b6639d7d0"
+  },
+  "trial": {
+    "status": "local-trial-reverted-before-deployment",
+    "checks": 1986,
+    "variants": 660,
+    "languages": [
+      "zhs",
+      "zht",
+      "eng"
+    ],
+    "gameTested": false,
+    "note": "BigPortrait reuse trial passed headless identity checks, but production code and both packaged binaries were restored on the user's deferral request. No corrected runtime was deployed."
+  },
+  "productionFixApplied": true,
+  "currentDeploymentModified": true,
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "a3a0bd2ce72934f9272c418120e2fd165f2ce83265e387cc777b64804f7ef30b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 446,
+      "sha256": "6c3fbdbd222521ee5fe3c585683f1cca2f59744b34cc92577cb29196175528d6"
+    }
+  ],
+  "nextStep": "Save accepted v0.19.1 and update existing GitHub repository and Steam Workshop with the approved change note; no new gameplay work.",
+  "fixVersion": "0.19.1",
+  "fixRecord": "docs/reference/inspect-portrait-v0.19.1.json",
+  "discoveredRuntimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99486720,
+      "sha256": "70ac60523cd60976d2410021da618b684ab145db1b08dd45c70da179ccab9faa"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 461,
+      "sha256": "f6860388554dc8e0964e3d23c4128fe53104470fea9bca400b0a3b8a93e191f4"
+    }
+  ],
+  "userGameTested": true,
+  "currentManualDeployment": "removed-after-user-acceptance"
+}

@@ -1,0 +1,302 @@
+{
+  "version": "0.19.0",
+  "date": "2026-11-29",
+  "status": "superseded-before-game-acceptance",
+  "baseAcceptedVersion": "0.18.0",
+  "baseAcceptedTag": "v0.18.0",
+  "baseAcceptedCommit": "f9cd35d45c3194b638b0d0a5a3aedcbf80e7e543",
+  "gameVersion": "0.114.0",
+  "gameCommit": "a7b9a9c0",
+  "gameBuild": "26909018",
+  "baseLibVersion": "3.4.8",
+  "locales": [
+    "zhs",
+    "zht",
+    "eng"
+  ],
+  "fallback": "zhs",
+  "tableFilesPerLocale": 12,
+  "resourceAudit": {
+    "locales": [
+      "zhs",
+      "zht",
+      "eng"
+    ],
+    "counts": {
+      "tables": 12,
+      "strings": 1460,
+      "changedStrings": 703,
+      "cards": 98,
+      "dialogueLines": 57
+    },
+    "englishCounts": {
+      "tables": 12,
+      "strings": 1460,
+      "changedStrings": 762,
+      "cards": 98,
+      "dialogueLines": 57
+    },
+    "originalNameRecords": 177,
+    "files": {
+      "zht": {
+        "cards.json": {
+          "zhs": "b7394fdaab05ec5a0c5e1aaf22c735dbced8f8e86e832c695093c1309c36fd63",
+          "zht": "b468982bc0b2fbf5ee40945604b0e96d46eaa52ae6b9f96ce7249bbffdaf39a0"
+        },
+        "characters.json": {
+          "zhs": "81a54a7e9c23d15791d7e968ac4cb36725d9223ad1b91fc4c1e05b27e90b88ff",
+          "zht": "2705bbe43b24771f757a1bab44b37b5693bedfa9b2dd162eaeffefa9bd1149fe"
+        },
+        "dialogues.json": {
+          "zhs": "05a8c5656fd6bd1c96fb942ffefa9602ebde9a61997ecc942d4c4f0f2ab9f7e9",
+          "zht": "79f46c0ed61fc6b171decc6fd94314be092435728deebafef00f25d78c7506da"
+        },
+        "encounters.json": {
+          "zhs": "0ba405806f75cc84631e82f26ff984e9b7b18aecc4579242d12ff37e0ad6a78e",
+          "zht": "c5f2a0f2552f9fcbf922515a4e544899419c06698a49679a80389a3fe63ebf76"
+        },
+        "events.json": {
+          "zhs": "165d811f821475c1a3d86d7ad1e576b1c1533b7c5d851439063a563fdbaa0dc2",
+          "zht": "7fe540d4cf8fc5872b8f91171d3efd184d34c6e56526afd39dea00a57abde181"
+        },
+        "keywords.json": {
+          "zhs": "346aeee71859c4245c9a49516c9c226314ff2b2c38ee603db1922992babf7d6d",
+          "zht": "507d8293a41f6a12ce53dbac83bbd80cb9d336251f4bf1c944335e6702891f39"
+        },
+        "monsters.json": {
+          "zhs": "ef4dfb92e6db7b031b82664dd1367f3a84d073312e73c61ae1d78586189b4741",
+          "zht": "6a6f6ddf38c601918f456e7b2a6b4d09f3af8c973c2358211a93ce21a916874a"
+        },
+        "potions.json": {
+          "zhs": "3fb30eeed9d5403b7138b5fa3bad7b507765a1d204021d76621d0f730f2e99bb",
+          "zht": "ed5ecd884e2f5b0b510ffa8522326572555b9528e5aadf9f0aeff094e50ce43e"
+        },
+        "powers.json": {
+          "zhs": "d0f572549e8abf961ecef8d8bae292520cc753ccd413ed3a1e20073f75ad2a7c",
+          "zht": "fac66ecc2adb5a35f492f8037f57b117dd4a6edc35f0770505ca284223673249"
+        },
+        "relics.json": {
+          "zhs": "cef5c91d3a0200f35e839cb09387cd8c794afa9f90f0d0f04ad757e291745939",
+          "zht": "166028dbe130e4de1ac05be4d23f81ebbe668a8b62b420cdf9907afe65656ed2"
+        },
+        "tower_choices.json": {
+          "zhs": "f49ff913af85ea56ddd6d8abd680fa8ef3a19800aebacee366e5819cc3c44d07",
+          "zht": "0d3a5e39fce63df124f468419780d99ba204cc7cfabcbb9700460e750c3603b5"
+        },
+        "ui.json": {
+          "zhs": "1604d5ecbbbd306274e8d9a3fead35f05c2164f7bf2e32ee347bfc7cdc18ff44",
+          "zht": "a78b19819481cad1e9c328e05485a2efc15173159b15c0f4804eece95267c42d"
+        }
+      },
+      "eng": {
+        "cards.json": {
+          "zhs": "b7394fdaab05ec5a0c5e1aaf22c735dbced8f8e86e832c695093c1309c36fd63",
+          "eng": "cb3fc81e854bdb4ea6e17b40a201905e7669963a17f1a3e76be48d20f80c2163"
+        },
+        "characters.json": {
+          "zhs": "81a54a7e9c23d15791d7e968ac4cb36725d9223ad1b91fc4c1e05b27e90b88ff",
+          "eng": "745847ae06c1c0cf008fda04ffc679640b45a6d61be41ee9806cf932cbc77a08"
+        },
+        "dialogues.json": {
+          "zhs": "05a8c5656fd6bd1c96fb942ffefa9602ebde9a61997ecc942d4c4f0f2ab9f7e9",
+          "eng": "cacc5860b89270f47b205c0e3202e679e0570dc91388b17497e2493d62230cf5"
+        },
+        "encounters.json": {
+          "zhs": "0ba405806f75cc84631e82f26ff984e9b7b18aecc4579242d12ff37e0ad6a78e",
+          "eng": "b4eb89861f1ad6139742513cfc8243930c97e6f7c3893d35ce10ca9868fa8e46"
+        },
+        "events.json": {
+          "zhs": "165d811f821475c1a3d86d7ad1e576b1c1533b7c5d851439063a563fdbaa0dc2",
+          "eng": "449acb0adb41e779491e3876eca24e58e8bae8b065d296d31d17574c347a09bc"
+        },
+        "keywords.json": {
+          "zhs": "346aeee71859c4245c9a49516c9c226314ff2b2c38ee603db1922992babf7d6d",
+          "eng": "f3cc30875d14c73bbcf6fdbc60d844e6c2818805e7ae82716a146e73fa672a7f"
+        },
+        "monsters.json": {
+          "zhs": "ef4dfb92e6db7b031b82664dd1367f3a84d073312e73c61ae1d78586189b4741",
+          "eng": "3f053b95db64fed9b7e1e2529a11df6a0245ddc25a52a4f4d0a9336a24883e14"
+        },
+        "potions.json": {
+          "zhs": "3fb30eeed9d5403b7138b5fa3bad7b507765a1d204021d76621d0f730f2e99bb",
+          "eng": "b0f4e97962af66660a33ee3f625f01fb794977f5ceff734d0f1b49c169c54f87"
+        },
+        "powers.json": {
+          "zhs": "d0f572549e8abf961ecef8d8bae292520cc753ccd413ed3a1e20073f75ad2a7c",
+          "eng": "52511f918421b75f3e72a74e37aaffcc7780bfd3bc10692a25300c21f1d71efc"
+        },
+        "relics.json": {
+          "zhs": "cef5c91d3a0200f35e839cb09387cd8c794afa9f90f0d0f04ad757e291745939",
+          "eng": "76765e31f33c0748b98c0eda271996415f7917d307d68fbd3926c3293281f3af"
+        },
+        "tower_choices.json": {
+          "zhs": "f49ff913af85ea56ddd6d8abd680fa8ef3a19800aebacee366e5819cc3c44d07",
+          "eng": "17e181fc5711b1ec35258dcbe8503ce98870704749f75a2334b820c3d47b23a9"
+        },
+        "ui.json": {
+          "zhs": "1604d5ecbbbd306274e8d9a3fead35f05c2164f7bf2e32ee347bfc7cdc18ff44",
+          "eng": "b22059da02d6754d8657f3ffcc1d584bfae4a46baae457e00bc8a64388613198"
+        }
+      }
+    },
+    "placeholdersAndMetadataPreserved": true
+  },
+  "nameSourceAudit": {
+    "games": 6,
+    "originalNames": 95,
+    "records": 177,
+    "originalBytesVerified": true,
+    "luaExecuted": false
+  },
+  "properNames": {
+    "file": "docs/localization/english-name-sources.json",
+    "sha256": "062a7590391562ac28360d4dc7193b400f24c3747d78ed80ce514b3d2179b35c",
+    "records": 177,
+    "originals": 95
+  },
+  "nativeEnglishStyle": {
+    "cards": {
+      "source": "installed PCK: localization/eng/cards.json",
+      "sha256": "f228fec63af4bbc01e5ce9d83509e9221f822e95dd47f853283b2992b2c1102a"
+    },
+    "powers": {
+      "source": "installed PCK: localization/eng/powers.json",
+      "sha256": "00135974703c2f4f845cfd83ebb7cbe83407840fa2db41ef07f1b6d98eded6ed"
+    },
+    "card_keywords": {
+      "source": "installed PCK: localization/eng/card_keywords.json",
+      "sha256": "4d84243b0540c06c90f2854d1f757aad2243300f0c6056e39a0cb39225c289cc"
+    }
+  },
+  "tests": {
+    "english": 2134,
+    "traditionalChinese": 709,
+    "fullSmokePassed": true,
+    "summary": {
+      "englishLocalizationCases": 2134,
+      "traditionalChineseCases": 709,
+      "cardUpdate0150Cases": 49,
+      "cardPresentationCases": 896,
+      "powerDescriptionCases": 188,
+      "powerScopeCases": 85,
+      "generalHoverTipCases": 888,
+      "architectChoiceCases": 16,
+      "handAssetCases": 17,
+      "balance0160Cases": 46,
+      "fix0161Cases": 32,
+      "fix0162Cases": 14,
+      "fix0163Cases": 30,
+      "eventArtCases": 23,
+      "itemArtCases": 140,
+      "nonCombatAnimationCases": 44,
+      "mechanismPowerIconCases": 80,
+      "generalUICases": 27,
+      "characterAnimationCases": 162,
+      "modelConstruction": true,
+      "baselibRegistration": true,
+      "embeddedLocalization": true,
+      "startingDeck": 10,
+      "cards": 98,
+      "renderedDescriptions": 196,
+      "upgradeHighlightCases": 98,
+      "vanillaTagBonusCases": 8,
+      "bleedCombatCases": 17,
+      "pools": 3,
+      "nativeRenderingTested": false,
+      "modeSelectionCases": 16,
+      "selectionPosterCases": 10,
+      "eventCases": 150,
+      "dreadEventCases": 79,
+      "beta114Cases": 95,
+      "turnStartDamageCases": 22,
+      "ancientCardCases": 56,
+      "multiplayerCardCases": 100,
+      "relicCases": 136,
+      "relicFeedbackCases": 30,
+      "potionCases": 145,
+      "potionCatalogCases": 9,
+      "exclusivityCases": 133,
+      "dialogueCases": 418,
+      "soloCardCombatCases": 287,
+      "spellCombatCases": 41,
+      "crabFacingCases": 8,
+      "heroCombatCases": 238,
+      "balanceCombatCases": 42,
+      "heroPortraitCases": 134,
+      "technologyPortraitCases": 287,
+      "towerSkillPortraitCases": 287,
+      "heroSpellPortraitCases": 267,
+      "towerPortraitCases": 257,
+      "basicTowerPortraitCases": 95,
+      "supplementalPortraitCases": 271,
+      "basicTowerAudioCases": 240,
+      "spellAudioCases": 354,
+      "towerSkillAudioCases": 657,
+      "towerSkillIconCases": 59,
+      "heroSkillAudioCases": 250,
+      "cardPowerIconCases": 154,
+      "towerIconCases": 581,
+      "portraitBackdropCases": 419,
+      "heroAudioCases": 1129,
+      "towerAudioCases": 747,
+      "towerCombatCases": 45,
+      "soldierRetaliationCases": 89,
+      "soldierHiveCases": 112,
+      "towerPresentationCases": 37,
+      "soldierAnimationCases": 448,
+      "eventMonsterAnimationCases": 834,
+      "combatEffectCases": 5196,
+      "overseerPresentationCases": 17,
+      "fourthTierTowerCases": 160,
+      "towerFeedbackCases": 121,
+      "testCardId": "KINGDOMGENERAL-GENERAL_RAIN_OF_FIRE",
+      "bleedPowerId": "KINGDOMGENERAL-GENERAL_BLEED_POWER"
+    },
+    "smokeLog": ".work/update-0190-smoke.log",
+    "smokeLogSha256": "2f60baaaa3728a5e39b8cc5693d5d1ac9ab4152ba04a611ec766acbf92d34b89",
+    "englishRuntime": ".work/english-localization-runtime.json",
+    "englishRuntimeSha256": "eed3bb5c2c569d2b319b1571d2cfcc8c2a27563779fec680cbfd3bc0f1ab40c2",
+    "englishCardRows": 196,
+    "exactBaseAndUpgradedBodiesPerEnglishSwitch": 196,
+    "englishSwitchesChecked": 2
+  },
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99486720,
+      "sha256": "70ac60523cd60976d2410021da618b684ab145db1b08dd45c70da179ccab9faa"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 461,
+      "sha256": "f6860388554dc8e0964e3d23c4128fe53104470fea9bca400b0a3b8a93e191f4"
+    }
+  ],
+  "gameplayValuesUnchanged": true,
+  "formatTokensPreserved": true,
+  "englishPluralFormatters": "Native plural: existing diff variables, text-only grammar branches; numerical branches and effect metadata unchanged.",
+  "userGameTested": false,
+  "deployed": true,
+  "published": false,
+  "zipUpdated": false,
+  "nativeKeywordCacheLimitation": "Native v0.114.0 retains formatted keyword text across locale switches. Only seven General keywords and General-owned potion entries are invalidated by this Mod. Fresh-launch equivalent English tests clear native cache in the fixture only; restart after changing language for UI testing.",
+  "nativeSourceChecks": {
+    "HoverTipFactory.cs": "88236c69cf91d503f5086d89d58753903c7876293ee0f9de6f84732acfb159b3",
+    "LocManager.cs": "87c40fcbf2faf64b992382bb2bd1878e6e32d7372e12928f2705b5edea34c6fa"
+  },
+  "boundaries": [
+    "No game files, dependencies, workshop content or saves modified.",
+    "No new English game acceptance tag or remote publication.",
+    "Original art text and audio are unchanged.",
+    "v0.18.0 tested bytes preserved separately; its manual deployment was removed after user acceptance."
+  ],
+  "deploymentRecord": "docs/reference/deployment-v0.19.0.json",
+  "knownIssues": [
+    "docs/reference/known-issue-inspect-portrait.json"
+  ],
+  "currentManualDeployment": {
+    "status": "replaced",
+    "version": "0.19.1",
+    "record": "docs/reference/deployment-v0.19.1.json"
+  }
+}

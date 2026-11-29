@@ -1,0 +1,18 @@
+{
+  "Archers": {
+    "title": "Archer Tower",
+    "description": "Build or upgrade your Archer Tower.\nAfter you play a single-target Attack, deal {Damage} damage to a random enemy.\nThis damage is affected by [gold]Vulnerable[/gold], but not [gold]Strength[/gold] or [gold]Weak[/gold]."
+  },
+  "Barracks": {
+    "title": "Barracks",
+    "description": "Build or upgrade your Barracks and immediately [gold]Summon[/gold] 1 {Soldier}.\nAt the start of every 3 turns, [gold]Summon[/gold] 1 of the current soldier type."
+  },
+  "Mages": {
+    "title": "Mage Tower",
+    "description": "Build or upgrade your Mage Tower.\nAfter you play your 2nd Skill each turn, deal {Damage} damage to a random enemy, ignoring [gold]Block[/gold], and it loses 1 [gold]Dexterity[/gold]."
+  },
+  "Artillery": {
+    "title": "Artillery Tower",
+    "description": "Build or upgrade your Artillery Tower.\nYour multi-target Attacks ignore [gold]Block[/gold] and deal {Damage} additional damage per hit.\nWhen built or upgraded, deal {Damage} damage to ALL enemies.\nThis damage is affected by [gold]Vulnerable[/gold]."
+  }
+}

@@ -306,6 +306,64 @@ def main():
             '8兵种卡牌及实体介绍/当前生命/升级兵种': ['- 士兵悬浮词条', '士兵悬浮词条', '士兵悬浮词条'],
             '诅咒定稿接入/4图80项/38用途与2缺口': ['- 自创机制图标', '机制图标当前实现', '### 非英雄Power图标'],
         })
+    if version == '0.19.1':
+        from audit_localizations import audit as audit_localizations
+        language = json.loads((ROOT/'docs/reference/localization-eng-v0.19.0.json').read_text('utf-8'))
+        fix = json.loads((ROOT/'docs/reference/inspect-portrait-v0.19.1.json').read_text('utf-8'))
+        issue = json.loads((ROOT/'docs/reference/known-issue-inspect-portrait.json').read_text('utf-8'))
+        assert language['resourceAudit'] == audit_localizations()
+        assert fix['tests']['summary'] == card_audit['smoke']
+        assert fix['tests']['inspect'] == card_audit['smoke']['inspectPortraitCases'] == 1986
+        assert card_audit['smoke']['englishLocalizationCases'] == 2134
+        assert card_audit['smoke']['traditionalChineseCases'] == 709 and card_audit['smoke']['beta114Cases'] == 95
+        assert fix['tests']['variants'] == 660 and fix['tests']['formalCards'] == 98
+        assert fix['gameplayValuesUnchanged'] and fix['artworkBytesUnchanged'] and fix['textResourcesUnchanged']
+        accepted_now = deployment.get('gameAccepted', False)
+        assert fix['deployed'] and not fix['zipUpdated']
+        assert fix['userGameTested'] == accepted_now
+        assert deployment['runtimeFiles'] == fix['runtimeFiles'] == issue['runtimeFiles']
+        assert issue['productionFixApplied'] and issue['fixVersion'] == '0.19.1'
+        assert issue['status'] == ('user-accepted-manual-deployment-removed' if accepted_now else 'local-fix-verified-awaiting-game-feedback')
+        for path, expected in fix['sourceHashes'].items(): assert digest(ROOT/path) == expected, path
+        assert digest(ROOT/fix['tests']['regression']) == fix['tests']['regressionSha256']
+        for row in fix['runtimeFiles']: assert digest(ROOT/'artifacts/KingdomGeneral'/row['file']) == row['sha256']
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert all(term in current for term in ['BigPortrait', '1986项', '660', 'zhs', 'zht', 'eng', 'v0.18.0'])
+            assert ('本地部署已清理' if accepted_now else '已临时部署') in current
+            assert '已知待修GENERAL-INSPECT-PORTRAIT-001' not in current
+            assert '当前按用户要求暂缓' not in current
+        markers.update({'图鉴详情独立大图入口/三语660组合/等待游戏复测':
+                        ['- GENERAL-INSPECT-PORTRAIT-001', '图鉴详情修复：', '### 卡牌插画：']})
+    if version == '0.19.0':
+        from audit_localizations import audit as audit_localizations
+        local = json.loads((ROOT/'docs/reference/localization-eng-v0.19.0.json').read_text('utf-8'))
+        assert audit_localizations() == local['resourceAudit']
+        assert local['tests']['summary'] == card_audit['smoke']
+        assert local['tests']['english'] == card_audit['smoke']['englishLocalizationCases'] == 2134
+        assert local['tests']['traditionalChinese'] == card_audit['smoke']['traditionalChineseCases'] == 709
+        assert local['nameSourceAudit'] == dict(games=6, originalNames=95, records=177, originalBytesVerified=True, luaExecuted=False)
+        assert digest(ROOT/local['properNames']['file']) == local['properNames']['sha256']
+        assert local['gameplayValuesUnchanged'] and local['formatTokensPreserved']
+        assert not any(local[key] for key in ['published', 'zipUpdated', 'userGameTested'])
+        assert local['deployed'] == bool(deployment)
+        if local['deployed']:
+            assert local['deploymentRecord'] == 'docs/reference/deployment-v0.19.0.json'
+            assert deployment['status'] == 'installed-awaiting-user-test'
+            assert deployment['runtimeFiles'] == local['runtimeFiles']
+        assert local['baseAcceptedVersion'] == '0.18.0'
+        acceptance = json.loads((ROOT/'docs/reference/acceptance-v0.18.0.json').read_text('utf-8'))
+        assert acceptance['gameAcceptance']['confirmed'] and acceptance['gameAcceptance']['cleanupPerformed']
+        assert subprocess.check_output(['git', 'rev-list', '-n', '1', 'v0.18.0'], cwd=ROOT).decode().strip() == local['baseAcceptedCommit'] == acceptance['acceptedCommit']
+        assert subprocess.check_output(['git', 'cat-file', '-t', 'v0.18.0'], cwd=ROOT).decode().strip() == 'tag'
+        for row in local['runtimeFiles']:
+            assert digest(ROOT/'artifacts/KingdomGeneral'/row['file']) == row['sha256']
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert all(term in current for term in ['zhs', 'zht', 'eng', '12份', '36表', '2134项', '709项', '未上传', 'f9cd35d'])
+            assert ('已临时部署' if local['deployed'] else '未部署') in current
+        markers.update({'三语/六代英文原名/原生句式/缓存隔离及未部署边界':
+                        ['12. 多语言本地化：', '### 5.2.1 简体、繁体与英语本地化', '### 语言与本地化']})
     if version == '0.18.0':
         from audit_localizations import audit as audit_localizations
         translations = audit_localizations()

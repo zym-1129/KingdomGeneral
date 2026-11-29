@@ -1,0 +1,66 @@
+{
+  "Militia": {
+    "name": "Militia",
+    "attackIntentDescription": "At the end of your turn, this soldier deals {Damage} base damage to a random enemy. Vulnerable on the target modifies the final damage.",
+    "description": "Base HP: {MaxHp}. Base attack damage per hit: {Damage}.",
+    "liveDescription": "HP: {Hp}/{MaxHp}. Base attack damage per hit: {Damage}. The overhead intent shows the next attack's damage, excluding the target's Vulnerable modifier."
+  },
+  "Footman": {
+    "name": "Footman",
+    "attackIntentDescription": "At the end of your turn, this soldier deals {Damage} base damage to a random enemy. Vulnerable on the target modifies the final damage.",
+    "description": "Base HP: {MaxHp}. Base attack damage per hit: {Damage}.",
+    "liveDescription": "HP: {Hp}/{MaxHp}. Base attack damage per hit: {Damage}. The overhead intent shows the next attack's damage, excluding the target's Vulnerable modifier."
+  },
+  "Knight": {
+    "name": "Knight",
+    "attackIntentDescription": "At the end of your turn, this soldier deals {Damage} base damage to a random enemy. Vulnerable on the target modifies the final damage.",
+    "description": "Base HP: {MaxHp}. Base attack damage per hit: {Damage}.",
+    "liveDescription": "HP: {Hp}/{MaxHp}. Base attack damage per hit: {Damage}. The overhead intent shows the next attack's damage, excluding the target's Vulnerable modifier."
+  },
+  "DesertWarrior": {
+    "name": "Sand Warrior",
+    "attackIntentDescription": "At the end of your turn, this soldier deals {Damage} base damage to a random enemy. Vulnerable on the target modifies the final damage.",
+    "description": "Base HP: {MaxHp}. Base attack damage per hit: {Damage}.",
+    "liveDescription": "HP: {Hp}/{MaxHp}. Base attack damage per hit: {Damage}. The overhead intent shows the next attack's damage, excluding the target's Vulnerable modifier."
+  },
+  "Paladin": {
+    "name": "Paladin",
+    "attackIntentDescription": "At the end of your turn, deal {Damage} damage to a random enemy. The next action becomes Holy Strike.",
+    "description": "Base HP: {MaxHp}. Base attack damage per hit: {Damage}. Heal 3 HP at the start of each of your turns. At the end of your turn, alternate between a normal attack and Holy Strike dealing 4 base damage to ALL enemies, starting with a normal attack.",
+    "liveDescription": "HP: {Hp}/{MaxHp}. Base attack damage per hit: {Damage}. Heal 3 HP at the start of each of your turns. At the end of your turn, alternate between a normal attack and Holy Strike dealing 4 base damage to ALL enemies, starting with a normal attack. The overhead intent shows the next attack's damage, excluding the target's Vulnerable modifier.",
+    "holyStrikeIntentDescription": "Holy Strike: At the end of your turn, deal {Damage} damage to ALL enemies instead of attacking normally. The next action becomes a single-target attack."
+  },
+  "Barbarian": {
+    "name": "Barbarian",
+    "attackIntentDescription": "At the end of the General's turn, deal {Damage} damage to a random enemy and 2 damage to other enemies. Unaffected by Weak; affected by Vulnerable.",
+    "description": "Base HP: {MaxHp}. Base attack damage per hit: {Damage}. After each attack, deal 2 base damage to other enemies.",
+    "liveDescription": "HP: {Hp}/{MaxHp}. Base attack damage per hit: {Damage}. After each attack, deal 2 base damage to other enemies. The overhead intent shows the next attack's damage, excluding the target's Vulnerable modifier."
+  },
+  "BladeSinger": {
+    "name": "Bladesinger",
+    "attackIntentDescription": "At the end of the General's turn, deal {Damage} damage to a random enemy. Attack the same target 2 times. Absorb an entire enemy attack without excess damage hurting the General. Unaffected by Weak; affected by Vulnerable.",
+    "description": "Base HP: {MaxHp}. Base attack damage per hit: {Damage}. Attack the same target 2 times. Absorb an entire enemy attack without excess damage hurting you.",
+    "liveDescription": "HP: {Hp}/{MaxHp}. Base attack damage per hit: {Damage}. Attack the same target 2 times. Absorb an entire enemy attack without excess damage hurting you. The overhead intent shows the next attack's damage, excluding the target's Vulnerable modifier."
+  },
+  "Gargoyle": {
+    "name": "Guardian Gargoyle",
+    "attackIntentDescription": "At the end of the General's turn, deal {Damage} damage to a random enemy. Unaffected by Weak; affected by Vulnerable.",
+    "description": "Base HP: {MaxHp}. Base attack damage per hit: {Damage}.",
+    "liveDescription": "HP: {Hp}/{MaxHp}. Base attack damage per hit: {Damage}. The overhead intent shows the next attack's damage, excluding the target's Vulnerable modifier."
+  },
+  "Overseer": {
+    "name": "The Overseer",
+    "moves.GAZE.title": "Gaze",
+    "moves.TENTACLE_SLAM.title": "Tentacle Slam",
+    "moves.OTHERWORLDLY_SUMMON.title": "Otherworldly Summons"
+  },
+  "Acolyte": {
+    "name": "Cult Acolyte",
+    "moves.ACOLYTE_ATTACK.title": "Cultist Assault",
+    "moves.SACRIFICE.title": "Sacrifice"
+  },
+  "AcolyteTentacle": {
+    "name": "Acolyte Tentacle",
+    "moves.TENTACLE_ATTACK.title": "Tentacle Attack"
+  }
+}

@@ -35,6 +35,8 @@ def main():
     args = parser.parse_args()
     payload = json.loads(DATA.read_text(encoding="utf-8"))
     cards = payload["cards"]
+    english = {card['id']:card for card in json.loads((ROOT/'src/KingdomGeneral/Localization/eng/cards.json').read_text('utf-8'))}
+    assert english.keys() == {card['id'] for card in cards}
     version = json.loads((ROOT / 'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version']
     if args.runtime:
         # Reuse the native energy-icon normalization; do not copy automatic keyword
@@ -130,7 +132,8 @@ def main():
                 f"- **确认状态**：{c['status']}", "",
                 f"- **原作对应**：{c['origin']}", "",
             ]
-            lines += [f"- **牌表标识**：`{c['id']}`；当前核对版本：v{version}。", ""]
+            lines += [f"- **英文名**：{english[c['id']]['name']}", "",
+                      f"- **牌表标识**：`{c['id']}`；当前核对版本：v{version}。", ""]
     document = DOCUMENT.read_text(encoding="utf-8")
     assert document.count(START) == document.count(END) == 1
     before, rest = document.split(START)

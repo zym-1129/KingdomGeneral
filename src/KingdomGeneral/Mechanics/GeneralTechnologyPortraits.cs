@@ -2,6 +2,7 @@ using Godot;
 using HarmonyLib;
 using KingdomGeneral.Cards;
 using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.Models;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 
@@ -67,8 +68,23 @@ public static class GeneralTechnologyPortraits
         return texture;
     }
 
-    public static void Register(Harmony harmony) => harmony.Patch(AccessTools.Method(typeof(NCard), "UpdatePortrait"),
-        postfix: new HarmonyMethod(typeof(GeneralTechnologyPortraits), nameof(FitPortrait)));
+    public static void Register(Harmony harmony)
+    {
+        harmony.Patch(AccessTools.Method(typeof(NCard), "UpdatePortrait"),
+            postfix: new HarmonyMethod(typeof(GeneralTechnologyPortraits), nameof(FitPortrait)));
+        harmony.Patch(AccessTools.PropertyGetter(typeof(CardModel), nameof(CardModel.BigPortrait)),
+            prefix: new HarmonyMethod(typeof(GeneralTechnologyPortraits), nameof(UseInspectPortrait)));
+    }
+
+    private static bool UseInspectPortrait(CardModel __instance, ref Texture2D __result)
+    {
+        // Inspect overwrites NCard's portrait after UpdateVisuals, bypassing
+        // BaseLib's normal Portrait hook. Our embedded PNGs already contain
+        // the full image; use the same cached texture and construction variant.
+        if (__instance is not GeneralCard card || card.CustomPortrait is not { } portrait) return true;
+        __result = portrait;
+        return false;
+    }
 
     private static void FitPortrait(NCard __instance)
     {

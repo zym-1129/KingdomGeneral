@@ -59,13 +59,13 @@ internal static class TraditionalChineseChecks
                 TestMode.IsOn = false;
                 AccessTools.Method(typeof(LocManager), "SetLanguageInternal").Invoke(instance, [language, fresh, false, new List<LocValidationError>()]);
                 TestMode.IsOn = originalTestMode;
-                var expected = language == "zht" ? "將軍" : "将军";
+                var expected = language == "eng" ? "The General" : language == "zht" ? "將軍" : "将军";
                 Check(_callbackTitle == expected, "New tables available before native locale callbacks: " + language);
-                Check(new LocString("characters", ModelDb.Character<General>().Id.Entry + ".shortTitle").GetFormattedText() == expected, "Mode short title follows language: " + language);
-                Check((string)helper.GetMethod("Text", flags)!.Invoke(null, ["hero.stunUnused"])! == (language == "zht" ? "未發動" : "未发动"), "Dynamic hero state text: " + language);
+                Check(new LocString("characters", ModelDb.Character<General>().Id.Entry + ".shortTitle").GetFormattedText() == (language == "eng" ? "General" : expected), "Mode short title follows language: " + language);
+                Check((string)helper.GetMethod("Text", flags)!.Invoke(null, ["hero.stunUnused"])! == (language == "eng" ? "unused" : language == "zht" ? "未發動" : "未发动"), "Dynamic hero state text: " + language);
                 var ancientValues = (Dictionary<string, string>)AccessTools.Field(typeof(LocTable), "_translations").GetValue(fresh["ancients"])!;
                 Check(ancientValues.Any(p => p.Key.Contains(ModelDb.Character<General>().Id.Entry, StringComparison.Ordinal)
-                    && p.Value == (language == "zht" ? "回應" : "回应")), "Dialogue uses path locale before current Language changes");
+                    && p.Value == (language == "eng" ? "Respond" : language == "zht" ? "回應" : "回应")), "Dialogue uses path locale before current Language changes");
                 if (language != "zht") continue;
                 using var catalog = JsonDocument.Parse(mod.GetManifestResourceStream("KingdomGeneral.Localization.zht.cards.json")!);
                 var entries = catalog.RootElement.EnumerateArray().ToDictionary(c => c.GetProperty("id").GetString()!, c => c.Clone());
