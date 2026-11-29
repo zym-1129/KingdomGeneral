@@ -46,5 +46,14 @@
     "scope": "英语翻译及图鉴详情卡图修复包的本轮用户反馈，不外推全部多人/读档或所有语言切换组合",
     "cleanupPerformed": true,
     "keepDeployment": false
+  },
+  "publication": {
+    "githubMainAndTagsSynced": true,
+    "workshopRemoteMetadataVerified": true,
+    "workshopChangeNoteSubmitted": true,
+    "workshopChangeNoteReadbackVerified": true,
+    "githubRecord": "docs/reference/github-sync-v0.19.1.json",
+    "workshopRecord": "docs/reference/steam-workshop-v0.19.1.json",
+    "mainPageVersionRefreshVerified": false
   }
 }

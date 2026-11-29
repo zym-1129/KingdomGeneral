@@ -140,7 +140,7 @@
   "textResourcesUnchanged": true,
   "userGameTested": true,
   "deployed": true,
-  "published": false,
+  "published": true,
   "zipUpdated": false,
   "limitations": [
     "Headless actual getter/texture-setter replay with stubbed native image loading and shader boundaries, not full in-game rendering.",
@@ -148,5 +148,9 @@
   ],
   "resolutionOfDeferral": "User explicitly resumed repair; the earlier rolled-back experiment remains historical evidence.",
   "deploymentRecord": "docs/reference/deployment-v0.19.1.json",
-  "currentManualDeployment": "removed-after-user-acceptance"
+  "currentManualDeployment": "removed-after-user-acceptance",
+  "publicationRecords": [
+    "docs/reference/github-sync-v0.19.1.json",
+    "docs/reference/steam-workshop-v0.19.1.json"
+  ]
 }

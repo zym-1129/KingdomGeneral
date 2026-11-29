@@ -324,6 +324,21 @@ def main():
         assert deployment['runtimeFiles'] == fix['runtimeFiles'] == issue['runtimeFiles']
         assert issue['productionFixApplied'] and issue['fixVersion'] == '0.19.1'
         assert issue['status'] == ('user-accepted-manual-deployment-removed' if accepted_now else 'local-fix-verified-awaiting-game-feedback')
+        if fix['published']:
+            published = json.loads((ROOT/'docs/reference/steam-workshop-v0.19.1.json').read_text('utf-8'))
+            github = json.loads((ROOT/'docs/reference/github-sync-v0.19.1.json').read_text('utf-8'))
+            assert published['published'] and published['changeNoteReadbackVerified']
+            assert published['remoteVerification']['descriptionExactMatch']
+            assert published['remoteVerification']['serverTimestampAdvanced']
+            assert published['remoteVerification']['fileSizeMatchesStagedFourFiles']
+            assert github['mainPushed'] and github['tagPushed'] and github['privateBefore'] == github['privateAfter']
+            assert github['acceptedCommit'] == json.loads((ROOT/'docs/reference/acceptance-v0.19.1.json').read_text('utf-8'))['acceptedCommit']
+            config = json.loads((ROOT/'docs/releases/workshop.json').read_text('utf-8'))
+            assert config['changeNote'] == (ROOT/'docs/releases/WORKSHOP_CHANGELOG_v0.19.1_ZH.txt').read_text('utf-8')
+            assert config['description'] == (ROOT/'docs/releases/WORKSHOP_DESCRIPTION_ZH.txt').read_text('utf-8')
+            assert config['dependencies'] == [3737335127]
+            for row in published['contentFiles']:
+                assert digest(ROOT/published['workspace']/'content'/row['file']) == row['sha256']
         for path, expected in fix['sourceHashes'].items(): assert digest(ROOT/path) == expected, path
         assert digest(ROOT/fix['tests']['regression']) == fix['tests']['regressionSha256']
         for row in fix['runtimeFiles']: assert digest(ROOT/'artifacts/KingdomGeneral'/row['file']) == row['sha256']

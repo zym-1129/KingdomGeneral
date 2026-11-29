@@ -1,0 +1,109 @@
+{
+  "version": "0.19.1",
+  "status": "uploaded-public-remote-verified",
+  "workspace": "artifacts/steam-workshop/KingdomGeneral",
+  "uploader": "megacrit/sts2-mod-uploader v0.2.0",
+  "itemId": "3824434334",
+  "itemUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334",
+  "title": "王国保卫战：将军 | Kingdom Rush: The General",
+  "visibilityRequested": "public",
+  "dependencyIds": [
+    3737335127
+  ],
+  "tags": [
+    "Character"
+  ],
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "a3a0bd2ce72934f9272c418120e2fd165f2ce83265e387cc777b64804f7ef30b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 446,
+      "sha256": "6c3fbdbd222521ee5fe3c585683f1cca2f59744b34cc92577cb29196175528d6"
+    }
+  ],
+  "previewSource": "docs/art/general/avatars/general-small-avatar-v01.png",
+  "previewBytes": 917449,
+  "previewSha256": "8d6417ef91fa2b72f3b1ebe66550a3d32dbb1d52ae2412504902f4f274a3693e",
+  "descriptionSha256": "40208accc810e15f658173c8d76e3c4380067515f188c906d530710042b9b403",
+  "changeNoteSha256": "69be2a046040d96e5a81e80e90ef9227fcd351de5a04b93d9fce1134fbeb255d",
+  "changeNoteFile": "docs/releases/WORKSHOP_CHANGELOG_v0.19.1_ZH.txt",
+  "contentFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "a3a0bd2ce72934f9272c418120e2fd165f2ce83265e387cc777b64804f7ef30b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 446,
+      "sha256": "6c3fbdbd222521ee5fe3c585683f1cca2f59744b34cc92577cb29196175528d6"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+    },
+    {
+      "file": "NOTICE.md",
+      "bytes": 2112,
+      "sha256": "4faf1fc8848970bac374cb9920637c2394c27a9232cf01573efe285dc2dff029"
+    }
+  ],
+  "aiDisclosure": true,
+  "noncommercialDisclosure": true,
+  "published": true,
+  "date": "2026-11-29",
+  "thirdPartyMediaAuthorizationResolved": false,
+  "rebuilt": false,
+  "redeployed": false,
+  "previousVersion": "0.17.9",
+  "existingItemIdPreserved": true,
+  "gameTestedAfterSubscription": false,
+  "changeNoteSubmitted": true,
+  "changeNoteReadbackVerified": true,
+  "uploadExitCode": 1,
+  "uploadLogSha256": "3eca3d6ab1ccce9ebd1fc9b33d492558b74861b6d25df0717ca8be3f4783a7f0",
+  "workshopAgreementPrompted": false,
+  "workshopAgreementNoticeShown": true,
+  "fullPublicationConfirmed": true,
+  "metadataAvailable": true,
+  "remoteVerification": {
+    "anonymousApiResult": 1,
+    "consumerAppId": 2868840,
+    "visibility": 0,
+    "public": true,
+    "banned": 0,
+    "titleMatches": true,
+    "descriptionExactMatch": true,
+    "fileSize": "99494353",
+    "fileSizeMatchesStagedFourFiles": true,
+    "timeUpdated": 1795947100,
+    "previousTimeUpdated": 1795899900,
+    "serverTimestampAdvanced": true,
+    "tags": [
+      "Character"
+    ],
+    "requestedDependencyId": 3737335127,
+    "existingDependencyCountReadByUploader": 1,
+    "baseLibDependencyVerifiedInPage": null,
+    "changelogFullTextNormalizedMatch": true,
+    "changelogUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334",
+    "htmlPageRead": true,
+    "pageHttpError": null,
+    "fullVisibleDescriptionMatch": false,
+    "mainPageItemError": false,
+    "extractedDescriptionChars": 1585,
+    "versionVisible": false,
+    "aiDisclosureVisible": true,
+    "noncommercialDisclosureVisible": true,
+    "mainPageVersionRefreshVerified": false,
+    "mainPageFollowupHttpError": 429
+  },
+  "uploadClientResult": "k_EResultTimeout during final callback; no retry",
+  "publicationSummary": "官方回执超时，但远端新版介绍、完整改动说明、文件大小及服务器更新时间均已独立核验",
+  "note": "User authorized one same-item update. Accepted bytes and full approved change note submitted through official uploader. Independent checks recorded separately; no duplicate item or automatic retry. Initial main HTML still showed the old introduction; additional no-cache language reads returned HTTP429. Stopped requests. API exact new description, new file size/time and full live changelog verified; main-page introduction refresh and subscription-side game re-test are not claimed."
+}

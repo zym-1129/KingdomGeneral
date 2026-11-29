@@ -21,6 +21,8 @@
 & './ModUploader.exe' upload -w 'C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod/artifacts/steam-workshop/KingdomGeneral'
 ```
 
+本轮v0.19.1回读：官方工具最终回执k_EResultTimeout、退出1，但匿名API已匹配新介绍、99,494,353字节文件及新的服务器时间戳，公开变更页完整文本与本版改动说明一致。主页面首次回读仍为旧介绍，追加不缓存读取HTTP429，已停止请求；不把缓存/刷新状态或订阅后游戏实测记为完成。BaseLib依赖配置保持3737335127，上传前读取到1项原有依赖，本次主页面未独立读到依赖ID。只更新原条目一次，无重复上传；详见[本轮记录](reference/steam-workshop-v0.19.1.json)。
+
 历史v0.17.8上传经验（仅描述当时）：v0.17.8实际上传内容后，工具等待最终回执超时并返回k_EResultTimeout。未盲目重试：匿名GetPublishedFileDetails已显示完整v0.17.8介绍、正确标题、public/未封禁、Character标签和99,233,802字节内容；实际工坊变更记录页全文规范化比较匹配改动说明，主页面确认BaseLib依赖仍存在。故远端更新已独立核实，不将工具退出码伪记为0，也没有重复上传。尚未把订阅下载后的再次进游戏记为完成。
 
 2026-11-25首次v0.17.9提交（历史尝试）：官方工具最终回执k_EResultTimeout、退出1；未重复上传。匿名接口确认条目3824434334为public/未封禁，v0.17.9介绍逐字一致、Character标签与99,233,758字节内容匹配。完整改动说明随SubmitItemUpdate提交，文本与配置SHA256一致；主页面返回HTTP500，变更页返回Steam错误，尚未独立核验改动说明可见全文。BaseLib依赖配置未改，工具上传前读到1项既有依赖；当前页面依赖ID未重新读到，不写成已核验。记录见reference/steam-workshop-v0.17.9.json；工坊订阅后的游戏测试另计。

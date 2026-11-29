@@ -48,7 +48,7 @@
       "sha256": "6c3fbdbd222521ee5fe3c585683f1cca2f59744b34cc92577cb29196175528d6"
     }
   ],
-  "nextStep": "Save accepted v0.19.1 and update existing GitHub repository and Steam Workshop with the approved change note; no new gameplay work.",
+  "nextStep": "Resolved with user feedback in v0.19.1. Keep the default portrait regression and monitor future native/BaseLib changes; full unrelated multiplayer/save combinations remain separate.",
   "fixVersion": "0.19.1",
   "fixRecord": "docs/reference/inspect-portrait-v0.19.1.json",
   "discoveredRuntimeFiles": [

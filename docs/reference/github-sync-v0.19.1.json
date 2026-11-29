@@ -1,6 +1,6 @@
 {
   "version": "0.19.1",
-  "status": "authorized-awaiting-local-commit-and-push",
+  "status": "synced-private-main-and-annotated-tags",
   "repository": "zym-1129/KingdomGeneral",
   "repositoryUrl": "https://github.com/zym-1129/KingdomGeneral",
   "privateBefore": true,
@@ -8,10 +8,20 @@
   "visibilityChangeRequested": false,
   "defaultBranch": "main",
   "tag": "v0.19.1",
-  "mainPushed": false,
-  "tagPushed": false,
+  "implementationCommit": "458dfed03b9c84c726b0e04bb2fb095b2d1f5498",
+  "acceptedCommit": "458dfed03b9c84c726b0e04bb2fb095b2d1f5498",
+  "mainAtVerification": "458dfed03b9c84c726b0e04bb2fb095b2d1f5498",
+  "tagObject": "774b02d2d31980dff0b8cc408e77b6386603fef7",
+  "remoteTagTarget": "458dfed03b9c84c726b0e04bb2fb095b2d1f5498",
+  "mainPushed": true,
+  "tagPushed": true,
+  "remoteRefsVerified": true,
+  "alsoPushedAcceptedTag": "v0.18.0",
   "newReleaseCreated": false,
   "zipUpdated": false,
   "existingDraftReleaseId": 420333643,
-  "date": "2026-11-29"
+  "oldTagsUnchanged": true,
+  "credentialStoredInProject": false,
+  "date": "2026-11-29",
+  "recordScope": "Initial code/tag push. Publication evidence/docs follow-up is included in subsequent main commits and independently verified; accepted tags remain pinned."
 }

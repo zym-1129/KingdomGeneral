@@ -1,9 +1,9 @@
 {
   "version": "0.19.1",
   "status": "user-accepted-manual-deployment-removed",
-  "implementationCommit": null,
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "implementationCommit": "458dfed03b9c84c726b0e04bb2fb095b2d1f5498",
+  "acceptedTag": "v0.19.1",
+  "acceptedCommit": "458dfed03b9c84c726b0e04bb2fb095b2d1f5498",
   "gameAcceptance": {
     "confirmed": true,
     "date": "2026-11-29",
@@ -42,5 +42,14 @@
   "zipUpdated": false,
   "workshopUpdateAuthorized": true,
   "githubSyncAuthorized": true,
-  "githubVisibilityChangeAuthorized": false
+  "githubVisibilityChangeAuthorized": false,
+  "publication": {
+    "githubMainAndTagsSynced": true,
+    "workshopRemoteMetadataVerified": true,
+    "workshopChangeNoteSubmitted": true,
+    "workshopChangeNoteReadbackVerified": true,
+    "githubRecord": "docs/reference/github-sync-v0.19.1.json",
+    "workshopRecord": "docs/reference/steam-workshop-v0.19.1.json",
+    "mainPageVersionRefreshVerified": false
+  }
 }
