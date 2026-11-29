@@ -384,7 +384,9 @@ GENERAL-INSPECT-PORTRAIT-001已在v0.19.1修复并获用户本轮游戏反馈通
 
 首领按实际战役配置核对。`kr1/data/waves/level06_waves_campaign.lua` 的 `eb_juggernaut` 对应毁灭者，`level09_waves_campaign.lua` 的 `eb_jt` 对应大雪怪，`level19_waves_campaign.lua` 的 `eb_ulgukhai` 对应阿古克汗。`kr1/data/levels/level12.lua` 与 `level21.lua` 的控制器分别登记 `eb_veznan` 和 `eb_moloch`。英文游戏表将万魔殿写作 `Pandaemonium`。以上只用于地名、剧情与首领归属核验。尖塔房间图、事件选择和回合制遭遇由 Mod 设计。
 
-第一幕八个单位只从一代实际战役模板取材。第1关 `enemy_goblin`／`enemy_fat_orc`，第2关 `enemy_wolf_small`，第3关 `enemy_shaman`／`enemy_ogre`，第4关 `enemy_bandit`，第6关 `enemy_dark_knight`／`eb_juggernaut`。这些是前六关中的可核来源，编队和行动次数按尖塔另设计。简英名称对应本机一代 `strings` 表的 `ENEMY_GOBLIN`、`ENEMY_FAT_ORC`、`ENEMY_WULF`、`ENEMY_SHAMAN`、`ENEMY_OGRE`、`ENEMY_BANDIT`、`ENEMY_DARK_KNIGHT`、`ENEMY_JUGGERNAUT`；土狼和强盗以格挡表现闪避，萨满保留友军治疗，毁灭者参考 `game_templates.lua` 的 `missile_juggernaut` 和 `bomb_juggernaut`，以架炮、可削弱的导弹、三段炸弹表现。当前只有文字设计，尚未接入原作美术或玩法。
+第一幕取材统计读取本机一代 `kr1/data/waves/level{01,02,03,04,05,06,14,16,17}_waves_campaign.lua` 的 `creep`，按模板 ID 对每关和每组分别去重。名称经 `kr1/game_templates.lua` 的 `tt.info.i18n_key` 对到一代 `strings/zh-Hans.lua` 与 `en.lua` 的 `*_NAME`。三组直接登场分别为 15、12、11 种，九关去重 23 种，包含 `eb_juggernaut` 毁灭者、`eb_gulthak` 古拉克（Gul'Thak）、`eb_kingpin` 金井（The Kingpin，Mod 方案沿用用户称呼「金并」）。阿卡洛斯遗迹的关卡文本将古拉克描述为趁维兹南倒台崛起的兽人军阀。波次统计只覆盖战役档。模板另查出 `enemy_spider_egg` 孵出 `enemy_spider_tiny`，`bomb_juggernaut` 的 `juggernaut_bomb_spawner` 生成 `enemy_golem_head`，以及 `enemy_orc_rider` 阵亡后生成已计入波次的 `enemy_orc_armored`。两种额外类型计入后，共有 25 种可查单位。逐关表见[第一幕取材清单](将军角色设计总览.md#一代敌人取材清单)。
+
+第一版八个已有数值的单位来自前六关。土狼和强盗的草案以格挡表现闪避，萨满保留友军治疗，毁灭者以架炮、可削弱的导弹和三段炸弹改编原作火器。用户反馈第一版生命和伤害整体偏低，需小幅提高，具体数值待定。第一幕扩为至少三套精英遭遇，用户负责选定名单及设计，黑暗骑士仅为原草案。三个关底候选为毁灭者、金并、古拉克，后两个的回合制机制待设计。当前只有文字设计，尚未接入原作美术或玩法。
 
 按现装 v0.114.0 的章节模型、`ActModel` 和 `StandardActMap` 取数。第一幕 `Overgrowth`／`Underdocks` 的单一路线有 15 个中间位置，第二幕 `Hive` 有 14 个，第三幕 `Glory` 有 13 个。每幕另加开幕先古之民和 Boss，单人三幕合计 48 个路线位置；全图分岔的可见节点另计。联机每幕基准少 1 个中间位置，双 Boss 规则另计。
 
@@ -632,7 +634,7 @@ v0.16.0用户验收提交1e3aedb及附注标签v0.16.0已实际创建；按用�
 
 ### 真正待办
 
-- [ ] 一代取材的将军专属战役。第一幕 8 种单位、9 套编队及进阶 8／9 两档差异已有草案，待确认数值与地图、事件，再定第二幕雪山支线、第三幕黑暗之塔节点类型和三幕专属入口。见[专属地图设计准备](#专属地图设计准备)。
+- [ ] 一代取材的将军专属战役。第一幕已有原作取材名单与三名 Boss 候选。等用户设计至少三套精英后，统一上调既有单位生命和伤害并继续设计路线、Boss 和事件。后续再定第二幕雪山支线、第三幕黑暗之塔节点类型和三幕专属入口。见[专属地图设计准备](#专属地图设计准备)。
 
 已验收v0.17.9基线于2026-11-25获用户游戏反馈并授权保存发布（以下为该轮记录）。游戏已退出，按本轮回执核验99,226,624字节DLL及459字节清单后，仅删除两文件及空目录。6本体/0其他手动Mod/321工坊文件/225项游戏集合与清理前及原测试基线一致；BaseLib3.4.8及助手5文件保持。该次复用v0.17.9已测两文件，未重建或更新ZIP；该段记录时artifacts另为未验收v0.18.0翻译候选（随后已验收并另存原字节；本轮产物为v0.19.1详情修复候选），不改工坊下载和存档；2026-11-28按用户要求向Steam原条目3824434334同字节重传1次并保留改动说明，最终回执再次超时；接口正文与大小匹配，但服务器时间戳仍为11月25日17:08:16，页面仍报错，完整发布及审核通过未确认；GitHub代码与v0.17.9附注标签已于2026-11-25同步（本轮重传记录仅保存本地）；附注标签v0.17.9已创建，指向b6bf466。原v0.17.8字节、标签与历史记录保持。记录见reference/acceptance-v0.17.9.json和reference/deployment-v0.17.9.json。
 
