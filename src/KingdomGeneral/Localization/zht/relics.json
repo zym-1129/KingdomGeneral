@@ -1,0 +1,34 @@
+{
+  "GENERAL_RELIC_HAMMER_OF_AGES": {
+    "title": "艾納妮之淚",
+    "description": "每場戰鬥開始時，選擇一個塔系，建造一座I級防禦塔。",
+    "flavor": "王國的希望，凝於一滴眼淚之中。",
+    "selectionScreenPrompt": "選擇要建造的防禦塔。"
+  },
+  "GENERAL_RELIC_HAMMER_OF_AGES_AWAKENED": {
+    "title": "被腐化的艾納妮之淚",
+    "description": "每場戰鬥開始時，選擇兩個不同塔系，各建造一座I級防禦塔。",
+    "flavor": "古老的神力，如今回應着另一種號令。",
+    "selectionScreenPrompt": "選擇要建造的防禦塔。"
+  },
+  "GENERAL_RELIC_MJOLNIR": {
+    "title": "艾納妮聖劍",
+    "description": "免疫一次致命傷害，並將生命恢復至最大生命的[blue]70%[/blue]。",
+    "flavor": "揹負宿命之人，尚未迎來最後一戰。"
+  },
+  "GENERAL_RELIC_TEAR_OF_ELYNIE": {
+    "title": "遠古戰錘",
+    "description": "每打出[blue]3[/blue]張攻擊牌，對所有敵人造成[blue]6[/blue]點傷害，施加[blue]1[/blue]層[gold]虛弱[/gold]。",
+    "flavor": "現在是錘子時間！"
+  },
+  "GENERAL_RELIC_ANURIAN_CRYSTAL": {
+    "title": "阿努瑞水晶",
+    "description": "每回合首次施放冷卻至少爲[blue]2[/blue]的法術時，使該牌本次冷卻減少[blue]1[/blue]。",
+    "flavor": "阿努瑞人的祕密，仍在水晶深處閃爍。"
+  },
+  "GENERAL_RELIC_SUN_GEM": {
+    "title": "烈陽寶石",
+    "description": "每回合首次建造或升級防禦塔時，獲得{energyPrefix:energyIcons(1)}。",
+    "flavor": "日光穿透雲層，也穿透敵人的防線。"
+  }
+}

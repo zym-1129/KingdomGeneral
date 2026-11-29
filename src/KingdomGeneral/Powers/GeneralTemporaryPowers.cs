@@ -1,3 +1,4 @@
+using KingdomGeneral.Localization;
 using BaseLib.Abstracts;
 using KingdomGeneral.Mechanics;
 using KingdomGeneral.Soldiers;
@@ -21,7 +22,7 @@ public abstract class GeneralTemporaryPower : CustomPowerModel
 }
 public sealed class GeneralTurnTowerDamagePower : GeneralTemporaryPower
 {
-    public override List<(string, string)> Localization => [("title", "皇家号令"), ("description", "本回合，你的所有防御塔行动和士兵造成的伤害增加{Amount}点。")];
+    public override List<(string, string)> Localization => [("title", GeneralLocalization.Text("power.towerDamage.title")), ("description", GeneralLocalization.Text("power.towerDamage.description"))];
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? play) =>
         Owner.IsAlive && dealer?.Monster is GeneralSoldier && dealer.PetOwner?.Creature == Owner
@@ -38,7 +39,7 @@ public sealed class GeneralTurnTowerDamagePower : GeneralTemporaryPower
 }
 public sealed class GeneralNextTurnBlockPower : GeneralTemporaryPower
 {
-    public override List<(string, string)> Localization => [("title", "军团士兵"), ("description", "下回合开始时，获得{Amount}点[gold]格挡[/gold]。")];
+    public override List<(string, string)> Localization => [("title", GeneralLocalization.Text("power.nextBlock.title")), ("description", GeneralLocalization.Text("power.nextBlock.description"))];
     public override async Task AfterBlockCleared(Creature creature)
     {
         if (creature != Owner) return;

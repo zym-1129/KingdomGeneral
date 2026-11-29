@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "2026-11-25已验收v0.17.9：适配游戏v0.114.0/a7b9a9c0/public-beta/Build26909018及现装BaseLib3.4.8与兼容助手；将独立格挡查询迁至GetDamageResults，并修复ApplyDamageResults前多目标计算清除士兵待扣格挡的问题。93项新版检查含54个Harmony补丁类和39项伤害/预览、98牌196正文及完整回归通过；40条资源、84帧动画和162项转向检查通过。用户确认保存发布，手动部署已核验清理；2026-11-28按用户要求向Steam原条目3824434334同字节重传1次并保留改动说明，最终回执再次超时；接口正文与大小匹配，但服务器时间戳仍为11月25日17:08:16，页面仍报错，完整发布及审核通过未确认；GitHub代码与v0.17.9附注标签已于2026-11-25同步（本轮重传记录仅保存本地）；附注标签v0.17.9已创建，指向b6bf466。复用已测两文件，玩法数值、旧标签、历史ZIP及Release草稿保持。",
+  "status": "2026-11-29已验收v0.18.0：新增繁体中文zht，与简体中文zhs各12份内嵌JSON；覆盖98牌、47种Power、角色、士兵、遗物、药水、选塔和21段57句对白及两个事件。资源共1460个字符串字段，703处发生字形变化；格式变量、数值与元数据保持。709项繁体专项、95项版本/补丁检查和完整回归通过；语言切换在原生回调之前注入本Mod文本，其他未翻译语言仍回退简体。用户已确认繁体测试无问题，临时部署按回执核验清理，未上传；v0.18.0更新为最近用户验收基线，标签/工坊输入/历史ZIP与旧字节保持。",
   "baseline": {
     "game_version": "v0.111.0",
     "character": "Defect",
@@ -9270,5 +9270,19 @@
       "灼伤"
     ],
     "game_feedback": "v0.17.2用户本轮包级反馈通过（2026-11-03），本地手动部署已清理；完整联机/读档组合另行验证。"
+  },
+  "localization_rules": {
+    "locales": [
+      "zhs",
+      "zht"
+    ],
+    "fallback": "zhs",
+    "files_per_locale": 12,
+    "source_design": "zhs",
+    "traditional_status": "用户已确认本轮繁体测试无问题，部署已清理；全部组合及逐项用词审核不外推",
+    "gameplay_changes": false,
+    "resources": "src/KingdomGeneral/Localization/{language}/*.json",
+    "audit": "scripts/audit_localizations.py",
+    "report": "docs/reference/localization-zht-v0.18.0.json"
   }
 }

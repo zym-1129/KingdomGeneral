@@ -1,3 +1,4 @@
+using KingdomGeneral.Localization;
 using KingdomGeneral.Mechanics;
 using KingdomGeneral.Powers;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -20,9 +21,9 @@ public abstract class GeneralActionCard(string id) : GeneralSpellCard(id)
     public GeneralActionSpec Spec => GeneralActionSpec.For(DesignId);
     public override List<(string, string)> Localization => [..base.Localization, ("selectionScreenPrompt", DesignId switch
     {
-        "GENERAL_FOCUSED_MEDITATION" => "选择一张法术，减少其冷却。",
-        "GENERAL_ROYAL_RESERVES" => "选择一张法术，使其费用变为0且冷却减少1。",
-        _ => "选择最多{Amount}张牌加入手牌。"
+        "GENERAL_FOCUSED_MEDITATION" => GeneralLocalization.Text("selection.cooldown"),
+        "GENERAL_ROYAL_RESERVES" => GeneralLocalization.Text("selection.study"),
+        _ => GeneralLocalization.Text("selection.retrieve")
     })];
     public override int CooldownTurns => Spec.Cooldown;
     protected override CardKeyword CooldownKeyword => Spec.Cooldown switch

@@ -6,6 +6,7 @@ using KingdomGeneral.Characters;
 using MegaCrit.Sts2.Core.Entities.Ancients;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using KingdomGeneral.Localization;
 
 namespace KingdomGeneral.Mechanics;
 
@@ -15,13 +16,8 @@ public static class GeneralDialoguePatches
     private sealed record Line(string Speaker, string Text);
     private sealed record Definition(string Id, string Ancient, int? VisitIndex, bool Repeating, Line[] Lines);
     private static readonly Definition[] Definitions = Load();
-    private static Definition[] Load()
-    {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("KingdomGeneral.Localization.zhs.dialogues.json")
-            ?? throw new InvalidOperationException("Missing General dialogue resource.");
-        return JsonSerializer.Deserialize<Definition[]>(stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
-            ?? throw new InvalidOperationException("Empty General dialogue resource.");
-    }
+    private static Definition[] Load() => GeneralLocalization.Read("dialogues").Deserialize<Definition[]>(
+        new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidOperationException("Empty General dialogue resource.");
     public static void Register()
     {
         var harmony = new Harmony("KingdomGeneral.Dialogues");
@@ -31,7 +27,7 @@ public static class GeneralDialoguePatches
     private static Dictionary<string, string> Translations(string characterEntry)
     {
         var result = new Dictionary<string, string>();
-        foreach (var group in Definitions.GroupBy(d => d.Ancient))
+        foreach (var group in Load().GroupBy(d => d.Ancient))
         {
             var index = 0;
             foreach (var definition in group)
@@ -49,7 +45,7 @@ public static class GeneralDialoguePatches
                     var key = stem + "-" + i + (definition.Repeating ? "r" : "");
                     result.Add(key + "." + line.Speaker, line.Text);
                     if (i + 1 < definition.Lines.Length)
-                        result.Add(key + ".next", definition.Lines[i + 1].Speaker == "char" ? "回应" : "继续");
+                        result.Add(key + ".next", definition.Lines[i + 1].Speaker == "char" ? GeneralLocalization.Text("dialogue.respond") : GeneralLocalization.Text("dialogue.continue"));
                 }
             }
         }
@@ -65,6 +61,8 @@ public static class GeneralDialoguePatches
         {
             if (__result is null || !path.StartsWith("res://localization/", StringComparison.Ordinal)
                 || !path.EndsWith("/ancients.json", StringComparison.Ordinal)) return;
+            var language = path["res://localization/".Length..].Split('/')[0];
+            using var scope = GeneralLocalization.UseLanguage(language);
             foreach (var (key, value) in Translations(ModelDb.GetId<General>().Entry)) __result[key] = value;
         }
     }

@@ -1,0 +1,14 @@
+{
+  "GENERAL_POTION_ELIXIR_OF_MIGHT": {
+    "title": "神奇藥酒",
+    "description": "[gold]召集[/gold][blue]{Summon}[/blue]名步兵。"
+  },
+  "GENERAL_POTION_FROZOTOV": {
+    "title": "冰凍藥水",
+    "description": "給予所有敵人[blue]{WeakPower}[/blue]層[gold]虛弱[/gold]。\n獲得[blue]{Block}[/blue]點[gold]格擋[/gold]。"
+  },
+  "GENERAL_POTION_CORRUPTED_POTION": {
+    "title": "腐化藥劑",
+    "description": "建造或升級所有[gold]防禦塔[/gold][blue]{Levels}[/blue]級。\n失去[blue]{HpLoss}[/blue]點生命。"
+  }
+}

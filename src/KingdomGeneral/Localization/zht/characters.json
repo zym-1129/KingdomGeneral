@@ -1,0 +1,17 @@
+{
+  "title": "將軍",
+  "shortTitle": "將軍",
+  "titleObject": "將軍",
+  "description": "遊戲王國保衛戰的玩家，利尼維亞守護者，安布拉的封印者，維茲南最信任的將軍。\n召集英雄與士兵，築起防線，以號令守護王國，征戰高塔。",
+  "pronounObject": "他",
+  "pronounSubject": "他",
+  "pronounPossessive": "他的",
+  "possessiveAdjective": "他的",
+  "aromaPrinciple": "紀律",
+  "banter.alive.endTurnPing": "全軍，準備！",
+  "banter.dead.endTurnPing": "……",
+  "eventDeathPrevention": "將軍仍然站在陣線上。",
+  "goldMonologue": "下一條防線需要軍費。",
+  "cardsModifierTitle": "將軍牌組",
+  "cardsModifierDescription": "使用將軍的牌組。"
+}

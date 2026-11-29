@@ -1,3 +1,4 @@
+using KingdomGeneral.Localization;
 using KingdomGeneral.Mechanics;
 using KingdomGeneral.Powers;
 using MegaCrit.Sts2.Core.Combat;
@@ -18,7 +19,7 @@ public abstract class GeneralMultiplayerCard(string id) : GeneralCard(id)
     public override IEnumerable<CardKeyword> CanonicalKeywords => DesignId == "GENERAL_ALLIANCE_OATH"
         ? [..base.CanonicalKeywords, GeneralSpellKeywords.Tower] : base.CanonicalKeywords;
     public override List<(string, string)> Localization =>
-        [..base.Localization, ("selectionScreenPrompt", "选择一个空塔位，建造I级防御塔。")];
+        [..base.Localization, ("selectionScreenPrompt", GeneralLocalization.Text("selection.emptyTower"))];
     protected override IEnumerable<DynamicVar> CanonicalVars => DesignId switch
     {
         "GENERAL_JOINT_CONSTRUCTION" => [new DynamicVar("Strength", 2)],

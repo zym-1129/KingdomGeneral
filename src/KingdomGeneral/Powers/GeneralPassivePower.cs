@@ -1,3 +1,4 @@
+using KingdomGeneral.Localization;
 using BaseLib.Abstracts;
 using KingdomGeneral.Cards;
 using KingdomGeneral.Mechanics;
@@ -24,21 +25,21 @@ public abstract class GeneralPassivePower : CustomPowerModel
     {
         get
         {
-            var card = GeneralCardCatalog.Get(CardId);
+            var card = GeneralCardCatalog.GetLocalized(CardId);
             return [("title", card.Name), ("description", PowerText)];
         }
     }
     protected virtual string PowerText => CardId switch
     {
-        "GENERAL_SMART_TARGETING" => "炮塔的增伤效果对单体攻击牌也生效。",
-        "GENERAL_QUIVER_SUPPLIES" => "箭塔对没有[gold]格挡[/gold]的敌人造成的伤害增加{Bonus}点。",
-        "GENERAL_SHIELDWALL_DRILLS" => "此后[gold]召集[/gold]的士兵最大生命值增加{Bonus}。\n在你的回合开始时，你的所有士兵获得{Bonus}点[gold]格挡[/gold]。",
-        "GENERAL_RUNE_RESONANCE" => "法师塔行动和你的[gold]法术[/gold]牌造成的伤害增加{Bonus}点。",
-        "GENERAL_LEGION_DISCIPLINE" => "每当你的士兵造成伤害后，对该目标额外造成{Bonus}点伤害，无视格挡。",
-        "GENERAL_BATTLEFIELD_ACADEMY" => "箭塔行动后，给予本次行动的存活目标{Bonus}层[gold]流血[/gold]。",
-        "GENERAL_SPELL_COORDINATION" => "每次施放[gold]法术[/gold]后，使其在本场战斗的费用减少{Amount}，最低为0。",
-        "GENERAL_UNITED_FRONT" => "每当你打出一张[gold]防御塔[/gold]牌后，触发对应的防御塔效果{Amount}次。",
-        _ => GeneralCardCatalog.Get(CardId).BaseText
+        "GENERAL_SMART_TARGETING" => GeneralLocalization.Text("passive.GENERAL_SMART_TARGETING"),
+        "GENERAL_QUIVER_SUPPLIES" => GeneralLocalization.Text("passive.GENERAL_QUIVER_SUPPLIES"),
+        "GENERAL_SHIELDWALL_DRILLS" => GeneralLocalization.Text("passive.GENERAL_SHIELDWALL_DRILLS"),
+        "GENERAL_RUNE_RESONANCE" => GeneralLocalization.Text("passive.GENERAL_RUNE_RESONANCE"),
+        "GENERAL_LEGION_DISCIPLINE" => GeneralLocalization.Text("passive.GENERAL_LEGION_DISCIPLINE"),
+        "GENERAL_BATTLEFIELD_ACADEMY" => GeneralLocalization.Text("passive.GENERAL_BATTLEFIELD_ACADEMY"),
+        "GENERAL_SPELL_COORDINATION" => GeneralLocalization.Text("passive.GENERAL_SPELL_COORDINATION"),
+        "GENERAL_UNITED_FRONT" => GeneralLocalization.Text("passive.GENERAL_UNITED_FRONT"),
+        _ => GeneralCardCatalog.GetLocalized(CardId).BaseText
     };
     public override MegaCrit.Sts2.Core.Localization.LocString Description
     {
@@ -136,7 +137,7 @@ public sealed class GeneralFineArmorPower : GeneralPassivePower
 public sealed class GeneralEnchantedArmorPower : GeneralPassivePower
 {
     public override string CardId => "GENERAL_KINGDOM_BANNER";
-    protected override string PowerText => "在你的回合开始时，每名士兵使你获得{Amount}点[gold]格挡[/gold]。";
+    protected override string PowerText => GeneralLocalization.Text("passive.enchantedArmor");
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Player player)
     {
         if (player == Owner.Player && Owner.IsAlive)
@@ -170,7 +171,7 @@ public sealed class GeneralKnowledgePower : GeneralPassivePower
 {
     public override string CardId => "GENERAL_ROYAL_ARSENAL";
     public override PowerStackType StackType => PowerStackType.Single;
-    protected override string PowerText => "你造成的伤害增加{Amount}%。不可叠加。";
+    protected override string PowerText => GeneralLocalization.Text("passive.knowledge");
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? play)
         => target?.Side == CombatSide.Enemy && target.CombatState == Owner.CombatState
             && (dealer == Owner || dealer?.PetOwner == Owner.Player)

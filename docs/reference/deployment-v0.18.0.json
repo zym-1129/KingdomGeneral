@@ -1,0 +1,50 @@
+{
+  "version": "0.18.0",
+  "status": "removed-after-user-acceptance",
+  "userInstruction": "部署然后我测试一下",
+  "installedAt": "2026-11-29T16:51:28.5575171+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99360256,
+      "sha256": "fe17021f554e7f0be8f18278448ad4733c5fd56c15b3577748c7f3af7c6300ce"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 437,
+      "sha256": "11e6b26865e4c329958993970742a76b0c85d16ad1b79c3e00a95fc9ab03dde4"
+    }
+  ],
+  "baselineBefore": ".work\\deployment\\game-deploy-0180-before.json",
+  "baselineAfter": ".work\\deployment\\game-deploy-0180-after.json",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 330,
+  "gameFileSetVerified": 225,
+  "gameAccepted": true,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "published": false,
+  "baseAcceptedVersion": "0.17.9",
+  "workshop": {
+    "itemId": "3824434334",
+    "modified": false,
+    "subscriptionChanged": false
+  },
+  "testChecklist": [
+    "启用BaseLib及将军v0.18.0，切换繁體中文并查看选角标题/介绍",
+    "图鉴基础/升级/已升级再预览，特别是军团士兵、易傷层数和次数标绿",
+    "进入战斗，检查英雄/四塔与士兵悬停、选塔提示、遗物/药水",
+    "先古之民与建筑师对白、事件文本，切回简体确认刷新"
+  ],
+  "cleanupInstruction": "用户测试完退出后，按本回执只删除两文件及空目录，再核对before；用户明确保留时优先保留",
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-11-29",
+    "userMessage": "没有问题，接下来你来编写英语翻译",
+    "scope": "繁体中文测试包的本轮用户反馈，不外推全部多人/读档或所有语言切换组合",
+    "cleanupPerformed": true,
+    "keepDeployment": false
+  }
+}

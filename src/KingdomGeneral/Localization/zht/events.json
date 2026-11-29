@@ -1,0 +1,32 @@
+{
+  "GENERAL_EVENT_UMBRA_SEAL": {
+    "title": "安布拉的封印",
+    "pages.INITIAL.description": "石門後沒有燈火，只有一團不會隨你移動的陰影。碎裂的符文環繞着它，彷彿還在勉強履行某個古老的命令。\n\n你認得這股黑暗。那場遠離國境的遠征中，黑暗儀式險些讓整個世界付出代價；你的軍隊一路追擊，直到安布拉面前。\n\n如今，一道裂隙正在封印上緩緩張開。你可以重新壓住它，也可以抽取其中一小部分力量。身後的路仍然暢通——這一次，決定不需要交給任何國王。",
+    "pages.SEAL.description": "最後一道符文亮起，陰影終於停止蔓延。你重新整頓行軍的負擔，卻清楚這道封印也帶走了你的一部分生命。“這次，你仍然過不去。”",
+    "pages.SHADOW.description": "你只取走足夠的一縷黑暗，隨後合上石門。它服從了你的命令，卻沒有離開你的影子。你知道這不是恩賜，而是一份寫明代價的軍令。",
+    "pages.LEAVE.description": "你在石門上留下警示，命令隊伍繞開這片陰影。將軍不必接受每一場挑釁，尤其是在下一條防線還等着你的時候。",
+    "pages.INITIAL.options.SEAL.title": "重新封印",
+    "pages.INITIAL.options.SEAL.description": "失去6點最大生命。移除1張牌。",
+    "pages.INITIAL.options.SEAL_LOCKED.title": "重新封印",
+    "pages.INITIAL.options.SEAL_LOCKED.description": "需要大於6點最大生命及可移除的牌。",
+    "pages.INITIAL.options.SHADOW.title": "借用暗影",
+    "pages.INITIAL.options.SHADOW.description": "獲得靈魂衝擊+。獲得詛咒：腐朽。",
+    "pages.INITIAL.options.LEAVE.title": "標記遺蹟，繼續前進",
+    "pages.INITIAL.options.LEAVE.description": "離開。"
+  },
+  "GENERAL_EVENT_OVERSEER_BATTLE": {
+    "title": "決戰全視之魔眼",
+    "pages.INITIAL.description": "嵌滿水晶的傳送門矗立在大廳中央。門後的天空像一隻緩緩睜開的眼睛，復明教徒跪伏在它的注視之下。\n\n你曾率領光明與黑暗的軍隊並肩作戰，救回迪納斯，越過那道通往異界的門。最後一戰教會了你：在全視之魔眼面前，分裂的軍隊只會成爲它的祭品。\n\n如今，高塔再次把這場決戰擺在你面前。你握住指揮劍，目光越過各色軍旗。\n\n“舊賬，等戰爭結束再算。聯盟，集結！”",
+    "pages.VICTORY.description": "魔眼的注視終於熄滅，傳送門在碎裂的水晶聲中坍塌。你讓軍隊先撤出傷員，再清點戰利品。“旗幟可以不同，今天的勝利屬於所有守住陣線的人。”",
+    "pages.CRYSTAL.description": "你選擇擊毀供能的水晶，而不是踏進魔眼的主場。爆炸的碎片擦過你的甲冑，軍隊趁傳送門失穩撤離。搜回的軍費會用於下一條防線。",
+    "pages.LEAVE.description": "你壓下拔劍的衝動，命令所有人繞行。曾經戰勝過它，不代表今天必須帶着疲憊的軍隊重複那場戰爭。",
+    "pages.INITIAL.options.FIGHT.title": "聯盟，集結！",
+    "pages.INITIAL.options.FIGHT.description": "與全視之魔眼及2名邪教僕從戰鬥。勝利後獲得100金幣、2件遺物及1張稀有牌。",
+    "pages.INITIAL.options.CRYSTAL.title": "炸燬水晶，撤出隊伍",
+    "pages.INITIAL.options.CRYSTAL.description": "失去10點生命。獲得150金幣。",
+    "pages.INITIAL.options.CRYSTAL_LOCKED.title": "炸燬水晶，撤出隊伍",
+    "pages.INITIAL.options.CRYSTAL_LOCKED.description": "需要大於10點生命。",
+    "pages.INITIAL.options.LEAVE.title": "暫避鋒芒",
+    "pages.INITIAL.options.LEAVE.description": "離開。"
+  }
+}

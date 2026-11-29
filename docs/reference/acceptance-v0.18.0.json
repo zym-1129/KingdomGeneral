@@ -1,0 +1,46 @@
+{
+  "version": "0.18.0",
+  "status": "user-accepted-manual-deployment-removed",
+  "implementationCommit": null,
+  "acceptedTag": null,
+  "acceptedCommit": null,
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-11-29",
+    "userMessage": "没有问题，接下来你来编写英语翻译",
+    "scope": "繁体中文测试包的本轮用户反馈，不外推全部多人/读档或所有语言切换组合",
+    "cleanupPerformed": true,
+    "keepDeployment": false
+  },
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99360256,
+      "sha256": "fe17021f554e7f0be8f18278448ad4733c5fd56c15b3577748c7f3af7c6300ce"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 437,
+      "sha256": "11e6b26865e4c329958993970742a76b0c85d16ad1b79c3e00a95fc9ab03dde4"
+    }
+  ],
+  "manualCleanup": {
+    "status": "removed",
+    "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+    "before": ".work\\deployment\\game-deploy-0180-accept-before.json",
+    "after": ".work\\deployment\\game-deploy-0180-cleanup.json",
+    "originalTestBaseline": ".work\\deployment\\game-deploy-0180-before.json",
+    "coreFiles": 6,
+    "otherManualModFiles": 0,
+    "workshopFiles": 330,
+    "gameFileSet": 225,
+    "immediateBaselineUnchanged": true,
+    "originalBaselineUnchanged": true,
+    "externalChangesSinceDeployment": []
+  },
+  "rebuildPerformed": false,
+  "zipUpdated": false,
+  "workshopUpdateAuthorized": false,
+  "githubSyncAuthorized": false,
+  "githubVisibilityChangeAuthorized": false
+}

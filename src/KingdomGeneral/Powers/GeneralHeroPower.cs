@@ -48,7 +48,7 @@ public abstract class GeneralHeroPower : CustomPowerModel
     public override string CustomBigIconPath => "res://images/powers/loop_power.png";
     public override LocString Description
     {
-        get { var text = base.Description; text.Add("Energy", EnergySpent); text.Add("StunState", StunUsed ? "已发动" : "未发动"); text.Add("energyPrefix", ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().EnergyColorName); return text; }
+        get { var text = base.Description; text.Add("Energy", EnergySpent); text.Add("StunState", StunUsed ? GeneralLocalization.Text("hero.stunUsed") : GeneralLocalization.Text("hero.stunUnused")); text.Add("energyPrefix", ModelDb.CardPool<KingdomGeneral.CardPools.GeneralCardPool>().EnergyColorName); return text; }
     }
     internal void Initialize(Dictionary<GeneralHero, GeneralHeroTurn> ledger, CardPlay? entryPlay)
     {

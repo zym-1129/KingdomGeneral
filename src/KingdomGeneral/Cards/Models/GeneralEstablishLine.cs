@@ -1,3 +1,4 @@
+using KingdomGeneral.Localization;
 using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -14,7 +15,7 @@ public sealed class GeneralEstablishLine : GeneralCard
     public override IEnumerable<CardKeyword> CanonicalKeywords => [..base.CanonicalKeywords, GeneralSpellKeywords.Tower];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4m, ValueProp.Move)];
     public override List<(string, string)> Localization =>
-        [..base.Localization, ("selectionScreenPrompt", "选择要建造或升级的防御塔。"), ("choiceDescription", "{Text}")];
+        [..base.Localization, ("selectionScreenPrompt", GeneralLocalization.Text("selection.construction")), ("choiceDescription", "{Text}")];
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);

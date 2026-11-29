@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using HarmonyLib;
 using KingdomGeneral.Cards;
 using KingdomGeneral.Powers;
+using KingdomGeneral.Localization;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -15,7 +16,7 @@ public static class GeneralCardHoverTips
 {
     private static readonly Regex Tags = new(@"\[[^\]]*\]", RegexOptions.Compiled);
     private static readonly Regex BlockGain = new(@"(?:获得|给予)[^。\n]*格挡", RegexOptions.Compiled);
-    public static string Rules(GeneralCard card) => Tags.Replace(card.HoverRulesText, "");
+    public static string Rules(GeneralCard card) => GeneralLocalization.SimplifyRules(Tags.Replace(card.HoverRulesText, ""));
     public static bool GrantsBlock(GeneralCard card) => BlockGain.IsMatch(Rules(card));
     internal static IHoverTip Text(string key) => new HoverTip(
         new LocString("card_keywords", "GENERAL_SPELL_KEYWORDS." + key + ".title"),

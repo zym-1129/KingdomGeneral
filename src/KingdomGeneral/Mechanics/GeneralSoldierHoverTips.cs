@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using KingdomGeneral.Localization;
 
 namespace KingdomGeneral.Mechanics;
 
@@ -16,7 +17,12 @@ public static class GeneralSoldierHoverTips
         ModelDb.Monster<GeneralPaladin>(), ModelDb.Monster<GeneralBarbarian>(),
         ModelDb.Monster<GeneralBladeSinger>(), ModelDb.Monster<GeneralGargoyle>()];
     public static string Name(GeneralSoldier model) => new LocString("monsters", model.Id.Entry + ".name").GetFormattedText();
-    public static bool MentionsSpecies(string text) => Species.Any(s => text.Contains(Name(s)));
+    private static string RuleName(GeneralSoldier model)
+    {
+        using var scope = GeneralLocalization.UseLanguage("zhs");
+        return model.Localization.Single(entry => entry.Item1 == "name").Item2;
+    }
+    public static bool MentionsSpecies(string text) => Species.Any(s => GeneralLocalization.SimplifyRules(text).Contains(RuleName(s)));
     public static IHoverTip ForSpecies(GeneralSoldier soldier, bool live = false)
     {
         var description = new LocString("monsters", soldier.Id.Entry + (live ? ".liveDescription" : ".description"));
@@ -29,9 +35,10 @@ public static class GeneralSoldierHoverTips
     }
     public static IEnumerable<IHoverTip> ForText(string text)
     {
-        foreach (var species in Species.OrderByDescending(s => Name(s).Length))
+        text = GeneralLocalization.SimplifyRules(text);
+        foreach (var species in Species.OrderByDescending(s => RuleName(s).Length))
         {
-            var name = Name(species);
+            var name = RuleName(species);
             if (!text.Contains(name)) continue;
             yield return ForSpecies(species);
             text = text.Replace(name, ""); // 圣骑士 must not also introduce 骑士.

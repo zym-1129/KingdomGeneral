@@ -10,6 +10,7 @@ public static class Entry
 {
     public static void Initialize()
     {
+        KingdomGeneral.Localization.GeneralLocalization.Register();
         GeneralUIAssets.Register();
         GeneralItemArt.Register();
         GeneralEventArt.Register();

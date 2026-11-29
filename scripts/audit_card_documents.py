@@ -58,7 +58,7 @@ def audit(runtime, smoke_log):
     catalog = json.loads((ROOT/'src/KingdomGeneral/Localization/zhs/cards.json').read_text('utf-8'))
     runtime_rows = json.loads(runtime.read_text('utf-8'))
     smoke = next(json.loads(line) for line in reversed(smoke_log.read_text('utf-8-sig').splitlines())
-                 if line.startswith('{"cardUpdate0150Cases"'))
+                 if line.startswith('{') and '"cardUpdate0150Cases"' in line)
     assert smoke['cards'] == len(catalog) == len(design['cards']) == 98
     assert smoke['renderedDescriptions'] == len(runtime_rows) == 196
     assert smoke['cardUpdate0150Cases'] >= 41 and smoke['upgradeHighlightCases'] == 98

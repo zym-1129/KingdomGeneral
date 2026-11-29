@@ -48,7 +48,10 @@ public abstract class GeneralCard : CustomCardModel
     public override CardMultiplayerConstraint MultiplayerConstraint => _definition.Pool == "MultiplayerOnly"
         ? CardMultiplayerConstraint.MultiplayerOnly : CardMultiplayerConstraint.None;
     public override IEnumerable<CardKeyword> CanonicalKeywords => _definition.StandardKeywords.Select(Enum.Parse<CardKeyword>);
-    public override List<(string, string)> Localization => [("title", _definition.Name), ("description", _definition.Description)];
+    public override List<(string, string)> Localization
+    {
+        get { var text = GeneralCardCatalog.GetLocalized(DesignId); return [("title", text.Name), ("description", text.Description)]; }
+    }
     public override string CustomPortraitPath => CardModel.MissingPortraitPath;
     public override Godot.Texture2D? CustomPortrait => GeneralBasicTowerPortraits.GetPortrait(this)
         ?? GeneralTowerPortraits.GetPortrait(DesignId)

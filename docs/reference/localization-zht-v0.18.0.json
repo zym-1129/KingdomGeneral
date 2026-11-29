@@ -1,0 +1,330 @@
+{
+  "version": "0.18.0",
+  "date": "2026-11-29",
+  "status": "user-accepted-manual-deployment-removed",
+  "baseAcceptedVersion": "0.17.9",
+  "baseAcceptedTag": "v0.17.9",
+  "gameVersion": "0.114.0",
+  "gameCommit": "a7b9a9c0",
+  "gameBuild": "26909018",
+  "baseLibVersion": "3.4.8",
+  "locales": [
+    "zhs",
+    "zht"
+  ],
+  "fallback": "zhs",
+  "tableFilesPerLocale": 12,
+  "resourceAudit": {
+    "locales": [
+      "zhs",
+      "zht"
+    ],
+    "counts": {
+      "tables": 12,
+      "strings": 1460,
+      "changedStrings": 703,
+      "cards": 98,
+      "dialogueLines": 57
+    },
+    "files": {
+      "cards.json": {
+        "zhs": "b7394fdaab05ec5a0c5e1aaf22c735dbced8f8e86e832c695093c1309c36fd63",
+        "zht": "b468982bc0b2fbf5ee40945604b0e96d46eaa52ae6b9f96ce7249bbffdaf39a0"
+      },
+      "characters.json": {
+        "zhs": "81a54a7e9c23d15791d7e968ac4cb36725d9223ad1b91fc4c1e05b27e90b88ff",
+        "zht": "2705bbe43b24771f757a1bab44b37b5693bedfa9b2dd162eaeffefa9bd1149fe"
+      },
+      "dialogues.json": {
+        "zhs": "05a8c5656fd6bd1c96fb942ffefa9602ebde9a61997ecc942d4c4f0f2ab9f7e9",
+        "zht": "79f46c0ed61fc6b171decc6fd94314be092435728deebafef00f25d78c7506da"
+      },
+      "encounters.json": {
+        "zhs": "0ba405806f75cc84631e82f26ff984e9b7b18aecc4579242d12ff37e0ad6a78e",
+        "zht": "c5f2a0f2552f9fcbf922515a4e544899419c06698a49679a80389a3fe63ebf76"
+      },
+      "events.json": {
+        "zhs": "165d811f821475c1a3d86d7ad1e576b1c1533b7c5d851439063a563fdbaa0dc2",
+        "zht": "7fe540d4cf8fc5872b8f91171d3efd184d34c6e56526afd39dea00a57abde181"
+      },
+      "keywords.json": {
+        "zhs": "346aeee71859c4245c9a49516c9c226314ff2b2c38ee603db1922992babf7d6d",
+        "zht": "507d8293a41f6a12ce53dbac83bbd80cb9d336251f4bf1c944335e6702891f39"
+      },
+      "monsters.json": {
+        "zhs": "ef4dfb92e6db7b031b82664dd1367f3a84d073312e73c61ae1d78586189b4741",
+        "zht": "6a6f6ddf38c601918f456e7b2a6b4d09f3af8c973c2358211a93ce21a916874a"
+      },
+      "potions.json": {
+        "zhs": "3fb30eeed9d5403b7138b5fa3bad7b507765a1d204021d76621d0f730f2e99bb",
+        "zht": "ed5ecd884e2f5b0b510ffa8522326572555b9528e5aadf9f0aeff094e50ce43e"
+      },
+      "powers.json": {
+        "zhs": "d0f572549e8abf961ecef8d8bae292520cc753ccd413ed3a1e20073f75ad2a7c",
+        "zht": "fac66ecc2adb5a35f492f8037f57b117dd4a6edc35f0770505ca284223673249"
+      },
+      "relics.json": {
+        "zhs": "cef5c91d3a0200f35e839cb09387cd8c794afa9f90f0d0f04ad757e291745939",
+        "zht": "166028dbe130e4de1ac05be4d23f81ebbe668a8b62b420cdf9907afe65656ed2"
+      },
+      "tower_choices.json": {
+        "zhs": "f49ff913af85ea56ddd6d8abd680fa8ef3a19800aebacee366e5819cc3c44d07",
+        "zht": "0d3a5e39fce63df124f468419780d99ba204cc7cfabcbb9700460e750c3603b5"
+      },
+      "ui.json": {
+        "zhs": "1604d5ecbbbd306274e8d9a3fead35f05c2164f7bf2e32ee347bfc7cdc18ff44",
+        "zht": "a78b19819481cad1e9c328e05485a2efc15173159b15c0f4804eece95267c42d"
+      }
+    },
+    "placeholdersAndMetadataPreserved": true
+  },
+  "translation": "First Traditional Chinese draft; OpenCC s2t conversion plus native glossary checks and healing 回復 correction; proper names retain current General naming.",
+  "conversionTool": "opencc-python-reimplemented 0.1.7 (development only, not embedded or required)",
+  "gameRegisteredLanguages": 17,
+  "gameOrdinaryLanguages": 16,
+  "hiddenGameLanguages": [
+    "ara"
+  ],
+  "nativeLanguageResourceCounts": [
+    {
+      "code": "ara",
+      "tableFiles": 46,
+      "completionKeys": 6833,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "deu",
+      "tableFiles": 46,
+      "completionKeys": 7638,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "eng",
+      "tableFiles": 46,
+      "completionKeys": 7774,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "esp",
+      "tableFiles": 46,
+      "completionKeys": 7599,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "fra",
+      "tableFiles": 46,
+      "completionKeys": 7664,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "ind",
+      "tableFiles": 46,
+      "completionKeys": 7662,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "ita",
+      "tableFiles": 46,
+      "completionKeys": 7677,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "jpn",
+      "tableFiles": 46,
+      "completionKeys": 7679,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "kor",
+      "tableFiles": 46,
+      "completionKeys": 7679,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "pol",
+      "tableFiles": 46,
+      "completionKeys": 7607,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "ptb",
+      "tableFiles": 46,
+      "completionKeys": 7678,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "rus",
+      "tableFiles": 46,
+      "completionKeys": 7679,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "spa",
+      "tableFiles": 46,
+      "completionKeys": 7668,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "tha",
+      "tableFiles": 46,
+      "completionKeys": 5221,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "tur",
+      "tableFiles": 46,
+      "completionKeys": 7596,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "zhs",
+      "tableFiles": 46,
+      "completionKeys": 7678,
+      "hasCards": true,
+      "hasSettings": true
+    },
+    {
+      "code": "zht",
+      "tableFiles": 46,
+      "completionKeys": 7679,
+      "hasCards": true,
+      "hasSettings": true
+    }
+  ],
+  "formatTokensPreserved": true,
+  "gameplayValuesUnchanged": true,
+  "smoke": {
+    "traditionalChineseCases": 709,
+    "cardUpdate0150Cases": 49,
+    "cardPresentationCases": 896,
+    "powerDescriptionCases": 188,
+    "powerScopeCases": 85,
+    "generalHoverTipCases": 888,
+    "architectChoiceCases": 16,
+    "handAssetCases": 17,
+    "balance0160Cases": 46,
+    "fix0161Cases": 32,
+    "fix0162Cases": 14,
+    "fix0163Cases": 30,
+    "eventArtCases": 23,
+    "itemArtCases": 140,
+    "nonCombatAnimationCases": 44,
+    "mechanismPowerIconCases": 80,
+    "generalUICases": 27,
+    "characterAnimationCases": 162,
+    "modelConstruction": true,
+    "baselibRegistration": true,
+    "embeddedLocalization": true,
+    "startingDeck": 10,
+    "cards": 98,
+    "renderedDescriptions": 196,
+    "upgradeHighlightCases": 98,
+    "vanillaTagBonusCases": 8,
+    "bleedCombatCases": 17,
+    "pools": 3,
+    "nativeRenderingTested": false,
+    "modeSelectionCases": 16,
+    "selectionPosterCases": 10,
+    "eventCases": 150,
+    "dreadEventCases": 79,
+    "beta114Cases": 95,
+    "turnStartDamageCases": 22,
+    "ancientCardCases": 56,
+    "multiplayerCardCases": 100,
+    "relicCases": 136,
+    "relicFeedbackCases": 30,
+    "potionCases": 145,
+    "potionCatalogCases": 9,
+    "exclusivityCases": 133,
+    "dialogueCases": 418,
+    "soloCardCombatCases": 287,
+    "spellCombatCases": 41,
+    "crabFacingCases": 8,
+    "heroCombatCases": 238,
+    "balanceCombatCases": 42,
+    "heroPortraitCases": 134,
+    "technologyPortraitCases": 287,
+    "towerSkillPortraitCases": 287,
+    "heroSpellPortraitCases": 267,
+    "towerPortraitCases": 257,
+    "basicTowerPortraitCases": 95,
+    "supplementalPortraitCases": 271,
+    "basicTowerAudioCases": 240,
+    "spellAudioCases": 354,
+    "towerSkillAudioCases": 657,
+    "towerSkillIconCases": 59,
+    "heroSkillAudioCases": 250,
+    "cardPowerIconCases": 154,
+    "towerIconCases": 581,
+    "portraitBackdropCases": 419,
+    "heroAudioCases": 1129,
+    "towerAudioCases": 747,
+    "towerCombatCases": 45,
+    "soldierRetaliationCases": 89,
+    "soldierHiveCases": 112,
+    "towerPresentationCases": 37,
+    "soldierAnimationCases": 448,
+    "eventMonsterAnimationCases": 834,
+    "combatEffectCases": 5196,
+    "overseerPresentationCases": 17,
+    "fourthTierTowerCases": 160,
+    "towerFeedbackCases": 121,
+    "testCardId": "KINGDOMGENERAL-GENERAL_RAIN_OF_FIRE",
+    "bleedPowerId": "KINGDOMGENERAL-GENERAL_BLEED_POWER"
+  },
+  "tests": {
+    "traditionalChinese": 709,
+    "beta114": 95,
+    "harmonyPatchClasses": 56,
+    "renderedDescriptions": 196,
+    "upgradePreviews": 98,
+    "fullSmokePassed": true
+  },
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99360256,
+      "sha256": "fe17021f554e7f0be8f18278448ad4733c5fd56c15b3577748c7f3af7c6300ce"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 437,
+      "sha256": "11e6b26865e4c329958993970742a76b0c85d16ad1b79c3e00a95fc9ab03dde4"
+    }
+  ],
+  "oldAcceptedArtifacts": ".work/languages-20261129/accepted-v0.17.9",
+  "rebuilt": true,
+  "deployed": true,
+  "userGameTested": true,
+  "published": false,
+  "newAcceptanceTagCreated": false,
+  "limitations": "Headless real models/formatters and actual SetLanguageInternal/LoadTable patches, native rendering/callback dispatch intercepted. No claim of full game UI, every live-combat language switch or translation editorial acceptance.",
+  "sourceSha256": {
+    "src/KingdomGeneral/Localization/GeneralLocalization.cs": "bd6fa4e17577491aa90b3b51fbb89424b086477c68aa012bf556b3caafa157c0",
+    "src/KingdomGeneral/Cards/GeneralCardCatalog.cs": "4b45b9be7b7e86d21216175e2b001abfe24bc5dc7758de838a47b7834d4f77d6",
+    "src/KingdomGeneral/Mechanics/GeneralDialoguePatches.cs": "c9cac04d4a29d2bd1c892bbb8d4178ff159134632359508ee580b421e6088ba6",
+    "tests/KingdomGeneral.SmokeTests/TraditionalChineseChecks.cs": "6b8baab6d6f19ea25b46fba8564691be551e34bf4d478726e7246e77361b806d",
+    "scripts/audit_localizations.py": "667f5d52b0f199bdd571c0381eb1309605d253df988c7e9eecadabacce1d52cb",
+    "scripts/Build-General.ps1": "a9fd6986b917fed10b3ac90aad95ed19025b2c14f3f9f10e58d672eba43f2601"
+  },
+  "smokeLogSha256": "cd53d4700dac126b79c2582cc9e0b2fae8f4703301ed74d06e6b5b05ef5a29f5",
+  "buildLogSha256": "096b92d71abd003369b98a4ec0662c480cb4e1b808edc9ca2d3820d2777e8c5d",
+  "deploymentRecord": "docs/reference/deployment-v0.18.0.json",
+  "currentManualDeployment": "removed-after-user-acceptance",
+  "acceptanceRecord": "docs/reference/acceptance-v0.18.0.json"
+}

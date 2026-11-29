@@ -1,3 +1,4 @@
+using KingdomGeneral.Localization;
 using KingdomGeneral.Mechanics;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -17,7 +18,7 @@ public sealed class GeneralBarracksTowerPower : GeneralTowerPower
         get
         {
             var text = base.Description;
-            text.Add("Soldier", new[] { "民兵（3生命／1攻击）", "步兵（4生命／2攻击）", "骑士（5生命／3攻击）", "当前分支士兵" }[Level - 1]);
+            text.Add("Soldier", GeneralLocalization.SoldierSummary(Level));
             text.Add("Progress", RecruitmentProgress);
             return text;
         }

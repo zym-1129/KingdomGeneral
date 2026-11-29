@@ -80,7 +80,7 @@ public static class GeneralTowerCmd
                 if (option.Item1 == GeneralTowerKind.Archers && GeneralHeroCmd.Has(player, GeneralHero.Eridan)) damage += 4;
                 var title = text["title"];
                 var description = text["description"].Replace("{Damage}", damage.ToString())
-                    .Replace("{Soldier}", new[] { "民兵（3生命／1攻击）", "步兵（4生命／2攻击）", "骑士（5生命／3攻击）", "当前分支士兵" }[level - 1]);
+                    .Replace("{Soldier}", GeneralLocalization.SoldierSummary(level));
                 if (level == 4 && Unlock(player, option.Item1) is { } selected)
                 {
                     var section = option.Item1 switch { GeneralTowerKind.Archers => "ArcherTower", GeneralTowerKind.Barracks => "BarracksTower", GeneralTowerKind.Mages => "MageTower", _ => "ArtilleryTower" };

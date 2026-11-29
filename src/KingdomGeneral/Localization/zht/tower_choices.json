@@ -1,0 +1,18 @@
+{
+  "Archers": {
+    "title": "箭塔",
+    "description": "建造或升級箭塔。\n每當你打出一張單體攻擊牌後，對隨機敵人造成{Damage}點傷害。\n此傷害受[gold]易傷[/gold]影響，不受[gold]力量[/gold]和[gold]虛弱[/gold]影響。"
+  },
+  "Barracks": {
+    "title": "兵營",
+    "description": "建造或升級兵營，立即[gold]召集[/gold]1名{Soldier}。\n每3回合開始時，[gold]召集[/gold]1名當前兵種。"
+  },
+  "Mages": {
+    "title": "法師塔",
+    "description": "建造或升級法師塔。\n每回合打出第2張技能牌後，對隨機敵人造成{Damage}點傷害，無視[gold]格擋[/gold]，並使其失去1點[gold]敏捷[/gold]。"
+  },
+  "Artillery": {
+    "title": "炮塔",
+    "description": "建造或升級炮塔。\n你的羣體攻擊牌無視[gold]格擋[/gold]，每段傷害增加{Damage}點。\n建造或升級時，對所有敵人造成{Damage}點傷害。\n此傷害受[gold]易傷[/gold]影響。"
+  }
+}

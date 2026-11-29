@@ -1,0 +1,66 @@
+{
+  "Militia": {
+    "name": "民兵",
+    "attackIntentDescription": "此士兵將在你的回合結束時對隨機敵人造成{Damage}點基礎傷害。實際傷害受目標易傷影響。",
+    "description": "基礎生命{MaxHp}，每段基礎攻擊傷害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基礎攻擊傷害{Damage}。當前下一次攻擊傷害見頭頂意圖；不包含目標易傷修正。"
+  },
+  "Footman": {
+    "name": "步兵",
+    "attackIntentDescription": "此士兵將在你的回合結束時對隨機敵人造成{Damage}點基礎傷害。實際傷害受目標易傷影響。",
+    "description": "基礎生命{MaxHp}，每段基礎攻擊傷害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基礎攻擊傷害{Damage}。當前下一次攻擊傷害見頭頂意圖；不包含目標易傷修正。"
+  },
+  "Knight": {
+    "name": "騎士",
+    "attackIntentDescription": "此士兵將在你的回合結束時對隨機敵人造成{Damage}點基礎傷害。實際傷害受目標易傷影響。",
+    "description": "基礎生命{MaxHp}，每段基礎攻擊傷害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基礎攻擊傷害{Damage}。當前下一次攻擊傷害見頭頂意圖；不包含目標易傷修正。"
+  },
+  "DesertWarrior": {
+    "name": "沙漠勇士",
+    "attackIntentDescription": "此士兵將在你的回合結束時對隨機敵人造成{Damage}點基礎傷害。實際傷害受目標易傷影響。",
+    "description": "基礎生命{MaxHp}，每段基礎攻擊傷害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基礎攻擊傷害{Damage}。當前下一次攻擊傷害見頭頂意圖；不包含目標易傷修正。"
+  },
+  "Paladin": {
+    "name": "聖騎士",
+    "attackIntentDescription": "回合結束時，對隨機敵人造成{Damage}傷害。下一次行動改爲神聖打擊。",
+    "holyStrikeIntentDescription": "神聖打擊：回合結束時，對所有敵人造成{Damage}傷害。替代普通攻擊，下一次行動恢復單體攻擊。",
+    "description": "基礎生命{MaxHp}，每段基礎攻擊傷害{Damage}。每個本人回合開始時回復3點生命。回合結束行動在普通攻擊與對所有敵人造成4點基礎傷害的神聖打擊間交替，首次爲普通攻擊。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基礎攻擊傷害{Damage}。每個本人回合開始時回復3點生命。回合結束行動在普通攻擊與對所有敵人造成4點基礎傷害的神聖打擊間交替，首次爲普通攻擊。當前下一次攻擊傷害見頭頂意圖；不包含目標易傷修正。"
+  },
+  "Barbarian": {
+    "name": "蠻族",
+    "attackIntentDescription": "在將軍回合結束時，對隨機敵人造成{Damage}點傷害。同時對其他敵人造成2傷害。不受虛弱影響，受易傷影響。",
+    "description": "基礎生命{MaxHp}，每段基礎攻擊傷害{Damage}。每次攻擊後，對其他敵人造成2點基礎傷害。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基礎攻擊傷害{Damage}。每次攻擊後，對其他敵人造成2點基礎傷害。當前下一次攻擊傷害見頭頂意圖；不包含目標易傷修正。"
+  },
+  "BladeSinger": {
+    "name": "詠劍士",
+    "attackIntentDescription": "在將軍回合結束時，對隨機敵人造成{Damage}點傷害。對同一目標攻擊2次。代擋整次敵人攻擊，溢出不傷將軍。不受虛弱影響，受易傷影響。",
+    "description": "基礎生命{MaxHp}，每段基礎攻擊傷害{Damage}。對同一目標攻擊2次。代擋整次敵人攻擊，溢出傷害不會傷及你。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基礎攻擊傷害{Damage}。對同一目標攻擊2次。代擋整次敵人攻擊，溢出傷害不會傷及你。當前下一次攻擊傷害見頭頂意圖；不包含目標易傷修正。"
+  },
+  "Gargoyle": {
+    "name": "守墓石像鬼",
+    "attackIntentDescription": "在將軍回合結束時，對隨機敵人造成{Damage}點傷害。不受虛弱影響，受易傷影響。",
+    "description": "基礎生命{MaxHp}，每段基礎攻擊傷害{Damage}。",
+    "liveDescription": "生命{Hp}/{MaxHp}，每段基礎攻擊傷害{Damage}。當前下一次攻擊傷害見頭頂意圖；不包含目標易傷修正。"
+  },
+  "Overseer": {
+    "name": "全視之魔眼",
+    "moves.GAZE.title": "注視",
+    "moves.TENTACLE_SLAM.title": "觸鬚猛擊",
+    "moves.OTHERWORLDLY_SUMMON.title": "異界召喚"
+  },
+  "Acolyte": {
+    "name": "邪教僕從",
+    "moves.ACOLYTE_ATTACK.title": "邪教襲擊",
+    "moves.SACRIFICE.title": "獻祭"
+  },
+  "AcolyteTentacle": {
+    "name": "僕從觸手",
+    "moves.TENTACLE_ATTACK.title": "觸手攻擊"
+  }
+}

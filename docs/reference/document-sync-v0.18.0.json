@@ -1,0 +1,65 @@
+{
+  "version": "0.18.0",
+  "date": "2026-11-29",
+  "scope": "繁体资源/语言路由及回调/对话与提示/验证/当前候选与验收基线/部署原章节同步，98牌数值不变",
+  "documents": {
+    "AGENTS.md": {
+      "sha256": "b5592140005c02af8d6686b0c9006ac0a7d4a0fe3ad227c7b6a0c5212afb4ad2",
+      "fullFileRead": true,
+      "sections": [
+        {
+          "line": 30,
+          "text": "12. 简体/繁体本地化：正式设计仍以简体牌表为准，运行时zhs/zht各12份JSON（新增ui.json），只翻译显示文字，不改变ID、费用、数值、枚举、变量名、SmartFormat选择器、BBCode或原作音频。GeneralLocalization按当前游戏语言选取资源，未提供的语言回退zhs；BaseLib原生ILocalizationProvider启动注册后，缓存本Mod两套不可变模型词条，在LocManager.SetLanguageInternal回调前注入对应表；对话按LoadTable路径语言选择，不能读尚未更新的Language。悬浮判词仅将繁体术语/兵种名映射回源文本进行匹配，不改可见文字。翻译不增加卡牌/素材数量或战斗/存档状态；未来改简体正文时须同步对应繁体条目并运行audit_localizations.py及真实描述/升级预览回归。"
+        },
+        {
+          "line": 42,
+          "text": "## 环境与源码边界"
+        },
+        {
+          "line": 216,
+          "text": "## 部署与下一步"
+        }
+      ]
+    },
+    "docs/DEVELOPMENT.md": {
+      "sha256": "c8ccc88e5aaf67b8f9e434c67218c6675f3cd125e50258ce1e087c4e9e202add",
+      "fullFileRead": true,
+      "sections": [
+        {
+          "line": 308,
+          "text": "### 5.2.1 简体与繁体中文本地化"
+        },
+        {
+          "line": 320,
+          "text": "## 6. 代码组织与定位"
+        },
+        {
+          "line": 544,
+          "text": "## 10. 临时部署、清理与Git保存"
+        }
+      ]
+    },
+    "docs/将军角色设计总览.md": {
+      "sha256": "d95452caa34863959260c61b1c06aa7a35e365c020c2757abb216404607b10dd",
+      "fullFileRead": true,
+      "sections": [
+        {
+          "line": 221,
+          "text": "### 语言与本地化"
+        },
+        {
+          "line": 245,
+          "text": "### 构建、临时部署与测试后清理"
+        },
+        {
+          "line": 276,
+          "text": "### Git版本管理"
+        },
+        {
+          "line": 1321,
+          "text": "## 完整卡牌"
+        }
+      ]
+    }
+  }
+}

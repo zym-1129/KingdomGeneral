@@ -1,3 +1,4 @@
+using KingdomGeneral.Localization;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -14,7 +15,7 @@ namespace KingdomGeneral.Powers;
 public sealed class GeneralArchitectPower : GeneralTemporaryPower
 {
     public override List<(string, string)> Localization =>
-        [("title", "建筑大师"), ("description", "你的所有防御塔行动和士兵造成的伤害增加{Amount}点。")];
+        [("title", GeneralLocalization.Text("power.architect.title")), ("description", GeneralLocalization.Text("power.architect.description"))];
     // Tower actions already receive this bonus through GeneralTowerDamage.Flat.
     // Only owned soldiers need the native additive hook, once per damage hit.
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
@@ -35,7 +36,7 @@ public sealed class GeneralBlackAegisPower : GeneralTemporaryPower
     // casts by the same player add to one pending explosion without extra timers.
     public override PowerInstanceType InstanceType => PowerInstanceType.InstancedPerApplier;
     public override List<(string, string)> Localization =>
-        [("title", "黑曜庇护"), ("description", "格挡被敌人击破或下回合开始时，对所有敌人造成{Amount}点伤害。")];
+        [("title", GeneralLocalization.Text("power.aegis.title")), ("description", GeneralLocalization.Text("power.aegis.description"))];
 
     public override async Task AfterDamageReceived(PlayerChoiceContext context, Creature target,
         DamageResult result, ValueProp props, Creature? dealer, CardModel? source)

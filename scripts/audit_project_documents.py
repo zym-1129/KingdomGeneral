@@ -306,6 +306,28 @@ def main():
             '8兵种卡牌及实体介绍/当前生命/升级兵种': ['- 士兵悬浮词条', '士兵悬浮词条', '士兵悬浮词条'],
             '诅咒定稿接入/4图80项/38用途与2缺口': ['- 自创机制图标', '机制图标当前实现', '### 非英雄Power图标'],
         })
+    if version == '0.18.0':
+        from audit_localizations import audit as audit_localizations
+        translations = audit_localizations()
+        local = json.loads((ROOT/'docs/reference/localization-zht-v0.18.0.json').read_text('utf-8'))
+        assert translations == local['resourceAudit']
+        assert translations['counts']['tables'] == 12 and translations['counts']['cards'] == 98
+        assert card_audit['smoke']['traditionalChineseCases'] == local['tests']['traditionalChinese'] == 709
+        assert card_audit['smoke']['beta114Cases'] == 95
+        assert local['deployed'] == bool(deployment) and not local['published']
+        assert local['userGameTested'] == deployment.get('gameAccepted', False)
+        if local['deployed']:
+            assert local['deploymentRecord'] == 'docs/reference/deployment-v0.18.0.json'
+            assert deployment['status'] == ('removed-after-user-acceptance' if local['userGameTested'] else 'installed-awaiting-user-test')
+        assert local['gameplayValuesUnchanged'] and local['formatTokensPreserved']
+        for row in local['runtimeFiles']:
+            assert digest(ROOT/'artifacts/KingdomGeneral'/row['file']) == row['sha256']
+        for name in NAMES:
+            current = texts[name].split('## 12. 工作记录')[0]
+            assert all(key in current for key in ['zhs', 'zht', '709项', '12份'])
+            assert ('已清理' if local['userGameTested'] else '已临时部署' if local['deployed'] else '未部署') in current
+        markers.update({'简体繁体资源/回调前切换/首版翻译及未部署边界':
+                        ['12. 简体/繁体本地化：', '### 5.2.1 简体与繁体中文本地化', '### 语言与本地化']})
     if version == '0.17.9':
         compat = json.loads((ROOT/'docs/reference/beta-compatibility-v0.17.9.json').read_text('utf-8'))
         manifest = json.loads((ROOT/'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))
