@@ -37,20 +37,12 @@ v0.17.9已获2026-11-25用户游戏反馈并授权发布，适配beta v0.114.0�
 
 ## 下载与安装
 
-v0.17.9已验收：修复新版原生伤害流程变更造成的DLL加载失败，以及士兵独立格挡结算；保留卡牌与平衡数值。2026-11-28按用户要求向Steam原条目3824434334同字节重传1次并保留改动说明，最终回执再次超时；接口正文与大小匹配，但服务器时间戳仍为11月25日17:08:16，页面仍报错，完整发布及审核通过未确认。
+**GitHub 试玩包：[v0.19.1 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.1)**。登录拥有此私有仓库访问权限的账号，在 **Assets** 下载 [KingdomGeneral-v0.19.1-playtest.zip](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.1/KingdomGeneral-v0.19.1-playtest.zip)。旁边的 `.zip.sha256` 可校验下载完整性。GitHub 自动生成的 **Source code (zip)** 和 **Code → Download ZIP** 都是源码。每次发布新版本都会更新试玩包、下载链接和安装说明。
 
-已上传至[Steam创意工坊：王国保卫战·将军](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)，并设为公开，依赖BaseLib。介绍已声明大部分内容由AI辅助生成制作、项目不用于盈利。使用工坊版时先订阅BaseLib和将军；如果已有手动版，退出游戏后将手动版移出mods目录，避免重复加载。
-
-v0.17.9发布核验：2026-11-28按用户要求向Steam原条目3824434334同字节重传1次并保留改动说明，最终回执再次超时；接口正文与大小匹配，但服务器时间戳仍为11月25日17:08:16，页面仍报错，完整发布及审核通过未确认；手动部署已清理。见[验收记录](docs/reference/acceptance-v0.17.9.json)和[完整改动说明](docs/releases/WORKSHOP_CHANGELOG_v0.17.9_ZH.txt)。工坊订阅后的再次游戏测试另计。
-
-GitHub代码与v0.17.9附注标签已于2026-11-25同步（本轮重传记录仅保存本地）；仓库可见性、旧Release草稿及历史ZIP保持。
-
-1. 单独安装并启用 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127)。这是本Mod唯一的正式前置。
-2. 完全退出游戏，在Steam中选择“管理 → 浏览本地文件”。
-3. 将试玩ZIP里的 `KingdomGeneral` 文件夹放进游戏的 `mods` 文件夹。
-4. 启动游戏，启用BaseLib与将军，按游戏提示重启后选择将军。
-
-安装后应为：
+1. 单独安装 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 或以上，保留它自带的兼容助手。将军 v0.19.1 要求游戏至少 v0.114.0。
+2. 完全退出游戏。若已订阅工坊版将军，先取消将军订阅，保留 BaseLib。然后在 Steam 中选择“管理 → 浏览本地文件”。
+3. 解压试玩 ZIP，将其中的 `KingdomGeneral` 文件夹放进游戏的 `mods`；如没有 `mods` 可自行创建。升级前先把旧手动版移出 `mods`。
+4. 启动游戏，确认已加载 BaseLib 与“王国保卫战：将军”，按需重启，然后新开一局选择将军。
 
 ```text
 Slay the Spire 2/
@@ -60,13 +52,9 @@ Slay the Spire 2/
       └─ KingdomGeneral.json
 ```
 
-没有将军PCK；不用把中文说明、校验表或源码复制进 `mods`。升级时先退出游戏并备份旧版本，避免同时放入两份将军DLL。试玩包内图片、动画和音频已嵌入DLL。
+参见[随包安装说明](docs/releases/PLAYTEST_README_v0.19.1_ZH.txt)与[试玩包验证记录](docs/releases/v0.19.1-playtest.json)。专属三幕地图仍在设计中，不包含在本次试玩包内。
 
-历史v0.16.3试玩ZIP的SHA256（本轮不更新）：
-
-```text
-dcd4eff0ddaf081571696bbdf8c3c66b127eb3adeced577256820222fd5cc100
-```
+也可通过 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)订阅将军与 BaseLib。改用工坊版时，请先将手动版移出 `mods`。
 
 ## 设计与版本记录
 
@@ -104,6 +92,6 @@ python scripts/sync_dialogue_catalog.py --check
 
 原作图片、动画、音频、角色、商标及其他第三方内容不因本项目的新许可获得重新授权。旧版已授出的MIT权利不因本次变更追溯撤销；历史版本应核对其当时许可。借用代码与重新使用原作素材，须分别核对条件。
 
-本次许可文件加入当前源码，已验收的v0.16.3标签和试玩ZIP保持原件；当前ZIP未因本次文档变动而新增许可证附件。
+v0.19.1 试玩 ZIP 随附 LICENSE 和 NOTICE。历史 v0.16.3 标签与旧 ZIP 保持原件。
 
-详见 [NOTICE.md](NOTICE.md)。首次私有上传安排见 [GitHub发布指南](docs/GITHUB_PUBLISHING.md)。当前另有[公开源码候选与整理结果](docs/PUBLIC_PREPARATION.md)：用户目标为公开完整Mod及素材，目前已备好含461份运行输入、可构建且不含旧历史/废弃稿的完整本地候选；无媒体源码仅作备用。完整公开范围仍在核对，现有仓库继续私有，试玩草稿未发布。
+详见 [NOTICE.md](NOTICE.md)。首次私有上传安排见 [GitHub发布指南](docs/GITHUB_PUBLISHING.md)。当前另有[公开源码候选与整理结果](docs/PUBLIC_PREPARATION.md)：用户目标为公开完整Mod及素材，目前已备好含461份运行输入、可构建且不含旧历史/废弃稿的完整本地候选；无媒体源码仅作备用。完整公开范围仍在核对，现有仓库及 v0.19.1 试玩包仍仅限有权限的账号下载，历史草稿未发布。

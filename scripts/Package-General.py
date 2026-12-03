@@ -55,6 +55,12 @@ def main():
     if not accepted and '待游戏验收' not in readme:
         raise ValueError('Unaccepted package must clearly identify its pending game-test status')
     payload['安装与试玩说明.txt'] = b'\xef\xbb\xbf' + readme.replace('\n', '\r\n').encode('utf8')
+    if spec.get('includeLicenseAndNotice', False):
+        if not accepted:
+            raise ValueError('License and notice must be taken from an accepted tag')
+        for name in ('LICENSE', 'NOTICE.md'):
+            payload[name] = subprocess.check_output(
+                ['git', 'show', spec['acceptedTag'] + ':' + name], cwd=ROOT)
     payload['SHA256SUMS.txt'] = ''.join(sha(raw) + '  ' + name + '\r\n'
         for name, raw in sorted(payload.items())).encode('utf8')
     buffer = io.BytesIO()

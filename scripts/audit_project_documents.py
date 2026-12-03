@@ -513,6 +513,23 @@ def main():
             assert '当前用户验收版本v0.16.3' not in current
         for name in NAMES:
             assert '本地部署已清理' in texts[name] and accepted_state['gameAcceptance']['date'] in texts[name]
+    playtest_path = ROOT/f'docs/releases/v{version}-playtest.json'
+    if playtest_path.exists():
+        playtest = json.loads(playtest_path.read_text('utf-8'))
+        package = playtest['packageVerification']
+        assert playtest['acceptedTag'] == accepted_state['acceptedTag']
+        assert playtest['acceptedCommit'] == accepted_state['acceptedCommit']
+        assert playtest['runtimeFiles'] == accepted_state['runtimeFiles']
+        archive = ROOT/'artifacts/releases'/playtest['archive']
+        assert archive.stat().st_size == package['bytes'] and digest(archive) == package['sha256']
+        assert package['diskExtractionVerified'] and package['checksumListVerified']
+        assert package['crcVerified'] and package['runtimeMatchesAcceptedBytes']
+        assert not any(package[k] for k in ['rebuilt', 'deployed', 'dependencyBundled'])
+        for name in NAMES:
+            assert playtest['archive'] in texts[name]
+        assert playtest['archive'] in (ROOT/'README.md').read_text('utf-8')
+        result['playtestPackage'] = {k:package[k] for k in ['archive', 'bytes', 'sha256', 'acceptedCommit']}
+        markers['每版GitHub试玩包及安装说明'] = ['13. **每版必须交付试玩包。**', '### 10.1 朋友试玩压缩包', '### 朋友试玩压缩包']
     result['changeMap'] = {
         change: {name: next(i+1 for i,l in enumerate(texts[name].splitlines()) if l.startswith(marker))
                  for name,marker in zip(NAMES, starts)} for change,starts in markers.items()
