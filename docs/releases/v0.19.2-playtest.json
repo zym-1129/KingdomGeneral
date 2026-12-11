@@ -1,0 +1,112 @@
+{
+  "version": "0.19.2",
+  "status": "accepted",
+  "acceptedTag": "v0.19.2",
+  "acceptedCommit": "75ef34737393914987cd9f625b450f36eddf00ca",
+  "archive": "KingdomGeneral-v0.19.2-playtest.zip",
+  "zipTimestamp": [
+    2026,
+    12,
+    11,
+    0,
+    0,
+    0
+  ],
+  "readme": "docs/releases/PLAYTEST_README_v0.19.2_ZH.txt",
+  "includeLicenseAndNotice": true,
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "cb8a698e9ad7a2b736060ae2958f1e51001ac33588d6f954a7eb4c4ef4ea638b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 436,
+      "sha256": "a2b2058a3f0a291e2b8e0df8544986e3edfe3972aaa8baddb8fb7527b51ce2fa"
+    }
+  ],
+  "acceptance": "docs/reference/acceptance-v0.19.2.json",
+  "testedEnvironment": {
+    "game": "v0.115.0 public-beta Build27301894",
+    "BaseLib": "3.4.9",
+    "platform": "Windows Steam"
+  },
+  "packageVerification": {
+    "version": "0.19.2",
+    "acceptedTag": "v0.19.2",
+    "acceptedCommit": "75ef34737393914987cd9f625b450f36eddf00ca",
+    "archive": "KingdomGeneral-v0.19.2-playtest.zip",
+    "bytes": 94717842,
+    "sha256": "1bd5b24358b4213269779b8eb80559cfb210c882f0be75b0cdf7197ce0caa135",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 99487232,
+        "sha256": "cb8a698e9ad7a2b736060ae2958f1e51001ac33588d6f954a7eb4c4ef4ea638b"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 436,
+        "sha256": "a2b2058a3f0a291e2b8e0df8544986e3edfe3972aaa8baddb8fb7527b51ce2fa"
+      },
+      {
+        "file": "LICENSE",
+        "bytes": 4563,
+        "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+      },
+      {
+        "file": "NOTICE.md",
+        "bytes": 4814,
+        "sha256": "c04bf8179febac559bb6ed9dcc8fdc28096292273b3f0239e015afe39bf5a00b"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 448,
+        "sha256": "99a0dfa6e99ea716eaf795c0e46841b7f79fab67c607c6e83e174a8d58d118af"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 1762,
+        "sha256": "7fb6f414afa805f77311c27d997c5aafa0eaf7d12162fb2cd49653a330ceb7fd"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": true,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": false,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "diskExtractionVerified": true,
+    "checksumListVerified": true,
+    "windowsReadmeEncoding": "UTF-8 BOM/CRLF",
+    "historicalArchivesUnchanged": 7
+  },
+  "githubRelease": {
+    "id": 477684501,
+    "url": "https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.2",
+    "publishedAt": "2026-12-11T04:43:52Z",
+    "repositoryPrivate": true,
+    "tagTarget": "75ef34737393914987cd9f625b450f36eddf00ca",
+    "latestRelease": true,
+    "releaseBodyVerified": true,
+    "historicalDraftUnchanged": true,
+    "assets": [
+      {
+        "id": 863750051,
+        "file": "KingdomGeneral-v0.19.2-playtest.zip",
+        "bytes": 94717842,
+        "digest": "sha256:1bd5b24358b4213269779b8eb80559cfb210c882f0be75b0cdf7197ce0caa135",
+        "url": "https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip"
+      },
+      {
+        "id": 863751782,
+        "file": "KingdomGeneral-v0.19.2-playtest.zip.sha256",
+        "bytes": 103,
+        "digest": "sha256:b84c5d89c6d70b4d0dfc24694c6f1cddd61dffcd92adee0f5236c8cf4aa6c15b",
+        "url": "https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip.sha256"
+      }
+    ]
+  }
+}

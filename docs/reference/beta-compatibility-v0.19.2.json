@@ -121,6 +121,6 @@
     }
   ],
   "manualDeployment": "docs/reference/deployment-v0.19.2.json",
-  "gameAccepted": false,
+  "gameAccepted": true,
   "published": false
 }

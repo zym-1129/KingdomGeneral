@@ -1,0 +1,101 @@
+{
+  "version": "0.19.2",
+  "status": "uploaded-public-remote-verified",
+  "workspace": "artifacts/steam-workshop/KingdomGeneral",
+  "uploader": "megacrit/sts2-mod-uploader v0.2.0",
+  "itemId": "3824434334",
+  "itemUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334",
+  "title": "王国保卫战：将军 | Kingdom Rush: The General",
+  "visibilityRequested": "public",
+  "dependencyIds": [
+    3737335127
+  ],
+  "tags": [
+    "Character"
+  ],
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "cb8a698e9ad7a2b736060ae2958f1e51001ac33588d6f954a7eb4c4ef4ea638b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 436,
+      "sha256": "a2b2058a3f0a291e2b8e0df8544986e3edfe3972aaa8baddb8fb7527b51ce2fa"
+    }
+  ],
+  "previewSource": "docs/art/general/avatars/general-small-avatar-v01.png",
+  "previewBytes": 917449,
+  "previewSha256": "8d6417ef91fa2b72f3b1ebe66550a3d32dbb1d52ae2412504902f4f274a3693e",
+  "descriptionSha256": "5e8a0019e4d3093dbbe5c55dae3d9f3d0f0b3df3c92bc07f2e6d2bbe1ea8707e",
+  "changeNoteSha256": "bec69c17abd43079cc163244deb9a591a51f95b9211133ca07ca78195518e618",
+  "changeNoteFile": "docs/releases/WORKSHOP_CHANGELOG_v0.19.2_ZH.txt",
+  "contentFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "cb8a698e9ad7a2b736060ae2958f1e51001ac33588d6f954a7eb4c4ef4ea638b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 436,
+      "sha256": "a2b2058a3f0a291e2b8e0df8544986e3edfe3972aaa8baddb8fb7527b51ce2fa"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 4563,
+      "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+    },
+    {
+      "file": "NOTICE.md",
+      "bytes": 2112,
+      "sha256": "4faf1fc8848970bac374cb9920637c2394c27a9232cf01573efe285dc2dff029"
+    }
+  ],
+  "aiDisclosure": true,
+  "noncommercialDisclosure": true,
+  "published": true,
+  "date": "2026-12-11",
+  "thirdPartyMediaAuthorizationResolved": false,
+  "rebuilt": false,
+  "redeployed": false,
+  "previousVersion": "0.19.1",
+  "existingItemIdPreserved": true,
+  "gameTestedAfterSubscription": false,
+  "changeNoteSubmitted": true,
+  "changeNoteReadbackVerified": true,
+  "uploadExitCode": 1,
+  "uploadLogSha256": "52798bbc617557ba2c5c2070010799030e3b6cc92bff6faf16f0a82e2af1c41f",
+  "workshopAgreementPrompted": false,
+  "workshopAgreementNoticeShown": true,
+  "fullPublicationConfirmed": true,
+  "metadataAvailable": true,
+  "remoteVerification": {
+    "anonymousApiResult": 1,
+    "consumerAppId": 2868840,
+    "visibility": 0,
+    "public": true,
+    "banned": 0,
+    "titleMatches": true,
+    "descriptionExactMatch": true,
+    "fileSize": "99494343",
+    "fileSizeMatchesStagedFourFiles": true,
+    "timeUpdated": 1796964005,
+    "previousTimeUpdated": 1795977133,
+    "serverTimestampAdvanced": true,
+    "tags": [
+      "Character"
+    ],
+    "requestedDependencyId": 3737335127,
+    "existingDependencyCountReadByUploader": 1,
+    "baseLibDependencyVerifiedInPage": 3737335127,
+    "changelogFullTextNormalizedMatch": true,
+    "changelogUrl": "https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334",
+    "htmlPageRead": true,
+    "pageHttpError": null
+  },
+  "uploadClientResult": "k_EResultTimeout during final callback; no retry",
+  "publicationSummary": "官方回执超时，但远端新版介绍、完整改动说明、文件大小及服务器更新时间均已独立核验",
+  "note": "User authorized one same-item update. Accepted bytes and full approved change note submitted through official uploader. Independent checks recorded separately; no duplicate item or automatic retry."
+}

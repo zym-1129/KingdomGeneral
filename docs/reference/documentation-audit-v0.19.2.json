@@ -3,9 +3,9 @@
   "scope": "three complete files; current facts checked against sources; historical facts retained",
   "documents": {
     "AGENTS.md": {
-      "bytes": 103340,
+      "bytes": 103534,
       "lines": 253,
-      "sha256": "1072508a26c88dc3e999697317904de026dba6a72c0060ea81bb148096a8f563",
+      "sha256": "2292e1c642994f0f362a6005691d41b441b7a5450faf3256740d0232397f8bbf",
       "headings": [
         {
           "line": 1,
@@ -116,9 +116,9 @@
       ]
     },
     "docs/DEVELOPMENT.md": {
-      "bytes": 452672,
+      "bytes": 452592,
       "lines": 1811,
-      "sha256": "afeb586e7c1f8fb760318b812d27ebba25c53769e7a6bdbafb1706b0a4a4ce64",
+      "sha256": "977f8fb603a1d9e607601e8ece1db7c07e049193d142295d7c8be8494fe9ad10",
       "headings": [
         {
           "line": 1,
@@ -801,9 +801,9 @@
       ]
     },
     "docs/将军角色设计总览.md": {
-      "bytes": 339306,
+      "bytes": 339350,
       "lines": 3920,
-      "sha256": "ff165addc5f54cc2046329722a925ecefd2900b2748da07c360bd9b5c6641de0",
+      "sha256": "690e6b3817324305b8ee0b8ab0b2093364c839c339e02125fa8df176637065e9",
       "headings": [
         {
           "line": 1,
@@ -2345,6 +2345,12 @@
     "Git/ZIP/当前部署/待办",
     "全部历史记录的边界与原字节保留"
   ],
+  "playtestPackage": {
+    "archive": "KingdomGeneral-v0.19.2-playtest.zip",
+    "bytes": 94717842,
+    "sha256": "1bd5b24358b4213269779b8eb80559cfb210c882f0be75b0cdf7197ce0caa135",
+    "acceptedCommit": "75ef34737393914987cd9f625b450f36eddf00ca"
+  },
   "changeMap": {
     "军团士兵按闪躲翻滚锁定延迟格挡/移除动态刷新": {
       "AGENTS.md": 214,
@@ -2385,6 +2391,11 @@
       "AGENTS.md": 228,
       "docs/DEVELOPMENT.md": 588,
       "docs/将军角色设计总览.md": 289
+    },
+    "每版GitHub试玩包及安装说明": {
+      "AGENTS.md": 32,
+      "docs/DEVELOPMENT.md": 618,
+      "docs/将军角色设计总览.md": 281
     }
   },
   "currentBuildVerification": {

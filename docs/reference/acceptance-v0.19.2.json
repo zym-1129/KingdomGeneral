@@ -1,9 +1,9 @@
 {
   "version": "0.19.2",
   "status": "user-accepted-manual-deployment-removed",
-  "implementationCommit": null,
-  "acceptedTag": null,
-  "acceptedCommit": null,
+  "implementationCommit": "75ef34737393914987cd9f625b450f36eddf00ca",
+  "acceptedTag": "v0.19.2",
+  "acceptedCommit": "75ef34737393914987cd9f625b450f36eddf00ca",
   "gameAcceptance": {
     "confirmed": true,
     "date": "2026-12-11",
@@ -39,8 +39,17 @@
     "externalChangesSinceDeployment": []
   },
   "rebuildPerformed": false,
-  "zipUpdated": false,
+  "zipUpdated": true,
   "workshopUpdateAuthorized": true,
   "githubSyncAuthorized": true,
-  "githubVisibilityChangeAuthorized": false
+  "githubVisibilityChangeAuthorized": false,
+  "publication": {
+    "githubTagAndReleaseSynced": true,
+    "githubRelease": "https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.2",
+    "githubReleaseRecord": "docs/releases/v0.19.2-playtest.json",
+    "workshopRemoteMetadataVerified": true,
+    "workshopChangeNoteReadbackVerified": true,
+    "mainPageVersionRefreshVerified": false,
+    "workshopRecord": "docs/reference/steam-workshop-v0.19.2.json"
+  }
 }

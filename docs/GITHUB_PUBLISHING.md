@@ -4,7 +4,7 @@
 
 每次发布已验收版本，须把对应试玩 ZIP 与同名 SHA256 作为 GitHub Release Assets 上传，同步更新仓库 README、Release 正文和包内安装说明。使用验收标签与验收二进制，核对解压、SHA256、游戏最低版本及 BaseLib 依赖；上传后核对仓库可见性、标签指向、附件状态、大小、摘要和下载地址。仓库继续私有；把 Release 从草稿转为已发布不会公开仓库。
 
-现行 [v0.19.1 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.1) 提供 `KingdomGeneral-v0.19.1-playtest.zip`、同名校验附件、[安装说明](releases/PLAYTEST_README_v0.19.1_ZH.txt)及[打包记录](releases/v0.19.1-playtest.json)。原 v0.16.3 草稿及历史 ZIP 保持。
+现行 [v0.19.2 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.2) 的附件为 KingdomGeneral-v0.19.2-playtest.zip 和同名 SHA256。见[安装说明](releases/PLAYTEST_README_v0.19.2_ZH.txt)和[核对记录](releases/v0.19.2-playtest.json)。历史 Release、标签和旧 ZIP 保持。
 
 ## 当时的同步（2026-11-29）
 
