@@ -21,10 +21,10 @@ public sealed class GeneralElynieSword() : GeneralRelic("GENERAL_RELIC_MJOLNIR")
     }
     // After player block and soldier redirection, prevent only the fatal HP loss.
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (!WasUsed && target == Owner.Creature && target.CurrentHp > 0 && amount >= target.CurrentHp)
-        { _preventingHit = true; return 0; }
+        { if (timing == DamagePreviewTiming.None) _preventingHit = true; return 0; }
         return amount;
     }
     public override async Task AfterModifyingHpLostAfterOsty()

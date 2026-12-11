@@ -1,0 +1,46 @@
+{
+  "version": "0.19.2",
+  "status": "user-accepted-manual-deployment-removed",
+  "implementationCommit": null,
+  "acceptedTag": null,
+  "acceptedCommit": null,
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-12-11",
+    "userMessage": "测试没有问题，可以保存v0.19.2、更新三个文档和试玩包，然后同步到GitHub和Steam工坊，工坊记得写更新说明，本地测试版可以清理。",
+    "scope": "v0.115.0 适配包的用户本地试玩通过；不外推全部多人、模式、读档及工坊订阅组合",
+    "cleanupPerformed": true,
+    "keepDeployment": false
+  },
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "cb8a698e9ad7a2b736060ae2958f1e51001ac33588d6f954a7eb4c4ef4ea638b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 436,
+      "sha256": "a2b2058a3f0a291e2b8e0df8544986e3edfe3972aaa8baddb8fb7527b51ce2fa"
+    }
+  ],
+  "manualCleanup": {
+    "status": "removed",
+    "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+    "before": ".work\\deployment\\game-deploy-0192-accept-before.json",
+    "after": ".work\\deployment\\game-deploy-0192-cleanup.json",
+    "originalTestBaseline": ".work/deployment/game-deploy-0192-before.json",
+    "coreFiles": 6,
+    "otherManualModFiles": 0,
+    "workshopFiles": 400,
+    "gameFileSet": 225,
+    "immediateBaselineUnchanged": true,
+    "originalBaselineUnchanged": true,
+    "externalChangesSinceDeployment": []
+  },
+  "rebuildPerformed": false,
+  "zipUpdated": false,
+  "workshopUpdateAuthorized": true,
+  "githubSyncAuthorized": true,
+  "githubVisibilityChangeAuthorized": false
+}

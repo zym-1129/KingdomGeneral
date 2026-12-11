@@ -3,11 +3,8 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using KingdomGeneral.Soldiers;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.Combat;
@@ -22,12 +19,19 @@ internal static class GeneralSoldierDamagePatches
 {
     private static MethodBase TargetMethod()
     {
-        // v0.114 separates pure damage calculation (also used for previews)
-        // from applying its results. The owner-block lookup now lives here.
+        // Both real damage and previews share this calculation. Since v0.115,
+        // the last argument tells HP-loss hooks when damage would occur.
         return AccessTools.Method(typeof(CreatureCmd), "GetDamageResults",
             [typeof(IRunState), typeof(ICombatState), typeof(Creature), typeof(decimal), typeof(ValueProp),
-                typeof(Creature), typeof(CardModel), typeof(CardPlay)])
-            ?? throw new MissingMethodException("CreatureCmd.GetDamageResults v0.114 signature changed.");
+                typeof(Creature), typeof(CardModel), typeof(DamagePreviewTiming)])
+            ?? throw new MissingMethodException("CreatureCmd.GetDamageResults v0.115 signature changed.");
+    }
+
+    // A direct hit on a soldier already spends its own block in native code.
+    // Do not reuse a redirect marker from an earlier calculation or preview.
+    private static void Prefix(Creature target)
+    {
+        if (target.Monster is GeneralSoldier soldier) soldier.ResetDamageRedirect();
     }
 
     private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)

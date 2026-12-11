@@ -9,13 +9,13 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
-internal static class Beta114Checks
+internal static class Beta115Checks
 {
     public static async Task<int> Run()
     {
         var count = 0;
-        void Check(bool ok, string reason) { if (!ok) throw new InvalidOperationException("Beta 0.114: " + reason); count++; }
-        var patchAudit = new Harmony("KingdomGeneral.Beta114PatchAudit");
+        void Check(bool ok, string reason) { if (!ok) throw new InvalidOperationException("Beta 0.115: " + reason); count++; }
+        var patchAudit = new Harmony("KingdomGeneral.Beta115PatchAudit");
         try
         {
             foreach (var type in typeof(GeneralCombatPatches).Assembly.GetTypes()
@@ -36,8 +36,9 @@ internal static class Beta114Checks
         }
         finally { patchAudit.UnpatchAll(patchAudit.Id); }
         var calculate = AccessTools.Method(typeof(CreatureCmd), "GetDamageResults");
-        Check(calculate is { IsStatic: true, IsPrivate: true } && calculate.GetParameters().Length == 8,
-            "New shared damage-result calculator exists");
+        Check(calculate is { IsStatic: true, IsPrivate: true } && calculate.GetParameters() is { Length: 8 } parameters
+            && parameters[^1].ParameterType == typeof(DamagePreviewTiming),
+            "Shared damage calculator accepts the native preview timing");
         Check(Harmony.GetPatchInfo(calculate)?.Transpilers.Count(p => p.PatchMethod.DeclaringType?.Assembly == typeof(GeneralCombatPatches).Assembly) == 1,
             "Exactly one General transpiler targets result calculation, including native previews");
         Check(typeof(CardModel).GetMethod("UpgradeInternal", [typeof(bool)])?.GetParameters()[0].IsOptional == true,
@@ -57,7 +58,7 @@ internal static class Beta114Checks
             for (var repeat = 0; repeat < 2; repeat++)
             {
                 var preview = CreatureCmd.GetDamageResultsPreview(state.RunState, state, player.Creature, ownBlock + hpDamage,
-                    ValueProp.Move, enemy, null!);
+                    ValueProp.Move, enemy, null, DamagePreviewTiming.Immediate);
                 Check(player.Creature.Block == ownBlock && player.Creature.CurrentHp == 75 && troop.Block == soldierBlock && troop.CurrentHp == 3,
                     "Repeated result previews never consume player/soldier block or HP");
                 Check(preview.Sum(r => r.UnblockedDamage) == expectedTroopLoss + expectedOverflow,
@@ -72,17 +73,30 @@ internal static class Beta114Checks
             var (state, player, enemy) = SpellCombatChecks.MakeCombat();
             var blade = await MegaCrit.Sts2.Core.Commands.PlayerCmd.AddPet<GeneralBladeSinger>(player);
             blade.GainBlockInternal(3);
-            var preview = CreatureCmd.GetDamageResultsPreview(state.RunState, state, player.Creature, 20, ValueProp.Move, enemy, null!);
+            var preview = CreatureCmd.GetDamageResultsPreview(state.RunState, state, player.Creature, 20, ValueProp.Move, enemy, null, DamagePreviewTiming.Immediate);
             Check(preview.Sum(r => r.UnblockedDamage) == 6 && blade.CurrentHp == 6 && blade.Block == 3, "Blade singer preview caps the whole attack without mutation");
             await CreatureCmd.Damage(context, player.Creature, 20, ValueProp.Move, enemy, null, null);
             Check(blade.IsDead && blade.Block == 0 && player.Creature.CurrentHp == 75, "Blade singer still prevents entire attack overflow");
         }
         {
             var (state, player, enemy) = SpellCombatChecks.MakeCombat();
+            var troop = (await GeneralSoldierCmd.Summon(context, player, 1))!;
+            player.Creature.GainBlockInternal(1);
+            troop.GainBlockInternal(5);
+            _ = CreatureCmd.GetDamageResultsPreview(state.RunState, state, player.Creature, 3, ValueProp.Move, enemy, null, DamagePreviewTiming.Immediate);
+            await CreatureCmd.Damage(context, troop, 6, ValueProp.Move, enemy, null, null);
+            Check(troop.CurrentHp == 2 && troop.Block == 0 && player.Creature.CurrentHp == 75 && player.Creature.Block == 1,
+                "A direct hit after a redirected preview spends only the soldier's native block");
+        }
+        {
+            var (state, player, enemy) = SpellCombatChecks.MakeCombat();
             await PowerCmd.Apply<GeneralFatePower>(context, player.Creature, 50, player.Creature, null);
             player.Creature.SetCurrentHpInternal(5);
-            _ = CreatureCmd.GetDamageResultsPreview(state.RunState, state, player.Creature, 20, ValueProp.Move, enemy, null!);
-            Check(player.Creature.CurrentHp == 5 && player.Creature.HasPower<GeneralFatePower>() && !player.Creature.HasPower<GeneralFateSpentPower>(),
+            var fate = player.Creature.GetPower<GeneralFatePower>()!;
+            _ = CreatureCmd.GetDamageResultsPreview(state.RunState, state, player.Creature, 20, ValueProp.Move, enemy, null, DamagePreviewTiming.Immediate);
+            _ = CreatureCmd.GetDamageResultsPreview(state.RunState, state, player.Creature, 20, ValueProp.Unpowered, enemy, null, DamagePreviewTiming.Poison);
+            var pending = AccessTools.Field(typeof(GeneralFatePower), "_preventingHit");
+            Check(player.Creature.CurrentHp == 5 && !fate.WasUsed && !(bool)pending.GetValue(fate)! && !player.Creature.HasPower<GeneralFateSpentPower>(),
                 "Fatal preview neither heals nor consumes Fate");
             await CreatureCmd.Damage(context, player.Creature, 2, ValueProp.Move, enemy, null, null);
             Check(player.Creature.CurrentHp == 3 && player.Creature.HasPower<GeneralFatePower>(), "Nonfatal real hit after fatal preview remains nonfatal");

@@ -1,6 +1,6 @@
 # 将军角色 Mod：开发入口
 
-更新日期：2026-12-03（Asia/Shanghai）。2026-11-29已验收v0.19.1：简体zhs、繁体zht、英语eng各12份内嵌JSON，共36表；98牌、47种Power及物品/事件/对白完成三语显示。修复BigPortrait独立入口覆盖正确卡图的问题；1986项详情专项覆盖三语660组合，2134项英语、709项繁体、95项版本检查及完整回归通过。用户确认本轮测试无问题，本地部署已清理，6本体/0其他手动Mod/330工坊文件/225项游戏集合与原before一致；已测字节与玩法数值保持。v0.19.1附注标签已创建，指向458dfed；GitHub现有私有main和v0.19.1附注标签已同步；Steam原条目3824434334的v0.19.1新版介绍API、文件大小/更新时间及完整改动说明已回读核验；工具最终回执超时，主页面介绍刷新仍未确认。2026-11-29同步当时未生成试玩ZIP；2026-12-03按用户要求补发已验收字节的 GitHub 试玩包，详见试玩包章节。
+更新日期：2026-12-11（Asia/Shanghai）。2026-12-11 用户确认 v0.19.2 测试通过。适配 v0.115.0 public-beta（Build 27301894），实测 BaseLib 3.4.9 与助手，96 项适配检查及完整回归通过。复用已测字节，本地部署已清理，6 项本体、0 份其他手动 Mod、400 份工坊文件、225 项游戏目录文件集合与部署前一致。 已验收运行文件作为本版试玩包及工坊发布输入。 Steam 工坊原条目 3824434334 的新版及更新说明已列为本轮交付。
 
 已验收基线记录（v0.16.3，仅描述当时）：v0.16.3按用户要求对齐原版闪躲翻滚：军团士兵立即10/14、延迟6/8的基础数值不变，延迟值在打出时按敏捷/脆弱/坚定不移及适用遗物锁定，Power数字与说明显示锁定值。在AfterBlockCleared以Unpowered发放，不在下回合重新应用敏捷或脆弱；融入黑暗按原版仍可修正非卡牌格挡。移除v0.16.2动态观察者及待结算CardPlay队列。30项原版对照、修订后的32/14项旧专项、46项平衡检查和全部回归通过；2026-10-22用户已验收v0.16.3，随后为工坊订阅测试明确要求删除手动部署；已按原回执核验并删除两文件及空目录，手动部署已清理，原before核对6本体/8其他Mod和完整集合保持，未改工坊下载内容，等待工坊版游戏反馈。已创建附注标签v0.16.3（a2460b2）；同源试玩ZIP已生成，93,215,788字节，CRC/实际解压/逐文件SHA256及中文说明UTF-8 BOM/CRLF均通过，五份历史ZIP保持原字节。
 
@@ -45,9 +45,11 @@
 
 ## 环境与源码边界
 
+- v0.19.2 已适配 v0.115.0 public-beta（5b7e59a8，Steam Build 27301894），实际测试 BaseLib 3.4.9 和兼容助手 0.0.0；清单仍要求 BaseLib ≥3.4.8，未用 3.4.8 单独实测本版。 新版 GetDamageResults 末参由 CardPlay 改为 DamagePreviewTiming。将军仍只在原生计算中替换一次士兵格挡归属读取。承伤、咏剑士整次代挡及两种致命保护按新钩子保留，伤害预览可计算格挡与免死结果，但不登记待扣格挡或触发免死。直接击打士兵不复用此前预览留下的重定向标记。
+
 - 工作目录：`C:/Users/Lenovo/Desktop/codex/sts2王国保卫战将军mod`；项目：`src/KingdomGeneral/KingdomGeneral.csproj`；C#/.NET9，Mod ID为KingdomGeneral。角色运行时Entry由Id生成，当前为KINGDOMGENERAL-GENERAL，不硬编码裸GENERAL作本地化键。
 - 已核对环境：2026-11-25游戏`D:/steam/steamapps/common/Slay the Spire 2`为v0.114.0/a7b9a9c0/public-beta/Build26909018；BaseLib3.4.8及BaseLibCompatibilityHelper0.0.0位于`D:/steam/steamapps/workshop/content/2868840/3737335127/BaseLib`，5文件保持。v0.113.1/d09d48e5/Build26660232是v0.17.8历史已测环境，v0.113.0和v0.111.0分别为更早验收环境。v0.17.9最低游戏0.114.0，不宣称兼容旧版；准确API以现装DLL为准。
-- v0.114.0适配：CreatureCmd将伤害分为GetDamageResults纯计算与ApplyDamageResults应用；GeneralSoldierDamagePatches改接8参数GetDamageResults，只替换其中唯一PetOwner格挡归属读取，保留真实归属、奥斯蒂及全部原生伤害钩子。GeneralSoldier.ModifyHpLostAfterOsty只在target为本士兵时重置待扣格挡，避免随后计算主人溢出结果时清空。实际扣格挡仍在AfterModifyingHpLostAfterOsty，伤害预览不扣生命/格挡。按当前DLL重编译UpgradeInternal(bool silent=false)、DamageBlockInternal(...,bool dryRun=false)调用；测试反射传false，LoseHpInternal移除旧ValueProp参数。炮塔穿透仍用原生Damage入口，不重写总伤害流程。
+- v0.114.0历史迁移：CreatureCmd将伤害分为GetDamageResults纯计算与ApplyDamageResults应用；GeneralSoldierDamagePatches改接8参数GetDamageResults，只替换其中唯一PetOwner格挡归属读取，保留真实归属、奥斯蒂及全部原生伤害钩子。GeneralSoldier.ModifyHpLostAfterOsty只在target为本士兵时重置待扣格挡，避免随后计算主人溢出结果时清空。实际扣格挡仍在AfterModifyingHpLostAfterOsty，伤害预览不扣生命/格挡。按当前DLL重编译UpgradeInternal(bool silent=false)、DamageBlockInternal(...,bool dryRun=false)调用；测试反射传false，LoseHpInternal移除旧ValueProp参数。炮塔穿透仍用原生Damage入口，不重写总伤害流程。
 
 - v0.113系列适配（历史迁移、其余规则沿用）：死亡回调AfterDeath增加CardModel? source；炮塔穿透沿用CreatureCmd.Damage的IEnumerable<DamageTargetData>＋ModifyDamageHookType入口；士兵独立格挡在v0.114已迁至GetDamageResults，仍只替换唯一PetOwner格挡归属读取；士兵显示改接SetIsInteractableInternal，重排使用SetIsInteractable(true, true)。建筑大师的BranchingPlayerChoiceContext改为三参数，从原上下文继承GameActionType，每位队友仍独立排队。魔眼事件直接覆盖原生ScenePath，不再覆盖BaseLib已废弃的CustomScenePath。选角海报分别接收新版SelectCharacter的按钮参数、DoRandomCharacterChange的实际玩家及联机读档入口；随机背景在原生首次等待前替换，保持将军以外角色的流程。 模式选角修复：v0.17.4沿用已认可v03海报与头像，不生成新图。GeneralSelectionPoster共六个入口：普通SelectCharacter／DoRandomCharacterChange、联机AfterMultiplayerStarted、极速NBlitzScreen.SelectCharacter／DoRandomCharacterChange、恐惧NDreadScreen.SetSelectedCharacterVisuals。恐惧按临时显示覆盖→当前轮换角色→传入角色解析真实画面，保持原生名称横幅、灰度层及轮换/大厅流程；其背景未命名，使用不要求名称的替换。characters新增shortTitle=将军，由BaseLib原生模型本地化注册；极速沿用已有title=将军，不覆盖其他角色或原生模式标题。
 - BaseLib关联：正式直接前置为BaseLib≥3.4.8；该版本自己的BaseLibCompatibilityHelper也必须完整安装，保留BaseLib的DLL/PCK/JSON及助手DLL/JSON共5个文件。助手属于BaseLib的依赖，不内嵌、不复制进将军包；不新增RitsuLib或CrossVersionCompat依赖，也不靠它们修复将军。依据现装清单与[BaseLib v3.4.8官方说明](https://github.com/Alchyr/BaseLib-StS2/releases/tag/v3.4.8)。
@@ -219,9 +221,11 @@
 
 ## 部署与下一步
 
+- 2026-12-11 用户确认 v0.19.2 测试通过。适配 v0.115.0 public-beta（Build 27301894），实测 BaseLib 3.4.9 与助手，96 项适配检查及完整回归通过。复用已测字节，本地部署已清理，6 项本体、0 份其他手动 Mod、400 份工坊文件、225 项游戏目录文件集合与部署前一致。 见[部署回执](docs/reference/deployment-v0.19.2.json)。
+
 - GENERAL-INSPECT-PORTRAIT-001已在v0.19.1修复并获用户本轮游戏反馈通过：列表使用BaseLib CustomPortrait，而详情在UpdateVisuals后另取BigPortrait，旧路径把内嵌图替换为beta.tres。本轮在既有卡图注册入口为GeneralCard接入BigPortrait，直接复用当前完整纹理；原版/其他Mod卡继续原流程。98牌基础/升级与建塔I—IV变体共660个三语组合、1986项通过，已加入默认SmokeTests。此问题不限定英语，也不要求切换语言才出现。 证据见[问题记录](docs/reference/known-issue-inspect-portrait.json)和[本轮回归](docs/reference/inspect-portrait-v0.19.1.json)。
 
-- 发布与验收状态：2026-11-29用户确认v0.19.1测试通过，授权保存版本、更新三份全文、GitHub及Steam工坊和改动说明。本地部署已清理，已测DLL 99,487,232字节及清单446字节已按SHA256核验，原基线6/0/330/225保持。v0.19.1附注标签已创建，指向458dfed；GitHub现有私有main和v0.19.1附注标签已同步；Steam原条目3824434334的v0.19.1新版介绍API、文件大小/更新时间及完整改动说明已回读核验；工具最终回执超时，主页面介绍刷新仍未确认。仓库保持私有，工坊使用原条目3824434334、BaseLib3737335127前置、AI/非盈利/来源声明；未改旧ZIP、旧标签或Release草稿。 见docs/reference/acceptance-v0.19.1.json。
+- 发布与验收状态：2026-12-11 用户确认 v0.19.2 测试通过。适配 v0.115.0 public-beta（Build 27301894），实测 BaseLib 3.4.9 与助手，96 项适配检查及完整回归通过。复用已测字节，本地部署已清理，6 项本体、0 份其他手动 Mod、400 份工坊文件、225 项游戏目录文件集合与部署前一致。 已验收运行文件作为本版试玩包及工坊发布输入。 Steam 工坊原条目 3824434334 的新版及更新说明已列为本轮交付。 见[验收记录](docs/reference/acceptance-v0.19.2.json)。
 
 2026-11-29用户确认v0.18.0繁体测试无问题。已核验已测99,360,256字节DLL及437字节清单，仅清理归属一致的两文件与空目录；6本体/0其他手动Mod/330工坊文件/225项游戏集合与清理前及原部署基线一致。未重建、未上传、不移动旧标签或更新ZIP；已测字节另存.work/english-0190/accepted-v0.18.0。繁体709项专项及完整回归保留，不外推全部联机/读档/热切换组合。该验收阶段未重建v0.18.0；随后已另行构建v0.19.0英语候选，原已测字节保持。验收见docs/reference/acceptance-v0.18.0.json及docs/reference/deployment-v0.18.0.json。
 
@@ -237,7 +241,7 @@
 
 - 2026-11-02曾部署v0.17.2供测试；2026-11-03用户反馈通过并要求清理，现已核验回执与已测99,219,968字节DLL/455字节清单后删除两文件和空目录。6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合与本轮清理前快照一致；两个其他工坊Mod相对原测试基线的6处外部更新已单列记录，不回滚未知内容。工坊已更新v0.17.2及改动说明，GitHub私有仓库已同步；不重建或更新旧ZIP。
 
-- **当前用户指令优先**：2026-12-03补发当前版本试玩包并更新私有GitHub，今后每版同步可下载安装包；不涉及重新部署、Steam上传或公开仓库。2026-11-29用户确认v0.19.1无问题，要求保存版本、更新三文档全文、GitHub与原Steam工坊条目，并写改动说明。已按回执清理手动部署，复用已测字节发布，不改变GitHub可见性、不动旧Release草稿或历史ZIP，不修改本体/前置/其他Mod/存档。
+- **当前用户指令优先**：2026-12-11 确认 v0.19.2 测试通过，要求同步三份全文、更新试玩包、GitHub 和 Steam 工坊及更新说明，并清理本地测试版。
 
 - 历史v0.16.3手动版曾于2026-10-22为工坊测试清理，其记录保留；2026-11-02曾部署v0.17.2供测试；2026-11-03用户反馈通过并要求清理，现已核验回执与已测99,219,968字节DLL/455字节清单后删除两文件和空目录。6个本体文件、0份其他手动Mod文件、298份工坊文件及221项游戏文件集合与本轮清理前快照一致；两个其他工坊Mod相对原测试基线的6处外部更新已单列记录，不回滚未知内容。工坊已更新v0.17.2及改动说明，GitHub私有仓库已同步；不重建或更新旧ZIP。
 - 朋友试玩分发：当前 [v0.19.1 GitHub Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.1) 提供 KingdomGeneral-v0.19.1-playtest.zip 和 SHA256 附件；见 [README 安装步骤](README.md#下载与安装)与 [打包验证](docs/releases/v0.19.1-playtest.json)。2026-12-03复用验收字节打包，标签仍指向458dfed，历史ZIP及v0.16.3草稿保持。

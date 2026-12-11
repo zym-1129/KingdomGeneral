@@ -9,6 +9,8 @@ using KingdomGeneral.RelicPools;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Assets;
+using MegaCrit.Sts2.Core.HoverTips;
 using KingdomGeneral.Cards.Models;
 
 public static class GeneralUIChecks
@@ -22,6 +24,10 @@ public static class GeneralUIChecks
         // filesystem probe needs an engine; retain the resolver and BaseLib hook.
         harmony.Patch(AccessTools.Method(typeof(EnergyIconHelper), nameof(EnergyIconHelper.GetPath), [typeof(string)]),
             transpiler: new HarmonyMethod(typeof(GeneralUIChecks), nameof(HeadlessAtlasProbe)));
+        // v0.115 adds a native energy hover tip that loads a Godot texture.
+        // Keep the real tip, text and path selection; replace only the image fetch.
+        harmony.Patch(AccessTools.Method(typeof(HoverTipFactory), "ForEnergyWithIconPath"),
+            transpiler: new HarmonyMethod(typeof(GeneralUIChecks), nameof(HeadlessEnergyTip)));
         var patches = baseLib.GetType("BaseLib.Patches.UI.CustomEnergyIconPatches", true)!;
         foreach (var child in patches.GetNestedTypes(BindingFlags.NonPublic)) harmony.CreateClassProcessor(child).Patch();
         GeneralUIAssets.InstallPatches(harmony);
@@ -65,5 +71,16 @@ public static class GeneralUIChecks
         }
     }
     private static bool NoAtlas(string path, string typeHint) => false;
+
+    private static IEnumerable<CodeInstruction> HeadlessEnergyTip(IEnumerable<CodeInstruction> instructions)
+    {
+        var code = instructions.ToList();
+        var call = code.Single(i => i.Calls(AccessTools.Method(typeof(AssetCache), nameof(AssetCache.GetTexture2D))));
+        call.opcode = System.Reflection.Emit.OpCodes.Call;
+        call.operand = AccessTools.Method(typeof(GeneralUIChecks), nameof(NoEnergyTipTexture));
+        return code;
+    }
+
+    private static Godot.Texture2D? NoEnergyTipTexture(AssetCache cache, string path) => null;
 }
 

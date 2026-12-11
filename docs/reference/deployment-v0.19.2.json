@@ -1,0 +1,50 @@
+{
+  "version": "0.19.2",
+  "status": "removed-after-user-acceptance",
+  "userInstruction": "做完后本地部署我来测一下",
+  "installedAt": "2026-12-11T12:31:18.4717050+08:00",
+  "directory": "D:\\steam\\steamapps\\common\\Slay the Spire 2\\mods\\KingdomGeneral",
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99487232,
+      "sha256": "cb8a698e9ad7a2b736060ae2958f1e51001ac33588d6f954a7eb4c4ef4ea638b"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 436,
+      "sha256": "a2b2058a3f0a291e2b8e0df8544986e3edfe3972aaa8baddb8fb7527b51ce2fa"
+    }
+  ],
+  "baselineBefore": ".work/deployment/game-deploy-0192-before.json",
+  "baselineAfter": ".work/deployment/game-deploy-0192-after.json",
+  "gameAccepted": true,
+  "keepDeployment": false,
+  "packageUpdated": false,
+  "published": false,
+  "baseAcceptedVersion": "0.19.1",
+  "coreFilesVerified": 6,
+  "otherModFilesVerified": 0,
+  "workshopFilesVerified": 400,
+  "gameFileSetVerified": 225,
+  "workshop": {
+    "itemId": "3824434334",
+    "modified": false,
+    "subscriptionChanged": false
+  },
+  "testChecklist": [
+    "确认本地将军 v0.19.2 与 BaseLib 3.4.9 加载",
+    "将军选角、开始新冒险与普通战",
+    "测试士兵格挡、荆棘反伤及致命保护",
+    "抽查事件及极速/恐惧模式入口"
+  ],
+  "cleanupInstruction": "用户游戏反馈后按出包回执清理；比较同一轮 before，不回退外部更新。",
+  "gameAcceptance": {
+    "confirmed": true,
+    "date": "2026-12-11",
+    "userMessage": "测试没有问题，可以保存v0.19.2、更新三个文档和试玩包，然后同步到GitHub和Steam工坊，工坊记得写更新说明，本地测试版可以清理。",
+    "scope": "v0.115.0 适配包的用户本地试玩通过；不外推全部多人、模式、读档及工坊订阅组合",
+    "cleanupPerformed": true,
+    "keepDeployment": false
+  }
+}

@@ -228,7 +228,10 @@ def main():
                     assert not deployment['gameAcceptance']['cleanupPerformed']
             else:
                 assert deployment['status'] == 'installed-awaiting-user-test'
-            assert not deployment['packageUpdated']
+            # Deployment itself does not create a package. An accepted build may
+            # later be packaged without changing the original deployment.
+            assert not deployment['packageUpdated'] or (
+                deployment['gameAccepted'] and (ROOT/f'docs/releases/v{version}-playtest.json').exists())
             receipt = json.loads((ROOT/'.work/deployment/KingdomGeneral.json').read_text('utf-8-sig'))
             assert receipt['status'] == ('removed' if removed else deployment['status'])
             for item in deployment['runtimeFiles']:

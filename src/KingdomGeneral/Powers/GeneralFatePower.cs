@@ -22,10 +22,10 @@ public sealed class GeneralFatePower : CustomPowerModel
     [SavedProperty]
     public bool WasUsed { get => _used; set { AssertMutable(); _used = value; } }
     private bool Available => !WasUsed && !Owner.HasPower<GeneralFateSpentPower>();
-    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? source)
+    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? source, DamagePreviewTiming timing)
     {
         if (Available && target == Owner && target.CurrentHp > 0 && amount >= target.CurrentHp)
-        { _preventingHit = true; return 0; }
+        { if (timing == DamagePreviewTiming.None) _preventingHit = true; return 0; }
         return amount;
     }
     public override Task AfterModifyingHpLostAfterOsty()

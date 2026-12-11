@@ -126,10 +126,9 @@ if (Environment.GetEnvironmentVariable("KG_INSPECT_PORTRAIT_ONLY") == "1")
     Console.WriteLine("Inspect portrait checks: " + InspectPortraitChecks.Run());
     return;
 }
-if (Environment.GetEnvironmentVariable("KG_BETA114_ONLY") == "1")
+if (Environment.GetEnvironmentVariable("KG_BETA115_ONLY") == "1")
 {
-    Console.WriteLine("Beta 0.114 checks: " + await (Task<int>)Assembly.GetExecutingAssembly()
-        .GetType("Beta114Checks", true)!.GetMethod("Run")!.Invoke(null, null)!);
+    Console.WriteLine("Beta 0.115 checks: " + await Beta115Checks.Run());
     return;
 }
 if (Environment.GetEnvironmentVariable("KG_DREAD_EVENTS_ONLY") == "1")
@@ -272,8 +271,7 @@ var relicFeedbackCases = GeneralFeedbackChecks.Run();
 var potionCases = await GeneralPotionChecks.Run();
 var exclusivityCases = GeneralExclusivityChecks.Run();
 var eventCases = await GeneralEventChecks.Run();
-var beta114Cases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("Beta114Checks", true)!
-    .GetMethod("Run")!.Invoke(null, null)!;
+var beta115Cases = await Beta115Checks.Run();
 var dreadEventCases = await (Task<int>)Assembly.GetExecutingAssembly().GetType("DreadEventChecks", true)!
     .GetMethod("Run")!.Invoke(null, null)!;
 var turnStartDamageCases = await TurnStartDamageChecks.Run();
@@ -294,7 +292,7 @@ var cardUpdate0150Cases = await CardUpdate0150Checks.Run();
 var traditionalChineseCases = TraditionalChineseChecks.Run(ReadPckTranslations);
 var englishLocalizationCases = await EnglishLocalizationChecks.Run(ReadPckTranslations);
 Console.WriteLine(JsonSerializer.Serialize(new { englishLocalizationCases, traditionalChineseCases, cardUpdate0150Cases, cardPresentationCases, powerDescriptionCases, powerScopeCases, generalHoverTipCases, architectChoiceCases, handAssetCases, balance0160Cases, fix0161Cases, fix0162Cases, fix0163Cases, eventArtCases = EventArtChecks.Run(), itemArtCases = ItemArtChecks.Run(), nonCombatAnimationCases = NonCombatAnimationChecks.Run(), mechanismPowerIconCases = MechanismPowerIconChecks.Run(), generalUICases, characterAnimationCases, modelConstruction = true, baselibRegistration = true, embeddedLocalization = true, startingDeck = deck.Length, cards = cards.Length, renderedDescriptions, upgradeHighlightCases = cards.Length, vanillaTagBonusCases = 8, bleedCombatCases, pools = 3, nativeRenderingTested = false,
-    modeSelectionCases, selectionPosterCases, eventCases, dreadEventCases, beta114Cases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, inspectPortraitCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
+    modeSelectionCases, selectionPosterCases, eventCases, dreadEventCases, beta115Cases, turnStartDamageCases, ancientCardCases, multiplayerCardCases, relicCases, relicFeedbackCases, potionCases, potionCatalogCases, exclusivityCases, dialogueCases, soloCardCombatCases, spellCombatCases, crabFacingCases, heroCombatCases, balanceCombatCases, heroPortraitCases, technologyPortraitCases, towerSkillPortraitCases, heroSpellPortraitCases, towerPortraitCases, basicTowerPortraitCases, supplementalPortraitCases, basicTowerAudioCases, spellAudioCases, towerSkillAudioCases, towerSkillIconCases, heroSkillAudioCases, cardPowerIconCases, towerIconCases, portraitBackdropCases, inspectPortraitCases, heroAudioCases, towerAudioCases, towerCombatCases, soldierRetaliationCases, soldierHiveCases, towerPresentationCases, soldierAnimationCases, eventMonsterAnimationCases, combatEffectCases, overseerPresentationCases, fourthTierTowerCases, towerFeedbackCases,
     testCardId = Read(Read(cards.Single(card => (string)Read(card, "DesignId") == "GENERAL_RAIN_OF_FIRE"), "Id"), "Entry"),
     bleedPowerId = Read(Read(database.GetMethod("Power", BindingFlags.Public | BindingFlags.Static)!
         .MakeGenericMethod(mod.GetType("KingdomGeneral.Powers.GeneralBleedPower", true)!).Invoke(null, null)!, "Id"), "Entry") }));
@@ -415,7 +413,9 @@ void InitializeTestLocalization(Dictionary<string, string> cardTranslations)
     locManager.GetProperty("Language")!.SetValue(instance, "zhs");
     var locTable = game.GetType("MegaCrit.Sts2.Core.Localization.LocTable", true)!;
     var tables = (IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(typeof(string), locTable))!;
-    tables.Add("cards", Activator.CreateInstance(locTable, new object?[] { "cards", cardTranslations, null })!);
+    var nativeCards = ReadPckTranslations("localization/zhs/cards.json");
+    foreach (var (key, value) in cardTranslations) nativeCards[key] = value;
+    tables.Add("cards", Activator.CreateInstance(locTable, new object?[] { "cards", nativeCards, null })!);
     var keywords = ReadPckTranslations("localization/zhs/card_keywords.json");
     tables.Add("card_keywords", Activator.CreateInstance(locTable, new object?[] { "card_keywords", keywords, null })!);
     var powers = ReadPckTranslations("localization/zhs/powers.json");
