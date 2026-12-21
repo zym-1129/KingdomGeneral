@@ -532,7 +532,11 @@ def main():
             assert playtest['archive'] in texts[name]
         assert playtest['archive'] in (ROOT/'README.md').read_text('utf-8')
         result['playtestPackage'] = {k:package[k] for k in ['archive', 'bytes', 'sha256', 'acceptedCommit']}
-        markers['每版GitHub试玩包及安装说明'] = ['13. **每版必须交付试玩包。**', '### 10.1 朋友试玩压缩包', '### 朋友试玩压缩包']
+        markers['每版GitHub试玩包及安装说明'] = ['13. **每版必须交付试玩包。**', '### 10.1 公开试玩压缩包', '### 公开试玩压缩包']
+    license_record = json.loads((ROOT/'docs/reference/license-mit-2026-12-22.json').read_text('utf-8'))
+    assert license_record['spdx'] == 'MIT' and digest(ROOT/'LICENSE') == license_record['sha256']
+    assert all('GitHub 原仓库仅公开最新版' in texts[name] for name in NAMES)
+    markers['原仓库公开与 MIT 许可范围'] = ['10. 用户于 2026-12-22', 'GitHub 公开范围（2026-12-22）', '本项目免费、非营利。主分支']
     result['changeMap'] = {
         change: {name: next(i+1 for i,l in enumerate(texts[name].splitlines()) if l.startswith(marker))
                  for name,marker in zip(NAMES, starts)} for change,starts in markers.items()

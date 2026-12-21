@@ -6,3 +6,5 @@
 4. 先移出旧手动版。工坊版与手动版建议选择一种。启动后检查模组列表，按需重启，再选将军新开一局。
 
 ZIP 内附中文说明、校验清单、许可和来源声明。大部分内容由 AI 辅助制作，本项目免费、非盈利。
+
+本次公开保留已验收的 ZIP 和校验值。包内附发布时的 PolyForm Noncommercial 1.0.0 许可。主分支原创代码现采用 [MIT](https://github.com/zym-1129/KingdomGeneral/blob/main/LICENSE)，不含美术、音频及第三方内容，详见 [NOTICE](https://github.com/zym-1129/KingdomGeneral/blob/main/NOTICE.md)。

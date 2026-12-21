@@ -1,6 +1,6 @@
 # 王国保卫战：将军
 
-本项目为非营利同人项目，不用于商业盈利。基于本项目的修改版和二次创作也不得用于商业盈利；具体适用范围、许可用途及例外以[LICENSE](LICENSE)和[NOTICE](NOTICE.md)为准。
+[下载 v0.19.2 试玩包](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip) · [安装说明](#下载与安装) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)
 
 《杀戮尖塔2》的自定义角色Mod。将军是《王国保卫战》关卡简介中对玩家指挥官的称呼：召集英雄与士兵、修筑防御塔，并用需要冷却的法术指挥战斗。
 
@@ -21,13 +21,7 @@
 
 **v0.19.2 已通过用户试玩**。适配《杀戮尖塔2》v0.115.0 public-beta（Build 27301894），实测 BaseLib 3.4.9 和兼容助手。修复初始化失败，保留三语和现有玩法。见[本版验收](docs/reference/acceptance-v0.19.2.json)。
 
-**v0.19.1已通过用户本轮测试**：新增繁体中文与英语，修复图鉴详情卡图覆盖及将军悬浮词条切换缓存。简体/繁体/英语各12表，覆盖98牌、47种Power、物品、事件与对白；1986项详情、2134项英语、709项繁体和完整回归通过。已清理手动部署，复用已测字节发布。GitHub现有私有main和v0.19.1附注标签已同步；Steam原条目3824434334的v0.19.1新版介绍API、文件大小/更新时间及完整改动说明已回读核验；工具最终回执超时，主页面介绍刷新仍未确认。原版自身的部分关键词缓存可能保留旧语言，切换语言后建议重启。
-
-此前v0.18.0繁体版已验收并保存f9cd35d及附注标签；本次一并同步已验收翻译和详情修复，不给未独立验收的v0.19.0补标签。旧v0.17.9发布记录保留为历史。英文出处见[名称记录](docs/localization/english-name-sources.json)，当前验收见[记录](docs/reference/acceptance-v0.19.1.json)。
-
-v0.17.9已获2026-11-25用户游戏反馈并授权发布，适配beta v0.114.0；复用已测DLL及清单，手动部署已清理。
-
-**v0.17.9**，2026-11-25用户本轮测试通过。当前包含：
+支持简体中文、繁体中文和英语。切换语言后若有原版关键词未刷新，建议重启游戏。
 
 - 98种卡牌：87张常规、4张基础、5张多人、2张先古牌。
 - 英雄驻场与双英雄模式、四系防御塔及12种四级分支。
@@ -35,11 +29,9 @@ v0.17.9已获2026-11-25用户游戏反馈并授权发布，适配beta v0.114.0�
 - 6件专属遗物、3种专属药水、2个专属事件。
 - 角色、士兵和事件敌人动画，以及对应卡图、图标和音效。
 
-当前适配环境：Windows Steam版《杀戮尖塔2》v0.114.0 public-beta（Build26909018），BaseLib3.4.8及其兼容助手；最低游戏版本0.114.0。前置完整安装共5文件，将军不内嵌依赖。其他版本兼容性、完整读档、全部联机与Mod组合仍需专项验证。
-
 ## 下载与安装
 
-**GitHub 试玩包：[v0.19.2 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.2)**。登录拥有此私有仓库访问权限的账号，在 **Assets** 下载 [KingdomGeneral-v0.19.2-playtest.zip](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip)。旁边的 `.zip.sha256` 可校验下载完整性。GitHub 自动生成的 **Source code (zip)** 和 **Code → Download ZIP** 都是源码。每次发布新版本都会更新试玩包、下载链接和安装说明。
+**GitHub 试玩包：[v0.19.2 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.2)**。在 **Assets** 下载 [KingdomGeneral-v0.19.2-playtest.zip](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip)。用 [SHA256 校验文件](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip.sha256) 核对下载完整性。GitHub 自动生成的 **Source code (zip)** 和 **Code → Download ZIP** 都是源码。每次发布新版本都会更新试玩包、下载链接和安装说明。
 
 1. 单独安装 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 或以上，保留它自带的兼容助手。将军 v0.19.2 要求游戏至少 v0.115.0，推荐已测的 BaseLib 3.4.9。
 2. 完全退出游戏。若已订阅工坊版将军，先取消将军订阅，保留 BaseLib。然后在 Steam 中选择“管理 → 浏览本地文件”。
@@ -62,9 +54,8 @@ Slay the Spire 2/
 
 - [角色、机制及完整卡牌设计](docs/将军角色设计总览.md)
 - [更新记录](CHANGELOG.md)
-- [v0.17.8验收与清理记录](docs/reference/acceptance-v0.17.8.json)
-- [历史v0.16.3发行记录](docs/releases/v0.16.3.json)
-- [v0.16.3安装说明](docs/releases/PLAYTEST_README_v0.16.3_ZH.txt)
+- [v0.19.2 验收与清理记录](docs/reference/acceptance-v0.19.2.json)
+- [英文名称来源](docs/localization/english-name-sources.json)
 
 ## 从源码开发
 
@@ -84,16 +75,12 @@ python scripts/sync_dialogue_catalog.py --check
 
 ## 反馈问题
 
-发布仓库后可使用Issues里的问题模板。请提供Mod、游戏、BaseLib版本，复现步骤，其他Mod列表，以及相关截图或日志。提交日志前删除自己不希望公开的个人信息。
+请通过 [Issues](https://github.com/zym-1129/KingdomGeneral/issues) 提交反馈。请提供Mod、游戏、BaseLib版本，复现步骤，其他Mod列表，以及相关截图或日志。提交日志前删除自己不希望公开的个人信息。
 
 ## 素材与许可
 
-本项目为非营利同人项目，不用于商业盈利。基于本项目的修改版和二次创作也不得用于商业盈利；具体适用范围、许可用途及例外以[LICENSE](LICENSE)和[NOTICE](NOTICE.md)为准。
+本项目免费、非营利。维护者有权许可的原创代码、构建脚本、测试及原创文档采用 [MIT 许可证](LICENSE)，允许商业使用。分发这些内容的副本或实质性部分时，请保留版权声明和许可全文。
 
-维护者有权许可且未另行标注的原创代码、构建脚本、测试及对应原创文档采用 [PolyForm Noncommercial License 1.0.0](LICENSE)。允许在许可范围内学习、游玩、修改和非商业分发；不得将适用内容及其修改版用于商业盈利，分发时须附许可条款及Required Notice。此为非商业源码可用许可，不是允许商业使用的MIT许可。
+美术、动画、音频、原作角色、商标、引用文本和第三方依赖不在上述授权范围内。部分素材的再分发许可尚未确认，详见 [来源与许可说明](NOTICE.md)。
 
-原作图片、动画、音频、角色、商标及其他第三方内容不因本项目的新许可获得重新授权。旧版已授出的MIT权利不因本次变更追溯撤销；历史版本应核对其当时许可。借用代码与重新使用原作素材，须分别核对条件。
-
-v0.19.2 试玩 ZIP 随附 LICENSE 和 NOTICE。历史 v0.16.3 标签与旧 ZIP 保持原件。
-
-详见 [NOTICE.md](NOTICE.md)。首次私有上传安排见 [GitHub发布指南](docs/GITHUB_PUBLISHING.md)。当前另有[公开源码候选与整理结果](docs/PUBLIC_PREPARATION.md)：用户目标为公开完整Mod及素材，目前已备好含461份运行输入、可构建且不含旧历史/废弃稿的完整本地候选；无媒体源码仅作备用。完整公开范围仍在核对，现有仓库及 v0.19.2 试玩包仍仅限有权限的账号下载，历史草稿未发布。
+v0.19.2 试玩包沿用验收时的文件，含当时的 PolyForm Noncommercial 1.0.0 许可和来源说明。主分支改用 MIT 后，旧标签及已发行压缩包保持原样。

@@ -1,8 +1,8 @@
-# 第一次上传GitHub
+# GitHub 发布与试玩包
 
 ## 每版试玩包交付
 
-每次发布已验收版本，须把对应试玩 ZIP 与同名 SHA256 作为 GitHub Release Assets 上传，同步更新仓库 README、Release 正文和包内安装说明。使用验收标签与验收二进制，核对解压、SHA256、游戏最低版本及 BaseLib 依赖；上传后核对仓库可见性、标签指向、附件状态、大小、摘要和下载地址。仓库继续私有；把 Release 从草稿转为已发布不会公开仓库。
+每次发布已验收版本，须把对应试玩 ZIP 与同名 SHA256 作为 GitHub Release Assets 上传，同步更新仓库 README、Release 正文和包内安装说明。使用验收标签与验收二进制，核对解压、SHA256、游戏最低版本及 BaseLib 依赖；上传后核对仓库可见性、标签指向、附件状态、大小、摘要和下载地址。在[原仓库](https://github.com/zym-1129/KingdomGeneral)仅保留最新版试玩包公开下载。新包经过匿名下载及 SHA256 校验后，再将上一版 Release 转为草稿并复核标签和附件。保留历史 ZIP，不删除标签或覆盖已测文件。主分支原创代码采用 [MIT](../LICENSE)，素材范围见 [NOTICE](../NOTICE.md)。
 
 现行 [v0.19.2 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.2) 的附件为 KingdomGeneral-v0.19.2-playtest.zip 和同名 SHA256。见[安装说明](releases/PLAYTEST_README_v0.19.2_ZH.txt)和[核对记录](releases/v0.19.2-playtest.json)。历史 Release、标签和旧 ZIP 保持。
 
@@ -16,7 +16,9 @@ Steam原条目3824434334已提交同源v0.19.1及完整改动说明。上传最�
 
 本机GitHub访问需沿用Windows已配置代理；用户全局Git配置含空credential.helper，覆盖了系统manager。仅本次Git进程显式使用`-c credential.helper=manager`，凭据通过系统管理器在内存中使用，不保存到项目，不改全局Git设置。
 
-以下首次上传内容均为2026-10-22历史说明，不能据此把当前版本当成v0.16.3。
+## 2026-10-22 首次私有上传存档
+
+以下各节均记录当时的操作、许可与候选，现行发布规则见页首。
 
 本指南对应当前本地项目及v0.16.3。2026-10-22已确认计划为“整理好素材和历史后再公开”；用户已创建私有仓库[zym-1129/KingdomGeneral](https://github.com/zym-1129/KingdomGeneral)并提供地址，origin已配置，main和既有v0.16.3附注标签已推送，远程引用已核对。原已测ZIP、同名SHA256、LICENSE和NOTICE已上传至[私有Release草稿](https://github.com/zym-1129/KingdomGeneral/releases/tag/untagged-e605d1e4606b967cca50)，4件附件的大小及服务端SHA256已核对。结果见[上传记录](reference/github-upload-2026-10-22.json)。草稿未发布，公开可见性保持关闭，本地历史未重写。
 

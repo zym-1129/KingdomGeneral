@@ -2,11 +2,9 @@
 
 本Mod的大部分内容由AI辅助生成和制作，包括大部分代码、开发文档及部分原创美术与动画；作者提出并确认玩法、修改意见和试玩反馈。原作提取的图片、动画、语音、音效及音乐不属于AI原创内容。
 
-本项目为免费、非营利同人创作，不用于商业盈利。维护者有权许可的原创代码、构建脚本、测试及对应原创文档使用随包LICENSE中的PolyForm Noncommercial License 1.0.0；基于适用内容的修改版和二次创作也须遵守非商业限制。分发时提供条款或许可网址，并保留以下声明：
+本项目为免费、非营利同人创作，不用于商业盈利。维护者有权许可的原创代码、脚本、测试及原创文档采用随包 MIT 许可。分发副本或实质性部分时须保留版权声明和许可全文。
 
-Required Notice: Copyright (c) 2026 KingdomGeneral contributors
-
-标准条款：https://github.com/polyformproject/polyform-licenses/blob/1.0.0/PolyForm-Noncommercial-1.0.0.md
+Copyright (c) 2026 KingdomGeneral contributors
 
 原作图片、动画、音频、角色、商标及引用文本不纳入代码许可，权利归各自权利人所有；项目不额外授予这些内容的商业或再分发权利。本Mod与Ironhide Game Studio、Mega Crit没有官方隶属关系。来源标注、免费发布及AI辅助制作不等于已获得第三方许可。
 

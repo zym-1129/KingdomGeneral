@@ -170,14 +170,14 @@ PUBLIC_README = '''# KingdomGeneral · 王国保卫战：将军
 
 ## 许可与来源
 
-本项目为非营利同人项目，不用于商业盈利。适用代码的修改版和二次创作同样不得用于商业盈利；具体条件以LICENSE为准。分发时保留条款及Required Notice，旧版已授出的MIT权利不追溯撤销。
+本项目为非营利同人项目，不用于商业盈利。MIT 允许商业使用受许可代码，分发时保留版权声明和许可全文。
 
-维护者有权许可的原创代码、脚本、测试及原创文档采用[PolyForm Noncommercial License 1.0.0](LICENSE)。原作角色、名称、引用文本及其他第三方内容不因新许可获得授权，见[NOTICE](NOTICE.md)。素材准备说明见[开发文档](docs/DEVELOPMENT.md)，当前98牌见[设计总览](docs/将军角色设计总览.md)。
+维护者有权许可的原创代码、脚本、测试及原创文档采用[MIT](LICENSE)。原作角色、名称、引用文本及其他第三方内容不因新许可获得授权，见[NOTICE](NOTICE.md)。素材准备说明见[开发文档](docs/DEVELOPMENT.md)，当前98牌见[设计总览](docs/将军角色设计总览.md)。
 '''
 
 PUBLIC_DEV = '''# 公开源码开发说明
 
-当前原创代码许可为PolyForm Noncommercial 1.0.0，项目及其适用修改版和二创不用于商业盈利，第三方内容另行处理。本副本是公开范围候选，不含私有开发历史及媒体。原项目、已验收标签和已测安装包均另行保留。不要把此副本的单次源码导入提交当成新的游戏验收版本。
+当前原创代码许可为MIT，允许商业使用受许可代码，第三方内容另行处理。本副本是公开范围候选，不含私有开发历史及媒体。原项目、已验收标签和已测安装包均另行保留。不要把此副本的单次源码导入提交当成新的游戏验收版本。
 
 `asset-manifest.json`只记录编译运行所需的素材路径、大小与SHA256；它不授权获取或再分发素材。准备本地素材后使用`restore_private_assets.py`恢复到原相对路径，恢复文件被.gitignore排除。修改素材时须更新维护者的私有记录，不能用此公开清单替代来源与许可核对。
 
@@ -194,7 +194,7 @@ PUBLIC_AGENT = '''# 公开源码工作规则
 
 每次修改均须找到本文件、开发文档和设计总览的对应原条目同步；保存后回读、查看diff及运行适用检查，不以追加修订章节代替正文更新。不得把未运行的测试或未确认的游戏行为写成已验证。
 
-不加入游戏/BaseLib DLL、原作媒体、参考漫画、玩家存档、凭据或私有旧历史。不自动下载素材；恢复私有素材后仍保持Git忽略。当前使用PolyForm Noncommercial 1.0.0；适用修改版和二创也不得商业盈利。修改代码许可不能给第三方资源重新授权。
+不加入游戏/BaseLib DLL、原作媒体、参考漫画、玩家存档、凭据或私有旧历史。不自动下载素材；恢复私有素材后仍保持Git忽略。当前使用MIT，允许商业使用受许可代码。修改代码许可不能给第三方资源重新授权。
 
 不要修改游戏本体或其他Mod；没有明确部署授权不操作游戏目录。公开快照不是新的游戏验收版本，不重新创建v0.16.3等既有验收标签。
 '''
@@ -274,11 +274,11 @@ def export_candidate(destination, files, assets):
     put('README.md', PUBLIC_README)
     put('AGENTS.md', PUBLIC_AGENT)
     put('docs/DEVELOPMENT.md', PUBLIC_DEV)
-    put('NOTICE.md', '# 来源与许可范围\n\nRequired Notice: Copyright (c) 2026 KingdomGeneral contributors\n\n本项目为非营利同人项目，不用于商业盈利；适用的修改版和二创也须遵守非商业限制。旧MIT授权不追溯撤销。\n\n原创代码、脚本、测试及原创文档使用PolyForm Noncommercial License 1.0.0，保留LICENSE声明。王国保卫战与杀戮尖塔2的角色、名称、引用文本和其他第三方内容不纳入代码许可；本项目为非官方同人创作。\n\n本副本不提供图片、动画、音频、游戏或BaseLib程序集，不宣称已取得原作媒体公开再分发授权。`asset-manifest.json`用于维护者核对另外准备的素材，不含媒体内容，也不授予素材许可。生成或编辑的美术同样从此次候选副本排除。\n')
+    put('NOTICE.md', '# 来源与许可范围\n\nCopyright (c) 2026 KingdomGeneral contributors\n\n本项目为非营利同人项目，不用于商业盈利。MIT 允许商业使用受许可代码。\n\n原创代码、脚本、测试及原创文档使用MIT，保留LICENSE声明。王国保卫战与杀戮尖塔2的角色、名称、引用文本和其他第三方内容不纳入代码许可；本项目为非官方同人创作。\n\n本副本不提供图片、动画、音频、游戏或BaseLib程序集，不宣称已取得原作媒体公开再分发授权。`asset-manifest.json`用于维护者核对另外准备的素材，不含媒体内容，也不授予素材许可。生成或编辑的美术同样从此次候选副本排除。\n')
     overview = (ROOT / 'docs/将军角色设计总览.md').read_text(encoding='utf-8')
     dialogue = overview[overview.index('## 先古之民与建筑师专属对话'):overview.index('### 取材与已核对资料')]
     cards = overview[overview.index('## 完整卡牌'):overview.index('<!-- CARDS:END -->') + len('<!-- CARDS:END -->')]
-    put('docs/将军角色设计总览.md', '# 将军角色设计总览\n\n此为v0.16.3公开源码候选的玩法与牌表摘录，不含私有素材档案或完整旧开发历史。项目及其适用修改版和二创不用于商业盈利，采用PolyForm Noncommercial 1.0.0，第三方内容另行处理。角色起始75生命、99金币，4打击＋4防御＋建设阵地＋杰拉尔德。98种卡牌：87常规、4基础、5多人、2先古。\n\n' + dialogue + '\n### 本地化与触发\n\n对白目录由sync_dialogue_catalog.py核对，原作引用不因代码许可重新授权。\n\n' + cards + '\n')
+    put('docs/将军角色设计总览.md', '# 将军角色设计总览\n\n此为v0.16.3公开源码候选的玩法与牌表摘录，不含私有素材档案或完整旧开发历史。原创代码采用MIT，第三方内容另行处理。角色起始75生命、99金币，4打击＋4防御＋建设阵地＋杰拉尔德。98种卡牌：87常规、4基础、5多人、2先古。\n\n' + dialogue + '\n### 本地化与触发\n\n对白目录由sync_dialogue_catalog.py核对，原作引用不因代码许可重新授权。\n\n' + cards + '\n')
     put('scripts/check_private_assets.py', ASSET_HELPER)
     put('scripts/restore_private_assets.py', RESTORE_HELPER)
     put('.gitignore', '.work/\nartifacts/\n**/bin/\n**/obj/\n__pycache__/\n*.py[cod]\n.env\n.env.*\n!.env.example\n*.key\n*.pem\n*.pfx\n*.p12\n*.dll\n*.pdb\n*.exe\n*.pck\n.vs/\n.idea/\n/src/KingdomGeneral/Assets/\n')

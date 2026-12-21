@@ -3,9 +3,9 @@
   "scope": "three complete files; current facts checked against sources; historical facts retained",
   "documents": {
     "AGENTS.md": {
-      "bytes": 103898,
+      "bytes": 100093,
       "lines": 255,
-      "sha256": "1ce4081df883c2d1b6ac91f219402340ccbdb87ba0d29405e0767c6af1286852",
+      "sha256": "8bc2344778b22b15ea18f893475138bd7c009b6c688597e13cfc8355c39161bd",
       "headings": [
         {
           "line": 1,
@@ -116,9 +116,9 @@
       ]
     },
     "docs/DEVELOPMENT.md": {
-      "bytes": 453150,
+      "bytes": 451903,
       "lines": 1813,
-      "sha256": "579653869cc87d58f6aa7f4eae6f18b54a390936992cd23e2872a22f6d05b392",
+      "sha256": "67d17c955a301509a67f05792cded1ddba5904d3a7564c3e83e4145cd9198eb3",
       "headings": [
         {
           "line": 1,
@@ -246,7 +246,7 @@
         },
         {
           "line": 620,
-          "title": "### 10.1 朋友试玩压缩包"
+          "title": "### 10.1 公开试玩压缩包"
         },
         {
           "line": 630,
@@ -779,7 +779,7 @@
           "line": 584
         },
         {
-          "section": "# 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档 / ## 10. 临时部署、清理与Git保存 / ### 10.1 朋友试玩压缩包",
+          "section": "# 《杀戮尖塔 2》“将军”角色 Mod：开发与工作文档 / ## 10. 临时部署、清理与Git保存 / ### 10.1 公开试玩压缩包",
           "line": 620
         },
         {
@@ -801,9 +801,9 @@
       ]
     },
     "docs/将军角色设计总览.md": {
-      "bytes": 339665,
+      "bytes": 332572,
       "lines": 3922,
-      "sha256": "02adf2701fd53d5e33b22b599543d7f73a95046e970c7ea82ea7a17390feb2e6",
+      "sha256": "c495cb54c6202e0c25ca10af33d28d50d3902c2c5437355ad4ebcb55a1b4c612",
       "headings": [
         {
           "line": 1,
@@ -879,7 +879,7 @@
         },
         {
           "line": 281,
-          "title": "### 朋友试玩压缩包"
+          "title": "### 公开试玩压缩包"
         },
         {
           "line": 287,
@@ -1708,7 +1708,7 @@
           "line": 254
         },
         {
-          "section": "# 将军角色设计总览 / ## 当前实现与开发入口 / ### 朋友试玩压缩包",
+          "section": "# 将军角色设计总览 / ## 当前实现与开发入口 / ### 公开试玩压缩包",
           "line": 281
         },
         {
@@ -2396,6 +2396,11 @@
       "AGENTS.md": 32,
       "docs/DEVELOPMENT.md": 620,
       "docs/将军角色设计总览.md": 281
+    },
+    "原仓库公开与 MIT 许可范围": {
+      "AGENTS.md": 26,
+      "docs/DEVELOPMENT.md": 586,
+      "docs/将军角色设计总览.md": 293
     }
   },
   "currentBuildVerification": {

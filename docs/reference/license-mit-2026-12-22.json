@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-22",
+  "spdx": "MIT",
+  "source": "https://opensource.org/license/mit",
+  "sha256": "deaba660b3c798b2cb215be7e90096b0c3a195a84640fe1b6ac75bb4ecfc7c7c",
+  "scope": "Original code, build scripts, tests and original documentation that the maintainers can license",
+  "exclusions": [
+    "artwork, animation and audio",
+    "third-party text, characters and marks",
+    "game and third-party dependencies"
+  ],
+  "retroactiveArchiveChanges": false
+}
