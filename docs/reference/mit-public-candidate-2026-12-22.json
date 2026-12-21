@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-22",
+  "sourceCommit": "6b45b1f5679709419b4fa869f3c278dc5058b1be",
+  "candidateRootCommit": "bba53119b2b31f7cef388fc3b3e53a2621ce4db3",
+  "archive": "artifacts/public-source/KingdomGeneral-Source-v0.19.2-MIT.zip",
+  "files": 364,
+  "bytes": 741227,
+  "sha256": "37ff9847817fa1c98fcd2d0377f144e4f3b95617003cd1e9b10c15f9ccac51a3",
+  "license": "MIT",
+  "requiredPrivateInputs": 468,
+  "mediaIncluded": false,
+  "oldHistoryIncluded": false,
+  "localOnly": true,
+  "checks": [
+    "cardCatalog",
+    "dialogueCatalog",
+    "localizations",
+    "missingAssetGuard",
+    "archiveMembershipAndCrc",
+    "personalHomePathAndCredentialPatterns",
+    "singleIndependentCommit"
+  ],
+  "repoCreated": false,
+  "visibilityChanged": false,
+  "oldRepoAudit": {
+    "private": true,
+    "publishedGameBuilds": [
+      "v0.19.1",
+      "v0.19.2"
+    ],
+    "historicalDraft": "v0.16.3",
+    "approvedPublicDestination": false,
+    "proposedRepository": "zym-1129/KingdomGeneral-Source"
+  }
+}

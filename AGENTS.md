@@ -210,6 +210,8 @@
 
 ## 文档、描述与版本维护
 
+- 2026-12-22 开源交接：用户提出按 MIT 公开。已核对原仓库历史和 Releases 含第三方素材，准备独立的 v0.19.2 无媒体 MIT 源码候选。拟用 zym-1129/KingdomGeneral-Source，地址变更待用户确认；原仓库、历史发布包和许可保持。见[当前公开准备](docs/PUBLIC_PREPARATION.md#v0192-mit-源码候选)。
+
 - 设计修改直接更新总览原章节及JSON正式cards，执行`python scripts/export_design_cards.py`同步卡牌/兵种标记段和CSV；先合并用户手改。不得用追加修订章代替原条目。角色、遗物、药水、事件、对白同理。
 - 本轮v0.16.3验证：Release零警告零错误；30项闪躲翻滚对照、按新规则修订的32/14项旧专项、46项平衡和全部回归通过，98模型/196正文/98升级着色已重新导出核对，已获用户本轮反馈通过；手动部署现已按新要求清理，待工坊订阅测试。军团士兵打出时锁定延迟6/8的修正值，敏捷、脆弱、坚定不移和适用遗物在此时计算；AfterBlockCleared以Unpowered/null发放。融入黑暗原版对非卡牌格挡仍生效，不屏蔽该倍率。Power.Amount/数字/悬停即已锁定值；移除未来动态预览、NPower观察者及CardPlay队列，不再为该Buff增加状态变化监听。
 - 费用不写卡牌正文，标准消耗/保留/固有/虚无由CardKeyword自动追加；即时动态数值用DamageVar/BlockVar及diff()。升级只对变化数字/文字局部IfUpgraded:show，共同正文置于分支外；只降费不标绿正文。必须核对真实GetDescriptionForUpgradePreview。
