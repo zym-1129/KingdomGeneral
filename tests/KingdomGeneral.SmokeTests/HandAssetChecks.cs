@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Godot;
+using MegaCrit.Sts2.Core.Assets;
 using HarmonyLib;
 using KingdomGeneral.Characters;
 using KingdomGeneral.Mechanics;
@@ -16,6 +17,9 @@ internal static class HandAssetChecks
         var cache = (Dictionary<string, Texture2D>)AccessTools.Field(typeof(GeneralHandAssets), "Textures").GetValue(null)!;
         var assembly = typeof(GeneralHandAssets).Assembly;
         using var manifest = JsonDocument.Parse(assembly.GetManifestResourceStream("KingdomGeneral.Assets.Hands.sources.json")!);
+        var assets = (AssetCache)RuntimeHelpers.GetUninitializedObject(typeof(AssetCache));
+        var filter = AccessTools.Method(AccessTools.Inner(typeof(GeneralUIAssets), "PreloadOwnedAsset"), "Prefix");
+        const string foreign = "res://images/ui/hands/multiplayer_hand_ironclad_point.png";
         var character = ModelDb.Character<General>();
         foreach (var e in manifest.RootElement.GetProperty("entries").EnumerateArray())
         {
@@ -28,6 +32,14 @@ internal static class HandAssetChecks
             var getter = key == "Point" ? "ArmPointingTexture" : "Arm" + key + "Texture";
             Check(ReferenceEquals(typeof(CharacterModel).GetProperty(getter)!.GetValue(character), texture), "Actual native hand getter routes General " + key);
             Check(GeneralUIAssets.Owns(GeneralHandAssets.Prefix + key + ".png"), "Hands bypass disposable AssetCache " + key);
+            var native = (string)AccessTools.Property(typeof(CharacterModel), getter + "Path").GetValue(character)!;
+            Check(native == $"res://images/ui/hands/multiplayer_hand_kingdomgeneral-general_{key.ToLowerInvariant()}.png", "Actual hand path " + key);
+            var embedded = GeneralHandAssets.Prefix + key + ".png";
+            object[] args = [new[] { native, foreign, embedded, native, native + ".import" }];
+            filter.Invoke(null, args);
+            Check(((IEnumerable<string>)args[0]).SequenceEqual([foreign, native + ".import"]), "Preload leaked alias or removed foreign path " + key);
+            Check(ReferenceEquals(assets.GetTexture2D(native), texture), "Native hand cache lookup " + key);
+            Check(ReferenceEquals(assets.GetTexture2D(embedded), texture), "Embedded hand cache lookup " + key);
         }
         Check(!GeneralHandAssets.Owns("res://images/ui/hands/multiplayer_hand_ironclad_point.png"), "Foreign hand assets remain native");
         return checks;

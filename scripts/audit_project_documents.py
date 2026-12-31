@@ -161,6 +161,14 @@ def main():
         'show', 'e773ed9:docs/DEVELOPMENT.md'], cwd=ROOT).decode('utf-8').split('## 12. 工作记录\n', 1)[1]
     assert historical.endswith(original)
     history_hash = hashlib.sha256(original.encode('utf-8')).hexdigest()
+    maintenance_path = ROOT/f'docs/reference/maintenance-v{version}.json'
+    maintenance = json.loads(maintenance_path.read_text('utf-8')) if maintenance_path.exists() else None
+    if maintenance:
+        assert maintenance['version'] == version and maintenance['fullSmokePassed']
+        assert maintenance['smoke'] == card_audit['smoke']
+        assert maintenance['descriptionReportSha256'] == card_audit['runtimeReportSha256']
+        for item in maintenance['runtimeFiles']:
+            assert digest(ROOT/'artifacts/KingdomGeneral'/item['file']) == item['sha256']
     deployment = {}
     release_path = ROOT/f'docs/releases/v{version}.json'
     if release_path.exists():
@@ -247,7 +255,7 @@ def main():
                 assert len(before['game_file_set']) == deployment['gameFileSetVerified'] == 221
                 assert len(before['existing_mods']) == 0
                 assert not deployment['workshop']['modified'] and not deployment['workshop']['subscriptionChanged']
-        else:
+        elif not maintenance:
             assert '本轮仅生成本地v' + version + '构建' in overview
         assert json.loads((ROOT/'artifacts/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version'] == version
         for n in ['artifacts/KingdomGeneral/KingdomGeneral.dll', 'artifacts/KingdomGeneral/KingdomGeneral.json']:
@@ -280,7 +288,7 @@ def main():
                   documents=document_rows, cards=card_audit['counts'], soldiers=soldiers,
                   imageResources=asset_counts, oggResources=audio, concretePowerModels=len(powers),
                   historyPreservedFrom='e773ed9', historySha256=history_hash,
-                  reusedRuntimeReport=True, rebuilt=False, redeployed=False,
+                  reusedRuntimeReport=not bool(maintenance), rebuilt=False, redeployed=False,
                   categories=['工作守则与全文维护', '角色身份/起始配置/介绍', '98张原条目/196份实际描述/全部元数据',
                               '英雄与双英雄/伤害归属', '四塔I—IV/命令行动/增伤', '9种设计兵种/8种实体/蜂房与反伤',
                               '冷却/流血/灼伤/诅咒', '6遗物/3药水与品质及图标', '2事件/3敌人与奖励',
@@ -288,7 +296,7 @@ def main():
                               'Git/ZIP/当前部署/待办', '全部历史记录的边界与原字节保留'])
     # The map names the existing original sections; it is not a revision appendix.
     markers = {
-        '军团士兵按闪躲翻滚锁定延迟格挡/移除动态刷新': ['- 本轮v0.16.3验证', 'v0.16.3延迟格挡', '军团士兵立即获得10/14'],
+        '军团士兵按闪躲翻滚锁定延迟格挡/移除动态刷新': ['- 现行逐牌核对', 'v0.16.3延迟格挡', '军团士兵立即获得10/14'],
         '22张牌与英雄即时/驻场效果': ['- v0.16.0：', '17名常规英雄＋', '## 完整卡牌'],
         '炮塔I—IV主动行动/兵营命令/本回合士兵增伤': ['- 炮塔I/II/III', '炮塔I/II/III', '### 建设与切换规则'],
         '尼鲁持续至下次出牌/侏儒真实副本回收': ['- 尼鲁首次法术', '尼鲁即时10/12', '### 冷却缩减与费用规则'],
@@ -505,6 +513,24 @@ def main():
             '普通/极速/恐惧六入口海报与原生角色名称': ['- 新版beta适配', '新版beta适配', '新版beta适配'],
             '定稿海报/16项路由名称/4组原生布局边界': ['- 将军人物取材', '选角定稿接入', '**选角海报（v03'],
         })
+    if version in ('0.19.2', '0.19.3'):
+        assert card_audit['smoke']['beta115Cases'] == 96
+        assert card_audit['smoke']['handAssetCases'] == (33 if version == '0.19.3' else 17)
+    if version == '0.19.3':
+        assert maintenance['baseLib']['version'] == '3.4.10' and not maintenance['baseLib']['dependencies']
+        assert maintenance['game']['build'] == '27301894'
+        prior = json.loads((ROOT/'docs/reference/beta-compatibility-v0.19.2.json').read_text('utf-8'))
+        assert maintenance['game']['sha256'] in json.dumps(prior['game'])
+        manifest = json.loads((ROOT/'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))
+        assert manifest['min_game_version'] == maintenance['game']['version']
+        assert manifest['dependencies'] == [{'id': 'BaseLib', 'min_version': '3.4.8'}]
+        assert set(maintenance['baseLib']['files']) == {'BaseLib.json','BaseLib.dll','BaseLib.pck'}
+        for name, text in texts.items():
+            current = text.split('## 12. 工作记录')[0]
+            assert all(k in current for k in ('v0.19.3', '3.4.10', '33项', '27301894', '96项')), name
+            assert not re.search(r'当前(?:游戏包|本地|已验收)?v0\\.1[678]\\.|助手DLL/JSON共5个文件', current), name
+        markers['当前依赖与安装边界'] = ['- BaseLib关联', 'BaseLib关联', 'BaseLib关联']
+        markers['联机手势路径与回归'] = ['- 联机宝箱手势', '联机宝箱手势', '联机宝箱手势']
     acceptance_record = ROOT/f'docs/reference/acceptance-v{version}.json'
     if acceptance_record.exists():
         markers['用户验收/Steam更新说明/GitHub同步/本地清理'] = ['- 发布与验收状态', '发布与验收状态', '发布与验收状态']
@@ -520,18 +546,24 @@ def main():
     if playtest_path.exists():
         playtest = json.loads(playtest_path.read_text('utf-8'))
         package = playtest['packageVerification']
-        assert playtest['acceptedTag'] == accepted_state['acceptedTag']
-        assert playtest['acceptedCommit'] == accepted_state['acceptedCommit']
-        assert playtest['runtimeFiles'] == accepted_state['runtimeFiles']
+        if maintenance:
+            assert playtest['releaseTag'] == 'v' + version
+            assert subprocess.check_output(['git','rev-parse',playtest['releaseTag']+'^{}'], cwd=ROOT).decode().strip() == playtest['releaseCommit']
+            assert playtest['runtimeFiles'] == maintenance['runtimeFiles']
+            assert package['runtimeMatchesPinnedBytes'] and not package['runtimeMatchesAcceptedBytes']
+        else:
+            assert playtest['acceptedTag'] == accepted_state['acceptedTag']
+            assert playtest['acceptedCommit'] == accepted_state['acceptedCommit']
+            assert playtest['runtimeFiles'] == accepted_state['runtimeFiles']
         archive = ROOT/'artifacts/releases'/playtest['archive']
         assert archive.stat().st_size == package['bytes'] and digest(archive) == package['sha256']
         assert package['diskExtractionVerified'] and package['checksumListVerified']
-        assert package['crcVerified'] and package['runtimeMatchesAcceptedBytes']
+        assert package['crcVerified'] and (maintenance is not None or package['runtimeMatchesAcceptedBytes'])
         assert not any(package[k] for k in ['rebuilt', 'deployed', 'dependencyBundled'])
         for name in NAMES:
             assert playtest['archive'] in texts[name]
         assert playtest['archive'] in (ROOT/'README.md').read_text('utf-8')
-        result['playtestPackage'] = {k:package[k] for k in ['archive', 'bytes', 'sha256', 'acceptedCommit']}
+        result['playtestPackage'] = {k:package[k] for k in ['archive', 'bytes', 'sha256', 'releaseCommit' if maintenance else 'acceptedCommit']}
         markers['每版GitHub试玩包及安装说明'] = ['13. **每版必须交付试玩包。**', '### 10.1 公开试玩压缩包', '### 公开试玩压缩包']
     license_record = json.loads((ROOT/'docs/reference/license-mit-2026-12-22.json').read_text('utf-8'))
     assert license_record['spdx'] == 'MIT' and digest(ROOT/'LICENSE') == license_record['sha256']
@@ -548,13 +580,13 @@ def main():
                                             gameTested=release.get('gameAcceptance', {}).get('confirmed', False) if release_path.exists() else deployment.get('gameAccepted', False),
                                             deploymentRetained=(not manual_removed and release.get('deployment', {}).get('keepDeployment', False)) if release_path.exists() else deployment.get('keepDeployment', False),
                                             manualDeploymentRemovedForWorkshop=manual_removed if release_path.exists() else False,
-                                            deployedThisTask=deployment.get('status') == 'installed-awaiting-user-test', packagedThisTask=False,
+                                            deployedThisTask=deployment.get('status') == 'installed-awaiting-user-test', packagedThisTask=playtest_path.exists(),
                                             existingReleaseRecord=release_path.exists(),
                                             manualDeploymentRemovedAfterAcceptance=deployment.get('status') == 'removed-after-user-acceptance')
     target = ROOT/f'docs/reference/documentation-audit-v{version}.json'
     raw = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:
-        target.write_text(raw, encoding='utf-8')
+        target.write_text(raw, encoding='utf-8', newline='\n')
     else:
         assert target.read_text('utf-8') == raw, 'Documentation audit is stale'
     print(json.dumps(dict(documents=len(document_rows), headings=sum(len(d['headings']) for d in document_rows.values()),

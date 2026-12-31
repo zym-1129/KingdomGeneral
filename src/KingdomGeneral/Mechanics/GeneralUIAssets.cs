@@ -70,7 +70,7 @@ public static class GeneralUIAssets
         private static bool Prefix(string path, ref Resource __result)
         {
             if (!Owns(path)) return true;
-            __result = GeneralHandAssets.Owns(path) ? GeneralHandAssets.Texture(Path.GetFileNameWithoutExtension(path))
+            __result = GeneralHandAssets.Owns(path) ? GeneralHandAssets.TextureForPath(path)
                 : GeneralEventArt.Owns(path) ? GeneralEventArt.Texture(path)
                 : GeneralItemArt.Owns(path) ? GeneralItemArt.Texture(path)
                 : GeneralNonCombatAnimations.OwnsScene(path) ? GeneralNonCombatAnimations.Scene(path)

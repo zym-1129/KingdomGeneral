@@ -148,15 +148,20 @@ def asset_inventory(files):
     assert embedded <= {item['path'] for item in result}
     return result
 
-PUBLIC_README = '''# KingdomGeneral · 王国保卫战：将军
+MOD = json.loads((ROOT / 'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))
+VERSION = MOD['version']
+GAME = MOD['min_game_version']
+BASELIB = next(d['min_version'] for d in MOD['dependencies'] if d['id'] == 'BaseLib')
+
+PUBLIC_README = f'''# KingdomGeneral · 王国保卫战：将军
 
 《杀戮尖塔2》的将军角色Mod，灵感来自《王国保卫战》：英雄驻场、防御塔建设、士兵召集与冷却法术。
 
-当前游戏版本v0.16.3，共98种卡牌、18种英雄Power、12种IV级塔、8种士兵、6件遗物、3种药水及2个事件。已测Windows Steam v0.111.0 public-beta、BaseLib 3.4.7。
+模组版本 v{VERSION}，共98种卡牌、18种英雄Power、12种IV级塔、8种士兵、6件遗物、3种药水及2个事件。最低要求为 Windows Steam 游戏 v{GAME}、BaseLib {BASELIB}。
 
 ## 这个源码副本包含什么
 
-包含当前C#代码、中文本地化、正式牌表、测试源码和构建工具；历史从一个新的源码快照开始。未包含图片、动画、音频、游戏或依赖DLL、旧开发历史、个人路径及原作参考档案。它不是可以直接安装的Mod包。当前也没有在这里提供公开试玩下载。
+包含当前C#代码、三语本地化、正式牌表、测试源码和构建工具；历史从一个新的源码快照开始。未包含图片、动画、音频、游戏或依赖DLL、旧开发历史、个人路径及原作参考档案。它不是可以直接安装的Mod包。可玩版本见原仓库的 GitHub Releases。
 
 ## 本地构建
 
@@ -196,7 +201,7 @@ PUBLIC_AGENT = '''# 公开源码工作规则
 
 不加入游戏/BaseLib DLL、原作媒体、参考漫画、玩家存档、凭据或私有旧历史。不自动下载素材；恢复私有素材后仍保持Git忽略。当前使用MIT，允许商业使用受许可代码。修改代码许可不能给第三方资源重新授权。
 
-不要修改游戏本体或其他Mod；没有明确部署授权不操作游戏目录。公开快照不是新的游戏验收版本，不重新创建v0.16.3等既有验收标签。
+不要修改游戏本体或其他Mod；没有明确部署授权不操作游戏目录。公开快照不是新的游戏验收版本，不重新创建既有验收标签。
 '''
 
 ASSET_HELPER = '''"""Validate separately prepared assets before building; never downloads anything."""
@@ -262,7 +267,8 @@ def export_candidate(destination, files, assets):
     for name in files:
         if (name.startswith('src/') and not name.startswith('src/KingdomGeneral/Assets/')) or name.startswith(('tests/', '.github/')) or name in {
             'LICENSE', '.gitattributes', 'scripts/generate_card_catalog.py', 'scripts/sync_dialogue_catalog.py',
-            'docs/design/general-cards.json', 'docs/design/general-cards.csv', 'scripts/Build-General.ps1'}:
+            'docs/design/general-cards.json', 'docs/design/general-cards.csv', 'scripts/Build-General.ps1',
+            'scripts/audit_localizations.py', 'docs/localization/english-name-sources.json'}:
             target = destination / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
@@ -278,12 +284,12 @@ def export_candidate(destination, files, assets):
     overview = (ROOT / 'docs/将军角色设计总览.md').read_text(encoding='utf-8')
     dialogue = overview[overview.index('## 先古之民与建筑师专属对话'):overview.index('### 取材与已核对资料')]
     cards = overview[overview.index('## 完整卡牌'):overview.index('<!-- CARDS:END -->') + len('<!-- CARDS:END -->')]
-    put('docs/将军角色设计总览.md', '# 将军角色设计总览\n\n此为v0.16.3公开源码候选的玩法与牌表摘录，不含私有素材档案或完整旧开发历史。原创代码采用MIT，第三方内容另行处理。角色起始75生命、99金币，4打击＋4防御＋建设阵地＋杰拉尔德。98种卡牌：87常规、4基础、5多人、2先古。\n\n' + dialogue + '\n### 本地化与触发\n\n对白目录由sync_dialogue_catalog.py核对，原作引用不因代码许可重新授权。\n\n' + cards + '\n')
+    put('docs/将军角色设计总览.md', f'# 将军角色设计总览\n\n此为v{VERSION}公开源码候选的玩法与牌表摘录，不含私有素材档案或完整旧开发历史。原创代码采用MIT，第三方内容另行处理。角色起始75生命、99金币，4打击＋4防御＋建设阵地＋杰拉尔德。98种卡牌：87常规、4基础、5多人、2先古。\n\n' + dialogue + '\n### 本地化与触发\n\n对白目录由sync_dialogue_catalog.py核对，原作引用不因代码许可重新授权。\n\n' + cards + '\n')
     put('scripts/check_private_assets.py', ASSET_HELPER)
     put('scripts/restore_private_assets.py', RESTORE_HELPER)
     put('.gitignore', '.work/\nartifacts/\n**/bin/\n**/obj/\n__pycache__/\n*.py[cod]\n.env\n.env.*\n!.env.example\n*.key\n*.pem\n*.pfx\n*.p12\n*.dll\n*.pdb\n*.exe\n*.pck\n.vs/\n.idea/\n/src/KingdomGeneral/Assets/\n')
     required = [{key: item[key] for key in ('path', 'bytes', 'sha256')} for item in assets if item['runtimeRequired']]
-    write_json(destination / 'asset-manifest.json', {'schemaVersion': 1, 'gameModVersion': '0.16.3',
+    write_json(destination / 'asset-manifest.json', {'schemaVersion': 1, 'gameModVersion': VERSION,
         'mediaIncluded': False, 'files': required})
     project = destination / 'src/KingdomGeneral/KingdomGeneral.csproj'
     text = project.read_text(encoding='utf-8')
@@ -323,7 +329,7 @@ def main():
     if history['patternFindings']:
         raise SystemExit('History scan has matches. Review redacted .work report; no candidate exported.')
     candidate = export_candidate(args.output, files, assets)
-    report = {'date': '2026-10-22', 'baselineCommit': head, 'status': 'local-source-candidate-awaiting-review',
+    report = {'modVersion': VERSION, 'baselineCommit': head, 'status': 'local-source-candidate-awaiting-review',
               'assetGroups': dict(Counter(item['group'] for item in assets)),
               'assetCategories': dict(Counter(item['category'] for item in assets)),
               'assetFiles': len(assets), 'assetBytes': sum(item['bytes'] for item in assets),
@@ -340,7 +346,7 @@ def main():
         '双英雄模式': 'FL screenshot collage; user attributes source to Tieba account 流辉一枪349, corroborated by indexed creator video. Exact installed version, upstream contributors and media permission unverified',
         'otherFiveUserImages': 'User believes these are game images. Visual review sees 2 gameplay/UI screenshots and 3 comic captures; exact original bindings not independently matched.',
     }
-    write_json(ROOT / 'docs/reference/public-preparation-2026-10-22.json', report)
+    write_json(ROOT / '.work/public-preparation/source-report.json', report)
     print(json.dumps({key: report[key] for key in ('status', 'assetFiles', 'assetCategories', 'candidate')}, ensure_ascii=False))
 
 if __name__ == '__main__':

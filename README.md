@@ -1,6 +1,6 @@
 # 王国保卫战：将军
 
-[下载 v0.19.2 试玩包](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip) · [安装说明](#下载与安装) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)
+[下载 v0.19.3 试玩包](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.3/KingdomGeneral-v0.19.3-playtest.zip) · [安装说明](#下载与安装) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)
 
 《杀戮尖塔2》的自定义角色Mod。将军是《王国保卫战》关卡简介中对玩家指挥官的称呼：召集英雄与士兵、修筑防御塔，并用需要冷却的法术指挥战斗。
 
@@ -19,7 +19,7 @@
 
 ## 当前版本
 
-**v0.19.2 已通过用户试玩**。适配《杀戮尖塔2》v0.115.0 public-beta（Build 27301894），实测 BaseLib 3.4.9 和兼容助手。修复初始化失败，保留三语和现有玩法。见[本版验收](docs/reference/acceptance-v0.19.2.json)。
+**v0.19.3 联机手势维护版**。修复联机事件预加载手势贴图时的路径错误，启动日志随清单显示最低版本要求。Windows Steam v0.115.0 public-beta（Build 27301894）与 BaseLib 3.4.10 已通过[本地回归](docs/reference/maintenance-v0.19.3.json)。本版尚未实机复测。
 
 支持简体中文、繁体中文和英语。切换语言后若有原版关键词未刷新，建议重启游戏。
 
@@ -31,9 +31,9 @@
 
 ## 下载与安装
 
-**GitHub 试玩包：[v0.19.2 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.2)**。在 **Assets** 下载 [KingdomGeneral-v0.19.2-playtest.zip](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip)。用 [SHA256 校验文件](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip.sha256) 核对下载完整性。GitHub 自动生成的 **Source code (zip)** 和 **Code → Download ZIP** 都是源码。每次发布新版本都会更新试玩包、下载链接和安装说明。
+**GitHub 试玩包：[v0.19.3 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.3)**。在 **Assets** 下载 [KingdomGeneral-v0.19.3-playtest.zip](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.3/KingdomGeneral-v0.19.3-playtest.zip)。用 [SHA256 校验文件](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.3/KingdomGeneral-v0.19.3-playtest.zip.sha256) 核对下载完整性。GitHub 自动生成的 **Source code (zip)** 和 **Code → Download ZIP** 都是源码。每次发布新版本都会更新试玩包、下载链接和安装说明。
 
-1. 单独安装 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 或以上，保留它自带的兼容助手。将军 v0.19.2 要求游戏至少 v0.115.0，推荐已测的 BaseLib 3.4.9。
+1. 安装 [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 或以上，按对应版本清单完整安装。3.4.10 无需另装兼容助手。游戏最低版本为 v0.115.0。
 2. 完全退出游戏。若已订阅工坊版将军，先取消将军订阅，保留 BaseLib。然后在 Steam 中选择“管理 → 浏览本地文件”。
 3. 解压试玩 ZIP，将其中的 `KingdomGeneral` 文件夹放进游戏的 `mods`；如没有 `mods` 可自行创建。升级前先把旧手动版移出 `mods`。
 4. 启动游戏，确认已加载 BaseLib 与“王国保卫战：将军”，按需重启，然后新开一局选择将军。
@@ -46,7 +46,7 @@ Slay the Spire 2/
       └─ KingdomGeneral.json
 ```
 
-参见[随包安装说明](docs/releases/PLAYTEST_README_v0.19.2_ZH.txt)与[试玩包验证记录](docs/releases/v0.19.2-playtest.json)。专属三幕地图仍在设计中，不包含在本次试玩包内。
+参见[随包安装说明](docs/releases/PLAYTEST_README_v0.19.3_ZH.txt)与[运行文件校验](docs/reference/maintenance-v0.19.3.json)。专属三幕地图仍在设计中，不包含在本次试玩包内。
 
 也可通过 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)订阅将军与 BaseLib。改用工坊版时，请先将手动版移出 `mods`。
 
@@ -54,7 +54,7 @@ Slay the Spire 2/
 
 - [角色、机制及完整卡牌设计](docs/将军角色设计总览.md)
 - [更新记录](CHANGELOG.md)
-- [v0.19.2 验收与清理记录](docs/reference/acceptance-v0.19.2.json)
+- [v0.19.3 回归与文件记录](docs/reference/maintenance-v0.19.3.json) · [更新说明](docs/releases/GITHUB_v0.19.3.md)
 - [英文名称来源](docs/localization/english-name-sources.json)
 
 ## 从源码开发
@@ -83,4 +83,4 @@ python scripts/sync_dialogue_catalog.py --check
 
 美术、动画、音频、原作角色、商标、引用文本和第三方依赖不在上述授权范围内。部分素材的再分发许可尚未确认，详见 [来源与许可说明](NOTICE.md)。
 
-v0.19.2 试玩包沿用验收时的文件，含当时的 PolyForm Noncommercial 1.0.0 许可和来源说明。主分支改用 MIT 后，旧标签及已发行压缩包保持原样。
+v0.19.3 试玩包和工坊使用 MIT 与对应来源说明。历史标签和压缩包保持发行时的声明，v0.19.2 随包附带 PolyForm Noncommercial 1.0.0。

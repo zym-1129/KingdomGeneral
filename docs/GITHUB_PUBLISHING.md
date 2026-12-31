@@ -4,7 +4,9 @@
 
 每次发布已验收版本，须把对应试玩 ZIP 与同名 SHA256 作为 GitHub Release Assets 上传，同步更新仓库 README、Release 正文和包内安装说明。使用验收标签与验收二进制，核对解压、SHA256、游戏最低版本及 BaseLib 依赖；上传后核对仓库可见性、标签指向、附件状态、大小、摘要和下载地址。在[原仓库](https://github.com/zym-1129/KingdomGeneral)仅保留最新版试玩包公开下载。新包经过匿名下载及 SHA256 校验后，再将上一版 Release 转为草稿并复核标签和附件。保留历史 ZIP，不删除标签或覆盖已测文件。主分支原创代码采用 [MIT](../LICENSE)，素材范围见 [NOTICE](../NOTICE.md)。
 
-现行 [v0.19.2 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.2) 的附件为 KingdomGeneral-v0.19.2-playtest.zip 和同名 SHA256。见[安装说明](releases/PLAYTEST_README_v0.19.2_ZH.txt)和[核对记录](releases/v0.19.2-playtest.json)。历史 Release、标签和旧 ZIP 保持。
+现行 [v0.19.3 Release](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.3) 的附件为 KingdomGeneral-v0.19.3-playtest.zip 和同名 SHA256。见[安装说明](releases/PLAYTEST_README_v0.19.3_ZH.txt)和[核对记录](reference/maintenance-v0.19.3.json)。历史 Release、标签和旧 ZIP 保持。
+
+维护版直接发布须有明确授权、完整本地回归记录、固定运行文件及附注发布标签。v0.19.3 使用 releaseTag 和 releaseCommit，不记作实机验收。执行 `python scripts/Package-General.py --spec docs/releases/v0.19.3-playtest.json`，再复核解压内容与同源校验。
 
 ## 当时的同步（2026-11-29）
 

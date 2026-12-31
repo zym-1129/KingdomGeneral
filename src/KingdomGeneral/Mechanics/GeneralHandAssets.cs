@@ -12,7 +12,15 @@ public static class GeneralHandAssets
     public const string Prefix = "res://KingdomGeneral/hands/";
     public static readonly string[] Keys = ["Point", "Rock", "Paper", "Scissors"];
     private static readonly Dictionary<string, Texture2D> Textures = [];
-    public static bool Owns(string path) => Keys.Any(key => path == Prefix + key + ".png");
+    // Events can ask AssetCache for CharacterModel's native paths before
+    // the four hand getters run. Both names must resolve to one pinned texture.
+    private static readonly Dictionary<string, string> PathKeys = Keys
+        .SelectMany(key => new[] {
+            (Path: Prefix + key + ".png", Key: key),
+            (Path: $"res://images/ui/hands/multiplayer_hand_kingdomgeneral-general_{key.ToLowerInvariant()}.png", Key: key)
+        }).ToDictionary(item => item.Path, item => item.Key, StringComparer.Ordinal);
+    public static bool Owns(string path) => path != null && PathKeys.ContainsKey(path);
+    public static Texture2D TextureForPath(string path) => Texture(PathKeys[path]);
     public static Texture2D Texture(string key)
     {
         if (Textures.TryGetValue(key, out var texture)) return texture;

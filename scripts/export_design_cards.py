@@ -156,11 +156,11 @@ def main():
         before_soldiers, rest = document.split(SOLDIERS_START)
         _, after_soldiers = rest.split(SOLDIERS_END)
         document = before_soldiers + SOLDIERS_START + "\n\n" + "\n".join(soldier_lines) + SOLDIERS_END + after_soldiers
-    DOCUMENT.write_text(document, encoding="utf-8")
+    DOCUMENT.write_text(document, encoding="utf-8", newline="\n")
 
     with (DATA.parent / "general-cards.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         fieldnames = list(dict.fromkeys(key for card in cards for key in card))
-        writer = csv.DictWriter(stream, fieldnames=fieldnames)
+        writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows({**c, "keywords": "/".join(c["keywords"])} for c in cards)
     print(f"PASS: exported {len(cards)} cards; audited Defect baseline plus documented design adjustments match every cell.")

@@ -1,4 +1,4 @@
-"""Stage user-accepted bytes for the existing official Steam Workshop item.
+"""Stage verified bytes for the existing official Steam Workshop item.
 
 Never builds, deploys, publishes, changes credentials, or accepts agreements.
 """
@@ -24,10 +24,25 @@ def main():
     assert destination.is_relative_to((ROOT/'artifacts/steam-workshop').resolve()) and not destination.is_symlink()
     manifest = json.loads((ROOT/'artifacts/KingdomGeneral/KingdomGeneral.json').read_text('utf-8-sig'))
     version = manifest['version']
-    accepted = json.loads((ROOT/f'docs/reference/acceptance-v{version}.json').read_text('utf-8'))
-    assert accepted['version'] == version and accepted['gameAcceptance']['confirmed']
+    release_spec = ROOT/f'docs/releases/v{version}-playtest.json'
+    spec = json.loads(release_spec.read_text('utf-8')) if release_spec.exists() else {}
+    if spec.get('releaseTag'):
+        tag = spec['releaseTag']
+        assert tag == 'v'+version and spec['status'] == 'maintenance-tested'
+        assert subprocess.check_output(['git','rev-parse',tag+'^{}'], cwd=ROOT).decode().strip() == spec['releaseCommit']
+        accepted = json.loads(subprocess.check_output(['git','show',tag+':docs/reference/maintenance-'+tag+'.json'], cwd=ROOT))
+        assert accepted['version'] == version and accepted['fullSmokePassed']
+        assert accepted['runtimeFiles'] == spec['runtimeFiles'] and spec['packageVerification']['runtimeMatchesPinnedBytes']
+        package = spec['packageVerification']
+        assert package['releaseCommit'] == spec['releaseCommit'] and package['diskExtractionVerified']
+        assert sha((ROOT/'artifacts/releases'/spec['archive']).read_bytes()) == package['sha256']
+        commit, date = spec['releaseCommit'], accepted['date']
+    else:
+        accepted = json.loads((ROOT/f'docs/reference/acceptance-v{version}.json').read_text('utf-8'))
+        assert accepted['version'] == version and accepted['gameAcceptance']['confirmed']
+        commit, date = accepted['implementationCommit'], accepted['gameAcceptance']['date']
     pinned_manifest = json.loads(subprocess.check_output(['git', '-c', 'core.excludesFile=.work/git-empty-excludes',
-        'show', accepted['implementationCommit']+':src/KingdomGeneral/KingdomGeneral.json'], cwd=ROOT).decode('utf-8-sig'))
+        'show', commit+':src/KingdomGeneral/KingdomGeneral.json'], cwd=ROOT).decode('utf-8-sig'))
     assert manifest == pinned_manifest
     assert manifest['id'] == 'KingdomGeneral' and manifest['has_dll'] and not manifest['has_pck']
     config = json.loads((ROOT/'docs/releases/workshop.json').read_text('utf-8'))
@@ -36,7 +51,7 @@ def main():
     assert config['description'] == description and config['changeNote'] == note
     assert config['dependencies'] == [3737335127] and config['visibility'] == 'public'
     assert '大部分内容由AI辅助生成和制作' in description and '不用于商业盈利' in description
-    assert '修改版和二次创作也不得用于商业盈利' in description and ('v'+version) in note
+    assert 'MIT' in description and 'PolyForm' not in description and ('v'+version) in note
     assert len(config['title'].encode('utf-8')) < 129
     preview = ROOT/'docs/art/general/avatars/general-small-avatar-v01.png'
     assert preview.stat().st_size < 1_000_000
@@ -72,7 +87,7 @@ def main():
         previewSha256=sha(preview.read_bytes()), descriptionSha256=sha(description.encode('utf-8')), changeNoteSha256=sha(note.encode('utf-8')),
         changeNoteFile=f'docs/releases/WORKSHOP_CHANGELOG_v{version}_ZH.txt',
         contentFiles=[dict(file=n, bytes=len(raw), sha256=sha(raw)) for n,raw in sorted(payload.items())],
-        aiDisclosure=True, noncommercialDisclosure=True, published=False, date=accepted['gameAcceptance']['date'],
+        aiDisclosure=True, noncommercialDisclosure=True, published=False, date=date,
         thirdPartyMediaAuthorizationResolved=False, rebuilt=False, redeployed=False,
         previousVersion=current_version, existingItemIdPreserved=True, gameTestedAfterSubscription=False)
     report.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n','utf-8')

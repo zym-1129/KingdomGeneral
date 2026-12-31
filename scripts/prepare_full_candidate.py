@@ -6,16 +6,17 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('publicprep',ROOT/'scripts/prepare_public_source.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-report_path=ROOT/'docs/reference/public-preparation-2026-10-22.json'
-r=json.loads(report_path.read_text(encoding='utf-8'))
+report_path=ROOT/'.work/public-preparation/full-report.json'
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output',type=Path,required=True,help='Fresh directory under artifacts/public-source; existing folders are never overwritten')
 args=parser.parse_args()
 destination=args.output.resolve()
 files=[p for p in m.git('ls-files','-z').decode('utf-8').split('\0') if p]
+r={'modVersion':m.VERSION,'assets':m.asset_inventory(files)}
+count=sum(item['runtimeRequired'] for item in r['assets'])
 m.export_candidate(destination,files,r['assets'])
 def put(name,text):
- (destination/name).write_text(text,encoding='utf-8',newline='\n')
+ (destination/name).write_text(text.replace('{assetCount}',str(count)).replace('{minGame}',m.GAME).replace('{baseLib}',m.BASELIB),encoding='utf-8',newline='\n')
 def run(args):
  p=subprocess.run(args,cwd=destination,capture_output=True,text=True,encoding='utf-8')
  assert p.returncode==0,(p.stdout,p.stderr)
@@ -27,19 +28,19 @@ put('README.md','''# KingdomGeneral · 王国保卫战：将军
 
 ## 完整Mod本地候选：尚未公开
 
-此副本包含当前C#代码、中文本地化、98牌正式数据、测试源码及461份构建运行素材输入。旧开发历史、参考漫画、废弃草稿、原始大型素材库、个人主目录路径和游戏/BaseLib程序集均不包含。原私有项目和v0.16.3验收历史继续保留。
+此副本包含当前C#代码、三语本地化、98牌正式数据、测试源码及{assetCount}份构建运行素材输入。旧开发历史、参考漫画、废弃草稿、原始大型素材库、个人主目录路径和游戏/BaseLib程序集均不包含。原仓库与验收历史继续保留。
 
 用户希望公开完整Mod与素材；当前仍在核对发布范围。本副本尚未上传或公开，不宣称全部媒体已获再分发授权。正式试玩包见原仓库 Releases。
 
 ## 本地构建
 
-需要.NET SDK 9、Python 3、Windows Steam游戏v0.111.0 public-beta（Build24724944）及BaseLib 3.4.7。BaseLib为唯一正式前置，单独安装。
+需要.NET SDK 9、Python 3、Windows Steam游戏 ≥v{minGame} 及 BaseLib ≥{baseLib}。BaseLib为唯一正式前置，单独安装。
 
 ```powershell
 pwsh -File scripts/Build-General.ps1 -GameDirectory "你的游戏目录" -BaseLibDirectory "你的BaseLib目录"
 ```
 
-脚本先核对461份素材、98牌及21段对白，再编译。输出artifacts/KingdomGeneral中的DLL和清单，不自动部署、不复制游戏或依赖DLL。若资源被移动，可通过asset-manifest及恢复工具从已有私有项目核对恢复；不联网下载。测试源码部分依赖维护者环境与私有证据，构建/源码检查不能替代游戏验收。
+脚本先核对{assetCount}份素材、98牌及21段对白，再编译。输出artifacts/KingdomGeneral中的DLL和清单，不自动部署、不复制游戏或依赖DLL。若资源被移动，可通过asset-manifest及恢复工具从已有私有项目核对恢复；不联网下载。测试源码部分依赖维护者环境与私有证据，构建/源码检查不能替代游戏验收。
 
 ## 内容与许可
 
@@ -53,13 +54,13 @@ put('AGENTS.md','''# 完整Mod候选工作规则
 
 先读docs/DEVELOPMENT.md与docs/将军角色设计总览.md。每次改动须找到AGENTS、开发说明和设计总览对应原条目同步，保存后回读、查看diff并执行适用检查；不以追加修订章节代替原条目。
 
-当前原创代码许可为MIT，允许商业使用受许可代码。本目录含461份实际运行输入，目标为公开完整Mod，当前发布范围未确认、不连接远程。来源记录、用户提供文件和代码许可不能代替第三方媒体的许可；公开前按用户选择和现有证据核对。不得擅自公开、强推或导入原私有历史，不把本次源码导入当成新的游戏验收标签。
+当前原创代码许可为MIT，允许商业使用受许可代码。本目录含{assetCount}份实际运行输入，目标为公开完整Mod，当前发布范围未确认、不连接远程。来源记录、用户提供文件和代码许可不能代替第三方媒体的许可；公开前按用户选择和现有证据核对。不得擅自公开、强推或导入原私有历史，不把本次源码导入当成新的游戏验收标签。
 
 保留运行素材并核对asset-manifest，不加入参考大图集、废弃稿、个人路径、玩家存档、凭据或游戏/依赖DLL。不修改游戏本体、其他Mod或现装版本，不自动部署。
 ''')
 put('docs/DEVELOPMENT.md','''# 完整Mod公开候选开发说明
 
-当前原创代码许可为MIT，允许商业使用受许可代码。此为含461份运行输入的本地源码候选，目标为公开完整Mod，当前仍在核对媒体发布范围；旧私有历史、参考档案和废弃稿不包含。原v0.16.3验收标签、试玩包和部署另行保留。
+当前原创代码许可为MIT，允许商业使用受许可代码。此为含{assetCount}份运行输入的本地源码候选，目标为公开完整Mod，当前仍在核对媒体发布范围；旧私有历史、参考档案和废弃稿不包含。原验收标签、试玩包和部署另行保留。
 
 构建脚本及项目目标先核对asset-manifest，然后核对98牌和21段对白目录，再引用本机游戏与BaseLib编译。素材缺失明确停止；恢复工具先验证全部输入，拒绝修改覆盖、符号链接和越界路径，不下载素材。输出不捆绑游戏或依赖DLL。
 
@@ -70,7 +71,7 @@ put('docs/DEVELOPMENT.md','''# 完整Mod公开候选开发说明
 notice=(ROOT/'NOTICE.md').read_text(encoding='utf-8').split('## 素材来源与未确认事项')[0]
 notice+='''## 当前完整候选范围
 
-461份实际运行输入已装入本地候选，尚未公开；原作参考大图集、漫画及废弃稿不包含。ASSET_CREDITS.md逐项列98张卡图来源，asset-manifest列全部输入哈希。
+{assetCount}份实际运行输入已装入本地候选，尚未公开；原作参考大图集、漫画及废弃稿不包含。ASSET_CREDITS.md逐项列98张卡图来源，asset-manifest列全部输入哈希。
 
 大部分卡图来自原作；6元3士兵与王国防空战为原作画面拼接。天意宝石来自网上，图中有贴吧 @皇家守卫军吧水印，用户已确认不记得原帖；作者、原始URL及许可未知。其他用户提供图片的底图来源未确认者同样标记。来源或水印不构成授权证明。
 
@@ -87,14 +88,13 @@ put('asset-manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 for script in ['generate_card_catalog.py','sync_dialogue_catalog.py']:
  run([sys.executable,'scripts/'+script,'--check'])
 run([sys.executable,'scripts/check_private_assets.py'])
+run([sys.executable,'scripts/audit_localizations.py','--summary'])
 for p in destination.rglob('*'):
  if p.is_file() and p.suffix in {'.json','.md','.cs','.py','.ps1','.csproj'}:
   data=p.read_bytes()
   assert not m.scan(data,p.relative_to(destination).as_posix())
   assert not re.search(rb'[A-Za-z]:[/\\]+Users[/\\]+[^/\\\s"\x27]+',data)
 r['status']='full-mod-and-media-scope-under-review'
-r['userPublicationChoice']='Full playable Mod and media desired; continue scope verification before publishing. Asset-free candidate retained as fallback only.'
-r['fullCandidate']={'directory':destination.relative_to(ROOT).as_posix(),'files':sum(p.is_file() for p in destination.rglob('*')),'bytes':sum(p.stat().st_size for p in destination.rglob('*') if p.is_file()),'runtimeAssetFiles':461,'sourceAndDialogueChecksPassed':True,'allRuntimeAssetHashesMatch':True,'permissionScopeConfirmed':False,'published':False}
-r['remainingDecisions']=['Determine scope for original media, screenshot collages, generated character-reference art and externally supplied images.','Internet/user-image author, source and permission remain unknown where noted.','Plan history migration if publishing under the existing repository address.']
+r['fullCandidate']={'directory':destination.relative_to(ROOT).as_posix(),'files':sum(p.is_file() for p in destination.rglob('*')),'bytes':sum(p.stat().st_size for p in destination.rglob('*') if p.is_file()),'runtimeAssetFiles':count,'sourceAndDialogueChecksPassed':True,'allRuntimeAssetHashesMatch':True,'permissionScopeConfirmed':False,'published':False}
 m.write_json(report_path,r)
 print(json.dumps(r['fullCandidate'],ensure_ascii=False))

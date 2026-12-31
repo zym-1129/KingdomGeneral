@@ -8,7 +8,8 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT / 'docs/releases/v0.13.43.json'
+VERSION = json.loads((ROOT/'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8'))['version']
+SPEC = ROOT / f'docs/releases/v{VERSION}-playtest.json'
 
 
 def sha(raw):
@@ -26,7 +27,16 @@ def main():
     spec = json.loads(spec_path.read_text('utf8'))
     accepted = spec.get('acceptedTag') is not None
     tag = None
-    if accepted:
+    release_tag = spec.get('releaseTag')
+    if release_tag:
+        if accepted or release_tag != 'v' + spec['version'] or spec['status'] != 'maintenance-tested':
+            raise ValueError('Invalid maintenance tag')
+        tag = subprocess.check_output(['git', 'rev-parse', release_tag+'^{}'], cwd=ROOT).decode().strip()
+        pinned = json.loads(subprocess.check_output(['git', 'show', release_tag +
+            ':docs/reference/maintenance-' + release_tag + '.json'], cwd=ROOT))
+        if tag != spec['releaseCommit'] or not pinned['fullSmokePassed'] or pinned['runtimeFiles'] != spec['runtimeFiles']:
+            raise ValueError('Maintenance release differs from tested build')
+    elif accepted:
         tag = subprocess.check_output(['git', '-c', 'core.excludesFile=.work/git-empty-excludes',
                                        'rev-list', '-n', '1', spec['acceptedTag']], cwd=ROOT).decode().strip()
         if tag != spec['acceptedCommit']:
@@ -44,7 +54,7 @@ def main():
         payload['KingdomGeneral/' + entry['file']] = raw
     manifest = json.loads(payload['KingdomGeneral/KingdomGeneral.json'].decode('utf-8-sig'))
     expected_manifest = json.loads(subprocess.check_output(['git', '-c', 'core.excludesFile=.work/git-empty-excludes',
-        'show', spec['acceptedTag'] + ':src/KingdomGeneral/KingdomGeneral.json'], cwd=ROOT).decode('utf-8-sig')) if accepted else json.loads(
+        'show', (release_tag or spec['acceptedTag']) + ':src/KingdomGeneral/KingdomGeneral.json'], cwd=ROOT).decode('utf-8-sig')) if accepted or release_tag else json.loads(
             (ROOT / 'src/KingdomGeneral/KingdomGeneral.json').read_text('utf-8-sig'))
     if manifest != expected_manifest or manifest['version'] != spec['version'] or manifest['has_pck']:
         raise ValueError('Manifest does not match pinned version')
@@ -56,11 +66,11 @@ def main():
         raise ValueError('Unaccepted package must clearly identify its pending game-test status')
     payload['安装与试玩说明.txt'] = b'\xef\xbb\xbf' + readme.replace('\n', '\r\n').encode('utf8')
     if spec.get('includeLicenseAndNotice', False):
-        if not accepted:
+        if not (accepted or release_tag):
             raise ValueError('License and notice must be taken from an accepted tag')
         for name in ('LICENSE', 'NOTICE.md'):
             payload[name] = subprocess.check_output(
-                ['git', 'show', spec['acceptedTag'] + ':' + name], cwd=ROOT)
+                ['git', 'show', (release_tag or spec['acceptedTag']) + ':' + name], cwd=ROOT)
     payload['SHA256SUMS.txt'] = ''.join(sha(raw) + '  ' + name + '\r\n'
         for name, raw in sorted(payload.items())).encode('utf8')
     buffer = io.BytesIO()
@@ -88,11 +98,13 @@ def main():
     target.write_bytes(raw_zip)
     checksum = sha(raw_zip)
     (out / (target.name + '.sha256')).write_text(checksum + '  ' + target.name + '\n', encoding='utf8')
-    result = dict(version=spec['version'], acceptedTag=spec.get('acceptedTag'), acceptedCommit=tag,
+    result = dict(version=spec['version'], acceptedTag=spec.get('acceptedTag'), acceptedCommit=tag if accepted else None,
         archive=target.name, bytes=len(raw_zip), sha256=checksum, files=[dict(file=name, bytes=len(raw),
         sha256=sha(raw)) for name, raw in sorted(payload.items())], crcVerified=True,
         runtimeMatchesAcceptedBytes=accepted, runtimeMatchesPinnedBytes=True,
         awaitingUserTest=not accepted, rebuilt=False, deployed=False, dependencyBundled=False)
+    if release_tag:
+        result.update(releaseTag=release_tag, releaseCommit=tag)
     (out / f"KingdomGeneral-v{spec['version']}-package-check.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     print(json.dumps({k: result[k] for k in ['version', 'archive', 'bytes', 'sha256',

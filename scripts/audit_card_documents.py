@@ -4,6 +4,8 @@ Run SmokeTests first to produce the actual native-formatted description report.
 This reads the installed PCK only; it never launches the game or changes saves.
 """
 import argparse
+import csv
+import os
 import hashlib
 import json
 from pathlib import Path
@@ -26,7 +28,7 @@ def plain(text):
 
 
 def native_style():
-    pck = Path('D:/steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.pck')
+    pck = Path(os.environ.get('STS2_GAME_DIR', 'D:/steam/steamapps/common/Slay the Spire 2')) / 'SlayTheSpire2.pck'
     with pck.open('rb') as f:
         assert struct.unpack('<II', f.read(8)) == (0x43504447, 3)
         f.seek(24)
@@ -63,6 +65,17 @@ def audit(runtime, smoke_log):
     assert smoke['renderedDescriptions'] == len(runtime_rows) == 196
     assert smoke['cardUpdate0150Cases'] >= 41 and smoke['upgradeHighlightCases'] == 98
     report = {(r['id'], r['upgraded']): r for r in runtime_rows}
+    assert design['status'].startswith(f'v{version} '), 'Stale design status'
+    with (ROOT/'docs/design/general-cards.csv').open(encoding='utf-8-sig', newline='') as f:
+        exported = list(csv.DictReader(f))
+    fields = dict.fromkeys((key for c in design['cards'] for key in c), '')
+    assert list(exported[0]) == list(fields)
+    expected_rows = [{key: ('/'.join(v) if key == 'keywords' else '' if v is None else str(v))
+                      for key, v in (fields | c).items()} for c in design['cards']]
+    assert exported == expected_rows, 'Stale CSV or changed metadata'
+    for soldier in design['soldiers']:
+        if soldier['name'] != '黑暗骑士':
+            assert soldier['status'].startswith(f'v{version} '), soldier['name']
     definitions = {c['id']: c for c in catalog}
     english_names = {c['id']:c['name'] for c in json.loads((ROOT/'src/KingdomGeneral/Localization/eng/cards.json').read_text('utf-8'))}
     retired = {'GENERAL_ENGINEER_DRILLS', 'GENERAL_ARTILLERY_SPOTTER'}
@@ -94,7 +107,8 @@ def audit(runtime, smoke_log):
             text = '\n'.join(line[2:] for line in block[1].splitlines())
             assert text == c[field], (c['id'], label, text, c[field])
         assert f"`{c['id']}`；当前核对版本：v{version}" in shown
-        assert c['status'] in shown
+        assert c['status'].startswith(f'v{version} '), c['id']
+        assert re.findall(r'^- \*\*确认状态\*\*：(.*)$', shown, re.M) == [c['status']], c['id']
         assert c['base_effect'] == c['card_text'] and c['upgraded_effect'] == c['upgraded_card_text']
         for upgraded in (False, True):
             r = report[c['id'], upgraded]
@@ -174,7 +188,7 @@ if __name__ == '__main__':
     output = ROOT/f"docs/reference/card-catalog-audit-v{result['version']}.json"
     encoded = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
     if args.write:
-        output.write_text(encoded, encoding='utf-8')
+        output.write_text(encoded, encoding='utf-8', newline='\n')
     else:
         assert output.read_text('utf-8') == encoded, 'Audit evidence is stale; rerun --write after reviewing changes.'
     print(json.dumps(dict(cards=98, descriptions=196, overviewEntries=98, docs=3,
