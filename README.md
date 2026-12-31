@@ -46,7 +46,7 @@ Slay the Spire 2/
       └─ KingdomGeneral.json
 ```
 
-参见[随包安装说明](docs/releases/PLAYTEST_README_v0.19.3_ZH.txt)与[运行文件校验](docs/reference/maintenance-v0.19.3.json)。专属三幕地图仍在设计中，不包含在本次试玩包内。
+参见[随包安装说明](docs/releases/PLAYTEST_README_v0.19.3_ZH.txt)与[试玩包核验](docs/releases/v0.19.3-playtest.json)。专属三幕地图仍在设计中，不包含在本次试玩包内。
 
 也可通过 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3824434334)订阅将军与 BaseLib。改用工坊版时，请先将手动版移出 `mods`。
 

@@ -2,10 +2,17 @@
 
 这里记录兼容候选及已验收版本的主要变化，未验收条目明确标注。逐牌当前数值以[设计总览](docs/将军角色设计总览.md)为准，完整执行记录保存在[开发文档](docs/DEVELOPMENT.md)和Git中。
 
+## v0.19.3 · 维护发布，2026-12-31
+
+- 修复联机事件按原版路径预加载将军手势时报错的问题。指向、石头、布、剪刀共用已有的四张图。
+- 启动日志按清单显示最低版本要求。BaseLib 3.4.10 不再需要单独的兼容助手。
+- 玩法数值和存档结构不变。更新正式牌表核对状态、安装说明和发布脚本。游戏 v0.115.0 public-beta 与 BaseLib 3.4.10 下本地回归通过，尚未进行本版实机验收。
+- [GitHub 试玩包与校验文件](https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.3) · [工坊改动说明](https://steamcommunity.com/sharedfiles/filedetails/changelog/3824434334)
+
 ## 2026-12-22 · 仓库公开与代码许可
 
 - 沿用 [KingdomGeneral 原仓库](https://github.com/zym-1129/KingdomGeneral)，主分支的原创代码改用 [MIT](LICENSE)。素材和第三方内容的范围见 [NOTICE](NOTICE.md)。
-- Releases 只公开 [v0.19.2 试玩包](https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.2/KingdomGeneral-v0.19.2-playtest.zip) 和校验文件。旧包和标签保留，本次未改变游戏版本或玩法。
+- 当时只公开 v0.19.2 试玩包和校验文件。旧包和标签保留，该次未改变游戏版本或玩法。
 
 ## v0.19.2 — 已验收，2026-12-11
 

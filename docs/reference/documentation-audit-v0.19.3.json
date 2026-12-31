@@ -3,9 +3,9 @@
   "scope": "three complete files; current facts checked against sources; historical facts retained",
   "documents": {
     "AGENTS.md": {
-      "bytes": 89767,
+      "bytes": 90210,
       "lines": 235,
-      "sha256": "396d814b5057133e943791fca60b3524f074c30ce5e6e6c3f6f3b3877da16bd0",
+      "sha256": "aa0b8bc912262fd2c0eca81c2eb4e36544575aa19f9512b1f27fbd719e0ed07b",
       "headings": [
         {
           "line": 1,
@@ -116,9 +116,9 @@
       ]
     },
     "docs/DEVELOPMENT.md": {
-      "bytes": 445482,
+      "bytes": 446229,
       "lines": 1810,
-      "sha256": "40154b917a50eef007a4c428cd14745b4d2149562685997681f06077913b5eaf",
+      "sha256": "95b902edd1ff5f68bb1c607fedb1572c97ae8cfdbb2e34787e7b479770e674fc",
       "headings": [
         {
           "line": 1,
@@ -825,9 +825,9 @@
       ]
     },
     "docs/将军角色设计总览.md": {
-      "bytes": 309201,
+      "bytes": 309563,
       "lines": 3904,
-      "sha256": "47d56ecaf682b9b2ba2c2cc65cedd5f569d538c4c8bf17aea50261c9a70b05bb",
+      "sha256": "30b660117173420af7efce59fe6f77ea662ae4a4a156dd6d907f693bbbe1757a",
       "headings": [
         {
           "line": 1,
@@ -2373,6 +2373,12 @@
     "Git/ZIP/当前部署/待办",
     "全部历史记录的边界与原字节保留"
   ],
+  "playtestPackage": {
+    "archive": "KingdomGeneral-v0.19.3-playtest.zip",
+    "bytes": 94716135,
+    "sha256": "cdf63db1be50bedd44f6fadfa16a6097eb7dcd6ff0a0b49a59645f0ee87dc946",
+    "releaseCommit": "845e8945c6cc78d078f63e7774b14bbf74a5d384"
+  },
   "changeMap": {
     "军团士兵按闪躲翻滚锁定延迟格挡/移除动态刷新": {
       "AGENTS.md": 214,
@@ -2419,6 +2425,11 @@
       "docs/DEVELOPMENT.md": 29,
       "docs/将军角色设计总览.md": 127
     },
+    "每版GitHub试玩包及安装说明": {
+      "AGENTS.md": 32,
+      "docs/DEVELOPMENT.md": 623,
+      "docs/将军角色设计总览.md": 264
+    },
     "原仓库公开与 MIT 许可范围": {
       "AGENTS.md": 26,
       "docs/DEVELOPMENT.md": 589,
@@ -2437,7 +2448,7 @@
     "deploymentRetained": false,
     "manualDeploymentRemovedForWorkshop": false,
     "deployedThisTask": false,
-    "packagedThisTask": false,
+    "packagedThisTask": true,
     "existingReleaseRecord": false,
     "manualDeploymentRemovedAfterAcceptance": false
   }

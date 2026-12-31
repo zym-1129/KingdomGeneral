@@ -1,0 +1,81 @@
+{
+  "version": "0.19.3",
+  "releaseTag": "v0.19.3",
+  "releaseCommit": "845e8945c6cc78d078f63e7774b14bbf74a5d384",
+  "status": "maintenance-tested",
+  "archive": "KingdomGeneral-v0.19.3-playtest.zip",
+  "zipTimestamp": [
+    2026,
+    12,
+    31,
+    0,
+    0,
+    0
+  ],
+  "readme": "docs/releases/PLAYTEST_README_v0.19.3_ZH.txt",
+  "includeLicenseAndNotice": true,
+  "runtimeFiles": [
+    {
+      "file": "KingdomGeneral.dll",
+      "bytes": 99488256,
+      "sha256": "21d2c12ba3ff7afcf8fe03e36293683a4189c99bad235424ddcb8aeaadb028bf"
+    },
+    {
+      "file": "KingdomGeneral.json",
+      "bytes": 462,
+      "sha256": "8d09ac474a089eb2488926a28893de19d2319b4831b2ccf4c5ad23681fd56036"
+    }
+  ],
+  "validation": "docs/reference/maintenance-v0.19.3.json",
+  "packageVerification": {
+    "version": "0.19.3",
+    "acceptedTag": null,
+    "acceptedCommit": null,
+    "archive": "KingdomGeneral-v0.19.3-playtest.zip",
+    "bytes": 94716135,
+    "sha256": "cdf63db1be50bedd44f6fadfa16a6097eb7dcd6ff0a0b49a59645f0ee87dc946",
+    "files": [
+      {
+        "file": "KingdomGeneral/KingdomGeneral.dll",
+        "bytes": 99488256,
+        "sha256": "21d2c12ba3ff7afcf8fe03e36293683a4189c99bad235424ddcb8aeaadb028bf"
+      },
+      {
+        "file": "KingdomGeneral/KingdomGeneral.json",
+        "bytes": 462,
+        "sha256": "8d09ac474a089eb2488926a28893de19d2319b4831b2ccf4c5ad23681fd56036"
+      },
+      {
+        "file": "LICENSE",
+        "bytes": 1084,
+        "sha256": "deaba660b3c798b2cb215be7e90096b0c3a195a84640fe1b6ac75bb4ecfc7c7c"
+      },
+      {
+        "file": "NOTICE.md",
+        "bytes": 2999,
+        "sha256": "a21a5ca84b54b1d2fc6f0df3c090920f516e947641d40e79d08aac41a7b3e4fa"
+      },
+      {
+        "file": "SHA256SUMS.txt",
+        "bytes": 448,
+        "sha256": "6c71b55eb5640ff0d0af9b389818df81ff24a323bb4970e58ecd0a93d6d47397"
+      },
+      {
+        "file": "安装与试玩说明.txt",
+        "bytes": 1289,
+        "sha256": "3cc692fb09fd6da9d096e6322e77aec1220eb60bf6f716f9be37954c678c4999"
+      }
+    ],
+    "crcVerified": true,
+    "runtimeMatchesAcceptedBytes": false,
+    "runtimeMatchesPinnedBytes": true,
+    "awaitingUserTest": true,
+    "rebuilt": false,
+    "deployed": false,
+    "dependencyBundled": false,
+    "releaseTag": "v0.19.3",
+    "releaseCommit": "845e8945c6cc78d078f63e7774b14bbf74a5d384",
+    "diskExtractionVerified": true,
+    "checksumListVerified": true
+  }
+}

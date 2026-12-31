@@ -1,6 +1,6 @@
 # Steam创意工坊发布
 
-v0.19.3 维护版更新原条目，见[完整改动说明](releases/WORKSHOP_CHANGELOG_v0.19.3_ZH.txt)及[本地回归](reference/maintenance-v0.19.3.json)。
+v0.19.3 维护版更新原条目，见[完整改动说明](releases/WORKSHOP_CHANGELOG_v0.19.3_ZH.txt)及[本地回归](reference/maintenance-v0.19.3.json)。官方工具最终回执超时，未重传。服务器时间已推进，介绍、四文件总大小及公开变更记录匹配。工坊页面刷新后显示 v0.19.3 和 BaseLib 前置，未测试订阅端游戏。见[上传与公开回读](reference/steam-workshop-v0.19.3.json)。
 
 ## 上传材料与同条目更新
 

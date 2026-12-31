@@ -359,7 +359,7 @@ GENERAL-INSPECT-PORTRAIT-001已在v0.19.1修复并获用户本轮游戏反馈通
 
 当前逐牌核验命令：先运行SmokeTests生成`.work/card-runtime-0150.json`（98模型、196份实际描述及费用/目标/类型/稀有度），再执行`python scripts/audit_card_documents.py --write`记录原版PCK描述格式、正式牌表/CSV/源码哈希、总览98原条目及三文档链接；最后不带--write重跑确认。中文可读能量与游戏能量图标按同一数量核对，自动词条另计，升级名称自动+不算改名。审计不代替实际游戏效果、读档或联机验收。
 
-全文核查运行 `python scripts/audit_project_documents.py --write`，随后不带参数复核。运行时牌表、CSV、总览原条目和清单版本必须一致。核对98张牌、196份正文、98份升级预览和8种已启用士兵的确认状态，黑暗骑士保留未启用标记。按本轮 SmokeTests 结果运行两项审计，先带 `--write` 保存证据，再去掉该参数复核。 [当前章节核查](reference/documentation-audit-v0.19.3.json)保留三文档行号、来源哈希、变更对应位置及 e773ed9 历史正文校验。确认状态与版本脱节、旧 CSV、漏改正式段落均应失败。
+全文核查运行 `python scripts/audit_project_documents.py --write`，随后不带参数复核。运行时牌表、CSV、总览原条目和清单版本必须一致。核对98张牌、196份正文、98份升级预览和8种已启用士兵的确认状态，黑暗骑士保留未启用标记。按本轮 SmokeTests 结果运行两项审计，先带 `--write` 保存证据，再去掉该参数复核。 [当前章节核查](reference/documentation-audit-v0.19.3.json)保留三文档行号、来源哈希、变更对应位置及 e773ed9 历史正文校验。确认状态与版本脱节、旧 CSV、漏改正式段落均应失败。对总状态回退、民兵状态回退、CSV 与正式卡牌不一致做内存负例，三项均被审计拒绝。
 
 文档同步属于任务交付，不是后续可选工作。三份文件各有用途，不能用同一句“本轮已更新”替代正文维护：
 
@@ -590,7 +590,7 @@ GitHub 公开范围（2026-12-22）：用户指定直接使用[原仓库](https:
 
 本轮 v0.19.3 未部署。GitHub 原仓库仅公开最新版 [试玩包](https://github.com/zym-1129/KingdomGeneral/releases/latest)。本版文件为 `KingdomGeneral-v0.19.3-playtest.zip` 和同名 `.sha256`，使用与工坊相同的 DLL 和清单。
 
-发布与验收状态：v0.19.3 本地回归通过，GitHub 与 Steam 工坊回读待完成。 本轮按用户要求直接发布维护版，未手动部署，未做本版游戏内或双客户端验收。最近一次用户游戏验收为 2026-12-11 的 v0.19.2（BaseLib 3.4.9 与助手），本地部署已清理。 [上版验收](reference/acceptance-v0.19.2.json) · [上版工坊记录](reference/steam-workshop-v0.19.2.json)
+发布与验收状态：v0.19.3 发布标签固定在 845e894。GitHub 已匿名下载并校验 ZIP 与 SHA256，v0.19.2 转为草稿，旧标签及附件保留。Steam 工坊原条目 3824434334 已显示新版及改动说明。官方工具最终回执超时，未重传。未实测订阅端下载或双客户端联机。 工坊接口返回 99,491,669 字节，四文件总大小、服务器时间推进、完整变更记录及35行介绍均已核实。 见 [GitHub 核验](reference/github-release-v0.19.3.json)、[试玩包](releases/v0.19.3-playtest.json)和[工坊核验](reference/steam-workshop-v0.19.3.json)。 本轮按用户要求直接发布维护版，未手动部署，未做本版游戏内或双客户端验收。最近一次用户游戏验收为 2026-12-11 的 v0.19.2（BaseLib 3.4.9 与助手），本地部署已清理。 [上版验收](reference/acceptance-v0.19.2.json) · [上版工坊记录](reference/steam-workshop-v0.19.2.json)
 
 ### 历史发布与部署证据（各段仅描述当时）
 
@@ -616,13 +616,13 @@ v0.16.0用户验收提交1e3aedb及附注标签v0.16.0已实际创建；按用�
 
 唯一授权手动目录为 `D:/steam/steamapps/common/Slay the Spire 2/mods/KingdomGeneral`。本轮没有手动部署，勿复制到工坊下载目录。
 
-验收默认顺序：用户反馈通过→确认退出→after/Remove/cleanup→同步三文档及正式状态→回读/差异/一致性核验→本地提交→创建新版本附注标签。用户明确保留部署时，after只读核验后跳过Remove/cleanup，记录保留指令与原基线，仍可保存验收提交/标签；本轮v0.16.0采用此例外。历史v0.14.1实现提交98fc926；文档核验后已保存验收提交69e0172及附注标签v0.14.1，再按已测字节生成正式包并保存发行记录。git show v0.14.1可复核真实提交，打包记录另作后续提交，不移动验收标签。旧v0.13.43验收提交2b21b05及标签保持，不移动旧标签，不补造.14.0失败版标签。
+验收默认顺序：用户反馈通过→确认退出→after/Remove/cleanup→同步三文档及正式状态→回读/差异/一致性核验→本地提交→创建新版本附注标签。用户明确保留部署时，after只读核验后跳过Remove/cleanup，记录保留指令与原基线，仍可保存验收提交/标签；历史v0.16.0采用此例外。历史v0.14.1实现提交98fc926；文档核验后已保存验收提交69e0172及附注标签v0.14.1，再按已测字节生成正式包并保存发行记录。git show v0.14.1可复核真实提交，打包记录另作后续提交，不移动验收标签。旧v0.13.43验收提交2b21b05及标签保持，不移动旧标签，不补造.14.0失败版标签。
 
 已发布v0.17.8当时复用已测DLL及清单（历史发布过程），用户本轮确认后已清理手动部署并更新Steam工坊及完整改动说明；GitHub私有main和v0.17.8附注标签已同步。不新建试玩ZIP、不移动旧标签，历史Release草稿保留。
 
 ### 10.1 公开试玩压缩包
 
-GitHub 原仓库仅公开最新版 [试玩包](https://github.com/zym-1129/KingdomGeneral/releases/latest)。本版文件为 `KingdomGeneral-v0.19.3-playtest.zip` 和同名 `.sha256`，使用与工坊相同的 DLL 和清单。 [本版安装说明](releases/PLAYTEST_README_v0.19.3_ZH.txt)。本轮手势和启动日志修复未改变三语及玩法。旧包保留发行时的许可。
+GitHub 原仓库仅公开最新版 [试玩包](https://github.com/zym-1129/KingdomGeneral/releases/latest)。本版文件为 `KingdomGeneral-v0.19.3-playtest.zip` 和同名 `.sha256`，使用与工坊相同的 DLL 和清单。 [本版安装说明](releases/PLAYTEST_README_v0.19.3_ZH.txt)。本轮手势和启动日志修复未改变三语及玩法。包大小 94,716,135 字节，SHA256 为 cdf63db1be50bedd44f6fadfa16a6097eb7dcd6ff0a0b49a59645f0ee87dc946。旧包保留发行时的许可。
 
 发布流程按 [GitHub 指南](GITHUB_PUBLISHING.md)与[工坊指南](STEAM_WORKSHOP_PUBLISHING.md)执行。维护发布使用 `maintenance-v版本.json` 固定运行文件哈希，按附注标签核对清单和许可。试玩包逐文件解压复核，匿名下载新附件通过后再收起上一版。工坊更新原条目并写明改动，分别核对工具回执、服务器元数据与改动说明。
 

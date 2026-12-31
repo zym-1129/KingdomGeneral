@@ -4,7 +4,7 @@
 
 2026-12-22 用户指定直接公开 [zym-1129/KingdomGeneral](https://github.com/zym-1129/KingdomGeneral)，保留已有历史、标签和素材。主分支原创代码等适用 [MIT](../LICENSE)，媒体和第三方内容不在许可内，详见 [NOTICE](../NOTICE.md)。先前的[独立源码候选](reference/mit-public-candidate-2026-12-22.json)只留本地。
 
-[公开试玩包](https://github.com/zym-1129/KingdomGeneral/releases/latest)仅保留 v0.19.3 ZIP 和 SHA256 校验文件。上一版经新包匿名验证后转为草稿，v0.16.3 保留为草稿。原 ZIP 内的许可不变。历史包含提交邮箱、个人路径及媒体，未改写。公开前对 185 个提交做了限定模式检查，未命中 7 类凭据规则。第三方媒体再分发授权范围仍未完全确认。
+[公开试玩包](https://github.com/zym-1129/KingdomGeneral/releases/latest)仅保留 v0.19.3 ZIP 和 SHA256 校验文件。v0.19.2 已在新包匿名验证后转为草稿，附件及标签保留，v0.16.3 保留为草稿。原 ZIP 内的许可不变。历史包含提交邮箱、个人路径及媒体，未改写。公开前对 185 个提交做了限定模式检查，未命中 7 类凭据规则。第三方媒体再分发授权范围仍未完全确认。
 
 以下为 2026-10-22 的历史核对与候选记录。
 

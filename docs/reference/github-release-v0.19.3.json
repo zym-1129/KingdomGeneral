@@ -1,0 +1,28 @@
+{
+  "tag": "v0.19.3",
+  "commit": "845e8945c6cc78d078f63e7774b14bbf74a5d384",
+  "release": "https://github.com/zym-1129/KingdomGeneral/releases/tag/v0.19.3",
+  "releaseId": 505293390,
+  "anonymousDownloadsVerified": true,
+  "assets": [
+    {
+      "name": "KingdomGeneral-v0.19.3-playtest.zip",
+      "digest": "sha256:cdf63db1be50bedd44f6fadfa16a6097eb7dcd6ff0a0b49a59645f0ee87dc946",
+      "size": 94716135,
+      "browser_download_url": "https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.3/KingdomGeneral-v0.19.3-playtest.zip",
+      "state": "uploaded"
+    },
+    {
+      "name": "KingdomGeneral-v0.19.3-playtest.zip.sha256",
+      "digest": "sha256:09bea663e20dbe365f2a43ba5500d84705f03f61150d57c04668adea8b3b4f77",
+      "size": 103,
+      "browser_download_url": "https://github.com/zym-1129/KingdomGeneral/releases/download/v0.19.3/KingdomGeneral-v0.19.3-playtest.zip.sha256",
+      "state": "uploaded"
+    }
+  ],
+  "previousReleaseDraft": true,
+  "previousTagAndAssetsPreserved": true,
+  "publicReleases": [
+    "v0.19.3"
+  ]
+}
